@@ -84,7 +84,7 @@
         },
         {
           "id": "e3",
-          "text": "He was one of ours, she says, in our grandmother's time. He gave a cup to a child who was crying, and named no price for it. He had until dawn to name one. At dawn the gap was snow to him; and what became of him she does not know. She shows Corin his knot, far up the cord, that has no fellow.",
+          "text": "He was one of ours, she says, in our grandmother's time. He told her that he had given his cup to a child who was crying, and he named no price for it. He had until dawn to name one. At dawn the gap was snow to him; and what became of him she does not know. She shows Corin his knot, far up the cord, that has no fellow.",
           "key": true,
           "changes": [
             {
@@ -96,12 +96,12 @@
         },
         {
           "id": "e4",
-          "text": "'And the small one?' says Corin. She does not know that either. Next to the lone knot is one that is only half tied. Their grandmother began it, and looked up to ask what had been given, and there was no one there; and she never liked to speak of it.",
+          "text": "'And the small one?' says Corin. She does not know that either. But beside the lone knot is another, only half tied, and begun earlier that same night, before there was any cup. Their grandmother had seen something given, and looked up to ask what, and to whom; and there was no one there. She never liked to speak of it.",
           "changes": [
             {
               "type": "plant",
               "id": "pl_half",
-              "text": "a knot half tied, that the old keeper could not explain"
+              "text": "a knot half tied, begun before the cup was given, for something that nobody named"
             }
           ]
         },
@@ -173,11 +173,11 @@
           "out": "merry, and rather pleased with herself"
         },
         "c_tibb": {
-          "in": "particular",
+          "in": "sly",
           "out": "satisfied"
         }
       },
-      "summary": "Old Tibb will not take a bun from Maud without paying. Corin, hungry, with nothing left to trade, has a loaf put into his hands for nothing. He offers all he has for it, and before he can say why she lets down her shutter and is gone.",
+      "summary": "Old Tibb bargains for a bun, and beats himself up. Corin, hungry, with nothing left to trade, has a loaf put into his hands for nothing. He offers all he has for it, and before he can say why she lets down her shutter and is gone.",
       "theme_note": "kindness that will not stay to be asked what it has done",
       "time": "night",
       "light": {
@@ -200,7 +200,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "Late that night one stall is open on the green. Corin stands behind old Tibb, who will not touch the bun the baker offers him until he has laid a coin on the board and seen her pick it up. 'My mother used to say that he would pay for the rain,' says the baker, when he has gone off with it. She is a young woman named Maud, with brown hair under a white kerchief and flour to her elbows.",
+          "text": "Late that night one stall is open on the green. Corin stands behind old Tibb, who is bargaining for a bun, and has beaten himself up from one penny to two. He goes off with it, winking. 'He would pay for the rain,' says the baker, 'if he could get it dear enough.' She is a young woman named Maud, with brown hair under a white kerchief and flour to her elbows.",
           "changes": []
         },
         {
@@ -340,18 +340,12 @@
         },
         {
           "id": "e2",
-          "text": "Sunnifa sees the loaf. The baker would take nothing, he tells her. She ties one knot for it, and has no second to tie beside it. Nobody has ever given Sunnifa anything, nor she anybody; she says so as another might say that she has never been ill.",
-          "changes": [
-            {
-              "type": "plant",
-              "id": "pl_never",
-              "text": "Sunnifa has never given anyone anything"
-            }
-          ]
+          "text": "Sunnifa sees the loaf. The baker would take nothing, he tells her. 'They always take something,' says Sunnifa. She looks at the loaf again, and stops being stern; and she ties one knot for it, and has no second to tie beside it.",
+          "changes": []
         },
         {
           "id": "e3",
-          "text": "Then he will leave it on her board next year, says Corin. She gave it, says Sunnifa; it is his wherever it lies. He may carry it home twice. At the third dawn, or if he eats it, the gap is snow.",
+          "text": "Then he will leave it on her board next year, says Corin. She gave it, says Sunnifa; it is his wherever it lies. One who gives knows what he has done, and has until dawn. One who is given a thing may not know it, and has three dawns; so he may carry it home twice. At the third, or if he eats it, the gap is snow.",
           "key": true,
           "changes": [
             {
@@ -369,6 +363,11 @@
               "to": "knows",
               "how": "told",
               "from": "c_sunnifa"
+            },
+            {
+              "type": "plant",
+              "id": "pl_giver",
+              "text": "one who gives knows what he has done, and has only until dawn"
             },
             {
               "type": "question",

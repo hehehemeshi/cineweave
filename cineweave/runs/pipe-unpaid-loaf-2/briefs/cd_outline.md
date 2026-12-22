@@ -4,6 +4,7 @@ Read: docs/role-contracts.md sections 1, 2, 6 (Vietnamese; follow them); all of 
 
 Judge:
 1. Story: does it hold together from first scene to the planned ending? Is every thread and question closed? Are motives clear? Is the magic rule used and its price paid on the page?
+   Surprise: read journey/twists.json LAST. Before that, note after each scene what a reader now expects to happen and how the tale will end. If your guess after the first third is right in its main lines, or a twist is seen coming two scenes before, or a clue only works because the teller cheats, ask for a change. A twist must follow from the world's own rules and people, make the reader see earlier scenes anew, and change what the hero can choose; a mere secret told late is not one.
 2. Logic: travel, time of day, who holds which item, who knows what, wounds; anything a reader would trip on.
 3. Writability: can a writer write each card without guessing? Missing bridge facts, events too many for one scene, contradictory fields.
 4. Filmability: can each scene be staged (a clear place/spot, light source, who is present)?
