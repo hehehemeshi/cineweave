@@ -4,7 +4,7 @@
  "role": "visual_designer",
  "artifact_type": "cinematic",
  "schema_version": "1.0",
- "rationale": "",
+ "rationale": "Cinematic layer for chapter 2: emotions follow scene moods and what each character knows at each beat.",
  "content": {
   "ops": [
    {
@@ -14,76 +14,98 @@
      "scenes": [
       {
        "scene": "s2-1",
-       "set": "",
+       "set": "A small green ringed by rough stone cottages, the Yule bell in its wooden frame and lanterns on poles throwing warm pools on thin snow. Maud's stall is a knife-scarred board let down under a wooden shutter, round loaves in rows, her own lantern lighting crust, board and face from one side.",
        "props": [
-        "the bread peel"
+        "Maud's loaf",
+        "the silver collar",
+        "Maud's lantern",
+        "Tibb's lantern with the candle stump",
+        "round loaves on the board",
+        "the stall shutter and its prop",
+        "the Yule bell in its frame"
        ],
        "weather": "sky snow; early in the night; a thin snow falls through the lantern light",
-       "ambience": "",
-       "music": "",
+       "ambience": "low bargaining voices of villagers and grey-coated traders, boots creaking in thin snow, the hiss of snow on warm lantern tops",
+       "music": "a gentle far-off hurdy-gurdy, one low string under the loaf, a lone pipe at the end",
        "costume": {
-        "c_maud": "a brown gown",
-        "c_corin": "a grey coat",
-        "c_tibb": "a sheepskin coat"
+        "c_maud": "brown wool gown, white kerchief speckled with snow, floured to the elbows, hands red and cracked",
+        "c_corin": "long grey coat crusted with snow on the shoulders, fair hair damp; the loaf and the silver collar inside the coat until he sets them down",
+        "c_tibb": "thick sheepskin coat stretched over a round belly, lantern in his fist"
        },
-       "grade": ""
+       "grade": "lantern gold and bread brown against snow blue; grey coats as cool patches; blue closes in at the end"
       },
       {
        "scene": "s2-2",
-       "set": "",
+       "set": "A low stone room under a dark beam: the great clay oven with its red mouth at screen left, a shelf for wood along under the beam, a long scrubbed table with a lantern, a worn bench against the wall, a kneading trough and one small window. The oven lights faces and floor red; the lantern lights the table.",
        "props": [
-        "the bread peel"
+        "the bread peel",
+        "kneading trough and dough",
+        "split logs",
+        "the long table",
+        "the table lantern",
+        "the bench",
+        "brown loaves",
+        "Maud's loaf",
+        "the silver collar, hidden in Corin's coat"
        ],
        "weather": "sky snow; deep in the night; the low room is dark and red from the oven, with snow at the small window, which turns grey at the end",
-       "ambience": "",
-       "music": "",
+       "ambience": "the oven fire's low roar and crackle, wind at the door and in the yard, the slap of dough",
+       "music": "none at first; soft low strings over the work, silence for the thank-you, a light tune after the whistling",
        "costume": {
-        "c_maud": "a brown gown",
-        "c_corin": "a grey coat"
+        "c_maud": "brown gown with sleeves pushed up, apron, white kerchief, floured to the elbows, hands cracked and raw",
+        "c_corin": "long grey coat, snow melting on it, later damp and hung with wood splinters; the silver collar out of sight inside; fair hair wet"
        },
-       "grade": ""
+       "grade": "oven red and bread brown in deep shadow, deep blue in the window turning flat grey at the end"
       },
       {
        "scene": "s2-3",
-       "set": "",
+       "set": "A bare sloping field under a low sky, a black thorn hedge along one side, and at its end the Wall, a drift of snow higher than a house with one narrow gap lit evenly from within. No shadows anywhere; the gap's dim light touches the faces nearest it.",
        "props": [
-        "the bread peel"
+        "the tally cord",
+        "the silver collar",
+        "a hot roll wrapped in Maud's apron",
+        "the thorn hedge",
+        "the snow Wall and its gap"
        ],
        "weather": "sky overcast; the snow has stopped; a low grey dawn on Yule morning, without colour",
-       "ambience": "",
-       "music": "",
+       "ambience": "deep snow-muffled stillness without wind, breath, boots in settled snow, faint little pack bells beyond the gap",
+       "music": "none until the truth is told; one low string; a lone pipe at the very end",
        "costume": {
-        "c_maud": "a brown gown",
-        "c_sunnifa": "a long grey cloak"
+        "c_maud": "brown gown, white kerchief, apron bunched round a steaming roll, flour still on her bare forearms, hands cracked, cheeks raw with cold",
+        "c_sunnifa": "long grey cloak to the snow, black hair in one long plait, knotted cord in her right hand, silver collar over her left arm"
        },
-       "grade": ""
+       "grade": "colourless grey and blue-white; the only warmth is the brown gown, the bread and skin"
       }
      ],
      "shots": [
       {
        "shot": "s2-1-sh1",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the whole green, settling on Maud at her stall"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "fade_in",
+        "why": "a year has passed; open on falling snow"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "murmur of bargaining",
+         "boots in thin snow",
+         "coins on the board"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "hopeful, hiding it",
+         "emotion_to": "watchful and more eager",
+         "face": "eyes quick and bright, lips pressed together, cheeks pink with cold, brows lifted at each grey coat",
+         "body": "hands bread over and takes coins without looking, chin raised to see past shoulders",
+         "eyeline": "each passing grey coat in turn",
          "tone": ""
         }
        ]
@@ -91,36 +113,39 @@
       {
        "shot": "s2-1-sh2",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "Maud's face"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "the grey coat stops across her eyeline"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "market hushing",
+         "snow on the shutter"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "startled gladness",
+         "emotion_to": "teasing, holding it back",
+         "face": "eyes widen then narrow, one eyebrow up, a smile tugging one corner, colour rising",
+         "body": "hand stops above the loaves, then she plants it on her hip",
+         "eyeline": "Corin's grey eyes",
+         "tone": "dry and quick with a laugh under it"
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "eager",
+         "emotion_to": "eager and shy",
+         "face": "grey eyes steady and wide, lips slightly parted, snow melting on his lashes",
+         "body": "both hands rest on the board, shoulders leaning in",
+         "eyeline": "Maud",
          "tone": ""
         }
        ]
@@ -128,36 +153,39 @@
       {
        "shot": "s2-1-sh3",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "macro",
+        "dof": "shallow",
+        "focus": "thumb and crust"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "follows his bow down to the board"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "cloth rustling",
+         "soft tap of crust on wood"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "puzzled",
+         "emotion_to": "open wonder and joy",
+         "face": "brows draw then lift, eyes shine wet, mouth falls a little open, a flush",
+         "body": "takes the loaf in both cracked hands, turns it to the lantern, lays her thumb in the hollow",
+         "eyeline": "the crust, then the thumb mark",
          "tone": ""
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "eager",
+         "emotion_to": "hopeful, holding his breath",
+         "face": "grey eyes lifted from under fair hair, lips parted, brow smooth and anxious",
+         "body": "bows, draws the loaf from his coat, sets it down with both hands and lets go finger by finger",
+         "eyeline": "Maud's face",
          "tone": ""
         }
        ]
@@ -165,119 +193,129 @@
       {
        "shot": "s2-1-sh4",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "both faces and the collar between them"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "back to a level two-shot for the offer"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "tiny chime of silver leaves",
+         "snow on the lantern glass"
+        ],
+        "music": "out",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "warm wonder",
+         "emotion_to": "doubt, the smile going",
+         "face": "the smile stops, a small crease between her brows, eyes staying down on the bread",
+         "body": "holds the loaf against her gown, shoulders going still",
+         "eyeline": "the loaf, not the silver",
          "tone": ""
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "hopeful",
+         "emotion_to": "earnestly expectant",
+         "face": "grave kind eyes, gentle polite mouth, brows raised in question",
+         "body": "lays the collar down with care, then opens both hands beside it",
+         "eyeline": "from the collar up to her eyes",
+         "tone": "soft, exact and courteous"
         }
        ]
       },
       {
        "shot": "s2-1-sh5",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Tibb and the candle stump"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "Tibb breaks in from the end of the stall"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "sheepskin creak",
+         "board groaning under his belly",
+         "market murmur returning"
+        ],
+        "music": "none",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "doubt",
+         "emotion_to": "closed off",
+         "face": "mouth set flat, eyes lowered, cheeks losing their lift",
+         "body": "stock still, loaf in both hands, head not turning",
+         "eyeline": "the crust",
          "tone": ""
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "expectant",
+         "emotion_to": "politely puzzled",
+         "face": "brows lifted, mouth a little open, head tipped",
+         "body": "stands straight, hands drawn back a little from the board",
+         "eyeline": "Tibb",
          "tone": ""
         },
         {
          "who": "c_tibb",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "pleased with himself",
+         "emotion_to": "sure he has helped",
+         "face": "red cheeks shining, one eye squeezed in a wink, white whiskers lifting round a grin",
+         "body": "heaves his belly over the board, holds the lantern to the silver, raises one finger then two",
+         "eyeline": "the collar, then Maud sidelong",
+         "tone": "a loud sly whisper"
         }
        ]
       },
       {
        "shot": "s2-1-sh6",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "Maud's eyes"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "closer on the same axis to shut Tibb and the silver out"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "snow hiss",
+         "her breathing"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "wonder turning to shame",
+         "emotion_to": "hurt and angry",
+         "face": "eyes glittering with held tears, brows drawn down, chin lifted, cheeks burning, mouth tight",
+         "body": "thumb rubs the old mark, shoulders square, loaf held hard to her gown",
+         "eyeline": "the crust, then straight at Corin",
+         "tone": "low first, then clipped and hard"
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "eager",
+         "emotion_to": "alarmed",
+         "face": "brows rise, mouth opens, colour leaving his face",
+         "body": "hands stay half lifted over the board, body frozen",
+         "eyeline": "Maud's face",
          "tone": ""
         }
        ]
@@ -285,45 +323,48 @@
       {
        "shot": "s2-1-sh7",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "Corin's face"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "reverse over her shoulder for his answer"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "his caught breath",
+         "a far laugh from the crowd"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "alarmed",
+         "emotion_to": "dismayed and silent",
+         "face": "eyes drop, brows pinched, lips closing on an unsaid word, throat working",
+         "body": "draws breath, leans in, then settles back without speaking",
+         "eyeline": "Maud's face, then the board",
+         "tone": "very soft and careful"
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "hurt",
+         "emotion_to": "harder",
+         "face": "jaw firm, eyes wet and unmoving",
+         "body": "shoulders stiff, loaf still in her hands",
+         "eyeline": "Corin",
          "tone": ""
         },
         {
          "who": "c_tibb",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "pleased with himself",
+         "emotion_to": "baffled",
+         "face": "mouth hanging a little open, brows high, grin gone",
+         "body": "lantern sagging in his fist, head swinging side to side",
+         "eyeline": "from Maud to Corin and back",
          "tone": ""
         }
        ]
@@ -331,36 +372,40 @@
       {
        "shot": "s2-1-sh8",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the stall, Corin and the receding lantern"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "wide so the handing back and the leaving read as one"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "shutter clapping down",
+         "quick crunching steps fading",
+         "distant crowd"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "angry",
+         "emotion_to": "hurt, fleeing",
+         "face": "eyes averted and brimming, lips trembling and held hard",
+         "body": "pushes the loaf into his hands, sets the collar on it, drops the shutter, seizes the lantern and hurries off head bowed",
+         "eyeline": "the snow at her feet",
+         "tone": "brisk, flat, not quite steady"
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "dismayed",
+         "emotion_to": "dismayed and alone",
+         "face": "eyes wide, lips parted, brows lifted in the middle",
+         "body": "takes loaf and collar in both hands and does not move, snow gathering on his shoulders",
+         "eyeline": "after her, then the shut wood",
          "tone": ""
         }
        ]
@@ -368,27 +413,31 @@
       {
        "shot": "s2-2-sh1",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the whole room, Maud at the trough"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "dissolve",
+        "why": "snow on the stall to snow at the window, hours later"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "wind outside",
+         "fire roar",
+         "slap of dough"
+        ],
+        "music": "none",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "angry",
+         "emotion_to": "still angry",
+         "face": "jaw set, brows low, lips pushed tight, cheeks flushed from the oven",
+         "body": "back to the door, shoulders driving, fists punching into the dough",
+         "eyeline": "the dough",
          "tone": ""
         }
        ]
@@ -396,73 +445,81 @@
       {
        "shot": "s2-2-sh2",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Corin in the doorway, then both"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "turn to face the door as he stands in it"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "snow-wind through the door",
+         "dough turning",
+         "door shutting"
+        ],
+        "music": "none",
         "silence": false
        },
        "performance": [
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "dismayed",
+         "emotion_to": "humble, a little hopeful",
+         "face": "brows raised in the middle, eyes anxious, breath smoking",
+         "body": "stands on the sill, loaf under his left arm, then steps in and shuts the door",
+         "eyeline": "her back",
+         "tone": "quiet, formal, halting"
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "angry",
+         "emotion_to": "cross but softening",
+         "face": "one eyebrow up, mouth tart, then the corner easing a shade",
+         "body": "does not turn, arms working in the dough, speaks over one shoulder",
+         "eyeline": "the dough, a flick toward him",
+         "tone": "crisp and tart"
         }
        ]
       },
       {
        "shot": "s2-2-sh3",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Corin, shifting to Maud's hands"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "comes in as the door shuts behind him"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "logs knocking on the shelf",
+         "wind each time the door opens",
+         "fire"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "penitent",
+         "emotion_to": "troubled and tender",
+         "face": "face flushed and damp, then eyes softening and brows drawing together",
+         "body": "carries wood on both forearms, stacks it, stops dead with a log in his arms",
+         "eyeline": "her work, then her cracked hands",
          "tone": ""
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "cross",
+         "emotion_to": "weary, unguarded",
+         "face": "mouth firm over the dough, later eyelids heavy and lips loosened",
+         "body": "kneads, shapes, thumbs each loaf, then spreads both hands to the oven and lets her shoulders sag",
+         "eyeline": "the loaves, then the fire",
          "tone": ""
         }
        ]
@@ -470,147 +527,162 @@
       {
        "shot": "s2-2-sh4",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "the peel and their hands"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "on her reach for the peel"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "wood scraping clay",
+         "crusts crackling"
+        ],
+        "music": "under",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "brisk, still guarded",
+         "emotion_to": "warming to him",
+         "face": "intent eyes, a small proud lift at one corner of the mouth",
+         "body": "pulls the loaves out in one quick draw, shows one hand at the end and one midway",
+         "eyeline": "the loaves, then his hands",
+         "tone": "brisk, then lively"
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "troubled",
+         "emotion_to": "absorbed and grave",
+         "face": "lips pursed, brows level, eyes following every movement",
+         "body": "hands clasped, head tilted, leans in",
+         "eyeline": "the peel, never the loaf",
+         "tone": "grave and careful"
         }
        ]
       },
       {
        "shot": "s2-2-sh5",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "her eyes, then his"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "on the last log landing"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "wind howling in the empty yard",
+         "fire settling"
+        ],
+        "music": "out",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "guarded",
+         "emotion_to": "grateful and fond",
+         "face": "eyes soft and direct, a smear of flour on her cheek, a small tired smile",
+         "body": "leans the peel to the wall, wipes her hands on her apron, turns square to him",
+         "eyeline": "full into his face",
+         "tone": "plain and gentle"
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "attentive",
+         "emotion_to": "honestly puzzled, touched",
+         "face": "brows raised, grey eyes wide in the red light, mouth open on the question",
+         "body": "lays the last log, then holds both hands a little before him as if given something",
+         "eyeline": "Maud's face",
+         "tone": "slow, exact and wondering"
         }
        ]
       },
       {
        "shot": "s2-2-sh6",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "the two on the bench"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "dissolve",
+        "why": "time passes while the last bread bakes"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "two clear whistled notes",
+         "three wavering ones",
+         "their laughter",
+         "fire"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "shy, friendly",
+         "emotion_to": "merry and fond",
+         "face": "chin up, lips pursed, cheeks puffed and rosy, then eyes creased with laughing",
+         "body": "hands in her lap, sits close, rocks with laughter into his shoulder",
+         "eyeline": "Corin",
          "tone": ""
         },
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "shy",
+         "emotion_to": "merry and fond",
+         "face": "eyes far off, then crinkled; mouth breaking into a laugh",
+         "body": "knees high, whistles, shoulders shaking",
+         "eyeline": "the air beyond the wall, then Maud",
+         "tone": "soft, far-away, telling"
         }
        ]
       },
       {
        "shot": "s2-2-sh7",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "the loaf, racking to her face"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "hard from warmth to the grey window"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "bench scraping",
+         "door wind",
+         "running steps fading in snow"
+        ],
+        "music": "out",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_corin",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "merry",
+         "emotion_to": "understanding, without a word for it",
+         "face": "eyes filling and bright, lips pressed shut, brow clear",
+         "body": "springs up, tucks the loaf under his arm, turns at the door, bows low and runs",
+         "eyeline": "from the loaf to Maud",
          "tone": ""
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "merry and fond",
+         "emotion_to": "fond, wondering",
+         "face": "smile wavering, brows lifting in question",
+         "body": "half rises from the bench, floured hands on her apron",
+         "eyeline": "Corin at the door",
          "tone": ""
         }
        ]
@@ -618,27 +690,30 @@
       {
        "shot": "s2-3-sh1",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "field, Wall and the running figure"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "dissolve",
+        "why": "the grey snow he ran into becomes the grey dawn"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "ragged breath",
+         "boots in settled snow"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "sorry, in haste",
+         "emotion_to": "desperate to arrive",
+         "face": "brows knit, mouth open for air, cheeks raw, eyes stinging",
+         "body": "runs, one hand clutching the roll in her apron, skirt kicking snow",
+         "eyeline": "the gap",
          "tone": ""
         }
        ]
@@ -646,147 +721,159 @@
       {
        "shot": "s2-3-sh2",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "deep",
+        "focus": "both women and the gap behind"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "as she pulls up before the gap"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "click of knots",
+         "faint pack bells beyond"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "stern",
+         "emotion_to": "stern and final",
+         "face": "level eyes, straight mouth, brow unmoving",
+         "body": "stands upright across the way, cord running through her right fingers",
+         "eyeline": "Maud, without blinking",
+         "tone": "brief and even"
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "hurried hope",
+         "emotion_to": "afraid she is late",
+         "face": "lips parted, eyes wide and searching, breath smoking",
+         "body": "stops short, chest heaving, rises on her toes to see past",
+         "eyeline": "past Sunnifa, then at her",
+         "tone": "breathless and urgent"
         }
        ]
       },
       {
        "shot": "s2-3-sh3",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Maud against the arm"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "on the run, direction carried into the arm"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "skidding boots",
+         "silver leaves jangling once"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "desperate",
+         "emotion_to": "checked, pleading with her eyes",
+         "face": "eyes wide, teeth set, face red",
+         "body": "runs into the arm and grips the grey sleeve, straining forward",
+         "eyeline": "the gap over the arm",
          "tone": ""
         },
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "stern",
+         "emotion_to": "immovable",
+         "face": "chin level, eyes hard, lips barely moving",
+         "body": "arm straight across the gap, feet planted",
+         "eyeline": "down at Maud",
+         "tone": "calm, unyielding"
         }
        ]
       },
       {
        "shot": "s2-3-sh4",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "the single knot, then Maud"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "over Sunnifa's shoulder to the cord"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "knots ticking together",
+         "one breath"
+        ],
+        "music": "none",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "stern",
+         "emotion_to": "intent, testing",
+         "face": "eyes narrowed a little, mouth exact",
+         "body": "lifts the cord across her fingers, thumb under the lone knot",
+         "eyeline": "Maud's face",
+         "tone": "slow and precise"
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "pleading",
+         "emotion_to": "simple and certain",
+         "face": "brows open, eyes steady, mouth firm and plain",
+         "body": "stands straight, roll held in her apron",
+         "eyeline": "the knot, then up into Sunnifa's eyes",
+         "tone": "quiet, without hesitation"
         }
        ]
       },
       {
        "shot": "s2-3-sh5",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "Sunnifa, then Maud"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "as the cord sinks"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "pack bells fainter",
+         "snow creak"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "stern",
+         "emotion_to": "gentler",
+         "face": "brow loosening, eyes wet at the rim, mouth still careful",
+         "body": "lets the cord sink to her waist, glances once at the gap",
+         "eyeline": "the floured arms and roll, then Maud",
+         "tone": "low, slow, almost tender"
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "certain she owes only an apology",
+         "emotion_to": "appalled understanding and grief",
+         "face": "colour draining, eyes filling, chin crumpling",
+         "body": "goes very still, then one cracked hand curls over the roll",
+         "eyeline": "Sunnifa, then the gap",
          "tone": ""
         }
        ]
@@ -794,73 +881,79 @@
       {
        "shot": "s2-3-sh6",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "normal",
+        "dof": "deep",
+        "focus": "the two women and the narrowing gap"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "wider to make room for her call"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
-        "silence": false
+        "sfx": [
+         "'Corin!' ringing and dying",
+         "little pack bells thinning to nothing"
+        ],
+        "music": "out",
+        "silence": true
        },
        "performance": [
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "frantic",
+         "emotion_to": "grieved, listening",
+         "face": "eyes screwed and wet, face reddened, then lips open and eyes searching",
+         "body": "leans far over the arm, reaches, shouts with her whole body, then stands holding her breath",
+         "eyeline": "into the gap",
+         "tone": "high and rushed, then a full shout"
         },
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
-         "tone": ""
+         "emotion_from": "gentler",
+         "emotion_to": "sorrowing with her",
+         "face": "brows drawn in pity, eyes lowered",
+         "body": "braces Maud with the barring arm, shakes her head once, then bows her head to listen",
+         "eyeline": "the gap, then the snow at her feet",
+         "tone": "quiet and regretful"
         }
        ]
       },
       {
        "shot": "s2-3-sh7",
        "lens": {
-        "feel": "",
-        "dof": "",
-        "focus": ""
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the Wall and the lone figure"
        },
        "transition_in": {
-        "type": "",
-        "why": ""
+        "type": "cut",
+        "why": "back wide after the listening"
        },
        "sound": {
-        "sfx": [],
-        "music": "",
+        "sfx": [
+         "a long soft sigh of closing snow",
+         "then silence"
+        ],
+        "music": "in",
         "silence": false
        },
        "performance": [
         {
          "who": "c_sunnifa",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "gentler",
+         "emotion_to": "grave respect",
+         "face": "eyes lowered, mouth gentle",
+         "body": "bows deeply, plait swinging forward, turns and passes through",
+         "eyeline": "Maud",
          "tone": ""
         },
         {
          "who": "c_maud",
-         "emotion_from": "",
-         "emotion_to": "",
-         "face": "",
-         "body": "",
-         "eyeline": "",
+         "emotion_from": "grieved",
+         "emotion_to": "resolved to wait",
+         "face": "tear tracks on raw cheeks, mouth quiet, chin slowly lifting",
+         "body": "nods, then stands without moving, the cold roll in both hands",
+         "eyeline": "Sunnifa, then the blank Wall",
          "tone": ""
         }
        ]
@@ -870,202 +963,202 @@
       {
        "keyframe": "s2-1-sh1-kf1",
        "expressions": {
-        "c_maud": ""
+        "c_maud": "Cheeks pink, lips pressed over a hope, eyes lifted past the buyer while her hand gives the loaf blind."
        }
       },
       {
        "keyframe": "s2-1-sh2-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "He leans in with both hands on the board, grey eyes fixed on her, lips just parted.",
+        "c_maud": "Eyebrows up and one corner of her mouth curling, a floured hand stopped in mid-air."
        }
       },
       {
        "keyframe": "s2-1-sh3-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "Bent in his bow, he looks up from under fair hair with anxious hope.",
+        "c_maud": "Hands half raised, brows drawn, mouth still as she sees the loaf."
        }
       },
       {
        "keyframe": "s2-1-sh3-kf2",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Eyes wet and shining, lips parted, a flush, her thumb filling the hollow.",
+        "c_corin": "He holds his breath, shoulders still, watching her face."
        }
       },
       {
        "keyframe": "s2-1-sh4-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Her smile has stopped halfway, a crease between her brows, eyes on the bread.",
+        "c_corin": "He stands tall with hands open over the collar, brows raised, waiting for yes."
        }
       },
       {
        "keyframe": "s2-1-sh5-kf1",
        "expressions": {
-        "c_tibb": "",
-        "c_maud": "",
-        "c_corin": ""
+        "c_tibb": "One eye shut in a wink, grinning through white whiskers, belly over the board.",
+        "c_maud": "Mouth set, eyes lowered, not a turn of her head.",
+        "c_corin": "Brows lifted, head tipped, politely looking at Tibb."
        }
       },
       {
        "keyframe": "s2-1-sh6-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Chin up, eyes bright with unshed tears, mouth tight, thumb pressed to the mark.",
+        "c_corin": "Mouth opening, brows up, his hands stopped in the air."
        }
       },
       {
        "keyframe": "s2-1-sh7-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": "",
-        "c_tibb": ""
+        "c_corin": "Lips closing on a word, grey eyes unhappy and lowering.",
+        "c_maud": "Shoulder and kerchief rigid, chin still raised.",
+        "c_tibb": "Mouth a little open, brows high, lantern sagging."
        }
       },
       {
        "keyframe": "s2-1-sh8-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Face turned aside, mouth trembling and hard, arms thrusting the loaf at him.",
+        "c_corin": "Both hands take the loaf, his stricken eyes on her."
        }
       },
       {
        "keyframe": "s2-1-sh8-kf2",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "Shoulders fallen, lips parted, eyes following the small light away.",
+        "c_maud": "A small figure, head bowed over the lantern, walking fast."
        }
       },
       {
        "keyframe": "s2-2-sh1-kf1",
        "expressions": {
-        "c_maud": ""
+        "c_maud": "Jaw set and brows low, she drives her fists into the dough with her back to the door."
        }
       },
       {
        "keyframe": "s2-2-sh2-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "On the sill, brows raised in the middle, breath smoking, holding the loaf close.",
+        "c_maud": "Back turned, one eyebrow up over her shoulder, arms still deep in dough."
        }
       },
       {
        "keyframe": "s2-2-sh3-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "Flushed and damp-browed under an armful of logs, glancing at her as he passes.",
+        "c_maud": "Tired eyes on the dough, mouth firm, thumb pressing down."
        }
       },
       {
        "keyframe": "s2-2-sh3-kf2",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Eyes half shut, lips loose, shoulders sagging as her cracked hands open to the heat.",
+        "c_corin": "Stopped dead with a log, brows drawn, eyes soft on her hands."
        }
       },
       {
        "keyframe": "s2-2-sh4-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Intent eyes and a small proud lift of the mouth as she draws the peel back.",
+        "c_corin": "Hands clasped, head tilted, lips pursed, utterly solemn."
        }
       },
       {
        "keyframe": "s2-2-sh5-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "Head slightly bowed, quite still to hear her.",
+        "c_maud": "Looking straight up, eyes warm, a small tired smile."
        }
       },
       {
        "keyframe": "s2-2-sh5-kf2",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "Brows raised, mouth open on the question, hands cupped before him.",
+        "c_maud": "Head tilted, lips about to answer."
        }
       },
       {
        "keyframe": "s2-2-sh6-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_corin": ""
+        "c_maud": "Chin up, lips pursed in a failing whistle, eyes dancing.",
+        "c_corin": "Eyes crinkled, shoulders shaking as he holds back a laugh."
        }
       },
       {
        "keyframe": "s2-2-sh7-kf1",
        "expressions": {
-        "c_corin": "",
-        "c_maud": ""
+        "c_corin": "In the doorway, eyes full and grave, mouth held shut, beginning to bow.",
+        "c_maud": "Half risen, smile wavering, eyes asking."
        }
       },
       {
        "keyframe": "s2-3-sh1-kf1",
        "expressions": {
-        "c_maud": ""
+        "c_maud": "Running with mouth open for breath, brows knit, eyes fixed on the gap."
        }
       },
       {
        "keyframe": "s2-3-sh2-kf1",
        "expressions": {
-        "c_sunnifa": "",
-        "c_maud": ""
+        "c_sunnifa": "Upright and unmoving, level eyes, fingers passing along the knots.",
+        "c_maud": "Chest heaving, lips parted, eyes darting past Sunnifa."
        }
       },
       {
        "keyframe": "s2-3-sh3-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_sunnifa": ""
+        "c_maud": "Stopped against the arm, eyes wide, teeth set, straining forward.",
+        "c_sunnifa": "Chin level and eyes hard, her arm a straight bar."
        }
       },
       {
        "keyframe": "s2-3-sh4-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_sunnifa": ""
+        "c_maud": "Red-cheeked and steady, brows open, mouth plain, looking past the knot to her.",
+        "c_sunnifa": "Head still, thumb on the lone knot, eyes waiting."
        }
       },
       {
        "keyframe": "s2-3-sh5-kf1",
        "expressions": {
-        "c_sunnifa": "",
-        "c_maud": ""
+        "c_sunnifa": "Brow loosened, eyes wet at the rim, mouth careful as she speaks.",
+        "c_maud": "Very still, lips parting, eyes on Sunnifa's mouth."
        }
       },
       {
        "keyframe": "s2-3-sh5-kf2",
        "expressions": {
-        "c_maud": "",
-        "c_sunnifa": ""
+        "c_maud": "Cheeks drained, tears standing, chin crumpling, fingers curled over the roll.",
+        "c_sunnifa": "Watching her with lowered brows, plait over one shoulder."
        }
       },
       {
        "keyframe": "s2-3-sh6-kf1",
        "expressions": {
-        "c_maud": "",
-        "c_sunnifa": ""
+        "c_maud": "Neck corded, mouth wide in the shout, eyes screwed and wet.",
+        "c_sunnifa": "Face turned to the gap, brows drawn in pity, arm holding firm."
        }
       },
       {
        "keyframe": "s2-3-sh6-kf2",
        "expressions": {
-        "c_maud": "",
-        "c_sunnifa": ""
+        "c_maud": "Breath held, lips open, eyes searching for a sound.",
+        "c_sunnifa": "Head bowed to listen, eyes lowered."
        }
       },
       {
        "keyframe": "s2-3-sh7-kf1",
        "expressions": {
-        "c_sunnifa": "",
-        "c_maud": ""
+        "c_sunnifa": "Bowing low, eyes lowered, mouth gentle.",
+        "c_maud": "A small nod, lips pressed, eyes brimming."
        }
       },
       {
        "keyframe": "s2-3-sh7-kf2",
        "expressions": {
-        "c_maud": ""
+        "c_maud": "Upright before the blank snow, tear tracks on her cheeks, chin lifting."
        }
       }
      ]
