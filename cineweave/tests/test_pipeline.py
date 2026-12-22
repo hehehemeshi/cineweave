@@ -241,5 +241,24 @@ class ScriptReadTest(unittest.TestCase):
             self.assertFalse(P._sr_state(R, 9)[3])                                  # two rounds done: no more fixes
 
 
+class QualityGate(unittest.TestCase):
+    def test_low_score_stops_the_pictures(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            R = Path(t)
+            (R / "readers").mkdir()
+            (R / "config.json").write_text(json.dumps({"min_score": 7}))
+            self.assertFalse(pipeline.quality_ok(R))
+            (R / "readers" / "prose1.md").write_text("**7/10** as a published tale. Voice 3/5")
+            (R / "readers" / "prose2.md").write_text("## 1. Reader score\n**6.5/10.** no")
+            self.assertFalse(pipeline.quality(None, R, 1)[0])
+            (R / "readers" / "prose2.md").write_text("**7.5 / 10**")
+            self.assertTrue(pipeline.quality(None, R, 1)[0])
+            (R / "readers" / "prose2.md").write_text("no number")
+            self.assertFalse(pipeline.quality_ok(R))
+            (R / "config.json").write_text(json.dumps({"min_score": 0}))
+            self.assertTrue(pipeline.quality_ok(R))
+
+
 if __name__ == "__main__":
     unittest.main()

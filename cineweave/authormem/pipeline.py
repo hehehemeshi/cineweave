@@ -61,7 +61,7 @@ BRIEFS = ROOT / "docs" / "role-briefs"
 EXAMPLE_WORLD = "worlds/weaver-wending"
 DEFAULTS = {"writer": "qwen-beats", "scope": "prose", "chapters": 3, "budget_tokens": 600000, "length": 900,
             "beats_per_unit": 3, "n1": 8, "n2": 16, "keep": 4, "trim": 2.3, "one_picker": True, "max_review_rounds": 2,
-            "lora": "v5-unit", "script_read": True}
+            "lora": "v5-unit", "script_read": True, "min_score": 7}
 BRIEF_OF = {"world": "sa_world", "outline_review": "cd_outline", "script": "sa_script", "script_review": "cd_script",
             "pick1": "pick1_", "pick2": "pick2_", "voiceover": "voiceover", "cine_vd": "cine_vd", "cine_review": "cine_cd", "vd": "vd_ch", "vd_review": "cd_vd", "eval_ab": "eval_ab", "script_read": "script_reader", "script_fix": "sa_script_fix", "script_fix_review": "cd_script_fix", "stitch": "stitch", "readers": "reader", "write": "writer"}
 
@@ -728,6 +728,30 @@ def prep_readers(world_dir, R, v):
             for i in (1, 2)]
 
 
+def reader_scores(R):
+    """{review file: the reader's N/10, None when no score can be read}."""
+    out = {}
+    for f in sorted((R / "readers").glob("prose[0-9].md")):
+        m = re.search(r"(\d+(?:\.\d+)?)\s*/\s*10\b", f.read_text(encoding="utf-8"))
+        out[f.name] = float(m.group(1)) if m else None
+    return out
+
+
+def quality_ok(R):
+    """Every cold reader gave the tale at least `min_score` (0 turns the gate off)."""
+    need, got = cfg(R).get("min_score") or 0, reader_scores(R)
+    return not need or (bool(got) and all(x is not None and x >= need for x in got.values()))
+
+
+def quality(world_dir, R, v):
+    """No pictures, voice or package for a tale that its readers do not find good: stop and ask the user."""
+    got = ", ".join(f"{k} {x if x is not None else 'no score found'}" for k, x in reader_scores(R).items()) or "no reviews"
+    if quality_ok(R):
+        return True, f"readers: {got}"
+    return False, (f"readers: {got}; the gate asks {cfg(R)['min_score']}/10 from each. Do not go on to pictures: tell the user why "
+                   f"the tale is not good yet and what could mend it (script, writer, line edit); only the user may lower min_score")
+
+
 # ---------- eval: blind A/B comparator (skill-creator's comparator), against an earlier tale ----------
 def _eval_merged(R):
     """The comparator's answer, with the A/B key added by code once the blind agent has written it."""
@@ -1230,6 +1254,7 @@ def stages(world_dir, R, v):
         ("assemble", "auto", _fresh(R / "stitch.json", v) and _newer(R / "tale.md", R / "stitch.json")
          and all(_newer(R / "tale.md", f) for f in (R / "prose").glob("*.txt")), after_stitch),
         ("readers", "agent", (rd / "prose1.md").exists() and (rd / "prose2.md").exists(), prep_readers),
+        ("quality", "auto", quality_ok(R), quality),
     ]
     if c.get("compare_with"):
         S += [("eval_ab", "agent", (R / "eval" / "comparator.json").exists() or _eval_merged(R), prep_eval_ab)]
