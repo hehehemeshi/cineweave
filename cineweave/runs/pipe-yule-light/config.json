@@ -1,0 +1,16 @@
+{
+ "writer": "qwen-beats",
+ "scope": "prose",
+ "chapters": 3,
+ "budget_tokens": 600000,
+ "length": 900,
+ "beats_per_unit": 3,
+ "n1": 8,
+ "n2": 16,
+ "keep": 4,
+ "trim": 2.3,
+ "one_picker": true,
+ "max_review_rounds": 2,
+ "lora": "v5-unit",
+ "script_read": true
+}
