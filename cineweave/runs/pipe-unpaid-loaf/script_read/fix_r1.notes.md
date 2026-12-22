@@ -1,0 +1,3 @@
+- Major 1 (s2-1/b15, s2-2/b18, Corin's silence): fixed. In s2-1/b15 he sees that Maud is hurt and that telling her now would beg a price out of her pity, so he says nothing; s2-2/b18 is unchanged and now agrees with it.
+- Major 2 (s2-3/b14-b17, nobody calls Corin back): fixed. In b15 Sunnifa says that he is past calling and that the gap will close before she could bring him back; in b16 Maud calls his name once through the gap and only the bells are heard.
+- Major 3 (s3-1/b18, s3-2/b1-b2, the dark window): fixed. s3-2/b1 now has no light in the bakehouse, and in b2 Tibb, sitting in the dark, lights his candle stump as Maud and Corin come in; s3-1/b18 is unchanged.
