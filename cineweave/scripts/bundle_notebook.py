@@ -4,7 +4,8 @@
 
 A cell is added before the settings cell: it writes the data files to author-memory/<folder>/ on Drive and checks
 each sha256. The GGUF step is left out (about 12 GB on Drive; colab/qwen_writer.ipynb needs only the adapter).
-OUT holds a copy of the data, so do not commit it. Standard library only.
+OUT holds a copy of the data: build it again whenever the data or the notebook changes. colab/train_dunsany_colab.ipynb
+is such a copy, kept in the repo so Colab can open it from GitHub. Standard library only.
 """
 import base64
 import hashlib
