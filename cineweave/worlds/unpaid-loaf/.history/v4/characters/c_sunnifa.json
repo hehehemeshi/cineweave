@@ -1,0 +1,53 @@
+{
+  "id": "c_sunnifa",
+  "name": "Sunnifa",
+  "age_at_start": 37,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_even",
+  "house": "none",
+  "role": "Corin's elder sister, keeper of the tally",
+  "want": "to bring all her people home before dawn, her brother first",
+  "wound": "she brought up her brother and has always feared to count one too few",
+  "voice": {
+    "register": "stern, brief and exact; tender only in what she does",
+    "catchphrase": "It is even",
+    "address": {
+      "c_corin": "brother",
+      "c_maud": "baker",
+      "c_tibb": "sir"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_evenland",
+    "skills": {
+      "k_tally": 1
+    },
+    "knows": {
+      "s_trust": "knows",
+      "s_noprice": "knows"
+    },
+    "relations": {
+      "c_corin": {
+        "type": "sister",
+        "feeling": "stern love"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and upright",
+    "face": "black hair in one long plait",
+    "marks": "",
+    "dress": "a long grey cloak",
+    "habit": "runs the cord through her fingers as she speaks"
+  },
+  "arc": {
+    "start": "what is not even is not safe",
+    "end": "a knot may be left without a fellow"
+  },
+  "standing": {
+    "reputation": "the one who counts them home",
+    "truth": "she would give the whole cord to keep her brother"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "vd-ch2",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s2-1-sh2-kf1",
+      "issue": "The screen sides are reversed. The shot's own continuity note has Maud looking screen right for the whole scene, and sh3 to sh8 have Maud on the left and Corin on the right, but this keyframe puts Corin left and Maud right looking left. The line is crossed on their reunion.",
+      "required_change": "Put c_corin at right, foreground, seen from behind and facing away to Maud, and c_maud at left, midground, facing right at Corin. In the description, let Corin's shoulder fill the right foreground. Keep the lantern light from screen right. In the shot's continuity note write 'Maud screen left looking right, Corin screen right looking left'."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s2-1-sh1-kf1",
+      "issue": "The cottages have lit windows, which are not among the scene's light sources (lanterns on poles, Maud's lantern, Tibb's candle stump).",
+      "required_change": "Change 'stone cottages with lit windows' to 'stone cottages with dark windows'."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s2-2-sh5-kf2",
+      "issue": "The light changes sides within the shot. In kf1 the oven glows from screen left and the lantern fills from the right; in kf2 the sides of the speakers are the same, but the lantern comes from screen left.",
+      "required_change": "Change the light to: oven glow from screen left across his face, and lantern fill from screen right along his jaw."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 2",
+    "notes": "Round 1. Strong and close to approval: all beats are covered in order, all dialogue matches the script, and the loaf, collar and cord can be followed by hand (loaf under the left arm at the bakehouse door, collar hidden in the coat, then over Sunnifa's left arm with the cord in her right hand). The peel appears only in the bakehouse, the gap draws in during s2-3-sh5 and sh6 as in the prose, and the feelings agree with what each person knows. The three requests are one crossed line and two light corrections. Minor remarks, no change required: (a) s2-2 shows the oven screen left and the door screen right, while s3-2 shows the reverse; the storyboard should note the opposite camera side. (b) s2-2-sh7 does not say which arm holds the loaf; the left, as in sh2, is best."
+  }
+}

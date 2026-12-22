@@ -1,0 +1,34 @@
+{
+  "task_id": "vd-ch1",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s1-1-sh1",
+      "issue": "The bread peel is drawn at the market stall: Maud slides loaves from it onto her board and then stands holding it. The script has her set the loaves out (b2); the peel belongs to the oven, and Corin first studies it in s2-2. Its place in her state here is a data leftover, and chapters 2 and 3 do not draw it outside the bakehouse.",
+      "required_change": "Remove i_peel from the shot's entities and from the composition of kf1 and kf2. In the action, kf1 and kf2, have Maud set the loaves out by hand from a basket or board, and in kf2 leave one floury hand on her hip and the other on the stall board. Drop the sound of the peel scraping wood."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s1-1-sh7-kf1",
+      "issue": "The peel leans against the stall.",
+      "required_change": "Delete the sentence 'The peel leans against the stall.'"
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s1-2-sh1",
+      "issue": "The peel is propped by the stall late at night.",
+      "required_change": "Remove i_peel from the entities and from the composition of kf1, and delete 'the bread peel propped beside it' from the description."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s1-2-sh5",
+      "issue": "The peel is propped by the stall in kf1, and then Maud goes home with only her lantern, so the village's one peel is left out in the snow.",
+      "required_change": "Remove i_peel from the entities and from the composition of kf1."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 2",
+    "notes": "Round 1. The only fault is the bread peel at the market stall. Everything else holds: all beats are covered in order, all dialogue matches the script, the candle stays in Sunnifa's right hand and the goose under her left arm until the bargain is struck, the wax runs only after the second knot, the loaf passes to Corin's two hands and goes inside his coat, starlight in s1-2-sh6 is right, and the sun rises only as the gap closes. Faces, eyelines, lens, sound and transitions are given in every shot. Minor remarks, no change required: (a) s1-1-sh1 uses i_loaf for a loaf at dusk, but the loaf Corin receives is baked late that night; it should read as one of many. (b) In s1-3 the Wall is screen left and the village right, while chapters 2 and 3 have them the other way round; each scene is consistent in itself, but the storyboard should note the opposite camera side. (c) s1-3-sh6-kf2 describes Sunnifa looking at the sky 'and back to him'; draw her looking at him."
+  }
+}

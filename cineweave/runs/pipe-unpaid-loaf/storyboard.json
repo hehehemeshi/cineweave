@@ -1,0 +1,26 @@
+{
+ "version": 2,
+ "chapters": {
+  "1": {
+   "panels": 26,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 0,
+   "findings": []
+  },
+  "2": {
+   "panels": 29,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 0,
+   "findings": []
+  },
+  "3": {
+   "panels": 38,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 2,
+   "findings": [
+    "SPEECH_NO_LINE s3-3-sh8: hành động có 'answers' mà shot không có câu thoại nào",
+    "TIME_BACK s3-3-sh8-kf1: ánh sáng lùi giờ: s3-3-sh7-kf2 là morning, khung này là dawn"
+   ]
+  }
+ }
+}

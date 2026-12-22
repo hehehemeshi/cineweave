@@ -1,0 +1,962 @@
+{
+  "keyframes": [
+    {
+      "id": "s1-1-sh1-kf1",
+      "shot": "s1-1-sh1",
+      "composition": [
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.6,
+          "facing": "camera",
+          "doing": "the green waits under its lit lanterns, stone cottages all round"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.16,
+          "facing": "left, down to the board",
+          "doing": "busy and cheerful: eyes bright, lips parted in a half-smile, cheeks pink with cold, setting a loaf down by hand"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "up",
+          "doing": "one loaf among the others, thumb mark in the crust"
+        }
+      ],
+      "light": "Lanterns on poles about the green, warm and steady; the last green light in the west; no other source.",
+      "colour": "lantern gold on trodden snow, bread brown at the stall, deepening blue roofs, a thin green band in the western sky",
+      "mood": "snug, expectant",
+      "description": "A small green ringed by squat stone cottages with snow thick on their roofs; lanterns on poles stand about it and the Yule bell hangs in its wooden frame beside Maud's stall, a plain board under a propped wooden shutter. Maud, small and strong, brown hair under a white kerchief, a brown gown with sleeves pushed up and floury to the elbows, sets a loaf from her basket among the round loaves on the board. Beyond the roofs one chimney alone sends a straight thread of smoke into the clear, frosty air. The snow is trampled, yellow under each lantern, and breath shows white.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh1-kf2",
+      "shot": "s1-1-sh1",
+      "composition": [
+        {
+          "entity": "c_maud",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "right, towards the chimney",
+          "doing": "proud and content: chin lifted, eyes resting on the chimney, a small closed smile, floury hand on her hip"
+        },
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.45,
+          "facing": "camera",
+          "doing": "cottage roofs and the one smoking chimney"
+        }
+      ],
+      "light": "Lantern light from the poles on her face; the last green light behind the roofs.",
+      "colour": "warm gold on flour and cheek, cold blue-green sky",
+      "mood": "quiet pride",
+      "description": "Maud stands upright behind the loaves, one floury hand on her hip and the other on the stall board, flour grey-white on her brown sleeves. She looks past the camera to the one smoking chimney above her bakehouse, small and dark against the last of the green sky. Her breath rises in a short white puff.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh2-kf1",
+      "shot": "s1-1-sh2",
+      "composition": [
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.75,
+          "facing": "right",
+          "doing": "children sit stock-still on the low wall; tall grey figures file up the lane with bells on their packs"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.12,
+          "facing": "left, to the lane",
+          "doing": "unsurprised and friendly: brows up a little, easy smile, pink-nosed, nodding good evening"
+        }
+      ],
+      "light": "Lanterns on poles; the green light in the west behind the walkers. No light comes from the strangers.",
+      "colour": "their grey is a flat, even blue-grey against the gold of the green",
+      "mood": "wonder taken calmly",
+      "description": "From beside the stall we see the low snow-capped wall with a row of bundled children, their boots hanging motionless. Up the lane from the dark field come tall, upright people in grey, two by two, small bells on their packs. Neighbours in shawls lift a hand to them and turn back to one another. Maud, in her brown gown and white kerchief, gives a comfortable nod from the right edge of frame.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh3-kf1",
+      "shot": "s1-1-sh3",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.34,
+          "facing": "right, to Tibb",
+          "doing": "grave and watchful: level dark eyes, mouth straight, pale cheek, holding the candle high"
+        },
+        {
+          "entity": "c_tibb",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.28,
+          "facing": "left, to the candle",
+          "doing": "sly: one eye narrowed, lips pursed under white whiskers, red cheeks shining, head on one side"
+        },
+        {
+          "entity": "i_candle",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "up",
+          "doing": "burns with a small upright flame"
+        },
+        {
+          "entity": "i_cord",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "right",
+          "doing": "hangs knotted from her belt"
+        },
+        {
+          "entity": "c_maud",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "camera",
+          "doing": "curious, watching from behind her board, floury hands resting"
+        }
+      ],
+      "light": "The candle in Sunnifa's right hand, warm on both faces; lanterns on poles behind.",
+      "colour": "candle gold on grey cloak and sheepskin; snow yellow and blue",
+      "mood": "a game beginning",
+      "description": "Sunnifa, tall in a long grey cloak, her black hair in one long plait and a knotted grey cord at her belt, holds a tall white candle in her right hand. Old Tibb, round and short in a thick sheepskin coat, stands before her with his head tipped sideways, his barrow of cheeses behind him. Between them and further back Maud watches over her loaves. Their breath smokes around the flame.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh4-kf1",
+      "shot": "s1-1-sh4",
+      "composition": [
+        {
+          "entity": "c_maud",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.28,
+          "facing": "right, to the candle",
+          "doing": "amused turning to puzzled: brows drawn together, eyes following the flame"
+        },
+        {
+          "entity": "i_candle",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "up",
+          "doing": "burns, exactly as tall as before"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "left",
+          "doing": "patient and grave: eyes half lowered to Tibb, lips still"
+        }
+      ],
+      "light": "The candle flame and lanterns; the first stars, the green light gone.",
+      "colour": "deep blue sky, warm gold round the wick",
+      "mood": "something not right",
+      "description": "Maud's white kerchief and shoulder fill the left foreground. Sharp beyond them is the tall white candle in Sunnifa's right hand, not a finger shorter, with no drip on its side. Sunnifa's grey cloak and black plait are soft at the right. Stars prick a sky that has turned dark blue, and frost has begun to whiten the board.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh4-kf2",
+      "shot": "s1-1-sh4",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "left, to Maud",
+          "doing": "calm and exact: eyes steady and kind enough, mouth firm, cord running through her fingers"
+        },
+        {
+          "entity": "i_candle",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "unmelted"
+        },
+        {
+          "entity": "i_cord",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "down",
+          "doing": "slides through her fingers"
+        },
+        {
+          "entity": "c_maud",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.22,
+          "facing": "right",
+          "doing": "wondering: eyes wide and round, lips parted, cheeks glowing"
+        }
+      ],
+      "light": "Candle light from below her chin; lanterns behind.",
+      "colour": "gold on Sunnifa's grey, star-blue above",
+      "mood": "hushed",
+      "description": "Sunnifa turns her face to Maud and answers, the candle still level in her right hand and the knotted cord drawn through her other fingers. Maud has leaned forward with both floury hands on the board, mouth a little open. Their white breaths meet above the flame without stirring it.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh5-kf1",
+      "shot": "s1-1-sh5",
+      "composition": [
+        {
+          "entity": "c_tibb",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "left, to Sunnifa",
+          "doing": "eager: eyebrows high, grinning, red-faced from shoving, mittened hand held out"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.34,
+          "facing": "right",
+          "doing": "stern: chin level, eyes unblinking, mouth set, goose under left arm, candle held back in right hand"
+        },
+        {
+          "entity": "i_candle",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "up",
+          "doing": "kept out of his reach"
+        },
+        {
+          "entity": "i_cord",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "down",
+          "doing": "hangs at her belt with its pairs of knots"
+        },
+        {
+          "entity": "c_maud",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "camera",
+          "doing": "enjoying it: corners of the mouth tugged up, eyes dancing"
+        }
+      ],
+      "light": "The candle and the lanterns on poles.",
+      "colour": "cheese yellow, goose grey, gold snow, blue dark beyond",
+      "mood": "a held breath in the middle of a joke",
+      "description": "Three round cheeses stand on their edges in the snow at Sunnifa's feet, a furrow behind each. A grey goose sticks its neck out crossly from under her left arm while she holds the candle away in her right. Tibb, puffing in his sheepskin coat, stretches out his hand and waits. Maud watches between them.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh6-kf1",
+      "shot": "s1-1-sh6",
+      "composition": [
+        {
+          "entity": "i_candle",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.3,
+          "facing": "up",
+          "doing": "a drop of wax runs down its side"
+        },
+        {
+          "entity": "c_tibb",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "left",
+          "doing": "surprised and pleased: brows lifted, small round mouth, eyes on his thumb"
+        },
+        {
+          "entity": "i_cord",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.28,
+          "facing": "up",
+          "doing": "two knots side by side"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "top_left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "down",
+          "doing": "satisfied: eyes lowered to the knot, the line of her mouth softened"
+        }
+      ],
+      "light": "The candle flame itself and lantern spill.",
+      "colour": "warm white wax, grey cord, red thumb",
+      "mood": "a thing settled",
+      "description": "Close on two hands: Tibb's stubby thumb round the white candle, with one fresh drop sliding over the nail, and Sunnifa's long fingers drawing the second knot tight against the first on the grey cord. The goose's feathers and the edge of her grey cloak blur behind. The flame leans a little in the frosty air.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh7-kf1",
+      "shot": "s1-1-sh7",
+      "composition": [
+        {
+          "entity": "c_tibb",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "right, head turned back",
+          "doing": "triumphant: one eye screwed in a wink, whiskers spread by a huge grin, cheeks crimson"
+        },
+        {
+          "entity": "i_candle",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "up",
+          "doing": "burning down now, wax on its side"
+        },
+        {
+          "entity": "c_maud",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "right, then to her customer",
+          "doing": "merry and curious: laughing open-mouthed, eyes creased, glancing at the dripping wax"
+        },
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.45,
+          "facing": "camera",
+          "doing": "barrow left by the low wall, neighbours turning, lanterns over snow"
+        }
+      ],
+      "light": "Lanterns on poles; the candle cupped in Tibb's hand; stars above.",
+      "colour": "lantern gold, star-blue, long blue shadows",
+      "mood": "jolly, with one small question left",
+      "description": "Tibb trots off across the snow in his sheepskin coat, one hand curled round the candle, its wax now dribbling. His barrow stays by the wall of the green. Behind her board Maud laughs, kerchief bobbing, sleeves white with flour, and already reaches for a loaf for a waiting neighbour.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh1-kf1",
+      "shot": "s1-2-sh1",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "right, to the loaf",
+          "doing": "wondering: grey eyes wide and still, lips slightly parted, pale cheeks nipped by frost"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "left",
+          "doing": "tired and merry: heavy lids, a yawn turning into a smile, chin on her fist"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "up",
+          "doing": "steaming on the board"
+        },
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.5,
+          "facing": "camera",
+          "doing": "thinning market, lanterns burning low, shutter propped open"
+        }
+      ],
+      "light": "Maud's lantern on the stall and a few low lanterns on poles; many stars, no other source.",
+      "colour": "small gold island in deep blue-black; bread brown, breath white",
+      "mood": "late, hushed",
+      "description": "The green is nearly empty: trampled snow, dim lanterns on their poles, the dark frame of the Yule bell. On the stall board lie a lantern and one round brown loaf sending up steam. Maud in her brown gown and white kerchief leans on her elbows, floury to the elbow. Before her stands Corin, tall and slight, fair-haired, in a plain grey coat with an empty pack hanging flat.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh2-kf1",
+      "shot": "s1-2-sh2",
+      "composition": [
+        {
+          "entity": "i_loaf",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "up",
+          "doing": "steam curls upward"
+        },
+        {
+          "entity": "c_corin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "right, to her sleeve",
+          "doing": "earnest and grave: brows slightly raised, eyes fixed, mouth careful"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.22,
+          "facing": "left",
+          "doing": "puzzled: head tilted, one eyebrow up"
+        }
+      ],
+      "light": "Maud's lantern from below on his face.",
+      "colour": "warm gold on fair hair, blue night behind",
+      "mood": "delicate",
+      "description": "Through a veil of steam we see Corin's thin face, grey eyes and fair hair, the collar of his grey coat turned up. His gaze is not on the bread but on the white flour that dusts Maud's brown sleeve in the near right of frame. Stars are sharp above him.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh3-kf1",
+      "shot": "s1-2-sh3",
+      "composition": [
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "left, to him",
+          "doing": "merry then tender: eyes crinkled, mouth still smiling, brows softening as she searches his face"
+        },
+        {
+          "entity": "c_corin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.38,
+          "facing": "right, eyes down",
+          "doing": "ashamed and courteous: lashes lowered, lips pressed, a faint flush"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "up",
+          "doing": "warm between them"
+        }
+      ],
+      "light": "Maud's lantern on the board between them.",
+      "colour": "gold faces, blue snow, grey coat",
+      "mood": "kind",
+      "description": "Maud leans over the board on floury forearms, her face close to the lantern and to Corin's. He stands with his empty hands held a little apart, his flat pack showing behind his shoulder. Under a barrow at the edge a dog blinks. Both breathe white clouds into the frost.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh4-kf1",
+      "shot": "s1-2-sh4",
+      "composition": [
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.35,
+          "facing": "up",
+          "doing": "the thumb mark plain in the crust, steam rising"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "left",
+          "doing": "warm: eyes soft and tired, small easy smile, cracked fingers closing his"
+        },
+        {
+          "entity": "c_corin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "right",
+          "doing": "startled: eyes lifted and wide, mouth open on the question, ears red with cold"
+        }
+      ],
+      "light": "Maud's lantern, close and low.",
+      "colour": "bread brown and lantern gold filling the frame, blue at the edges",
+      "mood": "wonder",
+      "description": "Big in frame, a round brown loaf with the print of a thumb in its crust rests in Corin's long pale hands. Maud's small floury, cracked hands are wrapped over his, folding the fingers round. His grey cuffs and her brown ones meet. Steam rises between their faces at the top of the picture.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh5-kf1",
+      "shot": "s1-2-sh5",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "right",
+          "doing": "troubled: brows knotted, eyes pleading, mouth unsteady, loaf held out at arm's length"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "left",
+          "doing": "merry and firm: chin up, eyes dancing, hands behind her back"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.07,
+          "facing": "up",
+          "doing": "offered across the board"
+        }
+      ],
+      "light": "Maud's lantern on the stall; low lanterns behind.",
+      "colour": "gold still warm between them",
+      "mood": "comedy with an ache",
+      "description": "Across the board Corin stretches out the loaf in both hands. Maud stands opposite with her hands tucked behind her brown gown, kerchief askew, laughing. The propped shutter hangs above them, about to fall. Frost glitters on its edge.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh5-kf2",
+      "shot": "s1-2-sh5",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "right, at the shut wood",
+          "doing": "lost: eyes following the light, lips parted, loaf drawn to his chest"
+        },
+        {
+          "entity": "c_maud",
+          "region": "right",
+          "depth": "background",
+          "share": 0.12,
+          "facing": "away, to her door",
+          "doing": "contented and weary: face in profile, humming, lantern swinging"
+        },
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.6,
+          "facing": "camera",
+          "doing": "shutter down, gold patch moving off across the snow"
+        }
+      ],
+      "light": "The lantern in Maud's hand moving away; low lanterns on poles.",
+      "colour": "the gold slides off to the right, blue closes in from the left",
+      "mood": "the warmth leaving",
+      "description": "The wooden shutter is shut, a blank board where the stall was open. Maud walks away across the snow toward her own door, the lantern swinging a circle of gold round her boots and hem. Corin stays where he was, the loaf against his grey coat, as the shadow covers him.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh6-kf1",
+      "shot": "s1-2-sh6",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "camera, head bowed",
+          "doing": "troubled and tender: eyes on the crust, brows drawn, mouth soft, face pale in starlight"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "up",
+          "doing": "faint steam, held in both hands"
+        },
+        {
+          "entity": "sp_green",
+          "region": "full",
+          "depth": "background",
+          "share": 0.8,
+          "facing": "camera",
+          "doing": "shut stall, dark poles, bell frame, many stars"
+        }
+      ],
+      "light": "Starlight only as the last lantern dies; no lamp remains near him.",
+      "colour": "deep blue and black snow; only the loaf keeps a brown warmth and a pale curl of steam",
+      "mood": "alone",
+      "description": "From above, the dark green: the shuttered stall, the black frame of the Yule bell, lantern poles with dead wicks, a sky crowded with stars. In the middle one slight figure in a grey coat stands in the trodden snow, head bent over the loaf. His thumb rests in the hollow that Maud's thumb made. Thin steam goes up past his face.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh1-kf1",
+      "shot": "s1-3-sh1",
+      "composition": [
+        {
+          "entity": "sp_lastfield",
+          "region": "full",
+          "depth": "background",
+          "share": 0.75,
+          "facing": "camera",
+          "doing": "the Wall higher than a house, the gap as wide as a barn door, the file of grey walkers"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.08,
+          "facing": "left, to the loaf",
+          "doing": "anxious: eyes fixed down, mouth held, stepping on the balls of his feet"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "background",
+          "share": 0.05,
+          "facing": "right",
+          "doing": "watchful, upright beside the gap"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "up",
+          "doing": "carried level in both hands"
+        }
+      ],
+      "light": "Grey light before sunrise; a dim even light standing in the gap.",
+      "colour": "blue snow, grey field, flat blue-grey twilight in the gap; no gold anywhere but the brown of the loaf",
+      "mood": "still, cold",
+      "description": "A bare sloping field with a black thorn hedge runs down to the Wall, a blue drift higher than a house. In it is an opening as wide as a barn door, filled with a soft shadowless twilight, and tall grey people with belled packs walk into it in pairs. Corin, fair-haired in his grey coat, picks his way down from the right with the loaf held out before him. The air is utterly still and his breath hangs.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh2-kf1",
+      "shot": "s1-3-sh2",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "right, to the loaf",
+          "doing": "watchful turning to alarm: eyes narrowing, brow creased, mouth tight"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "left",
+          "doing": "troubled: grey eyes searching hers, brows raised, red-rimmed from the night"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "held up between them"
+        },
+        {
+          "entity": "i_cord",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "down",
+          "doing": "held still in both her hands"
+        }
+      ],
+      "light": "Grey pre-dawn from above, the dim even light from the gap behind her.",
+      "colour": "blue-grey on grey cloth; the loaf the one warm thing",
+      "mood": "a question with weight in it",
+      "description": "Sunnifa, tall in her long grey cloak, black plait over one shoulder, stands at the lip of the gap with the knotted cord in her hands. Facing her, Corin holds up the steaming loaf in both hands. Behind them blurred grey figures go on into the twilight. Her eyes are on the bread, not yet on him.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh3-kf1",
+      "shot": "s1-3-sh3",
+      "composition": [
+        {
+          "entity": "i_cord",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.55,
+          "facing": "down",
+          "doing": "pairs of knots, then one alone at the end"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "top",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "down",
+          "doing": "afraid: fingers stiff and slightly trembling over the lone knot"
+        }
+      ],
+      "light": "Flat grey dawn light and the gap's even glow.",
+      "colour": "grey on blue, pale skin",
+      "mood": "something uneven",
+      "description": "The long grey cord crosses the frame, knotted in neat pairs until the very end, where one new knot sits by itself. Sunnifa's long fingers hover beside it, ready for a second that does not come. Snow and the hem of the grey cloak are soft below.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh4-kf1",
+      "shot": "s1-3-sh4",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "right",
+          "doing": "stern to fearful for him: eyes unwavering and bright, jaw firm, lips pale"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "left",
+          "doing": "uneasy: eyes dropped to the bread, throat working, brows knit"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "held farther from his chest"
+        }
+      ],
+      "light": "Grey dawn and the dim light of the gap on the left side of each face.",
+      "colour": "cold blue-grey, a small brown warmth at the bottom",
+      "mood": "solemn",
+      "description": "Two faces close across a narrow space, hers a little stern and very still, his turned down toward the loaf he now holds away from himself. The black plait lies on her grey cloak; frost has whitened the threads of his grey collar. Steam still lifts from the crust though everything round it is frozen.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh5-kf1",
+      "shot": "s1-3-sh5",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.28,
+          "facing": "left, watching the gap",
+          "doing": "grave: profile lifted, eyes following the walkers, mouth closed"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "left",
+          "doing": "troubled: waiting, shoulders drawn up against the cold, loaf held away"
+        },
+        {
+          "entity": "sp_lastfield",
+          "region": "full",
+          "depth": "background",
+          "share": 0.45,
+          "facing": "camera",
+          "doing": "two last grey walkers with belled packs stepping into the gap"
+        }
+      ],
+      "light": "Grey dawn; dim even light through the gap.",
+      "colour": "blue Wall, grey sky paling",
+      "mood": "the field emptying",
+      "description": "Two tall figures with small bells on their packs step side by side into the twilight of the gap. Sunnifa watches them with the cord in her hands, her cloak hanging straight in the windless air. Corin stands a pace off in his grey coat with the loaf before him.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh5-kf2",
+      "shot": "s1-3-sh5",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.38,
+          "facing": "right, to him",
+          "doing": "sorrowful and afraid: eyes wet, brows drawn up at the middle, voice-soft mouth"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.34,
+          "facing": "left",
+          "doing": "stricken: eyes wide, lips parted, colour gone from his cheeks"
+        },
+        {
+          "entity": "i_cord",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "down",
+          "doing": "slides slowly through her fingers"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "up",
+          "doing": "steam rising"
+        }
+      ],
+      "light": "Grey dawn, the gap's even light.",
+      "colour": "blue and grey, one warm brown",
+      "mood": "dread made gentle",
+      "description": "Now alone by the Wall, Sunnifa leans a little toward him and speaks, the cord moving through her fingers. Corin's face has gone still and pale above the loaf. Behind them the gap stands open and empty, its soft light on the blue snow. Their breath mingles.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh6-kf1",
+      "shot": "s1-3-sh6",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "left, to the gap",
+          "doing": "glad: head lifted, eyes shining, an open boyish smile, colour back in his cheeks"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "background",
+          "share": 0.22,
+          "facing": "right, to him",
+          "doing": "afraid for him: eyes on his face, brows pinched"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "in his hands"
+        }
+      ],
+      "light": "The dim even light from the gap full on his face; grey dawn behind.",
+      "colour": "soft blue-grey, faint brown",
+      "mood": "sudden sweetness",
+      "description": "Corin's face fills the middle of the frame, turned toward the gap, smiling with his whole mouth, fair hair pale in the even light. Behind, out of focus, Sunnifa's eyes are fixed on him. The loaf steams at the bottom edge.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh6-kf2",
+      "shot": "s1-3-sh6",
+      "composition": [
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.38,
+          "facing": "right",
+          "doing": "frightened and tender: mouth trembling, eyes pleading, fingers clenched in his sleeve"
+        },
+        {
+          "entity": "c_corin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.38,
+          "facing": "left",
+          "doing": "strangely glad yet burdened: the smile lingering, eyes dropping to her hand"
+        },
+        {
+          "entity": "i_loaf",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "between them"
+        }
+      ],
+      "light": "Grey dawn, a shade paler; gap light.",
+      "colour": "blue-grey with a paling sky",
+      "mood": "hurry",
+      "description": "Sunnifa's long fingers grip the left sleeve of Corin's grey coat. She has stepped close, her plait swung forward, her face turned up to the paling sky and back to him. He looks down at her hand, still half smiling.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh7-kf1",
+      "shot": "s1-3-sh7",
+      "composition": [
+        {
+          "entity": "c_corin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "left",
+          "doing": "burdened and glad: eyes lowered, small private smile as he fastens the last button"
+        },
+        {
+          "entity": "c_sunnifa",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "left",
+          "doing": "anxious: looking ahead, mouth set, hand on his sleeve"
+        },
+        {
+          "entity": "sp_lastfield",
+          "region": "full",
+          "depth": "background",
+          "share": 0.7,
+          "facing": "camera",
+          "doing": "the open gap in the blue Wall"
+        }
+      ],
+      "light": "Grey before sunrise; the dim even light through the gap.",
+      "colour": "blue snow, flat twilight, a paling sky",
+      "mood": "leaving",
+      "description": "Seen from the field, two tall grey figures stand at the mouth of the gap. Corin's grey coat bulges over the loaf where he fastens it shut; Sunnifa's cloak and plait are beside him, the cord at her belt. The even twilight waits beyond.",
+      "state": {}
+    },
+    {
+      "id": "s1-3-sh7-kf2",
+      "shot": "s1-3-sh7",
+      "composition": [
+        {
+          "entity": "sp_lastfield",
+          "region": "full",
+          "depth": "background",
+          "share": 0.95,
+          "facing": "camera",
+          "doing": "the Wall whole and unbroken, the field empty, two tracks of footprints ending at the snow"
+        }
+      ],
+      "light": "The sun rising on the empty field as the gap closes; the dim light is gone.",
+      "colour": "the first rose-gold on blue snow",
+      "mood": "complete, and unfinished",
+      "description": "There is no gap. The great drift stands higher than a house across the frame, touched along its top with the first rose-gold of the sunrise. Two lines of footprints run across the bare field and stop at its foot. Nothing moves.",
+      "state": {}
+    }
+  ]
+}

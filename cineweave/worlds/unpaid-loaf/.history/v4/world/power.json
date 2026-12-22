@@ -1,0 +1,53 @@
+{
+  "power": {
+    "sources": [
+      "craft of hands"
+    ],
+    "ranking": "No one on either side works magic. The one wonder is the law of the Evenland, which works of itself, like frost.",
+    "rites": [],
+    "skills": [
+      {
+        "id": "k_baking",
+        "name": "the baking of bread",
+        "kind": "craft",
+        "owner_faction": "f_marlhope",
+        "acquired_by": "learned at the trough from the baker before her",
+        "counters": [],
+        "does": "makes bread for a whole village at one oven",
+        "cost": "cracked hands and short nights",
+        "source": "flour, water, a hot oven and practice",
+        "duration": "one night for one baking",
+        "limits": [
+          "there is no bread without a hot oven"
+        ],
+        "weakness": [
+          "Marlhope has only the one oven, and clay cracks in a great frost"
+        ],
+        "transmission": {
+          "by": "master"
+        }
+      },
+      {
+        "id": "k_tally",
+        "name": "the keeping of the tally",
+        "kind": "craft",
+        "owner_faction": "f_even",
+        "acquired_by": "handed down from one keeper of the cord to the next",
+        "counters": [],
+        "does": "ties a knot in a cord for each thing that passes from hand to hand, and a second knot beside it for what matches it",
+        "cost": "the keeper goes home last",
+        "source": "a long cord and an exact mind",
+        "duration": "from dusk to dawn of the Longest Night",
+        "limits": [
+          "two things are counted even only when both who gave them stand there and say so"
+        ],
+        "weakness": [
+          "the keeper can count a thing but cannot change what it was given for"
+        ],
+        "transmission": {
+          "by": "master"
+        }
+      }
+    ]
+  }
+}

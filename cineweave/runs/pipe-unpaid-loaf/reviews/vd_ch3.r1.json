@@ -1,0 +1,40 @@
+{
+  "task_id": "vd-ch3",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s3-2-sh1-kf2",
+      "issue": "Maud shakes snow from her shawl and Corin has snow on his shoulders, but the sky of s3-1 and s3-2 is clear and no snow falls that night.",
+      "required_change": "Change to: Maud knocks the frost from her shawl, and Corin has white frost on the shoulders of his grey coat."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s3-2-sh2-kf1",
+      "issue": "The wood-shelf with the loaf is at the far left of the room, away from the oven at the right. In the script (s2-2/b5) and in s2-2-sh3 the shelf is beside the oven, so the set does not match between chapters.",
+      "required_change": "Put the shelf on the oven's wall, high up beside the oven and to its left, clear of the mouth. Move i_loaf from top_left to top, background, and change 'High on the empty wood-shelf behind him' to 'High on the empty wood-shelf beside the oven'."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s3-2-sh7-kf1",
+      "issue": "It has the same misplaced shelf: Corin takes the loaf down 'across the room' from Maud at the oven.",
+      "required_change": "Put c_corin at centre, midground, reaching up to the shelf beside the oven, with i_loaf at top, background. Change 'Across the room Corin takes the loaf down' to 'Beside the oven Corin takes the loaf down from the wood-shelf'."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s3-3-sh6-kf2",
+      "issue": "'A shiver from the cold he now feels' suggests that Corin did not feel cold before. That is a new rule, and it contradicts s1-2, where his fingers are cold and his ears are red with cold.",
+      "required_change": "Remove the shiver: c_corin 'looks only at her, soft and content, holding his cold half'."
+    },
+    {
+      "target_role": "visual_designer",
+      "artifact_id": "s3-3-sh8-kf2",
+      "issue": "Maud's shawl has slipped back, but she wears no shawl in s3-3: sh1 dresses her in brown gown, apron and kerchief, and she left the bakehouse in the same clothes.",
+      "required_change": "Change 'with her shawl slipped back from the kerchief' to 'in her brown gown, apron and white kerchief'."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 2",
+    "notes": "Round 1. The chapter is well staged and the watched points hold: the coal is clean and red through s3-3-sh7 and has ash only in sh9, after the gap has closed; the lid stays by the oven and the pot is open in s3-3; the loaf is under Corin's left arm, then on the shelf, then inside his coat; the bakehouse window is dark until the coal burns; first light touches the Wall only after the closing. All beats are covered in order and all dialogue matches the script. The five requests are small text corrections to weather, set, costume and one invented detail. Minor remarks, no change required: (a) the two halves of the loaf are not mentioned after s3-3-sh7; they may be eaten or tucked away before sh8. (b) In s3-3-sh6 Corin gives the half 'with both of his' hands while he keeps his own half; draw one hand giving. (c) The camera side of the bakehouse is opposite to that in s2-2."
+  }
+}

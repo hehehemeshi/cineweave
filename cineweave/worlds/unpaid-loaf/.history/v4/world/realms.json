@@ -1,0 +1,89 @@
+{
+  "realms": [
+    {
+      "id": "rl_marlhope",
+      "name": "Marlhope and the fields we know",
+      "home": true,
+      "regions": [
+        "r_upland"
+      ],
+      "law": "Things are used up: bread goes stale, candles burn down, fires want wood. A person may give a thing away and there is an end of it.",
+      "marvels_at": "candles that burn and grow no shorter, and a people so courteous and so exact who have no word for a gift",
+      "time": "A year is a year on both sides of the Wall; here the nights grow long and short, and one of them is the Longest Night.",
+      "manner": "plain upland folk of sheep, cheese and barley, who say 'the end of the last field' and go on to speak of sheep"
+    },
+    {
+      "id": "rl_even",
+      "name": "the Evenland",
+      "regions": [
+        "r_even"
+      ],
+      "law": "Everything that passes from hand to hand must be matched. Nothing is spent until it is paid for: an unpaid loaf does not go stale or cold, an unpaid candle does not burn down. One of its people may carry an unmatched thing home and hold it in trust, whole and unused, but must bring it back with an offer on the next Longest Night. If he uses it unmatched, or gives a thing and will name no price, the Wall does not open to him again. It is no punishment; he is simply no longer even. A thing used unmatched leaves the law when it is used, and a thing given without a price leaves it at dawn, when the Wall shuts to its giver; from then on it is spent like any other.",
+      "marvels_at": "flour on a sleeve, a bell with no second bell to answer it, and bread put into a stranger's hands for nothing",
+      "time": "A year is a year there too, and its people grow old as we do; but every day there has a night of its own length, so that they have no longest night.",
+      "manner": "courteous, exact and a little sad; they go two by two, and say 'It is even' where we say farewell"
+    }
+  ],
+  "crossings": [
+    {
+      "id": "x_gap",
+      "name": "the gap in the Wall",
+      "a": "rl_marlhope",
+      "b": "rl_even",
+      "open": {
+        "from_day": 300,
+        "to_day": 301
+      },
+      "days": 0,
+      "note": "Open only from dusk to dawn of the Longest Night. It opens and closes with a sound like a long breath let go. The keeper of the tally stands at it and counts her people home; nothing goes in that is not on her cord, and folk of Marlhope cannot be counted."
+    }
+  ],
+  "wishes": [
+    {
+      "id": "wi_fire",
+      "who": "f_marlhope",
+      "text": "a fire that will bake bread for the village before Yule morning",
+      "why": "the one oven is cracked, the dry wood is burnt and the road is shut by snow",
+      "unseen": "nobody but Maud asks what the fire costs the one who brings it"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m_thumb",
+      "text": "the mark of Maud's thumb in the crust of the loaf",
+      "scenes": [
+        "s1-2",
+        "s2-1",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_bird",
+      "text": "the two notes of the brown bird in the thorn, and the two that answer",
+      "scenes": [
+        "s1-3",
+        "s2-2",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_knot",
+      "text": "the knot on Sunnifa's cord that has no fellow",
+      "scenes": [
+        "s1-3",
+        "s2-3",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_breath",
+      "text": "the sound of the gap, like a long breath let go",
+      "scenes": [
+        "s1-3",
+        "s2-3",
+        "s3-1",
+        "s3-3"
+      ]
+    }
+  ]
+}

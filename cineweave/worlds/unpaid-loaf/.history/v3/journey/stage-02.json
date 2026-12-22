@@ -1,0 +1,910 @@
+{
+  "n": 2,
+  "place": "p_marlhope",
+  "trial": "To pay someone who will not be paid",
+  "gained": "a word he does not yet understand, and a friend",
+  "lost": "the hope of an easy bargain",
+  "realised": "she had wanted nothing",
+  "stakes": "Corin must carry the loaf another year, or lose the way home",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_marlhope",
+      "spot": "sp_green",
+      "present": [
+        "c_maud",
+        "c_corin",
+        "c_tibb"
+      ],
+      "pov": "c_maud",
+      "thread": "th_loaf",
+      "mood": {
+        "c_maud": {
+          "in": "hopeful, and hiding it",
+          "out": "hurt and angry"
+        },
+        "c_corin": {
+          "in": "eager",
+          "out": "dismayed"
+        },
+        "c_tibb": {
+          "in": "pleased with himself",
+          "out": "baffled"
+        }
+      },
+      "summary": "A year later Corin brings back the same loaf, still fresh, and a silver collar to pay for it. Maud sees that he has not eaten her bread, believes that he was too proud to, and refuses the silver.",
+      "theme_note": "the same loaf says one thing to her and another to him",
+      "time": "evening",
+      "light": {
+        "sources": [
+          {
+            "what": "lanterns on poles about the green",
+            "lit": true,
+            "placed_at": "sp_green"
+          },
+          {
+            "what": "Maud's lantern on the stall",
+            "lit": true,
+            "placed_at": "sp_green"
+          },
+          {
+            "what": "the stump of the candle in Tibb's lantern",
+            "lit": true,
+            "held_by": "c_tibb"
+          }
+        ],
+        "sky": "snow",
+        "moon": "hidden",
+        "note": "early in the night; a thin snow falls through the lantern light"
+      },
+      "value": {
+        "name": "trust between Maud and Corin",
+        "in": "+",
+        "out": "-"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "A year has gone by, with its lambs and its barley, and it is the evening of the next Longest Night. A thin snow falls on the market green, and Maud at her stall looks up at every grey coat that passes, until one of them is on the young man who had her last loaf: Corin, whose name she has never heard.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_collar",
+              "to": "c_corin"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "He sets a loaf on her board with both hands. She takes it up, and finds the mark of her own thumb in the crust: it is the loaf she gave him a year ago, whole, and still warm.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_loaf",
+              "to": "c_maud"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_thumb"
+            },
+            {
+              "type": "spill",
+              "id": "sl_loaf",
+              "item": "i_loaf",
+              "text": "the unpaid loaf is still fresh and warm, long after it was baked"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Beside it he lays a collar of thin silver leaves, and says that this is his offer for the loaf, if she will call it even.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Old Tibb, with the stump of last year's candle in his lantern, leans over and tells her to hold out for two collars.",
+          "changes": []
+        },
+        {
+          "id": "e5",
+          "text": "But Maud looks only at the loaf. She believes that he was too proud to eat what he had not bought, and that he scorned her bread; and she tells him that bread is for eating, and that she does not want his silver.",
+          "key": true,
+          "changes": [
+            {
+              "type": "false_belief",
+              "who": "c_maud",
+              "id": "fb_scorn",
+              "about": "s_trust",
+              "holds": "Corin left the loaf uneaten because he scorned her bread",
+              "how": "inferred"
+            },
+            {
+              "type": "relation",
+              "from": "c_maud",
+              "to": "c_corin",
+              "set": {
+                "type": "the stranger who came back",
+                "feeling": "hurt, because she had looked for him"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "He says that he may not eat it until it is matched, and does not say why. She puts the loaf back into his hands and the collar on top of it, takes her lantern, and goes off across the snow to her bakehouse, for there is the Yule bread still to bake.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_loaf",
+              "to": "c_corin"
+            }
+          ]
+        }
+      ],
+      "days_before": 359,
+      "extras": [
+        {
+          "label": "people of the Evenland and folk of Marlhope at the market",
+          "count": 50,
+          "fate": "go on trading"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "A year has gone by in Marlhope, with its lambs and its barley. It is evening on the next Longest Night, and a thin snow falls through the lantern light on the market green, where the people in grey are trading again.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Maud stands behind the board of her stall in her brown gown and white kerchief, with her lantern at her elbow. She sells her loaves without looking at them, for she is looking at every grey coat that passes.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "One grey coat stops before the stall, with snow on its shoulders. Maud sees the fair hair and the grey eyes of the young man who had her last loaf a year ago. He is Corin; but Maud has never heard his name.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "text": "So it is you. I thought that you had forgotten the way.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Corin bows to Maud. Then he takes a round brown loaf out of his coat, and sets it down with both hands on the board between them, as carefully as if it were glass.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud takes up the loaf, and it is warm. She turns it to the lantern, and there in the crust is the mark of a thumb, and she lays her own thumb in the mark, and it fits. It is the loaf she gave him a year ago, and no one has broken it.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Beside Maud's lantern Corin lays down a collar of thin silver leaves, so fine that the leaves stir when the snow touches them.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "This is my offer for the loaf. A smith of ours made it. Will you call it even?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b9",
+          "kind": "action",
+          "text": "Old Tibb, red-cheeked in his sheepskin coat, leans over the end of the stall. In his lantern burns the short stump of last year's candle, and he holds it close to the silver collar.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "Ask him for two, my girl. They always have another at home.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_tibb"
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Maud does not look at Tibb, and she does not look at the silver collar. She remembers Tibb's candle, and knows why the loaf is warm still, but not why no one has eaten it. She stands with the whole loaf in her hands, and believes that this young man was too proud to eat what he had not bought.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "You did not eat it. You have kept it a whole year, and never so much as broken the crust.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "Bread is for eating. I do not want your silver for a loaf that was not good enough to taste.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "text": "I may not eat it until it is matched.",
+          "events": [
+            "e6"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Corin opens his mouth to tell Maud the reason. But he sees in the lantern light that she is hurt, and that to tell her now would be to beg a price out of her pity; so Corin shuts his mouth, and says nothing. Tibb looks from one of them to the other, and for once he has no advice to give.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Maud puts the loaf back into Corin's two hands, and lays the silver collar on top of the loaf.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "text": "Good night to you. I have the Yule bread still to bake.",
+          "events": [
+            "e6"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Maud lets down the shutter of her stall, and takes her lantern, and goes away quickly over the snow towards her bakehouse. Corin stands before the shut stall with the loaf and the collar in his hands, and the snow falls on them.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-2",
+      "place": "p_marlhope",
+      "spot": "sp_bakehouse",
+      "present": [
+        "c_maud",
+        "c_corin"
+      ],
+      "pov": "c_corin",
+      "thread": "th_loaf",
+      "mood": {
+        "c_corin": {
+          "in": "dismayed",
+          "out": "understanding, and without a word for it"
+        },
+        "c_maud": {
+          "in": "angry",
+          "out": "merry and fond"
+        }
+      },
+      "summary": "Corin follows Maud to the bakehouse and is set to carry wood. He sees her work and her cold hands, learns the words 'thank you', tells her of the bird at his door, and understands that she had wanted nothing for the loaf.",
+      "theme_note": "work done side by side says what neither can",
+      "time": "midnight",
+      "light": {
+        "sources": [
+          {
+            "what": "the fire in the oven's mouth",
+            "lit": true,
+            "placed_at": "sp_bakehouse"
+          },
+          {
+            "what": "a lantern on the table",
+            "lit": true,
+            "placed_at": "sp_bakehouse"
+          }
+        ],
+        "sky": "snow",
+        "moon": "hidden",
+        "note": "deep in the night; the low room is dark and red from the oven, with snow at the small window, which turns grey at the end"
+      },
+      "value": {
+        "name": "understanding between Maud and Corin",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "At midnight Corin comes to the open door of the bakehouse with the loaf under his arm and the silver collar put away in his coat, to say that he meant no scorn. Maud, with her arms in the dough, tells him that if he will stand there and let in the cold he may as well carry wood.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "So he carries wood from the yard to the great clay oven, and sees what her work is: all the bread of a village upon one pair of hands. Between one baking and the next she holds them to the mouth of the oven, and they are cracked with cold.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_hands",
+              "text": "Maud's hands are cracked with cold, and she warms them at the oven's mouth"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "They speak very seriously of the peel, the long wooden shovel for the loaves: how it should be held, and how quickly drawn back. Of the loaf that he has laid on the end of the table neither of them says anything.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "When the wood is all in she says, 'Thank you.' He asks her what that pays; and she says that it pays nothing, it is what one says when one is not paying.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_thanks",
+              "text": "'thank you' is what one says when one is not paying"
+            },
+            {
+              "type": "question",
+              "id": "q_word",
+              "text": "Will Corin ever have a use for the words 'thank you'?"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "They tell each other their names, and he tells her of the brown bird by his own door, that sings two notes and is always answered with two. She tries to whistle the answer and whistles three, and they both laugh.",
+          "changes": [
+            {
+              "type": "development",
+              "id": "pl_bird",
+              "status": "advanced"
+            },
+            {
+              "type": "relation",
+              "from": "c_maud",
+              "to": "c_corin",
+              "set": {
+                "type": "friend",
+                "feeling": "liking, more than she says"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "The window turns grey, and he must run. He takes up his loaf, and at the door he understands that she had wanted nothing for it, nothing at all, and that his people have no word for this. He does not tell her what it would cost him to eat it, for that would lay a weight on her: she would name a price then only to save him, and he will not ask her to count a thing that she had not counted.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corin",
+              "secret": "s_nothing",
+              "to": "knows",
+              "how": "inferred"
+            },
+            {
+              "type": "relation",
+              "from": "c_corin",
+              "to": "c_maud",
+              "set": {
+                "type": "friend, whom he owes for a loaf",
+                "feeling": "love, for which he has no word"
+              }
+            }
+          ]
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_maud",
+          "skill": "k_baking"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_maud",
+          "item": "i_peel"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Midnight on the same Longest Night. Snow falls past the one small window of Maud's bakehouse. Inside, the low stone room is dark and red from the fire in the mouth of the great clay oven, and a lantern stands on the long table.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Corin stands in the open doorway with snow on his fair hair. The loaf is under his left arm, and the silver collar is put away inside his grey coat. Maud stands at the kneading trough with both arms in the dough, and does not turn round.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "dialogue",
+          "text": "I meant no scorn of your bread. I came to tell you so.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "text": "Then come in and shut the door. If you must stand about and let in the cold, you may as well carry wood.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Corin lays the loaf on the end of the long table and goes out to the yard. He carries in wood on his two arms, many times, and stacks it on the shelf beside the oven. Each time Corin comes in he sees Maud at a new piece of work, kneading, or shaping the loaves, or pressing her thumb into each one; and he understands that all the bread of a village lies upon one pair of hands.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "When one baking is in the oven Maud holds her two hands to the oven's mouth to warm them. Corin, with a log in his arms, sees by the red light that her hands are cracked with cold.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Maud takes down the peel, the long wooden shovel, black at the edge, and draws the brown loaves out of the oven with it. Corin watches the peel very seriously; and neither of them looks at the loaf on the end of the table.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "Is it held at the end, or in the middle?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "One hand at the end, and one hand halfway. And you must draw it back quickly, or the loaf comes back with it.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Corin brings in the last of the wood and lays it on the shelf, and the yard outside is empty. Maud leans the peel against the wall, and wipes her hands on her apron, and looks straight at him for the first time since he came in.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "text": "Thank you. That is the last of it.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "Work is not on my sister's cord. She counts only what passes from hand to hand. But what you said just now, what does that pay?",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "It pays nothing. It is what one says when one is not paying.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "They sit down side by side on the bench by the wall, while the last bread bakes. Maud tells the young man that her name is Maud, and he tells her that his name is Corin.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "text": "There is a brown bird in the thorn by my own door, Maud. It sings two notes, and it waits, and from over the water two notes always answer it.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Corin whistles the bird's two notes. Maud puts up her chin and tries to whistle the answer, and whistles three; and Maud and Corin both laugh, there on the bench in the red light.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "action",
+          "text": "The small window turns grey. Corin springs up from the bench, for he must be through the gap before dawn, and he takes up his loaf from the end of the table and puts it under his arm. At the door Corin looks back at Maud, and at the loaf, and understands at last that she had wanted nothing for it, nothing at all; and that his people have no word for this.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Corin does not tell Maud what it would cost him to eat the loaf. She would name a price then, only to save him, and he will not ask her to count a thing that she had not counted. He bows to her, and runs out into the grey snow.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-3",
+      "place": "p_marlhope",
+      "spot": "sp_lastfield",
+      "present": [
+        "c_maud",
+        "c_sunnifa"
+      ],
+      "pov": "c_maud",
+      "thread": "th_loaf",
+      "mood": {
+        "c_maud": {
+          "in": "sorry, and in haste",
+          "out": "grieved, and resolved to wait"
+        },
+        "c_sunnifa": {
+          "in": "stern",
+          "out": "gentler"
+        }
+      },
+      "summary": "Maud runs to the last field to unsay her hard words, but Corin has gone through. Sunnifa tells her why he may not eat the loaf, and what befalls one of theirs who gives without a price; and the gap closes.",
+      "theme_note": "she learns what her gift weighs on the other side",
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "the grey light before sunrise",
+            "lit": true
+          },
+          {
+            "what": "a dim even light through the gap",
+            "lit": true,
+            "placed_at": "sp_lastfield"
+          }
+        ],
+        "sky": "overcast",
+        "moon": "hidden",
+        "note": "the snow has stopped; a low grey dawn on Yule morning, without colour"
+      },
+      "value": {
+        "name": "Maud's knowledge of what she gave",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "In the grey before dawn Maud runs down the lane to the last field with a hot roll in her apron, for only when he had run did she remember that she had never told Corin she was sorry for what she said at the stall. But he has gone in with the loaf, and only Sunnifa stands by the gap in the Wall, with her cord in her hand and the silver collar over her arm, to take it back to the smith who made it.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_collar",
+              "to": "c_sunnifa"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Maud would go in after him, but Sunnifa puts her arm across the gap: nothing goes in that is not on the cord, and a woman of Marlhope cannot be counted.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Sunnifa shows her the one knot that has no fellow, and asks what she wants for the loaf. Maud says that she wants nothing; she gave it.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_sunnifa",
+              "secret": "s_nothing",
+              "to": "knows",
+              "how": "told",
+              "from": "c_maud"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Then Sunnifa tells her why he did not eat it. If one of theirs uses a thing unmatched, the Wall does not open to him again; and it is the same if he gives a thing and will name no price. He has carried that loaf all the year, she says, as one carries a child.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_maud",
+              "secret": "s_trust",
+              "to": "knows",
+              "how": "told",
+              "from": "c_sunnifa"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_maud",
+              "secret": "s_noprice",
+              "to": "knows",
+              "how": "told",
+              "from": "c_sunnifa"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Maud says that she will take anything for it, then, she will take a button. But both must stand there and say that it is even, and he has gone in; and already the little bells on the packs of his people are going away beyond the gap, fainter and fainter.",
+          "key": true,
+          "changes": [
+            {
+              "type": "development",
+              "id": "pl_both",
+              "status": "advanced"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Sunnifa bows to her and goes through. The gap closes with a sound like a long breath let go, and Maud stands before the Wall until the roll is cold in her hands.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_maud",
+              "to": "c_corin",
+              "set": {
+                "type": "friend she must wait a year for",
+                "feeling": "love and remorse"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_sunnifa",
+              "to": "c_maud",
+              "set": {
+                "type": "the baker her brother owes",
+                "feeling": "respect, against her will"
+              }
+            }
+          ]
+        }
+      ],
+      "days_before": 1,
+      "uses_skills": [
+        {
+          "who": "c_sunnifa",
+          "skill": "k_tally"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_sunnifa",
+          "item": "i_cord"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "The grey before dawn on Yule morning. The snow has stopped, and a low grey sky without colour lies over the last field. At the end of the field stands the Wall, and in the Wall there is still the gap, with a dim even light in it.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Maud runs down the lane to the last field, with a hot roll wrapped in her apron. Only when Corin had run from the bakehouse did she remember that she had never told him she was sorry for what she said at the stall.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "There is nobody by the gap but Sunnifa, tall in her grey cloak, with the knotted cord in her right hand. Over her left arm hangs the silver collar that Corin has given her, to take back to the smith who made it. Corin has gone in already, with the loaf.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "text": "Where is Corin? I have something to say to him.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "text": "He has gone in, baker. I am the last.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud runs on towards the gap to go in after Corin. Sunnifa stretches out her arm across the gap, with the silver collar hanging from it, and Maud stops against it.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "text": "Nothing goes in that is not on my cord. And a woman of Marlhope cannot be counted.",
+          "events": [
+            "e2"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "Sunnifa holds up the grey cord before Maud's face. All down the cord the knots go in pairs, two and two; but between her finger and thumb Sunnifa holds one knot that stands alone.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "This is your loaf. What do you want for it?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "I want nothing for it. I gave it to him.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Sunnifa looks for a long time at Maud, at the flour on her arms and the roll steaming in her apron. Then Sunnifa lowers the cord, and speaks less sternly than before.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "If one of us uses a thing that is not matched, the Wall does not open to him again. That is why my brother did not eat your bread.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "And if one of us gives a thing, and will name no price, it is the same. He has carried that loaf all the year, baker, as one carries a child.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "text": "Then I will take anything for it. I will take a button!",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "text": "Both of you must stand here and say that it is even. But he is past calling, and the gap will close before I could bring him back.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Maud leans over Sunnifa's arm and calls Corin's name once through the gap, as loud as she can. Nobody answers her. Maud and Sunnifa stand still and listen. Beyond the gap the little bells on the packs of the people in grey are going away, fainter and fainter, until Maud cannot tell whether she hears them or not.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "action",
+          "text": "Sunnifa bows to Maud, as she would bow to one of her own people, and goes in through the gap with the cord and the silver collar. The gap closes behind Sunnifa, with a sound like a long breath let go.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Maud stands alone in the last field before the Wall of snow, holding the roll that she had brought for Corin, until the roll is cold in her hands.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

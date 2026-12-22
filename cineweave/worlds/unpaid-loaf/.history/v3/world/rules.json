@@ -1,0 +1,178 @@
+{
+  "naming": {
+    "pattern": "Short old country names (Maud, Corin, Sunnifa, Tibb); places are plain compound words (Marlhope, Evenland). No names from Lord Dunsany's books.",
+    "titles": [],
+    "banned_names": [
+      "Rodriguez",
+      "Morano",
+      "Alveric",
+      "Orion",
+      "Lirazel",
+      "Ziroonderel",
+      "Lurulu",
+      "Elfland",
+      "Erl",
+      "Alderon",
+      "Niv",
+      "Serafina",
+      "Zend",
+      "Threl",
+      "Narl",
+      "Oth",
+      "Vand",
+      "Shard",
+      "Leothric",
+      "Lowlight",
+      "Mirana",
+      "Sladden",
+      "Guhic",
+      "Rannok",
+      "Bill",
+      "Gazic",
+      "Jack",
+      "Joe",
+      "Puglioni",
+      "Thyl",
+      "Tong",
+      "Will",
+      "Alderic",
+      "Ali",
+      "Athelvok",
+      "Bombasharna",
+      "Bongerok",
+      "Cubbidge",
+      "England",
+      "Frank",
+      "Gaznak",
+      "Ged",
+      "Gonzalez",
+      "Hilnaric",
+      "Ird",
+      "Ith",
+      "Jane",
+      "Jones",
+      "Lod",
+      "Loz",
+      "Lunk",
+      "Mary",
+      "Miguel",
+      "Paris",
+      "Perez",
+      "Peters",
+      "Santiago",
+      "Shep",
+      "Shooshan",
+      "Smerdrak",
+      "Spain",
+      "Tarrup",
+      "Tharagavverug",
+      "Thok",
+      "Tom",
+      "Vyria",
+      "Warner",
+      "Wong"
+    ]
+  },
+  "narrative_style": "Third person, a teller of fairy tales close to one person in each scene. Grave, simple, musical sentences, with a dry smile now and then; wonders told as soberly as baking; feeling shown in hands, bread and looks, never in speeches of love; no moral drawn.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "No one works magic. The only wonder is the law of the Evenland: what passes from hand to hand must be matched, and nothing is spent until it is paid for.",
+      "check": [
+        {
+          "kind": "no_skill_with",
+          "field": "magic"
+        }
+      ],
+      "note": "Checked: no skill is magic. Not checked: that unpaid things (candle, loaf, coal) stay unspent; the scenes' events say so."
+    },
+    {
+      "id": "h2",
+      "text": "If one of the Evenland uses an unmatched thing, or gives a thing and will name no price, the Wall does not open to him again. It is no punishment. The thing used is ordinary once it is used, and the thing given is ordinary from that dawn.",
+      "check": [],
+      "note": "Not checkable: no field says that the Wall is shut to one person. It decides s3-3 and is told in s1-3 and s2-3."
+    },
+    {
+      "id": "h3",
+      "text": "The loaf passes only between Maud and Corin.",
+      "check": [
+        {
+          "kind": "forbid_change",
+          "change": "item",
+          "match": {
+            "item": "i_loaf",
+            "to": "c_sunnifa"
+          }
+        },
+        {
+          "kind": "forbid_change",
+          "change": "item",
+          "match": {
+            "item": "i_loaf",
+            "to": "c_tibb"
+          }
+        }
+      ],
+      "note": "Fully checked for named people. Not checked: that no unnamed villager takes it."
+    },
+    {
+      "id": "h4",
+      "text": "The gap is open only from dusk to dawn of the Longest Night, and folk of Marlhope do not go in.",
+      "check": [],
+      "note": "No hard-rule kind covers it; the faery pack's CROSSING check covers the days, not the hours, and no scene is set in the Evenland."
+    },
+    {
+      "id": "h5",
+      "text": "There is no villain; no one in the tale is hurt or killed by another.",
+      "check": [
+        {
+          "kind": "forbid_change",
+          "change": "status",
+          "match": {
+            "to": "dead"
+          }
+        },
+        {
+          "kind": "forbid_change",
+          "change": "injury",
+          "match": {}
+        }
+      ],
+      "note": "Checked: no death and no injury. Not checked: that nobody tricks or shames Corin into staying."
+    }
+  ],
+  "scene_patterns": [
+    {
+      "author": "dunsany",
+      "pattern": "village_takes_note"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "guest_admires_our_dust"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "far_sound"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "thing_speaks"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "talk_beside_the_matter"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "waiting_filled"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "one_lit_window"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "quiet_end"
+    }
+  ]
+}

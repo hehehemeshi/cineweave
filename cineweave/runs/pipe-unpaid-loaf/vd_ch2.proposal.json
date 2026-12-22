@@ -54,7 +54,7 @@
         }
        ],
        "split_reason": "The arrival and her first words: the recognition needs its own closer framing.",
-       "continuity_from_prev": "Cut in on a grey coat stopping across her eyeline; Maud looks screen right, Corin screen left, a line kept for the whole scene."
+       "continuity_from_prev": "Cut in on a grey coat stopping across her eyeline; Maud looks screen right, Corin screen left, a line kept for the whole scene. Maud screen left looking right, Corin screen right looking left."
       },
       {
        "id": "s2-1-sh3",
@@ -638,7 +638,7 @@
        "light": "Lanterns on poles about the green and Maud's lantern on the stall, warm and low; thin snow glitters as it falls through them under a closed snow sky.",
        "colour": "Lantern gold and bread brown against blue-black snow air; the grey coats cool patches in the warm.",
        "mood": "festive, with one person waiting",
-       "description": "A small green ringed by stone cottages with lit windows, the Yule bell in its wooden frame, lanterns on poles and a moving crowd in warm wool among a few long grey coats, their breath smoking. In the near right stands Maud's stall, a scarred board let down under a wooden shutter, round loaves in rows and a lantern at her elbow. Maud, small and strong in her brown gown and white kerchief, floured to the elbows, takes a coin with cracked fingers without looking down. Thin snow lies on the shutter's top edge.",
+       "description": "A small green ringed by stone cottages with dark windows, the Yule bell in its wooden frame, lanterns on poles and a moving crowd in warm wool among a few long grey coats, their breath smoking. In the near right stands Maud's stall, a scarred board let down under a wooden shutter, round loaves in rows and a lantern at her elbow. Maud, small and strong in her brown gown and white kerchief, floured to the elbows, takes a coin with cracked fingers without looking down. Thin snow lies on the shutter's top edge.",
        "state": {}
       },
       {
@@ -647,7 +647,7 @@
        "composition": [
         {
          "entity": "c_corin",
-         "region": "left",
+         "region": "right",
          "depth": "foreground",
          "share": 0.35,
          "facing": "away, to Maud",
@@ -655,17 +655,17 @@
         },
         {
          "entity": "c_maud",
-         "region": "right",
+         "region": "left",
          "depth": "midground",
          "share": 0.35,
-         "facing": "left, at Corin",
+         "facing": "right, at Corin",
          "doing": "eyes widen then narrow in mock reproof, mouth fighting a smile, colour rising"
         }
        ],
        "light": "Maud's lantern from screen right warms her face; lantern-pole light rims the snow on his shoulders; snow sky overhead.",
        "colour": "Gold on her kerchief and cheek, cool slate on the grey coat.",
        "mood": "sudden gladness, held back",
-       "description": "Corin's shoulder, in a grey coat crusted with snow, fills the left foreground, the edge of his fair hair above it. Beyond the board Maud stands in her brown gown and white kerchief, one floured, cracked hand stopped in mid-air over the loaves. Her eyebrows are raised and a smile is starting at one corner of her mouth. The lantern stands at her elbow and the crowd is only soft gold dots behind.",
+       "description": "Corin's shoulder, in a grey coat crusted with snow, fills the right foreground, the edge of his fair hair above it. Beyond the board Maud stands in her brown gown and white kerchief, one floured, cracked hand stopped in mid-air over the loaves. Her eyebrows are raised and a smile is starting at one corner of her mouth. The lantern stands at her elbow and the crowd is only soft gold dots behind.",
        "state": {}
       },
       {
@@ -1243,7 +1243,7 @@
          "doing": "head tilted, about to answer"
         }
        ],
-       "light": "Lantern from screen left of frame across his face, oven red along his jaw.",
+       "light": "Oven glow from screen left across his face, lantern fill from screen right along his jaw.",
        "colour": "Warm amber, grey eyes catching red.",
        "mood": "honest puzzlement",
        "description": "Reverse on Corin, his coat hung with wood splinters and damp, both hands held a little before him as if something had been put in them. His brows are raised and his mouth is open on the question. Maud's kerchief is a soft edge at the left.",

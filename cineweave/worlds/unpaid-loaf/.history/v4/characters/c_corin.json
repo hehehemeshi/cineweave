@@ -1,0 +1,47 @@
+{
+  "id": "c_corin",
+  "name": "Corin",
+  "age_at_start": 24,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_even",
+  "house": "none",
+  "role": "a young man of the Evenland",
+  "want": "to be even with the baker of Marlhope, and to see her again",
+  "wound": "he has never in his life been given anything",
+  "voice": {
+    "register": "gentle, exact and courteous, asking small grave questions",
+    "catchphrase": "What is it for?",
+    "address": {
+      "c_maud": "baker, later Maud",
+      "c_sunnifa": "sister",
+      "c_tibb": "sir"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_evenland",
+    "knows": {},
+    "relations": {
+      "c_sunnifa": {
+        "type": "brother",
+        "feeling": "love and trust"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and slight",
+    "face": "fair hair, grey eyes",
+    "marks": "",
+    "dress": "a grey coat",
+    "habit": "holds whatever he is given in both hands"
+  },
+  "arc": {
+    "start": "a thing that is not matched is a thing not finished",
+    "end": "some things were never for each other, and need no matching"
+  },
+  "standing": {
+    "reputation": "Sunnifa's young brother, on his first market night",
+    "truth": "he is more curious than is quite even"
+  }
+}

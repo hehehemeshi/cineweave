@@ -45,14 +45,13 @@
        "entities": [
         "c_maud",
         "sp_green",
-        "i_loaf",
-        "i_peel"
+        "i_loaf"
        ],
        "size": "wide",
        "angle": "high",
        "movement": "crane",
        "duration_s": 11,
-       "action": "Maud slides round brown loaves from the bread peel onto her board, bent and brisk, then straightens with the peel in her hand and looks across the green (screen right) to her smoking chimney, her busy face softening into quiet pride. Wide lens, deep focus from stall to chimney. Sound: lantern hinges creaking, boots squeaking on snow, the peel scraping wood; a low fiddle and small chimes begin.",
+       "action": "Maud sets round brown loaves out of a basket onto her board, bent and brisk, then straightens, one hand on her hip, and looks across the green (screen right) to her smoking chimney, her busy face softening into quiet pride. Wide lens, deep focus from stall to chimney. Sound: lantern hinges creaking, boots squeaking on snow, loaves set down on wood; a low fiddle and small chimes begin.",
        "split_reason": "Establishes the village, the stall, the bell and the one oven.",
        "continuity_from_prev": "Fade in from black on the winter sky, craning down to the green: the start of the film."
       },
@@ -235,8 +234,7 @@
         "c_corin",
         "c_maud",
         "i_loaf",
-        "sp_green",
-        "i_peel"
+        "sp_green"
        ],
        "size": "wide",
        "angle": "eye",
@@ -364,8 +362,7 @@
         "c_maud",
         "c_corin",
         "i_loaf",
-        "sp_green",
-        "i_peel"
+        "sp_green"
        ],
        "size": "medium_wide",
        "angle": "eye",
@@ -623,15 +620,7 @@
          "depth": "midground",
          "share": 0.16,
          "facing": "left, down to the board",
-         "doing": "busy and cheerful: eyes bright, lips parted in a half-smile, cheeks pink with cold, sliding a loaf off the peel"
-        },
-        {
-         "entity": "i_peel",
-         "region": "right",
-         "depth": "midground",
-         "share": 0.05,
-         "facing": "left",
-         "doing": "carries the last loaves onto the board"
+         "doing": "busy and cheerful: eyes bright, lips parted in a half-smile, cheeks pink with cold, setting a loaf down by hand"
         },
         {
          "entity": "i_loaf",
@@ -645,7 +634,7 @@
        "light": "Lanterns on poles about the green, warm and steady; the last green light in the west; no other source.",
        "colour": "lantern gold on trodden snow, bread brown at the stall, deepening blue roofs, a thin green band in the western sky",
        "mood": "snug, expectant",
-       "description": "A small green ringed by squat stone cottages with snow thick on their roofs; lanterns on poles stand about it and the Yule bell hangs in its wooden frame beside Maud's stall, a plain board under a propped wooden shutter. Maud, small and strong, brown hair under a white kerchief, a brown gown with sleeves pushed up and floury to the elbows, holds the long black-edged bread peel over the board of round loaves. Beyond the roofs one chimney alone sends a straight thread of smoke into the clear, frosty air. The snow is trampled, yellow under each lantern, and breath shows white.",
+       "description": "A small green ringed by squat stone cottages with snow thick on their roofs; lanterns on poles stand about it and the Yule bell hangs in its wooden frame beside Maud's stall, a plain board under a propped wooden shutter. Maud, small and strong, brown hair under a white kerchief, a brown gown with sleeves pushed up and floury to the elbows, sets a loaf from her basket among the round loaves on the board. Beyond the roofs one chimney alone sends a straight thread of smoke into the clear, frosty air. The snow is trampled, yellow under each lantern, and breath shows white.",
        "state": {}
       },
       {
@@ -667,20 +656,12 @@
          "share": 0.45,
          "facing": "camera",
          "doing": "cottage roofs and the one smoking chimney"
-        },
-        {
-         "entity": "i_peel",
-         "region": "right",
-         "depth": "midground",
-         "share": 0.06,
-         "facing": "up",
-         "doing": "held upright like a staff"
         }
        ],
        "light": "Lantern light from the poles on her face; the last green light behind the roofs.",
        "colour": "warm gold on flour and cheek, cold blue-green sky",
        "mood": "quiet pride",
-       "description": "Maud stands upright behind the loaves, the peel upright in her cracked hand, flour grey-white on her brown sleeves. She looks past the camera to the one smoking chimney above her bakehouse, small and dark against the last of the green sky. Her breath rises in a short white puff.",
+       "description": "Maud stands upright behind the loaves, one floury hand on her hip and the other on the stall board, flour grey-white on her brown sleeves. She looks past the camera to the one smoking chimney above her bakehouse, small and dark against the last of the green sky. Her breath rises in a short white puff.",
        "state": {}
       },
       {
@@ -973,7 +954,7 @@
        "light": "Lanterns on poles; the candle cupped in Tibb's hand; stars above.",
        "colour": "lantern gold, star-blue, long blue shadows",
        "mood": "jolly, with one small question left",
-       "description": "Tibb trots off across the snow in his sheepskin coat, one hand curled round the candle, its wax now dribbling. His barrow stays by the wall of the green. Behind her board Maud laughs, kerchief bobbing, sleeves white with flour, and already reaches for a loaf for a waiting neighbour. The peel leans against the stall.",
+       "description": "Tibb trots off across the snow in his sheepskin coat, one hand curled round the candle, its wax now dribbling. His barrow stays by the wall of the green. Behind her board Maud laughs, kerchief bobbing, sleeves white with flour, and already reaches for a loaf for a waiting neighbour.",
        "state": {}
       },
       {
@@ -1005,14 +986,6 @@
          "doing": "steaming on the board"
         },
         {
-         "entity": "i_peel",
-         "region": "right",
-         "depth": "background",
-         "share": 0.04,
-         "facing": "up",
-         "doing": "propped against the stall"
-        },
-        {
          "entity": "sp_green",
          "region": "full",
          "depth": "background",
@@ -1024,7 +997,7 @@
        "light": "Maud's lantern on the stall and a few low lanterns on poles; many stars, no other source.",
        "colour": "small gold island in deep blue-black; bread brown, breath white",
        "mood": "late, hushed",
-       "description": "The green is nearly empty: trampled snow, dim lanterns on their poles, the dark frame of the Yule bell. On the stall board lie a lantern and one round brown loaf sending up steam, the bread peel propped beside it. Maud in her brown gown and white kerchief leans on her elbows, floury to the elbow. Before her stands Corin, tall and slight, fair-haired, in a plain grey coat with an empty pack hanging flat.",
+       "description": "The green is nearly empty: trampled snow, dim lanterns on their poles, the dark frame of the Yule bell. On the stall board lie a lantern and one round brown loaf sending up steam. Maud in her brown gown and white kerchief leans on her elbows, floury to the elbow. Before her stands Corin, tall and slight, fair-haired, in a plain grey coat with an empty pack hanging flat.",
        "state": {}
       },
       {
@@ -1159,14 +1132,6 @@
          "share": 0.07,
          "facing": "up",
          "doing": "offered across the board"
-        },
-        {
-         "entity": "i_peel",
-         "region": "right",
-         "depth": "background",
-         "share": 0.04,
-         "facing": "up",
-         "doing": "propped by the stall"
         }
        ],
        "light": "Maud's lantern on the stall; low lanterns behind.",
