@@ -1,0 +1,52 @@
+{
+  "id": "c_tibb",
+  "name": "Tibb",
+  "age_at_start": 69,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_marlhope",
+  "house": "none",
+  "role": "an old cheese-maker of Marlhope",
+  "want": "to say 'It is even' with his own people once a year, and to be thought a sharp man the rest of it",
+  "wound": "to him alone the gap is only snow",
+  "voice": {
+    "register": "dry, sly and cheerful, and short when it matters",
+    "catchphrase": "I had the better of them",
+    "address": {
+      "c_maud": "my girl",
+      "c_corin": "young man",
+      "c_sunnifa": "mistress"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_marlhope",
+    "knows": {
+      "s_gift": "knows",
+      "s_trust": "knows",
+      "s_silence": "knows",
+      "s_cup": "knows"
+    },
+    "relations": {
+      "c_maud": {
+        "type": "neighbour",
+        "feeling": "fatherly pride"
+      }
+    }
+  },
+  "look": {
+    "build": "round and short",
+    "face": "red cheeks and white whiskers",
+    "marks": "",
+    "dress": "a sheepskin coat",
+    "habit": "winks after every bargain"
+  },
+  "arc": {
+    "start": "the only bargain he ever lost is a thing to keep quiet about",
+    "end": "he would not take a price for it now"
+  },
+  "standing": {
+    "reputation": "the sharpest bargainer in Marlhope",
+    "truth": "he pays three times over every year, on purpose"
+  }
+}

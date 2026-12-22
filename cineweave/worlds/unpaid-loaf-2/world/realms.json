@@ -1,0 +1,89 @@
+{
+  "realms": [
+    {
+      "id": "rl_marlhope",
+      "name": "Marlhope and the fields we know",
+      "home": true,
+      "regions": [
+        "r_upland"
+      ],
+      "law": "Things are used up: bread goes stale, cups chip, fires want wood. A person may give a thing away and there is an end of it.",
+      "marvels_at": "a loaf a year old and still warm, and a people so courteous and so exact who have no word for a gift",
+      "time": "A year is a year on both sides of the Wall.",
+      "manner": "plain upland folk of sheep, cheese and barley, who ask no questions about the last field, and tell each other so"
+    },
+    {
+      "id": "rl_even",
+      "name": "the Evenland",
+      "regions": [
+        "r_even"
+      ],
+      "law": "Everything that passes from hand to hand must be matched, and it is matched only when both who gave stand there and say 'It is even'. Nothing is spent until it is matched: a loaf does not go stale or cold, a candle does not burn down. To one who uses an unmatched thing, or gives a thing and names no price, the gap is only snow; a gift may still be matched until that dawn, and after that dawn the Wall is shut to him for good. An unmatched thing may be carried home twice, held in trust; at the third dawn the Wall is shut to its keeper, whether he has used it or not. He may not say what it will cost him, nor may the keeper of the cord say it for him, for a price that is begged is no price. It is no punishment. A thing used leaves the law when it is used, and a thing given without a price leaves it at that dawn; from then on it is spent like any other.",
+      "marvels_at": "flour worn on a sleeve, and bread put into a stranger's hands for nothing",
+      "time": "A year is a year there too, but every day has a night of its own length, so that they have no longest night.",
+      "manner": "courteous, exact and a little sad; they go two by two, and say 'It is even' where we say farewell"
+    }
+  ],
+  "crossings": [
+    {
+      "id": "x_gap",
+      "name": "the gap in the Wall",
+      "a": "rl_marlhope",
+      "b": "rl_even",
+      "open": {
+        "from_day": 300,
+        "to_day": 301
+      },
+      "days": 0,
+      "note": "Open only from dusk to dawn of the Longest Night; it opens and closes with a sound like a long breath let go. The keeper of the cord counts her people out and home, and all who are even go home by dawn. Folk of Marlhope can see the gap but are not on the cord and do not go in. Sounds come through it."
+    }
+  ],
+  "wishes": [
+    {
+      "id": "wi_fire",
+      "who": "f_marlhope",
+      "text": "a fire that will bake bread before Yule morning",
+      "why": "the one oven is cracked, the dry wood is burnt and the road is shut by snow",
+      "unseen": "what the fire costs the one who brings it"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "m_palm",
+      "text": "an open hand laid on the Wall, that meets only snow",
+      "scenes": [
+        "s1-1",
+        "s1-3",
+        "s2-3",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_cup",
+      "text": "the white cup with the blue ring, whole in the telling and chipped on Maud's shelf",
+      "scenes": [
+        "s1-1",
+        "s2-2",
+        "s2-3"
+      ]
+    },
+    {
+      "id": "m_bird",
+      "text": "two notes of a bird, and the two that answer",
+      "scenes": [
+        "s1-3",
+        "s2-2",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_knot",
+      "text": "a knot on the cord with no fellow",
+      "scenes": [
+        "s1-1",
+        "s1-3",
+        "s3-3"
+      ]
+    }
+  ]
+}

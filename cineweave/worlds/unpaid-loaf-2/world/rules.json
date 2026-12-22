@@ -1,0 +1,184 @@
+{
+  "naming": {
+    "pattern": "Short old country names (Maud, Corin, Sunnifa, Tibb); places are plain compound words (Marlhope, Evenland). No names from Lord Dunsany's books.",
+    "titles": [],
+    "banned_names": [
+      "Rodriguez",
+      "Morano",
+      "Alveric",
+      "Orion",
+      "Lirazel",
+      "Ziroonderel",
+      "Lurulu",
+      "Elfland",
+      "Erl",
+      "Alderon",
+      "Niv",
+      "Serafina",
+      "Zend",
+      "Threl",
+      "Narl",
+      "Oth",
+      "Vand",
+      "Shard",
+      "Leothric",
+      "Lowlight",
+      "Mirana",
+      "Sladden",
+      "Guhic",
+      "Rannok",
+      "Bill",
+      "Gazic",
+      "Jack",
+      "Joe",
+      "Puglioni",
+      "Thyl",
+      "Tong",
+      "Will",
+      "Alderic",
+      "Ali",
+      "Athelvok",
+      "Bombasharna",
+      "Bongerok",
+      "Cubbidge",
+      "England",
+      "Frank",
+      "Gaznak",
+      "Ged",
+      "Gonzalez",
+      "Hilnaric",
+      "Ird",
+      "Ith",
+      "Jane",
+      "Jones",
+      "Lod",
+      "Loz",
+      "Lunk",
+      "Mary",
+      "Miguel",
+      "Paris",
+      "Perez",
+      "Peters",
+      "Santiago",
+      "Shep",
+      "Shooshan",
+      "Smerdrak",
+      "Spain",
+      "Tarrup",
+      "Tharagavverug",
+      "Thok",
+      "Tom",
+      "Vyria",
+      "Warner",
+      "Wong"
+    ]
+  },
+  "narrative_style": "Third person, a teller of fairy tales close to one person in each scene. Grave, simple, exact sentences with a dry smile now and then; one likeness at a time, never a heap; wonders told as soberly as baking; feeling shown in hands, bread and looks, never in speeches of love; no moral drawn. The hour, the snow and the Wall are described once in a chapter.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "No one works magic. The only wonder is the law of the Evenland: what passes from hand to hand must be matched, both saying so, and nothing is spent until it is matched.",
+      "check": [
+        {
+          "kind": "no_skill_with",
+          "field": "magic"
+        }
+      ],
+      "note": "Checked: no skill is magic. Not checked: that candle, loaf and coal stay unspent while unmatched."
+    },
+    {
+      "id": "h2",
+      "text": "To one of the Evenland who uses an unmatched thing, or gives and names no price, the gap is only snow. A gift may be matched until that dawn; after it the Wall is shut to him for good, and the thing is a thing like any other.",
+      "check": [],
+      "note": "Not checkable: no field says that the Wall is shut to one person. Seen in s1-1, told in s1-3 and s2-3, used in s3-2 and s3-3."
+    },
+    {
+      "id": "h3",
+      "text": "An unmatched thing may be carried home twice; at the third dawn the Wall is shut to its keeper whether he has used it or not.",
+      "check": [],
+      "note": "Not checkable: no field counts the carryings. The dawns are s1-3, s2-3 and s3-3."
+    },
+    {
+      "id": "h4",
+      "text": "The keeper of an unmatched thing may not say what it will cost him, nor may the keeper of the cord say it for him; a price that is begged is no price. Others may speak, and a price freely offered counts.",
+      "check": [],
+      "note": "Not checkable by code; it binds every line of Corin and Sunnifa spoken to Maud before s3-1."
+    },
+    {
+      "id": "h5",
+      "text": "The loaf passes only between Maud and Corin.",
+      "check": [
+        {
+          "kind": "forbid_change",
+          "change": "item",
+          "match": {
+            "item": "i_loaf",
+            "to": "c_sunnifa"
+          }
+        },
+        {
+          "kind": "forbid_change",
+          "change": "item",
+          "match": {
+            "item": "i_loaf",
+            "to": "c_tibb"
+          }
+        }
+      ],
+      "note": "Not checked: that no unnamed villager takes it."
+    },
+    {
+      "id": "h6",
+      "text": "There is no villain; no one is hurt or killed by another.",
+      "check": [
+        {
+          "kind": "forbid_change",
+          "change": "status",
+          "match": {
+            "to": "dead"
+          }
+        },
+        {
+          "kind": "forbid_change",
+          "change": "injury",
+          "match": {}
+        }
+      ],
+      "note": "Not checked: that nobody tricks or shames Corin into staying."
+    }
+  ],
+  "scene_patterns": [
+    {
+      "author": "dunsany",
+      "pattern": "far_sound"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "guest_admires_our_dust"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "village_takes_note"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "talk_beside_the_matter"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "thing_speaks"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "waiting_filled"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "one_lit_window"
+    },
+    {
+      "author": "dunsany",
+      "pattern": "quiet_end"
+    }
+  ]
+}

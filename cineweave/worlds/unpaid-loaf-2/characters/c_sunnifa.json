@@ -1,0 +1,59 @@
+{
+  "id": "c_sunnifa",
+  "name": "Sunnifa",
+  "age_at_start": 37,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_even",
+  "house": "none",
+  "role": "Corin's elder sister, keeper of the cord",
+  "want": "to bring all her people home by dawn, her brother first",
+  "wound": "every year she must walk past the one man the cord has lost",
+  "voice": {
+    "register": "stern, brief and exact; tender only in what she does",
+    "catchphrase": "It is even",
+    "address": {
+      "c_corin": "brother",
+      "c_maud": "baker",
+      "c_tibb": "sir"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_evenland",
+    "skills": {
+      "k_tally": 1
+    },
+    "knows": {
+      "s_gift": "knows",
+      "s_trust": "knows",
+      "s_silence": "knows",
+      "s_cup": "knows"
+    },
+    "relations": {
+      "c_corin": {
+        "type": "sister",
+        "feeling": "stern love"
+      },
+      "c_tibb": {
+        "type": "the man on her oldest single knot",
+        "feeling": "respect and dread"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and upright",
+    "face": "black hair in one long plait",
+    "marks": "",
+    "dress": "a long grey cloak",
+    "habit": "runs the cord through her fingers"
+  },
+  "arc": {
+    "start": "whoever is not even is lost",
+    "end": "a knot may stand alone, and the one it was tied for not be lost"
+  },
+  "standing": {
+    "reputation": "the one who counts them home",
+    "truth": "she would give the whole cord to keep her brother"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "factions": [
+    {
+      "id": "f_marlhope",
+      "name": "the folk of Marlhope",
+      "type": "village",
+      "base": "p_marlhope",
+      "leader_name": null,
+      "creed": "There is always bread at Yule",
+      "standing": {
+        "reputation": "plain, hardy and slow to speak",
+        "truth": "they know there is something they have not asked old Tibb, and are proud of not asking"
+      }
+    },
+    {
+      "id": "f_even",
+      "name": "the people of the Evenland",
+      "type": "far people",
+      "base": "p_evenland",
+      "leader_name": null,
+      "creed": "It is even",
+      "standing": {
+        "reputation": "courteous, exact and a little sad",
+        "truth": "nobody among them has ever been given anything"
+      }
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_marlhope",
+      "b": "f_even",
+      "relation": "they trade on one night of the year, politely, each thinking the other a little odd"
+    }
+  ]
+}
