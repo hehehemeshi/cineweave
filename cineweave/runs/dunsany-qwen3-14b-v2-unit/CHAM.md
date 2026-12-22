@@ -24,4 +24,21 @@ hai người chấm là model, mỗi thẻ chỉ một người chấm.
   Cách chia thẻ ngắn giúp độ dài, không phải việc train thêm.
 - Không bản nào chép cụm 8 từ từ văn Dunsany. Mọi đoạn đều tự dừng.
 - Chọn 1 trong 2 nháp: vòng 1 có 8/38 thẻ có đoạn dùng được, vòng 2 có 14/38, gộp cả hai bản 17/38.
-- Pipeline CHƯA đổi writer.
+- Pipeline đã đổi sang vòng 2 (`dunsany`); vòng 1 còn ở `dunsany-v1`.
+
+## Thử bước soát lỗi (thư mục `soat/`)
+
+Trên 38 thẻ, mỗi thẻ 4 nháp (2 của vòng 1, 2 của vòng 2). Người chọn, người sửa và người chấm là các model khác lượt, người chấm không biết bản nào đã sửa.
+
+| | Dùng được | Lỗi mỗi đoạn |
+|---|---|---|
+| Lấy đại một nháp | 6/38 | 1,30 |
+| Code tự chấm điểm chọn | 4/38 | 1,37 |
+| Đọc soát rồi chọn (cùng thang chấm trên) | 13/38 | 0,76 |
+| Bản đã chọn, chấm lại, chưa sửa | 15/38 | 0,71 |
+| Bản đã chọn, chấm lại, **đã sửa lỗi được ghi** | **31/38** | **0,16** |
+
+- 3 cảnh mới: 9/9 đoạn sạch sau khi sửa (trước đó 4/9). Khâu sửa thay 8,8% số từ.
+- Điểm bằng code không hơn bốc ngẫu nhiên, nên pipeline cho người chọn đọc mọi nháp không hỏng (`keep` 16) thay vì 4.
+- Còn sót 7/38, phần lớn là lỗi vị trí và thời gian (chuông ở trên cao mà thành phố ở dưới sâu).
+- Giới hạn: một nửa số bản được chọn là của vòng 1, còn pipeline chỉ viết bằng vòng 2 (8 nháp, viết lại 16). Chưa thử cả tuyến trên một truyện thật.

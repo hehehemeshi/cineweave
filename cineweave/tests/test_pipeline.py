@@ -56,6 +56,8 @@ class PipelineTest(unittest.TestCase):
             out, flagged = pipeline._chosen(d)
             self.assertEqual(out, {"s1-1/u1": "two", "s1-1/u2": "new"})
             self.assertEqual(flagged, [])
+            json.dump({"s1-1/u2": {"pick": "A", "problems": ["x"], "missing": [2]}, "s1-1/u1": {"pick": "A"}}, open(d / "pick" / "pick2_ch1.json", "w"))
+            self.assertEqual(pipeline._problems(d), {"s1-1/u2": ["x", "missing beat 2"]})
         finally:
             shutil.rmtree(d)
 
@@ -65,6 +67,7 @@ class PipelineTest(unittest.TestCase):
             (d / "wish.md").write_text("a wish")
             pipeline.prep_world("worlds/x", d, 0)
             pipeline.prep_stitch(TALE, d, 9)
+            self.assertIn("William Morris", (d / "briefs" / "stitch.md").read_text())
             pipeline.prep_readers(TALE, d, 9)
         finally:
             shutil.rmtree(d)
@@ -79,12 +82,27 @@ class PipelineTest(unittest.TestCase):
             self.assertIn("Lord Dunsany", text)
             self.assertNotIn("William Morris", text.split("Voice constraint:")[1].split("Read first:")[0])
             job = pipeline._job(pipeline.cfg(d), {"id": "s1-1/u1", "card": "Place: x\nValue turn: y\nLength: about 100 words"})
-            self.assertEqual(job["lora"], "runs/dunsany-qwen3-14b/lora_pairs")
-            self.assertIn("Value turn", job["card"])
+            self.assertEqual(job["lora"], "runs/dunsany-qwen3-14b-v2-unit/lora_unit")
+            self.assertNotIn("Value turn", job["card"])
+            self.assertEqual(pipeline.cfg(d)["keep"], 16)
             (d / "config.json").write_text("{}")                      # the default writer is still Morris v5-unit
             self.assertEqual(pipeline.writer_of(pipeline.cfg(d))["author"], "William Morris")
             self.assertEqual(pipeline._job(pipeline.cfg(d), {"card": "x"})["lora"], "runs/morris-qwen3-14b-v5-unit/lora_unit")
         finally:
+            shutil.rmtree(d)
+
+    def test_new_run_takes_its_writers_settings(self):
+        d = Path(tempfile.mkdtemp())
+        old = pipeline.run_dir
+        try:
+            (d / "wish.md").write_text("a wish")
+            pipeline.run_dir = lambda w: d / Path(w).name
+            pipeline.new("worlds/a", d / "wish.md", lora="dunsany")
+            pipeline.new("worlds/b", d / "wish.md")
+            pipeline.new("worlds/c", d / "wish.md", lora="dunsany", keep=5)
+            self.assertEqual([pipeline.cfg(d / x)["keep"] for x in "abc"], [16, 4, 5])
+        finally:
+            pipeline.run_dir = old
             shutil.rmtree(d)
 
     def test_raw_ids_become_names(self):

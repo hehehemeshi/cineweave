@@ -108,6 +108,7 @@ voiceover 87k. Budget a video-scope tale at ~2.5M, a prose-only tale at ~1.3M. A
 
 ## Qwen for production steps (plan 04, 2026-12-16)
 - S1 writer v5-unit: data comes from `scripts/sft_units.py` (Morris text only), trained with `colab/train_unit_g4.ipynb`. Measure with `scripts/sft_units.py measure eval_out.jsonl`.
+- Writer `dunsany` (`--lora dunsany`) is round 2, trained on short units; `dunsany-v1` is round 1. The picker reads every unbroken draft and names the faults left in its pick; collect.json passes them to the stitcher as `problems`.
 - S2 voice-over: `memory.py pipeline WORLD voqwen pack`, then `colab/qwen_instruct_jobs.ipynb` (Qwen3-14B instruct), then `voqwen apply [--use]`. The model answers clause numbers only, so spans are verbatim by construction. vocheck still runs.
 - The picker, CD, readers and orchestration stay on Claude.
 - 2026-12-16: the default writer is **v5-unit** (config `"lora"`; `runs/pipe-tale-e2e` stays pinned to v4). Its known fault is copying card stage directions into the prose; the check stage flags them as `card_leaks` and the stitcher cuts them. S2 (Qwen picks the voice-over) was dropped: it scored below Claude twice.

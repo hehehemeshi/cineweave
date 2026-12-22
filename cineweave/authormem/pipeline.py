@@ -44,10 +44,13 @@ WRITERS = {   # one entry per trained adapter. lora: its folder on Drive (relati
     "v5-unit": {"lora": "runs/morris-qwen3-14b-v5-unit/lora_unit", "drop": ["Value turn"], "author": "William Morris",
                 "library": "morris",
                 "voice": _MORRIS},
-    # trained by colab/train_writer_dunsany_g4.ipynb on data/rehearsal-dunsany (passage pairs only: it has not yet
-    # had the unit training that v5-unit had, so expect it to follow the unit card's length and stop less closely)
-    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "library": "dunsany",
-                "voice": _DUNSANY, "genre": "faery"},
+    # round 2 (short units); scored against round 1 in runs/dunsany-qwen3-14b-v2-unit/CHAM.md: cleaner, but shorter than
+    # asked. About one draft in five is right as it stands, and code cannot tell which (its score did no better than
+    # chance on 152 blind-judged drafts), so the picker reads every draft that is not plainly broken.
+    "dunsany": {"lora": "runs/dunsany-qwen3-14b-v2-unit/lora_unit", "drop": ["Value turn"], "author": "Lord Dunsany",
+                "library": "dunsany", "voice": _DUNSANY, "genre": "faery", "settings": {"keep": 16}},
+    "dunsany-v1": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "library": "dunsany",
+                   "voice": _DUNSANY, "genre": "faery", "settings": {"keep": 16}},
 }
 
 
@@ -81,7 +84,8 @@ def _lines(p):
 
 
 def cfg(R):
-    return {**DEFAULTS, **(_j(R / "config.json") or {})}
+    own = _j(R / "config.json") or {}
+    return {**DEFAULTS, **writer_of(own if "lora" in own else DEFAULTS).get("settings", {}), **own}
 
 
 def _rel(p):
@@ -123,7 +127,8 @@ def _brief(R, name, template, **kv):
 def new(world_dir, wish_file, **opts):
     R = run_dir(world_dir)
     R.mkdir(parents=True, exist_ok=True)
-    c = {**DEFAULTS, **{k: v for k, v in opts.items() if v is not None}}
+    opts = {k: v for k, v in opts.items() if v is not None}
+    c = {**DEFAULTS, **writer_of({**DEFAULTS, **opts}).get("settings", {}), **opts}
     _put(R / "config.json", c)
     shutil.copy(wish_file, R / "wish.md")
     return f"{_rel(R)}: writer {c['writer']}, {c['chapters']} chapters, scope {c['scope']}, budget {c['budget_tokens']:,} tokens"
@@ -453,7 +458,8 @@ def _shortlist(R, job, prefixes=None):
         texts = [_trim(t, int(c["trim"] * u["length"])) for t in by[u["id"]]]
         rows = [dict(cp.score(t, {"events": u["must"], "length": u["length"]}, pre, known), k=i) for i, t in enumerate(texts)]
         ok = [r for r in rows if r["words"] >= 0.4 * u["length"] and not r["first_person"]] or rows
-        ok.sort(key=lambda r: -r["score"])
+        if len(ok) > keep:                                  # rank only when some must go; otherwise the order says nothing
+            ok.sort(key=lambda r: -r["score"])
         out[u["id"]] = [{"letter": LETTERS[i], "k": r["k"], "score": r["score"], "text": r["text"]} for i, r in enumerate(ok[:keep])]
     return out
 
@@ -514,6 +520,17 @@ def _chosen(R):
     return out, sorted(set(out) - clean)
 
 
+def _problems(R):
+    """unit id -> the faults the picker saw in the text that was finally chosen (the stitcher repairs them)."""
+    out, rescued = {}, _j(R / "pick" / "rescue.json") or {}
+    for rnd in (1, 2):
+        for f in sorted((R / "pick").glob(f"pick{rnd}_ch*.json")):
+            for uid, p in (_j(f) or {}).items():
+                if p.get("pick") or rnd == 1:
+                    out[uid] = (p.get("problems") or []) + [f"missing beat {m}" for m in p.get("missing") or []]
+    return {u: x for u, x in out.items() if x and not rescued.get(u)}
+
+
 def _pick_doc(world_dir, R, rnd, short, context=None):
     U = {u["id"]: u for u in _j(R / "units.json")["units"]}
     chap = _chapter_of(world_dir)
@@ -530,7 +547,7 @@ def _pick_doc(world_dir, R, rnd, short, context=None):
         for c in cands:
             p.append(f"\n### Candidate {c['letter']}\n\n{c['text']}")
         d["parts"].append("\n".join(p))
-    briefs, pairs = [], []
+    briefs, pairs, author = [], [], writer_of(cfg(R))["author"]
     for n, d in sorted(docs.items()):
         doc = R / "pick" / f"pick{rnd}_ch{n}.md"
         doc.write_text("\n".join(d["parts"]), encoding="utf-8")
@@ -542,10 +559,10 @@ def _pick_doc(world_dir, R, rnd, short, context=None):
         briefs.append(_brief(R, f"pick{rnd}_all", "beat_picker.md",
                              DOC=", then ".join(_rel(a) for a, _ in pairs) + " (one document per chapter, read them all)",
                              OUT="one file per document, the same path with .json: " + ", ".join(_rel(b) for _, b in pairs),
-                             ROUND=rnd, WORLD=world_dir))
+                             ROUND=rnd, WORLD=world_dir, AUTHOR=author))
     else:
         for a, b in pairs:
-            briefs.append(_brief(R, a.stem, "beat_picker.md", DOC=_rel(a), OUT=_rel(b), ROUND=rnd, WORLD=world_dir))
+            briefs.append(_brief(R, a.stem, "beat_picker.md", DOC=_rel(a), OUT=_rel(b), ROUND=rnd, WORLD=world_dir, AUTHOR=author))
     return briefs
 
 
@@ -620,7 +637,8 @@ def collect(world_dir, R, v):
         (R / "prose-raw" / f"{sid}.txt").write_text(text, encoding="utf-8")
         (R / "prose" / f"{sid}.txt").write_text(text, encoding="utf-8")
     seams = [{"scene": u["scene"], "after": U[i - 1]["id"], "before": u["id"]} for i, u in enumerate(U) if i and U[i - 1]["scene"] == u["scene"]]
-    _put(R / "collect.json", {"version": v, "missing": [u["id"] for u in U if u["id"] not in chosen], "flagged": flagged, "seams": seams})
+    _put(R / "collect.json", {"version": v, "missing": [u["id"] for u in U if u["id"] not in chosen], "flagged": flagged, "seams": seams,
+                                "problems": _problems(R)})
     _tale(world_dir, R)
     return True, f"{len(by)} scenes; {len(flagged)} units without a clean pick: {', '.join(flagged) or '-'}"
 
@@ -679,7 +697,7 @@ def check(world_dir, R, v):
 
 
 def prep_stitch(world_dir, R, v):
-    return _brief(R, "stitch", "stitcher.md", WORLD=world_dir, RUN=_rel(R), VERSION=v)
+    return _brief(R, "stitch", "stitcher.md", WORLD=world_dir, RUN=_rel(R), VERSION=v, AUTHOR=writer_of(cfg(R))["author"])
 
 
 def after_stitch(world_dir, R, v):
@@ -704,7 +722,8 @@ def claude_collect(world_dir, R, v):
 def prep_readers(world_dir, R, v):
     tale = (ROOT / "upload-g4" / "tale-doc" / f"{Path(world_dir).name}.md").resolve()
     rules = (Path(world_dir) / "world" / "rules.json").resolve()
-    return [_brief(R, f"reader{i}", "cold_reader_prose.md", TALE=tale, RULES=rules, OUT=(R / "readers" / f"prose{i}.md").resolve())
+    return [_brief(R, f"reader{i}", "cold_reader_prose.md", TALE=tale, RULES=rules, OUT=(R / "readers" / f"prose{i}.md").resolve(),
+                   AUTHOR=writer_of(cfg(R))["author"])
             for i in (1, 2)]
 
 
