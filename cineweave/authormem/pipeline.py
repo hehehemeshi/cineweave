@@ -357,6 +357,22 @@ def _known(w):
     return known
 
 
+def _hide_until(w, sc, beats):
+    """[(secret text, index of the first beat that may know it)] for the twists this scene turns (journey/twists.json):
+    the card of an earlier unit of the scene must not hand the writer the answer."""
+    text = {s["id"]: s["text"] for s in w["canon"].get("secrets", [])}
+    out = []
+    for t in w["journey"].get("twists", []):
+        if t["revealed_in"] != sc["id"]:
+            continue
+        evs = {e["id"] for e in sc.get("events", []) for c in e.get("changes", [])
+               if c.get("secret") == t["secret"] and c.get("type") in ("knowledge", "reveal")}
+        at = [i for i, b in enumerate(beats) if evs & set(b.get("events", []))]
+        if at:
+            out.append((text[t["secret"]], at[0]))
+    return out
+
+
 def units(world_dir, length=900, per=3, scene_length=None):
     """Scene units of about `per` script beats, each with a train-shaped card whose events are the beats.
     scene_length {scene id: words} gives a fuller scene more room than `length`."""
@@ -374,12 +390,15 @@ def units(world_dir, length=900, per=3, scene_length=None):
             full = re.sub(r"^Time: (.+)$", lambda m: f"Time: {m.group(1)}; {hour}", full, count=1, flags=re.M)
         head, _, tail = _split_events(full)
         beats = sc["script"]
+        hidden = _hide_until(w, sc, beats)
         for gi, g in enumerate(_groups(len(beats), per)):
             n = max(100, round(length * len(g) / len(beats)))
             lines = [_beat_line(beats[i], names) for i in g]
             before = _beat_line(beats[g[0] - 1], names) if g[0] > 0 else "(this opens the scene)"
             ev = "\n".join(f"{j + 1}. {t}" for j, t in enumerate(lines))
             t = re.sub(r"Length: about \d+ words", f"Length: about {n} words", tail)
+            hide = [x for x, at in hidden if g[-1] < at]
+            t = "\n".join(l for l in t.split("\n") if not any(x in l for x in hide))
             out.append({"id": f"{sc['id']}/u{gi + 1}", "scene": sc["id"], "beats": [beats[i]["beat"] for i in g],
                         "must": lines, "before": before, "length": n, "facts": fact_sheet(w, sc["id"]),
                         "card": f"{head}\nJust before: {before}\nEvents:\n{ev}\n{t}".strip()})

@@ -35,6 +35,16 @@ class PipelineTest(unittest.TestCase):
         for a, b in zip(plain, more):
             self.assertEqual(b["length"] > a["length"], a["scene"] == sid)
 
+    def test_a_twist_is_not_in_the_card_before_its_beat(self):
+        from authormem.loader import load_world
+        world = Path(__file__).resolve().parents[1] / "worlds" / "unpaid-loaf-2"
+        w = load_world(world)
+        text = {s["id"]: s["text"] for s in w["canon"]["secrets"]}
+        us = pipeline.units(world, 900, 3)
+        for t in w["journey"]["twists"]:
+            cards = [text[t["secret"]] in u["card"] for u in us if u["scene"] == t["revealed_in"]]
+            self.assertFalse(cards[0], t["id"])
+
     def test_status_lists_stages_and_next(self):
         s = pipeline.status(TALE)
         for st in ("world", "script", "plan", "pack", "write1", "pick1", "write2", "collect", "stitch", "readers", "report"):
