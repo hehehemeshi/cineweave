@@ -369,6 +369,7 @@ def validate(world):
             warn("MOOD", sc["id"], "chưa ghi tâm trạng của nhân vật điểm nhìn")
     _writer_load_checks(world, warn)
     _logic_checks(world, ix, warn)
+    _twist_checks(world, ix, errs, warn)
     _deadline_checks(world, warn)
     _setup_checks(world, ix, warn)
     from . import visual
@@ -635,6 +636,34 @@ def _deadline_checks(world, warn):
                                                     "mới được giải; hạn đã qua mà cảnh không nói lời thề ra sao")
             elif any(after(when[x["id"]], due) for x in order[i + 1:]):
                 warn("DEADLINE", sc["id"], f"{what} đã qua trong truyện mà không cảnh nào giải hay thi hành nó")
+
+
+def _twist_checks(world, ix, errs, warn):
+    """journey/twists.json: what the reader is let believe, the clues that were fair, and the scene that turns it.
+    A turn is fair when at least three clues in two scenes stand before it, each with a harmless first reading, and a
+    surprise when the reader has not been told its secret earlier. Whether it surprises is for a cold reader."""
+    order = [sc["id"] for _, sc in telling_order(world)]
+    for t in world["journey"].get("twists", []):
+        where = t["id"]
+        bad = [x for x in [t["revealed_in"]] + [c["scene"] for c in t["clues"]] if x not in order]
+        if bad or t["secret"] not in ix["secrets"]:
+            errs.append({"code": "TWIST_REF", "where": where, "msg": f"mã không tồn tại: {bad or t['secret']}"})
+            continue
+        at = order.index(t["revealed_in"])
+        before = [c["scene"] for c in t["clues"] if order.index(c["scene"]) < at]
+        if len(before) < 3 or len(set(before)) < 2:
+            warn("TWIST_CLUES", where, f"mới có {len(before)} manh mối ở {len(set(before))} cảnh trước cú lật (cần 3, ở ít nhất 2 cảnh)")
+        reader = "none"
+        for _, sc in telling_order(world):
+            for c in (c for ev in sc.get("events", []) for c in ev.get("changes", [])):
+                if c.get("secret") == t["secret"] and (c.get("type") == "reveal"
+                                                       or (c.get("type") == "knowledge" and c["who"] == sc.get("pov"))):
+                    if order.index(sc["id"]) < at and KNOW[c["to"]] == 2:
+                        warn("TWIST_EARLY", where, f"người đọc đã biết {t['secret']} từ {sc['id']}, trước cú lật ở {t['revealed_in']}")
+                    if sc["id"] == t["revealed_in"]:
+                        reader = c["to"]
+        if KNOW[reader] < 2:
+            warn("TWIST_REVEAL", where, f"cảnh {t['revealed_in']} không có thay đổi nào cho người đọc biết {t['secret']}")
 
 
 def _logic_checks(world, ix, warn):

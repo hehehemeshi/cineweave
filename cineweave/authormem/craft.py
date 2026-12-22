@@ -43,7 +43,9 @@ def measures(world):
     last = [c["type"] for c in _changes(scs[-1]) if c["type"] in outer]
     lines = [b for sc in scs for b in sc.get("script", [])]
     talk = sum(b.get("kind") == "dialogue" for b in lines)
+    tw = j.get("twists", [])
     return {
+        "twists": (len(tw) < 2, f"{len(tw)} cú lật có ghi manh mối"),
         "threads": (len(used) < 2, ", ".join(f"{k}: {n} cảnh" for k, n in used.items()) or "không có tuyến"),
         "places": (len(places) < 3, f"{len(places)} nơi trong {len(scs)} cảnh"),
         "time_jump": (not jump and not told_late, "có" if jump or told_late else "kể thẳng một mạch, không nhảy thời gian"),

@@ -4152,6 +4152,71 @@
      "type": "object"
     }
    }
+  },
+  "twists": {
+   "type": "object",
+   "properties": {
+    "twists": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "reader_believes": {
+        "type": "string"
+       },
+       "truth": {
+        "type": "string"
+       },
+       "secret": {
+        "type": "string"
+       },
+       "clues": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "scene": {
+           "type": "string"
+          },
+          "what": {
+           "type": "string"
+          },
+          "reads_as": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "scene",
+          "what",
+          "reads_as"
+         ]
+        }
+       },
+       "revealed_in": {
+        "type": "string"
+       },
+       "changes": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "reader_believes",
+       "truth",
+       "secret",
+       "clues",
+       "revealed_in",
+       "changes"
+      ]
+     }
+    }
+   },
+   "required": [
+    "twists"
+   ]
   }
  }
 }

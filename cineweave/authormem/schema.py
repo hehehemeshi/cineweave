@@ -64,7 +64,7 @@ def load_schema():
 
 PARTS = (("world/*.json", "world_part"), ("characters/*.json", "character"),
          ("journey/journey.json", "journey"), ("journey/chapters.json", "chapters"),
-         ("journey/threads.json", "threads"), ("journey/stage-*.json", "stage"),
+         ("journey/threads.json", "threads"), ("journey/twists.json", "twists"), ("journey/stage-*.json", "stage"),
          ("visual/style.json", "visual_style_file"), ("visual/shots-*.json", "shots_file"),
          ("visual/keyframes-*.json", "keyframes_file"), ("visual/cine-*.json", "cine_file"))
 

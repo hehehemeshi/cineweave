@@ -26,7 +26,7 @@ def load_world(path):
                 raise ValueError(f"{f.name}: mục '{key}' đã có ở file khác")
             canon[key] = value
     journey = _read(p / "journey" / "journey.json")
-    for extra in ("chapters", "threads"):
+    for extra in ("chapters", "threads", "twists"):
         f = p / "journey" / f"{extra}.json"
         journey[extra] = _read(f)[extra] if f.exists() else []
     journey["stages"] = sorted((_read(f) for f in (p / "journey").glob("stage-*.json")),
@@ -162,6 +162,7 @@ PARTS = [
                 if c.get("add_debt") or c.get("add_grudge")], "code"),
     ("Thứ tự kể (hồi tưởng)", "journey/chapters.json + told_as của cảnh",
      lambda w: [sc for _, sc in scenes(w) if sc.get("told_as")], "code (cảnh kể lệch phải ghi told_as)"),
+    ("Cú lật và manh mối", "journey/twists.json", lambda w: w["journey"].get("twists", []), "code (đủ manh mối trước cú lật, người đọc chưa biết sớm)"),
     ("Sổ mạch dở", "threads.json + plant/question + development",
      lambda w: w["journey"].get("threads", []) + [c for _, sc in scenes(w) for e in sc.get("events", [])
                                                   for c in e.get("changes", []) if c.get("type") in ("plant", "question")],

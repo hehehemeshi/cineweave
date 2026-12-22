@@ -11,7 +11,7 @@ Mỗi phần của memory là một file nhỏ, sửa riêng được:
 |---|---|
 | `world/` | `meta` (thể loại, lịch), `places` (vùng, địa điểm, đường đi), `factions`, `power` (võ công, phép), `items`, `secrets`, `rules` (luật cứng, tên cấm, lối kể), `themes`, `society`, `prehistory` |
 | `characters/` | Mỗi nhân vật một file: giới tính và đại từ, muốn gì, vết thương, giọng nói, ngoại hình và thói quen (`look`), cung phát triển (`arc`: niềm tin lúc đầu và lúc cuối), trạng thái ban đầu |
-| `journey/` | `journey.json` (chủ đề, điểm đầu, điểm cuối), `chapters.json` (chương: tên, các cảnh, kết bằng gì), `threads.json` (tuyến truyện và câu hỏi của tuyến), mỗi chặng một file `stage-NN.json` chứa các cảnh; mỗi cảnh có chỗ cụ thể, tuyến, tâm trạng vào và ra (`mood`), người không tên (`extras`), sự kiện. Sự kiện có thể có `"key": true` (sự kiện then chốt: bản viết thiếu nó thì không được chọn, khi còn bản khác có; thêm 2026-12-15) |
+| `journey/` | `journey.json` (chủ đề, điểm đầu, điểm cuối), `chapters.json` (chương: tên, các cảnh, kết bằng gì), `threads.json` (tuyến truyện và câu hỏi của tuyến), `twists.json` (cú lật: người đọc tin gì, sự thật, bí mật đứng sau, ít nhất 3 manh mối ở 2 cảnh trước đó kèm cách đọc vô hại, cảnh lật, nó đổi lựa chọn gì; code kiểm `TWIST_*`; không in lên thẻ của người viết; thêm 2026-12-22), mỗi chặng một file `stage-NN.json` chứa các cảnh; mỗi cảnh có chỗ cụ thể, tuyến, tâm trạng vào và ra (`mood`), người không tên (`extras`), sự kiện. Sự kiện có thể có `"key": true` (sự kiện then chốt: bản viết thiếu nó thì không được chọn, khi còn bản khác có; thêm 2026-12-15) |
 | `drafts/` | Tuỳ chọn: `<mã cảnh>.txt` là bài đã viết; thẻ của cảnh sau sẽ kèm đoạn cuối nguyên văn |
 
 Code cũng chia theo việc, trong thư mục `authormem/`:

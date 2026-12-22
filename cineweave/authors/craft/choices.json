@@ -11,6 +11,7 @@
   {"id": "second_reading", "do": "Plan one fact that makes an earlier scene mean something else.", "human": "3.28 of 5", "machine": "2.95 of 5", "measure": "second_reading"},
   {"id": "rising_trouble", "do": "Make each stage cost more than the last, and by a different kind of trouble.", "human": "stronger", "machine": "notably flat in Claude's stories", "measure": "rising"},
   {"id": "more_talk", "do": "Let people talk, to get something from each other, not to discuss the theme.", "human": "more dialogue; 34% use it for philosophy", "machine": "59% use it for philosophy", "measure": "talk"},
+  {"id": "fair_twist", "do": "Plan at least two turns the reader does not see coming (journey/twists.json): what the reader believes, the true thing, three clues with a harmless first reading, the scene that turns it.", "human": "no figure: asked for by the user 2026-12-22", "machine": "no figure", "measure": "twists"},
   {"id": "unsaid_theme", "do": "Keep the theme out of the narrator's mouth.", "human": "52% of narrators explain it", "machine": "77%", "measure": null},
   {"id": "weather_is_weather", "do": "Let the setting sometimes disagree with the mood.", "human": "3.58 of 5 for setting as mirror", "machine": "4.07 of 5", "measure": null}
  ]
