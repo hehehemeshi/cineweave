@@ -1,0 +1,39 @@
+{
+  "id": "c_sarrowen",
+  "status": "draft",
+  "name": "Sarrowen",
+  "age_at_start": 30,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_naravel",
+  "house": "none",
+  "role": "a lampwright of Naravel, who has been making one lamp for longer than he can say",
+  "want": "to know what it is that his work wants",
+  "wound": "he has never finished anything and does not know the word for it",
+  "voice": {
+    "register": "courteous, curious, exact",
+    "catchphrase": "There is always a little more to do",
+    "address": {
+      "c_ilvane": "traveller"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_naravel"
+  },
+  "look": {
+    "build": "slight and quick",
+    "face": "smooth and ageless, pale brows, eyes the colour of lamp-oil",
+    "marks": "",
+    "dress": "a coat with one sleeve still pinned",
+    "habit": "sets down a tool and takes it up again"
+  },
+  "arc": {
+    "start": "there is always a little more to do",
+    "end": "there may be something that work wants besides more work"
+  },
+  "standing": {
+    "reputation": "a fair maker of lamps",
+    "truth": "none has ever been lit for use"
+  }
+}

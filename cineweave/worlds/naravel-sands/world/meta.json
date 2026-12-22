@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "The Light from Naravel",
+    "genre": "medieval",
+    "category": "FANTASY",
+    "lang": "en",
+    "status": "draft",
+    "calendar": {
+      "days_per_year": 360,
+      "seasons": [
+        "winter",
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "named_days": [
+        {
+          "id": "d_eve",
+          "name": "the Eve of Candlefall",
+          "day": 10,
+          "kind": "feast"
+        },
+        {
+          "id": "d_twelfth",
+          "name": "the Twelfth Night of Candlefall",
+          "day": 22,
+          "kind": "feast"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "factions": [
+    {
+      "id": "f_council",
+      "name": "the council of the Net-loft",
+      "type": "village elders",
+      "base": "p_ostrey",
+      "leader_name": "Goodman Hask",
+      "creed": "What Ostrey has settled is settled",
+      "standing": {
+        "reputation": "five slow sure men who have never been wrong aloud",
+        "truth": "they have not forgiven themselves for the three boats lost last winter"
+      },
+      "goals": [
+        {
+          "id": "g_light",
+          "text": "hang a light over Ostrey that will never go out, so that no boat is lost in the dark again",
+          "steps": 3,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "id": "f_naravel",
+      "name": "the folk of Naravel",
+      "type": "makers",
+      "base": "p_naravel",
+      "leader_name": null,
+      "creed": "There is always a little more to do",
+      "standing": {
+        "reputation": "in Ostrey they are lights seen over the Sands, and not much spoken of",
+        "truth": "they mean no harm and do not know what an ending is"
+      }
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_council",
+      "b": "f_naravel",
+      "relation": "neighbours who see each other's lights twelve nights in the year and do not visit"
+    }
+  ]
+}

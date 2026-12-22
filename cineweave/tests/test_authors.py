@@ -21,7 +21,7 @@ class Authors(unittest.TestCase):
         for l in open(ROOT / lib["source"], encoding="utf-8"):
             r = json.loads(l)
             rows[f"row {r['row']} seg {r['seg']}"] = norm(r["text"])
-        for p in lib["patterns"]:
+        for p in lib["patterns"] + lib["world_patterns"]:
             self.assertTrue(p["evidence"], p["id"])
             for e in p["evidence"]:
                 self.assertIn(norm(e["quote"]), rows[e["where"]])
@@ -44,6 +44,16 @@ class Authors(unittest.TestCase):
         self.assertIn("AUTHOR_NAME", {x["code"] for x in validate(w)[1]})
         w["canon"]["scene_patterns"] = []
         self.assertNotIn("AUTHOR_NAME", {x["code"] for x in validate(w)[1]})
+
+
+    def test_dunsany_world_is_clean_and_uses_none_of_the_authors_names(self):
+        w = load_world(str(ROOT / "worlds" / "naravel-sands"))
+        errs, warns = validate(w)
+        self.assertEqual((errs, warns), ([], []))
+
+    def test_world_ways_only_exist_for_the_authors_own_adapter(self):
+        self.assertIn("household", authors.world_menu("dunsany"))
+        self.assertEqual(authors.world_menu("v5-unit"), "")
 
 
 if __name__ == "__main__":

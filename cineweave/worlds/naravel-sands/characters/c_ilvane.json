@@ -1,0 +1,52 @@
+{
+  "id": "c_ilvane",
+  "status": "draft",
+  "name": "Ilvane",
+  "age_at_start": 20,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_council",
+  "house": "none",
+  "role": "the young keeper of Ostrey's shore lantern, who lost her mother in the boats",
+  "want": "a light that no wind can put out, so that no one else waits at a dark window",
+  "wound": "the lantern went out on her watch the night her mother was lost",
+  "voice": {
+    "register": "few words, direct, a little dry",
+    "catchphrase": "There is still the lamp to see to",
+    "address": {
+      "c_davin": "Davin",
+      "c_morwick": "Dame",
+      "c_hask": "Goodman Hask",
+      "c_sarrowen": "lampwright"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_ostrey",
+    "relations": {
+      "c_davin": {
+        "type": "friend from childhood",
+        "feeling": "a love she has begun to say several times"
+      },
+      "c_morwick": {
+        "type": "foster-child",
+        "feeling": "love and trust"
+      }
+    }
+  },
+  "look": {
+    "build": "small and upright",
+    "face": "brown, with grey eyes narrowed by looking out to sea",
+    "marks": "an old lamp-burn on the right wrist",
+    "dress": "a dark blue wool gown and a man's sea-coat",
+    "habit": "hums her mother's cradle song when her hands are busy"
+  },
+  "arc": {
+    "start": "what is lost was lost because a light ended",
+    "end": "a thing may end and not be lost"
+  },
+  "standing": {
+    "reputation": "the girl whose lantern went out",
+    "truth": "the wind did it, and she has not believed so"
+  }
+}

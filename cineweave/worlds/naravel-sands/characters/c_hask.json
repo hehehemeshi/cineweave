@@ -1,0 +1,47 @@
+{
+  "id": "c_hask",
+  "status": "draft",
+  "name": "Goodman Hask",
+  "age_at_start": 61,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_council",
+  "house": "none",
+  "role": "boat-builder and first voice of the council",
+  "want": "never again to count boats in the morning and come out short",
+  "wound": "he sent the three boats out that night",
+  "voice": {
+    "register": "weighty, certain, repeats himself",
+    "catchphrase": "That is settled, then",
+    "address": {
+      "c_ilvane": "girl",
+      "c_davin": "young Thole",
+      "c_morwick": "Dame"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_ostrey",
+    "relations": {
+      "c_ilvane": {
+        "type": "elder to lantern-keeper",
+        "feeling": "guilt that sounds like sternness"
+      }
+    }
+  },
+  "look": {
+    "build": "wide and heavy",
+    "face": "grey beard cut square, red ears",
+    "marks": "two fingers short on the left hand",
+    "dress": "a leather apron he wears even to council",
+    "habit": "counts under his breath"
+  },
+  "arc": {
+    "start": "a thing settled need not be looked at again",
+    "end": "a council may be wrong aloud"
+  },
+  "standing": {
+    "reputation": "the wisest man in Ostrey",
+    "truth": "the most frightened"
+  }
+}

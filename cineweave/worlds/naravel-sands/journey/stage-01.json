@@ -1,0 +1,238 @@
+{
+  "n": 1,
+  "status": "draft",
+  "place": "p_ostrey",
+  "trial": "Choose to fetch the light, knowing the law",
+  "gained": "the law of Naravel, a half-made bird and a promise",
+  "lost": "nothing yet",
+  "realised": "that someone will be at the window for her",
+  "stakes": "the boats of Ostrey",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "status": "draft",
+      "place": "p_ostrey",
+      "spot": "sp_loft",
+      "time": "evening",
+      "present": [
+        "c_ilvane",
+        "c_hask",
+        "c_morwick"
+      ],
+      "pov": "c_ilvane",
+      "thread": "th_light",
+      "mood": {
+        "c_ilvane": {
+          "in": "tired, half listening",
+          "out": "resolved"
+        },
+        "c_hask": {
+          "in": "certain",
+          "out": "relieved, and uneasy at it"
+        },
+        "c_morwick": {
+          "in": "amused",
+          "out": "grave"
+        }
+      },
+      "summary": "On the Eve of Candlefall the council of the Net-loft settles that Ostrey shall have a light that never goes out, and that it must be fetched from Naravel. Ilvane, who keeps the lantern, says she will go. Dame Morwick tells her the law.",
+      "theme_note": "the wish is a good one, and nobody asks what else will never end",
+      "light": {
+        "sources": [
+          {
+            "what": "the stove in the Net-loft",
+            "lit": true
+          },
+          {
+            "what": "one new candle from which all Ostrey's fires will be lit",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "crescent",
+        "note": "the stove-door is open; the sea has drawn off and small pear-coloured lights stand far over the Sands"
+      },
+      "value": {
+        "name": "the safety of the boats",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "On the Eve of Candlefall the five of the council sit round the stove in the Net-loft over warm ale. Goodman Hask, wide and heavy, his grey beard cut square, two fingers short on the left hand, counts under his breath the boats drawn up below, and comes again to three fewer than there were.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Hask says Ostrey must have a light no wind can put out, and nods at the gable window, where the sea has drawn far off and the lights of Naravel stand small and steady over the Long Sands. The others say it over to one another until it is settled.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_council",
+              "goal": "g_light",
+              "advance": 1
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Ilvane has come up to trim the lamp, a small upright woman, brown-faced, with grey eyes narrowed by looking out to sea and an old lamp-burn on her right wrist, in a man's sea-coat. It was on her watch the shore lantern blew out last winter, the night her mother Senna was lost with the boats. She says that she will go, since there is still the lamp to see to.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Dame Morwick, shrunken and light in three shawls, with very bright black eyes, has climbed the loft stair to be warm. She tells Ilvane the law of Naravel: a night and a day to walk there, only while Candlefall lasts; one thing may be carried out, and for it she must leave something of her own without its ending, and it will never be ended for her.",
+          "changes": [
+            {
+              "type": "power",
+              "who": "c_ilvane",
+              "skill": "k_bargain",
+              "level": 1
+            },
+            {
+              "type": "rumour",
+              "skill": "k_bargain",
+              "text": "whoever carries a thing out of Naravel must leave there something of her own without its ending"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e5",
+          "text": "Ilvane asks how the old woman knows so much of it. Morwick draws a bone comb of strange make through her white hair and says she has had her supper and will go home.",
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_comb",
+              "text": "What did Morwick leave in Naravel for her comb?"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "After midnight on the Twelfth Night, Hask reminds them, the sea comes back over the Sands to the notch in the Tide-stone, as it has always done. Ilvane must be home before it.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_tide",
+              "text": "after midnight on the Twelfth Night the sea comes back over the Long Sands and stops at the notch in the Tide-stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "status": "draft",
+      "place": "p_ostrey",
+      "spot": "sp_lasthouse",
+      "time": "night",
+      "present": [
+        "c_ilvane",
+        "c_davin"
+      ],
+      "pov": "c_davin",
+      "thread": "th_love",
+      "mood": {
+        "c_ilvane": {
+          "in": "brisk, to hide fear",
+          "out": "tender, unsaid"
+        },
+        "c_davin": {
+          "in": "glad, then afraid for her",
+          "out": "steadfast and wretched"
+        }
+      },
+      "summary": "At the last house before the Sands Davin gives Ilvane a carved tern that wants one feather, and swears to keep a light in his window until she is home. Neither says the thing each has begun to say.",
+      "theme_note": "two unfinished words and one unfinished bird",
+      "light": {
+        "sources": [
+          {
+            "what": "a lantern in the seaward window of the last house",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "crescent",
+        "note": "starlight on wet sand beyond the door"
+      },
+      "value": {
+        "name": "the word between them",
+        "in": "+",
+        "out": "-"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "Late that night Ilvane knocks at the last house, which stands alone where the shingle meets the Sands. Davin Thole, long and stooping, fair and wind-reddened, with a crooked front tooth and shavings caught in his tarred jersey, gets up from his bench and forgets to put down the knife.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "She packs bread and a cheese on his table and hums her mother's cradle song as she does it. Davin, tying the bundle, hums the fall of the last line with her before he knows it; she asks where he had that, and he says one hears things, mending nets.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_song",
+              "text": "Davin hums the last line of Ilvane's cradle song, and will not say how he knows it"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "He takes from the bench a tern carved in driftwood, no longer than his hand, whole but for the last feather of the left wing, and says it wants a little yet. In Ostrey a thing half made may be given only as a promise. She puts it in her pocket.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_bird",
+              "to": "c_ilvane"
+            },
+            {
+              "type": "plant",
+              "id": "pl_bird",
+              "text": "the wooden tern wants the last feather of its left wing"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Davin swears to keep his window lit every night until she is home, and to be at the Tide-stone each dawn, and says he will finish the bird when she brings it back. He has the wrong words for the rest of it.",
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_davin",
+              "to": "c_ilvane",
+              "act": "swear",
+              "kind": "love_service",
+              "text": "keep the lantern lit in the last house every night until Ilvane is home",
+              "token": "i_bird",
+              "deadline": {
+                "from": "s1-2",
+                "days": 12,
+                "time": "midnight"
+              }
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e5",
+          "text": "At the door she says his name and begins a sentence, and he begins one also; and each stops for the other. Then she goes down the shingle past the Tide-stone, and he watches her lantern over the Sands until it is one with the far lights.",
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_word",
+              "text": "Will either of them say it?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

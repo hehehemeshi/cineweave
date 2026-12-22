@@ -1,0 +1,88 @@
+{
+  "regions": [
+    {
+      "id": "r_shore",
+      "name": "the Ostrey shore",
+      "climate": "grey winters, salt wind, little snow, early dark"
+    },
+    {
+      "id": "r_naravel",
+      "name": "the country beyond the Sands",
+      "climate": "always the hour just before lamps are lit; no wind"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_ostrey",
+      "name": "Ostrey",
+      "type": "fishing village",
+      "region": "r_shore",
+      "terrain": "some thirty low houses of tarred board and flint behind a shingle bank, with boats drawn up between them; north of the Sands a narrow deep channel called the Gut never runs dry, and boats come home by it even at Candlefall",
+      "controlled_by": "f_council",
+      "signature": "nets drying on every fence and the smell of tar and bread",
+      "spots": [
+        {
+          "id": "sp_loft",
+          "name": "the Net-loft",
+          "detail": "a long warm room over the net-store, a stove, five stools, and a gable window that looks to the sea"
+        },
+        {
+          "id": "sp_morwick",
+          "name": "Dame Morwick's house",
+          "detail": "one room, a bed by the hearth, a bread-oven, and a bone comb of strange make on the shelf"
+        },
+        {
+          "id": "sp_lasthouse",
+          "name": "the last house",
+          "detail": "Davin's house, alone past the end of the village where the shingle meets the Sands; a bench, shavings on the floor, a lantern in the seaward window"
+        }
+      ]
+    },
+    {
+      "id": "p_sands",
+      "name": "the Long Sands",
+      "type": "tidal sands",
+      "region": "r_shore",
+      "terrain": "flat wet sand to the edge of sight, ribbed by the tide, bare only in the twelve nights of Candlefall",
+      "controlled_by": null,
+      "signature": "no sound but one's own feet, and far lights that come no nearer",
+      "spots": [
+        {
+          "id": "sp_tidestone",
+          "name": "the Tide-stone",
+          "detail": "a leaning grey stone at the foot of the shingle; the sea has never in memory come above the notch cut in it"
+        }
+      ]
+    },
+    {
+      "id": "p_naravel",
+      "name": "Naravel",
+      "type": "far country",
+      "region": "r_naravel",
+      "terrain": "a town of low lit streets where every wall wants its last course of stone and every stair one step",
+      "controlled_by": null,
+      "signature": "hammers and voices always at work and nothing ever laid by",
+      "spots": [
+        {
+          "id": "sp_lampshop",
+          "name": "Sarrowen's shop",
+          "detail": "an open front hung with lamps, each wanting one pane; a bench worn hollow, a loaf in the ashes still pale"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_ostrey",
+      "to": "p_sands",
+      "days": 0,
+      "note": "down the shingle from the last house, a few minutes' walk"
+    },
+    {
+      "from": "p_ostrey",
+      "to": "p_naravel",
+      "days": 1,
+      "note": "a night and a day on foot over the Long Sands, only in the twelve nights of Candlefall"
+    }
+  ]
+}

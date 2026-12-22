@@ -130,6 +130,9 @@ def new(world_dir, wish_file, **opts):
 def prep_world(world_dir, R, v):
     c = cfg(R)
     voice = writer_of(c)["voice"] if c["writer"] == "qwen-beats" else "Match the voice the wish asks for."
+    ways = authors.world_menu(c.get("lora")) if c["writer"] == "qwen-beats" else ""
+    if ways:        # only for a world written for that author's own adapter
+        voice += "\n\nDevelop the world the way this author does (never with the author's own places, people or plots):" + ways
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
                   WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu())
 

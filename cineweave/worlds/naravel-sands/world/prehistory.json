@@ -1,0 +1,34 @@
+{
+  "prehistory": [
+    {
+      "id": "pre1",
+      "when": "sixty years before the tale",
+      "text": "Morwick, a girl then, crossed the Long Sands at Candlefall and made the bargain of Naravel for a bone comb. She left there the end of a quarrel with her sister, thinking it no loss; the two never made it up, and the sister is dead.",
+      "involves": [
+        "c_morwick"
+      ],
+      "skill": "k_bargain",
+      "secret": "s_comb"
+    },
+    {
+      "id": "pre2",
+      "when": "the winter before the tale",
+      "text": "Three boats of Ostrey were lost on a black night when the wind put out the shore lantern. Ilvane's mother Senna, who had gone out with the boats, was in one of them. She left her daughter a cradle song.",
+      "involves": [
+        "c_ilvane",
+        "c_hask",
+        "c_davin"
+      ]
+    },
+    {
+      "id": "pre3",
+      "when": "in the years before the tale",
+      "text": "Davin, mending nets below Ilvane's window of an evening, learned the cradle song from first word to last, and told no one.",
+      "involves": [
+        "c_davin",
+        "c_ilvane"
+      ],
+      "secret": "s_verse"
+    }
+  ]
+}

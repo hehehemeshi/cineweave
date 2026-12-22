@@ -208,5 +208,107 @@
    ],
    "status": "draft"
   }
+ ],
+ "world_patterns_note": "How this author develops a world. Used only for a world written for this author's own adapter; worlds/naravel-sands is built on them.",
+ "world_patterns": [
+  {
+   "id": "wonder_next_door",
+   "name": "The far land lies beside an ordinary one",
+   "text": "Start from a plain village with its own work and food. The wonder is a place one can walk to, and the people nearest it do not speak of it.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7001 seg 2",
+     "quote": "He dwelt near the very edge of the fields we know, yet of any hint of anything lying beyond them he or his wife said nothing."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "other_law_not_evil",
+   "name": "The far land has another law, not another morality",
+   "text": "Give the far land one difference in how things are, held to calmly, with no villain behind it. Trouble comes from the two laws meeting.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7031 seg 1",
+     "quote": "for time moves through the dells of Elfland as over no field of man."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7403 seg 1",
+     "quote": "As the troll passed over the threshold the wooden clock ticked again."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "wonder_goes_both_ways",
+   "name": "Each side wonders at the other",
+   "text": "What is common here is a marvel to someone from there. Let the stranger's eye show the reader the ordinary world.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7008 seg 1",
+     "quote": "For more than all things else that she had seen since she came to these fields of ours she had wondered at the stars."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7028 seg 1",
+     "quote": "He did not know what cobwebs were, never having seen them in Elfland, but he admired their workmanship."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "wish_granted_too_well",
+   "name": "A sensible wish is granted in full",
+   "text": "Let steady people ask for something, for a good reason, and get exactly that, and find out what else it does.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 2",
+     "quote": "They had wished for magic, and now it had come."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7034 seg 1",
+     "quote": "And then they disputed awhile as to how much magic they had wished in the olden time"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "no_villain_but_longing",
+   "name": "Longing moves the tale",
+   "text": "Characters act because they want what is on the other side, or someone who is; let no one need to be wicked.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7409 seg 1",
+     "quote": "he would meet Lirazel unaged in Elfland, with never one smile lost to the raging years"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "wonder_uses_kitchen_things",
+   "name": "Wonder is made of household things",
+   "text": "Magic is done with gardens, brooms and lamps, and told as soberly as baking.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7000 seg 1",
+     "quote": "And she bade him gather thunderbolts in her garden, in the soft earth under her cabbages."
+    }
+   ],
+   "status": "draft"
+  }
  ]
 }

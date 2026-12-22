@@ -22,6 +22,13 @@ def library(code):
     return {p["id"]: p for p in json.loads(f.read_text(encoding="utf-8"))["patterns"]}
 
 
+def world_menu(code):
+    """How this author develops a world, for a new world written for the author's own adapter ("" when none)."""
+    f = AUTHORS / str(code) / "patterns.json"
+    rows = json.loads(f.read_text(encoding="utf-8")).get("world_patterns", []) if f.exists() else []
+    return "".join(f"\n  - {p['name']}: {p['text']}" for p in rows)
+
+
 def own_names(code):
     f = AUTHORS / str(code) / "profile.json"
     return json.loads(f.read_text(encoding="utf-8"))["naming"]["banned_names"] if f.exists() else []

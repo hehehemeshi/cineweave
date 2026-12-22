@@ -1,0 +1,41 @@
+{
+  "power": {
+    "sources": [
+      "the law of Naravel"
+    ],
+    "ranking": "There are no grades. Anyone who has walked the Sands and been told the law may bargain; few have wished to twice.",
+    "skills": [
+      {
+        "id": "k_bargain",
+        "name": "the bargain of Naravel",
+        "kind": "bargain",
+        "owner_faction": null,
+        "cost": "the one who bargains leaves something of her own there without its ending, and for her it is never ended",
+        "pay_each_use": true,
+        "uses": {
+          "times": 1,
+          "per_days": 360
+        },
+        "magic": {
+          "standing": "lawful"
+        },
+        "acquired_by": "told by one who has crossed the Sands to one who means to cross",
+        "counters": [],
+        "does": "lets one thing made in Naravel be carried over the Long Sands to Ostrey",
+        "source": "the law of Naravel, which no one there made and no one there questions",
+        "duration": "as long as the thing left behind goes without its ending",
+        "limits": [
+          "one thing only, and one bargain in a year",
+          "the light so carried lets nothing near it come to an end"
+        ],
+        "weakness": [
+          "if the ending of what was left is freely given by another, the thing carried out is lost"
+        ],
+        "transmission": {
+          "by": "master",
+          "restricted": "told by mouth, never written"
+        }
+      }
+    ]
+  }
+}

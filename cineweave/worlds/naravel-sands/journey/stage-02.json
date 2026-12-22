@@ -1,0 +1,328 @@
+{
+  "n": 2,
+  "status": "draft",
+  "place": "p_naravel",
+  "trial": "Strike a bargain with people who do not know what an ending is",
+  "gained": "the light that never fails, and a boat brought home",
+  "lost": "the last verse of her mother's song",
+  "realised": "that something in Ostrey has stopped",
+  "stakes": "the song, and all that Ostrey has begun",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "status": "draft",
+      "place": "p_naravel",
+      "spot": "sp_lampshop",
+      "time": "dusk",
+      "present": [
+        "c_ilvane",
+        "c_sarrowen"
+      ],
+      "pov": "c_ilvane",
+      "thread": "th_light",
+      "mood": {
+        "c_ilvane": {
+          "in": "footsore, wary",
+          "out": "moved, uneasy"
+        },
+        "c_sarrowen": {
+          "in": "busy, content",
+          "out": "troubled by a new thing"
+        }
+      },
+      "summary": "Ilvane comes to Naravel, where nothing is ever finished, and finds the lampwright Sarrowen. She marvels at his lights; he marvels at her song, because it stops.",
+      "theme_note": "each country wonders at the thing the other takes for nothing",
+      "light": {
+        "sources": [
+          {
+            "what": "many small unmoving pear-coloured flames in unfinished lamps",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "the hour just before lamps are lit, which in Naravel does not pass"
+      },
+      "value": {
+        "name": "her errand",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "After a night and a day upon the Sands Ilvane walks into Naravel at the hour before lamps are lit, and it goes on being that hour. Every wall wants its last course of stone, every stair one step, and everywhere there are hammers and cheerful voices.",
+          "changes": [
+            {
+              "type": "memory",
+              "who": "c_ilvane",
+              "id": "m_walk",
+              "text": "a night and a day on the Long Sands, with no sound but her own feet"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "In an open shop hung with lamps, each wanting one pane, she finds Sarrowen, slight and quick, smooth of face, with pale brows and eyes the colour of lamp-oil and one sleeve of his coat still pinned. He has a loaf in the ashes, which he looks at and puts back; it has been nearly done, he tells her, for a long while.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "She holds her wet sleeve before one of his flames, and then blows on it with all her breath, and it does not so much as lean. She asks if it ever fails. Sarrowen says nothing that begins beside it comes to its end; and he says it as a man praises his wares.",
+          "changes": [
+            {
+              "type": "false_belief",
+              "who": "c_ilvane",
+              "id": "fb_light",
+              "about": "s_light",
+              "holds": "the lampwright only means that the flame itself will never fail"
+            },
+            {
+              "type": "plant",
+              "id": "pl_law",
+              "text": "Sarrowen says that nothing that begins beside the light comes to its end"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Waiting for him to find a lantern, she hums the cradle song to its close. Sarrowen lets fall his hammer. He asks her what she did at the last; and when she says that she did nothing, that it was over, he asks her to do it again.",
+          "changes": [],
+          "key": true
+        }
+      ],
+      "days_before": 1
+    },
+    {
+      "id": "s2-2",
+      "status": "draft",
+      "place": "p_naravel",
+      "spot": "sp_lampshop",
+      "time": "dusk",
+      "present": [
+        "c_ilvane",
+        "c_sarrowen"
+      ],
+      "pov": "c_ilvane",
+      "thread": "th_light",
+      "mood": {
+        "c_ilvane": {
+          "in": "hopeful",
+          "out": "bereft without knowing how much"
+        },
+        "c_sarrowen": {
+          "in": "longing",
+          "out": "holding what he cannot use"
+        }
+      },
+      "summary": "Sarrowen will give his light for the ending of the song. Ilvane counts it cheap, strikes the bargain, and going home finds that the song stops short in her mouth.",
+      "theme_note": "she sells the end of her mother's song to save other people's mothers",
+      "light": {
+        "sources": [
+          {
+            "what": "the one flame in Sarrowen's lantern",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "the same unpassing dusk"
+      },
+      "value": {
+        "name": "her mother's song",
+        "in": "+",
+        "out": "-"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "Sarrowen sets one flame, the colour of a pear, in a lantern that wants a pane, and will take no silver. The law is the law, he says: she must leave a thing of hers without its ending. He would like it to be the song. The light is hers, he adds, for as long as the song wants its end.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_term",
+              "text": "the light is Ilvane's for as long as the song wants its end"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ilvane thinks of three boats, and of all the windows of Ostrey lit for people not home, and thinks a few notes a small price. She sings it through, all but the last verse, and there she stops, and leaves it.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_ilvane",
+              "skill": "k_bargain",
+              "text": "leaves the last verse of her mother's cradle song in Naravel; she will never be able to end it again"
+            },
+            {
+              "type": "item",
+              "item": "i_light",
+              "to": "c_ilvane"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Sarrowen thanks her and stands listening for what comes next, his head on one side, as one waits on a stair for a step; and he is so standing when she looks back from the end of the street.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_sarrowen",
+              "to": "c_ilvane",
+              "set": {
+                "type": "maker and buyer",
+                "feeling": "gratitude and a new unease"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_sarrowen",
+              "to": "there may be something that work wants besides more work"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "On the Sands with the light in her hand she hums to keep her feet moving, and comes to the last verse, and there is nothing there. She tries it from the beginning. Behind her the hammers of Naravel are a long time growing faint; and before her is one low window, lit.",
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_song",
+              "text": "Can the song ever be ended again?"
+            }
+          ],
+          "key": true
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_ilvane",
+          "skill": "k_bargain"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_sarrowen",
+          "item": "i_light"
+        }
+      ]
+    },
+    {
+      "id": "s2-3",
+      "status": "draft",
+      "place": "p_ostrey",
+      "spot": "sp_loft",
+      "time": "evening",
+      "present": [
+        "c_ilvane",
+        "c_davin",
+        "c_hask"
+      ],
+      "pov": "c_ilvane",
+      "thread": "th_light",
+      "mood": {
+        "c_ilvane": {
+          "in": "proud and weary",
+          "out": "uneasy"
+        },
+        "c_davin": {
+          "in": "overjoyed",
+          "out": "puzzled at his own hands"
+        },
+        "c_hask": {
+          "in": "solemn",
+          "out": "happy, for the first time in a year"
+        }
+      },
+      "summary": "The light is hung in the gable of the Net-loft and brings a late boat home through fog. Ostrey rejoices. Then the feast bread will not bake, and Davin cannot cut the last feather.",
+      "theme_note": "the gift does all that was asked of it",
+      "light": {
+        "sources": [
+          {
+            "what": "the light from Naravel in the gable window",
+            "lit": true
+          },
+          {
+            "what": "the stove",
+            "lit": true
+          }
+        ],
+        "sky": "fog",
+        "moon": "hidden",
+        "note": "fog to the doorsills; the new light goes through it as if it were air"
+      },
+      "value": {
+        "name": "the safety of the boats",
+        "in": "+",
+        "out": "-"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "Ilvane is home, having met Davin at the Tide-stone in the grey of the morning, and she tells him that he may let his window go dark. That evening Goodman Hask hangs the light from Naravel in the gable of the Net-loft with his own hands.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_light",
+              "to": "c_hask"
+            },
+            {
+              "type": "oath",
+              "who": "c_davin",
+              "to": "c_ilvane",
+              "act": "release",
+              "kind": "love_service",
+              "text": "keep the lantern lit in the last house every night until Ilvane is home"
+            },
+            {
+              "type": "clock",
+              "faction": "f_council",
+              "goal": "g_light",
+              "advance": 2
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Fog has come in thick, and one boat is late; and the light goes out through the fog as though there were none, and the boat comes up the Gut along it with four men aboard. Hask counts the boats and comes out even. He says that that is settled, then, and wipes his face with his apron.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Below in the lane the women have set the feast loaves to bake, and open the oven, and shut it, and open it. The loaves are pale. It is good flour, they say; it wants a little longer.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_bread",
+              "text": "within the light of Naravel the feast loaves will not bake through"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Ilvane gives Davin back the wooden tern to be finished. He sits down with it under the light, and sets his knife to the last feather, and the knife slips; and he turns the bird over, and tries again, and it slips.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_bird",
+              "to": "c_davin"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e5",
+          "text": "He asks her, not looking up, how the walk was, and why she is not humming. She says that she is tired.",
+          "changes": []
+        }
+      ],
+      "days_before": 2
+    }
+  ]
+}
