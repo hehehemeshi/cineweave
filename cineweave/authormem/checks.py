@@ -9,7 +9,7 @@ from pathlib import Path
 from .base import *
 from .loader import *
 from .state import *
-from . import hard_rules
+from . import authors, hard_rules
 from .genre import PACKS, banned_names, call, genre_of, house_of, labels, name_hit, oath_kinds, pack_of
 
 CHANGE_REFS = {  # change type -> [(field, index kind)]
@@ -181,6 +181,14 @@ def validate(world):
             errs.append({"code": "GENDER", "where": ch["id"], "msg": "thiếu giới tính"})
         if not ch.get("pronoun"):
             warns.append({"code": "PRONOUN", "where": ch["id"], "msg": f"chưa có đại từ người kể dùng ({words['pronoun_hint']})"})
+
+    for x in authors.broken(world):
+        errs.append({"code": "PATTERN", "where": "world/rules.json",
+                     "msg": f"scene_patterns: không có khuôn '{x.get('pattern')}' trong authors/{x.get('author')}/patterns.json"})
+    for code in sorted({p["author"] for p in authors.linked(world)}):
+        for name, kind, rid in all_names(world):
+            if any(name_hit(b, name) for b in authors.own_names(code)):
+                warn("AUTHOR_NAME", rid, f"tên '{name}' trùng tên trong sách của tác giả '{code}' mà thế giới đang nối tới")
 
     _check_refs(world, ix, errs)
     kinds = oath_kinds(pack)

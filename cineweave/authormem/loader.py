@@ -8,6 +8,7 @@ A world folder holds:
 import json
 from pathlib import Path
 
+from . import authors
 from .genre import call, labels, pack_of
 
 
@@ -129,6 +130,8 @@ PARTS = [
     ("Bí mật", "world/secrets.json", lambda w: w["canon"].get("secrets", []), "code"),
     ("Luật cứng, tên cấm, lối kể", "world/rules.json", lambda w: w["canon"].get("hard_rules", []),
      "tên cấm: code; còn lại: câu chữ"),
+    ("Khuôn dựng cảnh (nối tới authors/)", "world/rules.json (scene_patterns)", authors.linked,
+     "code (mã khuôn phải có trong authors/<mã>/patterns.json)"),
     ("Chủ đề", "world/themes.json", lambda w: w["canon"].get("themes", []), "câu chữ"),
     ("Xã hội và phong tục", "world/society.json", lambda w: [w["canon"]["society"]] if w["canon"].get("society") else [], "câu chữ"),
     ("Tiền sử", "world/prehistory.json", lambda w: w["canon"].get("prehistory", []), "câu chữ"),
@@ -187,8 +190,7 @@ PARTS = [
     ("Truy nguồn về tác phẩm", "trường source của bất kỳ mục nào",
      lambda w: _with_source([w["canon"], w["characters"], w["journey"]], []), "chờ kho văn"),
 ]
-NOT_DEFINED = ["Khuôn dựng cảnh của tác giả (cần kho văn)",
-               "Nhánh giả định (bằng chứng yếu, không làm)"]
+NOT_DEFINED = ["Nhánh giả định (bằng chứng yếu, không làm)"]
 
 
 def _changes(world, kind):

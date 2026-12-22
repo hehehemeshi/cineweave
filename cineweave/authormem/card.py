@@ -9,6 +9,7 @@ from pathlib import Path
 from .base import *
 from .loader import *
 from .state import *
+from . import authors
 from .checks import validate
 from .genre import LABELS, NEUTRAL, call, for_vi, how_vi, labels, oath_kinds, pack_of
 
@@ -192,6 +193,7 @@ def cut_card(world, scene_id, allow_draft=False):
         "power": [], "items": [], "relations": [], "secrets": [], "voice": [],
         "recalls": [], "theme": {"question": theme.get("question"), "note": sc.get("theme_note")},
         "narrative_style": world["canon"].get("narrative_style"),
+        "scene_patterns": [authors.line(p) for p in authors.linked(world)],
         "hard_rules": [r["text"] for r in world["canon"].get("hard_rules", [])],
         "society": {k: v for k, v in world["canon"].get("society", {}).items() if k != "status"},
         "prehistory": [{"when": p.get("when"), "text": p["text"]} for p in world["canon"].get("prehistory", [])
@@ -420,7 +422,7 @@ BLOCK_PRIORITY = {"Có mặt": 1, "Việc xảy ra": 1, "Thay đổi sau cảnh 
                   "Chương và tuyến truyện": 2, "Ngoại hình lúc vào cảnh": 3, "Ký ức gợi lại": 3, "Chủ đề": 3,
                   "Mạch đang dở": 3, "Danh tiếng và bản chất": 3, "Lời thề lúc vào cảnh": 2,
                   "Tín điều của thế lực": 4, "Mục tiêu của thế lực": 4, "Mạch truyện": 4,
-                  "Lối kể": 4, "Người không tên trong cảnh": 4, "Luật cứng của thế giới": 5,
+                  "Lối kể": 4, "Khuôn dựng cảnh (chọn nhiều nhất một, khi hợp cảnh)": 4, "Người không tên trong cảnh": 4, "Luật cứng của thế giới": 5,
                   "Xã hội và phong tục": 5,
                   "Tiền sử liên quan (người viết biết; nhân vật chỉ biết theo mục Bí mật)": 5,
                   "Đoạn văn ngay trước (nguyên văn)": 3}
@@ -588,6 +590,7 @@ def render_card(card, fmt="lines", budget=None):
         blocks.append(("Đoạn văn ngay trước (nguyên văn)", ["## Đoạn văn ngay trước (nguyên văn)",
                                                             cont["preceding_passage"]]))
     out += block("Lối kể", [card["narrative_style"]])
+    out += block("Khuôn dựng cảnh (chọn nhiều nhất một, khi hợp cảnh)", card.get("scene_patterns", []))
     out += block("Luật cứng của thế giới", card["hard_rules"])
     out += block("Xã hội và phong tục", [f"{SOCIETY_VI.get(k, k)}: {v}" for k, v in card["society"].items()])
     out += block("Tiền sử liên quan (người viết biết; nhân vật chỉ biết theo mục Bí mật)",

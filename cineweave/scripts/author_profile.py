@@ -79,7 +79,7 @@ def main():
 
     prof = {"author": a.code, "name": a.author, "lang": "en", "status": "draft",
             "note": "Machine-measured draft. layer is 'unsure' everywhere: one contrast author is not enough to call an "
-                    "item the author's own (spec section 4). No code reads this file yet.",
+                    "item the author's own (spec section 4). authormem/authors.py reads only the names.",
             "corpus": {"source": a.cards, "passages": len(rows), "words": m["words"], "works": dict(books)},
             "narrative": [
                 item("nar.sentence_length", "narrative", "Mean sentence length in words", "sentence_words_mean", "sentence"),

@@ -3,7 +3,7 @@
  "name": "Lord Dunsany",
  "lang": "en",
  "status": "draft",
- "note": "Machine-measured draft. layer is 'unsure' everywhere: one contrast author is not enough to call an item the author's own (spec section 4). No code reads this file yet.",
+ "note": "Machine-measured draft. layer is 'unsure' everywhere: one contrast author is not enough to call an item the author's own (spec section 4). authormem/authors.py reads only the names.",
  "corpus": {
   "source": "data/dunsany-books/cards_house_fit.jsonl",
   "passages": 206,

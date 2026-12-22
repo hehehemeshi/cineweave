@@ -299,8 +299,8 @@ Không tính vào danh mục: phần train model, đánh giá văn, chọn bản
 | Thành phần | Nghĩa | Bàn ở đâu | Trạng thái | Ở đâu | Ví dụ thật |
 |---|---|---|---|---|---|
 | Lối kể (`narrative_style`) | Ngôi kể, giọng chung (bản tạm) | [111] [174] [193] | có trong schema và có dữ liệu | `world_part.narrative_style` | `Third person, close to one person in each scene.` (elder-thirty/world/rules.json) |
-| Khuôn dựng cảnh (`scene_patterns`) | Cách tác giả mở cảnh, dựng trận đánh, kết chương | [111] [174] [193] [519] | có trong schema, chưa có dữ liệu | `world_part.scene_patterns[]` (rỗng ở cả hai thế giới) | — |
-| Hồ sơ tác giả (`authors/<mã>/profile.json`) | Ghi tác giả viết thế nào, mỗi mục có nguồn | [1710] [1731]; HS mục 1–2 | chỉ bàn, chưa làm | chỉ có đặc tả, chưa có thư mục | — |
+| Khuôn dựng cảnh (`scene_patterns`) | Cách tác giả mở cảnh, dựng trận đánh, kết chương | [111] [174] [193] [519] | có trong schema và có dữ liệu (làm 2026-12-22) | `world_part.scene_patterns[]` nối tới `authors/<mã>/patterns.json`; code `authormem/authors.py`, lỗi `PATTERN`, cảnh báo `AUTHOR_NAME` | `{"author": "dunsany", "pattern": "thing_speaks"}` (weaver-wending/world/rules.json) |
+| Hồ sơ tác giả (`authors/<mã>/profile.json`) | Ghi tác giả viết thế nào, mỗi mục có nguồn | [1710] [1731]; HS mục 1–2 | làm một phần (2026-12-22) | `authors/dunsany/profile.json`: số đo lối kể và tên riêng, bản nháp; code mới chỉ đọc tên | — |
 | Khuôn tên theo loại tên | Người, ngoại hiệu, địa danh, môn phái, chiêu thức, vật báu: số âm tiết, thành phần, lớp nghĩa, ai có tên | HS 2.1 | chỉ bàn, chưa làm | chưa có | — |
 | Ngôi kể và khoảng cách | Ngôi ba bám một người hay người kể chen lời bình | [111]; HS 2.2 | chỉ bàn, chưa làm | chỉ có câu tạm trong `narrative_style` | — |
 | Nhịp câu | Phân bố độ dài câu, tách cảnh đánh và cảnh tả | HS 2.2 | chỉ bàn, chưa làm | `measure.py` đếm được trên văn, chưa có trường hồ sơ | — |

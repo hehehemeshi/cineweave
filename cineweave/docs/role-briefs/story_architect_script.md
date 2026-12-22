@@ -11,5 +11,7 @@ Write {OUT}: a proposal (project_id "{PROJECT}", task_id "sa-script", role "stor
 - Any rule or limit the story leans on later must be spoken or shown in a beat before the scene that uses it.
 - A vow or threat with a deadline (an oath change with `deadline`) must be settled, kept or broken by that day and time of day; `memory.py check` warns DEADLINE otherwise.
 - When someone harms a person (injury or death with `by`), anyone present who loves that person must act, or the scene must say why not in `holds_back` {who: why}; `memory.py check` warns PROTECTOR_IDLE otherwise. The reason must hold for a reader, not only exist.
+- Scene patterns this world is connected to (use at most one in a scene, only where it fits, as something that happens in a beat; add no new fact, person or magic for it):
+{PATTERNS}
 Validate: `python3 memory.py apply {WORLD} {OUT}` (no --commit) until 0 errors. Do not edit anything else.
 Final report (short, English): beats per scene, key events covered, apply output.

@@ -1,0 +1,212 @@
+{
+ "author": "dunsany",
+ "name": "Lord Dunsany",
+ "source": "data/dunsany-books/cards_house_fit.jsonl",
+ "note": "How scenes are built, not how sentences sound: safe for any writer. text, use_when and limit are Claude's wording; evidence is Dunsany's own text. Sentence-level voice stays in profile.json and goes only with the author's own adapter.",
+ "patterns": [
+  {
+   "id": "far_sound",
+   "name": "A sound that comes from far off",
+   "text": "Let one far sound (a horn, a bell, a cry) reach the scene at a turn of the day, and let it mean something to one person there: a sign, a memory, a warning.",
+   "use_when": "evening or dawn scenes; waiting; a choice about to be made",
+   "limit": "The sound has an earthly source the memory knows; it is not magic unless power.json says so.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 1",
+     "quote": "if he heard the horns at evening he knew that it was well with him."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7064 seg 1",
+     "quote": "Tinkle-ting said the bells of a church, invisible among the houses of that far village."
+    },
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7207 seg 1",
+     "quote": "it was like a church bell tolling beyond hills for the death of some one unknown and far away."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "sky_clock",
+   "name": "The hour told by sky and creatures",
+   "text": "Tell the hour by what the light, birds and stars do, and let a person read it and act on it (how far is left to go, who is late).",
+   "use_when": "travel; arrivals; any scene with a deadline",
+   "limit": "Must agree with the scene's time and light.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7001 seg 1",
+     "quote": "evening decked herself to receive the Evening Star."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7065 seg 1",
+     "quote": "But when Rodriguez looked up at the sky to see how much light was left"
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7222 seg 1",
+     "quote": "there were no clouds, only the chill blue sky and the imminence of stars"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "homely_beside_wonder",
+   "name": "The homely thing beside the great one",
+   "text": "Set a kitchen, a tool or a meal beside the great or dreadful matter, and give it real work to do in the scene.",
+   "use_when": "scenes of magic, danger or high feeling; before or after a climax",
+   "limit": "The homely thing is ordinary for the world's society; it is not there for a joke that breaks the danger.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7000 seg 1",
+     "quote": "And she bade him gather thunderbolts in her garden, in the soft earth under her cabbages."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7060 seg 1",
+     "quote": "but Morano, looking back upon this merciful change, always attributed it to fried bacon."
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7222 seg 1",
+     "quote": "It was not for many days that any other man tried to make for himself an iron sword by cooking the same kind of small furry beast that Loz had tried to cook."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "quiet_end",
+   "name": "End on a small quiet thing",
+   "text": "Close the scene after the turn on one small outward thing: an answering sound, a person asleep, two people walking. No comment on what it meant.",
+   "use_when": "scenes whose value turn is already done before the last beat",
+   "limit": "Not for a chapter's last scene when it must end on a strong turn.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7407 seg 2",
+     "quote": "Upon this thought he slept."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7072 seg 1",
+     "quote": "until his hoof-beats were heard no more in Lowlight and he and his horse were one dim shape between the night and the twilight."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "thing_speaks",
+   "name": "A thing says what the person will not",
+   "text": "Let an object given, kept or left behind carry the feeling: someone finds it, reads from its state what happened, and says little.",
+   "use_when": "love, parting, waiting, secret plighting",
+   "limit": "The object is an item or token in memory, and who holds it is tracked.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7435 seg 1",
+     "quote": "Never a song sang Rodriguez; the mandolin said all."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7059 seg 2",
+     "quote": "the rose had lain there before the rain had fallen."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "beasts_know",
+   "name": "Beasts know first",
+   "text": "Let a dog, horse or bird notice the stranger or the danger before the people do, and let someone heed it or fail to.",
+   "use_when": "arrivals; ambush; a hidden identity",
+   "limit": "The beast notices only what a beast could; it never explains.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7038 seg 1",
+     "quote": "And the dogs in the streets that always watched lest anything strange should come, knew how great a strangeness was near them now and proclaimed it to all the valley."
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7223 seg 1",
+     "quote": "but Lo's dog, Warner, heard him coming, and he growled softly by his master's door."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "last_house",
+   "name": "The last house before the wild",
+   "text": "Make the edge of the known land a place with people in it: the last hedge, the last roof, and what those who live there will not speak of.",
+   "use_when": "setting out; coming home; a border in places.json",
+   "limit": "The far side holds only what the world's memory says it holds.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7001 seg 2",
+     "quote": "He dwelt near the very edge of the fields we know, yet of any hint of anything lying beyond them he or his wife said nothing."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7045 seg 1",
+     "quote": "He who dwelt on the edge of the ravine that ran into that dark mountain was wholly without neighbours."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "common_council",
+   "name": "The common folk take counsel",
+   "text": "Let small folk decide something over drink in a warm room: they are proud, slow and sure, and what they ask for costs more than they think.",
+   "use_when": "causes of the plot; a village's stake in the tale",
+   "limit": "Speakers are extras or named characters already in memory.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7005 seg 1",
+     "quote": "they would turn their minds to the future, seeing as through a golden mist the glory of Erl."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 2",
+     "quote": "And none of the elders made immediate answer, but said that they must take counsel one with another"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "season_in_the_house",
+   "name": "The season passes through the village",
+   "text": "Show months going by through what stops and starts in one place: roofs, eaves, streams, who still sits outdoors.",
+   "use_when": "time jumps between stages",
+   "limit": "Must agree with the calendar's day and season.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7408 seg 1",
+     "quote": "And winter came, and whitened the roofs of Erl, and all the forest and uplands."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7404 seg 2",
+     "quote": "for in the misty evenings with the threat of frost in the air they sat no longer by the myrtle tree."
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

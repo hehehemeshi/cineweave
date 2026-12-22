@@ -208,6 +208,9 @@ def build():
     # 2026-12-17: why a named person who loves the victim does not act (checked by PROTECTOR_IDLE)
     sc["holds_back"] = {"type": "object", "additionalProperties": {"type": "string"}}
     # 2026-12-17: hard rules checked by code (authormem/hard_rules.py)
+    d["world_part"]["properties"]["scene_patterns"] = {"type": "array", "items": {   # links to authors/<code>/patterns.json
+        "type": "object", "properties": {"author": {"type": "string"}, "pattern": {"type": "string"}},
+        "required": ["author", "pattern"], "additionalProperties": False}}
     hr = d["world_part"]["properties"]["hard_rules"]["items"]["properties"]
     hr["check"] = {"type": "array", "items": ref("rule_check")}
     hr["note"] = {"type": "string"}

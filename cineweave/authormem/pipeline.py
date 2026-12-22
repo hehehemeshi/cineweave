@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import tracing
+from . import authors, tracing
 from .canon import _version
 from .checks import validate
 from .loader import load_world, scenes
@@ -131,7 +131,7 @@ def prep_world(world_dir, R, v):
     c = cfg(R)
     voice = writer_of(c)["voice"] if c["writer"] == "qwen-beats" else "Match the voice the wish asks for."
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
-                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice)
+                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu())
 
 
 def prep_outline_review(world_dir, R, v):
@@ -144,7 +144,8 @@ def prep_script(world_dir, R, v):
     w = load_world(world_dir)
     silent = [c["id"] for c in w["characters"] if c.get("speaks") is False]
     return _brief(R, "sa_script", "story_architect_script.md", WORLD=world_dir, OUT=_rel(R / "sa_script.proposal.json"),
-                  SILENT=", ".join(silent) or "(none)", PROJECT=Path(world_dir).name, VERSION=v)
+                  SILENT=", ".join(silent) or "(none)", PROJECT=Path(world_dir).name, VERSION=v,
+                  PATTERNS="\n".join("  - " + authors.line(p) for p in authors.linked(w)) or "  (none)")
 
 
 def prep_script_review(world_dir, R, v):

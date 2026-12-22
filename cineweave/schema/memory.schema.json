@@ -709,7 +709,23 @@
      }
     },
     "scene_patterns": {
-     "type": "array"
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "author": {
+        "type": "string"
+       },
+       "pattern": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "author",
+       "pattern"
+      ],
+      "additionalProperties": false
+     }
     },
     "secrets": {
      "type": "array",
