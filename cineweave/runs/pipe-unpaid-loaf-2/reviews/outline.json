@@ -1,84 +1,9 @@
 {
   "task_id": "outline",
-  "decision": "revise",
-  "requests": [
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s1-3/e4",
-      "issue": "The law is delivered as two lectures in a row (e4, e5), and three doors a reader will try are left untested: why not leave the loaf on her board; why not have old Tibb tell her (Corin knows from s1-1 who he is); and whether it counts if Maud learns it by herself. The last one decides s2-2, s2-3 and s3-1 and is never planted: 'others may speak' stands only in rule h4, not in any event.",
-      "required_change": "Make e4-e5 a scene of Corin trying doors and Sunnifa closing them, one short exchange each. (1) 'Then I will leave it on her board.' - She gave it; it is his wherever it lies. He may carry it home twice; at the third dawn, or if he eats it, the gap is snow. (2) 'Then I will tell her, and she will take a button.' - A price that is begged is no price; the shutter that fell on his warning did him a kindness. (3) 'Then the old man shall tell her.' - Nor may he send another. What she asks for herself is her own; but nobody in Marlhope asks. Add that the keeper may count and tie, and may not beg (this prepares s3-3/e2). Drop 'because she ties the knots' and 'and that is the end'. Bring h4, the law in realms.json, s_silence and pl_silence into line: not say it, not send another to say it; what the giver finds out by her own asking is allowed.",
-      "constraints": "Keep the hand held out with shut eyes (e2), the single knot, and the bird (e6)."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-2/e6",
-      "issue": "'Ask who gave it' is an instruction, given straight after 'What becomes of you?' and a hand clapped over the mouth. Many readers will call it begging by a side door, and then the valid button in s3-1 looks like a cheat, and the whole refusal is weakened.",
-      "required_change": "Let the asking be Maud's own. In e5 she says of the stranger, 'Nobody ever asked.' In e6, at the door, he only gives her own words back to her: 'Nobody ever asked,' he says, looking at the cup; and he runs. Delete 'Ask who gave it' and 'He has said nothing of himself, and may say no more than this'. In s3-1/e3 keep Maud's 'he did not tell me; I asked'."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-2/e3",
-      "issue": "By the law both must say 'It is even', but Maud only asks 'Is it even?' in mockery. Corin then drinks unmatched milk, which by h2 would shut the Wall to him. An attentive reader will catch this.",
-      "required_change": "Maud says it herself, mocking his people's manner: 'Milk for wood. It is even.' 'It is even,' he says gravely, and drinks. The rest of e3 stands."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-2",
-      "issue": "Too full for 900 words: wood, tray, thank-you, warming of hands, whistle, milk, refusal of the loaf, cup, two questions, the stopped mouth, the bells. Midnight also becomes dawn with no bridge. And Maud heard half his warning in s1-2 ('If I am not even by dawn') and never thinks of it, so that both her 'too proud' and her sudden insight look arranged.",
-      "required_change": "Merge e1 and e2 to: he lays the loaf on the table and carries wood; a tray slips from her cold, cracked hands and he catches it; 'Thank you' / 'What does that pay?' / 'Nothing. It is what one says when one is not paying'; he whistles two notes and she answers with three. Cut 'They work without a word' and the separate look at her warming her hands at the oven's mouth. Before e4 give one bridge: the last trays are out and the window is turning grey. In e5 let her insight come from memory: 'You said a thing last year, when I shut the shutter. If you were not even by dawn. What becomes of you?' Say in one clause that the silver is in his pack."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-3/e5",
-      "issue": "Corin ran from the bakehouse before Maud set out, yet he reaches the gap only after her whole talk with Tibb; nothing says why. And if he is still on the field side when he turns back to her, the closing gap would leave him in Marlhope.",
-      "required_change": "Give the delay a want: he has stood before the gap with his face to the field, letting all the others go in first, and in the grey light cannot see the two behind the thorn hedge. The last bell calls and he goes in; then Maud runs. He is some steps inside the gap when he hears her and turns back with his hand out; it closes between them. His footprints go up to the Wall and stop."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-3/e4",
-      "issue": "Nobody with a right to judge says on the page that Maud's knowledge does not spoil the price; the reader has only her own word in s3-1. 'After the next dawn' is also unclear when spoken at dawn.",
-      "required_change": "Tibb asks first, sharply: 'Did he send you to me?' 'No. He only said over what I had said.' 'Then it will count, if you name a price.' That is what makes her look down the field and run. Replace 'He may take it home this once more. After the next dawn it is all one' by 'Twice he may take it home. This is the second.' Merge e2 and e3 and cut 'as he might speak of a bad year for cheese' to make room."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-1/e4",
-      "issue": "This is the hinge of the tale and it is bare: Maud holds the rescue out, it is valid and costs a button, and he only says 'Let me have it until dawn'. With no reason given a stranger will think him foolish, or the author stalling; the reason comes a scene later, as a speech. The coal also looks like his payment for the loaf from the moment it appears, so that Sunnifa's discovery in s3-3 comes after the reader's.",
-      "required_change": "Give the reason here in one plain line, with his thumb in the mark of her thumb: 'If I say it, I have bought a loaf.' Then 'Let me have it until dawn.' In e5 Maud asks, hoping, 'Is that for the loaf?' and he says, 'It is for your hands.' Cut 'He has thought of them for a year'. Put the silver here in one clause (he had the pot from his sister, for the collar) and take it out of s3-3/e1. End e6 on the act, not on her reading of his mind: he shuts the lid and goes up the lane with the pot, towards the dark window, and she goes after him. Delete 'and she sees what he means to do with it, and what that will cost him too'.",
-      "constraints": "Answer q_words here or in s3-3 instead of s3-2, and keep check clean."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-2",
-      "issue": "The most overloaded card: four people or groups, coat and loaf and pot to track, a three-sided quarrel, a crying child, a baking, a feast, the cheese, the coal raked out, three exits. Worse, the hero hides a loaf from starving children behind a door and a child then cries from hunger: readers will hold that against him. His speech in e4 explains what 'You did not name one' and Tibb's 'No' have just shown.",
-      "required_change": "Rewrite as five events. e1: dough ready, no fire, Tibb telling the children about a goose; the loaf stays buttoned in Corin's coat, which he never takes off, and it is Maud who says so at the door: 'Keep it buttoned. One loaf among thirty is a quarrel; an oven is a supper.' She stands before the oven. e2: as it is. e3: as it is, to Tibb's 'No'; cut the clause explaining whose mother the child was. e4: cut the whole speech ('In his country ... sell her this') and the crying; a child sees the red light at the lid and asks, 'Is it for bread?' Nobody answers, and Maud stands aside. He tips the coal in. e5: one short passage: the red window, all Marlhope eating, Tibb setting down his last cheese and not counting the slices (cut 'asks what he owes'); then Maud rakes the coal into the pot, no smaller than it was, says 'If it goes home, nothing was given', and carries it out; Corin follows. Tibb's leaving need not be told."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-3/e1",
-      "issue": "The first event does four jobs, and the silver collar is one thing too many at the climax.",
-      "required_change": "Cut the collar. State places once: Sunnifa stands in the gap, Maud and Corin before it, Tibb far up at the hedge and silent until e5. Maud holds out the pot; Corin puts his hands behind his back (cut 'as she did once at her stall', the reader will see it); Sunnifa ties the coal's knot beside the loaf's. In e2 cut 'as all do who are on the cord' to a plain 'and come home with me now'. In e3 give Maud one visible cost as she says 'It is even': her hand is fast in his sleeve, and she opens it. In e4 end on the bread growing cold in their hands; cut 'like any other bread'."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-3/e5",
-      "issue": "Once the gap has closed, Corin's palm on the snow proves nothing: it is snow to everyone. The image that opened the tale (an open gap, and one hand stopped by it) is not paid. Then come too many endings: cheek, backward steps, song, palm, mittens, whistle, ash, twig, lane, list of work. The twig is also broken from a hedge that stands at the top of the field while the pot is at the bottom.",
-      "required_change": "e5: Sunnifa comes out and lays her hand on his cheek, says she will look for him at the market, and goes in backwards. He puts out his hand after her, and with the gap still open before Maud's eyes it stops flat, and snow falls from under his fingers. The bird sings two notes, and the gap closes before the answer. Remove the palm after the closing. e6: Tibb comes down and puts his mittens on Corin's hands, and says nothing. Corin whistles two notes; Maud answers with three; he laughs, though his face is wet. He carries the pot up the field in Tibb's mittens; at the hedge there is grey ash on the coal, and Maud breaks a dry twig and lays it on. End there. Cut 'the first it ever had' and the closing list ('for there is a crack ... two pairs of hands to do it')."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s1-1/e5",
-      "issue": "The candle does not show the law. It is still Sunnifa's own and has not passed from hand to hand, so there is no reason why it should not burn down; and a candle no shorter after a few minutes is no wonder. In s1-3/e1 the print of Tibb's hand is in the side of the gap, though here he walked straight at the opening.",
-      "required_change": "Sunnifa puts the lighted candle into Tibb's hand first; he holds it slantwise through the whole haggle and no wax falls. Both say 'It is even', and the first drop runs over his fingers. Drop the goose (three cheeses are enough) and 'which is far too much' (his boast and wink show it). In s1-3/e1 replace the print in the side of the gap by the mark of his boots, that come up to the open gap and stop."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s1-2/e1",
-      "issue": "In a land where all is matched, a man who has traded away everything must hold things of equal worth. 'He has traded away all he brought' and an empty pack therefore contradict the law at the very moment it matters.",
-      "required_change": "One clause: what he had for his goods was wool, and his people have already carried it home through the gap. He stands there with an empty pack and has forgotten to trade for supper."
-    }
-  ],
+  "decision": "approve",
+  "requests": [],
   "checks": {
-    "apply": "0 errors, 0 warnings (memory.py check worlds/unpaid-loaf-2: 0 lỗi, 0 cảnh báo)",
-    "notes": "Much stronger than a tale that is only free of errors: the cost is seen in the first scene, every scene has a turn, and the danger grows (dread, a chance lost by a question, a chance lost by a field, a rescue refused). As planned I put it at about 7/10, at risk of 6 on the page, because the hinge (refusing the button) is unexplained, s3-2 and s3-3 are overloaded, and the law has holes just where the tale leans on it (milk drunk unmatched, the hint in s2-2, the candle, the traded goods). All are repairable without changing scenes, people or ending. The ways out: handing back, silver, button, price for the coal, return of the coal, loaf for fire are each open and each refused by a person, not by a trick. All scenes can be staged. s2-1 needs no change. Best things, to be protected: 'How much is that?', the bell behind the snow, 'I did', 'You did not name one', Tibb's 'No', 'They were never for each other', the two notes answered with three."
+    "apply": "memory.py check worlds/unpaid-loaf-2: 0 lỗi, 0 cảnh báo",
+    "notes": "Approved: about 8/10 as planned. The turns follow from the law and the people, and each changes what somebody can do: Tibb is the man of the cup (some readers will guess this early, which does no harm); he kept silent on purpose for the child; Sunnifa gives her cloak and Corin must say 'It is even' for her. The law holds in every scene: a giver has until dawn (cup, coal, cloak), a holder three dawns (loaf), what is eaten cannot be matched (bun, loaf), the milk and the lent cloak are matched aloud, a shut-out person may still match (candle, button), and Maud learns only by her own asking, from Tibb. Wants are clear in every scene. REMARKS FOR THE SCRIPTER, the first three are musts. (1) s3-2/e2: Corin asks Tibb about 'the cup' before anyone has told him that Tibb is its giver. Let Tibb say 'That snow is very cold. I have had my hand on it', and let Corin look at the mittens and understand; then the question. (2) s3-3/e3-e4: Sunnifa hears of the bun and the mother, but not that Tibb stayed on purpose, and her own gift copies him. Give Maud one more short line ('He had a price, and would not name it. He stayed with her'), and let Sunnifa look from the small print to the large one before she ties the knot. (3) s3-1/e2-e6, hands: loaf under one arm, pot in one hand, then a button and a thumb in the crust. Corin must set the pot on the snow before he takes hold of the button, and must button the loaf inside his coat before he goes up the lane. (4) s2-3/e3: Maud's board has boasted that her bread was eaten beyond the Wall, so Tibb must have thought it was paid for. One line: 'I thought you had sold it to him.' (5) s3-3/e5: Corin must not say what the cloak will cost Sunnifa; 'I am not by myself here' is enough. Shut-at-dawn for a giver is said in s3-2/e2; keep it there word for word. (6) s3-3/e2: Sunnifa needs one look or gesture when Corin eats; she keeps the cord in her hand throughout. (7) s1-1/e3: 'He told her' must become 'He told our grandmother, who kept the cord then'. Never write a line that hints at who Tibb is. (8) s1-2/e1: the world says coin is seldom seen; let Tibb go from one egg to two instead of pennies. He was last seen at the hedge, so say that he has come up for his supper. (9) s1-3/e5: the cloak is lent for the walk home; have Sunnifa say 'lend', since she wears it again later. (10) s3-3/e6: Corin, Maud and the pot must be seen to go up the field before the hedge and the twig. (11) Chapter 3's title, 'A Button for a Cloak', gives away the last turn; 'A Loaf for a Fire' would mislead fairly. This is for the story architect or lead, not for the script. BEATS, s3-2 in 16: goose and dough; 'Keep your coat buttoned'; Maud before the oven, a crust; 'You did not name one'; Tibb on the snow; 'Would you take a price?' 'No'; 'until dawn' 'I had'; 'Then why?' and the bun; nobody's child, the count right; the hand flat on the snow; the cup, the keeper not told; Maud's three silent notes and 'no trouble'; the girl's hands on the pot, Maud stands aside; the coal in the oven; the red window, all eat, Tibb does not bargain; Maud rakes out the coal and goes. Break Tibb's telling with what hands and faces do, not with comment. BEATS, s3-3 in 16: the pot held out, hands behind his back; the coal's knot and 'A loaf for a fire'; Maud's 'It is even', her hand leaves his sleeve; 'never for each other', he breaks the loaf and eats; 'Thank you', the bread cools; his hand stops on the open gap; Maud tells whose the small hand was; Tibb's hand in the large print; the half knot tied; the cloak; 'Nothing'; 'How much is that?' and the button; 'Say it, Sunnifa'; 'It is even', the loaf next year, she goes in; two notes, the gap closes, Corin whistles and Maud answers with three; the hedge, the ash, the twig. Both scenes fit, but are full: add nothing to them, and give them the most words. If s3-3 runs long, cut Tibb at the gate first."
   }
 }
