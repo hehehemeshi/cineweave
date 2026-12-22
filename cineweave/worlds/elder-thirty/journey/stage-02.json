@@ -1,0 +1,905 @@
+{
+  "n": 2,
+  "place": "p_greyhallow",
+  "trial": "Find what ails the boy, and win the keeper free",
+  "gained": "the knowledge that the boy is poisoned",
+  "lost": "Gerwin's freedom: he lies in irons with a rope waiting for him on the thirtieth morning",
+  "realised": "the sickness is not a sickness, and someone in Greyhallow is killing the child",
+  "stakes": "the boy's life, and Gerwin's neck",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 1,
+      "present": [
+        "c_gerwin",
+        "c_fell"
+      ],
+      "pov": "c_gerwin",
+      "thread": "th_well",
+      "mood": {
+        "c_gerwin": {
+          "in": "sick and shamed",
+          "out": "set on his road, grim"
+        }
+      },
+      "summary": "At dawn Gerwin wakes in the frost by the Elder Well with a broken head and the limping hound licking his face; the house is empty, the niche bare, his sword gone. He pares the first notch from the door-post, reads the hoof-marks going down to the high road, and remembers Ragnald, hard but no liar, and old Odric who fed him bread when he was a foundling boy; he trusts the old man will be kind to her. Knowing the riders must go round the wood by the high road, he takes the wood-axe from the byre and the keepers' path through Ashenleigh, to come to Greyhallow before them.",
+      "theme_note": "the warden left alone with an empty well and a count of days",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At first light Gerwin wakes in the white frost by the Elder Well with his head broken and the blood dried in his yellow hair, and Fell, limping from the cudgel, licking his face.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "The house is empty: the box-bed cold, the niche above the hearth bare, his sword gone; he pares the first of the thirty notches from the door-post with his knife, as he said he would, and twenty-nine are left.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "In the trampled grass by the door he finds the blood of the man he cut, and the hoof-marks going down to the high road; he thinks of Ragnald, beside whom he served as a squire, hard but no liar, and of old Odric, who fed him bread in the kitchen when he was a foundling boy, and tells himself the old man at least will be kind to her.",
+          "changes": [
+            {
+              "type": "false_belief",
+              "who": "c_gerwin",
+              "id": "fb_odric",
+              "about": "s_poisoner",
+              "holds": "old Odric is a kind man and will be Ermyn's friend in Greyhallow"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Reckoning that riders with a fevered woman must go round the north of the wood by the high road, two days, he takes the wood-axe from the byre for want of a sword and sets off by the keepers' path through Ashenleigh, a day and a half on foot, to come to Greyhallow before them.",
+          "key": true,
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_gerwin",
+              "text": "Can Gerwin, unarmed and hurt, win Ermyn back from Greyhallow?"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "As the sun clears the wood, Gerwin and the limping hound go in under the grey beech-trunks, leaving the Elder Well with neither keeper nor warden for the first time in a hundred years.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "Gerwin's hope",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "grey dawn light, then the sun rising red over Ashenleigh to the east",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "a cold spring dawn; white frost on the grass and on the stone of the basin, the spring smoking a little in the cold; the sun comes up over the wood in the east as he goes in under the trees"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "First light at Elderwell the next morning; grey dawn, white frost on the grass and on the stone of the basin, the spring smoking a little in the cold.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Gerwin wakes on the frosty threshold of the keepers' house, where he was struck down, twenty paces from the Elder Well; the blood has dried in his yellow hair, and his head throbs.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Fell, limping on his right foreleg from the cudgel, licks Gerwin's face; Gerwin rests his hand on the hound's neck and sits up slowly against the door-post.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Gerwin goes into the house: the hearth is cold ash, the box-bed cold and empty, the niche above the hearth bare of the Elder Cup, and his sword nowhere.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Gone, Fell. Ermyn, the Cup and my sword, and I lay on the doorstone like a drunken man.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "At the door-post Gerwin draws his knife and pares away the first of the thirty notches, as he said he would; twenty-nine are left.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Twenty-nine. I will be at her side before the last of them is gone.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "In the trampled grass by the door Gerwin finds the blood of the man he cut and hoof-marks going down the clearing to the high road.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "action",
+          "text": "Gerwin thinks of Ragnald, beside whom he served as a squire at Greyhallow, hard but no liar, and of old Odric, who fed him bread in the kitchen when he was a foundling boy.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Old Odric at least will be kind to her, Fell. He never let a hungry child go by him.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Gerwin kneels and reckons with a stick in the frost: riders with a fevered woman must go round the north of the wood by the high road, two days; the keepers' path through Ashenleigh is a day and a half on foot.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "We go through the wood, Fell, and come to Greyhallow before them.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "Gerwin takes the wood-axe from the byre at the back of the house, for want of a sword, and lays it on his shoulder.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "The sun rises red over Ashenleigh in the east; Gerwin and the limping Fell cross the clearing and go in under the grey beech-trunks.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Behind Gerwin the Elder Well talks to itself under the elder tree, with neither keeper nor warden for the first time in a hundred years.",
+          "events": [
+            "e5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-2",
+      "place": "p_greyhallow",
+      "spot": "sp_bower",
+      "days_before": 1,
+      "present": [
+        "c_ermyn",
+        "c_ragnald",
+        "c_odric",
+        "c_wulfric"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_boy",
+      "mood": {
+        "c_ermyn": {
+          "in": "fevered, afraid and bitter",
+          "out": "cold with knowledge, alone"
+        },
+        "c_ragnald": {
+          "in": "hope and hatred",
+          "out": "angry and suspicious"
+        },
+        "c_odric": {
+          "in": "fatherly",
+          "out": "watchful"
+        },
+        "c_wulfric": {
+          "in": "weak but curious",
+          "out": "asleep"
+        }
+      },
+      "summary": "At dusk of the second day Ermyn, still fevered, is brought up to the tower bower where Ragnald's son Wulfric lies wasting. Ragnald tells her she will heal him on the thirtieth day and sit by him till then, and that the boy ate and sat up these four days while they rode for her. Her palm finds the hurt in the child far lighter than his white face tells. Old Odric brings the boy his nightly posset in a yellow horn cup and Ermyn catches a faint bitterness under the honey that she cannot be sure of; he boasts that he bound Lord Hulmar's boar-wound in linen with his own hands nineteen years ago, and Ermyn knows him for the man who cheated her mother. In the night her palm finds the hurt heavier and fresh, and she knows the boy is being poisoned a little each day; but Ragnald calls it a keeper's trick and forbids her to give the boy any meat or drink with her own hands.",
+      "theme_note": "the keeper is set to heal a child of the house that killed her mother, and finds the house is killing him",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At dusk on the second day after the taking, the riders come in at the gate of Greyhallow, and Ermyn, still shaking with the fever, is brought up the turning stair to the tower bower, where Ragnald's son Wulfric lies in the great green bed, a thin child with fair hair like flax and great dark eyes in a white face, plucking at his fur coverlet. Ragnald, the Elder Cup in a leather bag at his belt, tells her she shall heal the boy on the thirtieth day and sit by him till then, and that if he dies she dies; and he says the boy has eaten and sat up these four days while they rode for her, which he takes for hope of the keeper.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_away",
+              "text": "the boy ate and sat up the four days Odric rode with Ragnald to the well"
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_ragnald",
+              "set": {
+                "type": "her captor",
+                "feeling": "anger and fear"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ermyn lays her palm on the child's breast and finds the hurt in him no death-hurt yet, and far lighter than his white face tells; a wasting sickness that had brought a child so low would lie heavy under her hand, and this does not.",
+          "key": true,
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_ail",
+              "text": "What truly ails the boy Wulfric?"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Old Odric comes up with the boy's night posset in a little cup of yellow horn; the boy asks if it will be bitter, and Odric says the bitterness is the strength in it, little lord, and holds it to his lips. Through her fever Ermyn catches under the honey a faint bitterness that might be the grey root her aunt Ashild taught her never to dig in Ashenleigh, or might be only some leech's physic; the honey is thick and she cannot be sure. She sees Odric rub the little black horn box at his girdle with his thumb.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_posset",
+              "text": "the bitter night posset Odric brings the boy in the yellow horn cup"
+            },
+            {
+              "type": "plant",
+              "id": "pl_box",
+              "text": "the little black horn box at Odric's girdle that he rubs with his thumb"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "As an old servant's pride, not knowing the keeper ever learned how the linen hid the wound, Odric tells Ermyn he has nursed the house forty years, and that nineteen years ago he bound Lord Hulmar's boar-wound in good linen with his own hands, the day the boar gored him. Ermyn knows from her mother's death that the wound was bound in linen and sworn to Wynna for a small hurt, and so that this is the man who hid the death-hurt from her mother; she holds her tongue.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_linen",
+              "to": "knows",
+              "how": "inferred"
+            },
+            {
+              "type": "plant",
+              "id": "pl_linen",
+              "text": "Odric's boast that he bound Hulmar's boar-wound in linen nineteen years ago"
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_odric",
+              "set": {
+                "type": "the man who cheated her mother",
+                "feeling": "cold hatred, hidden"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Late in the night Ermyn lays her palm on the sleeping child again and finds the hurt heavier than at dusk, and fresh, as if a new hurt had been laid on him since; she knows then that he is not sick but poisoned, a little each day, and not yet to death.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_poison",
+              "to": "knows",
+              "how": "inferred"
+            },
+            {
+              "type": "answer",
+              "question": "q_ail"
+            },
+            {
+              "type": "question",
+              "id": "q_who",
+              "text": "Who in Greyhallow is poisoning the boy?"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "She tells Ragnald at the door that the boy is being poisoned in his meat or drink, and tells him how his uncle cheated her mother to her death; he calls it a keeper's trick to set his house against itself, and forbids her to give the boy any meat or drink with her own hands, lest she finish what she came to do, and bids old Odric watch her. Odric, coming up the stair with a lamp, hears it all.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ragnald",
+              "to": "c_ermyn",
+              "set": {
+                "feeling": "hatred and suspicion"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "the boy's hope of life",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "dusk",
+      "light": {
+        "sources": [
+          {
+            "what": "the last red of sunset through the two narrow windows",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "the brazier of coals by the bed",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "Odric's horn lamp",
+            "held_by": "c_odric",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "half",
+        "note": "windy dusk on the hill, the red of sunset fading in the narrow windows; then the night lit only by the brazier's red glow and Odric's lamp on the stair; the late part is in the small hours by the brazier alone"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Dusk at Greyhallow on the second day after the taking; wind on the hill, and the riders coming in at the oak gate.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Ermyn, still shaking with fever in Odric's grey cloak, is brought up the turning stair to the tower bower; the last red of sunset fades in the two narrow windows, and a brazier of coals glows by the great green bed.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "In the bed lies Wulfric, Ragnald's son, a thin child with fair hair like flax and great dark eyes in a white face, plucking at his fur coverlet; Ragnald stands by the bed with the Elder Cup in a leather bag at his belt.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "speaker": "c_ragnald",
+          "text": "Here lies my son, keeper. Thou shalt sit by him and heal him on the thirtieth day. If he dies, thou diest.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Keep the Cup close, lord. In your hand it holds but common water, as your uncle learned at the well.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "speaker": "c_ragnald",
+          "text": "They tell me he ate and sat up these four days while we rode for thee. He knew the keeper was coming.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Ermyn lays her right palm on Wulfric's breast under his linen shirt and holds it still: the hurt in the child is no death-hurt yet, and far lighter than his white face tells; a wasting sickness that had brought a child so low would lie heavy under her hand, and this does not.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "Old Odric comes up the turning stair with his horn lamp and the boy's night posset, warm milk and honey in a little cup of yellow horn with a silver lip.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_wulfric",
+          "text": "Will it be bitter, Odric?",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "speaker": "c_odric",
+          "text": "The bitterness is the strength in it, little lord. Drink it down for old Odric.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Odric holds the horn cup to Wulfric's lips, and Ermyn, close by, catches through her fever under the honey a faint bitterness: it might be the grey root her aunt Ashild taught her never to dig in Ashenleigh, or only a leech's physic; the honey is thick and she cannot be sure. She sees Odric rub the little black horn box at his girdle with his thumb.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_odric",
+          "text": "Fear nothing, mistress keeper; old Odric has nursed this house forty years. Nineteen years ago I bound Lord Hulmar's boar-wound in good linen with these hands, the day the boar gored him.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "Odric says it as an old servant's pride and smiles, not knowing the keeper ever learned how the linen hid the wound; but Ermyn knows that Hulmar's boar-wound was bound in linen and sworn to her mother Wynna for a small hurt, and that this soft old man is the one who hid the death-hurt from her. She holds her tongue and folds her hands in her lap.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Late in the night, by the red brazier alone, Ermyn lays her palm on the sleeping Wulfric again and finds the hurt heavier than at dusk, and fresh, as if a new hurt had been laid on him since.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Ermyn knows then that Wulfric is not sick but poisoned, a little each day, and not yet to death.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Ermyn goes to the bower door, where Ragnald has come up the stair to look at his son before he sleeps.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Lord, your son is not sick. Someone in this house poisons him in his meat or drink, a little each day.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "And hear this besides: your uncle had his death-wound bound in linen and sworn to my mother for a small hurt. She healed him and died of it here.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "dialogue",
+          "speaker": "c_ragnald",
+          "text": "A keeper's trick, to set my house against itself. Thou shalt give my son no meat nor drink with thine own hands; old Odric shall watch thee.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b20",
+          "kind": "action",
+          "text": "Below Ragnald on the turning stair, old Odric stands with his horn lamp raised and hears it all.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-3",
+      "place": "p_greyhallow",
+      "spot": "sp_bower",
+      "days_before": 1,
+      "present": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_odric",
+        "c_wulfric",
+        "c_ragnald"
+      ],
+      "pov": "c_gerwin",
+      "thread": "th_well",
+      "fight": true,
+      "extras": [
+        {
+          "label": "the old gate-ward of Greyhallow",
+          "count": 1,
+          "faction": "f_greyhallow",
+          "fate": "lets Gerwin in at the postern for old love, and is afraid when he hears the cry",
+          "holds_back": "he loved Gerwin as a foundling boy"
+        },
+        {
+          "label": "men-at-arms of Greyhallow",
+          "count": 6,
+          "faction": "f_greyhallow",
+          "fate": "take Gerwin down to the undercroft in irons"
+        }
+      ],
+      "mood": {
+        "c_gerwin": {
+          "in": "fierce and hopeful",
+          "out": "in irons, fearing for her"
+        },
+        "c_ermyn": {
+          "in": "glad to see him",
+          "out": "stricken"
+        },
+        "c_ragnald": {
+          "in": "roused from sleep in fury",
+          "out": "hard as iron"
+        },
+        "c_odric": {
+          "in": "alarmed",
+          "out": "quietly pleased"
+        }
+      },
+      "summary": "Slowed by his hurt, Gerwin came out of Ashenleigh at sundown only in time to see the riders go in at the gate. At midnight of the next day he leaves Fell to bide in the wood; the old gate-ward lets him in at the postern for old love, and he climbs the turning stair with the wood-axe to the bower. Ermyn's fever has left her that afternoon, but she will not flee: the boy is being poisoned, she suspects his night posset and fears Odric, who brings it, though she cannot prove he doses it, and he will die if she leaves him. While they argue, Odric comes up at midnight with a lamp and a cup of water to look at the boy, sees an axe at the child's bed and cries murder; Gerwin lays down the axe at Ermyn's word, and Ragnald, roused, swears before the keeper to hang him at the gate at sunrise on the thirtieth morning unless her hand heals the boy, and from that night sets a guard at the bower door.",
+      "theme_note": "the rescue fails because the keeper chooses the enemy's child over her own escape",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Slowed by his broken head and the lame hound, Gerwin came out of Ashenleigh at sundown on the day after he left the well, only to see the last of the riders go in at the gate before him, and he lay a night and a day among the beeches; now, at midnight, he bids Fell bide in the wood and comes to the postern, where the old gate-ward, who fed him as a foundling boy, lets him in for old love and tells him the keeper sits in the tower bower with the young lord's sick son.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "He climbs the turning stair with the wood-axe and finds Ermyn awake on a stool by the sick child's bed by the light of the brazier; the fever went out of her that afternoon, and she runs to him.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "heal": "the dale child's lung-fever, for three days"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "But she will not go with him: she tells him the boy is being poisoned a little every night, and she suspects the night posset, but she cannot prove who doses it, though Odric brings it up himself each night and she fears him; and the boy will die before the thirtieth day if she leaves him. Gerwin says Greyhallow killed her mother and is nothing to them; she answers that the child did not.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_gerwin",
+              "secret": "s_poison",
+              "to": "knows",
+              "how": "told",
+              "from": "c_ermyn"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "At midnight Odric comes up the stair with his lamp and a cup of water to look at the sleeping boy, as he does each night, sees a man with an axe at the child's bedside, lets the cup fall and cries murder down the stair; men-at-arms come running, and Gerwin holds the narrow bower door until Ermyn begs him not to fight by the child's bed, and he lays the axe down.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_odric",
+              "set": {
+                "feeling": "bewildered, but still fond"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Ragnald comes up the stair half-armed with his sword drawn; Odric murmurs, by your leave, my lord, that the keeper's man came by night to finish the child.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ragnald",
+              "to": "c_gerwin",
+              "set": {
+                "type": "prisoner taken by night",
+                "feeling": "cold fury"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Before the keeper and the frightened child Ragnald swears by his uncle's ring to hang Gerwin at the gate at sunrise on the thirtieth morning unless her hand has healed the boy, and the men drag Gerwin down the stair to the undercroft in irons; from that night Ragnald sets a man-at-arms at the bower door.",
+          "key": true,
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_ragnald",
+              "to": "c_ermyn",
+              "kind": "vow",
+              "act": "swear",
+              "text": "to hang Gerwin from the gate at sunrise on the thirtieth morning unless the keeper's hand has healed his son",
+              "deadline": {
+                "from": "s1-1",
+                "days": 30,
+                "time": "dawn"
+              },
+              "unless": {
+                "skill": "k_cup",
+                "who": "c_ermyn"
+              }
+            },
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_heal",
+              "advance": 1
+            },
+            {
+              "type": "question",
+              "id": "q_hang",
+              "text": "Will Gerwin hang on the thirtieth morning?"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Ermyn and Gerwin's freedom",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "midnight",
+      "light": {
+        "sources": [
+          {
+            "what": "the brazier of coals by the bed",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "Odric's horn lamp, then the torches of the men-at-arms on the stair",
+            "lit": true
+          },
+          {
+            "what": "the torch in the iron ring halfway down the turning stair",
+            "placed_at": "sp_stair",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "half",
+        "note": "windy midnight; outside, a half moon over the yard as he crosses to the stair; in the bower only the red brazier until Odric's lamp and then the smoky torches crowd the door"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Midnight of the next day at Greyhallow; wind on the hill, and no moon yet over the yard wall.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Gerwin, his broken head still aching, came out of Ashenleigh at sundown the day before only in time to see the last of the riders go in at the gate, and has lain a night and a day among the beeches with Fell.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Bide here, Fell, and keep still. If I come not back by morning, go home to the well.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Gerwin comes to the postern beside the oak gate with the wood-axe; the old gate-ward, who fed him as a foundling boy, knows his face in the dark and lets him in for old love.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "The gate-ward whispers that the keeper sits in the tower bower with the young lord's sick son; Gerwin crosses the dark yard, no moon over it, goes in at the hall door and climbs the turning stair past the torch in its iron ring.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "In the bower, by the red brazier, Ermyn sits awake on a stool by Wulfric's bed; the fever went out of her that afternoon, and she runs to Gerwin and holds him.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Come, Ermyn. The postern is open and Fell waits in the wood; we can be under the beeches before the cock crows.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "I cannot, Gerwin. The child is being poisoned, a little every night. I think it is in his night posset, but I cannot prove who doses it.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Odric brings it up himself each night, and I fear him; but I cannot prove he doses it. If I go, the boy dies before the thirtieth day.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Greyhallow killed thy mother, Ermyn. This house is nothing to us.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Greyhallow did. The child did not.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "Odric comes up the stair at midnight with his horn lamp and a cup of water, to look at the sleeping boy as he does each night, sees Gerwin with an axe at the child's bedside, lets the cup fall and spill on the floor, and cries murder down the stair.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "Six men-at-arms come running up the turning stair with smoky torches; Gerwin holds the narrow bower door with the wood-axe, and Wulfric cries out in the bed.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Gerwin, lay it down! Not by the child's bed, for my sake.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Gerwin lays the wood-axe down on the floor, and the men-at-arms seize him by both arms.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Ragnald comes up the stair half-armed, his sword drawn, his black hair loose from sleep.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "speaker": "c_odric",
+          "text": "By your leave, my lord, the keeper's man came by night with an axe to finish the little lord.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "dialogue",
+          "speaker": "c_ragnald",
+          "text": "A man taken in my house by night, I may hang. Hear me, keeper: by my uncle's ring, at sunrise on the thirtieth morning this foundling hangs at my gate, unless thy hand has healed my son.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "action",
+          "text": "Before Ermyn and the frightened Wulfric, the men-at-arms drag Gerwin down the turning stair to the undercroft, and the irons shut on his wrists; Ragnald sets a man-at-arms at the bower door from that night on.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

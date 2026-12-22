@@ -1,0 +1,25 @@
+{
+  "factions": [
+    {
+      "id": "f_greyhallow",
+      "name": "the House of Greyhallow",
+      "type": "lord's house",
+      "base": "p_greyhallow",
+      "leader_name": "Hulmar of Greyhallow",
+      "creed": "What the lord needs, the land gives",
+      "standing": {
+        "reputation": "a hard but open-handed lord, generous to his knights",
+        "truth": "nineteen years ago Hulmar deceived the keeper Wynna into taking his death-wound, telling her it was a lesser hurt, and he means another keeper to die the same way"
+      },
+      "goals": [
+        {
+          "id": "g_keeper",
+          "text": "Bring a keeper of the Elder Well to heal the lord, willing or no",
+          "steps": 3,
+          "start": 1
+        }
+      ]
+    }
+  ],
+  "faction_relations": []
+}

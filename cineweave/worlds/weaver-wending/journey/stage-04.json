@@ -1,0 +1,299 @@
+{
+  "n": 4,
+  "place": "p_ravenhold",
+  "trial": "Show the cloth before the folk-moot",
+  "gained": "his name and his hall; a betrothal",
+  "lost": "his uncle",
+  "realised": "a truth freely given is stronger than a sword",
+  "stakes": "Hamond is hanged as a liar and Elfled burned as a witch",
+  "stakes_level": 4,
+  "scenes": [
+    {
+      "id": "s4-1",
+      "place": "p_ravenhold",
+      "spot": "sp_hall",
+      "days_before": 1,
+      "present": [
+        "c_hamond",
+        "c_osbert",
+        "c_wystan",
+        "c_elfled",
+        "c_gaut"
+      ],
+      "pov": "c_hamond",
+      "thread": "th_truth",
+      "mood": {
+        "c_hamond": {
+          "in": "cold resolve",
+          "out": "lord of his father's hall"
+        },
+        "c_osbert": {
+          "in": "scornful",
+          "out": "ruined"
+        },
+        "c_gaut": {
+          "in": "torn",
+          "out": "relieved"
+        }
+      },
+      "extras": [
+        {
+          "label": "freemen of the folk-moot",
+          "count": 40,
+          "fate": "hail Hamond as lord"
+        }
+      ],
+      "summary": "At the folk-moot Hamond names himself and shows the cloth; Osbert cries witchcraft, Wystan swears it was woven before the altar, Gaut bears witness, and Osbert draws on Hamond and is struck down.",
+      "theme_note": "the truth wins because others are willing to stand by it",
+      "uses_skills": [
+        {
+          "who": "c_hamond",
+          "skill": "k_sword"
+        },
+        {
+          "who": "c_osbert",
+          "skill": "k_sword"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_hamond",
+          "item": "i_sword"
+        },
+        {
+          "who": "c_osbert",
+          "item": "i_osbertsword"
+        }
+      ],
+      "fight": true,
+      "events": [
+        {
+          "id": "e1",
+          "text": "The next day they walk the road to Ravenhold, and Hamond, still in his grey pilgrim's gown and his left arm bound, walks into the hall at the folk-moot, leading the blind Elfled by the hand, with Wystan beside them.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_daycloth",
+              "to": "c_hamond"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Before all the freemen he throws back his hood and names himself Hamond, son of Lord Aymer, the boy who was sent away at thirteen after his father fell at Hart's Ford.",
+          "key": true,
+          "changes": [
+            {
+              "type": "known_as",
+              "who": "c_hamond",
+              "to": null
+            },
+            {
+              "type": "knowledge",
+              "who": "c_osbert",
+              "secret": "s_identity",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hamond"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "He unrolls the Day-cloth, and all the hall sees the rider in red strike the rider in blue at the ford, and knows the red cloak and red beard for Osbert's; Osbert cries out that it is witchcraft and the weaver a witch.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Wystan swears on his priesthood that the cloth was woven before a blessed altar, and Gaut says he was at Hart's Ford that day and saw the red cloak ride away from the water.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_gaut",
+              "secret": "s_murder",
+              "to": "knows",
+              "how": "inferred"
+            },
+            {
+              "type": "belief",
+              "who": "c_wystan",
+              "to": "a priest must stand up and bear witness"
+            },
+            {
+              "type": "belief",
+              "who": "c_gaut",
+              "to": "some orders are not worth obeying"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Osbert leaps from his high seat and draws his sword on Hamond, and Hamond, though his arm is hurt, strikes him down by the hearth.",
+          "key": true,
+          "changes": [
+            {
+              "type": "status",
+              "who": "c_osbert",
+              "to": "dead"
+            },
+            {
+              "type": "hold",
+              "place": "p_ravenhold",
+              "to": "c_hamond"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "The freemen hail Hamond as lord of Ravenhold, and he says that the weaver of Wending shall be honoured above all in his hall.",
+          "changes": [
+            {
+              "type": "title",
+              "who": "c_hamond",
+              "to": "lord"
+            },
+            {
+              "type": "reputation",
+              "who": "c_elfled",
+              "to": "the weaver who showed the truth of Hart's Ford"
+            },
+            {
+              "type": "clock",
+              "faction": "f_ravenhold",
+              "goal": "g_pilgrim",
+              "advance": -2
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Hamond's name and right",
+        "in": "-",
+        "out": "+"
+      },
+      "thread_resolves": true
+    },
+    {
+      "id": "s4-2",
+      "place": "p_wending",
+      "spot": "sp_bridge",
+      "days_before": 2,
+      "present": [
+        "c_elfled",
+        "c_hamond",
+        "c_gunnild"
+      ],
+      "pov": "c_elfled",
+      "thread": "th_heart",
+      "mood": {
+        "c_elfled": {
+          "in": "dark and patient",
+          "out": "joyful"
+        },
+        "c_hamond": {
+          "in": "anxious",
+          "out": "glad"
+        },
+        "c_gunnild": {
+          "in": "angry",
+          "out": "reconciled"
+        }
+      },
+      "summary": "Hamond brings Elfled home to Wending; on the third morning her sight returns on the bridge, the first thing she sees is Hamond, and he asks her to be his wife.",
+      "theme_note": "a price freely paid is not a loss",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Hamond brings the still blind Elfled home to Wending on his horse, and Gunnild meets them at the loom-house door and scolds him for her granddaughter's eyes.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Elfled tells her grandmother that she chose the price herself and would choose it again.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gunnild",
+              "to": "c_hamond",
+              "set": {
+                "feeling": "grudging trust"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Hamond says his oath is done now that she is home, but that he would swear another if she would hear it.",
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_hamond",
+              "to": "c_elfled",
+              "kind": "love_service",
+              "act": "release",
+              "text": "to serve and guard her until she is home again"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "On the third morning Elfled goes out to the bridge at sunrise, and her sight comes back to her: first the mist, then the river.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_elfled",
+              "heal": "blind since the dawn of the weaving"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "The first face she sees is Hamond's, waiting by the wayside cross.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e6",
+          "text": "He asks her to be his wife and lady of Ravenhold, and she says yea, if she may keep a loom in his hall.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_elfled",
+              "to": "c_hamond",
+              "set": {
+                "type": "betrothed",
+                "feeling": "love"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_hamond",
+              "to": "c_elfled",
+              "set": {
+                "type": "betrothed"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_elfled",
+              "to": "her craft is worth its price when it is given freely for the truth"
+            },
+            {
+              "type": "time",
+              "days": 1
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Elfled's sight and her heart",
+        "in": "-",
+        "out": "+"
+      },
+      "thread_resolves": true
+    }
+  ]
+}

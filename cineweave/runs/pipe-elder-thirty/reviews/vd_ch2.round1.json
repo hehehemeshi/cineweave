@@ -1,0 +1,70 @@
+{
+ "task_id": "vd-ch2",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-1-sh9, s2-1-sh5",
+   "issue": "s2-1-sh9's continuity says they 'walk right to left to the beeches in the east'. The axis set in s1-1-sh1 (wood screen right, road screen left) and s2-1-sh8 ('left to right, as he will in the walk into the wood') both require left to right. s2-1-sh5 has the hoof-marks running 'left to right ... toward the high road to the west', also against the axis.",
+   "required_change": "s2-1-sh9: they walk left to right into the wood (east = screen right). s2-1-sh5: the hoof-marks lead right to left toward the road."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-2-sh9-kf1, s2-2-sh10-kf1",
+   "issue": "Both keyframes light the scene with torchlight from the stair or the 'torch ring'. Scene s2-2 has only three light sources: the sunset in the windows, the brazier, and Odric's horn lamp. The stair torch is not one of them.",
+   "required_change": "Replace the stair torchlight with Odric's horn lamp rising from below on the stair (b20), together with the brazier."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh1-kf1, s2-3-sh2-kf1, s2-3-sh3-kf1",
+   "issue": "These keyframes light the scene with 'a faint torch glow at the gate', 'a distant torch on the hill' and 'a single torch above the gate'. None of these is a light source of s2-3, which allows only the brazier, Odric's lamp / the men's torches, and the stair torch.",
+   "required_change": "Remove the gate and hill torches. Stage the exteriors as dark silhouettes against the night sky, with the red bower windows as the only lit points. If the postern exchange cannot be read that way, say so, so that the Story Architect can add a source."
+  },
+  {
+   "target_role": "story_architect",
+   "artifact_id": "s2-3 light",
+   "issue": "The light note says 'outside, a half moon over the yard as he crosses to the stair', but script b1 says 'no moon yet over the yard wall' and b5 says 'no moon over it'. The visual designer cannot satisfy both.",
+   "required_change": "Settle one: either drop the half moon from the light note, or change b1/b5."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-2-sh1-kf1, s2-2-sh2-kf1",
+   "issue": "Ermyn's footwear contradicts itself within one scene: 'bare brogues in the stirrups' (sh1), then 'bare feet' (sh2). She was carried off from the box-bed barefoot (s1-2-sh9-kf2). Chapter 3 (s3-1-sh1) puts brogues on her.",
+   "required_change": "Choose one: barefoot, or brogues that someone has given her. Name it in every keyframe of s2-2 and s2-3 that shows her feet, so that chapter 3 can follow."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-2-sh3",
+   "issue": "The shot is marked over Ermyn's shoulder, but the keyframes put Ragnald in the foreground (0.45) and Ermyn in the midground, which is the reverse.",
+   "required_change": "Either put Ermyn in the foreground (back three-quarter) and Ragnald in the midground, or change the angle to an over-the-shoulder on Ragnald."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-2-sh5, s2-2-sh6",
+   "issue": "Odric holds the lamp in one hand and the posset cup in the other (sh5-kf1), yet in sh6 'the thumb of his free hand rubs the black horn box'. He has no free hand. The bed also flips sides: Wulfric is frame right in sh4 and frame left in sh5, with no reverse angle noted.",
+   "required_change": "Have him set the lamp down (on the stool or the brazier ledge) before he holds the cup to the boy, and say where it is. Keep the bed on one side, or mark sh5 as a reverse angle in its continuity."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh2, s2-3-sh5, s2-3-sh6, s2-3-sh7",
+   "issue": "Screen direction and continuity are inconsistent. In sh2 the continuity says 'Gerwin and Fell sit left in the frame', but Fell is not present in the scene (correctly kept off-screen) and the keyframe puts Gerwin at centre. In sh5 Gerwin is right and Ermyn left; in sh6 they are swapped with no movement shown; sh6 lights them with the brazier from the left, sh7 from the right, with 'positions unchanged'.",
+   "required_change": "Fix the sh2 continuity text. Keep Gerwin and Ermyn on the same sides from sh5 to sh7, or show the cross in the action, and keep the brazier on one side."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh10",
+   "issue": "Beat b19 says Ragnald sets a man-at-arms at the bower door from that night on, which chapter 3 depends on, but the shot leaves it out. In kf1 Gerwin has his 'face bleeding', yet the state shows no new wound: only the old broken head with its dried blood.",
+   "required_change": "Add Ragnald posting a man-at-arms at the bower door to the action and to kf2. Change 'face bleeding' to the old dried blood in his hair."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh5, s2-3-sh9-kf2",
+   "issue": "s2-3-sh5 is handheld for an embrace, which breaks style.json ('handheld only for violence'). In s2-3-sh9-kf2 'two men in black surcoats' repeats the livery error raised for chapter 1.",
+   "required_change": "Make sh5 static or a slow dolly. Dress the men-at-arms in grey surcoats with the black tower."
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 3",
+  "notes": "memory.py apply passes on a copy (0 errors, 0 warnings). On a scratch commit (with ch1 style.json), sbcheck ch2 gives 0 errors and 4 warnings. SPEECH_NO_LINE on s2-2-sh4 ('tells') is a false alarm. s2-3-sh8 (Odric 'cries murder') and sh10 (Wulfric cries) have no scripted words, which is acceptable as a cry. COUNT (6 men vs 2 holding him) is fine. Every beat has a shot. The keyframes agree with the replayed state on Gerwin's broken head, the empty scabbard, the Cup in Ragnald's leather bag, Ermyn's fever until b6 of s2-3, and the posset. Fell is correctly kept off-screen in s2-3, where he is not present. Emotions follow the moods, and Gerwin stays fond of Odric (fb_odric). Minor, no request: the backstory beats (s2-1 b9, s2-3 b2) and inner knowledge (s2-2 b7, b13, b15) are carried only by face and performance; a voice-over decision belongs to a later stage. 'Gloved hand' on Gerwin (s2-1-sh5) is not in his look. Ragnald's oath 'by my uncle's ring' would read better with the seal-ring in frame in s2-3-sh10. The irons are shown shut at the bower door, not in the undercroft, which is harmless."
+ }
+}

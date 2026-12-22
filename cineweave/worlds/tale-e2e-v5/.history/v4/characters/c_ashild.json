@@ -1,0 +1,55 @@
+{
+  "id": "c_ashild",
+  "name": "Ashild",
+  "age_at_start": 62,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": null,
+  "house": "the keepers of the Elder Well",
+  "title": "Dame",
+  "role": "the old keeper of the Elder Well, Ermyn's aunt; the Cup no longer answers her hand",
+  "want": "to keep Ermyn from the Cup and from the lords who want it",
+  "wound": "she let her sister Wynna go to Greyhallow and never saw her alive again",
+  "voice": {
+    "register": "short and dry, full of countrywomen's sayings",
+    "catchphrase": "Water finds its own way",
+    "address": {
+      "c_ermyn": "child",
+      "c_gerwin": "sir knight",
+      "c_hulmar": "Hulmar, with no title"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_elderwell",
+    "knows": {
+      "s_wynna": "knows",
+      "s_ashild": "knows"
+    },
+    "relations": {
+      "c_ermyn": {
+        "type": "aunt and foster-mother",
+        "feeling": "fierce, fearful love"
+      },
+      "c_hulmar": {
+        "type": "old enemy",
+        "feeling": "hatred and fear"
+      }
+    }
+  },
+  "look": {
+    "build": "small and stout",
+    "face": "white hair under a linen coif, a hooked nose",
+    "marks": "knotted brown hands",
+    "dress": "a brown kirtle and a blue apron",
+    "habit": "spins with a drop-spindle while she talks"
+  },
+  "arc": {
+    "start": "the truth would only wound the child",
+    "end": "the truth was hers to have"
+  },
+  "standing": {
+    "reputation": "the old keeper of Elderwell",
+    "truth": "keeps her sister's death a secret"
+  }
+}

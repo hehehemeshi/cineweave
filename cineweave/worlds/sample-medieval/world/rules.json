@@ -1,0 +1,83 @@
+{
+  "naming": {
+    "pattern": "Tên riêng kiểu Tây Âu tự đặt: tên trước, họ hoặc tên nhà sau (Aldwen Corrow, Nhà Dunmere). Địa danh một từ ghép (Brennmoor, Hollin). Không dùng tên có thật trong truyền thuyết Arthur hay lịch sử. Khuôn tạm.",
+    "banned_names": [
+      "Camelot",
+      "Arthur",
+      "Lancelot",
+      "Merlin",
+      "Excalibur",
+      "Avalon",
+      "Guinevere",
+      "Gawain",
+      "Percival",
+      "Perceval",
+      "Galahad",
+      "Mordred",
+      "Morgan",
+      "Grail",
+      "Chén Thánh",
+      "Tristan",
+      "Isolde",
+      "Bedivere",
+      "Uther",
+      "Pendragon",
+      "Gareth",
+      "Nimue",
+      "Viviane",
+      "Elaine",
+      "Lionel",
+      "Bors",
+      "Lady of the Lake",
+      "Tintagel",
+      "Logres",
+      "Charlemagne",
+      "Roland",
+      "Morgana",
+      "Igraine"
+    ]
+  },
+  "narrative_style": "Ngôi thứ ba, bám sát một nhân vật mỗi cảnh. Câu chậm, nhiều chi tiết vật chất (giáp, bùn, nến) khi tả; câu ngắn khi đánh nhau. Mô tả tạm.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "Người chết không sống lại; phép không làm được điều đó",
+      "check": [
+        {
+          "kind": "no_revival"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "text": "Phép thuật hiếm: cả vùng Brennmoor chỉ một người dùng được, và mỗi lần dùng người làm phép trả giá trên thân mình",
+      "check": [
+        {
+          "kind": "skill_users",
+          "skill": "k_giuhoi",
+          "max_users": 1
+        },
+        {
+          "kind": "use_brings",
+          "skill": "k_giuhoi",
+          "change": "cost_paid",
+          "on": "user"
+        }
+      ],
+      "note": "Checked for the one magic skill there is (k_giuhoi)."
+    },
+    {
+      "id": "h3",
+      "text": "Ấn tín xưng tội: linh mục không bao giờ được nói ra điều nghe trong xưng tội, dù với ai, dù vì lý do gì",
+      "check": [],
+      "note": "Not checkable: no field marks what was heard in confession."
+    },
+    {
+      "id": "h4",
+      "text": "Chư hầu đã thề trung thành thì phá lời thề là tội phản nghịch, mất đất và có thể mất mạng",
+      "check": [],
+      "note": "Not checkable by a fixed test; oath breaking is followed by the oath checks, not by this rule."
+    }
+  ],
+  "scene_patterns": []
+}

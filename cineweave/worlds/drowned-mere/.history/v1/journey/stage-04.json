@@ -1,0 +1,200 @@
+{
+  "n": 4,
+  "place": "p_mere",
+  "trial": "Give the armour and his dearest memory back to the mere",
+  "gained": "his freedom and the end of the beast; Hild",
+  "lost": "the armour, and his memory of Hild's name",
+  "realised": "what is given freely can be given back",
+  "stakes": "he drowns in the mere and the beast lives for ever",
+  "stakes_level": 4,
+  "scenes": [
+    {
+      "id": "s4-1",
+      "place": "p_mere",
+      "spot": "sp_shore",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild",
+        "c_wolf"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_beast",
+      "mood": {
+        "c_corvin": {
+          "in": "calm",
+          "out": "empty"
+        },
+        "c_hild": {
+          "in": "grieving",
+          "out": "grieving"
+        }
+      },
+      "summary": "That same morning Corvin wades into the Drowned Mere in the black armour, gives the armour back to the water with his memory of Hild's name, and the beast on the shore melts into black water.",
+      "theme_note": "the strength is given back, with the dearest thing",
+      "thread_resolves": true,
+      "events": [
+        {
+          "id": "e1",
+          "text": "That same morning Corvin and Hild go to the shore of the Drowned Mere, and the beast lies on the grey sand watching them, too weak to rise.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Corvin gives Hild the carved wooden horse to keep, and walks into the mere in the black armour until the water closes over his head.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_horse",
+              "to": "c_hild"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Under the water a voice asks for the dearest memory he has left, and he gives it Hild's name, and the armour falls from him piece by piece into the dark.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_armour",
+              "to": "c_wolf"
+            },
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "add": "has forgotten Hild's name"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "On the shore the Marrow-wolf melts into black water and runs back into the mere, and there is nothing left of it but the gnawed bones.",
+          "changes": [
+            {
+              "type": "belief",
+              "who": "c_wolf",
+              "to": "it goes back to the water"
+            },
+            {
+              "type": "status",
+              "who": "c_wolf",
+              "to": "dead"
+            }
+          ],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "Corvin's self",
+        "in": "+",
+        "out": "-"
+      }
+    },
+    {
+      "id": "s4-2",
+      "place": "p_mere",
+      "spot": "sp_shore",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild",
+        "c_thurstan",
+        "c_odo"
+      ],
+      "pov": "c_hild",
+      "thread": "th_witch",
+      "mood": {
+        "c_hild": {
+          "in": "grieving",
+          "out": "joyful"
+        },
+        "c_corvin": {
+          "in": "empty",
+          "out": "glad"
+        }
+      },
+      "summary": "Corvin comes up out of the mere in his shirt, alive, not knowing the woman on the shore; Hild calls him by his name and tells him hers; Thurstan and Odo come and call her healer.",
+      "theme_note": "what was taken is given back as a gift",
+      "thread_resolves": true,
+      "events": [
+        {
+          "id": "e1",
+          "text": "Corvin comes up out of the mere in his shirt, alive, the torn left shoulder healed to a white scar, and does not know the woman waiting on the shore.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "heal": "a torn left shoulder"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Hild calls him by his name, Corvin, and tells him hers, and he says it after her as if it were new.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "heal": "has forgotten Hild's name"
+            },
+            {
+              "type": "relation",
+              "from": "c_corvin",
+              "to": "c_hild",
+              "set": {
+                "type": "beloved",
+                "feeling": "love"
+              }
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Lord Thurstan and Odo come to the shore; Odo kneels to Hild and calls her the healer of Sallowfen, and Thurstan forgives Corvin his broken oath.",
+          "changes": [
+            {
+              "type": "belief",
+              "who": "c_thurstan",
+              "to": "the witch was the fen's healer"
+            },
+            {
+              "type": "reputation",
+              "who": "c_hild",
+              "to": "the healer of Sallowfen"
+            },
+            {
+              "type": "belief",
+              "who": "c_hild",
+              "to": "a man from the dry land can choose her over his oath"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Hild gives Corvin back the carved wooden horse and tells him she will tell him every memory he has given her, one each night, all winter.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_horse",
+              "to": "c_corvin"
+            },
+            {
+              "type": "time",
+              "days": 1
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "love",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1479 @@
+{
+  "keyframes": [
+    {
+      "id": "s2-1-sh1-kf1",
+      "shot": "s2-1-sh1",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "frame right, along the path",
+          "doing": "walking lightly ahead, looking about her, glad"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "frame right, watching her",
+          "doing": "walking behind her, easy, one hand on the sword hilt"
+        },
+        {
+          "entity": "c_fell",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "back toward them, frame left",
+          "doing": "loping back down the path to them"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "hidden under Ermyn's grey hood, only a small round shape under the cloth"
+        }
+      ],
+      "light": "flat grey daylight from an overcast sky, filtered through the beech leaves; soft, shadowless, cool; no direct light anywhere",
+      "colour": "grey beech trunks like pillars, dark holly green, russet leaf-litter, Ermyn's green kirtle the strongest colour",
+      "mood": "open, glad, unhurried",
+      "description": "A faint path winds between tall grey beech trunks and dark holly thickets, so faint it is hardly a path. Ermyn walks in front, tall and long-limbed, her black plait over the grey hood, her green kirtle kilted up and brogues on her feet; a small round shape sits under the hood where the Cup is hidden. Gerwin follows a few paces behind in his grey surcoat with the black tower over his mail, short blue cloak, sword in its red-leather scabbard at his hip. Ahead, the great grey wolfhound Fell with his red collar is loping back toward them. The light is even and grey, without shadows.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh2-kf1",
+      "shot": "s2-1-sh2",
+      "composition": [
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "n/a",
+          "doing": "round black charcoal floor, fallen trunk behind it, brook glinting off right"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "frame right, toward the trunk",
+          "doing": "walking into the glade first"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "frame right",
+          "doing": "following her in"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "frame right",
+          "doing": "trotting across the charcoal floor, nose down"
+        }
+      ],
+      "light": "the last grey daylight under the beeches, failing; the sky a low close grey through a gap in the leaves; no fire yet",
+      "colour": "charcoal black floor, grey trunks, dark leaves going to blue-grey, a pale glint of the brook",
+      "mood": "closing in, quiet, the brook loud",
+      "description": "Seen from high among the beech boughs, a small glade opens in the wood: a round floor of old black charcoal, a great fallen beech trunk lying along its far side, and a brook running ten paces off to the right. Through a gap in the leaves the sky is grey and low. Three small figures come in from the left: a tall woman in a grey hood, a knight in a blue cloak, and a great grey hound already crossing the black floor. The daylight is almost gone and everything is turning grey-blue.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh3-kf1",
+      "shot": "s2-1-sh3",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame right, toward Gerwin",
+          "doing": "standing by the trunk, speaking, pointing down at the charcoal floor"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame left, toward her",
+          "doing": "coming in from the right with an armful of dead beech-wood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "frame left",
+          "doing": "sniffing at the edge of the black floor"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "full",
+          "depth": "background",
+          "share": 0.5,
+          "facing": "n/a",
+          "doing": "charcoal floor, fallen trunk, beeches going dark"
+        }
+      ],
+      "light": "the last grey daylight under the beeches, failing; no fire yet",
+      "colour": "grey-blue dusk, black charcoal, grey trunk, the green kirtle and blue cloak muted",
+      "mood": "tired, settling",
+      "description": "At the edge of the round black charcoal floor, Ermyn stands by the great fallen trunk on the left and points down at the ground, telling him they will lie here. Gerwin comes in from the right with an armful of dead grey beech-wood held against his mail and surcoat. Fell noses along the edge of the black floor in the foreground. The light is a dull blue-grey, and the beech trunks behind are losing their shape.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh3-kf2",
+      "shot": "s2-1-sh3",
+      "composition": [
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "n/a",
+          "doing": "a small clear fire burning on the old charcoal floor"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "down at the fire",
+          "doing": "kneeling, feeding the first flames with a beech stick"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.16,
+          "facing": "frame right, toward the fire",
+          "doing": "standing by the trunk, watching the fire catch"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward the fire",
+          "doing": "lying down at the warmth"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black; behind the trees the last grey daylight going out",
+      "colour": "warm orange flame and black charcoal against a near-black blue-grey wood",
+      "mood": "small shelter in a large dark",
+      "description": "A small fire now burns up clear on the black charcoal floor, the only warm light in the glade. Gerwin kneels before it, feeding a beech stick into the flames, the fire lighting the front of his grey surcoat and the black tower on it. Ermyn stands by the fallen trunk on the left, her face warm on one side. Fell has lain down near the fire in the foreground. Behind them the beech trunks are almost gone into the dark.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh4-kf1",
+      "shot": "s2-1-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "frame right, toward Gerwin",
+          "doing": "sitting on the trunk, breaking bread"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.24,
+          "facing": "frame left, toward her",
+          "doing": "sitting on the trunk, asking, his bread on his knee"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward the fire",
+          "doing": "lying by the fire, head on his paws"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the small fire on the charcoal floor between us and them"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black",
+      "colour": "orange firelight on faces, black wood behind, the green and grey of their clothes warmed",
+      "mood": "companionable, then cooling",
+      "description": "The two sit side by side on the great fallen trunk with the small fire in front of them and the dark wood behind. Ermyn, on the left, holds a piece of bread; Gerwin, on the right, turns toward her and asks his question, the firelight on his yellow hair and the white scar through his left eyebrow. Fell lies by the fire in the foreground with his head on his paws. Their faces are lit from below by the flames.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh4-kf2",
+      "shot": "s2-1-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "frame right, then down into the fire",
+          "doing": "speaking bitterly, her jaw set"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "frame left",
+          "doing": "listening, edge of frame, out of focus"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black",
+      "colour": "warm orange on her face, deep black around her",
+      "mood": "bitter, closed",
+      "description": "Closer on Ermyn on the trunk, her face hard in the firelight as she says her mother ran off with a pedlar. Her black plait lies over the shoulder of her grey hood, her grey-green eyes on Gerwin and then on the flames. Her left thumb rubs across the small white scar on the palm of her right hand. Gerwin's shoulder and blue cloak are soft at the right edge of the frame.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh5-kf1",
+      "shot": "s2-1-sh5",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "down into the fire",
+          "doing": "silent, looking into the flames"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame right, away into the dark",
+          "doing": "standing up from the trunk to go for wood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.07,
+          "facing": "toward the fire",
+          "doing": "lying by the fire"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the fire between"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black",
+      "colour": "orange firelight, black and blue-grey beyond",
+      "mood": "awkward silence, sorrow",
+      "description": "Ermyn sits on the trunk on the left, staring into the fire, saying nothing. Gerwin has stood up on the right and turns away toward the dark trees to gather more wood, his blue cloak catching the firelight. Fell lies between them and the fire. The glade beyond the light is black.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh5-kf2",
+      "shot": "s2-1-sh5",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame left, back toward the fire",
+          "doing": "coming back with a bough under his right arm, the left hand held low"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "frame right, toward him",
+          "doing": "looking up from the fire at his hand"
+        }
+      ],
+      "light": "only the edge of the firelight reaches him from frame left; the holly behind him is black",
+      "colour": "black and dark green, a thin line of red on the back of his left hand",
+      "mood": "hidden hurt",
+      "description": "At the edge of the firelight, Gerwin comes back out of the dark holly with a dead beech bough under his right arm. On the back of his left hand is a fresh scratch from a holly snag, a thin line of blood running from it, and he holds the hand low against his surcoat as if to hide it. Beyond him by the fire, Ermyn has looked up and is watching that hand.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh6-kf1",
+      "shot": "s2-1-sh6",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "frame right, eyes half shut",
+          "doing": "her right palm laid over the back of his left hand"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame left, at her face",
+          "doing": "kneeling, his hand given, watching her"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black; flames below the frame light their hands and faces from beneath",
+      "colour": "warm orange skin tones, the dark green of her kirtle, a little red on his hand",
+      "mood": "hushed, intent",
+      "description": "Close, in the firelight: Ermyn's right palm lies face-down, its small white scar hidden, over the back of Gerwin's left hand where the holly scratch is. Her eyes are half shut and her face very still, listening inward. Gerwin kneels beside her with his hand given up, looking at her face, the white scar through his eyebrow and his yellow hair lit warm from below. The fire is just out of frame at the bottom; behind them is black.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh7-kf1",
+      "shot": "s2-1-sh7",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "frame right, away from camera",
+          "doing": "back of her grey hood and plait, listening"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "frame left, toward her",
+          "doing": "sitting troubled, his right hand on Fell's neck"
+        },
+        {
+          "entity": "c_fell",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward the fire",
+          "doing": "lying along Gerwin's right side, the far side from camera, under his right hand"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "n/a",
+          "doing": "the fire between them"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black; Gerwin's face lit from the front through the low flames",
+      "colour": "orange and black; the grey hood dark in the foreground",
+      "mood": "troubled, confessing",
+      "description": "Over the right shoulder of Ermyn's grey hood, across the small fire, Gerwin sits on the ground with the firelight on his face. His right hand rests on Fell's rough grey neck; the hound lies along his right side, just beyond him, with his torn left ear and red collar lit by the flames. Gerwin's brow is drawn and his eyes are on her, troubled, as he begins to speak. The scratched left hand lies on his knee.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh7-kf2",
+      "shot": "s2-1-sh7",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "frame right, away from camera",
+          "doing": "still, listening"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.28,
+          "facing": "frame left, straight at her",
+          "doing": "leaning forward, speaking plainly, his free hand open toward her"
+        },
+        {
+          "entity": "c_fell",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "up at Gerwin",
+          "doing": "head lifted"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "n/a",
+          "doing": "the fire between them"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black",
+      "colour": "orange and black",
+      "mood": "honest, exposed",
+      "description": "The same view, later in his speech: Gerwin has leaned forward toward her over the fire, his left hand open toward her as he offers to bring her home. His face is earnest and unhappy. Fell has lifted his head and looks up at him. Ermyn's hooded head in the foreground has not moved.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh8-kf1",
+      "shot": "s2-1-sh8",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.22,
+          "facing": "frame left, away from camera",
+          "doing": "shoulder and blue cloak"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame right, at him",
+          "doing": "her face softening, then a smile"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "flames between them"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black",
+      "colour": "warm orange on her face, black wood behind",
+      "mood": "softening, trust",
+      "description": "Over Gerwin's blue-cloaked left shoulder, across the low flames, Ermyn sits on the fallen trunk and looks at him. The hardness has gone out of her face; she says she will not turn back, and the corner of her mouth lifts into a smile. Her grey-green eyes are steady and warm in the firelight. The black wood fills the space behind her.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh8-kf2",
+      "shot": "s2-1-sh8",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame left, toward her, then down",
+          "doing": "glad, then uneasy, looking into the fire"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "toward the fire",
+          "doing": "lying along his right side, as in sh7"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "flames low in frame"
+        }
+      ],
+      "light": "the small beech-wood fire on the charcoal floor is the only warm light, lighting faces from below and in front; beyond it the glade is near black; the empty ground on his left side (frame right) falls into dark",
+      "colour": "orange on his face, a wide black space beside him",
+      "mood": "glad and uneasy at once",
+      "description": "The camera has arced round to face Gerwin across the low flames. He has smiled back at her, but now his eyes drop to the flames and his face is uneasy. Fell still lies along his right side, at frame left. On his left side, at frame right, there is an empty patch of firelit ground, as wide as a man sitting, where no one is: the place of his lord's word.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh9-kf1",
+      "shot": "s2-1-sh9",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.14,
+          "facing": "toward the fire",
+          "doing": "lying wrapped in her grey hood"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.14,
+          "facing": "toward the fire",
+          "doing": "lying in his short blue cloak"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "lying between them, back against one, legs against the other"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "hidden under Ermyn's hood"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in its red-leather scabbard at Gerwin's side"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "n/a",
+          "doing": "fire burned low on the charcoal floor"
+        }
+      ],
+      "light": "the fire burning low; no other light; full night, a black starless sky hidden by the leaves",
+      "colour": "dull orange in the middle of black",
+      "mood": "small, guarded, close",
+      "description": "From high in the beeches we see the little fire burned low in the middle of the black charcoal floor. On its left Ermyn lies on her side wrapped in her grey hood; on its right Gerwin lies in his short blue cloak, his sword in its red-leather scabbard beside him. Between them the great grey hound lies stretched out, his back against her and his legs against him. All round is the dark of the wood.",
+      "state": {}
+    },
+    {
+      "id": "s2-1-sh9-kf2",
+      "shot": "s2-1-sh9",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "toward the embers",
+          "doing": "sitting up, keeping watch, sword across his knees"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "n/a",
+          "doing": "drawn, the plain blade lying across his knees"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "away from camera",
+          "doing": "asleep under her hood"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "hidden under her hood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "asleep between them"
+        },
+        {
+          "entity": "sp_hearth",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "n/a",
+          "doing": "red embers"
+        }
+      ],
+      "light": "red embers only; full night, no star shows through the leaves",
+      "colour": "deep red embers, dull steel, black all round",
+      "mood": "watchful, alone with his thoughts",
+      "description": "The same high view, later: the fire has sunk to red embers. Gerwin sits up on the right, his cloak round his shoulders and his drawn sword lying across his knees, the plain blade dully red with the embers' glow. He is looking at the embers, his head turned a little toward the sound of the brook off to the right. Ermyn sleeps on the left under her hood, and Fell sleeps between them. Above, the leaves and sky are one black.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh1-kf1",
+      "shot": "s2-2-sh1",
+      "composition": [
+        {
+          "entity": "sp_gate",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.4,
+          "facing": "toward the wood, toward us",
+          "doing": "wall, open oak gate, grey hall and tower behind, the grey banner with a black tower blowing"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "frame right, up the hill",
+          "doing": "leading the way up"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "frame right, up at the tower",
+          "doing": "walking beside him, looking up"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "frame right",
+          "doing": "trotting ahead"
+        }
+      ],
+      "light": "grey afternoon daylight under a flat sky, no direct light, cool and even",
+      "colour": "grey stone, grey sky, pale withered grass on the hill, the dark edge of the wood behind the camera",
+      "mood": "exposed, bare, wind-blown",
+      "description": "From low on the slope, a bare hill without a tree rises to Greyhallow: a grey stone wall with an oak gate in it, a long grey hall behind, and a grey tower above, with a grey banner bearing a black tower straining in the wind over the gate. Gerwin, Ermyn and Fell climb toward it from the left, small against the hill. An old gate-ward stands by the gate. The light is flat and grey.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh2-kf1",
+      "shot": "s2-2-sh2",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame right, toward the stair corner",
+          "doing": "sitting on a bench by the wall, waiting, wary"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame right",
+          "doing": "standing, waiting to be called"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "n/a",
+          "doing": "lying at Ermyn's feet"
+        },
+        {
+          "entity": "sp_hall",
+          "region": "full",
+          "depth": "background",
+          "share": 0.5,
+          "facing": "n/a",
+          "doing": "long grey hall, hearth fire down the middle, benches, the stair-foot dark in the far right corner"
+        }
+      ],
+      "light": "the hall hearth-fire in the middle of the floor and grey light falling in from the open door to the yard (frame left), growing dimmer as the day wanes",
+      "colour": "grey stone, red hearth glow, the cold grey of the doorway",
+      "mood": "long waiting, wary",
+      "description": "A long hall of grey stone with a hearth fire burning down the middle of the floor and benches along the walls. Ermyn sits on a bench at the left, her hands in her lap and her grey hood on, and Fell lies across her feet. Gerwin stands near her, looking toward the dark corner at the far right where the stair goes up. Grey daylight comes in from the yard door on the left and is fading.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh2-kf2",
+      "shot": "s2-2-sh2",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "top",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "up the stair, frame right",
+          "doing": "climbing ahead, looking back to her"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "up, frame right",
+          "doing": "climbing after him, one hand on the wall"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up the stair",
+          "doing": "at their heels"
+        },
+        {
+          "entity": "sp_stair",
+          "region": "full",
+          "depth": "background",
+          "share": 0.4,
+          "facing": "n/a",
+          "doing": "narrow turning stone stair, torch in its iron ring"
+        }
+      ],
+      "light": "one torch in an iron ring halfway down the stair, its yellow light on the turning wall; darkness above and below it",
+      "colour": "yellow torchlight on grey stone, black above and below",
+      "mood": "close, climbing toward something",
+      "description": "On the narrow turning stair, wide enough for one, Gerwin climbs first, looking back down at Ermyn, and she follows with one hand on the curved stone wall. The torch in its iron ring on the wall lights them yellow as they pass it. Fell comes up close at their heels. Above them the stair turns away into dark.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh3-kf1",
+      "shot": "s2-2-sh3",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame left, toward Ermyn",
+          "doing": "lying propped in bed, turning the rings, looking on her hungrily"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "full",
+          "depth": "background",
+          "share": 0.45,
+          "facing": "n/a",
+          "doing": "bed hung with green, brazier glowing, two narrow windows"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "frame right, toward the bed",
+          "doing": "just inside the door, steady and wary"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "frame right",
+          "doing": "beside her, hopeful"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "frame right",
+          "doing": "at their heels"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "deep green bed-hangings, dark red gown, red coal glow, grey window light",
+      "mood": "hot, close, sick",
+      "description": "A dim, close chamber at the top of the tower. On the right, a great bed hung with green; in it lies Lord Hulmar, propped up in a long gown of dark red wool lined with fur, a big frame fallen away to the bones, a grey beard and a wasted yellow face. His fingers, a ring on every one, turn the rings over and over. A brazier of coals glows red beside the bed, and two narrow windows in the back wall let in a faint grey light. Ermyn and Gerwin stand just inside the door on the left with Fell at their heels, and Hulmar stares at Ermyn with hungry eyes.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh4-kf1",
+      "shot": "s2-2-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame right and down",
+          "doing": "her right palm on his bare breast, eyes half shut"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "up at her, frame left",
+          "doing": "lying still, the fur put back, watching her greedily"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "top_right",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "green hangings"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim; the coal glow from frame right warms Hulmar's side of the frame, Ermyn's face in grey window light",
+      "colour": "yellowed skin, a white scar, dark red wool and grey fur, the green bed-hangings",
+      "mood": "cold dread",
+      "description": "Looking down on the bed: Ermyn has put back the fur of Hulmar's red gown and laid her right palm flat on his bony breast, over an old white scar that runs across it. Her eyes are half shut and her face has gone still and cold, as if listening to something far down. Hulmar lies under her hand with his grey beard on his chest, his yellow wasted face turned up to hers, eyes greedy. His ringed fingers lie on the coverlet.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh4-kf2",
+      "shot": "s2-2-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame right, straight at him",
+          "doing": "her hand taken back, speaking plainly"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "up at her",
+          "doing": "listening, unmoved"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "grey and red, the green hangings",
+      "mood": "plain, grave",
+      "description": "Ermyn has drawn her hand back to her side and stands straight by the bed, looking Hulmar in the face as she tells him plainly that this is a death-sickness. Her face is pale and steady under the grey hood. Hulmar lies looking up at her, and his face shows no surprise at all.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh5-kf1",
+      "shot": "s2-2-sh5",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "frame right, away from camera",
+          "doing": "back of her grey hood, still"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame left, at her",
+          "doing": "laughing short of breath, then speaking"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "right",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "green hangings, coal glow"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "yellow face, red gown, green hangings, coal red",
+      "mood": "cruel, gloating",
+      "description": "Over Ermyn's grey-hooded shoulder, Hulmar lies propped in the green-hung bed with the red coal glow on one side of his face. He is laughing, short of breath, his mouth open in the grey beard and one ringed hand pressed to his chest. His eyes stay fixed on her. Behind him, the faint grey of a narrow window.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh5-kf2",
+      "shot": "s2-2-sh5",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "up, past her, toward the door",
+          "doing": "half raised on one elbow, shouting for his men"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "frame right",
+          "doing": "edge of frame, motionless"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "yellow face, red gown, coal red",
+      "mood": "menace",
+      "description": "Closer now: Hulmar has raised himself on one elbow, the fur sliding off his shoulder, and lifts his voice toward the door, calling his men to come up and bar it. His wasted face is strained with the effort, the cords of his neck standing out above the gown. The edge of Ermyn's hood is still at the left of the frame, not moving.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh6-kf1",
+      "shot": "s2-2-sh6",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame right, but looking at nothing",
+          "doing": "standing as one struck, the colour gone from her face"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame left, at her",
+          "doing": "lying back, watching her"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "frame right",
+          "doing": "behind her, white-faced"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "background",
+          "share": 0.06,
+          "facing": "frame right",
+          "doing": "beside Gerwin, hackles rising"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "full",
+          "depth": "background",
+          "share": 0.3,
+          "facing": "n/a",
+          "doing": "bed, brazier, windows"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "her face drained grey-white against the green kirtle, red coal glow on the bed side",
+      "mood": "shock turning to grief and fury",
+      "description": "Ermyn stands in the middle of the chamber as if struck, the blood gone from her face, her eyes wide and not seeing the room; her left thumb has stopped on the scar of her right palm. On the right, Hulmar lies back in the green-hung bed watching her. Behind her on the left, Gerwin stands with a white face, and Fell beside him has his hackles up.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh6-kf2",
+      "shot": "s2-2-sh6",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame right, at Hulmar",
+          "doing": "standing between her and the bed, speaking"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "frame right, at the bed",
+          "doing": "at Gerwin's knee, growling"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame right",
+          "doing": "behind him, grief and wrath in her face"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame left, at Gerwin",
+          "doing": "staring up at him in disbelief"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "full",
+          "depth": "background",
+          "share": 0.2,
+          "facing": "n/a",
+          "doing": "bed and brazier"
+        }
+      ],
+      "light": "a brazier of coals glowing red by the bed (frame right) and faint grey daylight from two narrow windows in the back wall; the room otherwise dim",
+      "colour": "grey surcoat with the black tower between the green kirtle and the red gown",
+      "mood": "breaking, resolved",
+      "description": "Gerwin has stepped into the gap between Ermyn and the bed, his back to her and his face white, speaking straight down at Hulmar. The black tower on the breast of his grey surcoat faces the lord who gave it to him; his sword is still sheathed in its red-leather scabbard. Fell stands at his knee with his lips drawn back, growling at the bed. Behind him Ermyn's face has changed from shock to grief and anger.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh7-kf1",
+      "shot": "s2-2-sh7",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.22,
+          "facing": "away from camera, down the stair",
+          "doing": "standing in the doorway, the Cup under her hood"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "hidden under Ermyn's hood"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "away, down the stair",
+          "doing": "at the stair-head, sword drawn in his right hand"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "drawn, raised"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "down the stair",
+          "doing": "at Gerwin's side, crouched to spring"
+        },
+        {
+          "entity": "sp_stair",
+          "region": "full",
+          "depth": "background",
+          "share": 0.35,
+          "facing": "n/a",
+          "doing": "narrow turning stair, torchlight below, helmets coming up"
+        }
+      ],
+      "light": "one torch in an iron ring halfway down the stair, its yellow light on the turning wall; darkness above and below it; a little grey light behind the camera from the bower",
+      "colour": "yellow torch glow from below, grey stone, steel",
+      "mood": "tight, dangerous",
+      "description": "Over Ermyn's shoulder in the bower doorway, we look down the narrow turning stair. Gerwin stands at the stair-head with his back to us, his sword drawn in his right hand and no shield; his blue cloak hangs from one shoulder. Fell crouches beside his legs. Below, coming round the turn in the torchlight, the helmet and spear-point of the first man-at-arms of Greyhallow, more behind him. The stair is so narrow that only one can come at a time.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh7-kf2",
+      "shot": "s2-2-sh7",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "back toward camera, over his shoulder",
+          "doing": "turning his head, calling to her"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "drawn, blood on the blade"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "down the stair",
+          "doing": "a step below, snarling"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.22,
+          "facing": "down the stair",
+          "doing": "in the doorway, ready to go"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "hidden under her hood"
+        },
+        {
+          "entity": "sp_stair",
+          "region": "full",
+          "depth": "background",
+          "share": 0.35,
+          "facing": "n/a",
+          "doing": "two hurt men slumped below the turn, the others pressed back"
+        }
+      ],
+      "light": "one torch in an iron ring halfway down the stair, its yellow light on the turning wall; darkness above and below it",
+      "colour": "torch yellow, grey stone, a dark smear on the blade",
+      "mood": "the moment to run",
+      "description": "The same view a moment later: two of the men-at-arms are down below the turn, hurt, and the others are pressed back against them. Gerwin, still at the stair-head with the sword in his right hand, turns his head over his shoulder and shouts to Ermyn to follow. Fell stands a step below him, snarling down the stair. Ermyn in the foreground has gathered her kirtle to go.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh8-kf1",
+      "shot": "s2-2-sh8",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "down toward camera",
+          "doing": "coming down the stair, sword in his right hand"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "swinging in his right hand"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "top",
+          "depth": "background",
+          "share": 0.12,
+          "facing": "down toward camera",
+          "doing": "following close behind him"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "down toward camera",
+          "doing": "at his knee"
+        },
+        {
+          "entity": "sp_stair",
+          "region": "full",
+          "depth": "background",
+          "share": 0.35,
+          "facing": "n/a",
+          "doing": "torch in its ring on the turning wall above them"
+        }
+      ],
+      "light": "one torch in an iron ring halfway down the stair, its yellow light on the turning wall; darkness above and below it",
+      "colour": "torch yellow above, black below, steel glints",
+      "mood": "a breakout",
+      "description": "From the foot of the stair we look up the narrow turn: Gerwin comes down at us with the sword in his right hand, past the torch burning in its iron ring on the wall above him. Ermyn is close behind him on the steps, her face set under the grey hood. Fell comes down at Gerwin's knee. A hurt man-at-arms is slumped against the wall on one side of the steps.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh8-kf2",
+      "shot": "s2-2-sh8",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.32,
+          "facing": "toward camera, then down at the spear",
+          "doing": "struck in the left side, not giving back"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "still in his right hand"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "top",
+          "depth": "background",
+          "share": 0.12,
+          "facing": "at him",
+          "doing": "on the last steps behind him"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "frame right, at the spearman",
+          "doing": "turning on the spear"
+        },
+        {
+          "entity": "sp_hall",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the dim corner of the hall at the stair-foot"
+        }
+      ],
+      "light": "the torch above on the stair behind them, and a dull red glow of the hall hearth from frame left; the spear comes out of black",
+      "colour": "black, torch yellow, a dark stain spreading at his left side",
+      "mood": "shock, but no stopping",
+      "description": "At the stair-foot, coming out into the hall, a spear has been thrust out of the dark beside the stair on the right and its head has gone in through the mail at Gerwin's left side. He has not given back: his face is set with pain, the sword still in his right hand, and blood darkens the slit grey surcoat over the wound. Ermyn is on the last steps behind him, and Fell has turned on the dark where the spear came from.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh9-kf1",
+      "shot": "s2-2-sh9",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame left, toward the yard door",
+          "doing": "running, Ermyn's hand in his left, sword in his right"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "drawn"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame left",
+          "doing": "running hand in hand with him"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "under her hood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "frame left",
+          "doing": "bounding ahead"
+        },
+        {
+          "entity": "sp_hall",
+          "region": "full",
+          "depth": "background",
+          "share": 0.4,
+          "facing": "n/a",
+          "doing": "long hall, hearth fire, benches, the yard door bright grey"
+        }
+      ],
+      "light": "the hall hearth-fire and the grey light of the yard door ahead of them (frame left)",
+      "colour": "red hearth glow behind, cold grey doorway ahead",
+      "mood": "flight",
+      "description": "Down the long grey hall, past the hearth fire in the middle of the floor, Gerwin runs toward the open yard door on the left, his left hand gripping Ermyn's and his drawn sword in his right. His left side is dark with blood under the mail and slit surcoat. Ermyn runs with him, the Cup still hidden under her grey hood. Fell bounds ahead toward the grey doorway.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh9-kf2",
+      "shot": "s2-2-sh9",
+      "composition": [
+        {
+          "entity": "sp_gate",
+          "region": "full",
+          "depth": "background",
+          "share": 0.45,
+          "facing": "n/a",
+          "doing": "walled yard, the oak gate standing open, a cart in it"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "frame left, toward the gate",
+          "doing": "running, holding her hand"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.14,
+          "facing": "frame left",
+          "doing": "running with him"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "drawn"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "under her hood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "frame left",
+          "doing": "ahead of them at the gate"
+        }
+      ],
+      "light": "the fading dusk over the yard and the open gate; no fire here",
+      "colour": "blue-grey dusk, beaten earth, dark oak",
+      "mood": "a quiet mercy",
+      "description": "Across the beaten earth of the yard in the failing light, the two run hand in hand toward the oak gate, which stands open with an evening cart half through it. Fell is already at the gate. Beside it the old gate-ward, a grey-haired man, has seen them coming; he turns his back and looks the other way, toward the stables. The wall and the sky are the same dim grey-blue.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh10-kf1",
+      "shot": "s2-2-sh10",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "frame left, down the hill",
+          "doing": "sword sheathed, right hand pressed across to his left side, left hand holding hers"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "sheathed in the red-leather scabbard"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.08,
+          "facing": "frame left",
+          "doing": "running beside him"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.005,
+          "facing": "n/a",
+          "doing": "under her hood"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "frame left",
+          "doing": "running beside them"
+        },
+        {
+          "entity": "sp_gate",
+          "region": "right",
+          "depth": "background",
+          "share": 0.3,
+          "facing": "n/a",
+          "doing": "the wall and open gate behind them on the hill"
+        }
+      ],
+      "light": "the fading dusk over the bare hill; the light almost gone",
+      "colour": "dusk blue-grey, dark hill, the black edge of the wood at frame left",
+      "mood": "flight, pain",
+      "description": "Outside the open gate, on the bare grey hillside at dusk, Gerwin and Ermyn run down toward the dark wood. His sword is back in its red-leather scabbard; his left hand still holds hers and his right is pressed across his body to the wound in his left side. Ermyn runs close beside him with the Cup still hidden under her hood. Fell runs at their side. Behind them the wall, the gate and the grey tower stand against the dim sky.",
+      "state": {}
+    },
+    {
+      "id": "s2-2-sh10-kf2",
+      "shot": "s2-2-sh10",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "frame right, back up the hill",
+          "doing": "under the first trees, turned to look back"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "frame right",
+          "doing": "stopped beside her, hand to his side"
+        },
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "frame right, up the hill",
+          "doing": "hackles up, looking back"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.005,
+          "facing": "n/a",
+          "doing": "under Ermyn's hood"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "top_right",
+          "depth": "background",
+          "share": 0.005,
+          "facing": "down the hill toward them",
+          "doing": "a dim figure at the bower window, crying out"
+        },
+        {
+          "entity": "sp_bower",
+          "region": "top_right",
+          "depth": "background",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "the high window of the tower, a faint red brazier glow in it"
+        }
+      ],
+      "light": "the last of the dusk; under the trees almost dark; a faint red glow of the brazier in the bower window high on the tower",
+      "colour": "black tree trunks, dim grey sky, one small red window",
+      "mood": "pursued",
+      "description": "Under the first trees of Ashenleigh, Ermyn, Gerwin and Fell have looked back up the bare hill. Far off at the right the grey tower of Greyhallow stands against the dim sky, and in its high bower window, lit faintly red by the brazier behind, a gaunt figure leans out, crying after them in a high broken voice. Gerwin still holds his hand pressed to his left side, his surcoat dark with blood. Ermyn's face is turned up toward the window, grief and fury in it, the Cup still under her hood.",
+      "state": {}
+    }
+  ]
+}

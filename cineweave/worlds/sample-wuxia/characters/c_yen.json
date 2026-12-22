@@ -1,0 +1,48 @@
+{
+  "id": "c_yen",
+  "name": "Thạch Tiểu Yên",
+  "age_at_start": 18,
+  "gender": "nữ",
+  "pronoun": "nàng",
+  "faction": "f_thietkieu",
+  "role": "con gái bảo chủ Thiết Kiều Bảo",
+  "want": "Ra khỏi bảo và tự chọn đường đi của mình",
+  "wound": "Chưa từng dám trái lời cha",
+  "voice": {
+    "register": "nói thẳng, hay hỏi vặn lại",
+    "catchphrase": null,
+    "address": {
+      "c_han": "Đàm công tử",
+      "c_lam": "họ Khuất kia",
+      "c_van": "Khuất thúc"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_thietkieu",
+    "skills": {
+      "k_yenhoi": 2
+    },
+    "knows": {
+      "s_ha": "knows"
+    },
+    "relations": {
+      "c_van": {
+        "type": "người trong bảo",
+        "feeling": "e dè"
+      }
+    }
+  },
+  "look": {
+    "build": "nhỏ nhắn",
+    "face": "mắt dài, cằm nhọn",
+    "marks": "",
+    "dress": "áo đen bó tay của người Thiết Kiều Bảo",
+    "habit": "cắn môi trước khi nói dối"
+  },
+  "arc": {
+    "start": "Lời cha là luật",
+    "end": "Tự chọn đường đi, dù phải trả giá"
+  },
+  "status": "reviewed"
+}

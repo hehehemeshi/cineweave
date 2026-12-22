@@ -1,0 +1,46 @@
+{
+  "task_id": "outline",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-2/e3",
+      "issue": "Ermyn learns too much too early, and then waits 26 days. In s2-2 e3 she smells the root she was taught never to dig in the posset Odric brings, and in e4 she learns Odric hid her mother's death-hurt. Yet s2-3 e3 says she 'knows not yet by whom', and between s2-3 and s3-1 she lets the boy drink that posset every night without spilling it, refusing it, or naming the posset or Odric to Ragnald. Readers will ask why she let a poisoned child drink the cup she suspected for four weeks.",
+      "required_change": "Make the suspicion fit the delay. In s2-2 e3, make the bitterness faint and uncertain under the honey (she cannot name it for sure). Change s2-3 e3 to: she suspects the posset but cannot prove who doses it, since it is made below in the kitchen and passes through many hands. Add a bridge fact to s3-1 e2 covering the month: after her charge Ragnald set a man to stop her touching the boy's meat or drink, or she was taken from the bower each night when the posset came. This makes s3-1 the first night she sees the posset dosed in front of her."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-1/e3",
+      "issue": "Odric's timing does not add up. The event says he doses heavily 'since he heard the keeper's charge', but he heard it on day 2 (s2-2 e6) and waited 27 days. Also, a dose that becomes a death-hurt only 'by tomorrow's sunset' does not serve his plan (the boy dead before the Cup can fill at sunrise) unless the full cup would have killed the boy before dawn.",
+      "required_change": "Give the motive as the deadline: tonight is his last chance, because the Cup can heal at sunrise. State that the full measure would have killed the child before dawn and only the half the hound spilled leaves him alive until sunset. Optionally, in s3-2, Odric's mood coming in should be uneasy rather than 'easy', since the boy he dosed to die is still alive."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-1/e6",
+      "issue": "Ragnald is hidden behind the hangings and watches Odric pour a heavy dose into his only son's cup and the boy drink half of it. He does nothing, stays hidden all night while the boy worsens, and speaks only the next morning in the hall. For a father of 'fierce love and fear' this is the biggest motive gap in the plan, and nothing explains it. His knowledge change is also recorded in s3-2 e2 although he saw it in s3-1.",
+      "required_change": "Give Ragnald a stated reason that the s3-2 e2 line can carry. For example: the hound knocked the cup before he could move; he took the grey powder for the leech's physic Odric had always said it was, until he saw the keeper hide the cup and heard her palm's verdict; and he kept watch over his son all night and held his hand so the steward would be judged before the whole hall. Move the `knowledge` change (c_ragnald learns s_poisoner, how 'saw') to s3-1 e3, so the state at the start of s3-2 is correct."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-3/e2",
+      "issue": "Ragnald 'tells them' at the well that Odric was hanged at noon of the thirtieth day. Ermyn and Gerwin were both at Greyhallow that day, and the gallows stood in the yard below the hall. They would already know, so the line reads as news they cannot be learning.",
+      "required_change": "Give e2 something they do not know, or make the hanging Gerwin's memory. For example: Gerwin remembers the noon doom while Ermyn lay sick of the poison; then Ragnald tells them something new, such as that he has found Wynna's unmarked grave at Greyhallow and set a stone on it. That would also close the Wynna thread the ending names."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s1-1/e6",
+      "issue": "Ashild disappears. s1-1 e6 sends her away to the lambing. The well then stands empty for 37 days ('neither keeper nor warden for the first time in a hundred years'), and s3-3 brings the keeper home without a word about her. s2-2 e3 also calls the teacher of the simples 'her aunt', which nothing in prehistory sets up (pre2 names Ashild as teacher, with no kinship).",
+      "required_change": "Add one bridge fact: either Ashild is at the well in s3-3 (she came back from the lambing and kept it, or found it empty and sent word), or say where she is. Record Ashild's kinship to Ermyn in prehistory (aunt or not), and use one name consistently in s2-2 e3."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-1",
+      "issue": "The moon phase is wrong. s1-2 (day 0) has a half moon low in the east at midnight, which is a waning half moon. Day 29 is about one lunar month later, so the moon should be near the same phase, not full.",
+      "required_change": "Set s3-1 light.moon to a waning half moon rising about midnight, or 'none' for the first half of the night, and change the light note to match."
+    }
+  ],
+  "checks": {
+    "apply": "memory.py check worlds/elder-thirty: 0 errors, 0 warnings; 8 writer cards generated (s1-1..s3-3) with --allow-draft",
+    "notes": "The plan holds together as a whole. The cost of the Cup is shown in full in s1-1 and paid again on the page in s3-2 and s3-3, with the death-hurt rule applied consistently: healed before it becomes a death-hurt, the keeper lives. Every question (q_riders, q_ail, q_who, q_gerwin, q_hang, q_choice), plant (pl_tally, pl_night, pl_away, pl_posset, pl_box, pl_linen) and false belief closes. The g_heal clock reaches 3 of 3. Item handoffs (Cup, sword, posset-cup, horn box) and the travel and fever timeline (fever ends on the morning of day 3; Gerwin reaches the wood's edge at sundown on day 2 as the riders arrive; the high road takes two days) all check out. Places, spots, light sources and casts are clear enough to stage every scene. The six requests are motive and knowledge gaps a reader would trip on, not structural faults. Minor remarks, no change required: (1) s2-1 e1: Gerwin was clubbed at the house door but wakes 'by the Elder Well' 20 paces away; say the threshold. (2) s3-2: say Gerwin's wrists are bound in front, so he can tear the child free. (3) The cards show injuries that the opening event of the same scene heals (Gerwin's broken head at the start of s3-2, Ermyn's poison at the start of s3-3); writers must follow the event text. (4) 'Sunrise of the thirtieth morning' comes a few hours short of a full thirty days from the afternoon healing; this is acceptable because the tally counts mornings. (5) Because Gerwin's wound is plainly no death-hurt, Ermyn's final choice is easy. That is fixed by journey.end, so the writer should carry the tension through Gerwin's bleeding and her fear for him. (6) s3-2 carries six heavy events (accusation, proof, hostage, confession, palm test, healing) in about 900 words; the writer should compress the confession. (7) Holmford is not a place in places.json, and Gerwin's knowledge of s_design in s3-2 is not recorded."
+  }
+}

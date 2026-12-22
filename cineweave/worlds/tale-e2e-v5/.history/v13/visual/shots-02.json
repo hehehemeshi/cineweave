@@ -1,0 +1,493 @@
+{
+  "shots": [
+    {
+      "id": "s2-1-sh1",
+      "scene": "s2-1",
+      "beats": [
+        "b1",
+        "b2"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "i_cup"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 14,
+      "action": "By grey day on the keepers' path under the great beeches and holly, Ermyn goes first in her brogues and grey hood, Gerwin a little behind; Fell runs on ahead, comes back, and runs on again.",
+      "dialogue": [],
+      "split_reason": "b1 is narration only (the dawn departure is not shown), so the film opens straight into b2's walk; one travelling shot carries the whole day on the path. Screen direction for the chapter: Elderwell lies west, Greyhallow east, so travel toward Greyhallow runs frame left to frame right."
+    },
+    {
+      "id": "s2-1-sh2",
+      "scene": "s2-1",
+      "beats": [
+        "b3"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "crane",
+      "duration_s": 10,
+      "action": "The light fails under the trees; the three come out into a beech glade with a round black floor of old charcoal, a great fallen trunk beside it and a brook ten paces off.",
+      "dialogue": [],
+      "split_reason": "b3 is the arrival at the place where the whole scene plays; it needs its own establishing view, which also sets the master axis of the glade.",
+      "continuity_from_prev": "Same frame-left-to-right travel as sh1: they enter the glade from frame left. Master axis for the hearth: camera on the south side of the glade looking north; the fallen trunk lies across the background behind the charcoal floor, the brook is off frame right (east)."
+    },
+    {
+      "id": "s2-1-sh3",
+      "scene": "s2-1",
+      "beats": [
+        "b4",
+        "b5"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 20,
+      "action": "Ermyn stops at the charcoal floor and says they will lie here; Gerwin brings armfuls of dead beech-wood, builds a fire on the old charcoal and strikes light into it, and the fire burns up small and clear as the last daylight goes.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "We will lie here this night. This is the charcoal-burners' hearth, half-way through the wood."
+        }
+      ],
+      "split_reason": "b4's line and b5's fire-making happen in one place and one set-up; the change of picture (dark glade to firelit glade) is carried by two keyframes, not a cut.",
+      "continuity_from_prev": "On the master axis, now at ground level from the south side: the fallen trunk across the background, Ermyn frame left, Gerwin working at the centre, the brook off frame right as in sh2."
+    },
+    {
+      "id": "s2-1-sh4",
+      "scene": "s2-1",
+      "beats": [
+        "b6",
+        "b7"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 28,
+      "action": "They eat their bread and drink from the brook, then sit on the fallen trunk with the fire before them; Gerwin asks of her mother, and Ermyn answers bitterly, the camera moving slowly in on her.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "You heard my aunt. My mother ran off with a pedlar when I was a babe, and left me in the cradle, and never came back nor sent word; and there is no more to tell. I have never forgiven her, and I never shall."
+        }
+      ],
+      "split_reason": "b6 sets them side by side and puts the question; b7 is Ermyn's answer and belongs to her face. A slow dolly in joins them, so the question and the bitter answer stay in one breath.",
+      "continuity_from_prev": "Master axis kept: the fire in the foreground, the trunk behind it; Ermyn sits on the left of the trunk, Gerwin on the right, each looking across at the other (she faces frame right, he frame left). The dolly moves in toward Ermyn on the left."
+    },
+    {
+      "id": "s2-1-sh5",
+      "scene": "s2-1",
+      "beats": [
+        "b8",
+        "b9"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 16,
+      "action": "Ermyn looks into the fire, silent; Gerwin finds nothing to say, gets up and goes into the dark to gather wood; pulling a dead bough, a holly snag tears the back of his left hand; he comes back holding the hand low, and she sees it.",
+      "dialogue": [],
+      "split_reason": "b8 (her silence, his leaving) and b9 (the hurt and her seeing it) are one movement out of the firelight and back; a pan out with him and back in keeps her in the frame at both ends.",
+      "continuity_from_prev": "Same master side. Gerwin rises and exits frame right toward the dark by the brook; the pan follows him right and returns left with him to the fire, so his walk out and back keeps direction."
+    },
+    {
+      "id": "s2-1-sh6",
+      "scene": "s2-1",
+      "beats": [
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "sp_hearth"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 18,
+      "action": "Ermyn asks for his hand; he gives it, and she lays her palm on the cut with her eyes half shut, then tells him it is a small hurt and no death-hurt, whole in four days.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Give me your hand."
+        },
+        {
+          "speaker": "c_ermyn",
+          "text": "It is a small hurt, and no death-hurt; it will be whole in four days without any help of mine."
+        }
+      ],
+      "split_reason": "b10 to b12 are one small act of her gift seen at the hands and her face: asking, touching, knowing. A close two-shot holds both hands and her face together; the first look at what the gift can do needs no cut.",
+      "continuity_from_prev": "Gerwin has knelt on the right side of the fire close beside her end of the trunk; we are on the master side, closer, the fire just below frame. She still faces frame right, he frame left."
+    },
+    {
+      "id": "s2-1-sh7",
+      "scene": "s2-1",
+      "beats": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 40,
+      "action": "Gerwin, troubled, sits back across the fire and lays his hand on Fell's neck; then he tells her that his lord bade him bring the keeper willing or no, and that he chose to ask, and offers to take her home.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Maiden, I have somewhat to tell you, that I would liefer not tell. When my lord sent me, he bade me bring the keeper to Greyhallow willing or no."
+        },
+        {
+          "speaker": "c_gerwin",
+          "text": "But when I came up from the road and saw you at the well, I chose to ask instead; for meseemed that a gift is not a gift when it is taken. So now you know it, and if you will turn back to-morrow, I will bring you home."
+        }
+      ],
+      "split_reason": "b13 is the turn from her gift to his confession, and b14 and b15 are one confession said in one breath; a single held shot over her shoulder keeps the weight on his face while he speaks, without cutting away to soften it.",
+      "continuity_from_prev": "Cut on b13: when she lets go of his hand, Gerwin rises from kneeling beside her (sh6), walks round the near side of the fire and sits on the ground across it, frame right, facing her (this sets up the 'across the fire' of b16); Fell gets up and lies down along Gerwin's right side, the side away from camera, where he stays through sh8. Over Ermyn's right shoulder (her near shoulder) from frame left foreground on the master (south) side: she faces frame right, he faces frame left toward the camera."
+    },
+    {
+      "id": "s2-1-sh8",
+      "scene": "s2-1",
+      "beats": [
+        "b16",
+        "b17",
+        "b18"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hearth"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "dolly",
+      "duration_s": 24,
+      "action": "Ermyn looks at him across the fire and the bitterness goes out of her face; she says she will not turn back and trusts him the more; she smiles and he is glad, but his lord's word sits beside him like a third man.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Nay, I will not turn back. I trust thee the more for telling me, Sir Gerwin; for thou needest not have told it."
+        }
+      ],
+      "split_reason": "b16 to b18 are her answer and its effect on him; the reverse onto her face answers sh7, and a slow curved dolly (an arc) along the south side of the fire ends frontal on him, showing the gladness and the unease in one move without crossing the axis.",
+      "continuity_from_prev": "Reverse of sh7, same (south) side of the axis: over Gerwin's left shoulder (his near shoulder) from frame right foreground, Ermyn faces frame right toward camera, so their eyelines still meet across the fire. The camera then arcs on a curved dolly along the south side, round the fire's near edge, to a low frontal medium close of Gerwin; it never crosses the Ermyn-Gerwin line. Fell stays on Gerwin's right side as in sh7."
+    },
+    {
+      "id": "s2-1-sh9",
+      "scene": "s2-1",
+      "beats": [
+        "b19",
+        "b20"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "i_sword",
+        "i_cup",
+        "sp_hearth"
+      ],
+      "size": "wide",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 20,
+      "action": "Night: Ermyn lies on one side of the fire in her hood, Gerwin on the other in his cloak, and Fell lies down between them; then Gerwin sits up to keep the first watch with his sword drawn across his knees, by the embers, in a starless dark.",
+      "dialogue": [],
+      "split_reason": "b19 and b20 are the closing picture of the night; one held high wide with two keyframes (lying down, then the watch) ends the scene without a cut.",
+      "continuity_from_prev": "High view on the master side: Ermyn lies on the left of the fire (the trunk side), Gerwin on the right, as in the sitting positions of sh7 and sh8; Fell lies across the gap between them."
+    },
+    {
+      "id": "s2-2-sh1",
+      "scene": "s2-2",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_gate"
+      ],
+      "size": "extreme_wide",
+      "angle": "low",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "Early in the afternoon the three come up the bare hill out of Ashenleigh to Greyhallow, a grey tower above a grey hall inside a wall, and go in at the gate past the old gate-ward.",
+      "dialogue": [],
+      "split_reason": "b1 is the arrival and shows the whole of Greyhallow for the first time; it needs a full establishing view."
+    },
+    {
+      "id": "s2-2-sh2",
+      "scene": "s2-2",
+      "beats": [
+        "b2",
+        "b3"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_hall",
+        "sp_stair"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 18,
+      "action": "They wait long on a bench in the hall by the hearth-fire while the lord sleeps; when the day is waning Gerwin leads Ermyn to the stair-foot and up the turning stair past the torch in its iron ring, Fell at their heels.",
+      "dialogue": [],
+      "split_reason": "b2 (the long wait) and b3 (the climb) are the passage from the hall to the bower; a track from the bench to the stair-foot and up carries the time and the place change with two keyframes.",
+      "continuity_from_prev": "Continues the frame-left-to-right movement of sh1: in the hall the stair-foot is in the right-hand corner, so they walk frame right to it and turn up out of frame right."
+    },
+    {
+      "id": "s2-2-sh3",
+      "scene": "s2-2",
+      "beats": [
+        "b4"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "c_hulmar",
+        "sp_bower"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 14,
+      "action": "The bower: a dim hot chamber with a brazier by a great bed hung with green, where Hulmar lies wasted in his red fur-lined gown, turning his rings; he looks on Ermyn hungrily and bids her come near.",
+      "dialogue": [],
+      "split_reason": "b4 is the first sight of Hulmar and the room where the rest of the scene happens; it gets its own wide view, a slow dolly in from the door.",
+      "continuity_from_prev": "Master axis for the bower: camera by the door wall looking across the room; the door to the stair is frame left (behind the camera's left), the bed is frame right of centre with its head to the right wall, the brazier at the bed's foot-right, the two windows in the back wall. They come in from frame left, keeping the left-to-right direction of the climb."
+    },
+    {
+      "id": "s2-2-sh4",
+      "scene": "s2-2",
+      "beats": [
+        "b5",
+        "b6"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_hulmar",
+        "sp_bower"
+      ],
+      "size": "medium_close",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 20,
+      "action": "Ermyn puts aside the fur of his gown and lays her palm on his breast over the old white scar, eyes half shut, feeling the sickness deep and cold under it; then she tells him plainly it is a death-sickness that would kill her in three days.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Lord, this is a death-sickness. If I took it into me by the Cup, I should be dead of it within three days."
+        }
+      ],
+      "split_reason": "b5 (the touch, the key moment of the gift's knowing) and b6 (her plain verdict) are one act at the bedside; one set-up looking down at the bed holds hand, scar and both faces, with two keyframes for the touch and the telling.",
+      "continuity_from_prev": "Same side of the bower axis, now at the bedside: Ermyn stands on the left of the bed facing frame right and down; Hulmar lies on the right facing frame left and up at her."
+    },
+    {
+      "id": "s2-2-sh5",
+      "scene": "s2-2",
+      "beats": [
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "entities": [
+        "c_hulmar",
+        "c_ermyn",
+        "sp_bower"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "dolly",
+      "duration_s": 42,
+      "action": "Hulmar laughs short of breath and tells her she shall take it all the same: her mother Wynna took his boar-tusk death-wound in this room on his false word and died on that floor, and the pedlar was his lie; then he calls to his men below to come up and bar the door.",
+      "dialogue": [
+        {
+          "speaker": "c_hulmar",
+          "text": "So I deemed. Yet thou shalt take it all the same. For hearken, keeper: nineteen years agone, in this very room, thy mother Wynna took my death-wound from me, the wound of a boar's tusk, upon my word that it was a lesser hurt;"
+        },
+        {
+          "speaker": "c_hulmar",
+          "text": "and she died of it, here, on that floor. There was never any pedlar; that was a tale I gave out. Thou art her daughter, and thou shalt do as she did."
+        }
+      ],
+      "split_reason": "b7 to b10 are Hulmar's one unbroken reveal and its end in the order to bar the door; a single slow push in over Ermyn's shoulder keeps her in frame while he speaks and lets the reveal land without a cut.",
+      "continuity_from_prev": "Reverse of sh4 on the same side of the axis: over Ermyn's right shoulder from frame left foreground; Hulmar faces frame left toward camera. A slow dolly in on him."
+    },
+    {
+      "id": "s2-2-sh6",
+      "scene": "s2-2",
+      "beats": [
+        "b11",
+        "b12",
+        "b13"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "c_hulmar",
+        "sp_bower"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 32,
+      "action": "Ermyn stands stricken, the blood gone from her face, grief and wrath rising; Gerwin, white-faced, steps between her and the bed with Fell growling at his knee, and tells Hulmar that his treachery has ended his fealty and he will not hand over a woman to die.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Lord, thou hast been my lord since I was a foundling at thy gate, and I would have died for thee. But thou hast ended my fealty thyself by thine own treachery. I will not hand over a woman to die for thee, as thou didst with her mother."
+        }
+      ],
+      "split_reason": "b11 is Ermyn's blow and b12 to b13 Gerwin's answer to it; one side-on medium holds all three so his step between them is seen whole, with two keyframes for before and after the step.",
+      "continuity_from_prev": "Back on the master line, side-on to the bed: Ermyn frame left facing right, Hulmar in the bed frame right facing left. Gerwin steps in from frame left into the gap between them, facing frame right toward the bed, his back to her."
+    },
+    {
+      "id": "s2-2-sh7",
+      "scene": "s2-2",
+      "beats": [
+        "b14",
+        "b15",
+        "b16"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ermyn",
+        "i_sword",
+        "i_cup",
+        "sp_stair",
+        "sp_bower"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "handheld",
+      "duration_s": 18,
+      "action": "Feet on the stair: four men-at-arms come up; Gerwin draws his sword in his right hand and goes out to hold the narrow stair-head with Fell beside him, no shield; Ermyn watches from the bower doorway; sword and hound hurt two of the four, who fall back on their fellows; Gerwin cries 'Follow me!'.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Follow me!"
+        }
+      ],
+      "split_reason": "b14 to b16 are the holding of the stair-head, seen from where Ermyn stands; one handheld shot over her shoulder keeps the fight readable in a space one man wide, and ends on his call to her.",
+      "continuity_from_prev": "Gerwin goes out of the door, which is frame left on the bower axis; we cut to behind Ermyn in the doorway looking down the stair, so his back is to us and he now faces away from camera and down. The stair turns down to the right from the stair-head."
+    },
+    {
+      "id": "s2-2-sh8",
+      "scene": "s2-2",
+      "beats": [
+        "b17"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "i_sword",
+        "sp_stair",
+        "sp_hall"
+      ],
+      "size": "medium_wide",
+      "angle": "low",
+      "movement": "handheld",
+      "duration_s": 12,
+      "action": "Gerwin goes down upon the men and cuts his way past the torch in its ring, Ermyn close behind and Fell at his knee; at the stair-foot, coming out into the hall, a spear is thrust out of the dark of the stair and takes him in the left side through the mail.",
+      "dialogue": [],
+      "split_reason": "b17 is the way down and the wound; a low handheld at the stair-foot lets them come at the camera and the spear come in from the side, with two keyframes for the descent and the blow.",
+      "continuity_from_prev": "Reverse to the stair-foot in the hall, looking up the stair: they now come down toward the camera, so Gerwin faces the camera and his left side is frame right. The spear comes in from the dark beside the stair on frame right."
+    },
+    {
+      "id": "s2-2-sh9",
+      "scene": "s2-2",
+      "beats": [
+        "b18"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "i_sword",
+        "i_cup",
+        "sp_hall",
+        "sp_gate"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 14,
+      "action": "Gerwin catches Ermyn's hand in his left, sword still in his right, and they run through the hall and out across the yard as the light fails; the gate stands open for the evening carts, and the old gate-ward who taught Gerwin to ride turns and looks the other way.",
+      "dialogue": [],
+      "split_reason": "b18 is the escape through two spaces (hall, yard and gate); a single tracking run with two keyframes keeps it one breath, as the script does.",
+      "continuity_from_prev": "From the stair-foot they run toward the yard door, which on this hall view is frame left: their run now goes frame right to frame left, the reverse of the arrival, because they are going back west toward the wood. The track runs with them leftward."
+    },
+    {
+      "id": "s2-2-sh10",
+      "scene": "s2-2",
+      "beats": [
+        "b19",
+        "b20"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "c_hulmar",
+        "i_sword",
+        "i_cup",
+        "sp_gate",
+        "sp_bower"
+      ],
+      "size": "extreme_wide",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 16,
+      "action": "Out of the gate in the dusk Gerwin sheathes his sword and, still holding Ermyn's hand in his left, presses his right hand across to the wound; they run down the bare hill into Ashenleigh with Fell beside them; as they come under the first trees, Hulmar cries from the bower window that he will follow in his litter with all his men.",
+      "dialogue": [],
+      "split_reason": "b19 (out and down) and b20 (the cry behind them) end the scene and the chapter at the wood's edge; one pan from the gate down to the trees, with two keyframes, keeps Greyhallow in the back of the last picture so the cry has a place.",
+      "continuity_from_prev": "Outside the wall, on the hill: still running frame right to frame left, toward the wood; the pan follows them left and down. In the last frame they are at frame left under the trees and the tower is far behind at frame right."
+    }
+  ]
+}

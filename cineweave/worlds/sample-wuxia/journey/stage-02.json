@@ -1,0 +1,73 @@
+{
+  "n": 2,
+  "place": "p_bichlac",
+  "trial": "Luyện tâm pháp một mình, không có thầy",
+  "gained": "tầng một tâm pháp",
+  "lost": "một năm và cảm giác ở tay trái",
+  "realised": "Sức mạnh nào cũng có giá",
+  "stakes": "Luyện sai thì kinh mạch lạnh dần",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_bichlac",
+      "spot": "sp_hang",
+      "days_before": 6,
+      "present": [
+        "c_han"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "mood": {
+        "c_han": {
+          "in": "trống rỗng",
+          "out": "lạnh và quyết"
+        }
+      },
+      "summary": "Đàm Thu Hàn luyện tâm pháp một mình trong cốc suốt một năm.",
+      "theme_note": "Cái giá của sức mạnh là mất dần cảm giác",
+      "uses_items": [
+        {
+          "who": "c_han",
+          "item": "i_thuong"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Qua mùa đông, Đàm Thu Hàn luyện xong tầng một. Tay trái chạm tuyết không còn thấy lạnh.",
+          "changes": [
+            {
+              "type": "time",
+              "days": 360
+            },
+            {
+              "type": "power",
+              "who": "c_han",
+              "skill": "k_thinhtuyet",
+              "level": 1
+            },
+            {
+              "type": "injury",
+              "who": "c_han",
+              "add": "tay trái mất cảm giác nóng lạnh"
+            },
+            {
+              "type": "memory",
+              "who": "c_han",
+              "id": "m_tuyet",
+              "text": "bàn tay trái không còn thấy lạnh khi chạm tuyết"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "sức mạnh",
+        "in": "-",
+        "out": "+"
+      },
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

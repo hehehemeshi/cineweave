@@ -1,0 +1,32 @@
+{
+  "id": "c_tamsel",
+  "name": "Cha Tamsel",
+  "age_at_start": 61,
+  "gender": "nam",
+  "pronoun": "ông",
+  "faction": "f_church",
+  "role": "linh mục nhà nguyện Dunmere, người làm chứng lời thề",
+  "want": "Giữ linh hồn mọi người trong lâu đài, và giữ ấn tín xưng tội",
+  "wound": "Ngày trẻ từng nói ra một điều nghe trong xưng tội và một người đã chết vì nó",
+  "voice": {
+    "register": "chậm, ít lời, hay hỏi lại thay vì trả lời",
+    "catchphrase": null,
+    "address": {"c_aldwen": "con", "c_haverel": "chúa công", "c_merrow": "bà Lisk"}
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_dunmere",
+    "relations": {
+      "c_aldwen": {"type": "linh mục đối với con chiên", "feeling": "thương như cháu"},
+      "c_haverel": {"type": "linh mục đối với chủ lâu đài", "feeling": "kính, dè chừng"}
+    }
+  },
+  "look": {
+    "build": "gầy, lưng còng",
+    "face": "da mỏng như giấy, mắt đục một bên",
+    "marks": "",
+    "dress": "áo dòng nâu, dây thừng thắt lưng",
+    "habit": "xoa ngón cái lên mép sách kinh"
+  },
+  "arc": {"start": "Ấn tín xưng tội đứng trên mọi điều", "end": "Có thể giữ ấn tín mà vẫn không để kẻ vô tội bước vào bẫy"}
+}

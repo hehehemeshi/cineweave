@@ -1,0 +1,48 @@
+{
+  "id": "c_thurstan",
+  "name": "Thurstan",
+  "age_at_start": 52,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_holmstead",
+  "house": "Holmstead",
+  "title": "lord",
+  "role": "Lord of Holmstead and of Sallowfen",
+  "want": "to be rid of the beast before winter and keep his tenants",
+  "wound": "his only son was lost in the fen as a boy",
+  "voice": {
+    "register": "short, commanding",
+    "catchphrase": "Burn it and be done",
+    "address": {
+      "c_corvin": "Sir Corvin",
+      "c_odo": "reeve",
+      "c_hild": "witch"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_sedgewick",
+    "skills": {},
+    "relations": {
+      "c_corvin": {
+        "type": "lord to knight",
+        "feeling": "trust"
+      }
+    }
+  },
+  "look": {
+    "build": "stout and grey",
+    "face": "a heavy red face, white brows",
+    "marks": "",
+    "dress": "a fur-lined green gown and a riding-cloak",
+    "habit": "strikes his glove against his palm"
+  },
+  "arc": {
+    "start": "what he does not understand he burns",
+    "end": "the witch was the fen's healer"
+  },
+  "standing": {
+    "reputation": "a hard but fair lord",
+    "truth": "afraid of the fen since his son was lost"
+  }
+}

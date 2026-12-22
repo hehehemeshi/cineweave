@@ -1,0 +1,40 @@
+{
+  "id": "c_aldwen",
+  "name": "Aldwen Corrow",
+  "age_at_start": 24,
+  "gender": "nam",
+  "pronoun": "chàng",
+  "faction": "f_dunmere",
+  "house": "Corrow",
+  "title": "hiệp sĩ",
+  "role": "nhân vật chính, hiệp sĩ không đất, chư hầu của Nhà Dunmere",
+  "want": "Lấy lại Hollin, mảnh đất cha mình từng giữ, để không còn là hiệp sĩ đi ăn nhờ",
+  "wound": "Sợ mình chỉ là thanh kiếm thuê, không có gì để giữ",
+  "voice": {
+    "register": "lễ độ, nói theo khuôn phép; khi giận thì im lặng",
+    "catchphrase": "Theo lời thề của tôi",
+    "address": {"c_haverel": "chúa công", "c_tamsel": "thưa Cha", "c_merrow": "bà", "c_varric": "Holt"}
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_dunmere",
+    "skills": {"k_kiemkhien": 1},
+    "relations": {
+      "c_haverel": {"type": "chư hầu đối với lãnh chúa", "feeling": "kính, biết ơn vì được nuôi từ khi mồ côi"},
+      "c_tamsel": {"type": "con chiên đối với linh mục", "feeling": "tin cậy"},
+      "c_varric": {"type": "kẻ thù của chủ", "feeling": "khinh"}
+    }
+  },
+  "look": {
+    "build": "cao, vai rộng, đi hơi lệch vì vết thương cũ ở gối",
+    "face": "râu cạo sạch, mắt xám",
+    "marks": "",
+    "dress": "áo choàng xanh bạc màu khoác ngoài giáp xích",
+    "habit": "chạm tay vào chuôi kiếm của cha trước khi nói điều quan trọng"
+  },
+  "arc": {
+    "start": "Lời thề với chúa công là điều thiêng nhất đời một hiệp sĩ",
+    "end": "Lời thề chỉ thiêng khi người nhận nó xứng đáng"
+  },
+  "standing": {"reputation": "hiệp sĩ trung thành nhất của Nhà Dunmere", "truth": "trung thành vì không còn gì khác để bám"}
+}

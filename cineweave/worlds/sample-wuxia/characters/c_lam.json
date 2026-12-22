@@ -1,0 +1,62 @@
+{
+  "id": "c_lam",
+  "name": "Khuất Bá Lâm",
+  "age_at_start": 26,
+  "gender": "nam",
+  "pronoun": "y",
+  "faction": "f_thinhtuyet",
+  "role": "sư huynh",
+  "want": "Giữ cho sư đệ sống và không bao giờ biết chuyện cha mình",
+  "wound": "Xấu hổ vì dòng máu họ Khuất",
+  "voice": {
+    "register": "hay nói đùa lúc nguy cấp, nghiêm lại khi nhắc đến gia đình",
+    "catchphrase": "Chuyện nhỏ thôi",
+    "address": {
+      "c_han": "sư đệ",
+      "c_mac": "sư phụ",
+      "c_yen": "tiểu cô nương",
+      "c_van": "phụ thân"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_lacnhan",
+    "skills": {
+      "k_kiem": 2,
+      "k_doankieu": 2
+    },
+    "knows": {
+      "s_killer": "knows"
+    },
+    "relations": {
+      "c_han": {
+        "type": "sư huynh đệ",
+        "feeling": "thương như em ruột"
+      },
+      "c_mac": {
+        "type": "sư đồ",
+        "feeling": "biết ơn"
+      },
+      "c_van": {
+        "type": "cha con",
+        "feeling": "sợ và oán"
+      }
+    }
+  },
+  "look": {
+    "build": "vạm vỡ",
+    "face": "mặt vuông, hay cười",
+    "marks": "",
+    "dress": "áo chàm, bọc vải dài đeo sau lưng",
+    "habit": "gõ ngón tay lên bọc vải sau lưng"
+  },
+  "arc": {
+    "start": "Giấu chuyện cha là để bảo vệ sư đệ",
+    "end": "Giấu sự thật cũng là một cách phản bội"
+  },
+  "standing": {
+    "reputation": "đệ tử Thính Tuyết hay cười, dễ tin",
+    "truth": "mang bí mật của cha suốt hai năm"
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "c_osbert",
+  "name": "Osbert of Ravenhold",
+  "age_at_start": 50,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_ravenhold",
+  "house": "Ravenhold",
+  "title": "lord",
+  "role": "the lord of Ravenhold, Hamond's uncle",
+  "want": "to keep the hall and bury the truth of Hart's Ford",
+  "wound": "always the younger brother, never the one loved",
+  "voice": {
+    "register": "loud, sure, scornful",
+    "catchphrase": "The hall belongs to him who sits in it",
+    "address": {
+      "c_hamond": "beggar, later nephew",
+      "c_elfled": "witch",
+      "c_wystan": "hermit",
+      "c_gaut": "Gaut"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_ravenhold",
+    "skills": {
+      "k_sword": 1
+    },
+    "knows": {
+      "s_murder": "knows"
+    },
+    "relations": {
+      "c_hamond": {
+        "type": "uncle to nephew",
+        "feeling": "fear and contempt",
+        "hiding": "slew his father"
+      }
+    }
+  },
+  "look": {
+    "build": "heavy and strong",
+    "face": "red beard going grey",
+    "marks": "",
+    "dress": "a red cloak lined with fur",
+    "habit": "grips the arm of his high seat"
+  },
+  "arc": {
+    "start": "the hall belongs to him who sits in it",
+    "end": "the hall belongs to him who sits in it"
+  },
+  "standing": {
+    "reputation": "a stern but lawful lord",
+    "truth": "a brother-slayer"
+  }
+}

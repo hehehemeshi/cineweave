@@ -1,0 +1,51 @@
+{
+  "id": "c_gunnild",
+  "name": "Gunnild",
+  "age_at_start": 66,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_weavers",
+  "house": "Gunnild's line",
+  "role": "the old weaver of Wending, Elfled's grandmother",
+  "want": "to keep Elfled safe from the craft that ruined her daughter",
+  "wound": "she taught her daughter the Days and watched it destroy her",
+  "voice": {
+    "register": "slow, sharp, full of old sayings",
+    "catchphrase": "Every thread has its price",
+    "address": {
+      "c_elfled": "child",
+      "c_hamond": "pilgrim"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_wending",
+    "skills": {
+      "k_weaving": 1
+    },
+    "knows": {
+      "s_price": "knows"
+    },
+    "relations": {
+      "c_elfled": {
+        "type": "grandmother and teacher",
+        "feeling": "fierce love"
+      }
+    }
+  },
+  "look": {
+    "build": "small and bent",
+    "face": "white hair, clouded eyes",
+    "marks": "",
+    "dress": "black wool",
+    "habit": "counts on her fingers"
+  },
+  "arc": {
+    "start": "the Days must never be woven again",
+    "end": "the Days must never be woven again"
+  },
+  "standing": {
+    "reputation": "the old weaver",
+    "truth": "half-blind from the Days she wove when young"
+  }
+}

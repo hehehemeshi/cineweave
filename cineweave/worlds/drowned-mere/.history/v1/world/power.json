@@ -1,0 +1,99 @@
+{
+  "power": {
+    "sources": [
+      "the pact of the Drowned Mere",
+      "fen-craft",
+      "craft of arms"
+    ],
+    "ranking": "There are no grades. The pact is held by one man only; fen-craft is known only to Hild.",
+    "rites": [],
+    "skills": [
+      {
+        "id": "k_pact",
+        "name": "the strength of the black armour",
+        "kind": "the pact of the Drowned Mere",
+        "owner_faction": null,
+        "cost": "each fight the armour wins takes one of the wearer's memories, and he never gets it back",
+        "pay_each_use": true,
+        "uses": {
+          "times": 1,
+          "per_days": 1
+        },
+        "magic": {
+          "standing": "witchcraft"
+        },
+        "needs_items": [
+          "i_armour"
+        ],
+        "acquired_by": "made with the thing under the Drowned Mere by a dying man who crawled into its water",
+        "counters": [],
+        "does": "when the wearer fights, the armour wakes, cold as the mere: no blade bites it and his arm does not tire until the fight is won",
+        "source": "the thing that lies under the Drowned Mere",
+        "duration": "one fight",
+        "limits": [
+          "it wakes only for a fight, never for any other need",
+          "it does not heal its wearer, and claws can still reach the flesh through its joints"
+        ],
+        "weakness": [
+          "every memory it takes becomes flesh of the Marrow-wolf, so every victory makes the beast stronger",
+          "the pact is undone only if the wearer gives the armour back to the mere with his last and dearest memory"
+        ],
+        "transmission": {
+          "by": "pact"
+        }
+      },
+      {
+        "id": "k_fen",
+        "name": "fen-craft",
+        "kind": "fen-craft",
+        "owner_faction": null,
+        "cost": "a drop of her own blood on the water each time",
+        "pay_each_use": true,
+        "uses": {
+          "times": 3,
+          "per_days": 1
+        },
+        "magic": {
+          "standing": "witchcraft"
+        },
+        "acquired_by": "learned from the old fen-wife who raised her",
+        "counters": [],
+        "does": "reads tracks, bones and still water to learn what passed there, and heals wounds with herbs and words",
+        "source": "long knowledge of the fen, and a little of her blood",
+        "duration": "a reading lasts as long as the water is still",
+        "limits": [
+          "cannot see what is to come",
+          "cannot harm anyone; it only shows and heals"
+        ],
+        "weakness": [
+          "running or troubled water shows nothing"
+        ],
+        "transmission": {
+          "by": "master"
+        }
+      },
+      {
+        "id": "k_sword",
+        "name": "knight's swordcraft",
+        "kind": "craft of arms",
+        "owner_faction": null,
+        "cost": "a long fight leaves a man spent",
+        "acquired_by": "years as a squire",
+        "counters": [],
+        "does": "fights on foot or horse with a long sword",
+        "weapon": "sword",
+        "source": "a strong arm and training",
+        "duration": "one fight",
+        "limits": [
+          "no use in deep water or thick reeds"
+        ],
+        "weakness": [
+          "without the armour he is a tired man in a bloody shirt"
+        ],
+        "transmission": {
+          "by": "squire"
+        }
+      }
+    ]
+  }
+}

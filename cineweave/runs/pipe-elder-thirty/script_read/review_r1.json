@@ -1,0 +1,9 @@
+{
+  "task_id": "sa-script",
+  "decision": "approve",
+  "requests": [],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 1",
+    "notes": "Fix round 1, second pass. All three requests are met. They are text-only sets, so keys and changes are untouched. s2-2 e4 is now plain old-servant pride with no keeper clause, and Ermyn's inference rests on what she knows of her mother's death, matching b12-b13. s2-3 e2 and the summary say the fever left 'that afternoon', matching b6. s2-3 e4 and the summary have Odric come at midnight with a cup of water to look at the boy, matching b12. Together with s1-1 e5, s3-2 e2, s3-2 e4 and s_design from the first pass, the writer cards now carry the same facts as the beats. All four majors and three of the minors from script_read/read_r1.json are fixed; Ashild stays an allowed extra. Apply passes with no errors or warnings. Remark kept from the first pass, no change required: s3-2 b9 'before I could stir' is the thinnest point, but it is acceptable."
+  }
+}

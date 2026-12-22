@@ -1,0 +1,796 @@
+{
+ "slides": [
+  {
+   "layout": "title",
+   "title": "CineWeave – A Modular Multi-Role AI Filmmaking Framework",
+   "subtitle": "One Flow. Four Specialized Roles. Multiple Cinematic Domains.",
+   "tagline": "Group 2  ·  DDM501.22",
+   "members": [
+    "Thái Nguyễn Minh Siêu",
+    "Trần Hoàng Phước Nguyên",
+    "Nguyễn Thanh Hoàng",
+    "Nguyễn Tấn Huy"
+   ],
+   "notes": "CineWeave turns a short story wish into a full pre-production package for an AI-generated film: a checked tale, a storyboard, a narrated video script and AI-video prompts. One orchestrated flow coordinates four specialized roles over a shared, versioned canon memory, and every agent call, check and score is monitored in Langfuse."
+  },
+  {
+   "layout": "section",
+   "number": 1,
+   "title": "Problem & Solution",
+   "subtitle": "Why a single LLM prompt cannot make a consistent film"
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Problem Description",
+   "bullets": [
+    "**Drift:** single-prompt LLM stories contradict names, timelines, wounds, oaths and world rules across chapters",
+    "**Film needs structure:** shots, camera, lighting, continuity, voice-over and timing — far more than prose",
+    "**No independent judge:** one model is both author and reviewer, so errors surface only at the end",
+    "**Style is hard:** a general model cannot hold a specific voice (William Morris late-medieval romance)",
+    "**MLOps gap:** no reproducible run state, no cost ledger, no measured quality per stage"
+   ],
+   "kpis": [
+    {
+     "value": "8",
+     "label": "scenes to keep consistent"
+    },
+    {
+     "value": "50",
+     "label": "writer units"
+    },
+    {
+     "value": "97",
+     "label": "storyboard panels"
+    },
+    {
+     "value": "4",
+     "label": "hard world rules (h1–h4)",
+     "color": "coral"
+    }
+   ],
+   "notes": "The core problem is consistency at scale: a 20-minute film has dozens of scenes and close to a hundred panels, and any LLM drifts over that length. Target users are small creative teams who need a checked script, shot list and prompts, not just text."
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Solution: Canon Memory + Stage Machine + Specialized Roles",
+   "bullets": [
+    "**Canon memory:** world, characters, journey, beat scripts, shots, cinematic layer — versioned JSON + JSON Schema",
+    "**Orchestrator:** 35-stage state machine runs code stages and stops at agent / GPU stages with a brief",
+    "**Roles:** Claude agents (SA, CD, VD, picker, stitcher, readers) + Qwen3-14B + LoRA writer on Colab",
+    "**Gates:** proposal → dry-run on a copy → schema + logic checks → CD approve → commit (version +1)",
+    "**Outputs:** tale, storyboard, video script, Kling/Seedance prompts, edit list, HTML report",
+    "**Observability:** Langfuse traces, token usage and evaluator scores for every run"
+   ],
+   "kpis": [
+    {
+     "value": "35",
+     "label": "pipeline stages (17 agent · 2 GPU · 16 code)"
+    },
+    {
+     "value": "3",
+     "label": "quality gates"
+    },
+    {
+     "value": "9",
+     "label": "canon commits in sample run",
+     "color": "teal"
+    },
+    {
+     "value": "0",
+     "label": "pip deps in core (stdlib)",
+     "color": "navy"
+    }
+   ],
+   "notes": "The heart of the solution is a versioned canon memory that every role reads from and writes to only through proposals. A deterministic Python orchestrator decides the next stage; quality is enforced by layered gates rather than trusting any single model."
+  },
+  {
+   "layout": "image_full",
+   "title": "System Architecture",
+   "image": "img/architecture.png",
+   "caption": "Agents (teal) · gates/checks (amber) · memory/orchestrator (navy) · outputs (coral) · Langfuse collects traces & scores from every row",
+   "notes": "Read it as a snake from top-left: the wish goes to the orchestrator, the Story Architect and Creative Director build canon through the review gate, the Qwen writer drafts prose, the picker and stitcher edit, readers and the blind A/B judge evaluate, and the Visual Designer builds storyboard and cinematic layers. The dashed band is the Langfuse observability layer."
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Orchestration Loop (custom — not ReAct)",
+   "bullets": [
+    "**Decide (code):** stages() recomputes every stage's done-flag from artifacts + memory version",
+    "**Act:** auto → Python runs it · agent → fresh Claude agent gets a brief · gpu → Colab notebook",
+    "**Gate:** output is only a proposal; canon.apply dry-runs it → schema + logic → CD approve with matching task_id",
+    "**Commit:** version +1, snapshot in .history/, rollback possible",
+    "**Loop / stop:** revise ≤ 2 rounds, logic gate stops the plan, budget check stops the run",
+    "We define our own loop; ReAct is not used for orchestration"
+   ],
+   "image": "img/orchestration_loop.png",
+   "split": 0.44,
+   "notes": "We deliberately did not use ReAct. In ReAct the model decides what to do next; here a deterministic stage machine decides, and LLM agents only produce proposals. A proposal becomes canon only after it passes checks on a copy and the Creative Director approves it for that exact task, which makes every change auditable and reversible."
+  },
+  {
+   "layout": "table",
+   "title": "Why not ReAct? Control lives in code, not in the LLM",
+   "columns": [
+    "",
+    "ReAct",
+    "CineWeave loop"
+   ],
+   "rows": [
+    [
+     "Who decides next step",
+     "LLM “Thought”",
+     "Code: stages() in pipeline.py"
+    ],
+    [
+     "Action",
+     "Tool call chosen by the LLM",
+     "Stage: code / agent brief / GPU job"
+    ],
+    [
+     "Observation",
+     "Tool output fed to same LLM",
+     "Artifacts on disk + check results + CD review JSON"
+    ],
+    [
+     "Write authority",
+     "Agent writes directly",
+     "Only via approved proposal (apply --commit)"
+    ],
+    [
+     "Termination",
+     "LLM says “finish”",
+     "All stages done / gate fails / ≤ 2 revise rounds / budget"
+    ],
+    [
+     "Audit & rollback",
+     "Implicit in the transcript",
+     "Versioned memory + .history snapshots + Langfuse traces"
+    ]
+   ],
+   "highlight_col": 2,
+   "col_widths": [
+    2,
+    3,
+    4
+   ],
+   "notes": "This contrast is why we do not present ReAct: our agents never pick the next step themselves. The orchestration is deterministic, checkpointed and resumable."
+  },
+  {
+   "layout": "table",
+   "title": "Agents Description — 4 core roles + 6 supporting agents",
+   "columns": [
+    "Agent",
+    "Model",
+    "Input → Output",
+    "Gate / reviewer",
+    "Tokens"
+   ],
+   "rows": [
+    [
+     "Story Architect",
+     "Claude",
+     "wish + memory → world, journey, beat-script proposals",
+     "checks → CD review → commit",
+     "469k"
+    ],
+    [
+     "Creative Director",
+     "Claude",
+     "proposal + check results → approve / revise + requests",
+     "no approve while errors remain",
+     "675k"
+    ],
+    [
+     "Writer",
+     "Qwen3-14B + LoRA v5-unit (Colab)",
+     "scene cards (3 beats/unit) → 8 drafts per unit",
+     "picker + prose check",
+     "400 drafts"
+    ],
+    [
+     "Visual Designer",
+     "Claude Sonnet",
+     "script + places + style → shots, keyframes, cine layer",
+     "sbcheck / cinelint → CD",
+     "657k"
+    ],
+    [
+     "Picker + Stitcher",
+     "Claude Sonnet",
+     "candidates → chosen draft, seam edits, fact fixes",
+     "collect + check",
+     "266k"
+    ],
+    [
+     "Script reader (cold)",
+     "Claude default",
+     "script doc → major / minor issues",
+     "→ SA fix → CD",
+     "141k"
+    ],
+    [
+     "Cold readers ×2",
+     "Claude default",
+     "final tale → score /10, voice /5",
+     "target ≥ 6.5",
+     "120k"
+    ],
+    [
+     "Blind A/B comparator",
+     "Claude default",
+     "2 anonymised tales → 7-criterion rubric",
+     "key hidden",
+     "72k"
+    ],
+    [
+     "Voice-over writer",
+     "Claude Sonnet",
+     "numbered clauses → clause IDs",
+     "vocheck",
+     "87k"
+    ]
+   ],
+   "highlight_col": 4,
+   "col_widths": [
+    2.2,
+    2.4,
+    4.6,
+    2.6,
+    1.2
+   ],
+   "note": "Token totals from runs/pipe-elder-thirty/spend.jsonl (Claude). Judges are fresh agents that saw nothing else.",
+   "notes": "The four named roles carry the tagline; supporting agents handle selection, editing and independent evaluation. The Creative Director is the most expensive role at about 675k tokens, which reflects how much reviewing the system does."
+  },
+  {
+   "layout": "table",
+   "title": "Tool Calling — agents act through a CLI over canon memory",
+   "columns": [
+    "Tool (command / module)",
+    "Purpose",
+    "Example result"
+   ],
+   "rows": [
+    [
+     "memory.py pipeline W run / status / spend",
+     "Run auto stages to next agent/GPU stage; log tokens",
+     "[x] 32 stages · 2.49M / 2.6M tokens"
+    ],
+    [
+     "memory.py schema W",
+     "Validate memory against memory.schema.json",
+     "0 schema errors"
+    ],
+    [
+     "memory.py check W  (checks.py, hard_rules.py)",
+     "Logic + hard-rule checks over the journey",
+     "0 errors · 2 warnings"
+    ],
+    [
+     "memory.py view W story N / visual S",
+     "Read-only memory view for an agent",
+     "context for VD on s2-2"
+    ],
+    [
+     "memory.py apply W P --review R --commit",
+     "Dry-run proposal; commit only with matching approve",
+     "9/9 commits through gate"
+    ],
+    [
+     "storyboard + sbcheck",
+     "Assemble storyboard, continuity checks",
+     "97 panels · 0 errors · 11 warn"
+    ],
+    [
+     "pipeline W cinecheck / cinelint",
+     "Cinematic checklist coverage / lint",
+     "Acting 77/82 = 94%"
+    ],
+    [
+     "colab/qwen_writer.ipynb",
+     "Qwen3-14B + LoRA drafting on GPU ≥ 15 GB",
+     "50 jobs → 400 drafts"
+    ],
+    [
+     "pipeline W voapply / vocheck",
+     "Verbatim voice-over from clause IDs",
+     "961 VO words"
+    ],
+    [
+     "authormem/tracing.py (new)",
+     "Send traces / generations / scores to Langfuse",
+     "686 events, 0 errors"
+    ]
+   ],
+   "highlight_col": 2,
+   "col_widths": [
+    3.6,
+    4,
+    3
+   ],
+   "notes": "Instead of free write access, every action goes through a small CLI over the canon memory. Read tools are free; the only write path is apply --commit, which refuses to write without an approving review for the same task. The tools themselves are the safety boundary. The new tracing module reports every call to Langfuse."
+  },
+  {
+   "layout": "image_full",
+   "title": "Use Case 1 — Wish → World & Script (review loop → commit)",
+   "image": "img/seq_uc1.png",
+   "notes": "The Story Architect proposes, code checks it on a copy, the Creative Director reviews; the outline needed 6 changes and the script 2 before approval. Only then is memory committed with a new version and snapshot."
+  },
+  {
+   "layout": "image_full",
+   "title": "Use Case 2 — Script → Drafts → Edit → Evaluate → Storyboard → Production",
+   "image": "img/seq_uc2.png",
+   "notes": "Qwen drafts eight versions of each of 50 units, Claude picks and stitches with every change logged, independent readers and a blind comparator score the tale, and the visual layer goes through the same CD review loop (28 requests in round 1) before the video script and production prompts are assembled."
+  },
+  {
+   "layout": "kpis",
+   "title": "Results — Sample Run “The Thirtieth Morning” (17/12/2026)",
+   "kpis": [
+    {
+     "value": "400",
+     "label": "Qwen drafts (50 units × 8)"
+    },
+    {
+     "value": "0/50",
+     "label": "units redone in round 2",
+     "color": "teal"
+    },
+    {
+     "value": "6,892",
+     "label": "words in final tale"
+    },
+    {
+     "value": "97",
+     "label": "storyboard panels · 0 errors",
+     "color": "teal"
+    },
+    {
+     "value": "82",
+     "label": "shots in video script"
+    },
+    {
+     "value": "20m25s",
+     "label": "video duration (1,225 s)"
+    },
+    {
+     "value": "112",
+     "label": "planned AI-video generations",
+     "color": "coral"
+    },
+    {
+     "value": "95.7%",
+     "label": "of 2.6M Claude-token budget",
+     "color": "navy"
+    }
+   ],
+   "bullets": [
+    "**End-to-end:** one full video-scope run from a wish to a production pack in ≈ 4 h of agent time; 349/400 drafts (87.2%) ended naturally; 42 seams → 4 seam edits, 25 fact fixes"
+   ],
+   "notes": "The sample run produced a complete package: a 6.9k-word tale, 97 storyboard panels, and an 82-shot, 20-minute narrated video script with 112 planned AI-video generations. The fine-tuned writer needed no second round, and the run fit inside the budget at about 96% usage."
+  },
+  {
+   "layout": "two_images",
+   "title": "Where the Tokens Go",
+   "images": [
+    "img/chart_tokens_by_role.png",
+    "img/chart_token_timeline.png"
+   ],
+   "captions": [
+    "Tokens per role — CD 675k, VD 657k, SA 469k (40 calls, 20 roles)",
+    "Cumulative tokens 09:33 → 13:40; Qwen phase on Colab uses 0 Claude tokens"
+   ],
+   "notes": "Reviewing is the main cost: the Creative Director and Visual Designer together use more than half the tokens. The flat part of the timeline is the Qwen writing phase on Colab, which costs no Claude tokens."
+  },
+  {
+   "layout": "section",
+   "number": 2,
+   "title": "Monitoring with Langfuse",
+   "subtitle": "Self-hosted · traces · token usage · live evaluation scores"
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Langfuse Integration — How It Works",
+   "bullets": [
+    "**Self-hosted, local keys:** Langfuse v2 (web + Postgres) via docker compose — ~230 MB RAM, no cloud account",
+    "**authormem/tracing.py:** stdlib-only client for the public ingestion API — project keeps “no pip install”",
+    "**Live hooks:** pipeline run() → one span per stage; pipeline spend → one generation per agent call with tokens",
+    "**replay_run.py:** turns a finished run into a trace tree (phases → agent calls) + 50 writer traces",
+    "**live_eval.py:** runs 5 code evaluators now and pushes scores; LLM-judge results attached as scores",
+    "**Safe by default:** off unless LANGFUSE_* env vars are set; network errors never stop the pipeline; 247/247 tests pass"
+   ],
+   "kpis": [
+    {
+     "value": "52",
+     "label": "traces"
+    },
+    {
+     "value": "455",
+     "label": "observations"
+    },
+    {
+     "value": "211",
+     "label": "scores",
+     "color": "teal"
+    },
+    {
+     "value": "0",
+     "label": "ingestion errors",
+     "color": "navy"
+    }
+   ],
+   "notes": "We integrated Langfuse without adding a dependency to the core: a small standard-library client posts traces, spans, generations and scores. Ids are deterministic, so re-sending a run updates it instead of duplicating it."
+  },
+  {
+   "layout": "image_full",
+   "title": "Monitoring with Langfuse — Dashboard",
+   "image": "lf/dash_top.png",
+   "legend_title": "What to look at",
+   "annotations": [
+    {
+     "x": 0.26,
+     "y": 0.075,
+     "text": "7-day window covers the 17/12 run and today's live evaluation"
+    },
+    {
+     "x": 0.28,
+     "y": 0.3,
+     "text": "52 traces: 1 pipeline run + 50 Qwen writer units + 1 live eval"
+    },
+    {
+     "x": 0.332,
+     "y": 0.6,
+     "text": "Token usage by model: claude-sonnet 2.29M, claude-default 191.9K (judges); Qwen on Colab counted as drafts"
+    },
+    {
+     "x": 0.54,
+     "y": 0.3,
+     "text": "Cost shows $0: the ledger records total tokens only (no input/output split) → no price applied"
+    },
+    {
+     "x": 0.88,
+     "y": 0.3,
+     "text": "211 scores from code checks and LLM judges (picker, CD, readers, A/B)"
+    }
+   ],
+   "notes": "The dashboard gives the run at a glance: how many traces, how many tokens per model, and which scores were recorded. Cost is zero on purpose, because our token ledger only has totals per call and we did not want to invent a price split."
+  },
+  {
+   "layout": "image_full",
+   "title": "Monitoring with Langfuse — Dashboard Latencies",
+   "image": "lf/dash_latency.png",
+   "legend_title": "Latency views",
+   "annotations": [
+    {
+     "x": 0.15,
+     "y": 0.1,
+     "text": "Trace latency: whole pipeline 4 h 10 m; each writer unit ≈ 2 m 20 s"
+    },
+    {
+     "x": 0.555,
+     "y": 0.1,
+     "text": "Slowest agent calls: Stitcher and Picker ≈ 12 min, Visual Designer 11 min"
+    },
+    {
+     "x": 0.84,
+     "y": 0.1,
+     "text": "Slowest phase: Qwen writer on Colab ≈ 1 h 57 m"
+    }
+   ],
+   "notes": "Latency tables show where wall-clock time goes. For the replayed run, times are reconstructed from the minute stamps of the token ledger; new runs traced live get exact times."
+  },
+  {
+   "layout": "image_full",
+   "title": "Monitoring with Langfuse — Trace Tree of One Run",
+   "image": "lf/trace_pipeline.png",
+   "legend_title": "Trace anatomy",
+   "annotations": [
+    {
+     "x": 0.39,
+     "y": 0.124,
+     "text": "Session = story world · user = group2 · Σ 2,486,907 Claude tokens (40 agent calls)"
+    },
+    {
+     "x": 0.37,
+     "y": 0.165,
+     "text": "Tags: pipeline, replay, writer mode"
+    },
+    {
+     "x": 0.3,
+     "y": 0.453,
+     "text": "Input = user wish; Output = final tale"
+    },
+    {
+     "x": 0.91,
+     "y": 0.29,
+     "text": "Run-level scores: budget 95.7%, quality gate, schema / logic, cine coverage"
+    },
+    {
+     "x": 0.92,
+     "y": 0.462,
+     "text": "9 phase spans (world → script → writer → … → voice-over)"
+    },
+    {
+     "x": 0.92,
+     "y": 0.622,
+     "text": "Each agent call = generation with tokens + CD review scores (6 requests → 0, revise → approve)"
+    }
+   ],
+   "notes": "One trace is one pipeline run. Phases are spans, each agent call is a generation carrying its brief as input, its artifact as output and its token usage, and evaluation scores are attached exactly to the call they judge."
+  },
+  {
+   "layout": "two_images",
+   "title": "Monitoring with Langfuse — Traces List & Writer Trace",
+   "images": [
+    "lf/traces_list.png",
+    "lf/trace_writer.png"
+   ],
+   "captions": [
+    "All traces of the session: pipeline, 50 writer units, live eval",
+    "writer:s1-1/u1 — scene card in, 8 Qwen drafts out, picker scores"
+   ],
+   "notes": "Each writer unit has its own trace with the scene card as input and the eight Qwen drafts as generations. The picker verdict is attached as scores, so we can filter units with problems or missing beats."
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Langfuse in Our Dashboard + MCP Server",
+   "bullets": [
+    "**Dashboard tab “Giám sát (Langfuse)”:** the experiment report pulls traces, tokens per model, slowest agent calls and all scores straight from the Langfuse API at build time",
+    "**Same numbers, two views:** 52 traces · 211 scores · 2,486,907 tokens · quality gate = pass",
+    "**MCP server (stdio, stdlib):** cineweave_mcp.py exposes 6 tools to Claude Code",
+    "  langfuse_session_summary · langfuse_list_traces · langfuse_get_trace",
+    "  cineweave_live_eval · cineweave_pipeline_status · cineweave_check",
+    "**Agents can monitor themselves:** an agent can ask “which calls were slowest?” or run live eval and read the scores back, no UI needed"
+   ],
+   "image": "lf/report_tab_top.png",
+   "split": 0.48,
+   "notes": "Langfuse is not only a separate UI: our own report dashboard now has a monitoring tab fed from the Langfuse API, and a small MCP server lets Claude Code query Langfuse and run our checks as tools. Everything is local, with no cloud keys."
+  },
+  {
+   "layout": "section",
+   "number": 3,
+   "title": "Live Evaluations with Langfuse",
+   "subtitle": "Code evaluators + LLM judges → Langfuse scores"
+  },
+  {
+   "layout": "table",
+   "title": "Evaluators, Metrics and Results",
+   "columns": [
+    "Evaluator",
+    "Type",
+    "Langfuse score / metric",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Schema validator",
+     "code · live",
+     "schema_errors",
+     "0"
+    ],
+    [
+     "Logic + hard rules (h1–h4)",
+     "code · live",
+     "logic_errors / logic_warnings",
+     "0 / 2 (DEADLINE, PROTECTOR_IDLE)"
+    ],
+    [
+     "Storyboard check (sbcheck)",
+     "code · live",
+     "storyboard_errors / _warnings / _panels",
+     "0 / 11 / 97"
+    ],
+    [
+     "Cinematic coverage (cinecheck)",
+     "code · live",
+     "cine_*_pct, cine_coverage_min_pct",
+     "9 aspects 100%, acting 94%"
+    ],
+    [
+     "Beat coverage",
+     "code · live",
+     "beats_missing_shot",
+     "0"
+    ],
+    [
+     "Quality gate",
+     "code · live",
+     "quality_gate_pass",
+     "1 (pass)"
+    ],
+    [
+     "Picker (per writer unit)",
+     "LLM judge",
+     "picker_problems / picker_redo / missing_beats",
+     "16 units flagged · 0 redo · 0 missing"
+    ],
+    [
+     "Creative Director reviews",
+     "LLM judge",
+     "cd_decision_approve, cd_change_requests",
+     "40 requests in round 1 → all approved round 2"
+    ],
+    [
+     "Cold script reader",
+     "LLM judge",
+     "script_major_issues / minor",
+     "4/4 → 2/6"
+    ],
+    [
+     "Cold prose readers ×2",
+     "LLM judge",
+     "reader_score_10, reader_voice_5",
+     "6, 6 (target 6.5) · voice 3/5"
+    ],
+    [
+     "Blind A/B comparator",
+     "LLM judge",
+     "ab_overall_new / baseline, ab_<criterion>_new",
+     "8 vs 6 · wins 6 of 7 criteria"
+    ],
+    [
+     "Budget compliance",
+     "code",
+     "budget_used_pct",
+     "95.7%"
+    ]
+   ],
+   "highlight_col": 3,
+   "col_widths": [
+    3,
+    1.6,
+    3.8,
+    3.4
+   ],
+   "note": "live = re-run on demand by observability/live_eval.py (0.47 s) and pushed to Langfuse; LLM-judge scores attached to the agent call that produced them.",
+   "notes": "Evaluation happens at every gate, not only at the end. Cheap deterministic code checks catch format and rule violations and run live in under half a second; independent LLM judges catch logic and quality problems the code cannot, such as the 28 storyboard issues the CD found."
+  },
+  {
+   "layout": "image_full",
+   "title": "Live Evaluation Trace — eval:elder-thirty",
+   "image": "lf/trace_eval.png",
+   "legend_title": "Live run, 19/12/2026",
+   "annotations": [
+    {
+     "x": 0.22,
+     "y": 0.355,
+     "text": "5 evaluators finished in 0.47 s"
+    },
+    {
+     "x": 0.745,
+     "y": 0.34,
+     "text": "quality_gate_pass = 1 (schema 0, logic errors 0, storyboard errors 0)"
+    },
+    {
+     "x": 0.745,
+     "y": 0.51,
+     "text": "Logic evaluator flags DEADLINE + PROTECTOR_IDLE — the plot holes the readers also found"
+    },
+    {
+     "x": 0.745,
+     "y": 0.7,
+     "text": "Cinematic coverage: acting 94% is the only aspect below 100%"
+    },
+    {
+     "x": 0.35,
+     "y": 0.69,
+     "text": "All metrics as one JSON output for dashboards / alerts"
+    }
+   ],
+   "notes": "This trace is created live each time we run the evaluators. The two logic warnings are important: the cached gate in the original run missed them, and the live evaluator catches them, matching what the human-like cold readers complained about."
+  },
+  {
+   "layout": "image_full",
+   "title": "Live Evaluation — Scores Table in Langfuse",
+   "image": "lf/scores.png",
+   "legend_title": "Scores view",
+   "annotations": [
+    {
+     "x": 0.33,
+     "y": 0.13,
+     "text": "Trace / Trace Name: every score is linked to its trace (eval, pipeline, writer)"
+    },
+    {
+     "x": 0.62,
+     "y": 0.13,
+     "text": "Name + Value: each metric is a NUMERIC score, filterable over time"
+    },
+    {
+     "x": 0.8,
+     "y": 0.13,
+     "text": "Comment = evidence (e.g. 77/82 acting coverage, warning codes)"
+    }
+   ],
+   "notes": "The scores view is our evaluation log: every metric is a named numeric score, linked to the trace and observation it judges, with the evidence in the comment. Across runs this becomes a quality time series."
+  },
+  {
+   "layout": "two_images",
+   "title": "Evaluation Results",
+   "images": [
+    "img/chart_readers_ab.png",
+    "img/chart_review_rounds.png"
+   ],
+   "captions": [
+    "Cold readers 6 / 6 (target 6.5) · blind A/B: new tale 8 vs 6",
+    "CD change requests: 40 in round 1 → 0 in round 2 (all 6 gates approved)"
+   ],
+   "notes": "Relative quality improved clearly — the new tale beat the earlier one 8 to 6 in a blind comparison and won six of seven criteria — but absolute reader scores stayed at 6.0, below our 6.5 target. Coherence is the one criterion we lost."
+  },
+  {
+   "layout": "image_full",
+   "title": "Cinematic Coverage (cinecheck)",
+   "image": "img/chart_cine_coverage.png",
+   "caption": "9 of 10 cinematic aspects at 100%; acting (gesture, pose) 77/82 = 94%",
+   "notes": "Coverage measures whether each shot specifies emotion, face, acting, costume, set, weather, light, lens, sound and transition. It checks presence, not visual quality."
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Limitations",
+   "bullets": [
+    "**Quality target missed:** cold readers 6 / 6 (mean 6.0) < 6.5; backstory contradictions and a deadline slip remain",
+    "**Weak judge statistics:** one A/B comparator, one order, no human raters, no confidence interval",
+    "**Stale gate:** cached plan gate missed 2 logic warnings (DEADLINE, PROTECTOR_IDLE) that live eval now catches",
+    "**Telemetry is partly replayed:** ledger has total tokens only (no input/output split, no USD cost); timings reconstructed from minute stamps",
+    "**Colab/LoRA dependency:** writer needs the LoRA adapter on the team Drive + ≥ 15 GB GPU (Claude fallback exists)",
+    "**Pre-production only:** 112 generations planned, no rendered video; one genre (Morris romance) measured"
+   ],
+   "notes": "We want to be upfront about what does not work yet. The most instructive failure is that our own live logic checks find two problems the cached gate let through, which shows why gates must be re-run when the checker changes, not only when the memory changes.",
+   "kpis": [
+    {
+     "value": "6.0",
+     "label": "reader mean vs 6.5 target",
+     "color": "coral"
+    },
+    {
+     "value": "1",
+     "label": "A/B judge (no human raters)",
+     "color": "coral"
+    },
+    {
+     "value": "2",
+     "label": "logic warnings missed by cached gate",
+     "color": "coral"
+    },
+    {
+     "value": "0",
+     "label": "rendered video shots yet",
+     "color": "navy"
+    }
+   ]
+  },
+  {
+   "layout": "bullets_image",
+   "title": "Future Work",
+   "bullets": [
+    "**Checker-aware gates:** fingerprint canon + schema + checker version; fix the 2 open logic warnings",
+    "**Stronger evaluation:** 2–3 comparators with swapped order, human raters, report N and variance",
+    "**Full live Langfuse:** provider-reported input/output tokens, real latencies, USD cost, LLM-as-judge evaluators in Langfuse",
+    "**Multi-domain:** more LoRA adapters / genre packs, same rubric",
+    "**Beyond pre-production:** render the 112 planned shots, TTS for the 961-word voice-over, assemble the final cut"
+   ],
+   "notes": "Next steps follow directly from the limitations: make the gates checker-aware, strengthen the judges, and replace the manual ledger with real Langfuse telemetry.",
+   "kpis": [
+    {
+     "value": "2–3",
+     "label": "A/B judges, swapped order"
+    },
+    {
+     "value": "112",
+     "label": "planned shots to render",
+     "color": "teal"
+    },
+    {
+     "value": "961",
+     "label": "VO words → TTS",
+     "color": "teal"
+    },
+    {
+     "value": "100%",
+     "label": "calls traced live in Langfuse",
+     "color": "navy"
+    }
+   ]
+  },
+  {
+   "layout": "closing",
+   "title": "Thank You",
+   "subtitle": "Questions & Discussion  ·  Group 2 · DDM501.22"
+  }
+ ]
+}

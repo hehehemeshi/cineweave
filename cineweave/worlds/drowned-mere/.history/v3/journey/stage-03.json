@@ -1,0 +1,231 @@
+{
+  "n": 3,
+  "place": "p_hut",
+  "trial": "Stand between the village and the witch, and face the beast without breaking his word",
+  "gained": "the folk's eyes opened",
+  "lost": "his oath to his lord, and his memory of Hild's face is all he has left",
+  "realised": "he can only end the beast by ending the pact",
+  "stakes": "Hild is burned and the village torn apart by the beast",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_hut",
+      "spot": "sp_reedbank",
+      "days_before": 1,
+      "present": [
+        "c_corvin",
+        "c_hild",
+        "c_thurstan",
+        "c_odo"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_witch",
+      "mood": {
+        "c_corvin": {
+          "in": "resolved",
+          "out": "grieved"
+        },
+        "c_thurstan": {
+          "in": "angry",
+          "out": "shaken"
+        }
+      },
+      "extras": [
+        {
+          "label": "men of Sedgewick with torches",
+          "count": 30,
+          "faction": "f_sedgewick",
+          "fate": "are scattered by the beast"
+        }
+      ],
+      "summary": "Before dawn Lord Thurstan and Odo come with thirty men and torches to burn Hild; Corvin stands on the reed-bank and refuses, breaking his oath to his lord.",
+      "theme_note": "an oath kept to the letter would burn the innocent",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Before dawn Lord Thurstan, Odo and thirty men of Sedgewick with torches come to the reed-bank below the hut, and Thurstan asks Corvin why the witch is not burned.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Corvin tells them that Hild did not send the beast and that he knows what it is, but will not say before them what it is made of.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Odo calls Corvin bewitched, and Thurstan orders his men to fire the hut.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Corvin stands at the foot of the ladder and tells Lord Thurstan he breaks his oath, for he will not burn an innocent woman.",
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_corvin",
+              "to": "c_thurstan",
+              "kind": "fealty",
+              "act": "break",
+              "text": "to serve Lord Thurstan with his sword and do his bidding"
+            },
+            {
+              "type": "relation",
+              "from": "c_thurstan",
+              "to": "c_corvin",
+              "set": {
+                "type": "forsworn knight",
+                "feeling": "anger and grief"
+              }
+            }
+          ],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "Corvin's honour",
+        "in": "+",
+        "out": "-"
+      }
+    },
+    {
+      "id": "s3-2",
+      "place": "p_hut",
+      "spot": "sp_reedbank",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild",
+        "c_thurstan",
+        "c_odo",
+        "c_wolf"
+      ],
+      "pov": "c_hild",
+      "thread": "th_beast",
+      "mood": {
+        "c_hild": {
+          "in": "afraid",
+          "out": "heartbroken"
+        },
+        "c_odo": {
+          "in": "terrified",
+          "out": "ashamed"
+        }
+      },
+      "extras": [
+        {
+          "label": "men of Sedgewick with torches",
+          "count": 30,
+          "faction": "f_sedgewick",
+          "fate": "flee, then come back to help the wounded"
+        }
+      ],
+      "summary": "At dawn the beast, grown huge, comes out of the mist and falls on the men. Corvin breaks his word to Hild and fights in the armour to save them; he wins and drives it off, and loses the memory of his own knighting. Hild heals the wounded, and Odo sees it.",
+      "theme_note": "saving others costs him again, and this time he chooses the price",
+      "fight": true,
+      "uses_skills": [
+        {
+          "who": "c_corvin",
+          "skill": "k_pact",
+          "decisive": true
+        },
+        {
+          "who": "c_corvin",
+          "skill": "k_sword"
+        },
+        {
+          "who": "c_hild",
+          "skill": "k_fen"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_corvin",
+          "item": "i_armour"
+        },
+        {
+          "who": "c_corvin",
+          "item": "i_sword"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "At dawn the Marrow-wolf, grown twice as big as the night before, comes out of the mist and falls on the torch-men, and drags Odo down into the reeds.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_odo",
+              "add": "a mauled leg",
+              "by": "c_wolf"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Corvin looks once at Hild, and then fights in the black armour, though he swore to her he would not.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "He drives the beast off into the mere-fog, and when it is gone he no longer remembers the day he was knighted, nor why he serves Holmstead.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_corvin",
+              "skill": "k_pact",
+              "text": "the armour takes his memory of his knighting"
+            },
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "add": "has forgotten his knighting"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Hild runs among the wounded, cuts her hand over a bowl of water, and heals Odo's mauled leg with herbs and words while Thurstan and the men look on.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_hild",
+              "skill": "k_fen",
+              "text": "a drop of her blood on the water"
+            },
+            {
+              "type": "injury",
+              "who": "c_odo",
+              "heal": "a mauled leg"
+            },
+            {
+              "type": "belief",
+              "who": "c_odo",
+              "to": "he was wrong about the witch"
+            },
+            {
+              "type": "clock",
+              "faction": "f_holmstead",
+              "goal": "g_witch",
+              "advance": -2
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Corvin tells Hild that the only memory he has left worth the giving is her name, and that he must take the armour back to the mere.",
+          "changes": [],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "the village's fear",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

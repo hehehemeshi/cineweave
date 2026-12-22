@@ -1,0 +1,639 @@
+{
+  "n": 3,
+  "place": "p_greyhallow",
+  "trial": "Name the poisoner before the hall and choose where the Cup's one healing goes",
+  "gained": "the boy's life, the truth told before all, and peace",
+  "lost": "three days of Ermyn's strength, Gerwin's blood, and perhaps his sword-arm",
+  "realised": "the debt between the houses was the steward's doing, and mercy can pay what blood cannot",
+  "stakes": "the boy's life, Gerwin's neck, and Ermyn's own life if she misjudges a death-hurt",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_greyhallow",
+      "spot": "sp_bower",
+      "days_before": 26,
+      "present": [
+        "c_ermyn",
+        "c_ragnald",
+        "c_odric",
+        "c_wulfric",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_boy",
+      "uses_items": [],
+      "mood": {
+        "c_ermyn": {
+          "in": "desperate, the gallows in her mind",
+          "out": "certain, and afraid of who was watching"
+        },
+        "c_ragnald": {
+          "in": "grim and torn",
+          "out": "unreadable"
+        },
+        "c_odric": {
+          "in": "fatherly, hurried",
+          "out": "easy"
+        },
+        "c_wulfric": {
+          "in": "too weak to lift his head",
+          "out": "asleep"
+        }
+      },
+      "summary": "On the twenty-ninth evening Ragnald sets the Elder Cup in Ermyn's hands, for at sunrise it can heal again and the gallows stands ready in the yard. For a month a guard has kept her from the boy's meat and drink and taken her out each night when the posset came. The boy can no longer lift his head; Fell lies across his feet. Ermyn bids Ragnald count the days: the boy mended each time Odric was away and sank when he came home; she begs him to watch this night with his own eyes, but he will not spy on a man who has served his house forty years; he sends the guard away for this one night and she hears the door shut. Odric comes with the posset and, for the first time, Ermyn sees him dose it: a heavy measure of grey powder from the horn box at his girdle, for this is his last night before the Cup can heal. The boy drinks half before the hound knocks Odric's arm. When Odric has gone she hides the cup with what is left as proof. Her palm tells her the full measure would have killed the boy before dawn; with the half in him it will be a death-hurt by tomorrow's sunset. Near dawn the hangings in the dark corner by the door stir, the hound's tail thumps toward them, and the door closes softly: someone was there all night.",
+      "theme_note": "the truth is seen, but the keeper does not know who else has seen it",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At dusk on the twenty-ninth day Ragnald comes up to the bower and sets the Elder Cup in Ermyn's hands, for at sunrise it can heal again, and from the window she sees the new gallows the carpenters raised in the yard. The boy can no longer lift his head; Fell, whom the child begged for when the hound came howling to the gate the morning after Gerwin was taken, lies across his feet.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_ermyn"
+            },
+            {
+              "type": "relation",
+              "from": "c_fell",
+              "to": "c_wulfric",
+              "set": {
+                "type": "the child he guards",
+                "feeling": "watchful love"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Since her charge on the first night Ragnald has set a man-at-arms at the bower door, who keeps her hands from the boy's meat and drink and takes her out to the stair-head each night when the posset comes up, until the boy has drunk; she has begged in vain to taste it. Now she bids Ragnald count the days: the boy ate and sat up the four days Odric rode with him to the well, and again the three days Odric was away at Holmford market for salt and wine, and sank each time the old man came home; she begs him to watch this night with his own eyes. Ragnald grips his sword-belt and says he will not spy on a man who has served his house forty years; but since the Cup is in her hands and she must be at the boy's side at sunrise, he sends the guard down and leaves her in the bower this one night, and she hears the door shut behind him.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Odric comes up with the night posset in the yellow horn cup and Fell rises growling; thinking the keeper dozes on her stool, he turns to the brazier, takes the little black horn box from his girdle and shakes into the cup a heavy measure of grey powder, more than ever before, for this is his last night: at sunrise the Cup can heal again, and the child must be dead before it fills. It is the first time Ermyn has seen the posset dosed before her eyes.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_posset",
+              "to": "c_odric"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_poisoner",
+              "to": "knows",
+              "how": "saw"
+            },
+            {
+              "type": "answer",
+              "question": "q_who"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ragnald",
+              "secret": "s_poisoner",
+              "to": "knows",
+              "how": "saw"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "He holds the cup to the boy's lips and the child drinks half of it before the hound knocks against Odric's arm and the boy turns his face away, saying it is bitter; Odric sets the cup with the other half in it by the bed, bids him drink the rest before he sleeps, and goes down the stair rubbing the horn box with his thumb.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_posset",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "When he has gone Ermyn covers the cup with what is left in it and hides it under her cloak for proof, keeps the boy from crying for it with the tale of the Elder Well until he sleeps, and lays her palm on him, whispering what it tells her to the hound for want of anyone else: the full measure would have killed the child before dawn; with only the half the hound kept from him, it is not a death-hurt yet, but it will be one by tomorrow's sunset.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_posset",
+              "to": "c_ermyn"
+            },
+            {
+              "type": "question",
+              "id": "q_choice",
+              "text": "When the Cup fills on the thirtieth morning, where will its one healing go?"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ragnald",
+              "secret": "s_poison",
+              "to": "knows",
+              "how": "saw"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Near dawn, the green hangings in the dark corner by the door stir, though there is no wind, Fell's tail thumps toward them, and Ermyn hears the door close softly: someone has stood there all night.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "the truth about the boy",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "dusk",
+      "light": {
+        "sources": [
+          {
+            "what": "the last grey of evening in the two narrow windows",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "the brazier of coals by the bed, the only light through the night",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "Odric's horn lamp",
+            "held_by": "c_odric",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "half",
+        "note": "the twenty-ninth evening, then the whole night by the red brazier; the corner by the door where the hangings fall is black; no moon in the first half of the night, then about midnight a waning half moon rises and shows white in the east window; the first grey of dawn at the end"
+      }
+    },
+    {
+      "id": "s3-2",
+      "place": "p_greyhallow",
+      "spot": "sp_hall",
+      "days_before": 1,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_ragnald",
+        "c_odric",
+        "c_wulfric"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_boy",
+      "thread_resolves": true,
+      "fight": true,
+      "extras": [
+        {
+          "label": "the household and men-at-arms of Greyhallow",
+          "count": 20,
+          "faction": "f_greyhallow",
+          "fate": "seize Odric when Gerwin brings him down, and hold him for the lord's doom",
+          "holds_back": "they dare not close on Odric while his knife is at the child's throat"
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_ermyn",
+          "skill": "k_cup",
+          "decisive": true
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_ermyn",
+          "item": "i_cup"
+        }
+      ],
+      "mood": {
+        "c_ermyn": {
+          "in": "afraid for Gerwin and the child",
+          "out": "weak with the poison, at peace"
+        },
+        "c_gerwin": {
+          "in": "bound, ready to die",
+          "out": "wounded and glad"
+        },
+        "c_ragnald": {
+          "in": "set and silent",
+          "out": "shamed and grateful"
+        },
+        "c_odric": {
+          "in": "uneasy, for the boy he dosed to die still breathes",
+          "out": "cornered and raging"
+        },
+        "c_wulfric": {
+          "in": "near death",
+          "out": "whole and hungry"
+        }
+      },
+      "summary": "At sunrise on the thirtieth morning the household fills the hall, the boy is carried down to a pallet by the hearth, and Gerwin is brought up from the undercroft bound to be hanged; Fell howls shut in the stable. Ermyn sets the posset-cup on the high board and names Odric the poisoner before them all, and when he calls her a liar Ragnald says he never went out last night: he stood behind the bed-hangings and saw it with his own eyes, and he tears the horn box from Odric's girdle. Cornered, Odric snatches the boy at knife-point and makes for the narrow door; Gerwin, bound, blocks it and takes the knife in his right shoulder, tears the child free, and the men seize Odric, who spits out the whole of his design and the truth of the linen that cheated Wynna. Ermyn's palm finds Gerwin's wound no death-hurt if it is bound, but the sinews of his sword-arm cut, so that unhealed he may never lift a sword again and the wound may fester; the boy's will be a death-hurt by sunset; Ragnald releases her from his vow to heal whom she will, and knowing what it costs her knight, she gives the Cup's one healing to the child of Greyhallow and takes the poison into herself.",
+      "theme_note": "the keeper pays the debt Greyhallow claimed, freely, to the one who did not owe it",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At sunrise on the thirtieth morning the household of Greyhallow fills the hall; the boy is carried down to a pallet by the hearth, scarcely breathing, and Gerwin is brought up from the undercroft bound at the wrists, a month's beard on him and his broken head long since knit, to be hanged at the gate, while Fell, shut in the stable lest he fly at the hangman, howls. Ragnald bids the keeper heal his son before them all.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "heal": "a broken head from a cudgel"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ermyn sets the yellow horn posset-cup on the high board and names Odric before the hall: the boy mended each time Odric was away and sank when he came home, and last night she saw him shake grey powder from the horn box at his girdle into this cup; let him drink what is left. Odric says, by your leave, the keeper lies to save her man; but Ragnald says he never went out last night: he stood behind the bed-hangings by the door and saw it with his own eyes. He took the grey powder for the leech's physic Odric had always called it, and the hound knocked the cup before he could stir; only when he saw the keeper hide the cup and heard her palm's verdict did he know it for poison. Then there was nothing any man could do for the boy but the Cup at sunrise, so he kept watch over his son all night from the hangings with his sword drawn, and held his tongue, that the steward should be judged before the whole hall and not slip away by a word in the dark. He tears the horn box from Odric's girdle.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_posset",
+              "to": null
+            },
+            {
+              "type": "item",
+              "item": "i_hornbox",
+              "to": "c_ragnald",
+              "taken": true
+            },
+            {
+              "type": "knowledge",
+              "who": "c_gerwin",
+              "secret": "s_poisoner",
+              "to": "knows",
+              "how": "told",
+              "from": "c_ermyn"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_away"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_posset"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_box"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Cornered, Odric draws his knife, snatches the boy from the pallet and makes for the narrow door to the yard with the blade at the child's throat, and the men dare not close on him; Gerwin, bound at the wrists, steps into the doorway and will not give way, and Odric drives the knife down into his right shoulder, deep under the collar-bone; Gerwin tears the child from his arm and bears the old man down, and the men seize him.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "add": "a knife-wound in his right shoulder that has cut the sinews of his sword-arm",
+              "by": "c_odric"
+            },
+            {
+              "type": "belief",
+              "who": "c_gerwin",
+              "to": "the child of Greyhallow is no enemy of mine"
+            },
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_wulfric",
+              "set": {
+                "type": "the child he shielded",
+                "feeling": "tenderness"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Held by the men, Odric spits out the whole of it: he counselled the riding on the very night the dale-folk said the Cup was spent, that the boy might die before it could heal him, the lord hang a keeper and be put out by the Church, and the keys be his; and nineteen years ago he bound Hulmar's boar-wound in linen and swore to Wynna it was a lesser hurt, at Hulmar's bidding, so that she never laid her palm on it.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_ragnald",
+              "secret": "s_design",
+              "to": "knows",
+              "how": "told",
+              "from": "c_odric"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ragnald",
+              "secret": "s_linen",
+              "to": "knows",
+              "how": "told",
+              "from": "c_odric"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ragnald",
+              "secret": "s_wynna",
+              "to": "knows",
+              "how": "told",
+              "from": "c_odric"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_design",
+              "to": "knows",
+              "how": "told",
+              "from": "c_odric"
+            },
+            {
+              "type": "belief",
+              "who": "c_odric",
+              "to": "a servant who grasps at his lord's house hangs from its gate"
+            },
+            {
+              "type": "answer",
+              "question": "q_riders"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_night"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_linen"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Ermyn lays her palm on both. Gerwin's knife-wound is no death-hurt if it is bound and kept clean, but under her hand she feels the cut sinews: left unhealed, his right arm may never lift a sword again, and if the wound festers it may yet become a death-hurt; the Cup would make him whole. The boy's hurt is not yet a death-hurt, but with last night's half-measure in him it will be one before sunset. Ragnald, who has seen and heard all, releases her from his vow and bids her heal whom she will, and her knight goes free; Gerwin, white with pain, bids her give it to the lad.",
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_ragnald",
+              "to": "c_ermyn",
+              "kind": "vow",
+              "act": "release",
+              "text": "to hang Gerwin from the gate at sunrise on the thirtieth morning unless the keeper's hand has healed his son"
+            },
+            {
+              "type": "answer",
+              "question": "q_hang"
+            },
+            {
+              "type": "relation",
+              "from": "c_ragnald",
+              "to": "c_ermyn",
+              "set": {
+                "type": "the keeper he wronged",
+                "feeling": "shame and wonder"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Ermyn speaks the name of the Elder Well and the Cup fills in her hand; she looks once at Gerwin's sword-arm hanging dead at his side, and of her own choice, knowing what it may cost him and her, she gives it to the child of Greyhallow; he drinks, and the poison goes out of him and into her, so that she sinks down by the hearth while the boy sits up and asks for bread; and Ragnald with his own hands binds Gerwin's wound.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_wulfric",
+              "heal": "the poison laid in him a little each night since midwinter"
+            },
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "add": "the boy's poison, for three days"
+            },
+            {
+              "type": "cost_paid",
+              "who": "c_ermyn",
+              "skill": "k_cup",
+              "text": "takes the boy's poison into her own body for three days"
+            },
+            {
+              "type": "belief",
+              "who": "c_ermyn",
+              "to": "the price of the Cup is mine to give, and I give it where it is most needed, even to a child of Greyhallow"
+            },
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_heal",
+              "advance": 1
+            },
+            {
+              "type": "answer",
+              "question": "q_choice"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "the boy's life",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "early sun through the hall door and the high windows",
+            "placed_at": "sp_hall",
+            "lit": true
+          },
+          {
+            "what": "the hearth fire down the middle of the hall",
+            "placed_at": "sp_hall",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "none",
+        "note": "a bright cold spring sunrise; long yellow bars of light from the open yard door across the rushes; the hearth smoking; the gallows' shadow lies across the yard outside the narrow door"
+      }
+    },
+    {
+      "id": "s3-3",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 7,
+      "present": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "c_ragnald",
+        "c_wulfric"
+      ],
+      "pov": "c_gerwin",
+      "thread": "th_well",
+      "thread_resolves": true,
+      "mood": {
+        "c_gerwin": {
+          "in": "stiff with his wound, his sword-arm in a sling, content",
+          "out": "home, at peace"
+        },
+        "c_ermyn": {
+          "in": "whole again, glad",
+          "out": "home"
+        },
+        "c_ragnald": {
+          "in": "humbled",
+          "out": "at peace"
+        },
+        "c_wulfric": {
+          "in": "merry",
+          "out": "sorry to leave the hound"
+        }
+      },
+      "summary": "Seven days after the thirtieth morning Ragnald brings Ermyn and Gerwin home by the high road, the boy rosy in the saddle, Gerwin's sword-arm in a sling and the hound running ahead; old Ashild, home from the lambing, who has kept the empty well five weeks, comes out to meet them. At the well Gerwin remembers Odric hanged at noon of the thirtieth day on the gallows built for him, and Ragnald tells them he has found Wynna's unmarked grave at Greyhallow and set a stone with her name on it; he kneels at the Elder Well, asks pardon for his uncle's deed and his own, swears that no lord of Greyhallow shall lay hand on a keeper again, and gives Gerwin back his sword, which Gerwin takes in his left hand. Ermyn sets the Cup in its niche, Gerwin pares away the last notches from the door-post, and at sunset the lord and his son ride down to the high road while the keeper and her warden stand at the well, home.",
+      "theme_note": "the debt between the houses is paid in mercy, and closed",
+      "events": [
+        {
+          "id": "e1",
+          "text": "On the seventh evening after the thirtieth morning they come up from the high road into the clearing: Gerwin in the saddle of Ragnald's own horse, his right shoulder stitched and the arm bound in a sling, clean and mending but still too weak to close on a sword-hilt, with the boy before him, rosy now and eating an apple; Ermyn walking beside them whole again, the poison gone out of her on the third morning, the Elder Cup in her hands; Ragnald on foot at the bridle; and Fell running ahead to the basin, where old Ashild, home from the lambing, who found the well empty and the door-post notched and has kept it alone these five weeks, comes out of the house to meet them.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "heal": "the boy's poison, for three days"
+            },
+            {
+              "type": "look",
+              "who": "c_wulfric",
+              "key": "face",
+              "value": "fair hair like flax, great dark eyes, and colour in his cheeks again"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "By the basin Gerwin remembers the noon of the thirtieth day, while Ermyn lay sick of the poison in the bower: the doom of Ragnald's hall, and Odric hanged on the gallows built for him. Then Ragnald tells them what they did not know: before he hanged, Odric showed where Wynna was buried nineteen years ago, in unhallowed ground behind the Greyhallow chapel without a mark, and Ragnald has had her laid in the chapel-yard and set a stone over her with her name cut in it, that her daughter may come to her grave under his peace whenever she will.",
+          "changes": [
+            {
+              "type": "status",
+              "who": "c_odric",
+              "to": "dead",
+              "by": "c_ragnald"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Ragnald kneels on the wet stone by the Elder Well, asks the keeper's pardon for his uncle's deed and his own, and swears that while he lives no lord of Greyhallow shall lay a hand on a keeper or her well, for Greyhallow owes the well a life.",
+          "key": true,
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_ragnald",
+              "to": "c_ermyn",
+              "kind": "vow",
+              "act": "swear",
+              "text": "that while he lives no lord of Greyhallow shall lay a hand on a keeper of the Elder Well or her well"
+            },
+            {
+              "type": "belief",
+              "who": "c_ragnald",
+              "to": "Greyhallow owes the keepers of the Elder Well a life, and pays it in peace"
+            },
+            {
+              "type": "faction",
+              "a": "f_greyhallow",
+              "b": "f_well",
+              "relation": "peace, sworn at the Elder Well"
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_ragnald",
+              "set": {
+                "type": "lord of Greyhallow, at peace with the well",
+                "feeling": "forgiveness"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "He gives Gerwin back his sword in its red-leather scabbard; Gerwin takes it in his left hand, for his right cannot yet close on the hilt, and the two clasp left hands as they did when they were squires together.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_sword",
+              "to": "c_gerwin"
+            },
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ragnald",
+              "set": {
+                "type": "old fellow-squire, at peace",
+                "feeling": "respect"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_ragnald",
+              "to": "c_gerwin",
+              "set": {
+                "type": "old fellow-squire, at peace",
+                "feeling": "respect"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Ermyn carries the Elder Cup into the house and sets it in its niche above the hearth, and Gerwin pares the last twenty-nine notches from the door-post with his knife, laughing, for there is nothing left to count.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": null
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_tally"
+            },
+            {
+              "type": "answer",
+              "question": "q_gerwin"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "At sunset Ragnald and his son ride down to the high road, the boy waving to the hound, and Ermyn and Gerwin stand together by the Elder Well, home.",
+          "key": true,
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "peace between Greyhallow and the well",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "evening",
+      "light": {
+        "sources": [
+          {
+            "what": "low golden evening sun above the high road to the west, setting red at the end",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "a warm still spring evening; the elder tree coming into leaf over the basin, long shadows of the wood across the clearing, the sun setting red above the high road as the riders go down"
+      },
+      "extras": [
+        {
+          "label": "Ashild, Ermyn's old aunt, keeper of the well before her",
+          "count": 1,
+          "fate": "came home from the lambing to an empty well, kept it alone five weeks, and welcomes them home"
+        }
+      ]
+    }
+  ]
+}

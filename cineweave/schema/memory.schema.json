@@ -1,0 +1,3790 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "author-memory/memory.schema.json",
+ "title": "Story memory (author-memory / CineWeave)",
+ "description": "Inferred from worlds/ plus parts approved 2026-12-15 (S1-S11) and extras.holds_back (2026-12-16). Built by scripts/make_schema.py; hard_rules[].check (2026-12-17); oath deadline/unless (2026-12-17); scene holds_back {who: why} (2026-12-17).",
+ "$defs": {
+  "world_part": {
+   "type": "object",
+   "properties": {
+    "faction_relations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string"
+       },
+       "b": {
+        "type": "string"
+       },
+       "relation": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "a",
+       "b",
+       "relation"
+      ]
+     }
+    },
+    "factions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "base": {
+        "type": "string"
+       },
+       "church": {
+        "type": "boolean"
+       },
+       "creed": {
+        "type": "string"
+       },
+       "goals": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "start": {
+           "type": "integer"
+          },
+          "status": {
+           "type": "string"
+          },
+          "steps": {
+           "type": "integer"
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "start",
+          "steps",
+          "text"
+         ]
+        }
+       },
+       "id": {
+        "type": "string"
+       },
+       "leader_name": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "name": {
+        "type": "string"
+       },
+       "standing": {
+        "type": "object",
+        "properties": {
+         "reputation": {
+          "type": "string"
+         },
+         "truth": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "reputation",
+         "truth"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "base",
+       "creed",
+       "id",
+       "leader_name",
+       "name",
+       "standing",
+       "type"
+      ]
+     }
+    },
+    "hard_rules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "check": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/rule_check"
+        }
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "text"
+      ]
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "detail": {
+        "type": "string"
+       },
+       "holder": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "weapon_type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "holder",
+       "id",
+       "kind",
+       "name"
+      ]
+     }
+    },
+    "meta": {
+     "type": "object",
+     "properties": {
+      "calendar": {
+       "type": "object",
+       "properties": {
+        "days_per_year": {
+         "type": "integer"
+        },
+        "named_days": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "day": {
+            "type": "integer"
+           },
+           "id": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "day",
+           "id",
+           "kind",
+           "name"
+          ]
+         }
+        },
+        "seasons": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "days_per_year",
+        "seasons"
+       ]
+      },
+      "category": {
+       "type": "string"
+      },
+      "genre": {
+       "type": "string"
+      },
+      "lang": {
+       "enum": [
+        "en",
+        "vi"
+       ]
+      },
+      "name": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "calendar",
+      "genre",
+      "lang",
+      "name"
+     ]
+    },
+    "naming": {
+     "type": "object",
+     "properties": {
+      "banned_names": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "pattern": {
+       "type": "string"
+      },
+      "titles": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "banned_names",
+      "pattern"
+     ]
+    },
+    "narrative_style": {
+     "type": "string"
+    },
+    "places": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "controlled_by": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "region": {
+        "type": "string"
+       },
+       "signature": {
+        "type": "string"
+       },
+       "spots": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "detail": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "status": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "detail",
+          "id",
+          "name"
+         ]
+        }
+       },
+       "status": {
+        "type": "string"
+       },
+       "terrain": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "controlled_by",
+       "id",
+       "name",
+       "region",
+       "signature",
+       "terrain",
+       "type"
+      ]
+     }
+    },
+    "power": {
+     "type": "object",
+     "properties": {
+      "meters": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "unit": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "name",
+         "unit"
+        ]
+       }
+      },
+      "ranking": {
+       "type": "string"
+      },
+      "rites": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "at": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "at",
+         "id",
+         "name"
+        ]
+       }
+      },
+      "skills": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "acquired_by": {
+          "type": "string"
+         },
+         "cost": {
+          "type": "string"
+         },
+         "cost_meter": {
+          "type": "object",
+          "properties": {
+           "meter": {
+            "type": "string"
+           },
+           "per_use": {
+            "type": "integer"
+           }
+          },
+          "required": [
+           "meter",
+           "per_use"
+          ]
+         },
+         "counters": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "does": {
+          "type": "string"
+         },
+         "duration": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "level_notes": {
+          "type": "object",
+          "properties": {
+           "1": {
+            "type": "string"
+           },
+           "2": {
+            "type": "string"
+           },
+           "3": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "1",
+           "2"
+          ]
+         },
+         "levels": {
+          "type": "integer"
+         },
+         "limits": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "magic": {
+          "type": "object",
+          "properties": {
+           "needs": {
+            "type": "object",
+            "properties": {
+             "rite": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "rite"
+            ]
+           },
+           "standing": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "standing"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "needs_items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "owner_faction": {
+          "type": [
+           "null",
+           "string"
+          ]
+         },
+         "pay_each_use": {
+          "type": "boolean"
+         },
+         "source": {
+          "type": "string"
+         },
+         "status": {
+          "type": "string"
+         },
+         "transmission": {
+          "type": "object",
+          "properties": {
+           "by": {
+            "type": "string"
+           },
+           "deviation": {
+            "type": "string"
+           },
+           "family": {
+            "type": "string"
+           },
+           "manuals": {
+            "type": "object",
+            "properties": {
+             "1": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "2": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "3": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             }
+            },
+            "required": [
+             "1",
+             "2",
+             "3"
+            ]
+           },
+           "restricted": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "by"
+          ]
+         },
+         "uses": {
+          "type": "object",
+          "properties": {
+           "per_days": {
+            "type": "integer"
+           },
+           "times": {
+            "type": "integer"
+           }
+          },
+          "required": [
+           "per_days",
+           "times"
+          ]
+         },
+         "weakness": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "weapon": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "acquired_by",
+         "cost",
+         "counters",
+         "duration",
+         "id",
+         "kind",
+         "limits",
+         "name",
+         "owner_faction",
+         "source",
+         "transmission",
+         "weakness"
+        ]
+       }
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "ranking",
+      "skills",
+      "sources"
+     ]
+    },
+    "prehistory": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "involves": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "secret": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "when": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "involves",
+       "text",
+       "when"
+      ]
+     }
+    },
+    "regions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "climate": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "climate",
+       "id",
+       "name"
+      ]
+     }
+    },
+    "routes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "days": {
+        "type": "integer"
+       },
+       "from": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "days",
+       "from",
+       "to"
+      ]
+     }
+    },
+    "scene_patterns": {
+     "type": "array"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "from_scene": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "text"
+      ]
+     }
+    },
+    "society": {
+     "type": "object",
+     "properties": {
+      "belief": {
+       "type": "string"
+      },
+      "etiquette": {
+       "type": "string"
+      },
+      "law": {
+       "type": "string"
+      },
+      "money": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "titles": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "belief",
+      "etiquette",
+      "law",
+      "money",
+      "titles"
+     ]
+    },
+    "themes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "in_power": {
+        "type": "string"
+       },
+       "in_relations": {
+        "type": "string"
+       },
+       "question": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "in_power",
+       "in_relations",
+       "question"
+      ]
+     }
+    }
+   }
+  },
+  "character": {
+   "type": "object",
+   "properties": {
+    "age_at_start": {
+     "type": "integer"
+    },
+    "arc": {
+     "type": "object",
+     "properties": {
+      "end": {
+       "type": "string"
+      },
+      "start": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "end",
+      "start"
+     ]
+    },
+    "can_be_pov": {
+     "type": "boolean"
+    },
+    "faction": {
+     "type": [
+      "null",
+      "string"
+     ]
+    },
+    "gender": {
+     "type": "string"
+    },
+    "house": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "identity_secret": {
+     "type": "string"
+    },
+    "initial": {
+     "type": "object",
+     "properties": {
+      "known_as": {
+       "type": "string"
+      },
+      "knows": {
+       "type": "object",
+       "properties": {
+        "s_ashild": {
+         "type": "string"
+        },
+        "s_giaphep": {
+         "type": "string"
+        },
+        "s_ha": {
+         "type": "string"
+        },
+        "s_identity": {
+         "type": "string"
+        },
+        "s_innocent": {
+         "type": "string"
+        },
+        "s_intent": {
+         "type": "string"
+        },
+        "s_killer": {
+         "type": "string"
+        },
+        "s_murder": {
+         "type": "string"
+        },
+        "s_pact": {
+         "type": "string"
+        },
+        "s_price": {
+         "type": "string"
+        },
+        "s_thuocdoc": {
+         "type": "string"
+        },
+        "s_wynna": {
+         "type": "string"
+        }
+       }
+      },
+      "meters": {
+       "type": "object",
+       "properties": {
+        "m_tuoitho": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "m_tuoitho"
+       ]
+      },
+      "oaths": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind",
+         "text",
+         "to"
+        ]
+       }
+      },
+      "place": {
+       "type": "string"
+      },
+      "relations": {
+       "type": "object",
+       "properties": {
+        "c_aldwen": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "hiding": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_ashild": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_corvin": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_elfled": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_ermyn": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_fell": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_gerwin": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_gunnild": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_hamond": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "hiding": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "hiding",
+          "type"
+         ]
+        },
+        "c_han": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_haverel": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_hild": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_hulmar": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_lam": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_mac": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_odo": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_osbert": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_tamsel": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_thurstan": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_van": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        },
+        "c_varric": {
+         "type": "object",
+         "properties": {
+          "feeling": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feeling",
+          "type"
+         ]
+        }
+       }
+      },
+      "skills": {
+       "type": "object",
+       "properties": {
+        "k_bow": {
+         "type": "integer"
+        },
+        "k_cup": {
+         "type": "integer"
+        },
+        "k_doankieu": {
+         "type": "integer"
+        },
+        "k_fen": {
+         "type": "integer"
+        },
+        "k_giuhoi": {
+         "type": "integer"
+        },
+        "k_kiem": {
+         "type": "integer"
+        },
+        "k_kiemkhien": {
+         "type": "integer"
+        },
+        "k_pact": {
+         "type": "integer"
+        },
+        "k_riu": {
+         "type": "integer"
+        },
+        "k_sword": {
+         "type": "integer"
+        },
+        "k_thinhtuyet": {
+         "type": "integer"
+        },
+        "k_weaving": {
+         "type": "integer"
+        },
+        "k_yenhoi": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "required": [
+      "place"
+     ]
+    },
+    "look": {
+     "type": "object",
+     "properties": {
+      "build": {
+       "type": "string"
+      },
+      "dress": {
+       "type": "string"
+      },
+      "face": {
+       "type": "string"
+      },
+      "habit": {
+       "type": "string"
+      },
+      "marks": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "build",
+      "dress",
+      "face",
+      "habit",
+      "marks"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "pronoun": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "speaks": {
+     "type": "boolean"
+    },
+    "standing": {
+     "type": "object",
+     "properties": {
+      "reputation": {
+       "type": "string"
+      },
+      "truth": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "reputation",
+      "truth"
+     ]
+    },
+    "status": {
+     "type": "string"
+    },
+    "title": {
+     "type": [
+      "null",
+      "string"
+     ]
+    },
+    "voice": {
+     "type": "object",
+     "properties": {
+      "address": {
+       "type": "object",
+       "properties": {
+        "c_aldwen": {
+         "type": "string"
+        },
+        "c_ashild": {
+         "type": "string"
+        },
+        "c_corvin": {
+         "type": "string"
+        },
+        "c_elfled": {
+         "type": "string"
+        },
+        "c_ermyn": {
+         "type": "string"
+        },
+        "c_fell": {
+         "type": "string"
+        },
+        "c_gaut": {
+         "type": "string"
+        },
+        "c_gerwin": {
+         "type": "string"
+        },
+        "c_gunnild": {
+         "type": "string"
+        },
+        "c_hamond": {
+         "type": "string"
+        },
+        "c_han": {
+         "type": "string"
+        },
+        "c_haverel": {
+         "type": "string"
+        },
+        "c_hild": {
+         "type": "string"
+        },
+        "c_hulmar": {
+         "type": "string"
+        },
+        "c_lam": {
+         "type": "string"
+        },
+        "c_mac": {
+         "type": "string"
+        },
+        "c_merrow": {
+         "type": "string"
+        },
+        "c_odo": {
+         "type": "string"
+        },
+        "c_osbert": {
+         "type": "string"
+        },
+        "c_tamsel": {
+         "type": "string"
+        },
+        "c_thurstan": {
+         "type": "string"
+        },
+        "c_van": {
+         "type": "string"
+        },
+        "c_varric": {
+         "type": "string"
+        },
+        "c_wystan": {
+         "type": "string"
+        },
+        "c_yen": {
+         "type": "string"
+        }
+       }
+      },
+      "catchphrase": {
+       "type": [
+        "null",
+        "string"
+       ]
+      },
+      "register": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "address",
+      "catchphrase",
+      "register"
+     ]
+    },
+    "want": {
+     "type": "string"
+    },
+    "wound": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "age_at_start",
+    "can_be_pov",
+    "faction",
+    "gender",
+    "id",
+    "initial",
+    "look",
+    "name",
+    "pronoun",
+    "role",
+    "voice",
+    "want",
+    "wound"
+   ]
+  },
+  "journey": {
+   "type": "object",
+   "properties": {
+    "complete": {
+     "type": "boolean"
+    },
+    "end": {
+     "type": "string"
+    },
+    "start": {
+     "type": "string"
+    },
+    "start_day": {
+     "type": "integer"
+    },
+    "status": {
+     "type": "string"
+    },
+    "theme": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "complete",
+    "end",
+    "start",
+    "start_day",
+    "theme"
+   ]
+  },
+  "chapters": {
+   "type": "object",
+   "properties": {
+    "chapters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ends_on": {
+        "type": "string"
+       },
+       "n": {
+        "type": "integer"
+       },
+       "scenes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "split_reason": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "ends_on",
+       "n",
+       "scenes",
+       "title"
+      ]
+     }
+    }
+   },
+   "required": [
+    "chapters"
+   ]
+  },
+  "threads": {
+   "type": "object",
+   "properties": {
+    "threads": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "question": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "question"
+      ]
+     }
+    }
+   },
+   "required": [
+    "threads"
+   ]
+  },
+  "stage": {
+   "type": "object",
+   "properties": {
+    "gained": {
+     "type": "string"
+    },
+    "lost": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "place": {
+     "type": "string"
+    },
+    "realised": {
+     "type": "string"
+    },
+    "scenes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "acts_on_secrets": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "secret": {
+           "type": "string"
+          },
+          "who": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "secret",
+          "who"
+         ]
+        }
+       },
+       "days_before": {
+        "type": "integer"
+       },
+       "events": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "changes": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/change"
+           }
+          },
+          "id": {
+           "type": "string"
+          },
+          "key": {
+           "type": "boolean"
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "changes",
+          "id",
+          "text"
+         ]
+        }
+       },
+       "extras": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "faction": {
+           "type": "string"
+          },
+          "fate": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "holds_back": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "count",
+          "fate",
+          "label"
+         ]
+        }
+       },
+       "fight": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "light": {
+        "$ref": "#/$defs/scene_light"
+       },
+       "mood": {
+        "type": "object",
+        "properties": {
+         "c_aldwen": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_ashild": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_corvin": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_elfled": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_ermyn": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_gaut": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_gerwin": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_gunnild": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_hamond": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_han": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_haverel": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_hild": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_hulmar": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_lam": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_mac": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_merrow": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_odo": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_osbert": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_tamsel": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_thurstan": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_van": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_varric": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_wystan": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         },
+         "c_yen": {
+          "type": "object",
+          "properties": {
+           "in": {
+            "type": "string"
+           },
+           "out": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "in",
+           "out"
+          ]
+         }
+        }
+       },
+       "place": {
+        "type": "string"
+       },
+       "pov": {
+        "type": "string"
+       },
+       "present": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "recalls": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "rites": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "rite": {
+           "type": "string"
+          },
+          "who": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "rite",
+          "who"
+         ]
+        }
+       },
+       "script": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/script_line"
+        }
+       },
+       "secrets_in_play": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "spot": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "summary": {
+        "type": "string"
+       },
+       "theme_note": {
+        "type": "string"
+       },
+       "thread": {
+        "type": "string"
+       },
+       "thread_resolves": {
+        "type": "boolean"
+       },
+       "time": {
+        "$ref": "#/$defs/scene_time"
+       },
+       "uses_items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "item": {
+           "type": "string"
+          },
+          "who": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "item",
+          "who"
+         ]
+        }
+       },
+       "uses_skills": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "decisive": {
+           "type": "boolean"
+          },
+          "skill": {
+           "type": "string"
+          },
+          "who": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "skill",
+          "who"
+         ]
+        }
+       },
+       "value": {
+        "type": "object",
+        "properties": {
+         "in": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "out": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "in",
+         "name",
+         "out"
+        ]
+       },
+       "holds_back": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "events",
+       "id",
+       "mood",
+       "place",
+       "pov",
+       "present",
+       "spot",
+       "summary",
+       "theme_note",
+       "thread",
+       "value"
+      ]
+     }
+    },
+    "stakes": {
+     "type": "string"
+    },
+    "stakes_level": {
+     "type": "integer"
+    },
+    "status": {
+     "type": "string"
+    },
+    "trial": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "gained",
+    "lost",
+    "n",
+    "place",
+    "realised",
+    "scenes",
+    "stakes",
+    "stakes_level",
+    "trial"
+   ]
+  },
+  "change": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "from",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "relation"
+      },
+      "from": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "set": {
+       "type": "object"
+      },
+      "add_debt": {
+       "type": "string"
+      },
+      "settle_debt": {
+       "type": "string"
+      },
+      "add_grudge": {
+       "type": "object",
+       "required": [
+        "text",
+        "for"
+       ],
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "for": {
+         "type": "string"
+        }
+       }
+      },
+      "settle_grudge": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "secret",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "knowledge"
+      },
+      "who": {
+       "type": "string"
+      },
+      "secret": {
+       "type": "string"
+      },
+      "to": {
+       "enum": [
+        "knows",
+        "suspects",
+        "unaware"
+       ]
+      },
+      "how": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "secret",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "reveal"
+      },
+      "secret": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "id"
+     ],
+     "properties": {
+      "type": {
+       "const": "false_belief"
+      },
+      "who": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "about": {
+       "type": "string"
+      },
+      "holds": {
+       "type": "string"
+      },
+      "how": {
+       "type": "string"
+      },
+      "drop": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "skill"
+     ],
+     "properties": {
+      "type": {
+       "const": "power"
+      },
+      "who": {
+       "type": "string"
+      },
+      "skill": {
+       "type": "string"
+      },
+      "level": {}
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who"
+     ],
+     "properties": {
+      "type": {
+       "const": "injury"
+      },
+      "who": {
+       "type": "string"
+      },
+      "add": {
+       "type": "string"
+      },
+      "heal": {
+       "type": "string"
+      },
+      "by": {
+       "type": "string"
+      },
+      "release": {
+       "type": "string"
+      },
+      "met": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "item",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "item"
+      },
+      "item": {
+       "type": "string"
+      },
+      "to": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "taken": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "item",
+      "how"
+     ],
+     "properties": {
+      "type": {
+       "const": "item_lost"
+      },
+      "item": {
+       "type": "string"
+      },
+      "how": {
+       "enum": [
+        "destroyed",
+        "lost",
+        "given_up"
+       ]
+      },
+      "where": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "a",
+      "b",
+      "relation"
+     ],
+     "properties": {
+      "type": {
+       "const": "faction"
+      },
+      "a": {
+       "type": "string"
+      },
+      "b": {
+       "type": "string"
+      },
+      "relation": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "id",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "plant"
+      },
+      "id": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "id",
+      "status"
+     ],
+     "properties": {
+      "type": {
+       "const": "development"
+      },
+      "id": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "faction",
+      "goal",
+      "advance"
+     ],
+     "properties": {
+      "type": {
+       "const": "clock"
+      },
+      "faction": {
+       "type": "string"
+      },
+      "goal": {
+       "type": "string"
+      },
+      "advance": {
+       "type": "integer"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "reputation"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {}
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "plant"
+     ],
+     "properties": {
+      "type": {
+       "const": "payoff"
+      },
+      "plant": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "id",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "memory"
+      },
+      "who": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "days"
+     ],
+     "properties": {
+      "type": {
+       "const": "time"
+      },
+      "days": {
+       "type": "integer"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "status"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "key",
+      "value"
+     ],
+     "properties": {
+      "type": {
+       "const": "look"
+      },
+      "who": {
+       "type": "string"
+      },
+      "key": {
+       "type": "string"
+      },
+      "value": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "belief"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "id",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "question"
+      },
+      "id": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "question"
+     ],
+     "properties": {
+      "type": {
+       "const": "answer"
+      },
+      "question": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "oath"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "act": {
+       "enum": [
+        "swear",
+        "release",
+        "break"
+       ]
+      },
+      "kind": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "service": {
+       "type": "string"
+      },
+      "fief": {
+       "type": "string"
+      },
+      "token": {
+       "type": "string"
+      },
+      "deadline": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "string"
+        },
+        "day": {
+         "type": "integer"
+        },
+        "days": {
+         "type": "integer"
+        },
+        "time": {
+         "$ref": "#/$defs/scene_time"
+        }
+       }
+      },
+      "unless": {
+       "type": "object",
+       "required": [
+        "skill"
+       ],
+       "properties": {
+        "skill": {
+         "type": "string"
+        },
+        "who": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "place",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "hold"
+      },
+      "place": {
+       "type": "string"
+      },
+      "to": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "skill"
+     ],
+     "properties": {
+      "type": {
+       "const": "cost_paid"
+      },
+      "who": {
+       "type": "string"
+      },
+      "skill": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "known_as"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "skill",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "rumour"
+      },
+      "skill": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "to"
+     ],
+     "properties": {
+      "type": {
+       "const": "title"
+      },
+      "who": {
+       "type": "string"
+      },
+      "to": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   ],
+   "discriminator": "type"
+  },
+  "scene_time": {
+   "enum": [
+    "dawn",
+    "morning",
+    "noon",
+    "afternoon",
+    "dusk",
+    "evening",
+    "night",
+    "midnight",
+    "small_hours"
+   ]
+  },
+  "scene_light": {
+   "type": "object",
+   "required": [
+    "sources"
+   ],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "what"
+      ],
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "held_by": {
+        "type": "string"
+       },
+       "placed_at": {
+        "type": "string"
+       },
+       "lit": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "sky": {
+     "enum": [
+      "clear",
+      "overcast",
+      "fog",
+      "rain",
+      "snow",
+      "storm",
+      "indoors"
+     ]
+    },
+    "moon": {
+     "enum": [
+      "none",
+      "new",
+      "crescent",
+      "half",
+      "full",
+      "hidden"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "spot_layout": {
+   "type": "object",
+   "required": [
+    "landmarks"
+   ],
+   "properties": {
+    "landmarks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "what",
+       "where"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       },
+       "where": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "axis": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "script_line": {
+   "type": "object",
+   "required": [
+    "beat",
+    "kind"
+   ],
+   "properties": {
+    "beat": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "action",
+      "dialogue",
+      "voice_over",
+      "transition"
+     ]
+    },
+    "speaker": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "category": {
+   "enum": [
+    "FANTASY"
+   ]
+  },
+  "reference": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "silhouette": {
+     "type": "string"
+    },
+    "palette": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "materials": {
+     "type": "string"
+    },
+    "fixed_details": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "never": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "visual_style": {
+   "type": "object",
+   "required": [
+    "palette",
+    "tone"
+   ],
+   "properties": {
+    "palette": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tone": {
+     "type": "string"
+    },
+    "materials": {
+     "type": "string"
+    },
+    "lens_feel": {
+     "type": "string"
+    },
+    "references": {
+     "type": "string"
+    },
+    "avoid": {
+     "type": "string"
+    }
+   }
+  },
+  "shot": {
+   "type": "object",
+   "required": [
+    "id",
+    "scene",
+    "beats",
+    "entities",
+    "size",
+    "angle",
+    "movement",
+    "duration_s",
+    "action"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "scene": {
+     "type": "string"
+    },
+    "beats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "split_reason": {
+     "type": "string"
+    },
+    "entities": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "size": {
+     "enum": [
+      "extreme_wide",
+      "wide",
+      "full",
+      "medium_wide",
+      "medium",
+      "medium_close",
+      "close",
+      "extreme_close",
+      "insert"
+     ]
+    },
+    "angle": {
+     "enum": [
+      "eye",
+      "high",
+      "low",
+      "overhead",
+      "dutch",
+      "pov",
+      "over_shoulder"
+     ]
+    },
+    "movement": {
+     "enum": [
+      "static",
+      "pan",
+      "tilt",
+      "dolly",
+      "track",
+      "crane",
+      "handheld",
+      "zoom"
+     ]
+    },
+    "duration_s": {
+     "type": "number"
+    },
+    "action": {
+     "type": "string"
+    },
+    "dialogue": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "speaker",
+       "text"
+      ],
+      "properties": {
+       "speaker": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "continuity_from_prev": {
+     "type": "string"
+    }
+   }
+  },
+  "keyframe": {
+   "type": "object",
+   "required": [
+    "id",
+    "shot",
+    "composition",
+    "light",
+    "state"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "shot": {
+     "type": "string"
+    },
+    "composition": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "entity",
+       "region",
+       "depth"
+      ],
+      "properties": {
+       "entity": {
+        "type": "string"
+       },
+       "region": {
+        "enum": [
+         "left",
+         "centre",
+         "right",
+         "top",
+         "bottom",
+         "top_left",
+         "top_right",
+         "bottom_left",
+         "bottom_right",
+         "full"
+        ]
+       },
+       "depth": {
+        "enum": [
+         "foreground",
+         "midground",
+         "background"
+        ]
+       },
+       "share": {
+        "type": "number"
+       },
+       "facing": {
+        "type": "string"
+       },
+       "doing": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "light": {
+     "type": "string"
+    },
+    "colour": {
+     "type": "string"
+    },
+    "mood": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "state": {
+     "type": "object"
+    }
+   }
+  },
+  "storyboard": {
+   "type": "object",
+   "required": [
+    "chapter",
+    "panels"
+   ],
+   "properties": {
+    "chapter": {
+     "type": "integer"
+    },
+    "panels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "n",
+       "shot",
+       "keyframe"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "shot": {
+        "type": "string"
+       },
+       "keyframe": {
+        "type": "string"
+       },
+       "dialogue": {
+        "type": "string"
+       },
+       "camera": {
+        "type": "string"
+       },
+       "duration_s": {
+        "type": "number"
+       },
+       "transition": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "proposal": {
+   "type": "object",
+   "required": [
+    "project_id",
+    "task_id",
+    "role",
+    "artifact_type",
+    "schema_version",
+    "content"
+   ],
+   "properties": {
+    "project_id": {
+     "type": "string"
+    },
+    "task_id": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "story_architect",
+      "writer",
+      "visual_designer",
+      "creative_director"
+     ]
+    },
+    "artifact_type": {
+     "type": "string"
+    },
+    "schema_version": {
+     "type": "string"
+    },
+    "base_version": {
+     "type": "integer"
+    },
+    "content": {
+     "type": "object",
+     "required": [
+      "ops"
+     ],
+     "properties": {
+      "ops": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/op"
+       }
+      }
+     }
+    },
+    "rationale": {
+     "type": "string"
+    },
+    "warnings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "revision": {
+     "type": "integer"
+    }
+   }
+  },
+  "op": {
+   "type": "object",
+   "required": [
+    "op",
+    "file"
+   ],
+   "properties": {
+    "op": {
+     "enum": [
+      "set",
+      "append",
+      "remove",
+      "create"
+     ]
+    },
+    "file": {
+     "type": "string"
+    },
+    "path": {
+     "type": "array",
+     "items": {
+      "type": [
+       "string",
+       "integer"
+      ]
+     }
+    },
+    "value": {}
+   }
+  },
+  "visual_style_file": {
+   "type": "object",
+   "required": [
+    "style"
+   ],
+   "properties": {
+    "style": {
+     "$ref": "#/$defs/visual_style"
+    }
+   }
+  },
+  "shots_file": {
+   "type": "object",
+   "required": [
+    "shots"
+   ],
+   "properties": {
+    "shots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/shot"
+     }
+    }
+   }
+  },
+  "keyframes_file": {
+   "type": "object",
+   "required": [
+    "keyframes"
+   ],
+   "properties": {
+    "keyframes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/keyframe"
+     }
+    }
+   }
+  },
+  "review": {
+   "type": "object",
+   "required": [
+    "task_id",
+    "decision"
+   ],
+   "properties": {
+    "task_id": {
+     "type": "string"
+    },
+    "decision": {
+     "enum": [
+      "approve",
+      "revise",
+      "reject"
+     ]
+    },
+    "requests": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "target_role",
+       "artifact_id",
+       "issue",
+       "required_change"
+      ],
+      "properties": {
+       "target_role": {
+        "type": "string"
+       },
+       "artifact_id": {
+        "type": "string"
+       },
+       "issue": {
+        "type": "string"
+       },
+       "required_change": {
+        "type": "string"
+       },
+       "constraints": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "checks": {
+     "type": "object"
+    }
+   }
+  },
+  "scene_design": {
+   "type": "object",
+   "required": [
+    "scene",
+    "set",
+    "costume",
+    "ambience"
+   ],
+   "properties": {
+    "scene": {
+     "type": "string"
+    },
+    "set": {
+     "type": "string"
+    },
+    "props": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "weather": {
+     "type": "string"
+    },
+    "ambience": {
+     "type": "string"
+    },
+    "music": {
+     "type": "string"
+    },
+    "costume": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "grade": {
+     "type": "string"
+    }
+   }
+  },
+  "performance": {
+   "type": "object",
+   "required": [
+    "who",
+    "emotion_from",
+    "emotion_to",
+    "face",
+    "body"
+   ],
+   "properties": {
+    "who": {
+     "type": "string"
+    },
+    "emotion_from": {
+     "type": "string"
+    },
+    "emotion_to": {
+     "type": "string"
+    },
+    "face": {
+     "type": "string"
+    },
+    "body": {
+     "type": "string"
+    },
+    "eyeline": {
+     "type": "string"
+    },
+    "tone": {
+     "type": "string"
+    }
+   }
+  },
+  "shot_cine": {
+   "type": "object",
+   "required": [
+    "shot",
+    "lens",
+    "transition_in",
+    "sound",
+    "performance"
+   ],
+   "properties": {
+    "shot": {
+     "type": "string"
+    },
+    "lens": {
+     "type": "object",
+     "required": [
+      "feel",
+      "dof"
+     ],
+     "properties": {
+      "feel": {
+       "enum": [
+        "wide",
+        "normal",
+        "long",
+        "macro"
+       ]
+      },
+      "dof": {
+       "enum": [
+        "deep",
+        "medium",
+        "shallow"
+       ]
+      },
+      "focus": {
+       "type": "string"
+      }
+     }
+    },
+    "transition_in": {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "cut",
+        "match_cut",
+        "dissolve",
+        "fade_in",
+        "j_cut",
+        "l_cut",
+        "smash_cut"
+       ]
+      },
+      "why": {
+       "type": "string"
+      }
+     }
+    },
+    "sound": {
+     "type": "object",
+     "properties": {
+      "sfx": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "music": {
+       "type": "string"
+      },
+      "silence": {
+       "type": "boolean"
+      }
+     }
+    },
+    "performance": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/performance"
+     }
+    }
+   }
+  },
+  "keyframe_cine": {
+   "type": "object",
+   "required": [
+    "keyframe",
+    "expressions"
+   ],
+   "properties": {
+    "keyframe": {
+     "type": "string"
+    },
+    "expressions": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "cine_file": {
+   "type": "object",
+   "required": [
+    "scenes",
+    "shots",
+    "keyframes"
+   ],
+   "properties": {
+    "scenes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/scene_design"
+     }
+    },
+    "shots": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/shot_cine"
+     }
+    },
+    "keyframes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/keyframe_cine"
+     }
+    }
+   }
+  },
+  "rule_check": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "skill_users",
+      "skill_limit",
+      "use_brings",
+      "no_revival",
+      "no_skill_with",
+      "forbid_change"
+     ]
+    },
+    "skill": {
+     "type": "string"
+    },
+    "who": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "faction": {
+     "type": "string"
+    },
+    "house": {
+     "type": "string"
+    },
+    "gender": {
+     "type": "string"
+    },
+    "max_age": {
+     "type": "number"
+    },
+    "max_users": {
+     "type": "integer"
+    },
+    "times": {
+     "type": "integer"
+    },
+    "per_days": {
+     "type": "number"
+    },
+    "per": {
+     "enum": [
+      "world",
+      "user"
+     ]
+    },
+    "change": {
+     "type": "string"
+    },
+    "on": {
+     "enum": [
+      "user",
+      "any"
+     ]
+    },
+    "field": {
+     "type": "string"
+    },
+    "match": {
+     "type": "object"
+    }
+   }
+  }
+ }
+}

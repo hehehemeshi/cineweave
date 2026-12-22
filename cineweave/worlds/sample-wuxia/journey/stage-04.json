@@ -1,0 +1,362 @@
+{
+  "n": 4,
+  "place": "p_thietkieu",
+  "trial": "Một mình vào bảo tìm sự thật, bị bắt giam",
+  "gained": "sự thật về hung thủ; quyển hạ và tầng hai tâm pháp",
+  "lost": "sư huynh trong lòng mình",
+  "realised": "Trong nhà kẻ thù cũng có người muốn mình sống",
+  "stakes": "Chết trong ngục, tâm pháp mất hẳn",
+  "stakes_level": 4,
+  "scenes": [
+    {
+      "id": "s4-1",
+      "place": "p_thietkieu",
+      "spot": "sp_san",
+      "days_before": 3,
+      "present": [
+        "c_han",
+        "c_van"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "mood": {
+        "c_han": {
+          "in": "quyết liệt",
+          "out": "hận và đau"
+        },
+        "c_van": {
+          "in": "điềm tĩnh",
+          "out": "hài lòng"
+        }
+      },
+      "extras": [
+        {
+          "label": "lính gác bảo",
+          "count": 4,
+          "faction": "f_thietkieu",
+          "fate": "áp giải Đàm Thu Hàn xuống ngục"
+        }
+      ],
+      "summary": "Đàm Thu Hàn lẻn vào Thiết Kiều Bảo, bị Khuất Mộ Vân bắt và tự miệng nhận đã giết Mạc Cô Chu.",
+      "theme_note": "Thù đã có mặt người, và đó là cha của người mình nợ hai lần",
+      "acts_on_secrets": [
+        {
+          "who": "c_han",
+          "secret": "s_killer"
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_van",
+          "skill": "k_doankieu"
+        }
+      ],
+      "recalls": [
+        "m_duongdao"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Khuất Mộ Vân chỉ ra một đao. Đàm Thu Hàn trúng vai phải và nhận ra đúng đường đao ấy. Sau đường đao, sườn phải lão hở ra trong một nhịp thở.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_han",
+              "add": "vai phải trúng đao"
+            },
+            {
+              "type": "payoff",
+              "plant": "p_vetchem"
+            },
+            {
+              "type": "plant",
+              "id": "p_hosuon",
+              "text": "sau mỗi đường đao chéo, sườn phải Khuất Mộ Vân hở một nhịp"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Khuất Mộ Vân nói thẳng mình đã giết Mạc Cô Chu, tước kiếm rồi sai người giam Đàm Thu Hàn lại.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_kiem_han",
+              "to": "c_van"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_han",
+              "secret": "s_killer",
+              "to": "knows",
+              "how": "told",
+              "from": "c_van"
+            },
+            {
+              "type": "answer",
+              "question": "q_killer"
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_van",
+              "set": {
+                "type": "kẻ thù",
+                "feeling": "hận"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "set": {
+                "feeling": "đau, không biết còn tin được không"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_van",
+              "add_grudge": {
+                "text": "giết sư phụ",
+                "for": "school"
+              }
+            },
+            {
+              "type": "false_belief",
+              "who": "c_van",
+              "id": "fb_lam",
+              "holds": "Lâm nhi giận cha, nhưng sẽ không bao giờ rút đao chống lại họ Khuất",
+              "how": "inferred"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "tự do",
+        "in": "+",
+        "out": "-"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "s4-2",
+      "place": "p_thietkieu",
+      "spot": "sp_nguc",
+      "days_before": 2,
+      "present": [
+        "c_han",
+        "c_yen"
+      ],
+      "pov": "c_yen",
+      "thread": "th_yen",
+      "mood": {
+        "c_yen": {
+          "in": "sợ",
+          "out": "quyết làm tới cùng"
+        },
+        "c_han": {
+          "in": "tuyệt vọng",
+          "out": "có lại hy vọng"
+        }
+      },
+      "extras": [
+        {
+          "label": "lính canh ngục",
+          "count": 1,
+          "faction": "f_thietkieu",
+          "fate": "ngủ gật mỗi đêm sau canh ba"
+        }
+      ],
+      "summary": "Suốt một tháng, Thạch Tiểu Yên lén đưa từng trang quyển hạ vào ngục mà không lộ mặt.",
+      "theme_note": "Ơn đến từ nhà kẻ thù, và người nhận không biết mình đang nợ ai",
+      "secrets_in_play": [
+        "s_ha",
+        "s_helper"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Thạch Tiểu Yên lấy quyển hạ khỏi thư phòng của Khuất Mộ Vân.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_ha",
+              "to": "c_yen"
+            },
+            {
+              "type": "reveal",
+              "secret": "s_ha",
+              "to": "knows"
+            },
+            {
+              "type": "clock",
+              "faction": "f_thietkieu",
+              "goal": "g_tamphap",
+              "advance": -1
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Mỗi đêm một trang được luồn qua khe cửa ngục. Đàm Thu Hàn luyện theo và qua được tầng hai.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_ha",
+              "to": "c_han"
+            },
+            {
+              "type": "time",
+              "days": 30
+            },
+            {
+              "type": "power",
+              "who": "c_han",
+              "skill": "k_thinhtuyet",
+              "level": 2
+            },
+            {
+              "type": "question",
+              "id": "q_helper",
+              "text": "Ai đang giúp Đàm Thu Hàn trong ngục?"
+            },
+            {
+              "type": "injury",
+              "who": "c_han",
+              "heal": "vai phải trúng đao"
+            },
+            {
+              "type": "look",
+              "who": "c_han",
+              "key": "marks",
+              "value": "sẹo đao chéo trên vai phải"
+            },
+            {
+              "type": "belief",
+              "who": "c_yen",
+              "to": "Có những việc phải làm dù cha cấm"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_yen",
+              "secret": "s_helper",
+              "to": "knows",
+              "how": "saw"
+            },
+            {
+              "type": "false_belief",
+              "who": "c_han",
+              "id": "fb_helper",
+              "about": "s_helper",
+              "holds": "người luồn sách vào là một đệ tử Thính Tuyết sư phụ cài sẵn trong bảo",
+              "how": "inferred"
+            },
+            {
+              "type": "development",
+              "id": "p_hosuon",
+              "status": "advanced"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "hy vọng",
+        "in": "-",
+        "out": "+"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "s4-3",
+      "place": "p_thietkieu",
+      "spot": "sp_nguc",
+      "days_before": 1,
+      "present": [
+        "c_han",
+        "c_yen"
+      ],
+      "pov": "c_han",
+      "thread": "th_yen",
+      "mood": {
+        "c_han": {
+          "in": "căng như dây cung",
+          "out": "tự do mà mắc nợ"
+        },
+        "c_yen": {
+          "in": "sợ bị phát hiện",
+          "out": "nhẹ nhõm, tiếc"
+        }
+      },
+      "summary": "Một đêm cửa ngục mở sẵn; Đàm Thu Hàn thoát ra qua cầu xích mà không biết ai đã thả mình.",
+      "theme_note": "Món nợ lớn nhất là món nợ chưa biết tên chủ",
+      "uses_skills": [
+        {
+          "who": "c_han",
+          "skill": "k_thinhtuyet"
+        }
+      ],
+      "secrets_in_play": [
+        "s_release",
+        "s_helper"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Thạch Tiểu Yên mở khoá rồi nấp vào bóng tối nhìn theo.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_yen",
+              "secret": "s_release",
+              "to": "knows",
+              "how": "saw"
+            },
+            {
+              "type": "relation",
+              "from": "c_yen",
+              "to": "c_han",
+              "set": {
+                "hiding": "là người mở cửa ngục và đưa quyển hạ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Đàm Thu Hàn thấy ổ khoá còn ấm hơi tay người. Hắn dùng nội lực tầng hai vượt cầu xích trong gió.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "p_okhoa",
+              "text": "ổ khoá cửa ngục còn ấm hơi tay người"
+            },
+            {
+              "type": "memory",
+              "who": "c_han",
+              "id": "m_cuangu",
+              "text": "cửa ngục mở sẵn, ổ khoá còn ấm"
+            },
+            {
+              "type": "belief",
+              "who": "c_han",
+              "to": "Trong nhà kẻ thù cũng có người muốn mình sống"
+            },
+            {
+              "type": "reveal",
+              "secret": "s_release",
+              "to": "suspects"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "tự do",
+        "in": "-",
+        "out": "+"
+      },
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

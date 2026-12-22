@@ -1,0 +1,73 @@
+{
+  "id": "c_gerwin",
+  "name": "Gerwin",
+  "age_at_start": 25,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_well",
+  "title": "knight",
+  "role": "a knight without a lord, warden of the Elder Well and Ermyn's plighted man; once a foundling squire of Greyhallow",
+  "want": "to keep Ermyn and the well safe, and never to bend his knee to Greyhallow again",
+  "wound": "a foundling raised at Greyhallow to be used, who broke with the house that made him",
+  "voice": {
+    "register": "courteous and earnest, slow to speak ill of anyone; thou to Ermyn, plain and cold to Ragnald",
+    "catchphrase": "On my faith",
+    "address": {
+      "c_ermyn": "Ermyn",
+      "c_ragnald": "Ragnald, without a title",
+      "c_odric": "Master Odric",
+      "c_fell": "Fell",
+      "c_wulfric": "lad"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_elderwell",
+    "skills": {
+      "k_sword": 1
+    },
+    "knows": {
+      "s_wynna": "knows"
+    },
+    "oaths": [
+      {
+        "kind": "vow",
+        "to": "c_ermyn",
+        "text": "to keep the Elder Well and its keeper as warden, all his days"
+      }
+    ],
+    "relations": {
+      "c_ermyn": {
+        "type": "plighted man and warden of her well",
+        "feeling": "love"
+      },
+      "c_fell": {
+        "type": "master and hound",
+        "feeling": "trust"
+      },
+      "c_ragnald": {
+        "type": "squire beside him in boyhood, now lord of the house he left",
+        "feeling": "old rivalry and distrust"
+      },
+      "c_odric": {
+        "type": "the steward who fed him as a foundling boy",
+        "feeling": "old fondness"
+      }
+    }
+  },
+  "look": {
+    "build": "broad-shouldered, of middling height",
+    "face": "yellow hair cut short, a white scar through his left eyebrow",
+    "marks": "",
+    "dress": "an old shirt of mail under a grey surcoat with the black tower cut from the breast, a short blue cloak, a sword in a red-leather scabbard",
+    "habit": "rests his hand on the hound's neck when he is unsure"
+  },
+  "arc": {
+    "start": "Greyhallow is my enemy now, every stone and soul of it",
+    "end": "the child of Greyhallow is no enemy of mine"
+  },
+  "standing": {
+    "reputation": "the knight who forsook Greyhallow for a keeper",
+    "truth": "warden of the Elder Well by his own vow"
+  }
+}

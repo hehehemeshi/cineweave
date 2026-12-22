@@ -1,0 +1,351 @@
+{
+  "n": 2,
+  "place": "p_greyhallow",
+  "trial": "Face the dying lord and learn what he wants of the keeper",
+  "gained": "the truth of her mother's death",
+  "lost": "Gerwin's lord and home; Gerwin's blood",
+  "realised": "Hulmar means her to die in his stead, as her mother did",
+  "stakes": "Ermyn is shut in the bower and made to take a death-sickness",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_ashenleigh",
+      "spot": "sp_hearth",
+      "days_before": 1,
+      "present": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell"
+      ],
+      "pov": "c_gerwin",
+      "thread": "th_wynna",
+      "mood": {
+        "c_gerwin": {
+          "in": "easy in the wood",
+          "out": "uneasy about his errand"
+        },
+        "c_ermyn": {
+          "in": "glad to be abroad",
+          "out": "bitter, then softened"
+        }
+      },
+      "summary": "After a day's walk through Ashenleigh they camp at the charcoal-burners' hearth. Ermyn tells the pedlar story bitterly; Gerwin admits his lord bade him bring the keeper 'willing or no', and that he chose to ask; she feels a small cut on his hand and calls it no death-hurt.",
+      "theme_note": "the knight's first doubt: an order can ask him to take what should be given",
+      "events": [
+        {
+          "id": "e1",
+          "text": "They left Elderwell before cock-crow while Ashild slept, and walk all day by the keepers' path under beech and holly, Fell running ahead; at dusk they reach the charcoal-burners' hearth and Gerwin makes a fire of dead beech-wood.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "By the fire Ermyn tells Gerwin her mother Wynna ran off with a pedlar when she was a babe, and that she has never forgiven her.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ermyn",
+              "set": {
+                "feeling": "tenderness"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Gerwin cuts his hand on a holly snag gathering wood; Ermyn lays her palm on the cut and says it is a small hurt and no death-hurt, and he sees she knows it truly.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Troubled, Gerwin tells her Lord Hulmar bade him bring the keeper willing or no, and that he chose to ask instead, because a gift is not a gift when it is taken.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_gerwin",
+              "set": {
+                "type": "friend",
+                "feeling": "trust, and something warmer"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_hulmar",
+              "set": {
+                "feeling": "loyalty, with a first doubt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "They sleep by the embers with Fell lying between them, and Gerwin keeps the first watch with his sword across his knees.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "trust between the keeper and the knight",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "dusk",
+      "light": {
+        "sources": [
+          {
+            "what": "a small fire of dead beech-wood on the old charcoal floor",
+            "placed_at": "sp_hearth",
+            "lit": true
+          },
+          {
+            "what": "the last grey daylight under the beeches",
+            "lit": true
+          }
+        ],
+        "sky": "overcast",
+        "moon": "hidden",
+        "note": "the day after s1-2; a grey close evening under the trees, the fire the only warm light, the brook loud in the dark"
+      }
+    },
+    {
+      "id": "s2-2",
+      "place": "p_greyhallow",
+      "spot": "sp_bower",
+      "days_before": 1,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_hulmar",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_wynna",
+      "mood": {
+        "c_ermyn": {
+          "in": "steady and wary",
+          "out": "grief and fury"
+        },
+        "c_gerwin": {
+          "in": "hopeful for his lord",
+          "out": "shamed and resolved"
+        },
+        "c_hulmar": {
+          "in": "eager",
+          "out": "wrathful"
+        }
+      },
+      "extras": [
+        {
+          "label": "men-at-arms of Greyhallow",
+          "count": 4,
+          "faction": "f_greyhallow",
+          "fate": "two hurt by Gerwin and the hound; the rest fall back on the stair"
+        }
+      ],
+      "summary": "In the tower bower Ermyn lays her palm on Hulmar and feels a death-sickness. Hulmar says she shall take it all the same, for her mother took his death-wound in this very room; the pedlar story was his lie. Gerwin breaks his fealty, and with Fell cuts a way down the stair, taking a spear in the side; they flee into the dusk.",
+      "theme_note": "the one who demands the gift is shown for what he is",
+      "fight": true,
+      "uses_skills": [
+        {
+          "who": "c_gerwin",
+          "skill": "k_sword"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_gerwin",
+          "item": "i_sword"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Early in the afternoon they come out of Ashenleigh to Greyhallow on its bare hill and in at the gate; they are kept long in the hall while the lord sleeps, till the day is waning, and then Gerwin leads Ermyn up the turning stair to the bower, where Lord Hulmar lies in a bed hung with green: a big man fallen away to the bones, a grey beard and a wasted yellow face, rings on every finger.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_keeper",
+              "advance": 1
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ermyn lays her palm on his breast over an old white scar and feels the sickness under it; she tells him plainly it is a death-sickness, and that if she took it she would die within three days.",
+          "key": true,
+          "changes": [
+            {
+              "type": "payoff",
+              "plant": "pl_touch"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_intent",
+              "to": "suspects",
+              "how": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Hulmar answers that she shall take it all the same, for nineteen years ago in this very room her mother Wynna took his death-wound from a boar's tusk on his word that it was a lesser hurt, and died of it, and the pedlar was a tale he gave out; he bids his men bar the door. Ermyn thinks of her aunt's hands shaking on the spindle, and suspects that Ashild knew.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_wynna",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hulmar"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_gerwin",
+              "secret": "s_wynna",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hulmar"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_ashild",
+              "to": "suspects",
+              "how": "inferred"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_intent",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hulmar"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_gerwin",
+              "secret": "s_intent",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hulmar"
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_hulmar",
+              "set": {
+                "type": "her mother's slayer",
+                "feeling": "loathing"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Gerwin sets himself between Ermyn and the bed and tells Hulmar his fealty is ended by his lord's own treachery; he will not hand over a woman to die.",
+          "key": true,
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_gerwin",
+              "to": "c_hulmar",
+              "kind": "fealty",
+              "act": "break",
+              "text": "to serve Lord Hulmar of Greyhallow as his sworn knight"
+            },
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_hulmar",
+              "set": {
+                "type": "former lord",
+                "feeling": "shame and anger"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_hulmar",
+              "to": "c_gerwin",
+              "set": {
+                "type": "forsworn knight",
+                "feeling": "rage"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_gerwin",
+              "to": "an oath is owed only to one who keeps faith"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Four men-at-arms come up the turning stair; Gerwin draws and holds the narrow stair with Fell at his side, hurts two of them, and cuts a way down past the torch to the hall, but a spear takes him in the left side.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "add": "a spear-thrust in his left side"
+            },
+            {
+              "type": "look",
+              "who": "c_gerwin",
+              "key": "dress",
+              "value": "bloodied mail and a slit grey surcoat; the black tower still on the breast, a short blue cloak, a sword in a red-leather scabbard"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "While the other two are still tangled on the stair, they cross the yard as the light fails; the gate stands open for the evening carts, and the old gate-ward, who taught Gerwin to ride, looks the other way. They run back into Ashenleigh toward Elderwell, Ermyn still holding the Cup under her hood, and behind them Hulmar cries from the window that he will follow in his litter with all his men.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_keeper",
+              "advance": -1
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Ermyn's safety",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "afternoon",
+      "light": {
+        "sources": [
+          {
+            "what": "grey daylight through two narrow windows",
+            "lit": true
+          },
+          {
+            "what": "a brazier of coals by the bed",
+            "placed_at": "sp_bower",
+            "lit": true
+          },
+          {
+            "what": "a torch in an iron ring halfway down the stair",
+            "placed_at": "sp_stair",
+            "lit": true
+          },
+          {
+            "what": "the fading dusk over the yard and the open gate",
+            "placed_at": "sp_gate",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "none",
+        "note": "the day after s2-1; they arrive early in the afternoon but wait in the hall till the day wanes; a dim close chamber, hot with the brazier and smelling of sickness; the fight goes down the dark turning stair lit by one torch; they cross the yard and go out of the open gate at dusk"
+      }
+    }
+  ]
+}

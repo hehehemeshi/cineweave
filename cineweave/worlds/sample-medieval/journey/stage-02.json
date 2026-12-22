@@ -1,0 +1,63 @@
+{
+  "n": 2,
+  "place": "p_hollin",
+  "trial": "Lấy lại Hollin từ tay Varric Holt",
+  "gained": "Hollin; một mối nghi",
+  "lost": "máu, gần hết sức",
+  "realised": "Kẻ thù biết về cha mình nhiều hơn chúa công nói",
+  "stakes": "Chết ở Hollin, lời thề không trọn",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_hollin",
+      "spot": "sp_coixay",
+      "days_before": 2,
+      "present": ["c_aldwen", "c_varric"],
+      "pov": "c_aldwen",
+      "thread": "th_loithe",
+      "mood": {
+        "c_aldwen": {"in": "quyết liệt", "out": "thắng mà lạnh sống lưng"},
+        "c_varric": {"in": "khinh thường", "out": "nhục, độc địa"}
+      },
+      "extras": [
+        {"label": "lính Nhà Holt", "count": 6, "faction": "f_holt", "fate": "bỏ chạy khi Varric ngã"},
+        {"label": "dân làng Hollin", "count": 30, "fate": "đứng xem từ cửa nhà, không ai giúp bên nào"}
+      ],
+      "summary": "Aldwen đánh bại Varric Holt trước cối xay nhưng trúng một nhát rìu sâu dưới sườn. Varric bị đè xuống bùn, cười và nói ra điều chàng không muốn nghe.",
+      "theme_note": "Chàng giữ trọn lời thề, và chính lúc đó lời thề bắt đầu nứt",
+      "uses_skills": [
+        {"who": "c_aldwen", "skill": "k_kiemkhien"},
+        {"who": "c_varric", "skill": "k_riu"}
+      ],
+      "uses_items": [
+        {"who": "c_aldwen", "item": "i_kiemcha"}
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Varric chặt hụt, lưỡi rìu cắm đất một nhịp; Aldwen đâm vào vai gã. Nhưng nhát rìu trước đó đã xé qua giáp xích dưới sườn chàng.",
+          "changes": [
+            {"type": "injury", "who": "c_aldwen", "add": "vết rìu sâu dưới sườn trái, máu không cầm", "by": "c_varric"},
+            {"type": "injury", "who": "c_varric", "add": "vai phải bị đâm thủng", "by": "c_aldwen"},
+            {"type": "item", "item": "i_riu", "to": "c_aldwen", "taken": true},
+            {"type": "hold", "place": "p_hollin", "to": "c_aldwen"},
+            {"type": "clock", "faction": "f_holt", "goal": "g_hollin", "advance": -2}
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Varric nằm dưới bùn, cười: 'Hỏi lão Dunmere xem ba mươi đồng bạc mua được gì ở Hollin hai năm trước.' Rồi gã đầu hàng, xin chuộc mạng. Một bà già trong đám dân làng nói: phải khiêng ngài vào Rừng Gai Đen, bà Lisk ở đó giữ được hơi người sắp chết.",
+          "changes": [
+            {"type": "knowledge", "who": "c_aldwen", "secret": "s_thuocdoc", "to": "suspects", "how": "told", "from": "c_varric"},
+            {"type": "question", "id": "q_cha", "text": "Có phải Haverel Dunmere đã giết cha Aldwen?"},
+            {"type": "relation", "from": "c_varric", "to": "c_aldwen", "add_grudge": {"text": "bị đánh ngã và mất Hollin trước mặt dân làng", "for": "self"}},
+            {"type": "reputation", "who": "c_aldwen", "to": "hiệp sĩ đã lấy lại Hollin một mình"},
+            {"type": "rumour", "skill": "k_giuhoi", "text": "bà lang trong Rừng Gai Đen giữ được hơi người sắp chết qua một đêm"}
+          ]
+        }
+      ],
+      "value": {"name": "quyền giữ Hollin", "in": "-", "out": "+"}
+    }
+  ]
+}

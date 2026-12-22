@@ -1,0 +1,18 @@
+{
+ "writer": "qwen-beats",
+ "scope": "video",
+ "chapters": 3,
+ "budget_tokens": 2600000,
+ "length": 900,
+ "beats_per_unit": 3,
+ "n1": 8,
+ "n2": 16,
+ "keep": 4,
+ "trim": 2.3,
+ "one_picker": true,
+ "max_review_rounds": 2,
+ "lora": "v5-unit",
+ "script_read": true,
+ "budget_note": "raised 1.5M->2.0M then 2.4M by user 2026-12-17 (A+B: storyboard then full video); raised to 2.6M by user to finish full pipeline",
+ "compare_with": "upload-g4/tale-doc/tale-e2e.md"
+}

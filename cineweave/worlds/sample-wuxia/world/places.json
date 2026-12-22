@@ -1,0 +1,157 @@
+{
+  "regions": [
+    {
+      "id": "r_vanbac",
+      "name": "Vân Bắc",
+      "climate": "núi cao, lạnh, sương mù quanh năm",
+      "status": "reviewed"
+    },
+    {
+      "id": "r_thuongnam",
+      "name": "Thương Nam",
+      "climate": "đồng bằng ven sông, ấm, mưa nhiều",
+      "status": "reviewed"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_vongnguyet",
+      "name": "Vọng Nguyệt Trấn",
+      "type": "trấn",
+      "region": "r_thuongnam",
+      "terrain": "thị trấn nhỏ bên sông, nhà mái thấp",
+      "controlled_by": "f_thinhtuyet",
+      "signature": "chuông gió treo dưới mọi mái hiên",
+      "spots": [
+        {
+          "id": "sp_hien",
+          "name": "hiên nhà sư phụ",
+          "detail": "hiên gỗ thấp, chuông gió treo ở góc",
+          "status": "reviewed"
+        },
+        {
+          "id": "sp_dautran",
+          "name": "đầu trấn",
+          "detail": "cây đa già và quán nước đóng cửa từ chập tối",
+          "status": "reviewed"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "p_lacnhan",
+      "name": "Lạc Nhạn Độ",
+      "type": "bến đò",
+      "region": "r_thuongnam",
+      "terrain": "bến sông rộng, lau sậy hai bờ",
+      "controlled_by": null,
+      "signature": "đò ngang chỉ chạy lúc chiều muộn",
+      "status": "reviewed"
+    },
+    {
+      "id": "p_bichlac",
+      "name": "Bích Lạc Cốc",
+      "type": "cốc",
+      "region": "r_thuongnam",
+      "terrain": "thung lũng kín, một lối vào",
+      "controlled_by": null,
+      "signature": "tuyết đọng trên vách đá đến cuối xuân",
+      "spots": [
+        {
+          "id": "sp_hang",
+          "name": "hang đá trong cốc",
+          "detail": "cửa hang quay về hướng bắc, tuyết lọt vào tận trong",
+          "status": "reviewed"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "p_hannha",
+      "name": "Hàn Nha Lĩnh",
+      "type": "lĩnh",
+      "region": "r_vanbac",
+      "terrain": "dãy núi đá, một con đèo hẹp ở phía bắc",
+      "controlled_by": "f_thietkieu",
+      "signature": "sương dày, quạ đen đậu kín vách đá",
+      "spots": [
+        {
+          "id": "sp_deo",
+          "name": "đèo phía bắc",
+          "detail": "lối đi chỉ đủ hai người, một bên là vực",
+          "status": "reviewed"
+        },
+        {
+          "id": "sp_chandeo",
+          "name": "chân đèo",
+          "detail": "miếu sơn thần bỏ hoang, mái sập một nửa",
+          "status": "reviewed"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "p_thietkieu",
+      "name": "Thiết Kiều Bảo",
+      "type": "bảo",
+      "region": "r_vanbac",
+      "terrain": "pháo đài đá bên vực, vào bằng một cây cầu xích sắt",
+      "controlled_by": "f_thietkieu",
+      "signature": "tiếng xích cầu kêu trong gió",
+      "spots": [
+        {
+          "id": "sp_san",
+          "name": "sân trong của bảo",
+          "detail": "lát đá xám, giữa sân có cột cờ sắt",
+          "status": "reviewed"
+        },
+        {
+          "id": "sp_thuphong",
+          "name": "thư phòng của phó bảo chủ",
+          "detail": "kệ sách kín tường, cửa sổ nhìn xuống vực",
+          "status": "reviewed"
+        },
+        {
+          "id": "sp_nguc",
+          "name": "ngục đá dưới bảo",
+          "detail": "cửa gỗ bịt sắt có một khe hở ngang tầm tay",
+          "status": "reviewed"
+        },
+        {
+          "id": "sp_cauxich",
+          "name": "cầu xích",
+          "detail": "ván gỗ thưa, gió thổi cầu đung đưa",
+          "status": "reviewed"
+        }
+      ],
+      "status": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_vongnguyet",
+      "to": "p_lacnhan",
+      "days": 1
+    },
+    {
+      "from": "p_lacnhan",
+      "to": "p_bichlac",
+      "days": 4
+    },
+    {
+      "from": "p_vongnguyet",
+      "to": "p_bichlac",
+      "days": 5
+    },
+    {
+      "from": "p_vongnguyet",
+      "to": "p_hannha",
+      "days": 2
+    },
+    {
+      "from": "p_hannha",
+      "to": "p_thietkieu",
+      "days": 1
+    }
+  ]
+}

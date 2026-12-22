@@ -1,0 +1,22 @@
+{
+  "task_id": "sa-script",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-2/b19",
+      "issue": "Moving the healing to the afternoon opens a gap of hours between the palm's verdict (b15, in the first hour after sunrise) and the drink (b19). Rule h2 and its weakness say the keeper takes the hurt as it is at the moment of drinking, and b15 says the boy's hurt will become a death-hurt before sunset. b19 only says 'her palm has told her', which reads as the morning verdict. A reader will ask why she risks her life on a reading taken hours earlier, at the exact turn where the rule matters most.",
+      "required_change": "In b19 (and the matching clause of s3-2 e6), have Ermyn lay her palm on Wulfric again at the hour, before she gives the Cup, and find the hurt still not a death-hurt, though close to it. Keep the rest of the beat."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-3/e6",
+      "issue": "Reader major 2 is fixed in the beats (s2-3 b18 'hangs at my gate'; s3-1 b4 gallows 'in the yard just inside the gate'). But the s2-3 e6 text this proposal sets, and the s2-3 summary, still say 'hang Gerwin from the gate', and the writer card prints the event text. The contradiction the reader flagged would reach the writer.",
+      "required_change": "In the s2-3 e6 text and the s2-3 summary, say 'hang Gerwin at the gate' (on a gallows by the gate). Text only. Leave the oath change text as it is, since the release in s3-2 e5 must match it word for word. Optionally set chapters.json ch2 ends_on to match."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 2",
+    "notes": "Fix round 2 against script_read/read_r2.json. Apply passes; every scene still covers its events in order, and every speaker is present. Major 1 is fixed: the green hangings by the door now match across s3-1 b20, s3-2 b8, e2 and the summary. Major 2 is fixed in the beats, but not in the s2-3 e6 text or summary (request 2). Minors are met. s2-3 b9: Ermyn names Odric as the one she fears, which also answers why she never warns Gerwin. s2-2 b13: Odric does not know she learned of the linen. The guard: Odric watches her the first nights (s2-2 b19), which is a good irony, and a man-at-arms stands at the door from the night Gerwin is taken (s2-3 b19, s3-1 e2), so Gerwin's unguarded entry stands. The badge scrap is dropped. Ashild stays an allowed extra. On the thirty-days change, judged on its merits, it is sound and earns its place. 'In the hour it was spent' is told in s1-1 b15 before it matters; the notch count still closes on the thirtieth morning; s3-1 says 'on the morrow'. Odric's heavy dose and the boy's 'death-hurt by sunset' still fit an afternoon healing. Ermyn's correction in s3-2 b5 raises the stakes, since by the letter of the oath Gerwin hangs at sunrise and only the naming stops it. Moving the binding to b17 is right, because it is no longer left for hours. Odric hangs at sunset and the poison leaves Ermyn on the third afternoon, so the count of days holds. The time 'afternoon' with a light note running from sunrise to the afternoon is acceptable for a scene that spans the day, since b1 and b19 name each hour. The one new gap it makes is the stale palm verdict (request 1). Remarks, no change required: s3-2 b4 has Ragnald say 'the Cup can heal' at sunrise, which b5 corrects, and that is fine as his mistake; during the waiting hours Gerwin is freed and bound, and Odric is held, all implied by b16-b17."
+  }
+}

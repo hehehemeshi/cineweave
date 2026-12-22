@@ -1,0 +1,579 @@
+{
+  "n": 1,
+  "place": "p_wending",
+  "trial": "Decide whether to weave the Days for a stranger",
+  "gained": "a quest and a friend",
+  "lost": "her quiet life",
+  "realised": "the pilgrim is not what he seems",
+  "stakes": "Elfled stays a common weaver all her life",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_wending",
+      "spot": "sp_loomhouse",
+      "present": [
+        "c_elfled",
+        "c_gunnild",
+        "c_hamond"
+      ],
+      "pov": "c_elfled",
+      "thread": "th_heart",
+      "mood": {
+        "c_elfled": {
+          "in": "bored at the loom",
+          "out": "curious and stirred"
+        },
+        "c_gunnild": {
+          "in": "content",
+          "out": "afraid"
+        }
+      },
+      "summary": "A grey pilgrim comes to the loom-house asking for the weaver who weaves days; Gunnild sends him away, but he leaves a blue cloak in pledge. Before he goes he tells Elfled her heart would be better contented if it might look further than her little loom, and she reddens.",
+      "theme_note": "the craft is named as a danger before it is seen",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Elfled sits at the great loom on a misty autumn morning, weaving plain grey cloth, while Gunnild winds wool by the hearth.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "A tall young pilgrim in a grey gown, leaning on a long staff, comes to the door, calls himself Wat, and asks for the weaver who can weave a day that is past.",
+          "key": true,
+          "changes": [
+            {
+              "type": "rumour",
+              "skill": "k_weaving",
+              "text": "a weaver of Wending can weave a past day into cloth"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Gunnild says no such thing is done in Wending any more and bids him go his way.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "The pilgrim lays a faded blue cloak with a brown stain at its hem on the loom-bench and says he will leave it in pledge until the morrow.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cloak",
+              "to": "c_gunnild"
+            },
+            {
+              "type": "plant",
+              "id": "pl_stain",
+              "text": "a brown stain at the hem of the blue cloak"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "When he is gone Gunnild tells Elfled that her mother wove a day for a lord's gold and lost her eyes and her luck by it.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gunnild",
+              "to": "c_hamond",
+              "set": {
+                "type": "stranger",
+                "feeling": "fear"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Elfled touches the cloak and feels that the wool remembers something, and she cannot put it out of her mind.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_elfled",
+              "to": "c_hamond",
+              "set": {
+                "type": "stranger",
+                "feeling": "curiosity"
+              }
+            },
+            {
+              "type": "question",
+              "id": "q_who",
+              "text": "Who is the pilgrim, and whose cloak is it?"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Elfled's wish for a wider life",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "morning",
+      "light": {
+        "sources": [
+          {
+            "what": "grey misty daylight through the small horn-paned windows",
+            "placed_at": "sp_loomhouse",
+            "lit": true
+          },
+          {
+            "what": "the hearth fire",
+            "placed_at": "sp_loomhouse",
+            "lit": true
+          }
+        ],
+        "sky": "fog",
+        "moon": "none",
+        "note": "an autumn morning of thin river mist and a dull red sun; inside the low loom-house the light is dim and grey through horn panes, warmed only by the hearth where Gunnild sits"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "A grey autumn morning in Wending. A thin mist lies over the meadows; the air is dry and cold, and the sun scarce shows red through the mist.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Inside Gunnild's low loom-house by the bridge: whitened walls of unburnt brick, small high windows paned with horn, hanks of wool hung from the beams. Elfled, grey-eyed and freckled, in a grey kirtle, her brown hair bound up in a blue kerchief, sits at the great loom weaving plain grey cloth.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Gunnild, small and bent in black wool, her white hair loose over her shoulders, sits on the floor by the hearth winding wool for the loom. Elfled looks up now and again through the open door beside the loom: everything dull and grey, few folk abroad, little traffic on the bridge, the river running dark and sluggish between steep banks of grey stone, streaked with blue dye-water.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "A tall young man comes in at the open door: dark hair cut short, a thin scar on his left cheek, a grey pilgrim's gown with a scallop shell, girt about the waist with a cord of worsted bound with gold thread. He leans upon a long staff and stands before the loom.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Good people, men call me Wat the pilgrim. I am seeking the weaver who can weave a day that is past.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "speaker": "c_gunnild",
+          "text": "How should such a one be here? No such thing is done in Wending any more. I am Gunnild, and this is my granddaughter, Elfled; we weave common cloth, and nought else.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Then I must look to it, though it be somewhat hard. How farest thou, mother?",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_gunnild",
+          "text": "Fairly enough.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Maiden, ye seem a very pretty maid, and yet it seemeth to me that your heart would be better contented if it might look further than that little loom of yours.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Elfled reddens at his words, for she deems he speaks but the simple truth concerning her. She rubs a thread between finger and thumb.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_gunnild",
+          "text": "Go thy ways now, pilgrim, for none can help thee here. We are a busy folk, and have nought to do with such matters; those days are gone indeed, and we forget them even in our dreams. Go now, and farewell!",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "One word more, and then I will depart. See ye this cloak? Keep it for me in pledge till to-morrow, when I come again. Farewell.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "He draws forth a great blue cloak, worn and faded, with a brown stain at the edge of the hem, lays it on the bench beside the loom, and goes out leaning on his staff.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Gunnild does not go back to her wool. She sits counting on her fingers, her clouded eyes on the cloak.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "speaker": "c_gunnild",
+          "text": "Now child, I will tell thee something concerning this cloak, and this weaving of days past. Thy mother learned that craft of me, at this loom, and wove once for a lord, who paid her in gold; and thereby she lost her eyes and her luck. Every thread has its price.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Elfled sits looking upon the cloak and touches the wool with her fingers. It seems to her as if something were hidden in the wool of that cloak, as if the wool remembered something; and a longing rises in her for a wider life than weaving and drawing water from the well without.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "place": "p_wending",
+      "spot": "sp_bridge",
+      "present": [
+        "c_elfled",
+        "c_hamond"
+      ],
+      "pov": "c_elfled",
+      "thread": "th_truth",
+      "mood": {
+        "c_elfled": {
+          "in": "restless",
+          "out": "resolved"
+        },
+        "c_hamond": {
+          "in": "wary",
+          "out": "hopeful"
+        }
+      },
+      "summary": "At night on the bridge the pilgrim tells Elfled he is Hamond, Lord Aymer's son, and what the cloak saw; she agrees to go with him to the Seven Wells, and he swears to serve and guard her. She warns him the work needs rest and peace, and that he must do nothing to trouble or frighten her.",
+      "theme_note": "the truth begins with one person trusting another",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Elfled slips out at moonrise with the cloak under her arm and finds the pilgrim waiting by the wayside cross on the bridge.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cloak",
+              "to": "c_elfled"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "He tells her his true name is Hamond, son of Lord Aymer of Ravenhold: when his father was slain at Hart's Ford he was thirteen and far from the ford, and his uncle Osbert took the hall and sent him away, telling him his father died like a fool among outlaws.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_elfled",
+              "secret": "s_identity",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hamond"
+            },
+            {
+              "type": "answer",
+              "question": "q_who"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "He says the cloak is the one his father wore that day, and that he believes his uncle Osbert, not outlaws, slew him.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_elfled",
+              "secret": "s_murder",
+              "to": "suspects",
+              "how": "told",
+              "from": "c_hamond"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Elfled tells him the price: the weaver loses her sight for three days, and a Day-cloth is lawful only if woven before a blessed altar.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_hamond",
+              "secret": "s_price",
+              "to": "knows",
+              "how": "told",
+              "from": "c_elfled"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "She names the Chapel of the Seven Wells beyond Mirkhollow Wood, where a hermit-priest may bless the loom, and says she will go with him.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_elfled",
+              "to": "c_hamond",
+              "set": {
+                "type": "companion on a quest",
+                "feeling": "trust, and something warmer"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Hamond kneels on the bridge, puts his hands between hers, and swears to serve and guard her until she is home again.",
+          "key": true,
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_hamond",
+              "to": "c_elfled",
+              "kind": "love_service",
+              "act": "swear",
+              "text": "to serve and guard her until she is home again"
+            },
+            {
+              "type": "relation",
+              "from": "c_hamond",
+              "to": "c_elfled",
+              "set": {
+                "type": "sworn servant",
+                "feeling": "gratitude and wonder"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "hope of the truth",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "night",
+      "light": {
+        "sources": [
+          {
+            "what": "the rising moon, bright",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "full",
+        "note": "the same night at moonrise; the morning mist has cleared, the air cool; no torch or lantern on the bridge, the moon lights the stones and the wayside cross"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "That same night, at moonrise. The air is cool and the moon bright over the Wend bridge.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Elfled slips out of the loom-house with the blue cloak under her arm and goes straight to the bridge, an old stone bridge of three arches.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "By the wayside cross at the middle of the bridge the pilgrim stands waiting, his back to the stone of the cross, his long staff in his hand.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Maiden, I have been waiting long for thee; now we shall talk together and take counsel.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "I will tell thee my mind, that thou mayst give me thine. But first, one question: what is thy true name?",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "My true name is Hamond, son of Lord Aymer of Ravenhold.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "She turns pale for a moment, but quickly comes to herself.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "Now tell me how thou camest to be this pilgrim.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "When my father was slain at Hart's Ford I was thirteen years old and far away from the ford. My uncle Osbert, my father's brother, took the hall of Ravenhold, and when he found me he sent me away, telling me that my father died like a fool among outlaws. I have come back to seek the whole truth.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "And this cloak: did thy father wear it on that day?",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "It is the very same that I saw him wearing when he rode to the ford. And I believe that my uncle Osbert slew him, and not the outlaws.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "She stands silent a while, the cloak held against her.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "Thou seest, friend, it is hard to get me to trust any one; and before I trust thee, thou must know the price. The weaver loses her sight for three days, and a Day-cloth is lawful only if it be woven before a blessed altar.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Where is such an altar?",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "In the Chapel of the Seven Wells, which lieth beyond Mirkhollow Wood, where a hermit-priest may bless the loom. It is a long way off and the road is not smooth.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "And wilt thou go with me?",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "speaker": "c_elfled",
+          "text": "Yes, indeed. Yet this much more must I tell thee: this work is not easy, and I need rest and peace; so do nothing to trouble me or make me afraid. Serve me and guard me, and bring me home again.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Hamond kneels down on the stones of the bridge and puts his hands between hers.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "dialogue",
+          "speaker": "c_hamond",
+          "text": "Here I am, and here are my hands between thine. I swear to serve thee and guard thee until thou art home again. So be it.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

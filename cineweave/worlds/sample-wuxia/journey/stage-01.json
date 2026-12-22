@@ -1,0 +1,154 @@
+{
+  "n": 1,
+  "place": "p_vongnguyet",
+  "trial": "Sư phụ bị giết ngay trong đêm",
+  "gained": "quyển thượng tâm pháp",
+  "lost": "sư phụ, mái nhà",
+  "realised": "Giang hồ không có chỗ cho người yếu",
+  "stakes": "Mất luôn tâm pháp và mạng sống",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_vongnguyet",
+      "spot": "sp_hien",
+      "present": [
+        "c_han",
+        "c_mac"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "mood": {
+        "c_han": {
+          "in": "mệt, mừng vì sắp về nhà",
+          "out": "chết lặng"
+        },
+        "c_mac": {
+          "in": "biết mình sắp chết, lo cho đệ tử",
+          "out": "thanh thản vì đã trao được sách"
+        }
+      },
+      "summary": "Đàm Thu Hàn về đến nhà giữa đêm, thấy sư phụ nằm hấp hối dưới hiên.",
+      "theme_note": "Chưa có ơn, mới chỉ có thù; thù chưa có mặt người",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Mạc Cô Chu trao quyển thượng tâm pháp cho Đàm Thu Hàn, dặn không được luyện vội.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_thuong",
+              "to": "c_han"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Trên người Mạc Cô Chu có một vết chém chéo từ vai trái xuống. Ông mất trước khi kịp nói tên hung thủ.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "p_vetchem",
+              "text": "vết chém chéo từ vai trái xuống trên người sư phụ"
+            },
+            {
+              "type": "status",
+              "who": "c_mac",
+              "to": "dead"
+            },
+            {
+              "type": "question",
+              "id": "q_killer",
+              "text": "Ai giết Mạc Cô Chu?"
+            },
+            {
+              "type": "memory",
+              "who": "c_han",
+              "id": "m_chuonggio",
+              "text": "tiếng chuông gió ở hiên nhà sư phụ đêm ông mất"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "sự yên ổn",
+        "in": "+",
+        "out": "-"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "s1-2",
+      "place": "p_vongnguyet",
+      "spot": "sp_hien",
+      "days_before": 1,
+      "present": [
+        "c_han",
+        "c_lam"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "mood": {
+        "c_han": {
+          "in": "chết lặng",
+          "out": "biết ơn sư huynh, trống rỗng"
+        },
+        "c_lam": {
+          "in": "hoảng, cố giữ vẻ bình thường",
+          "out": "nặng lòng vì phải giấu"
+        }
+      },
+      "summary": "Khuất Bá Lâm về kịp lo hậu sự, rồi giục Đàm Thu Hàn vào Bích Lạc Cốc ẩn mình luyện công.",
+      "theme_note": "Món ơn đầu tiên đến từ người đang giấu sự thật",
+      "secrets_in_play": [
+        "s_killer"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Khuất Bá Lâm, mặt vuông mà lúc ấy không cười, nhìn vết chém rất lâu rồi tự tay khâm liệm sư phụ, không cho Đàm Thu Hàn nhìn lại.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "add_debt": "lo hậu sự cho sư phụ"
+            },
+            {
+              "type": "relation",
+              "from": "c_lam",
+              "to": "c_han",
+              "set": {
+                "hiding": "biết hung thủ là cha mình"
+              }
+            },
+            {
+              "type": "knowledge",
+              "who": "c_lam",
+              "secret": "s_lam_hid",
+              "to": "knows",
+              "how": "saw"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Chôn cất xong, hai người chia tay ở đầu trấn.",
+          "changes": [
+            {
+              "type": "time",
+              "days": 2
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "chỗ dựa",
+        "in": "-",
+        "out": "+"
+      },
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

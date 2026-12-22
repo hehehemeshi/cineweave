@@ -1,0 +1,28 @@
+{
+  "task_id": "sa-script",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-3/e2",
+      "issue": "Beat s2-3/b6 now says, rightly, that the fever went out of Ermyn 'that afternoon' (taken the afternoon of day 0, three days). But event e2 and the scene summary still say 'that morning', and the writer card (memory.py card --format train) prints the event text, not the beat. The writer gets both times and has to guess.",
+      "required_change": "Set s2-3 e2 text, and the matching clause of the s2-3 summary, to 'that afternoon'. Text only; leave the changes as they are."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-3/e4",
+      "issue": "Beat s2-3/b12 now has Odric come up at midnight with a cup of water to look at the boy, not the posset (the posset comes at dusk). Event e4 ('with his lamp and the boy's posset ... lets the horn cup fall') and the summary ('comes up with a lamp and the posset') still say posset, and the card shows the event text. The fix the reader asked for would not reach the writer.",
+      "required_change": "Set s2-3 e4 text and the summary clause to the cup of water at midnight, to match b12. Text only."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-2/e4",
+      "issue": "Major 3 was fixed in beats s2-2/b12-b13: Odric's boast is now plain pride, with no word of the keeper. But event e4 still says Odric boasts that 'the keeper who came never needed to look at it', and the card prints that text. The writer would put the needless self-betrayal back in.",
+      "required_change": "Set s2-2 e4 text to match b12-b13: Odric boasts as an old servant that he bound Hulmar's boar-wound in good linen with his own hands, the day the boar gored him, with no clause about the keeper. Ermyn works out the rest from what she knows of her mother's death and holds her tongue. Keep the changes (s_linen inferred, pl_linen, the relation) as they are."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 1",
+    "notes": "Fix round 1 against script_read/read_r1.json. All four majors are fixed in the beats, and they hold together. (1) The new s_design and s3-2 b13 say Ragnald rode of his own will and Odric counselled going on up to the well that night, once the ford said the Cup was spent. This fits pl_night, s1-2 b10 and the four days' riding. (2) s1-1 b16 has the riders seen on the high road that morning, so they reach Holmford in the evening after the Cup is spent; Ragnald no longer idles at the ford. (3) s2-2 b12 is now plain old-servant pride, and b13 rests Ermyn's inference on what she already knows (s_wynna, pre1/pre3). (4) s3-2 b9: Ragnald saw the powder, the hound struck first, and he held his hand for the hall, with his man at the stair-foot. That man is the guard he sent down in s3-1 b10. Of the minors, s2-3 b6 (afternoon), s2-3 b12 (cup of water) and s3-2 b12 (left hand and his weight, so the cut right arm is not used) are fixed. Ashild stays an extra in s3-3, which is allowed. The three event texts the orchestrator allowed (s1-1 e5, s3-2 e2, s3-2 e4) are right on their merits: text only, keys and changes unchanged, and they match the beats. But the same alignment is missing for three other events whose beats changed (s2-2 e4, s2-3 e2, s2-3 e4, plus the s2-3 summary). The writer card prints event texts, so two of the reader's fixes and one major would not reach the writer. These are text-only edits; with them this can be approved. Nothing else broke: the other beats are as approved in round 2, events are still in order, and the speakers are present. Remark, no change required: s3-2 b9 'before I could stir' remains the thinnest point (a father who saw the powder fall); it is acceptable because the boy drank at once and the hound struck first."
+  }
+}

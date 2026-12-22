@@ -1,0 +1,419 @@
+{
+  "n": 1,
+  "place": "p_sedgewick",
+  "trial": "Go into the fen by night and burn the witch, as his lord commands",
+  "gained": "a doubt, and an ally he was sent to kill",
+  "lost": "his mother's name",
+  "realised": "the witch did not send the beast, and his armour bleeds mere-water",
+  "stakes": "an innocent woman is burned and the beast goes on killing",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_sedgewick",
+      "spot": "sp_byre",
+      "present": [
+        "c_corvin",
+        "c_thurstan",
+        "c_odo"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_witch",
+      "mood": {
+        "c_corvin": {
+          "in": "weary and dutiful",
+          "out": "uneasy"
+        },
+        "c_odo": {
+          "in": "grieving and angry",
+          "out": "grimly satisfied"
+        }
+      },
+      "extras": [
+        {
+          "label": "folk of Sedgewick",
+          "count": 20,
+          "faction": "f_sedgewick",
+          "fate": "watch the knight go into the fen"
+        }
+      ],
+      "summary": "On a grey autumn afternoon Corvin rides into Sedgewick with Lord Thurstan, sees the torn sheepfold, hears that the beast took a child two nights ago, and is ordered to go into the fen that same night and burn the witch Hild.",
+      "theme_note": "the order to burn is given before anyone has seen the witch",
+      "events": [
+        {
+          "id": "e1",
+          "text": "In the grey of a late autumn afternoon Sir Corvin, a tall heavy-shouldered man with a close black beard and a white scar across the bridge of his nose, rides into Sedgewick in his black armour beside Lord Thurstan, stout and grey with a heavy red face; and the reeve Odo, bow-legged, with a red beard going grey and a cast in his left eye, leads them to the one sheepfold at the fen edge, whose gate is torn off, with long grey hair caught on the split gate-post.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Odo tells them that on the night before last the Marrow-wolf took a shepherd's little daughter, Ebba, out of that fold, and that the fen-witch Hild sent it, for she was seen gathering bones on the mere-shore the morning after.",
+          "changes": [
+            {
+              "type": "rumour",
+              "skill": "k_fen",
+              "text": "the fen-witch gathers bones on the mere-shore"
+            },
+            {
+              "type": "rumour",
+              "skill": "k_pact",
+              "text": "Odo says the Black Knight is the one no blade can bite"
+            },
+            {
+              "type": "question",
+              "id": "q_beast",
+              "text": "What is the Marrow-wolf, and who sends it?"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Lord Thurstan, striking his glove on his palm, bids Corvin go into Sallowfen that same night, burn the witch's hut and bring her bound to Holmstead, and Corvin answers, 'I have sworn it.'",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_holmstead",
+              "goal": "g_witch",
+              "advance": 1
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Corvin has worn the black armour for seven years, and its joints are always cold and wet; when he lays his left hand on the split gate-post, water smelling of the Drowned Mere runs out of the gauntlet joints as it always does, and he hides his hand from Odo.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_water",
+              "text": "mere-water runs from the joints of the black armour"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Odo gives Corvin a pitch-torch to carry and a little pot of pitch, which Corvin hangs at his belt, to fire the thatch, and tells him that horses will not go into the fen.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_torch",
+              "to": "c_corvin"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "At sunset Corvin leaves his horse with Lord Thurstan's men and walks alone out along the log-path into the fen, the unlit torch in his hand, while the folk of Sedgewick watch him go.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "Corvin's peace with his duty",
+        "in": "+",
+        "out": "-"
+      }
+    },
+    {
+      "id": "s1-2",
+      "place": "p_hut",
+      "spot": "sp_hutdoor",
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_beast",
+      "mood": {
+        "c_corvin": {
+          "in": "grim, cold from the fen",
+          "out": "shaken"
+        },
+        "c_hild": {
+          "in": "wary and mocking",
+          "out": "afraid, but no longer of him"
+        }
+      },
+      "summary": "Hours after sunset the same night Corvin finds the hut on its stilts with Hild waiting at the top of the ladder. She heard his steel on the log-path, shows him the gnawed bone, says the beast is not hers and she has been hunting it, and asks what he gave the mere for his wet steel. He lays the torch down unlit. Then the beast howls in the reeds below.",
+      "theme_note": "the witch sees at once what the knight will not look at",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Hours after sunset on the same night, with no moon, Corvin, in his black armour, comes by the log-path, steering by a far light, to a hut on stilts over the water; the torch is still unlit and the pitch-pot still at his belt. The light is a fish-oil lamp burning in a horn by the door, and Hild sits at the top of the ladder waiting for him: a small wiry woman with black hair in two plaits and pale green eyes, barefoot, in a sealskin cloak.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_corvin",
+              "to": "c_hild",
+              "set": {
+                "type": "hunter to quarry",
+                "feeling": "wary pity"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Hild says she heard the clink of his harness on the log-path long before he came and knows what a lord's knight comes into the fen for, and asks him mockingly whether he will burn her before or after he has heard her. He does not tell her his name, and she calls him only 'knight'.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_hild",
+              "to": "c_corvin",
+              "set": {
+                "type": "quarry to hunter",
+                "feeling": "scorn and fear"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "She shows him a sheep's thigh-bone gnawed hollow, with tooth-marks in three rows like no wolf's, and says plainly that the beast is not hers nor any witch's: she has been hunting it since the summer, and gathers its leavings on the mere-shore to track it.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_bone",
+              "to": "c_hild"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_innocent",
+              "to": "suspects",
+              "how": "told",
+              "from": "c_hild"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Hild looks at the wet joints of his gauntlet and says, 'Thy steel is wet with the Drowned Mere, knight. What didst thou give it?', and Corvin does not answer.",
+          "changes": [
+            {
+              "type": "payoff",
+              "plant": "pl_water"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Corvin smears pitch from the pot on the torch-head but does not light it: he lays it down unlit on the ladder, and the pitch-pot stays at his belt.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_torch",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "A howl like a man's voice far off comes out of the reeds below the hut, the lamp-flame shakes, and Hild whispers that the beast has followed her scent from the mere-shore.",
+          "changes": [],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "trust between knight and witch",
+        "in": "-",
+        "out": "+"
+      }
+    },
+    {
+      "id": "s1-3",
+      "place": "p_hut",
+      "spot": "sp_reedbank",
+      "present": [
+        "c_corvin",
+        "c_hild",
+        "c_wolf"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_beast",
+      "mood": {
+        "c_corvin": {
+          "in": "ready for a fight",
+          "out": "spent and cold"
+        },
+        "c_hild": {
+          "in": "terrified",
+          "out": "awed"
+        }
+      },
+      "summary": "Moments after the howl, near midnight, Corvin goes down to the reed-bank and fights the Marrow-wolf while Hild watches from the ladder; the armour wakes; the beast tears his left shoulder; he drives his sword into its throat and it runs off into the fog towards the mere.",
+      "theme_note": "the armour's strength is shown whole before its price",
+      "fight": true,
+      "uses_skills": [
+        {
+          "who": "c_corvin",
+          "skill": "k_pact",
+          "decisive": true
+        },
+        {
+          "who": "c_corvin",
+          "skill": "k_sword"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_corvin",
+          "item": "i_armour"
+        },
+        {
+          "who": "c_corvin",
+          "item": "i_sword"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Moments after the howl, near midnight, Corvin in his black armour climbs down the ladder to the reed-bank with his sword drawn, leaving the torch lying unlit on the ladder and the pitch-pot at his belt, while Hild watches from the top of the ladder with the horn lamp, and the Marrow-wolf comes out of the reeds: grey and gaunt, big as a bullock, with too many joints in its legs and three rows of teeth.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "As the beast leaps, the black armour wakes, cold as the mere, and Corvin's arm does not tire; the beast's teeth slide off the steel.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "The beast gets a claw in under the shoulder-plate and tears Corvin's left shoulder to the bone.",
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "add": "a torn left shoulder",
+              "by": "c_wolf"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e4",
+          "text": "Corvin drives his sword into the beast's throat; no blood comes, only black water, and it breaks away howling and runs off into the fog towards the Drowned Mere. Hild still does not know his name; when she cries out to him she cries only 'knight'.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_corvin",
+              "skill": "k_pact",
+              "text": "the armour takes his memory of his mother's name"
+            },
+            {
+              "type": "injury",
+              "who": "c_corvin",
+              "add": "has forgotten his mother's name"
+            }
+          ],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "Corvin's faith in his armour",
+        "in": "-",
+        "out": "+"
+      }
+    },
+    {
+      "id": "s1-4",
+      "place": "p_hut",
+      "spot": "sp_hutdoor",
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_witch",
+      "mood": {
+        "c_corvin": {
+          "in": "afraid of himself",
+          "out": "resolved"
+        },
+        "c_hild": {
+          "in": "awed",
+          "out": "grave, sure the armour and the mere are bound together"
+        }
+      },
+      "summary": "After the fight, the same night: Corvin finds he cannot remember his mother's name. Hild takes him up into the hut, reads his wound in still water and binds his left shoulder, the wound bleeds red but mere-water runs from the joints of the plate. At first light he throws the pitch-pot into the water, tells her he will not burn her, and asks her to show him the beast's trail.",
+      "theme_note": "the first victory is paid for, and the knight chooses the witch over the order",
+      "uses_skills": [
+        {
+          "who": "c_hild",
+          "skill": "k_fen"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "When the beast is gone, Corvin, leaning on his sword on the reed-bank, tries to say a prayer his mother taught him and finds he cannot remember his mother's name; the name does not come back, and the tale never says what it was; he fears the armour took it, but does not say so aloud, and he is more afraid than he was of the beast.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_pact",
+              "to": "knows",
+              "how": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Hild comes down and draws him up the ladder into the hut, unbuckles his left shoulder-plate and binds the torn shoulder beneath with herbs; the wound bleeds red, but mere-water runs out of the joints of the plate as she takes it off. She cuts her own finger and lets the blood fall into a bowl of still water to read the wound, and the water shows her only the cold of the mere in it and something vast lying under the mere; nothing more.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_hild",
+              "skill": "k_fen",
+              "text": "a drop of her blood on the water"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_hild",
+              "secret": "s_pact",
+              "to": "knows",
+              "how": "saw"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Hild asks him what the mere has taken from him; he answers only that he has lost a name he should never have lost, and still he does not tell her his own. She bids him sleep, and watches by him till first light.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "At first light Corvin takes the pitch-pot from his belt and throws it into the mere, where it sinks with a great splash and a rumbling from below, tells Hild that he will not burn her, and asks her to show him the beast's trail to the mere.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_corvin",
+              "to": "c_hild",
+              "set": {
+                "type": "uneasy ally",
+                "feeling": "trust he cannot explain"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_hild",
+              "to": "c_corvin",
+              "set": {
+                "type": "uneasy ally",
+                "feeling": "pity and curiosity"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Corvin's peace with his duty",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

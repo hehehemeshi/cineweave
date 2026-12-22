@@ -1,0 +1,234 @@
+{
+  "n": 5,
+  "place": "p_hannha",
+  "trial": "Đối mặt người mình nợ hai lần, và người mình chưa biết đang nợ",
+  "gained": "sự thật từ miệng sư huynh; biết ai đã cứu mình; tầng ba tâm pháp; thanh kiếm cũ",
+  "lost": "hình ảnh sư huynh không tì vết",
+  "realised": "Ơn thật và thù thật có thể cùng một nhà",
+  "stakes": "Mất cả sư huynh lẫn người đã cứu mình",
+  "stakes_level": 4,
+  "scenes": [
+    {
+      "id": "s5-1",
+      "place": "p_hannha",
+      "spot": "sp_chandeo",
+      "days_before": 1,
+      "present": [
+        "c_han",
+        "c_lam"
+      ],
+      "pov": "c_lam",
+      "thread": "th_thu",
+      "value": {
+        "name": "sự thật giữa hai người",
+        "in": "-",
+        "out": "+"
+      },
+      "mood": {
+        "c_lam": {
+          "in": "sợ gặp sư đệ",
+          "out": "nhẹ người mà xấu hổ"
+        },
+        "c_han": {
+          "in": "lạnh",
+          "out": "giận mà vẫn thương"
+        }
+      },
+      "summary": "Ở miếu sơn thần, Khuất Bá Lâm chờ sư đệ và tự nói ra mình đã biết hung thủ từ ngày khâm liệm.",
+      "theme_note": "Người nợ ơn nghe người ban ơn thú nhận đã giấu thù",
+      "secrets_in_play": [
+        "s_killer",
+        "s_lam_hid"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Khuất Bá Lâm kể lại ngày khâm liệm: y nhận ra vết chém của cha mình và chọn im lặng.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_han",
+              "secret": "s_lam_hid",
+              "to": "knows",
+              "how": "told",
+              "from": "c_lam"
+            },
+            {
+              "type": "relation",
+              "from": "c_lam",
+              "to": "c_han",
+              "set": {
+                "hiding": null,
+                "feeling": "thương, xấu hổ"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "set": {
+                "feeling": "giận mà vẫn thương"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_lam",
+              "to": "Giấu sự thật cũng là một cách phản bội"
+            },
+            {
+              "type": "reveal",
+              "secret": "s_lam_hid",
+              "to": "knows"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Đàm Thu Hàn nói sẽ lên bảo đòi món thù. Khuất Bá Lâm không hứa sẽ đứng sang bên nào.",
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_side",
+              "text": "Khi sư đệ đối mặt cha mình, Khuất Bá Lâm sẽ đứng ở đâu?"
+            }
+          ]
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "id": "s5-2",
+      "place": "p_hannha",
+      "spot": "sp_chandeo",
+      "days_before": 1,
+      "present": [
+        "c_han",
+        "c_yen"
+      ],
+      "pov": "c_yen",
+      "thread": "th_yen",
+      "value": {
+        "name": "tự do của Thạch Tiểu Yên",
+        "in": "-",
+        "out": "+"
+      },
+      "mood": {
+        "c_yen": {
+          "in": "liều, sợ cha đuổi theo",
+          "out": "nhẹ, không quay đầu"
+        },
+        "c_han": {
+          "in": "dè chừng",
+          "out": "mắc nợ, biết rõ chủ nợ"
+        }
+      },
+      "summary": "Thạch Tiểu Yên trốn khỏi bảo, mang theo thanh kiếm cũ của Đàm Thu Hàn, và nói ra mình là người đã giúp hắn trong ngục.",
+      "theme_note": "Món nợ cuối cùng cũng biết tên chủ",
+      "secrets_in_play": [
+        "s_helper",
+        "s_release"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Thạch Tiểu Yên lấy lại thanh kiếm từ phòng Khuất Mộ Vân rồi dùng Yến Hồi Bộ vượt vực ra khỏi bảo.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_kiem_han",
+              "to": "c_yen"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Nàng trao kiếm. Đàm Thu Hàn nhìn tay nàng và nhớ ổ khoá còn ấm. Nàng nhận hết.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_kiem_han",
+              "to": "c_han"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_han",
+              "secret": "s_helper",
+              "to": "knows",
+              "how": "told",
+              "from": "c_yen"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_han",
+              "secret": "s_release",
+              "to": "knows",
+              "how": "told",
+              "from": "c_yen"
+            },
+            {
+              "type": "payoff",
+              "plant": "p_okhoa"
+            },
+            {
+              "type": "answer",
+              "question": "q_helper"
+            },
+            {
+              "type": "relation",
+              "from": "c_yen",
+              "to": "c_han",
+              "set": {
+                "hiding": null,
+                "feeling": "thương, không giấu nữa"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_yen",
+              "set": {
+                "type": "ân nhân",
+                "feeling": "biết ơn, thương"
+              },
+              "add_debt": "đưa quyển hạ và mở cửa ngục"
+            },
+            {
+              "type": "belief",
+              "who": "c_yen",
+              "to": "Tự chọn đường đi, dù phải trả giá"
+            },
+            {
+              "type": "reveal",
+              "secret": "s_release",
+              "to": "knows"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Hai người ở lại chân đèo hơn một tháng. Đàm Thu Hàn ngồi trong miếu luyện tầng ba.",
+          "changes": [
+            {
+              "type": "time",
+              "days": 40
+            },
+            {
+              "type": "power",
+              "who": "c_han",
+              "skill": "k_thinhtuyet",
+              "level": 3
+            },
+            {
+              "type": "power",
+              "who": "c_han",
+              "skill": "k_kiem",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

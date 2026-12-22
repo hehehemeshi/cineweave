@@ -1,0 +1,61 @@
+{
+  "factions": [
+    {
+      "id": "f_ravenhold",
+      "name": "the House of Ravenhold",
+      "type": "lord's house",
+      "base": "p_ravenhold",
+      "leader_name": "Osbert of Ravenhold",
+      "creed": "The hall belongs to him who sits in it",
+      "standing": {
+        "reputation": "a stern but lawful lord since his brother died",
+        "truth": "Osbert slew his brother at Hart's Ford and blamed outlaws"
+      },
+      "goals": [
+        {
+          "id": "g_pilgrim",
+          "text": "Find and silence the pilgrim who asks about Hart's Ford",
+          "steps": 3,
+          "start": 1
+        }
+      ]
+    },
+    {
+      "id": "f_weavers",
+      "name": "the weavers of Wending",
+      "type": "craft guild",
+      "base": "p_wending",
+      "leader_name": null,
+      "creed": "Good cloth and honest measure",
+      "standing": {
+        "reputation": "the best cloth of the valley",
+        "truth": "afraid of the lord of Ravenhold"
+      }
+    },
+    {
+      "id": "f_church",
+      "name": "the Church",
+      "type": "church",
+      "church": true,
+      "base": "p_chapel",
+      "leader_name": null,
+      "creed": "All wonders belong to Heaven; a wonder outside the altar is witchcraft",
+      "standing": {
+        "reputation": "keeper of oaths and of sanctuary",
+        "truth": "the hermit of the Seven Wells is the only priest who will bless the loom"
+      }
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_ravenhold",
+      "b": "f_weavers",
+      "relation": "lord and townsfolk who pay him toll"
+    },
+    {
+      "a": "f_ravenhold",
+      "b": "f_church",
+      "relation": "wary peace"
+    }
+  ]
+}

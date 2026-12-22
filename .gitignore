@@ -1,0 +1,15 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+# large or duplicate artifacts
+*.zip
+slides_work/render/
+slides_work/placeholder*.png
+slides_work/node_modules/
+
+# local scratch / editor locks
+demo/.work/
+.~lock.*

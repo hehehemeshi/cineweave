@@ -1,0 +1,49 @@
+{
+  "id": "c_van",
+  "name": "Khuất Mộ Vân",
+  "age_at_start": 52,
+  "gender": "nam",
+  "pronoun": "lão",
+  "faction": "f_thietkieu",
+  "role": "phó bảo chủ Thiết Kiều Bảo, cha của Khuất Bá Lâm",
+  "want": "Có đủ Thính Tuyết Tâm Pháp để chứng minh mình xứng đáng",
+  "wound": "Hai mươi năm mang lời từ chối của Mạc Cô Chu",
+  "voice": {
+    "register": "nói ít, giọng đều, không bao giờ lên giọng",
+    "catchphrase": null,
+    "address": {
+      "c_han": "tiểu tử",
+      "c_lam": "Lâm nhi",
+      "c_yen": "tiểu thư"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_thietkieu",
+    "skills": {
+      "k_doankieu": 3
+    },
+    "knows": {
+      "s_killer": "knows",
+      "s_ha": "knows"
+    },
+    "relations": {
+      "c_lam": {
+        "type": "cha con",
+        "feeling": "coi là đứa con phản bội"
+      }
+    }
+  },
+  "look": {
+    "build": "cao, lưng thẳng",
+    "face": "gò má cao",
+    "marks": "sẹo nhỏ ở cằm",
+    "dress": "áo bào xám",
+    "habit": "vuốt chuôi đao khi im lặng"
+  },
+  "standing": {
+    "reputation": "phó bảo chủ nghiêm, công bằng",
+    "truth": "kẻ giết thầy cũ để đoạt tâm pháp"
+  },
+  "status": "reviewed"
+}

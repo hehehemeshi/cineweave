@@ -1,0 +1,2621 @@
+[
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Bản đồ vùng (`regions`)",
+  "meaning": "Danh sách các vùng lớn của thế giới",
+  "source": "[73] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.regions[].name` (world/places.json)",
+  "example": "`the Holmdale` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Khí hậu vùng (`climate`)",
+  "meaning": "Thời tiết đặc trưng của vùng",
+  "source": "[73] [98] [193]; KK mục G (code không đọc)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.regions[].climate`",
+  "example": "`spring: cold clear nights with white frost on the grass` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Vùng nào giáp vùng nào",
+  "meaning": "Quan hệ kề nhau giữa các vùng",
+  "source": "[73] [98] [193]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường; chỉ có `routes` giữa địa điểm",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Đường đi và số ngày (`routes`)",
+  "meaning": "Hai địa điểm cách nhau bao nhiêu ngày đi",
+  "source": "[73] [193] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.routes[].from/to/days/note`",
+  "example": "`a long day's walk on the keepers' path to the charcoal-burners' hearth` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Tên và loại địa điểm (`name`, `type`)",
+  "meaning": "Thẻ địa điểm: tên riêng và loại (trấn, núi, sơn trang...)",
+  "source": "[73] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.places[].name/type`",
+  "example": "`keeper's stead` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Địa thế (`terrain`)",
+  "meaning": "Hình dạng đất đai, vị trí so với nơi khác",
+  "source": "[73] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.places[].terrain`",
+  "example": "`a small clearing at the west edge of Ashenleigh wood` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Thế lực cai quản (`controlled_by`)",
+  "meaning": "Ai giữ địa điểm lúc đầu truyện",
+  "source": "[73] [193]; CH #10",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.places[].controlled_by`",
+  "example": "`f_greyhallow` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Chi tiết đặc trưng (`signature`)",
+  "meaning": "Một chi tiết giác quan nhận ra nơi đó",
+  "source": "[73] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.places[].signature`",
+  "example": "`the spring talks to itself all night, and the elder flowers smell sweet and sour` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Nơi chốn bên trong địa điểm (`spots`)",
+  "meaning": "Chỗ cụ thể (hiên nhà, ngục, thư phòng) mà cảnh dùng",
+  "source": "[573] [581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.places[].spots[].name/detail`",
+  "example": "`the keepers' house` (elder-thirty/world/places.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Nơi chốn đổi người giữ (`hold`)",
+  "meaning": "Sự kiện đổi người đang giữ một nơi",
+  "source": "CH #10",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `hold` (`place`, `to`)",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Thái ấp (`fief`, `service`)",
+  "meaning": "Đất ban từ ai, cho ai, đổi lại phục vụ gì (gói trung cổ)",
+  "source": "CH #10",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `oath`: `fief`, `service`",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Bố cục chỗ (`spot_layout`)",
+  "meaning": "Mốc trong một chỗ và trục hướng, để dàn cảnh và giữ luật 180 độ",
+  "source": "SCH S2",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`$defs.spot_layout` (landmarks, axis); chưa được nối vào `places`",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Khuôn đặt tên (`naming.pattern`)",
+  "meaning": "Cấu trúc tên, ví dụ tên Hán-Việt hai chữ + chữ chỉ địa hình",
+  "source": "[73] [86] [98] [193]; KK mục G",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.naming.pattern` (bản tạm, code không đọc)",
+  "example": "`Old English or Norse-sounding given names` (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Học khuôn tên từ tác giả (cách 4)",
+  "meaning": "Rút cách tác giả đặt địa danh rồi sinh tên mới theo khuôn đó",
+  "source": "[73] [86] [98] [174]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn; xem HS 2.1",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Frontier model sinh tên theo khuôn (cách 2)",
+  "meaning": "Model lớn đề xuất tên và mô tả theo ràng buộc, người chọn",
+  "source": "[73] [86]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có lệnh sinh",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Tự đặt tên bằng tay (cách 1)",
+  "meaning": "Người tự đặt mọi tên và mô tả",
+  "source": "[73]",
+  "status": "bỏ",
+  "where": "không chọn: chậm, khó đủ số lượng",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Ghép tên bằng code (cách 3)",
+  "meaning": "Ghép bảng chữ Hán-Việt với hậu tố sơn, lĩnh, cốc...",
+  "source": "[73]",
+  "status": "bỏ",
+  "where": "không chọn: ra tên vô nghĩa, phải lọc; đã chọn cách 4 + 2",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Công cụ sinh thế giới mới từ khuôn (việc C)",
+  "meaning": "Gõ một mô tả vùng, nhận về vài bộ tên, vùng đất, thế lực để duyệt",
+  "source": "[1710]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "để sau, chờ khuôn đặt tên thật",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Danh sách tên cấm (`banned_names`)",
+  "meaning": "Tên có thật và tên trong tác phẩm gốc không được dùng",
+  "source": "[73] [98] [193] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.naming.banned_names[]`",
+  "example": "`Camelot` (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Tên cấm của chính tác giả",
+  "meaning": "Mọi tên nhân vật và địa danh của tác giả gốc đều cấm",
+  "source": "[73] [98]; HS 2.1",
+  "status": "chỉ bàn, chưa làm",
+  "where": "danh sách hiện do máy tự liệt kê",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Danh xưng đứng trước tên (`naming.titles`)",
+  "meaning": "Ser, Sir, Lord... được phép đứng trước tên",
+  "source": "CH #19",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.naming.titles[]`",
+  "example": "`Sir` (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Địa danh hoàn toàn hư cấu hay pha thật",
+  "meaning": "Câu hỏi về cách tác giả dùng địa danh",
+  "source": "[73] [98] [193]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "câu hỏi bỏ ngỏ, chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Tên Tây trong văn tiếng Việt",
+  "meaning": "Giữ nguyên, phiên âm hay Việt hoá tên phương Tây",
+  "source": "[1938] [1972]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "đã quyết giữ nguyên (Aldwen); không có trường riêng",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Ngôn ngữ của thế giới (`meta.lang`)",
+  "meaning": "Truyện viết tiếng Anh hay tiếng Việt",
+  "source": "SCH (make_schema.py)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.meta.lang`",
+  "example": "`en` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Thể loại / gói thể loại (`meta.genre`)",
+  "meaning": "Chọn gói kiếm hiệp hay trung cổ pha phép",
+  "source": "[111] [1710] [1725] [1731]; CH mục 3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.meta.genre`",
+  "example": "`medieval` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Nhãn loại truyện (`meta.category`)",
+  "meaning": "Nhãn FANTASY cho thế giới",
+  "source": "SCH S8",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.meta.category`",
+  "example": "`FANTASY` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Lịch: số ngày mỗi năm, các mùa",
+  "meaning": "Năm 360 ngày, bốn mùa, để tính ngày và mùa",
+  "source": "[573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.meta.calendar.days_per_year/seasons`",
+  "example": "`autumn` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Ngày có tên (lễ, giỗ) (`named_days`)",
+  "meaning": "Ngày lễ, ngày giỗ trong lịch",
+  "source": "[573]; CH #17",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.meta.calendar.named_days[]`",
+  "example": "`the Feast of the Kindling` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Tên tháng",
+  "meaning": "Lịch có tên cho từng tháng",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Mốc bắt đầu truyện (`start_day`)",
+  "meaning": "Ngày thứ mấy của lịch khi truyện mở",
+  "source": "[111] [180] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey.start_day`",
+  "example": "`570` (elder-thirty/journey/journey.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Thời gian trôi (`time`)",
+  "meaning": "Sự kiện ghi trôi qua bao nhiêu ngày",
+  "source": "[174] [193]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `time` (`days`); hai thế giới dùng `days_before` của cảnh",
+  "example": null
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Khoảng cách giữa hai cảnh (`days_before`)",
+  "meaning": "Số ngày từ cảnh trước tới cảnh này",
+  "source": "[111] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].days_before`",
+  "example": "`2` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Thời điểm trong ngày (`time`)",
+  "meaning": "Bình minh, chiều, đêm... của cảnh",
+  "source": "SCH S1",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.scene_time` qua `stage.scenes[].time`",
+  "example": "`afternoon` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Ánh sáng và bầu trời (`light`)",
+  "meaning": "Nguồn sáng (ai cầm, đặt ở đâu), trời, trăng",
+  "source": "SCH S1",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.scene_light` (sources, sky, moon, note)",
+  "example": "`the hearth fire in the keepers' house, at the very end` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Thế giới, địa lý và đặt tên",
+  "element": "Nơi chốn quen thuộc phản ánh nhân vật",
+  "meaning": "Gắn địa điểm quen thuộc với một nhân vật",
+  "source": "[752] (`fof-m6-01`)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Thế lực: tên và loại",
+  "meaning": "Môn phái, dòng họ, nhà lãnh chúa",
+  "source": "[174] [193] [573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].name/type`",
+  "example": "`the House of Greyhallow` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Căn cứ của thế lực (`base`)",
+  "meaning": "Địa bàn chính",
+  "source": "[193] [573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].base`",
+  "example": "`p_greyhallow` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Người đứng đầu (`leader_name`)",
+  "meaning": "Tên thủ lĩnh thế lực",
+  "source": "[193] [573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].leader_name`",
+  "example": "`Ragnald of Greyhallow` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Nối người đứng đầu với thẻ nhân vật",
+  "meaning": "Thủ lĩnh là một nhân vật đầy đủ, không chỉ là cái tên",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "`leader_name` là chữ, không trỏ mã nhân vật",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Tôn chỉ, tín điều (`creed`)",
+  "meaning": "Câu tôn chỉ, giáo lý; in lên thẻ từ khi tách gói",
+  "source": "[193]; KK mục G; CH #15",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].creed`",
+  "example": "`What the lord needs, the land gives` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Thành viên và thứ bậc nội bộ",
+  "meaning": "Ai thuộc thế lực, ai trên ai",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ có `character.faction`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Chức vị, người kế vị, minh chủ võ lâm",
+  "meaning": "Ngôi chưởng môn, người nối ngôi, minh chủ",
+  "source": "[752]; DX #17; [1122]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "để sau, chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Quy ước giang hồ (danh dự môn phái, thù giữa phái, tranh ngôi)",
+  "meaning": "Cấu trúc giang hồ của truyện kiếm hiệp",
+  "source": "[752]; [821] (phần C)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ dùng làm danh sách câu hỏi kiểm lại trên tác phẩm",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Ma trận thế lực (`faction_relations`)",
+  "meaning": "Quan hệ giữa hai thế lực: liên minh, thù, thần phục",
+  "source": "[92] [98] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.faction_relations[].relation`",
+  "example": "`enmity since Lord Hulmar died at the Elder Well, denied the Cup` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Đổi quan hệ thế lực (`faction`)",
+  "meaning": "Sự kiện đổi quan hệ hai phái",
+  "source": "[174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `faction`",
+  "example": "`peace, sworn at the Elder Well` (elder-thirty/journey/stage-03.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Mục tiêu thế lực và đồng hồ (`goals`, `clock`)",
+  "meaning": "Thế lực có mục tiêu và tiến độ, tiến cả khi vắng nhân vật chính",
+  "source": "[752]; DX #7a",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].goals[]` + `change` type `clock`",
+  "example": "`Make the keeper of the Elder Well heal the lord's son Wulfric, willing or no` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Trạng thái mục tiêu (`goals[].status`)",
+  "meaning": "Mục tiêu đang mở hay đã xong",
+  "source": "SCH (suy từ thế giới khác)",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.factions[].goals[].status`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Danh tiếng và bản chất thế lực (`standing`)",
+  "meaning": "Tiếng chính/tà khác với thực chất",
+  "source": "[752]; DX #16",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.factions[].standing.reputation/truth`",
+  "example": "`its old steward Odric is poisoning the heir and means to rule the house himself` (elder-thirty/world/factions.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Đổi danh tiếng (`reputation`)",
+  "meaning": "Sự kiện làm đổi tiếng của nhân vật hay thế lực",
+  "source": "DX #16",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `reputation`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Thế lực Giáo hội (`church`)",
+  "meaning": "Đánh dấu thế lực là Giáo hội, để xét tà thuật",
+  "source": "CH #16",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.factions[].church`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Xã hội: tước vị (`society.titles`)",
+  "meaning": "Hệ thống tước và cách gọi",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.society.titles`",
+  "example": "`Lord for the master of a hall, Sir before a knight's name` (elder-thirty/world/society.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Xã hội: lễ nghi (`etiquette`)",
+  "meaning": "Lễ nghi, cách xưng hô, nghi thức thề",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.society.etiquette`",
+  "example": "`A man who swears to serve a woman kneels and lays his sword across her hands` (elder-thirty/world/society.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Xã hội: tiền (`money`)",
+  "meaning": "Đơn vị tiền và cách trả",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.society.money`",
+  "example": "`silver pennies; the keepers take no pay for the Cup, only bread and wool` (elder-thirty/world/society.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Xã hội: luật (`law`)",
+  "meaning": "Ai xét xử, luật lệ",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.society.law`",
+  "example": "`the lord judges in his hall and may hang a man taken in his house by night` (elder-thirty/world/society.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Xã hội: tín ngưỡng (`belief`)",
+  "meaning": "Tôn giáo, điều người ta tin",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.society.belief`",
+  "example": "`the Church blesses the Elder Well as a holy spring` (elder-thirty/world/society.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Người ở thời khác nói và nghĩ khác",
+  "meaning": "Lời nói, mối bận tâm theo thời đại và tầng lớp",
+  "source": "[752] (`fof-m6-06`)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "In xã hội chỉ khi cảnh cần",
+  "meaning": "Chia trường thẻ thành 'luôn có' và 'chỉ khi cảnh cần'",
+  "source": "[686]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py` (ngân sách độ dài bỏ khối ít quan trọng); không có cờ riêng cho xã hội",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Lời thề (`oaths`, `oath`)",
+  "meaning": "Ai thề với ai, thề gì; giữ, giải hay bội",
+  "source": "CH #8, #9; [1752]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.oaths[]` + `change` type `oath` (`act`)",
+  "example": "`to keep the Elder Well and its keeper as warden, all his days` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Kiểu lời thề theo gói (`kind`)",
+  "meaning": "Kết nghĩa, thề độc, chư hầu, lời nguyện, phục vụ quý bà",
+  "source": "CH #8; README",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` oath `kind`; `initial.oaths[].kind`",
+  "example": "`vow` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Tình yêu cung đình (`love_service`, vật tin)",
+  "meaning": "Phục vụ một quý bà, vật tin, giữ kín",
+  "source": "CH #22; [1752]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` oath `token`; `secret`, `confidants` chỉ có trong code",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Nghi thức (`rites`)",
+  "meaning": "Nghi lễ cần làm trước khi dùng phép",
+  "source": "README (gói trung cổ)",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.rites[]` (rỗng ở cả hai thế giới), `stage.scenes[].rites[]`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Kiêng đánh nhau ngày lễ (`fight`)",
+  "meaning": "Cảnh có đánh nhau; cảnh báo nếu rơi vào ngày lễ",
+  "source": "CH #17",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].fight` + `named_days.kind`",
+  "example": "`feast` (elder-thirty/world/meta.json)"
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Biết qua xưng tội (`how: confession`)",
+  "meaning": "Cách biết riêng của trung cổ, tự buộc giữ kín",
+  "source": "CH #12",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` knowledge `how` (chuỗi tự do)",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Biết mà bị buộc giữ kín (`bound`)",
+  "meaning": "Ấn tín, lời thề giữ bí mật môn phái",
+  "source": "CH #12",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`state.py`, cảnh báo `BOUND`; schema không có `bound`",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Chiến tranh, vây thành, chuộc tù binh",
+  "meaning": "Phần trung cổ chưa có",
+  "source": "README; `packs/medieval.py` NOT_DEFINED",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Toà án Giáo hội",
+  "meaning": "Xét xử tà thuật, rút phép thông công",
+  "source": "README; `packs/medieval.py` NOT_DEFINED",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Cuộc truy tìm (quest), hội đấu thương",
+  "meaning": "Khung truyện hiệp sĩ tương ứng kỳ ngộ, luận võ",
+  "source": "[111]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "bảng đối chiếu thể loại; không có trường",
+  "example": null
+ },
+ {
+  "group": "Phe phái và xã hội",
+  "element": "Bộ quy tắc hiệp sĩ (thay hiệp nghĩa)",
+  "meaning": "Quy tắc danh dự của hiệp sĩ",
+  "source": "[111] [1710]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường; chỉ là chữ trong `society`/`creed`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Nguồn sức mạnh (`power.sources`)",
+  "meaning": "Các loại sức mạnh của thế giới",
+  "source": "[86] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.sources[]` (code không đọc)",
+  "example": "`craft of arms` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Thứ bậc (`power.ranking`)",
+  "meaning": "Ai hơn ai, mô tả bằng lời",
+  "source": "[86] [98] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.ranking` (một câu, code không đọc)",
+  "example": "`Knights are known by their deeds, not by grades.` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Thứ bậc cao thủ thành danh sách có kiểm / bảng xếp hạng",
+  "meaning": "Danh sách ai hơn ai để kết quả giao đấu không trái thứ bậc",
+  "source": "[519] [686] [752]; DX #18",
+  "status": "bỏ",
+  "where": "không có nguồn học thuật; `packs/wuxia.py` NOT_DEFINED",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Tên và loại sức mạnh (`name`, `kind`)",
+  "meaning": "Môn võ hay phép có tên, thuộc loại nào",
+  "source": "[86] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].name/kind`",
+  "example": "`the healing of the Elder Cup` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Làm được gì (`does`)",
+  "meaning": "Mô tả việc sức mạnh làm được khi không có tầng",
+  "source": "CH #1",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].does`",
+  "example": "`when a keeper holds the Elder Cup and speaks the name of the Elder Well` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Cách có được (`acquired_by`)",
+  "meaning": "Sư truyền, bí kíp, kỳ ngộ, truyền công",
+  "source": "[86] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].acquired_by`",
+  "example": "`years as a squire at Greyhallow, beside the young Ragnald` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Cái giá (`cost`)",
+  "meaning": "Luyện hay dùng thì mất gì",
+  "source": "[86] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].cost`",
+  "example": "`the hurt or sickness passes into the keeper's own body and lies on her for three days` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Giới hạn: không làm được gì (`limits`)",
+  "meaning": "Ràng buộc kiểu Sanderson",
+  "source": "[752]; DX #10",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].limits[]`",
+  "example": "`it cannot raise the dead` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Điểm yếu (`weakness`)",
+  "meaning": "Chỗ kẻ thù khai thác được",
+  "source": "[752]; DX #10",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].weakness[]`",
+  "example": "`a keeper can feel by laying her palm on a hurt whether it is a death-hurt, but only by touch` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Lấy sức từ đâu (`source`)",
+  "meaning": "Câu hỏi thứ hai của Sanderson",
+  "source": "DX #11",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].source`",
+  "example": "`the keeper's own body, and the water of the Elder Well` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Dùng được bao lâu (`duration`)",
+  "meaning": "Thời lượng tác dụng",
+  "source": "DX #11",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].duration`",
+  "example": "`the healing is at once; the keeper bears the hurt three days` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Tương khắc (`counters`)",
+  "meaning": "Môn nào chế môn nào",
+  "source": "[86] [98] [519] [573]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].counters[]` (rỗng ở cả hai thế giới)",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Ai sở hữu (`owner_faction`)",
+  "meaning": "Phái hay gia tộc giữ môn",
+  "source": "[86] [98] [519]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].owner_faction` (null ở cả hai thế giới)",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Số tầng (`levels`)",
+  "meaning": "Võ công có tầng; tầng không bắt buộc từ khi tách gói",
+  "source": "[86] [519]; CH #1",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].levels` (gói trung cổ không dùng)",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Mỗi tầng làm được gì (`level_notes`)",
+  "meaning": "Mô tả từng tầng để writer biết tầng hai khác tầng một",
+  "source": "[573] [581]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].level_notes`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Tên chiêu thức",
+  "meaning": "Tên từng chiêu của một môn",
+  "source": "[573]; HS 2.4",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Luật 'mỗi tầng ít nhất một tháng' thành phép kiểm",
+  "meaning": "Kiểm thời gian luyện giữa hai lần lên tầng",
+  "source": "[573] [686]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ là câu trong luật cứng của sample-wuxia",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Truyền thừa: cách truyền và họ (`transmission.by/family`)",
+  "meaning": "Sư truyền, gia truyền, bí kíp, làm cận vệ, Giáo hội",
+  "source": "[752]; DX #15; CH #4, #5",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].transmission.by/family`",
+  "example": "`squire` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Chỉ truyền cho người giữ chức (`restricted`)",
+  "meaning": "Môn chỉ truyền cho chưởng môn hay con gái dòng giữ",
+  "source": "DX #15",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].transmission.restricted` (code không đọc)",
+  "example": "`only to a daughter of the keepers' line` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Bí kíp cho từng tầng (`manuals`)",
+  "meaning": "Phải giữ bí kíp mới lên được tầng",
+  "source": "DX #15",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].transmission.manuals`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Luyện sai hoá điên (`deviation`)",
+  "meaning": "Hậu quả luyện sai",
+  "source": "DX #15",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].transmission.deviation`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Binh khí cần cho môn (`weapon`)",
+  "meaning": "Kiếm pháp phải cầm kiếm",
+  "source": "[573] [581]; CH (việc C)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].weapon` + `items[].weapon_type`",
+  "example": "`sword` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Vật phải giữ khi dùng (`needs_items`)",
+  "meaning": "Thánh tích, chén... phải giữ lúc vào cảnh",
+  "source": "[1972] (việc C)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].needs_items[]`",
+  "example": "`i_cup` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Giới hạn số lần dùng (`uses`)",
+  "meaning": "Mỗi N ngày dùng được K lần",
+  "source": "CH #3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].uses.times/per_days`",
+  "example": "`30` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Trả giá mỗi lần dùng (`pay_each_use`, `cost_paid`)",
+  "meaning": "Ghi giá đã trả trong chính cảnh dùng",
+  "source": "CH #2, #23",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`skills[].pay_each_use` + `change` type `cost_paid`",
+  "example": "`takes the dale child's lung-fever into her own body for three days` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Thước đo giá (`meters`, `cost_meter`)",
+  "meaning": "Con số theo dõi được, ví dụ tuổi thọ còn lại",
+  "source": "[1752] [1938] [1972]; CH câu hỏi 2",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.meters[]`, `skills[].cost_meter`, `character.initial.meters`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Phép hợp đạo hay tà thuật (`magic.standing`)",
+  "meaning": "Phép bị coi là tà thì xét khi Giáo hội thấy",
+  "source": "CH #16",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.power.skills[].magic.standing`",
+  "example": "`lawful` (elder-thirty/world/power.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Nguồn gốc phép (tự nhiên, hắc thuật, ơn trên, tiên)",
+  "meaning": "Phân loại nguồn của phép trong gói trung cổ",
+  "source": "CH mục 3",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ ghi bằng chữ trong `kind`/`source`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Nghi thức cần cho phép (`magic.needs.rite`)",
+  "meaning": "Phép cần làm nghi thức trong cảnh",
+  "source": "README",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.power.skills[].magic.needs.rite`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Kiểu hệ thống sức mạnh rút từ tác giả",
+  "meaning": "Tác giả dựng sức mạnh thế nào (tầng, giá, truyền thừa)",
+  "source": "[193] mục 9",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Sức mạnh từng người theo chặng",
+  "meaning": "Mỗi nhân vật đã học gì, đến đâu, ở mỗi chặng",
+  "source": "[86] [92] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.skills`; `change` type `power` chưa dùng ở hai thế giới",
+  "example": "`1` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Lên tầng (`power`)",
+  "meaning": "Sự kiện nhân vật đạt tầng mới",
+  "source": "[174] [193]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `power` (`who`, `skill`, `level`)",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Thương tích (`injury`)",
+  "meaning": "Vết thương thêm vào, chữa, ai gây",
+  "source": "[86] [92] [174]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `injury` (`add`, `heal`, `by`)",
+  "example": "`a broken head from a cudgel` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Thương tích lúc đầu (`initial.injuries`)",
+  "meaning": "Vết thương mang từ trước chặng 1",
+  "source": "[193] (trạng thái ban đầu)",
+  "status": "có trong code, chưa có trong schema",
+  "where": "có trong dữ liệu và `state.py`, thiếu trong schema",
+  "example": "`the poison laid in him a little each night since midwinter` (elder-thirty/characters/c_wulfric.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Bị yểm có điều kiện giải (`release`, `met`)",
+  "meaning": "Trạng thái chỉ giải khi thoả điều kiện; cả độc có giải dược",
+  "source": "CH #21",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` injury `release`, `met`",
+  "example": null
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Báo trước sức mạnh quyết định (`decisive`)",
+  "meaning": "Sức mạnh quyết định cao trào phải được người đọc thấy trước",
+  "source": "DX #12; CH #7",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].uses_skills[].decisive`",
+  "example": "`true` (elder-thirty/journey/stage-03.json)"
+ },
+ {
+  "group": "Hệ thống sức mạnh và phép",
+  "element": "Báo trước bằng lời đồn (`rumour`)",
+  "meaning": "Lời đồn về sức mạnh cũng tính là báo trước",
+  "source": "CH #7",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `rumour`",
+  "example": "`the keeper of the Elder Well heals with the Elder Cup what no leech can mend, but only once in thirty days` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Sổ vật phẩm (`items`)",
+  "meaning": "Binh khí, bảo vật, ai đang giữ",
+  "source": "[111] [174] [193] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.items[].name/kind`",
+  "example": "`the Elder Cup` (elder-thirty/world/items.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Chi tiết nhận dạng (`detail`)",
+  "meaning": "Một chi tiết để nhận ra vật",
+  "source": "[581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.items[].detail`",
+  "example": "`a plain long sword in a scabbard of worn red leather` (elder-thirty/world/items.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Binh khí trong sổ (`weapon_type`)",
+  "meaning": "Loại binh khí của vật",
+  "source": "[573] [581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.items[].weapon_type`",
+  "example": "`sword` (elder-thirty/world/items.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Người giữ (`holder`)",
+  "meaning": "Vật đang ở tay ai lúc đầu",
+  "source": "[111] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.items[].holder`",
+  "example": "`c_ermyn` (elder-thirty/world/items.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Vật đổi chủ (`item`)",
+  "meaning": "Sự kiện chuyển vật, có cờ bị lấy đi",
+  "source": "[174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `item` (`to`, `taken`)",
+  "example": "`c_ragnald` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Vật mất hoặc bị huỷ (`item_lost`)",
+  "meaning": "Vật bị huỷ, đánh mất hay bỏ lại",
+  "source": "SCH S5",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `item_lost` (`how`, `where`)",
+  "example": null
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Dùng vật trong cảnh (`uses_items`)",
+  "meaning": "Ai dùng vật gì; phải đang giữ",
+  "source": "[519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].uses_items[]`",
+  "example": "`i_cup` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Vật phẩm",
+  "element": "Vật tin (`token`)",
+  "meaning": "Vật trao trong lời thề phục vụ quý bà",
+  "source": "CH #22",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` oath `token`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Bí mật (`secrets`)",
+  "meaning": "Sự thật mà một số nhân vật chưa biết",
+  "source": "[86] [92] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.secrets[].id/text`",
+  "example": "`Ermyn's mother Wynna did not run off with a pedlar` (elder-thirty/world/secrets.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Bí mật chỉ có từ cảnh nào (`from_scene`)",
+  "meaning": "Bí mật không được nhắc trước khi việc xảy ra",
+  "source": "[573] [581] [686]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.secrets[].from_scene`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Ma trận hiểu biết (biết / nghi / không biết)",
+  "meaning": "Nhân vật với bí mật",
+  "source": "[92] [98] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.knows` + `change` type `knowledge` (`to`)",
+  "example": "`knows` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Cách biết (`how`, `from`)",
+  "meaning": "Tự thấy, nghe kể, suy ra, nghe lỏm; nghe từ ai",
+  "source": "[752]; DX #1",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` knowledge `how`, `from`",
+  "example": "`inferred` (elder-thirty/journey/stage-02.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Niềm tin sai (`false_belief`)",
+  "meaning": "Nhân vật tin sai điều gì; tự mất khi biết sự thật",
+  "source": "[752]; DX #1; [1122]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `false_belief` (`holds`, `about`, `how`, `drop`)",
+  "example": "`the keeper let Lord Hulmar die at the Elder Well out of spite` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Người đọc là một người biết (`reveal`)",
+  "meaning": "Điều đã tiết lộ cho người đọc; người đọc biết mà nhân vật chưa",
+  "source": "DX #2; [1112] [1122]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `reveal`",
+  "example": "`s_wynna` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Bí ẩn: điều người đọc chưa khẳng định cũng chưa phủ định",
+  "meaning": "Định nghĩa bí ẩn theo lý thuyết fabula",
+  "source": "[821]; DX #2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường riêng; chỉ suy từ `reveal` và câu hỏi mở",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Bí mật đang dùng trong cảnh (`secrets_in_play`)",
+  "meaning": "Bí mật liên quan đến cảnh",
+  "source": "[400]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`stage.scenes[].secrets_in_play[]`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Hành động theo bí mật (`acts_on_secrets`)",
+  "meaning": "Ai hành động theo bí mật nào; phải biết hoặc nghi",
+  "source": "[92] [193]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`stage.scenes[].acts_on_secrets[]`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Dự định lộ bí mật ở chặng nào",
+  "meaning": "Kế hoạch tiết lộ",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Danh tính bị che (`known_as`, `identity_secret`)",
+  "meaning": "Tên đang được gọi khác tên thật",
+  "source": "CH #20",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`character.initial.known_as`, `character.identity_secret`, `change` type `known_as`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Tiền sử (`prehistory`)",
+  "meaning": "Việc xảy ra trước chặng 1, ai liên quan, bí mật nào",
+  "source": "[180] [193] [573] [581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.prehistory[].when/text/involves/secret`",
+  "example": "`nineteen years before the tale, when Ermyn was a babe` (elder-thirty/world/prehistory.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Mốc tuổi và ngày chốt sớm",
+  "meaning": "Chốt sớm vài mốc tuổi, ngày tháng",
+  "source": "[180] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.age_at_start` + `prehistory.when`",
+  "example": "`20` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Câu hỏi còn mở (`question`, `answer`)",
+  "meaning": "Điều truyện chưa trả lời",
+  "source": "[180] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `question`/`answer`",
+  "example": "`Can Gerwin, unarmed and hurt, win Ermyn back from Greyhallow?` (elder-thirty/journey/stage-02.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Sổ cài cắm (`plant`, `payoff`)",
+  "meaning": "Chi tiết gieo ở đâu, trả ở đâu",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `plant`/`payoff`",
+  "example": "`thirty notches cut in the door-post of the keepers' house, one to be pared away each morning` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Trạng thái mạch dở (`development`)",
+  "meaning": "Mạch mở, đã tiến, bị chặn, đã giải quyết; gộp tuyến, cài cắm, câu hỏi",
+  "source": "[752]; DX #4; [1112]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `development`",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Sự thật có thời hạn hiệu lực / tra lịch sử",
+  "meaning": "Điều này đúng từ cảnh nào đến cảnh nào",
+  "source": "[752]; DX #8",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lệnh `memory.py history` (tính từ chạy lại)",
+  "example": null
+ },
+ {
+  "group": "Bí mật, hiểu biết và tiền sử",
+  "element": "Nhánh giả định",
+  "meaning": "Các diễn biến có thể xảy ra",
+  "source": "[752]; DX #7",
+  "status": "bỏ",
+  "where": "bằng chứng yếu: bỏ đi chỉ giảm 1,50 điểm",
+  "example": null
+ },
+ {
+  "group": "Luật cứng",
+  "element": "Luật cứng (`hard_rules`)",
+  "meaning": "Điều không bao giờ xảy ra trong thế giới",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.hard_rules[].text`",
+  "example": "`The Cup heals once in thirty days, and no more.` (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Luật cứng",
+  "element": "Kiểm luật cứng bằng code",
+  "meaning": "Biến luật thành phép kiểm thay vì chỉ in",
+  "source": "[111] [400] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "world_part.hard_rules[].check → $defs/rule_check; authormem/hard_rules.py (2026-12-17)",
+  "example": "{\"kind\": \"skill_limit\", \"skill\": \"k_cup\", \"times\": 1, \"per_days\": 30, \"per\": \"world\"} (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Tên và mã (`name`, `id`)",
+  "meaning": "Danh tính nhân vật",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.name/id`",
+  "example": "`Ermyn` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Tuổi ở chặng 1 (`age_at_start`)",
+  "meaning": "Tuổi lúc mở truyện; tuổi sau tính tự động",
+  "source": "[193] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.age_at_start`",
+  "example": "`20` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Thế lực của nhân vật (`faction`)",
+  "meaning": "Nhân vật thuộc phe nào",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.faction`",
+  "example": "`f_well` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Vai trong truyện (`role`)",
+  "meaning": "Nhân vật là ai trong truyện",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.role`",
+  "example": "`the young keeper of the Elder Well` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Giới tính (`gender`)",
+  "meaning": "Cần để chọn đại từ",
+  "source": "[573] [581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.gender`",
+  "example": "`female` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Đại từ người kể dùng (`pronoun`)",
+  "meaning": "Hắn, y, nàng, she...",
+  "source": "[581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.pronoun`",
+  "example": "`she` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Họ, nhà (`house`)",
+  "meaning": "Dòng họ riêng, không suy từ chữ đầu tên",
+  "source": "CH #4",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.house`",
+  "example": "`the keepers of the Elder Well` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Tước vị (`title`)",
+  "meaning": "Hiệp sĩ, lãnh chúa; do người khác phong",
+  "source": "CH #6",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.title`",
+  "example": "`knight` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Phong tước, tước tước (`title` change)",
+  "meaning": "Sự kiện đổi tước",
+  "source": "CH #6",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `title`",
+  "example": null
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Muốn gì (`want`)",
+  "meaning": "Bắt buộc; phải thể hiện qua hành động",
+  "source": "[86] [98] [180] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.want`",
+  "example": "`to come home to the well alive with Gerwin, and to owe Greyhallow nothing` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Vết thương và nỗi sợ (`wound`)",
+  "meaning": "Điều kéo nhân vật lại",
+  "source": "[86] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.wound`",
+  "example": "`her mother Wynna was cheated to her death at Greyhallow` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Giọng nói: cách nói (`voice.register`)",
+  "meaning": "Nói dài hay ngắn, kiểu câu",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.voice.register`",
+  "example": "`quick and plain, asks straight questions` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Câu cửa miệng (`catchphrase`)",
+  "meaning": "Câu nhân vật hay nói",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.voice.catchphrase`",
+  "example": "`On my faith` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Cách xưng hô với từng người (`address`)",
+  "meaning": "Gọi từng người là gì",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.voice.address`",
+  "example": "`Master Odric` (elder-thirty/characters/c_gerwin.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Nhân vật không nói (`speaks`)",
+  "meaning": "`false` thì không có lời thoại (con chó Fell)",
+  "source": "SCH (make_schema.py)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.speaks`",
+  "example": "`false` (elder-thirty/characters/c_fell.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Được làm điểm nhìn (`can_be_pov`)",
+  "meaning": "Có được kể qua mắt người này không",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.can_be_pov`",
+  "example": "`true` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Trạng thái ban đầu: nơi ở (`initial.place`)",
+  "meaning": "Nhân vật ở đâu lúc mở truyện",
+  "source": "[174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.place`",
+  "example": "`p_elderwell` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Ngoại hình (`look`: build, face, marks, dress)",
+  "meaning": "Dáng, mặt, dấu vết, ăn mặc",
+  "source": "[519] [526] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.look.*`",
+  "example": "`a small white scar on the palm of her right hand` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Thói quen (`look.habit`)",
+  "meaning": "Tật riêng",
+  "source": "[519] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.look.habit`",
+  "example": "`rubs her thumb across the scar on her palm when she is thinking` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Đổi ngoại hình (`look` change)",
+  "meaning": "Sẹo lành, áo rách theo truyện",
+  "source": "[686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `look` (`key`, `value`)",
+  "example": "`fair hair like flax, great dark eyes, and colour in his cheeks again` (elder-thirty/journey/stage-03.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Cung phát triển (`arc`)",
+  "meaning": "Niềm tin lúc đầu và lúc cuối",
+  "source": "[519] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.arc.start/end`",
+  "example": "`Greyhallow took my mother's life; it shall never have a gift of mine` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Đổi niềm tin (`belief`)",
+  "meaning": "Sự kiện đổi niềm tin trên cung",
+  "source": "[686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `belief`",
+  "example": "`the child of Greyhallow is no enemy of mine` (elder-thirty/journey/stage-03.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Danh tiếng và bản chất nhân vật (`standing`)",
+  "meaning": "Tiếng bên ngoài khác con người thật",
+  "source": "DX #16; [1122]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.standing.reputation/truth`",
+  "example": "`the keeper of Elderwell, whom Greyhallow says let Lord Hulmar die` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Sống chết (`status`)",
+  "meaning": "Người chết không có mặt trong cảnh",
+  "source": "[519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`change` type `status` (`to: dead`)",
+  "example": "`dead` (elder-thirty/journey/stage-03.json)"
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Quá khứ riêng",
+  "meaning": "Lý lịch riêng của từng nhân vật",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ có `prehistory.involves`",
+  "example": null
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Ký ức mang theo (`memory`, `recalls`)",
+  "meaning": "Hình ảnh cụ thể để cảnh sau gợi lại",
+  "source": "[92] [98] [174] [193]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` type `memory`; `stage.scenes[].recalls[]`",
+  "example": null
+ },
+ {
+  "group": "Nhân vật",
+  "element": "Ký ức lúc đầu (`initial.memories`)",
+  "meaning": "Ký ức có từ trước chặng 1",
+  "source": "[92]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`state.py` đọc `initial.memories`; schema không có",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Ma trận quan hệ có chiều (A→B khác B→A)",
+  "meaning": "Hàng nghĩ gì về cột",
+  "source": "[92] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.relations.<mã>` + `change` type `relation` (`from`, `to`, `set`)",
+  "example": "`enemy at the door` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Loại quan hệ (`type`)",
+  "meaning": "Sư đồ, kết nghĩa, tình yêu, thù, chủ tớ",
+  "source": "[86] [92]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.relations.<mã>.type`",
+  "example": "`plighted, he the warden of her well` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Tình cảm hiện tại (`feeling`)",
+  "meaning": "Một hai từ kèm mức độ",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`character.initial.relations.<mã>.feeling`",
+  "example": "`love` (elder-thirty/characters/c_ermyn.json)"
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Thang điểm tình cảm (−3 đến +3)",
+  "meaning": "So được mức độ giữa hai thời điểm",
+  "source": "[573] [686]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "tình cảm là chữ tự do",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Sổ ân, nợ (`add_debt`, `settle_debt`)",
+  "meaning": "Ai nợ ai điều gì, đã trả chưa",
+  "source": "[86] [92] [98]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` relation `add_debt`/`settle_debt`",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Mang thù hai chiều (`add_grudge`, `settle_grudge`)",
+  "meaning": "Báo ân đi cùng báo thù",
+  "source": "[752]; DX #14",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` relation `add_grudge` (`text`, `for`)",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Báo thù cho ai (`for`)",
+  "meaning": "self, family, friend, justice; gói thêm school / lord, house, church",
+  "source": "DX #14; CH #11",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`change` relation `add_grudge.for`",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Điều đang giấu (`hiding`)",
+  "meaning": "Thứ người này không cho người kia biết",
+  "source": "[86] [92] [98]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`character.initial.relations.<mã>.hiding`",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Vật cản (`obstacle`)",
+  "meaning": "Môn quy, thù nhà, lời thề ngăn hai người",
+  "source": "[86] [92] [98]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`state.py`/`card.py` đọc `obstacle` trong `relation.set`; schema để `set` không định kiểu",
+  "example": null
+ },
+ {
+  "group": "Quan hệ và tình cảm (ma trận quan hệ)",
+  "element": "Hệ thống tình cảm theo chặng",
+  "meaning": "Quan hệ đang ở mức nào tại mỗi chặng",
+  "source": "[86] [92]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "tính bằng chạy lại thay đổi (`state.py`), không lưu",
+  "example": null
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Ba tầng hành trình → chặng → cảnh",
+  "meaning": "Dàn ý ba tầng theo DOC",
+  "source": "[180] [193] [201]; KBS",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey`, `stage`, `stage.scenes[]`",
+  "example": "`s1-1` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Câu hỏi chủ đề của hành trình (`theme`)",
+  "meaning": "Hành trình trỏ tới chủ đề",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey.theme`",
+  "example": "`t_owed` (elder-thirty/journey/journey.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Điểm đầu (`start`)",
+  "meaning": "Tình thế mở truyện",
+  "source": "[193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey.start`",
+  "example": "`The spring after Hulmar's death, Ermyn keeps the Elder Well with Gerwin as her plighted warden` (elder-thirty/journey/journey.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Điểm cuối (`end`)",
+  "meaning": "Tình thế kết truyện",
+  "source": "[193] [573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey.end`",
+  "example": "`On the thirtieth morning Ermyn names Odric as the poisoner before the hall of Greyhallow` (elder-thirty/journey/journey.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Truyện đã kết (`complete`)",
+  "meaning": "Bật các cảnh báo cuối truyện",
+  "source": "[1112] [1122]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`journey.complete`",
+  "example": "`true` (elder-thirty/journey/journey.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: nơi (`place`)",
+  "meaning": "Chặng diễn ra ở đâu",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.place`",
+  "example": "`p_elderwell` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: thử thách (`trial`)",
+  "meaning": "Thử thách của chặng",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.trial`",
+  "example": "`Keep the keeper and the spent Cup safe at the well while the borrowed fever lies on her` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: được (`gained`)",
+  "meaning": "Nhân vật được gì",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.gained` (code không đọc)",
+  "example": "`nothing but a count of thirty days` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: mất (`lost`)",
+  "meaning": "Nhân vật mất gì",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.lost` (code không đọc)",
+  "example": "`Ermyn, the Elder Cup and Gerwin's sword, carried off to Greyhallow by night` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: nhận ra (`realised`)",
+  "meaning": "Điều nhân vật hiểu ra",
+  "source": "[92] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.realised`",
+  "example": "`Greyhallow has not forgotten Hulmar, and its new lord means to take what he wants` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chặng: được mất gì nếu thua (`stakes`)",
+  "meaning": "Mức thử thách",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.stakes`",
+  "example": "`Ermyn's freedom and life, and Gerwin's` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Mức thử thách tăng dần (`stakes_level`)",
+  "meaning": "Số để kiểm thử thách không nhẹ dần",
+  "source": "[180] [193] [573]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.stakes_level`",
+  "example": "`1` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Sườn hành trình rút từ tác giả",
+  "meaning": "Các chặng quen thuộc: mất mát, kỳ ngộ, phản bội, chọn lựa cuối",
+  "source": "[92] [98] [174] [193]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Chương (`chapters`)",
+  "meaning": "Tên chương, các cảnh, chương kết bằng gì",
+  "source": "[519] [526] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`chapters.chapters[].title/scenes/ends_on`",
+  "example": "`The Taking at the Well` (elder-thirty/journey/chapters.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Lý do chia chương (`split_reason`)",
+  "meaning": "Vì sao cắt cảnh vào chương này",
+  "source": "SCH (suy từ thế giới)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`chapters.chapters[].split_reason`",
+  "example": "`s1-1 is the healing of the dale child by day at the well` (elder-thirty/journey/chapters.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Tuyến truyện (`threads`)",
+  "meaning": "Tên tuyến và câu hỏi của tuyến",
+  "source": "[519] [526] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`threads.threads[].name/question`",
+  "example": "`Who is killing the boy Wulfric, and will he live?` (elder-thirty/journey/threads.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Cảnh thuộc tuyến nào, khép tuyến (`thread`, `thread_resolves`)",
+  "meaning": "Mỗi cảnh ghi tuyến; cảnh khép tuyến",
+  "source": "[686]; DX #4",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].thread/thread_resolves`",
+  "example": "`th_well` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Thứ tự kể khác thứ tự xảy ra (`told_as`)",
+  "meaning": "Hồi tưởng, kể trước; fabula và syuzhet",
+  "source": "[752]; DX #3; [1122]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`checks.py`, `card.py` đọc `told_as`; schema không có",
+  "example": null
+ },
+ {
+  "group": "Hành trình và tuyến truyện",
+  "element": "Độ dài mong muốn của cảnh",
+  "meaning": "Cảnh dài bao nhiêu chữ",
+  "source": "[573]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "chỉ có `--length` của thẻ train (`train_card.py`); không có trường trong memory",
+  "example": null
+ },
+ {
+  "group": "Cảnh",
+  "element": "Nơi và chỗ cụ thể của cảnh (`place`, `spot`)",
+  "meaning": "Cảnh ở địa điểm nào, chỗ nào",
+  "source": "[193] [581]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].place/spot`",
+  "example": "`sp_well` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Ai có mặt (`present`, tối đa 5)",
+  "meaning": "Danh sách người có mặt",
+  "source": "[193] [201]; KBS",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].present[]`",
+  "example": "`c_ermyn` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Kể qua mắt ai (`pov`)",
+  "meaning": "Nhân vật điểm nhìn của cảnh",
+  "source": "[111] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].pov`",
+  "example": "`c_ermyn` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Vài ý nghĩ chính của nhân vật điểm nhìn",
+  "meaning": "Chỉ chọn vài ý nghĩ cốt lõi trong đầu người kể",
+  "source": "[752] (`fof-m2-03`)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường; chỉ có `mood`",
+  "example": null
+ },
+ {
+  "group": "Cảnh",
+  "element": "Tóm tắt cảnh (`summary`)",
+  "meaning": "Một đoạn tóm cảnh",
+  "source": "[519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].summary`",
+  "example": "`On a spring afternoon a dale-wife carries her son` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Ghi chú chủ đề của cảnh (`theme_note`)",
+  "meaning": "Chủ đề hiện ra thế nào trong cảnh",
+  "source": "[86] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].theme_note`",
+  "example": "`the price of the Cup is paid in full before the reader sees anyone demand it` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Danh sách sự kiện (`events`)",
+  "meaning": "Cảnh là chuỗi sự kiện kèm thay đổi",
+  "source": "[174] [193] [201]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].events[].id/text/changes`",
+  "example": "`On a mild spring afternoon a dale-wife from Holmdale toils up from the high road` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Sự kiện then chốt (`key`)",
+  "meaning": "Bản viết thiếu nó thì không được chọn",
+  "source": "README (2026-12-15)",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].events[].key`",
+  "example": "`true` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Tâm trạng vào và ra (`mood`)",
+  "meaning": "Mỗi người vào cảnh và ra cảnh với tâm trạng gì",
+  "source": "[519] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].mood.<mã>.in/out`",
+  "example": "`steady and tender with the sick child` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Giá trị xoay trong cảnh (`value`)",
+  "meaning": "Một giá trị đổi dấu từ + sang − hay ngược lại",
+  "source": "[752]; DX #9",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].value.name/in/out`",
+  "example": "`the safety of the well` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Nối giá trị xoay với chủ đề",
+  "meaning": "Mỗi lần xoay chứng minh chủ đề hay phản chủ đề",
+  "source": "[752]; DX #9",
+  "status": "bỏ",
+  "where": "trang của McKee không nói vậy; ý lấy từ bản tóm tắt nên bỏ",
+  "example": null
+ },
+ {
+  "group": "Cảnh",
+  "element": "Nhân vật phụ vô danh (`extras`)",
+  "meaning": "Nhóm, số người, phe, kết cục",
+  "source": "[519] [686]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].extras[].label/count/faction/fate`",
+  "example": "`a dale-wife of Holmdale and her small son` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Vì sao người phe có mặt không ra tay (`holds_back`)",
+  "meaning": "Giải thích cho người không tên đứng yên",
+  "source": "SCH (2026-12-16); cảnh báo THREAT_IDLE",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].extras[].holds_back`",
+  "example": "`he loved Gerwin as a foundling boy` (elder-thirty/journey/stage-02.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Cảnh có đánh nhau (`fight`)",
+  "meaning": "Cờ cho luật kiêng ngày lễ",
+  "source": "CH #17",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].fight`",
+  "example": "`true` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Dùng sức mạnh trong cảnh (`uses_skills`)",
+  "meaning": "Ai dùng môn nào; phải đã học",
+  "source": "[86] [519]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`stage.scenes[].uses_skills[].who/skill`",
+  "example": "`k_cup` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Kịch bản theo beat (`script`)",
+  "meaning": "Dòng hành động, thoại, lời dẫn, chuyển cảnh, trỏ về sự kiện",
+  "source": "SCH S4",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.script_line` qua `stage.scenes[].script[]`",
+  "example": "`transition` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Người nói trong kịch bản (`script.speaker`)",
+  "meaning": "Ai nói dòng thoại",
+  "source": "SCH S4",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`script_line.speaker`",
+  "example": "`c_ermyn` (elder-thirty/journey/stage-01.json)"
+ },
+ {
+  "group": "Cảnh",
+  "element": "Trạng thái duyệt của cảnh (`status`)",
+  "meaning": "Cảnh đã duyệt mới được cắt thẻ",
+  "source": "[180] [193] [400]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`stage.scenes[].status` (hai thế giới ghi 'not reviewed' trong `meta.name`)",
+  "example": null
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Câu hỏi chủ đề (`themes.question`)",
+  "meaning": "Câu hỏi mà truyện đặt ra",
+  "source": "[86] [98] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.themes[].question`",
+  "example": "`Can a debt of blood between two houses be paid in mercy instead of blood?` (elder-thirty/world/themes.json)"
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Chủ đề hiện ra trong sức mạnh (`in_power`)",
+  "meaning": "Sức mạnh va vào chủ đề ở đâu",
+  "source": "[86] [98]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.themes[].in_power` (code không đọc)",
+  "example": "`the Cup heals once in thirty days, and the keeper must choose where its one healing goes` (elder-thirty/world/themes.json)"
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Chủ đề hiện ra trong tình cảm (`in_relations`)",
+  "meaning": "Tình cảm va vào chủ đề ở đâu",
+  "source": "[86] [98]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.themes[].in_relations` (code không đọc)",
+  "example": "`Ragnald demands a life from the well for his uncle's` (elder-thirty/world/themes.json)"
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Chủ đề rút từ lựa chọn và kết cục quen thuộc của tác giả",
+  "meaning": "Tác giả hay để nhân vật chọn giữa hai điều gì",
+  "source": "[86] [98]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chờ kho văn",
+  "example": null
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Chủ đề phụ",
+  "meaning": "Các chủ đề nhỏ bên cạnh chủ đề chính",
+  "source": "[573]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ có một mục trong `themes`",
+  "example": null
+ },
+ {
+  "group": "Chủ đề",
+  "element": "Hình ảnh lặp lại (motif)",
+  "meaning": "Chuông gió, tuyết, sương lặp lại qua truyện",
+  "source": "[573]; HS 2.5",
+  "status": "chỉ bàn, chưa làm",
+  "where": "không có trường",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Lối kể (`narrative_style`)",
+  "meaning": "Ngôi kể, giọng chung (bản tạm)",
+  "source": "[111] [174] [193]",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`world_part.narrative_style`",
+  "example": "`Third person, close to one person in each scene.` (elder-thirty/world/rules.json)"
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Khuôn dựng cảnh (`scene_patterns`)",
+  "meaning": "Cách tác giả mở cảnh, dựng trận đánh, kết chương",
+  "source": "[111] [174] [193] [519]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`world_part.scene_patterns[]` (rỗng ở cả hai thế giới)",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Hồ sơ tác giả (`authors/<mã>/profile.json`)",
+  "meaning": "Ghi tác giả viết thế nào, mỗi mục có nguồn",
+  "source": "[1710] [1731]; HS mục 1–2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ có đặc tả, chưa có thư mục",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Khuôn tên theo loại tên",
+  "meaning": "Người, ngoại hiệu, địa danh, môn phái, chiêu thức, vật báu: số âm tiết, thành phần, lớp nghĩa, ai có tên",
+  "source": "HS 2.1",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Ngôi kể và khoảng cách",
+  "meaning": "Ngôi ba bám một người hay người kể chen lời bình",
+  "source": "[111]; HS 2.2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chỉ có câu tạm trong `narrative_style`",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Nhịp câu",
+  "meaning": "Phân bố độ dài câu, tách cảnh đánh và cảnh tả",
+  "source": "HS 2.2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "`measure.py` đếm được trên văn, chưa có trường hồ sơ",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Tỉ lệ lời thoại và thói quen lời thoại",
+  "meaning": "Bao nhiêu phần là thoại, động từ dẫn, cách mở thoại",
+  "source": "HS 2.2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "`measure.py` đếm được, chưa có trường hồ sơ",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Từ chức năng (Delta)",
+  "meaning": "Tần suất vài trăm từ hay gặp, dùng đo giọng",
+  "source": "HS 2.2, 4.2",
+  "status": "chỉ bàn, chưa làm",
+  "where": "`measure.py compare` đo được, chưa gắn vào hồ sơ",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Khuôn dựng cảnh chi tiết",
+  "meaning": "Mở bằng gì, kết bằng gì, độ dài cảnh, số cảnh mỗi chương, kể trận đánh, chuyển cảnh, chỗ đặt bí mật",
+  "source": "HS 2.3",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Quy ước thể loại theo cách tác giả dùng (`often/rare/never`)",
+  "meaning": "Tác giả dùng tên chiêu, ân oán, lời thề... nhiều hay ít",
+  "source": "HS 2.4",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Dấu hiệu giọng (tần suất, trần, ngữ cảnh)",
+  "meaning": "Cụm từ ruột, so sánh, câu cảm thán, lời bình xen",
+  "source": "HS 2.5",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Lớp genre / author / work / unsure / translation",
+  "meaning": "Mục là của thể loại, tác giả, một cuốn, chưa chắc, hay người dịch",
+  "source": "HS 4.2, 7",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Sổ tác phẩm (`corpus/works.json`)",
+  "meaning": "Mỗi cuốn: tác giả, ngôn ngữ, người dịch, bản in, số chữ, cách chia đoạn",
+  "source": "HS mục 3",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Lớp thể loại (`genres/<thể loại>/baseline.json`)",
+  "meaning": "Điều chung của nhiều tác giả cùng thể loại",
+  "source": "HS mục 1",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Thẻ in hai khối 'Giọng tác giả' và 'Quy ước thể loại'",
+  "meaning": "Không trộn hai giọng; mỗi thế giới theo một tác giả",
+  "source": "HS 4.2 bước 4",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Tham chiếu mục hồ sơ (`style_refs`)",
+  "meaning": "Cảnh hay luật trỏ về mục hồ sơ bằng mã",
+  "source": "HS mục 3",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Ổn định qua người dịch (`stable_across_translators`)",
+  "meaning": "Mục giữ nguyên qua hai người dịch thì là của tác giả",
+  "source": "HS mục 7",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Truy nguồn về đoạn văn gốc (`source`)",
+  "meaning": "Mỗi mục rút từ tác phẩm giữ câu trích làm bằng chứng",
+  "source": "[752]; DX #5; HS mục 3",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`loader.py` đếm mục có `source: {work, where, quote}`; schema không có; chưa có dữ liệu",
+  "example": null
+ },
+ {
+  "group": "Lối kể, khuôn dựng cảnh, hồ sơ tác giả",
+  "element": "Gói ngôn ngữ",
+  "meaning": "Luật 'tôi' và lặp theo tiếng là của tiếng Việt, cần gói riêng cho ngôn ngữ khác",
+  "source": "README (giới hạn)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có",
+  "example": null
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Phong cách hình: bảng màu (`palette`)",
+  "meaning": "Các màu chủ đạo",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.visual_style.palette[]`",
+  "example": "`wet spring green` (elder-thirty/visual/style.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Phong cách hình: giọng (`tone`)",
+  "meaning": "Không khí chung của hình",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`visual_style.tone`",
+  "example": "`an earnest, tender high-fantasy tale` (elder-thirty/visual/style.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Chất liệu (`materials`)",
+  "meaning": "Vật liệu thấy trong hình",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`visual_style.materials`",
+  "example": "`grey field-stone, turf roof` (elder-thirty/visual/style.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Cảm giác ống kính (`lens_feel`)",
+  "meaning": "Ống kính quen dùng",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`visual_style.lens_feel`",
+  "example": "`normal to long lens for faces with shallow focus` (elder-thirty/visual/style.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Tham chiếu và điều tránh (`references`, `avoid`)",
+  "meaning": "Gợi ý nguồn và những thứ không được có",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`visual_style.references/avoid`",
+  "example": "`glowing or sparkling magic; gore; modern objects` (elder-thirty/visual/style.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Danh sách cảnh quay (`shot`)",
+  "meaning": "Cỡ, góc, chuyển động, thời lượng, hành động, beat, thực thể",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.shot` (size, angle, movement, duration_s, action, beats, entities)",
+  "example": "`extreme_wide` (elder-thirty/visual/shots-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Lời thoại trong cảnh quay (`shot.dialogue`)",
+  "meaning": "Ai nói gì trong shot",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`shot.dialogue[]`",
+  "example": "`Give him here, goodwife, and say it plainly: since when has he burned so?` (elder-thirty/visual/shots-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Lý do tách shot và nối với shot trước",
+  "meaning": "`split_reason`, `continuity_from_prev`",
+  "source": "SCH S3",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`shot.split_reason/continuity_from_prev`",
+  "example": "`Cut from the empty wide; same clearing and light` (elder-thirty/visual/shots-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Khung hình chính (`keyframe`)",
+  "meaning": "Bố cục: thực thể, vùng, chiều sâu, tỉ lệ, hướng, đang làm gì",
+  "source": "SCH S10",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.keyframe.composition[]`",
+  "example": "`midground` (elder-thirty/visual/keyframes-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Ánh sáng, màu, tâm trạng, mô tả của khung",
+  "meaning": "`light`, `colour`, `mood`, `description`",
+  "source": "SCH S10",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`keyframe.light/colour/mood/description`",
+  "example": "`mild, washed, quietly expectant` (elder-thirty/visual/keyframes-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Trạng thái cắt từ chạy lại (`keyframe.state`)",
+  "meaning": "Phần trạng thái của khung do code điền, không do model viết",
+  "source": "SCH S10",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`keyframe.state` (đang là `{}`)",
+  "example": null
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Thiết kế cảnh: bối cảnh và đạo cụ (`set`, `props`)",
+  "meaning": "Bối cảnh dựng và đạo cụ",
+  "source": "SCH; skill cinematic-checklist",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.scene_design.set/props`",
+  "example": "`the Elder Cup (dark elder-wood, silver-bound rim)` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Thời tiết và không khí âm thanh (`weather`, `ambience`)",
+  "meaning": "Thời tiết, tiếng nền",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`scene_design.weather/ambience`",
+  "example": "`the spring talking to itself, thrushes after the shower` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Nhạc và chỉnh màu (`music`, `grade`)",
+  "meaning": "Nhạc của cảnh, tông màu",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`scene_design.music/grade`",
+  "example": "`none - silence` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Trang phục theo cảnh (`costume`)",
+  "meaning": "Mỗi người mặc gì trong cảnh",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`scene_design.costume.<mã>`",
+  "example": "`a green kirtle kilted up for work, bare feet in the wet grass` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Ống kính từng shot (`lens`)",
+  "meaning": "Tiêu cự, độ sâu trường ảnh, lấy nét",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.shot_cine.lens.feel/dof/focus`",
+  "example": "`everything sharp from the elder tree to the tree line` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Chuyển cảnh (`transition_in`)",
+  "meaning": "Kiểu chuyển vào shot và lý do",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`shot_cine.transition_in.type/why`",
+  "example": "`the chapter opens from black onto the clearing` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Âm thanh (`sound`)",
+  "meaning": "Tiếng động, nhạc, im lặng",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`shot_cine.sound.sfx/music/silence`",
+  "example": "`the spring talking to itself` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Diễn xuất (`performance`)",
+  "meaning": "Cảm xúc từ đâu đến đâu, mặt, thân, hướng nhìn, giọng",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.performance`",
+  "example": "`drifts to the road, then locks on the woman and child climbing the slope` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Biểu cảm trên khung (`expressions`)",
+  "meaning": "Nét mặt từng người trong một khung",
+  "source": "SCH",
+  "status": "có trong schema và có dữ liệu",
+  "where": "`$defs.keyframe_cine.expressions`",
+  "example": "`Brow a little drawn, eyes steady on the woman and child` (elder-thirty/visual/cine-01.json)"
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Tờ tham chiếu hình (`reference`)",
+  "meaning": "Dáng, màu, chất liệu, chi tiết cố định, điều không bao giờ có, cho nhân vật, vật, chỗ",
+  "source": "SCH S9",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`$defs.reference`; chưa được nối vào `look`, `items`, `spots`",
+  "example": null
+ },
+ {
+  "group": "Hình ảnh (visual)",
+  "element": "Bảng phân cảnh (`storyboard`)",
+  "meaning": "Các khung theo thứ tự cho một chương",
+  "source": "SCH S11",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "`$defs.storyboard` (code dựng từ shots + keyframes + script)",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Tách 'cách viết' khỏi 'viết cái gì'",
+  "meaning": "Giọng train vào model, nội dung nằm ở memory",
+  "source": "[62] [98] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "nguyên tắc của cả `author-memory/`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Bảng trạng thái tính ra, không viết tay",
+  "meaning": "Mọi ma trận tính từ trạng thái đầu + thay đổi",
+  "source": "[92] [174] [193]; KBS",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`authormem/state.py`; lệnh `state`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Chia memory thành phần nhỏ, mỗi phần một file",
+  "meaning": "world/, characters/, journey/",
+  "source": "[526]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cấu trúc thư mục; lệnh `parts`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Định dạng lưu: JSON theo tầng + Python thuần",
+  "meaning": "Không cài thêm thư viện",
+  "source": "[174] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "toàn bộ `worlds/*/`, `authormem/`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Lưu bằng bảng tính, SQLite hay CSDL đồ thị",
+  "meaning": "Các lựa chọn lưu khác",
+  "source": "[174]",
+  "status": "bỏ",
+  "where": "chọn JSON; SQLite để khi memory lớn",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Trạng thái duyệt từng mục (`status: reviewed`)",
+  "meaning": "Thẻ chỉ lấy mục đã duyệt",
+  "source": "[180] [193]; KBS",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "các trường `status` trong schema; hai thế giới chưa duyệt",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Hàm cắt thẻ cảnh (đạo diễn chọn memory)",
+  "meaning": "Chỉ đưa writer phần memory liên quan",
+  "source": "[86] [174] [180]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`; lệnh `card`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Thẻ có cảnh trước, cảnh sau, tóm tắt xa và gần, đoạn ngay trước",
+  "meaning": "Ghép prompt như DOC và Re3",
+  "source": "[201]; KBS",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`; `drafts/<mã cảnh>.txt`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Ba cách trình bày thẻ (`lines`, `brief`, `json`)",
+  "meaning": "Thử nhiều khuôn thẻ trước khi chốt",
+  "source": "[180] [193] [400]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card --format`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Thẻ train cùng khuôn với thẻ viết",
+  "meaning": "Chỉ ghi điều đọc được từ đoạn văn",
+  "source": "[98] [193]; README",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`train_card.py`; `card --format train`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Ngân sách độ dài thẻ (`--budget`)",
+  "meaning": "Bỏ bớt mục ít quan trọng, giữ lõi",
+  "source": "[752]; DX #6; [686]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card --budget N`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Lọc thẻ theo điểm nhìn",
+  "meaning": "Ý nghĩ người khác chỉ lộ qua lời và hành động",
+  "source": "DX #6",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Gợi tả cảnh qua tâm trạng điểm nhìn",
+  "meaning": "Chi tiết bối cảnh hợp tâm trạng",
+  "source": "[752]; DX #13",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Mục 'Người đọc biết gì' trên thẻ",
+  "meaning": "Điều chưa được nói thẳng, khoảng cách người đọc với nhân vật",
+  "source": "DX #2",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Dòng 'Lần trước của tuyến này'",
+  "meaning": "Nối mạch khi hai tuyến đan nhau",
+  "source": "[686]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "In tiền sử và xã hội liên quan lên thẻ",
+  "meaning": "Tiền sử in khi liên quan người có mặt hay bí mật; ghi rõ người viết biết, nhân vật không",
+  "source": "[573] [581]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`card.py`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Sáu khối nền làm danh sách soát",
+  "meaning": "Nhân vật, thoại, điểm nhìn, lối kể, bối cảnh, cốt truyện",
+  "source": "[111] [180] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cảnh báo `BLOCKS`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Thẻ nhân vật không quá một màn hình",
+  "meaning": "Giới hạn độ dài thẻ nhân vật",
+  "source": "[180] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cảnh báo `SHEET_LONG`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: tên không trùng tên cấm (so từ trọn)",
+  "meaning": "Chặn tên có thật, tên gốc",
+  "source": "[73] [98] [193]; CH #18",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `NAME_BANNED`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: thay đổi chỉ qua sự kiện, không nhảy cóc",
+  "meaning": "Quan hệ, hiểu biết, sức mạnh, vật chỉ đổi khi có sự kiện",
+  "source": "[86] [92] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`state.py`; lỗi `KNOW_DOWN`, `DEBT`, `GRUDGE`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: không dùng sức mạnh, vật chưa có",
+  "meaning": "Không dùng chiêu chưa học, vật không giữ",
+  "source": "[86] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `SKILL`, `ITEM`, `WEAPON`, `NEEDS_ITEM`, `MANUAL`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: không hành động theo bí mật chưa biết",
+  "meaning": "Nhân vật chỉ hành động theo điều đã biết hoặc nghi",
+  "source": "[92] [98] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `SECRET`, `SECRET_EARLY`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: ký ức gợi lại phải có thật",
+  "meaning": "Không gợi ký ức chưa có",
+  "source": "[92] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `RECALL`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: ngày, tuổi, thời gian đi khớp bản đồ",
+  "meaning": "Không đi nhanh hơn đường cho phép",
+  "source": "[193] [519]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `TRAVEL`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: người chết không có mặt, tối đa 5 người, điểm nhìn có mặt",
+  "meaning": "Ràng buộc người trong cảnh",
+  "source": "[519]; KBS",
+  "status": "có trong code, chưa có trong schema",
+  "where": "lỗi `DEAD`, `PRESENT_MAX`, `POV`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm mềm: thử thách không nhẹ dần, gieo lâu chưa trả",
+  "meaning": "Chỉ cảnh báo",
+  "source": "[180] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cảnh báo `STAKES`, `PLANT_OPEN`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm cuối truyện",
+  "meaning": "Câu hỏi chưa trả lời, còn tin sai, người đọc chưa biết, cung chưa tới đích",
+  "source": "[1122]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cảnh báo `QUESTION_OPEN`, `FALSE_LEFT`, `READER_BEHIND`, `ARC_END`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm lời thề, ấn tín, tà thuật, ngày lễ, giới hạn dùng",
+  "meaning": "Các phép kiểm của lõi và gói trung cổ",
+  "source": "CH #3, #9, #12, #16, #17",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`OATH`, `OATH_AGAINST`, `BOUND`, `WITCHCRAFT_SEEN`, `FEAST_FIGHT`, `USE_LIMIT`, `COST_UNPAID`, `METER`, `RELEASE`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm: người phe có mặt khi phe thua mà không ra tay",
+  "meaning": "Phải ghi `holds_back`",
+  "source": "SCH (2026-12-16)",
+  "status": "có trong code, chưa có trong schema",
+  "where": "cảnh báo `THREAT_IDLE`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm bài viết: tên riêng phải có trong thẻ",
+  "meaning": "Tên của thế giới mà không có trong thẻ là lỗi",
+  "source": "[73] [98] [193]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`draft.py`: `NAME_OUTSIDE`, `NAME_UNKNOWN`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm bài viết: lặp chuỗi, lời kể dùng 'tôi'",
+  "meaning": "Cảnh báo lặp 8 tiếng và ngôi thứ nhất ngoài thoại",
+  "source": "[400]; [201]",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`draft.py`: `REPEAT`, `PERSON`",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Kiểm bài viết: không thêm chi tiết ngoài thẻ",
+  "meaning": "Bài không được bịa sự việc ngoài thẻ",
+  "source": "[62] [98] [193]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "README: kiểm bài viết không biết bài có thêm chi tiết ngoài thẻ",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Rút sự thật từ bài viết để dò mâu thuẫn rồi tự sửa",
+  "meaning": "Kiểm sau khi viết kiểu Re3",
+  "source": "[201]; KBS",
+  "status": "bỏ",
+  "where": "Re3: không cải thiện gì (0,26 so với 0,29); ghi là 'chưa thử, không dựa vào'",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Sinh memory theo từng lượt cho mỗi tầng",
+  "meaning": "Mỗi tầng một lượt, ghi vào một kho chung (Agents' Room)",
+  "source": "[180] [193] [201]",
+  "status": "có trong schema, chưa có dữ liệu",
+  "where": "khung đề xuất theo vai `$defs.proposal`/`op`/`review` (SCH S7); chưa có bản ghi trong hai thế giới",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Sinh thế giới đầy đủ theo khuôn rút từ tác giả",
+  "meaning": "Bước 5 của thứ tự dựng",
+  "source": "[174] [193] [400]",
+  "status": "chỉ bàn, chưa làm",
+  "where": "README: chưa có bước sinh thế giới đầy đủ",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Đường nạp văn: đề xuất mục memory từ chương truyện thô",
+  "meaning": "Đọc một chương, đề xuất nhân vật, lời thề, ai biết gì ở dạng nháp",
+  "source": "[1938] [1972] (việc B)",
+  "status": "chỉ bàn, chưa làm",
+  "where": "chưa có cho memory (chỉ có rút thẻ train)",
+  "example": null
+ },
+ {
+  "group": "Cơ chế memory, thẻ cảnh và bộ kiểm",
+  "element": "Tách lõi chung và gói thể loại",
+  "meaning": "Lõi dùng chung, gói kiếm hiệp và gói trung cổ",
+  "source": "[1710] [1725] [1752]; KK; CH mục 3",
+  "status": "có trong code, chưa có trong schema",
+  "where": "`authormem/genre.py`, `packs/wuxia.py`, `packs/medieval.py`",
+  "example": null
+ }
+]

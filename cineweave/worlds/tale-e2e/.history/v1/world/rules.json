@@ -1,0 +1,19 @@
+{
+  "naming": {
+    "pattern": "Old English or Norse-sounding given names (Ermyn, Gerwin, Ashild, Hulmar, Wynna); places are compound words (Elderwell, Ashenleigh, Greyhallow, the Holmdale). No names from Arthurian legend, real history, William Morris's books, or the test tale The Weaver of Wending.",
+    "titles": ["Sir", "Lord", "Dame", "Mother"],
+    "banned_names": [
+      "Camelot", "Arthur", "Lancelot", "Merlin", "Excalibur", "Avalon", "Guinevere", "Gawain", "Percival", "Galahad", "Mordred", "Morgan", "Grail", "Tristan", "Isolde",
+      "Walter", "Golden", "Ralph", "Ursula", "Birdalone", "Osberne", "Elfhild", "Hallblithe", "Utterbol", "Upmeads", "Habundia", "Atra",
+      "Elfled", "Hamond", "Osbert", "Gunnild", "Wystan", "Gaut", "Wending", "Ravenhold", "Mirkhollow", "Aymer"
+    ]
+  },
+  "narrative_style": "Third person, close to one person in each scene. Plain, unhurried sentences joined by 'and'; some archaic words (yea, nay, thou to one person, ye to many); outward detail of water, wood, cloth and weather; feelings shown in deeds and speech.",
+  "hard_rules": [
+    {"id": "h1", "text": "The Elder Cup heals only from a keeper's hand, and only until her fiftieth winter; in any other hand it holds common water."},
+    {"id": "h2", "text": "The keeper takes the hurt into her own body for three days; a death-hurt taken kills her."},
+    {"id": "h3", "text": "The Cup heals once in thirty days, and no more."},
+    {"id": "h4", "text": "The dead are not raised by any craft."}
+  ],
+  "scene_patterns": []
+}

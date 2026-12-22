@@ -1,0 +1,53 @@
+{
+  "id": "c_elfled",
+  "name": "Elfled",
+  "age_at_start": 19,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_weavers",
+  "house": "Gunnild's line",
+  "role": "a young weaver of Wending, Gunnild's granddaughter",
+  "want": "to be more than a weaver of other folk's cloth, and to see something of the world beyond the bridge",
+  "wound": "her mother wove a Day-cloth for a lord's gold and died poor and half-blind",
+  "voice": {
+    "register": "quick, plain-spoken, kind; thou to one friend, ye to many",
+    "catchphrase": "Cloth does not lie",
+    "address": {
+      "c_hamond": "pilgrim, later Hamond",
+      "c_gunnild": "grandmother",
+      "c_wystan": "Brother",
+      "c_osbert": "lord"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_wending",
+    "skills": {
+      "k_weaving": 1
+    },
+    "knows": {
+      "s_price": "knows"
+    },
+    "relations": {
+      "c_gunnild": {
+        "type": "granddaughter and pupil",
+        "feeling": "love, and some impatience"
+      }
+    }
+  },
+  "look": {
+    "build": "slender and quick",
+    "face": "grey eyes, freckles, brown hair bound up in a blue kerchief",
+    "marks": "blue dye in the creases of her hands",
+    "dress": "a grey kirtle and a blue hood",
+    "habit": "rubs a thread between finger and thumb when she thinks"
+  },
+  "arc": {
+    "start": "her craft is a burden that only brought her mother grief",
+    "end": "her craft is worth its price when it is given freely for the truth"
+  },
+  "standing": {
+    "reputation": "Gunnild's clever girl",
+    "truth": "the only living weaver of the Days besides her grandmother"
+  }
+}

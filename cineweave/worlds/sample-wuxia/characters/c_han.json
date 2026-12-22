@@ -1,0 +1,50 @@
+{
+  "id": "c_han",
+  "name": "Đàm Thu Hàn",
+  "age_at_start": 19,
+  "gender": "nam",
+  "pronoun": "hắn",
+  "faction": "f_thinhtuyet",
+  "role": "nhân vật chính, đệ tử út",
+  "want": "Tìm ra và giết kẻ đã giết sư phụ",
+  "wound": "Sợ mình trở thành kẻ giống kẻ thù",
+  "voice": {
+    "register": "nói ngắn, ít khi nói hết ý",
+    "catchphrase": null,
+    "address": {
+      "c_lam": "sư huynh",
+      "c_mac": "sư phụ",
+      "c_yen": "cô nương",
+      "c_van": "ông"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_vongnguyet",
+    "skills": {
+      "k_kiem": 1
+    },
+    "relations": {
+      "c_mac": {
+        "type": "sư đồ",
+        "feeling": "kính yêu như cha"
+      },
+      "c_lam": {
+        "type": "sư huynh đệ",
+        "feeling": "kính trọng, tin tuyệt đối"
+      }
+    }
+  },
+  "look": {
+    "build": "gầy, cao",
+    "face": "mày rậm, ít cười",
+    "marks": "",
+    "dress": "áo vải xám bạc màu",
+    "habit": "miết ngón cái lên chuôi kiếm khi nghĩ"
+  },
+  "arc": {
+    "start": "Sư huynh là người duy nhất trên đời có thể tin",
+    "end": "Ơn và thù không xoá được nhau; phải trả cả hai"
+  },
+  "status": "reviewed"
+}

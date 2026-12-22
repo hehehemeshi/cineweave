@@ -1,0 +1,95 @@
+{
+  "regions": [
+    {
+      "id": "r_fen",
+      "name": "Sallowfen",
+      "climate": "late autumn, cold fog off the water at dusk and dawn, no frost yet"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_sedgewick",
+      "name": "Sedgewick",
+      "type": "fen village",
+      "region": "r_fen",
+      "terrain": "a village of reed-thatched houses on a low island of firm ground at the edge of the fen, with a causeway to the hills",
+      "controlled_by": "f_holmstead",
+      "signature": "smoke of peat fires and the bleating of sheep in wattle folds",
+      "spots": [
+        {
+          "id": "sp_byre",
+          "name": "the broken sheepfold",
+          "detail": "a wattle fold at the fen edge, its gate torn off, grey hair caught on the split gate-post"
+        }
+      ]
+    },
+    {
+      "id": "p_hut",
+      "name": "Hild's hut",
+      "type": "witch's dwelling",
+      "region": "r_fen",
+      "terrain": "a hut of reed and black timber on stilts over the water, a mile into the fen, reached by a path of sunk logs",
+      "controlled_by": null,
+      "signature": "bundles of bones and herbs hung from the eaves, clicking in the wind",
+      "spots": [
+        {
+          "id": "sp_hutdoor",
+          "name": "the hut door and ladder",
+          "detail": "a ladder of poles up to a narrow door, a lamp of fish-oil burning in a horn"
+        },
+        {
+          "id": "sp_reedbank",
+          "name": "the reed-bank below the hut",
+          "detail": "a strip of firm mud and trampled reeds between the stilts and open water"
+        }
+      ]
+    },
+    {
+      "id": "p_mere",
+      "name": "the Drowned Mere",
+      "type": "black lake",
+      "region": "r_fen",
+      "terrain": "a round black lake in the heart of the fen, with the roof of a drowned church showing above the water at its middle",
+      "controlled_by": null,
+      "signature": "no birds on it and no wind on it; the water is warm in winter",
+      "spots": [
+        {
+          "id": "sp_shore",
+          "name": "the mere-shore",
+          "detail": "a shelf of grey sand and old bones running down into black water"
+        }
+      ]
+    },
+    {
+      "id": "p_holmstead",
+      "name": "Holmstead",
+      "type": "lord's hall",
+      "region": "r_fen",
+      "terrain": "a stone hall on the first hill above the fen",
+      "controlled_by": "f_holmstead",
+      "signature": "a watch-fire burning on the tower every night"
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_sedgewick",
+      "to": "p_hut",
+      "days": 0
+    },
+    {
+      "from": "p_hut",
+      "to": "p_mere",
+      "days": 0
+    },
+    {
+      "from": "p_sedgewick",
+      "to": "p_mere",
+      "days": 0
+    },
+    {
+      "from": "p_holmstead",
+      "to": "p_sedgewick",
+      "days": 1
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "c_ermyn",
+  "name": "Ermyn",
+  "age_at_start": 20,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_well",
+  "house": "the keepers of the Elder Well",
+  "title": null,
+  "role": "the young keeper of the Elder Well, the only hand the Cup now answers",
+  "want": "to come home to the well alive with Gerwin, and to owe Greyhallow nothing",
+  "wound": "her mother Wynna was cheated to her death at Greyhallow, and Greyhallow now calls her a murderess",
+  "voice": {
+    "register": "quick and plain, asks straight questions; thou to Gerwin, ye to the lord until she has cause to soften",
+    "catchphrase": "Say it plainly",
+    "address": {
+      "c_gerwin": "Gerwin",
+      "c_ragnald": "lord",
+      "c_odric": "steward",
+      "c_wulfric": "little one"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_elderwell",
+    "skills": {
+      "k_cup": 1
+    },
+    "knows": {
+      "s_wynna": "knows"
+    },
+    "relations": {
+      "c_gerwin": {
+        "type": "plighted, he the warden of her well",
+        "feeling": "love"
+      },
+      "c_fell": {
+        "type": "her warden's hound",
+        "feeling": "fondness"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and long-limbed",
+    "face": "black hair in one long plait, grey-green eyes",
+    "marks": "a small white scar on the palm of her right hand",
+    "dress": "a green kirtle kilted up for work, a grey hood, bare feet at home and brogues on the road",
+    "habit": "rubs her thumb across the scar on her palm when she is thinking"
+  },
+  "arc": {
+    "start": "Greyhallow took my mother's life; it shall never have a gift of mine",
+    "end": "the price of the Cup is mine to give, and I give it where it is most needed, even to a child of Greyhallow"
+  },
+  "standing": {
+    "reputation": "the keeper of Elderwell, whom Greyhallow says let Lord Hulmar die",
+    "truth": "the last keeper whose hand the Cup answers"
+  }
+}

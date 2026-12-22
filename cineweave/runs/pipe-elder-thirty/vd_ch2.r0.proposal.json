@@ -1,0 +1,1691 @@
+{
+ "project_id": "elder-thirty",
+ "task_id": "vd-ch2",
+ "role": "visual_designer",
+ "artifact_type": "shots_keyframes",
+ "schema_version": "1.0",
+ "base_version": 3,
+ "content": {
+  "ops": [
+   {
+    "op": "create",
+    "file": "visual/shots-02.json",
+    "value": {
+     "shots": [
+      {
+       "id": "s2-1-sh1",
+       "scene": "s2-1",
+       "beats": [
+        "b1"
+       ],
+       "entities": [
+        "sp_well"
+       ],
+       "size": "extreme_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 6,
+       "action": "The Elder Well at first light: the mossy basin under the elder tree, frost on every blade of grass, the spring breathing a thin smoke into the cold. Far off, the low house with its turf roof. Wide lens, deep focus. Sound: running water, a single bird, thin wind; no music.",
+       "dialogue": [],
+       "split_reason": "Opening establishing shot of place, time and cold."
+      },
+      {
+       "id": "s2-1-sh2",
+       "scene": "s2-1",
+       "beats": [
+        "b2",
+        "b3"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 11,
+       "action": "Gerwin lies on the frosty threshold, eyes shut; his lids flutter, then he winces, from sleep to sick confusion, his hand finding the dried blood in his hair. Fell, limping, licks his face, and Gerwin rests his hand on the hound's neck, eyes on the hound, and sits up slowly against the door-post, shame darkening his face. Normal lens, shallow focus on Gerwin's face. Sound: the spring, Fell's whine, his own groan; no music.",
+       "dialogue": [],
+       "split_reason": "One continuous waking: he wakes and sits up with the dog in the same frame.",
+       "continuity_from_prev": "Cut from the wide of the well to the threshold twenty paces away; Gerwin and Fell sit left of frame, the well stays behind them to the right."
+      },
+      {
+       "id": "s2-1-sh3",
+       "scene": "s2-1",
+       "beats": [
+        "b4",
+        "b5"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell",
+        "sp_house"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "dolly",
+       "duration_s": 14,
+       "action": "Gerwin walks into the one-room house, slow, hand on the wall. Slow dolly in behind him past the cold hearth of grey ash, the empty box-bed, the bare niche above the hearth; his gaze stops on the niche, then on the empty scabbard, then he turns to the hound, voice breaking. Fell hangs in the doorway. Normal lens, deep focus. Sound: his boots on the earth floor, silence of a dead hearth, then his voice; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Gone, Fell. Ermyn, the Cup and my sword, and I lay on the doorstone like a drunken man."
+        }
+       ],
+       "split_reason": "The discovery of three losses is one slow movement through the room; dialogue b5 lands at the end.",
+       "continuity_from_prev": "Cut inside; Gerwin enters frame right and moves left, the door light behind him."
+      },
+      {
+       "id": "s2-1-sh4",
+       "scene": "s2-1",
+       "beats": [
+        "b6",
+        "b7"
+       ],
+       "entities": [
+        "c_gerwin",
+        "sp_house"
+       ],
+       "size": "close",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 10,
+       "action": "At the door-post Gerwin draws his knife and pares the first notch from the post, the curl of wood falling; his jaw tightens, grief hardening into promise as he speaks. His eyes go to the twenty-nine notches left. Long lens, shallow focus on the blade and his hand. Sound: the knife biting wood, his low voice; a single held low string note fades in under the line.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Twenty-nine. I will be at her side before the last of them is gone."
+        }
+       ],
+       "split_reason": "Intimate close on the ritual act and the oath; the count is the story's clock.",
+       "continuity_from_prev": "Cut to the door-post outside, the same morning; Gerwin faces left so the next shot's walk to the grass keeps the same direction."
+      },
+      {
+       "id": "s2-1-sh5",
+       "scene": "s2-1",
+       "beats": [
+        "b8"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell"
+       ],
+       "size": "insert",
+       "angle": "high",
+       "movement": "pan",
+       "duration_s": 7,
+       "action": "Down on the trampled grass by the door: a dark patch of dried blood and the churned print of hooves leading away down the clearing. Gerwin's hand comes into frame and touches the stiff dark patch, and the camera pans along the hoof-marks to the distant high road, then up his tight face as he reads them. Normal lens, shallow focus on the blood. Sound: frost crackling under his hand, wind; no music.",
+       "dialogue": [],
+       "split_reason": "Insert on physical evidence he reads; this is the clue shot.",
+       "continuity_from_prev": "Cut from the door-post to the ground at his feet; the hoof-marks run left to right, down toward the high road to the west."
+      },
+      {
+       "id": "s2-1-sh6",
+       "scene": "s2-1",
+       "beats": [
+        "b9",
+        "b10"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell"
+       ],
+       "size": "medium_close",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 13,
+       "action": "Gerwin crouches with a hand on Fell's neck, eyes gone far away, then softening as he thinks of the old steward and the kitchen bread; he speaks to the hound, a small hope trying to warm the face and not quite managing it. Fell looks up at him, ears pricked at the name. Normal lens, shallow focus on his eyes. Sound: wind in the elder leaves, his low voice; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Old Odric at least will be kind to her, Fell. He never let a hungry child go by him."
+        }
+       ],
+       "split_reason": "The memory beat and the spoken hope are one thought, held in a single close take.",
+       "continuity_from_prev": "Cut to a closer angle on the same crouched pair; Gerwin on left looking right to Fell."
+      },
+      {
+       "id": "s2-1-sh7",
+       "scene": "s2-1",
+       "beats": [
+        "b11",
+        "b12"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell"
+       ],
+       "size": "medium",
+       "angle": "low",
+       "movement": "static",
+       "duration_s": 14,
+       "action": "Gerwin kneels and scratches a line in the frost with a stick, the road bending far round the wood, his own short line straight through it; he stops, his eyes lift to the wood, and he speaks to Fell with decision, the fear turning into purpose. Fell sits at his side, watching the lines. Normal lens, deep focus so the trees stand sharp behind him. Sound: the stick scraping frost, birds beginning; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "We go through the wood, Fell, and come to Greyhallow before them."
+        }
+       ],
+       "split_reason": "The plan is laid out on the ground, then said aloud; one take lets the viewer see the two routes.",
+       "continuity_from_prev": "Cut from the pair; same side of the line, but lower so the plan on the ground reads."
+      },
+      {
+       "id": "s2-1-sh8",
+       "scene": "s2-1",
+       "beats": [
+        "b13"
+       ],
+       "entities": [
+        "c_gerwin"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "track",
+       "duration_s": 7,
+       "action": "Gerwin comes round the corner of the house to the byre, lifts the wood-axe from its peg, tests the weight with a grim look because it is no sword, and lays it on his shoulder. The camera tracks with him. Normal lens, moderate depth. Sound: his boots, the creak of the byre door, the axe-head knocking wood; no music.",
+       "dialogue": [],
+       "split_reason": "A separate physical errand at a different place, the byre at the back of the house.",
+       "continuity_from_prev": "Cut to the back of the house; he moves left to right, as he will in the walk into the wood."
+      },
+      {
+       "id": "s2-1-sh9",
+       "scene": "s2-1",
+       "beats": [
+        "b14"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_fell"
+       ],
+       "size": "wide",
+       "angle": "eye",
+       "movement": "track",
+       "duration_s": 11,
+       "action": "As the sun clears the wood and floods red across the clearing, Gerwin, the axe on his shoulder, and the limping Fell cross the frost towards the grey beech-trunks; the camera follows from behind and to the side, the long shadows reaching toward the camera. They go in under the trees and the light changes to green-grey. Normal lens, deep focus. Sound: frost crunching, a dawn chorus, Fell's uneven paws; a low string rises and falls; no music otherwise.",
+       "dialogue": [],
+       "split_reason": "The departure is a travelling crossing of the clearing.",
+       "continuity_from_prev": "Cut from the byre; they walk right to left to the beeches in the east, the sun ahead of them."
+      },
+      {
+       "id": "s2-1-sh10",
+       "scene": "s2-1",
+       "beats": [
+        "b15"
+       ],
+       "entities": [
+        "sp_well"
+       ],
+       "size": "extreme_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 8,
+       "action": "The Elder Well, alone: the basin, the elder tree, the empty door of the house, and no one. The sun warms the frost to a mist, the spring murmurs. The camera holds still long after Gerwin has gone. Wide lens, deep focus. Sound: the spring talking to itself, one bird, no footsteps; the music dies away to silence.",
+       "dialogue": [],
+       "split_reason": "Closing shot on the abandoned well: the first time in a hundred years there is no keeper or warden.",
+       "continuity_from_prev": "Cut back to the opening angle of the well, so the frame matches shot 1 and shows nobody in it."
+      },
+      {
+       "id": "s2-2-sh1",
+       "scene": "s2-2",
+       "beats": [
+        "b1"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_ragnald",
+        "c_odric"
+       ],
+       "size": "wide",
+       "angle": "low",
+       "movement": "static",
+       "duration_s": 8,
+       "action": "Dusk, wind: the oak gate of Greyhallow and the black tower banner snapping; riders in dark cloaks come in through the gate, Ermyn small and grey between them on a horse, hunched against the fever. Wide lens, deep focus on the tower above. Sound: hooves on the cobbles, the wind, the gate creaking; no music.",
+       "dialogue": [],
+       "split_reason": "Opening establishing shot of Greyhallow and the arrival."
+      },
+      {
+       "id": "s2-2-sh2",
+       "scene": "s2-2",
+       "beats": [
+        "b2",
+        "b3"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_ragnald",
+        "c_wulfric",
+        "i_cup",
+        "sp_bower"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "dolly",
+       "duration_s": 15,
+       "action": "Ermyn, shaking, is brought up the turning stair and into the bower; slow dolly with her into the room: two narrow windows going red, the brazier glowing, the great green bed. Her eyes find the child, a thin flax-haired boy plucking at his fur coverlet, and Ragnald standing by him with the Cup in its leather bag at his belt. Normal lens, deep focus. Sound: wind in the narrow windows, the crackle of coals, the boy's thin breathing; no music.",
+       "dialogue": [],
+       "split_reason": "The arrival into the room and the first sight of the sick child form a single continuous move.",
+       "continuity_from_prev": "Cut from the yard to the stair head; Ermyn enters left, the bed ahead on the right, windows behind it."
+      },
+      {
+       "id": "s2-2-sh3",
+       "scene": "s2-2",
+       "beats": [
+        "b4",
+        "b5",
+        "b6"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_ragnald"
+       ],
+       "size": "medium_close",
+       "angle": "over_shoulder",
+       "movement": "static",
+       "duration_s": 27,
+       "action": "Ragnald, over Ermyn's shoulder, speaks his terms; his eyes are hard, a father's fear under the hatred. Ermyn answers coldly, her feverish eyes on the leather bag; he answers again, and for one beat his voice cracks with hope. Long lens, shallow focus. Sound: the brazier, the wind; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_ragnald",
+         "text": "Here lies my son, keeper. Thou shalt sit by him and heal him on the thirtieth day. If he dies, thou diest."
+        },
+        {
+         "speaker": "c_ermyn",
+         "text": "Keep the Cup close, lord. In your hand it holds but common water, as your uncle learned at the well."
+        },
+        {
+         "speaker": "c_ragnald",
+         "text": "They tell me he ate and sat up these four days while we rode for thee. He knew the keeper was coming."
+        }
+       ],
+       "split_reason": "Three lines of an exchange in one tense standoff; the lines alternate and we hold on the two faces.",
+       "continuity_from_prev": "Cut in from the wide; Ragnald stays on the right of frame, Ermyn on the left, as before."
+      },
+      {
+       "id": "s2-2-sh4",
+       "scene": "s2-2",
+       "beats": [
+        "b7"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_wulfric"
+       ],
+       "size": "close",
+       "angle": "high",
+       "movement": "static",
+       "duration_s": 11,
+       "action": "Ermyn lays her right palm on the boy's breast under his linen shirt and holds it still; her face goes inward, listening, and the puzzle shows in her brow: the hurt is far lighter than his white face tells. Wulfric looks up at her, wide-eyed. Long lens, shallow focus on her hand. Sound: the boy's breath, a log shifting; no music.",
+       "dialogue": [],
+       "split_reason": "Insert on the healing touch, the story's central fact.",
+       "continuity_from_prev": "Cut from the standoff to the bed; Ermyn on the left, bending over Wulfric on the right."
+      },
+      {
+       "id": "s2-2-sh5",
+       "scene": "s2-2",
+       "beats": [
+        "b8",
+        "b9",
+        "b10"
+       ],
+       "entities": [
+        "c_odric",
+        "c_wulfric",
+        "i_posset",
+        "i_hornbox"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 15,
+       "action": "Odric comes in at the door with his horn lamp and the little yellow horn cup, round and kind in the lamplight; the boy asks his question in a thin voice and Odric answers warmly, holding the cup to him, all fatherly. Normal lens. Sound: the lamp swinging, slow creak of the stair, the boy's thin voice, Odric's kind voice; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_wulfric",
+         "text": "Will it be bitter, Odric?"
+        },
+        {
+         "speaker": "c_odric",
+         "text": "The bitterness is the strength in it, little lord. Drink it down for old Odric."
+        }
+       ],
+       "split_reason": "The posset ritual and its two lines are one gentle beat.",
+       "continuity_from_prev": "Cut to the door; Odric enters right of frame and moves left to the bed."
+      },
+      {
+       "id": "s2-2-sh6",
+       "scene": "s2-2",
+       "beats": [
+        "b11"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_odric",
+        "i_posset",
+        "i_hornbox"
+       ],
+       "size": "close",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 14,
+       "action": "Odric holds the cup to the boy's lips; Ermyn, close beside, her feverish face tilting, tastes the air, the faint bitterness, and cannot be sure; her eyes slide down to Odric's thumb rubbing the little black horn box at his girdle. Long lens, rack focus from the cup to the horn box. Sound: the boy swallowing, the horn cup clinking on his teeth; a faint low note, no music otherwise.",
+       "dialogue": [],
+       "split_reason": "One held close on the cup then the box: she notices and cannot prove it.",
+       "continuity_from_prev": "Cut closer on the bedside; Ermyn on the left of frame, the cup in the centre, Odric on the right."
+      },
+      {
+       "id": "s2-2-sh7",
+       "scene": "s2-2",
+       "beats": [
+        "b12",
+        "b13"
+       ],
+       "entities": [
+        "c_odric",
+        "c_ermyn"
+       ],
+       "size": "medium_close",
+       "angle": "over_shoulder",
+       "movement": "static",
+       "duration_s": 25,
+       "action": "Odric, over Ermyn's shoulder, smiles in pride and boasts about the linen; Ermyn's face, in the foreground, stays smooth while something behind her eyes goes cold: she knows him; she folds her hands in her lap and holds her tongue. Long lens, shallow focus on Ermyn. Sound: wind in the windows, the lamp's faint hiss; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_odric",
+         "text": "Fear nothing, mistress keeper; old Odric has nursed this house forty years. Nineteen years ago I bound Lord Hulmar's boar-wound in good linen with these hands, the day the boar gored him."
+        }
+       ],
+       "split_reason": "Odric's boast and Ermyn's silent recognition are one take; we watch her not react.",
+       "continuity_from_prev": "Cut from the cup to the pair across the bed; Odric on the right, Ermyn on the left."
+      },
+      {
+       "id": "s2-2-sh8",
+       "scene": "s2-2",
+       "beats": [
+        "b14",
+        "b15"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_wulfric"
+       ],
+       "size": "close",
+       "angle": "high",
+       "movement": "static",
+       "duration_s": 20,
+       "action": "Late night, the small hours: only the brazier's red glow. Ermyn lays her palm again on the sleeping boy's breast; her face goes still, then drains, then hardens. The boy sleeps. Long lens, shallow focus. Sound: the boy's slow breath, the wind rising and falling, the coals ticking; a held low note under the realisation.",
+       "dialogue": [],
+       "split_reason": "Time jump to night and the key discovery, held as one continuous take.",
+       "continuity_from_prev": "Dissolve from the dusk bedside to the small hours; the same framing with Ermyn on the left, the lamp gone, red coal light only."
+      },
+      {
+       "id": "s2-2-sh9",
+       "scene": "s2-2",
+       "beats": [
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_ragnald"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 32,
+       "action": "Ermyn goes to the bower door, where Ragnald has just come up to look at his son. She tells him, flat and clear, that the boy is poisoned, then tells him of the linen; his face closes with hatred and suspicion and he forbids her, cold, to give the boy anything with her own hands. Normal lens, deep focus. Sound: the wind in the stair, the coals; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_ermyn",
+         "text": "Lord, your son is not sick. Someone in this house poisons him in his meat or drink, a little each day."
+        },
+        {
+         "speaker": "c_ermyn",
+         "text": "And hear this besides: your uncle had his death-wound bound in linen and sworn to my mother for a small hurt. She healed him and died of it here."
+        },
+        {
+         "speaker": "c_ragnald",
+         "text": "A keeper's trick, to set my house against itself. Thou shalt give my son no meat nor drink with thine own hands; old Odric shall watch thee."
+        }
+       ],
+       "split_reason": "Four beats of one confrontation in the doorway; one take keeps them in the same space and lets the faces carry it.",
+       "continuity_from_prev": "Cut from the bedside; Ermyn crosses right to the door, Ragnald stands in the doorway facing left toward her."
+      },
+      {
+       "id": "s2-2-sh10",
+       "scene": "s2-2",
+       "beats": [
+        "b20"
+       ],
+       "entities": [
+        "c_odric"
+       ],
+       "size": "medium",
+       "angle": "low",
+       "movement": "static",
+       "duration_s": 8,
+       "action": "Below Ragnald, on the turning stair, old Odric stands with his horn lamp raised, the glow in his round face; the kindness has gone out of it and only a watchful stillness is left. He has heard everything. Normal lens, shallow focus on the lamp and his eyes. Sound: the wind, a long silence; a single low string.",
+       "dialogue": [],
+       "split_reason": "Closing reveal that Odric has listened; he is the scene's last picture.",
+       "continuity_from_prev": "Cut to the stair below the bower door; Odric looks up and left towards the bower."
+      },
+      {
+       "id": "s2-3-sh1",
+       "scene": "s2-3",
+       "beats": [
+        "b1"
+       ],
+       "entities": [
+        "sp_gate"
+       ],
+       "size": "extreme_wide",
+       "angle": "high",
+       "movement": "static",
+       "duration_s": 7,
+       "action": "Midnight at Greyhallow: the black hill, the tower with its black banner snapping in the wind, a few red windows and a dark yard below. Wide lens, deep focus. Sound: wind on the hill, the banner cracking; no music.",
+       "dialogue": [],
+       "split_reason": "Opening establishing shot of place and time."
+      },
+      {
+       "id": "s2-3-sh2",
+       "scene": "s2-3",
+       "beats": [
+        "b2",
+        "b3"
+       ],
+       "entities": [
+        "c_gerwin"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 13,
+       "action": "At the edge of the wood below the hill, Gerwin crouches with the wood-axe across his knees, tired, head still aching; he looks down and to the side, at Fell kept out of frame, and tells him to stay, voice gentle and urgent; a hound's whine answers from off-screen. Normal lens, shallow focus. Sound: wind in the beeches, a hound's low whine; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Bide here, Fell, and keep still. If I come not back by morning, go home to the well."
+        }
+       ],
+       "split_reason": "The recap beat and the farewell are one quiet moment at the wood's edge.",
+       "continuity_from_prev": "Cut from the hill to the wood's edge; Gerwin and Fell sit left in the frame, the hill unseen behind the camera."
+      },
+      {
+       "id": "s2-3-sh3",
+       "scene": "s2-3",
+       "beats": [
+        "b4"
+       ],
+       "entities": [
+        "c_gerwin"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 10,
+       "action": "At the postern beside the oak gate Gerwin knocks softly, the axe low at his side; an old gate-ward opens a crack, peers, knows him, and lets him in, tender and afraid. Normal lens. Sound: soft knocking, the old man's whispered breath, the bolt drawn; no music.",
+       "dialogue": [],
+       "split_reason": "The entry through the postern is a separate action at a new place.",
+       "continuity_from_prev": "Cut to the postern; Gerwin enters from the left, the oak gate to the right."
+      },
+      {
+       "id": "s2-3-sh4",
+       "scene": "s2-3",
+       "beats": [
+        "b5"
+       ],
+       "entities": [
+        "c_gerwin",
+        "sp_stair"
+       ],
+       "size": "wide",
+       "angle": "eye",
+       "movement": "track",
+       "duration_s": 13,
+       "action": "Gerwin crosses the dark yard, the wind snatching his cloak, goes in at the hall door and climbs the turning stair, camera tracking up behind him, passing the torch in its iron ring. Normal lens, deep focus. Sound: wind, then his steps on stone, the torch fluttering; no music.",
+       "dialogue": [],
+       "split_reason": "One travelling movement through yard, hall door and stair.",
+       "continuity_from_prev": "Cut from the postern; he crosses left to right, then turns up the stair."
+      },
+      {
+       "id": "s2-3-sh5",
+       "scene": "s2-3",
+       "beats": [
+        "b6"
+       ],
+       "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_wulfric"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "handheld",
+       "duration_s": 11,
+       "action": "Ermyn, on the stool beside the sleeping boy, looks up as the door opens; her face breaks open in relief and she runs to Gerwin and holds him; he holds her hard, eyes shut. Handheld, normal lens. Sound: the brazier, the wind, a caught breath; no music.",
+       "dialogue": [],
+       "split_reason": "The reunion embrace is a single emotional beat in the bower.",
+       "continuity_from_prev": "Cut from the stair to the bower door; Gerwin in the doorway on the right, Ermyn rising from the stool on the left."
+      },
+      {
+       "id": "s2-3-sh6",
+       "scene": "s2-3",
+       "beats": [
+        "b7",
+        "b8",
+        "b9"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_ermyn"
+       ],
+       "size": "medium",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 32,
+       "action": "Gerwin urges her to leave, the axe still in his hand; Ermyn shakes her head, steady and low, and explains about the posset, about Odric. His face goes from fierce hope to bafflement. Normal lens, shallow focus. Sound: low voices, the brazier, the boy's breathing; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Come, Ermyn. The postern is open and Fell waits in the wood; we can be under the beeches before the cock crows."
+        },
+        {
+         "speaker": "c_ermyn",
+         "text": "I cannot, Gerwin. The child is being poisoned, a little every night. I think it is in his night posset, but I cannot prove who doses it."
+        },
+        {
+         "speaker": "c_ermyn",
+         "text": "Odric brings it up himself each night, and I fear him; but I cannot prove he doses it. If I go, the boy dies before the thirtieth day."
+        }
+       ],
+       "split_reason": "Three lines of urgent plea and refusal in one whispered take.",
+       "continuity_from_prev": "Cut in on the pair; Gerwin on the left, Ermyn on the right, facing each other."
+      },
+      {
+       "id": "s2-3-sh7",
+       "scene": "s2-3",
+       "beats": [
+        "b10",
+        "b11"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_ermyn"
+       ],
+       "size": "close",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 14,
+       "action": "Gerwin says it bitterly, 'nothing to us'; Ermyn answers quietly and without heat; his face changes as the answer reaches him. Long lens, shallow focus. Sound: only the brazier; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_gerwin",
+         "text": "Greyhallow killed thy mother, Ermyn. This house is nothing to us."
+        },
+        {
+         "speaker": "c_ermyn",
+         "text": "Greyhallow did. The child did not."
+        }
+       ],
+       "split_reason": "The two lines are the scene's moral turn, held on faces.",
+       "continuity_from_prev": "Cut closer on Ermyn and Gerwin; positions unchanged."
+      },
+      {
+       "id": "s2-3-sh8",
+       "scene": "s2-3",
+       "beats": [
+        "b12"
+       ],
+       "entities": [
+        "c_odric",
+        "c_gerwin",
+        "c_wulfric",
+        "i_hornbox"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 12,
+       "action": "Odric comes up at the door with his horn lamp and a cup of water, mild and sleepy; he sees Gerwin with the axe by the child's bed, the cup falls and spills, his mouth opens and he cries murder down the stair. Normal lens. Sound: the cup clattering, water on stone, a shout echoing down the stair.",
+       "dialogue": [],
+       "split_reason": "The intrusion changes the scene's state at once.",
+       "continuity_from_prev": "Cut to the doorway; Odric enters from the right, the bed ahead on the left."
+      },
+      {
+       "id": "s2-3-sh9",
+       "scene": "s2-3",
+       "beats": [
+        "b13",
+        "b14",
+        "b15"
+       ],
+       "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_wulfric"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 18,
+       "action": "Six men-at-arms crowd the narrow bower door with smoky torches; Gerwin holds the door with the axe up, Wulfric wakes and cries out; Ermyn begs him to lay it down; he does, and the men seize him by both arms. Normal lens, deep focus. Sound: boots on the stair, shouts, the boy crying, the axe clattering to the floor.",
+       "dialogue": [
+        {
+         "speaker": "c_ermyn",
+         "text": "Gerwin, lay it down! Not by the child's bed, for my sake."
+        }
+       ],
+       "split_reason": "Fight-adjacent standoff that ends in surrender, in one take.",
+       "continuity_from_prev": "Cut from the door; Gerwin in the doorway facing the stair on the right, Ermyn behind him on the left."
+      },
+      {
+       "id": "s2-3-sh10",
+       "scene": "s2-3",
+       "beats": [
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+       ],
+       "entities": [
+        "c_ragnald",
+        "c_odric",
+        "c_gerwin",
+        "c_ermyn",
+        "c_wulfric"
+       ],
+       "size": "medium_wide",
+       "angle": "eye",
+       "movement": "static",
+       "duration_s": 34,
+       "action": "Ragnald comes up half-armed, black hair loose, sword drawn; Odric murmurs his accusation; Ragnald swears, eyes on Ermyn, that Gerwin shall hang at sunrise on the thirtieth morning unless the boy is healed; the men drag Gerwin out and down the stair as Ermyn watches, stricken, and Wulfric cries. Normal lens, deep focus. Sound: the sword's scrape, Ragnald's iron voice, irons clinking on stairs, the boy crying; no music.",
+       "dialogue": [
+        {
+         "speaker": "c_odric",
+         "text": "By your leave, my lord, the keeper's man came by night with an axe to finish the little lord."
+        },
+        {
+         "speaker": "c_ragnald",
+         "text": "A man taken in my house by night, I may hang. Hear me, keeper: by my uncle's ring, at sunrise on the thirtieth morning this foundling hangs at my gate, unless thy hand has healed my son."
+        }
+       ],
+       "split_reason": "The oath and the arrest are one sequence; the camera stays with the room.",
+       "continuity_from_prev": "Cut from the arrest; Ragnald enters from the right, the stair behind him."
+      }
+     ]
+    }
+   },
+   {
+    "op": "create",
+    "file": "visual/keyframes-02.json",
+    "value": {
+     "keyframes": [
+      {
+       "id": "s2-1-sh1-kf1",
+       "shot": "s2-1-sh1",
+       "composition": [
+        {
+         "entity": "sp_well",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.5,
+         "facing": "camera",
+         "doing": "the basin steams in the cold"
+        }
+       ],
+       "light": "grey dawn light from the east, soft and flat, low and cold",
+       "colour": "white frost, grey stone, dark green moss, pale grey-pink sky",
+       "mood": "still, bitter, a held breath",
+       "description": "A wide, quiet view of the clearing before sunrise. The round basin of mossy stone sits under the old elder tree, a flat stone seat beside it, every edge furred with white frost. Thin smoke lifts off the water. In the far background stands the low grey field-stone house with its turf roof, its door a dark notch. The wood is a black wall beyond, and the sky above it is pale grey going to rose at the rim.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh2-kf1",
+       "shot": "s2-1-sh2",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "foreground",
+         "share": 0.5,
+         "facing": "towards Fell, then the ground",
+         "doing": "sick and shamed: eyes screwed against the light, grey lips, brow knotted, his hand pressed to the dried blood in his hair"
+        },
+        {
+         "entity": "c_fell",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.3,
+         "facing": "towards Gerwin",
+         "doing": "limps in close, favouring the right foreleg, licks his master's face, torn left ear flat in worry"
+        }
+       ],
+       "light": "grey dawn light from the east, soft and flat, low and cold; the sun is not yet over the wood",
+       "colour": "frost white, mail grey, dried blood brown, blue cloak darkened with damp",
+       "mood": "sick, ashamed, tender",
+       "description": "Gerwin lies half on the threshold of the keepers' house, a low grey field-stone wall and a plank door behind him. He wears the old shirt of mail under the grey surcoat with the black tower cut from its breast, and the short blue cloak is rucked under him, stiff with frost; the red-leather scabbard at his hip is empty of any blade. The blood has dried black in his yellow hair above the white scar in his left eyebrow. Fell, the rough grey hound with the red leather collar and brass ring, stands over him on three good legs, his amber eyes on Gerwin's face. Frost grips the doorstone and the grass.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh3-kf1",
+       "shot": "s2-1-sh3",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "the niche above the hearth",
+         "doing": "stricken: eyes wide then hollow, mouth hard, hand dropping to the empty scabbard"
+        },
+        {
+         "entity": "c_fell",
+         "region": "right",
+         "depth": "background",
+         "share": 0.2,
+         "facing": "into the room",
+         "doing": "waits in the doorway, head low, ears back"
+        }
+       ],
+       "light": "grey dawn light from the open door behind, thin and cold; the room itself dim and unlit",
+       "colour": "cold grey, ash white, damp brown timber",
+       "mood": "hollow, stricken",
+       "description": "The one room of the keepers' house is dim: a hearth of cold grey ash in the middle of the floor, a box-bed against the wall with its blankets thrown back and empty, a spinning stool, and above the hearth a bare niche where the Cup stood. Gerwin stands by the hearth, the old mail and grey surcoat dull in the thin light, the blue cloak hanging off one shoulder, a hand at the empty red scabbard. Fell stands in the bright door with his head low. Frost-smoke of his own breath shows in the cold room.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh4-kf1",
+       "shot": "s2-1-sh4",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "foreground",
+         "share": 0.6,
+         "facing": "the door-post",
+         "doing": "grim resolve: jaw set, eyes wet and hard, brow scar pulled white, breath smoking"
+        },
+        {
+         "entity": "sp_house",
+         "region": "right",
+         "depth": "background",
+         "share": 0.2,
+         "facing": "camera",
+         "doing": "the door-post with its row of notches, the first freshly cut pale"
+        }
+       ],
+       "light": "grey dawn light from the east, low and flat, catching the fresh pale cut in the wood",
+       "colour": "pale new wood against grey weathered post, frost white",
+       "mood": "resolute, grim",
+       "description": "A tight view of Gerwin's face and shoulder beside the weathered door-post. His right hand holds a plain knife to the post, the wood curl spiralling off; the fresh notch shows pale beside the other notches, twenty-nine of them left in a column. Dried blood stains his hair above the scarred left eyebrow, and the grey surcoat's frayed collar and the mail beneath it show at his neck. Frost is on his stubble and on the stone at the post's foot.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh5-kf1",
+       "shot": "s2-1-sh5",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "top",
+         "depth": "foreground",
+         "share": 0.3,
+         "facing": "down at the ground",
+         "doing": "narrow-eyed, cold, a hunter reading signs, one gloved hand reaching for the dark stain"
+        },
+        {
+         "entity": "c_fell",
+         "region": "top_right",
+         "depth": "midground",
+         "share": 0.2,
+         "facing": "the ground, nose down",
+         "doing": "noses the hoof-prints, limping, tail low"
+        }
+       ],
+       "light": "grey dawn light from the east, low and flat, raking across the frost so each hoof-print holds a shadow",
+       "colour": "white frost, black-brown dried blood, churned dark earth",
+       "mood": "cold, purposeful",
+       "description": "The trampled grass beside the door lies broken and brown through the frost: a ragged dark stain of dried blood the size of a hand, and the deep crescent prints of many hooves cutting down the clearing toward the road, white rime bridging between them. Gerwin kneels at the edge of frame, one hand reaching down, mail sleeve and the blue cloak's hem trailing in the frost. Fell's nose is at the nearest print.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh6-kf1",
+       "shot": "s2-1-sh6",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.5,
+         "facing": "into the middle distance, then to Fell",
+         "doing": "trusting against his own doubt: eyes soft and wet, mouth almost a smile that does not hold, hand resting on the hound's neck out of habit"
+        },
+        {
+         "entity": "c_fell",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.3,
+         "facing": "up at Gerwin",
+         "doing": "amber eyes fixed on his master, ears forward"
+        }
+       ],
+       "light": "grey dawn light from the east, soft, a faint warm edge starting at the tree line",
+       "colour": "frost white, dull mail grey, a hint of rose on the faces",
+       "mood": "hopeful in spite of fear, tender",
+       "description": "Gerwin crouches on the frosted grass, the red-leather scabbard empty against his thigh, the grey surcoat with its cut-out tower pulled tight by his shoulders. His fingers sit in the thick rough fur of Fell's neck. Fell, grey muzzle raised, the torn left ear cocked, looks up into his face. Behind them the wood is a black line and the sky above it has begun to blush.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh7-kf1",
+       "shot": "s2-1-sh7",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "the map in the frost, then the wood",
+         "doing": "deciding: lips moving as he counts, brow clearing, eyes lifting with grim purpose"
+        },
+        {
+         "entity": "c_fell",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.25,
+         "facing": "the scratched lines",
+         "doing": "sits, one ear up, the torn ear still"
+        }
+       ],
+       "light": "grey dawn light, low and flat, a warm strip on the topmost branches",
+       "colour": "frost white, grey mail, dark wet earth, a thin rose edge on the beeches",
+       "mood": "resolve",
+       "description": "Gerwin kneels on one knee in the white frost holding a thin stick; two scratched lines show in the rime, one long and curving, one short and straight. He wears the dull mail and grey surcoat, the blue cloak pooled behind him. Fell sits at his side with the red collar bright against the grey. Beyond them the clearing runs to the black beech wood, and the first pink touches the highest twigs.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh8-kf1",
+       "shot": "s2-1-sh8",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "the byre door, then forward",
+         "doing": "stern, a little rueful: mouth flat, eyes on the axe, head still aching"
+        }
+       ],
+       "light": "grey dawn light in the open, the byre interior in shadow, a pale rose rim starting on his hair",
+       "colour": "dull steel, dark timber, damp straw yellow, grey mail",
+       "mood": "grim, makeshift",
+       "description": "Gerwin stands at the open door of a turf-roofed byre behind the house. In his right hand a wood-axe with a long ash handle, its head worn and slightly rusted; he rests it on his shoulder over the short blue cloak. His grey surcoat is stiff with frost, the empty red scabbard swings at his hip, and dried blood darkens his hair and the scar through his left eyebrow.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh9-kf1",
+       "shot": "s2-1-sh9",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.2,
+         "facing": "towards the wood",
+         "doing": "walking with set shoulders and a hard, hopeful face"
+        },
+        {
+         "entity": "c_fell",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.1,
+         "facing": "towards the wood",
+         "doing": "limps on the right foreleg, head low"
+        }
+       ],
+       "light": "the sun rising red over Ashenleigh in the east, low and hard, long shadows across the frost",
+       "colour": "red sun, white frost turning gold-pink, black-green wood",
+       "mood": "grim departure, a spark of hope",
+       "description": "The sun has just cleared the wood and throws a hard red light across the whole clearing, tinting the frost gold-pink. Gerwin, the wood-axe over his right shoulder and the blue cloak lifting in the cold air, walks toward the grey beech-trunks with a long shadow behind him. Fell, limping, trails half a pace behind, the red collar a dark point. The trunks ahead are lit down one side.",
+       "state": {}
+      },
+      {
+       "id": "s2-1-sh10-kf1",
+       "shot": "s2-1-sh10",
+       "composition": [
+        {
+         "entity": "sp_well",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.5,
+         "facing": "camera",
+         "doing": "the water keeps flowing, frost melting off the stone"
+        }
+       ],
+       "light": "the sun low and red-gold from the east, raking over the basin, frost starting to melt and glitter",
+       "colour": "gold-pink frost, mossy green, dark water, the empty grey house",
+       "mood": "lonely, empty, solemn",
+       "description": "The same wide view as the opening: the round mossy basin under the old elder tree, the flat stone seat, the grey house with its turf roof and an open door. Now the sun lights the frost gold and pink and a faint mist rises. No man, no hound; the stone seat is empty. The spring spills into the basin with a thin bright sound.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh1-kf1",
+       "shot": "s2-2-sh1",
+       "composition": [
+        {
+         "entity": "c_ragnald",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.15,
+         "facing": "into the yard",
+         "doing": "rides at the head, rigid and watchful, black cloak snapping"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.12,
+         "facing": "forward, head bowed",
+         "doing": "slumped in the saddle, face white and sweating, eyes half shut"
+        },
+        {
+         "entity": "c_odric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.1,
+         "facing": "into the yard",
+         "doing": "rides behind with his grey gown tucked under him, calm"
+        }
+       ],
+       "light": "the last red of sunset behind the hill, wind-torn clouds; the yard in blue shadow",
+       "colour": "blue-grey stone, black banner, red rim of the sky, cold shadows",
+       "mood": "tense, cold, ominous",
+       "description": "A low view of the oak gate in the grey stone wall; above it the black tower on its grey banner whipping out in the wind. Riders enter in a dark file, Ragnald in a black surcoat over mail and black cloak at their head, old Odric in his long grey gown behind, and Ermyn between them wrapped in a grey cloak that is too large for her, bare brogues in the stirrups. The sky behind the tower holds one band of red.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh2-kf1",
+       "shot": "s2-2-sh2",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.3,
+         "facing": "towards the bed",
+         "doing": "afraid and bitter: eyes hot with fever, lips dry, jaw tight"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.25,
+         "facing": "the coverlet",
+         "doing": "weak but curious, great dark eyes on her, white face, fingers plucking the fur"
+        },
+        {
+         "entity": "c_ragnald",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.25,
+         "facing": "Ermyn",
+         "doing": "hard and watchful, hope and hatred in the set of his mouth"
+        }
+       ],
+       "light": "the last red of sunset through the two narrow windows; the brazier's red glow on the bed",
+       "colour": "green hangings, white face, red coals, black and grey stone",
+       "mood": "strained, wary",
+       "description": "The lord's bower is a high stone room with two narrow windows going red. A great bed hung with green, the hangings drawn back, fills the middle; a brazier of coals glows beside it, a stool near its foot. In the bed Wulfric, thin as a rail, flax hair and great dark eyes in a white face, plucks the fur coverlet over his white linen shirt and blue wool gown. Ragnald stands beside the bed in black surcoat with the grey tower on the breast over mail, a leather bag hanging from his belt. Ermyn, in the green kirtle kilted up with a grey hood and a too-large grey cloak, bare feet, stands at the door, swaying.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh3-kf1",
+       "shot": "s2-2-sh3",
+       "composition": [
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.45,
+         "facing": "Ermyn",
+         "doing": "hard, hope and hatred: eyes narrow, nostrils pinched, jaw clenched; he touches the leather bag at his belt"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ragnald",
+         "doing": "fevered, afraid and bitter: eyes glassy, lips pressed, chin raised"
+        }
+       ],
+       "light": "red coals' glow from the left, last red from the windows behind him",
+       "colour": "black, red, grey face",
+       "mood": "hostile, strained",
+       "description": "Close on the two. Ragnald in black over mail, his black cloak wrapping his shoulder, the leather bag at his belt with the dark outline of the Cup inside. Ermyn's sweat-damp hair sticks to her pale face under the grey hood, the green kirtle and Odric's grey cloak hanging off her shoulders. The brazier lights one side of each face in orange.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh3-kf2",
+       "shot": "s2-2-sh3",
+       "composition": [
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "Ermyn",
+         "doing": "softer for one moment: brow eased, a father's raw hope in his eyes"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "Ragnald",
+         "doing": "cold, unmoved, eyes dropping to the bag"
+        }
+       ],
+       "light": "red coals' glow from the left, the windows going dark behind",
+       "colour": "black, red, grey",
+       "mood": "hopeful, wary",
+       "description": "The same two-shot but Ragnald's face has loosened while he speaks of the boy eating and sitting up; Ermyn watches him without a flicker, her hand holding her cloak shut at the throat. The brazier's light has deepened as the windows fade.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh4-kf1",
+       "shot": "s2-2-sh4",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "her hand on the boy",
+         "doing": "inward, listening: eyes lowered and unfocused, brow knotted in puzzlement"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "Ermyn's face",
+         "doing": "curious and frail: dark eyes huge, lips parted"
+        }
+       ],
+       "light": "red coals' glow from the side, the last red of the windows as a thin rim",
+       "colour": "warm orange skin, white linen, green hangings behind",
+       "mood": "quiet, puzzled",
+       "description": "Ermyn's right hand lies flat on the boy's breast, under the open neck of the white linen shirt; her fingers are thin and her palm is scarred. Wulfric lies back on a white pillow, flax hair spread, little blue wool gown folded at the neck, fur coverlet pulled up. Behind, the green bed hangings glow dull in the brazier light.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh5-kf1",
+       "shot": "s2-2-sh5",
+       "composition": [
+        {
+         "entity": "c_odric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "the boy",
+         "doing": "fatherly: kind, wrinkled smile, soft eyes; the lamp held high in one hand, the yellow cup in the other"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Odric",
+         "doing": "weak but curious: eyes on the cup, a small frown"
+        }
+       ],
+       "light": "Odric's horn lamp, warm and yellow, held high; the brazier red; the windows nearly dark",
+       "colour": "yellow lamplight, white face, green hangings, black horn at his belt",
+       "mood": "warm on the surface, uneasy underneath",
+       "description": "Odric stands over the bed in his long grey gown, keys and the little black horn box hung at his girdle. The horn lamp lights his round, kind face from below. In his other hand the cup of yellow horn with its silver lip steams a little. Wulfric, propped on the pillow in the white linen shirt and blue gown, looks from the cup to him.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh6-kf1",
+       "shot": "s2-2-sh6",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.35,
+         "facing": "the cup",
+         "doing": "uncertain: nostrils flared, eyes narrowed, tired and doubting"
+        },
+        {
+         "entity": "c_odric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "the boy",
+         "doing": "fatherly, calm smile; the thumb of his free hand rubs the black horn box"
+        },
+        {
+         "entity": "i_posset",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.1,
+         "facing": "the boy's lips",
+         "doing": "the yellow horn cup tilting"
+        }
+       ],
+       "light": "Odric's lamp, warm yellow; the brazier red from behind",
+       "colour": "yellow, orange, black horn, white face",
+       "mood": "suspicious, uncertain",
+       "description": "Close on the cup of yellow horn tilting to the boy's pale lips; at left Ermyn's feverish face watches. At the right edge of frame Odric's fingers turn the little black horn box at his girdle, beside his keys. Ermyn's green kirtle and the grey cloak are dim at the bottom of the frame.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh7-kf1",
+       "shot": "s2-2-sh7",
+       "composition": [
+        {
+         "entity": "c_odric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "Ermyn",
+         "doing": "proud, fatherly smile, eyes crinkled, wholly at ease"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.35,
+         "facing": "Odric",
+         "doing": "cold with knowledge: face still, eyes steady, a muscle in her jaw"
+        }
+       ],
+       "light": "Odric's lamp, warm and yellow from the right; brazier red below",
+       "colour": "gold lamp, grey gown, green kirtle, shadow",
+       "mood": "calm outside, hate beneath",
+       "description": "Odric in long grey gown with keys at his girdle leans toward Ermyn; his lamp lights his round face. Ermyn sits on the stool in the green kirtle with the grey cloak over it and her hood back, her back straight. Her hands, scarred and thin, are folded in her lap.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh8-kf1",
+       "shot": "s2-2-sh8",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "her hand, then the boy's face",
+         "doing": "cold with knowledge: eyes wide then narrowed, lips thin, face drained of colour"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "asleep",
+         "doing": "asleep, mouth open, thin lashes on a grey-white cheek"
+        }
+       ],
+       "light": "the brazier alone, red and low, from the left; no lamp, no window light",
+       "colour": "deep red, black, pale skin",
+       "mood": "chilled, alone",
+       "description": "Ermyn on the stool beside the great green bed in the small hours, the green hangings dark, her hand flat on the sleeping boy's breast under the open linen shirt. The brazier's coals glow a dull red and pick out her sharp cheek and the child's chin.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh9-kf1",
+       "shot": "s2-2-sh9",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ragnald",
+         "doing": "fearless and cold with knowledge: chin up, eyes steady, voice level"
+        },
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ermyn",
+         "doing": "unsettled then hard: brows drawing together, lips whitening"
+        }
+       ],
+       "light": "the brazier's red glow behind her; torchlight from the stair on his face",
+       "colour": "red, black, grey stone, orange torchlight",
+       "mood": "confrontation, mistrust",
+       "description": "The door of the bower, Ermyn in the green kirtle and Odric's grey cloak standing inside it, the brazier glowing behind. Ragnald in the doorway, black surcoat over mail, black cloak, the leather bag with the Cup at his belt; the stair behind him is dark with a faint torch glow.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh9-kf2",
+       "shot": "s2-2-sh9",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ragnald",
+         "doing": "bitter, steady, hands clasped at her waist"
+        },
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "Ermyn",
+         "doing": "angry and suspicious: lip curled, finger pointing at her"
+        }
+       ],
+       "light": "the brazier's red from behind her, torchlight rising on the stair",
+       "colour": "red, black, orange",
+       "mood": "angry, suspicious",
+       "description": "The same door, Ragnald now stepped a pace into the room, one hand pointing, the other on the hilt at his side. Ermyn stands her ground. The boy is a small lump in the bed behind them.",
+       "state": {}
+      },
+      {
+       "id": "s2-2-sh10-kf1",
+       "shot": "s2-2-sh10",
+       "composition": [
+        {
+         "entity": "c_odric",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.5,
+         "facing": "up the stair toward the bower",
+         "doing": "watchful: smile gone, eyes narrowed and unreadable, lamp raised in a steady hand"
+        }
+       ],
+       "light": "Odric's horn lamp, raised, warm yellow from below; the torch ring dim behind",
+       "colour": "yellow lamp, grey gown, black stone",
+       "mood": "watchful, ominous",
+       "description": "On the turning stair, Odric stands in the long grey gown, keys and the little black horn box at his girdle, lamp lifted so it throws his face into relief. The curved stone wall is dark around him. Above his head the faint red of the bower door.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh1-kf1",
+       "shot": "s2-3-sh1",
+       "composition": [
+        {
+         "entity": "sp_gate",
+         "region": "bottom",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "camera",
+         "doing": "dark yard and shut oak gate"
+        }
+       ],
+       "light": "a faint torch glow at the gate, the dark of the hill; no moon visible, a few red windows",
+       "colour": "black, deep blue, a few red specks of firelight",
+       "mood": "dark, windy, threatening",
+       "description": "Greyhallow at midnight seen from outside, the grey stone hall and tower barely lit, a banner whipping above the oak gate, the postern a dark slit beside it. The yard wall is a dark line against a lighter sky. Wind flattens the scrub on the hill.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh2-kf1",
+       "shot": "s2-3-sh2",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "foreground",
+         "share": 0.5,
+         "facing": "down and out of frame, to Fell",
+         "doing": "fierce and hopeful under the weariness: jaw set, eyes tender on the unseen hound"
+        }
+       ],
+       "light": "the faint glow of a distant torch on the hill; dark, no moon",
+       "colour": "dull mail grey, dark blue cloak, amber eyes",
+       "mood": "fierce, tender",
+       "description": "Gerwin crouches under the dark beeches in the old mail and grey surcoat with the cut-out tower, the short blue cloak pulled round him, the wood-axe across his knees and the red-leather scabbard empty at his hip. A dark crust of dried blood still mats his yellow hair. Fell, the hound, lies unseen just below the frame; his whine is heard, not shown.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh3-kf1",
+       "shot": "s2-3-sh3",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "the old gate-ward",
+         "doing": "hopeful and wary: eyes bright, mouth a thin line, axe held low"
+        }
+       ],
+       "light": "a single torch above the gate, flickering in the wind, orange on his face",
+       "colour": "orange torchlight, black stone, grey mail",
+       "mood": "furtive, tender",
+       "description": "Gerwin stands in the narrow postern with the wood-axe at his side, the blue cloak hood-like on his shoulders, his face lit orange. The old gate-ward, a small stooped man in a patched cloak, holds the door and looks up at him with wet eyes.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh4-kf1",
+       "shot": "s2-3-sh4",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.2,
+         "facing": "up the stair",
+         "doing": "tense and hopeful, shoulders hunched, eyes on the upper dark"
+        }
+       ],
+       "light": "the torch in the iron ring halfway up, orange, flickering; the dark of the stair beyond",
+       "colour": "orange torchlight, cold grey stone, black shadows",
+       "mood": "hushed, tense",
+       "description": "The narrow stone stair turns upward, the walls grey and damp. Gerwin climbs with the wood-axe low, one hand on the wall, in mail and the grey surcoat. The torch in its iron ring throws his shadow huge on the curve of the wall.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh5-kf1",
+       "shot": "s2-3-sh5",
+       "composition": [
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Gerwin",
+         "doing": "glad: eyes shining, a catch in her smile, arms opening"
+        },
+        {
+         "entity": "c_gerwin",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ermyn",
+         "doing": "fierce and tender: eyes closing, jaw shaking"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "centre",
+         "depth": "background",
+         "share": 0.15,
+         "facing": "asleep",
+         "doing": "asleep in the great green bed"
+        }
+       ],
+       "light": "the red brazier by the bed, orange on their faces; the stair torch behind him",
+       "colour": "red, orange, green hangings, dark",
+       "mood": "tender, relieved",
+       "description": "The bower: great green bed, hangings drawn back, brazier of coals, a stool, two narrow windows dark. Ermyn, free of fever, in the green kirtle kilted up and the grey hood, bare feet, rushes to Gerwin; he stands in the doorway in mail, grey surcoat and blue cloak, the wood-axe in his left hand held away behind her back.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh6-kf1",
+       "shot": "s2-3-sh6",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "Ermyn",
+         "doing": "fierce and hopeful: eyes urgent, hand held out to her, the axe at his side"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "Gerwin",
+         "doing": "grave, pleading: face set, hands pressed to her breast"
+        }
+       ],
+       "light": "the red brazier on the left, the faint stair torch in the doorway",
+       "colour": "red, dark green, grey mail",
+       "mood": "urgent, whispered",
+       "description": "Gerwin and Ermyn stand close by the sleeping boy's bed; he in mail, surcoat and blue cloak with the axe in his right hand, she in her green kirtle with the hood back and bare feet. The brazier lights their faces from below.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh6-kf2",
+       "shot": "s2-3-sh6",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "Ermyn",
+         "doing": "baffled: brows drawn, mouth open"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "Gerwin",
+         "doing": "firm, tears bright but unspilled"
+        }
+       ],
+       "light": "the red brazier from the left, flickering",
+       "colour": "red, dark green",
+       "mood": "strained, baffled",
+       "description": "The same pair after she has spoken of Odric; Gerwin's face has lost its urgency and wears bafflement, while Ermyn grips his hand and looks at him as if willing him to understand.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh7-kf1",
+       "shot": "s2-3-sh7",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "Ermyn",
+         "doing": "angry and pained: lips drawn tight, brow scar white"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.4,
+         "facing": "Gerwin",
+         "doing": "gentle and unmoved: chin level, eyes soft"
+        }
+       ],
+       "light": "the red brazier from the right on both faces",
+       "colour": "warm red, dark, steel grey",
+       "mood": "quiet, decisive",
+       "description": "A tight two-shot: Gerwin's face with its white scar and blood-matted yellow hair, Ermyn's pale face with the grey hood falling back; the brazier lights them red from one side.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh8-kf1",
+       "shot": "s2-3-sh8",
+       "composition": [
+        {
+         "entity": "c_odric",
+         "region": "right",
+         "depth": "foreground",
+         "share": 0.35,
+         "facing": "Gerwin, the child",
+         "doing": "alarmed: eyes wide, mouth open on a shout, lamp lifted, cup tumbling"
+        },
+        {
+         "entity": "c_gerwin",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Odric",
+         "doing": "frozen: face blank, axe low"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "centre",
+         "depth": "background",
+         "share": 0.1,
+         "facing": "asleep",
+         "doing": "asleep in the bed"
+        }
+       ],
+       "light": "Odric's horn lamp, yellow, thrown in a sudden arc; the red brazier",
+       "colour": "yellow lamp, red, grey gown",
+       "mood": "alarm, shock",
+       "description": "Odric in his long grey gown, keys and horn box at his girdle, stands at the bower door with the lamp thrown up and the cup of water falling from his other hand. In front of him Gerwin in mail and blue cloak stands by the great green bed with the wood-axe, the boy asleep in the bed.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh9-kf1",
+       "shot": "s2-3-sh9",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "the door and the stair",
+         "doing": "defiant: jaw set, eyes blazing, axe raised across the door"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Gerwin",
+         "doing": "stricken: hands clasped, eyes wide, mouth open"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "right",
+         "depth": "background",
+         "share": 0.15,
+         "facing": "the door",
+         "doing": "frightened: sitting up in the bed, hands over his mouth"
+        }
+       ],
+       "light": "smoky torchlight from the stair on the right, the red brazier on the left",
+       "colour": "orange torch, red coals, grey mail",
+       "mood": "desperate, tense",
+       "description": "Gerwin stands in the narrow bower door with the wood-axe held across his chest, the torch-lit crowd of men-at-arms beyond him on the stair. Ermyn behind, in the green kirtle and grey hood, reaches toward him. Wulfric sits up in the bed in his white linen shirt and blue gown.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh9-kf2",
+       "shot": "s2-3-sh9",
+       "composition": [
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.4,
+         "facing": "the floor",
+         "doing": "bewildered, yielding: eyes down, mouth tight, arms held by the men"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Gerwin",
+         "doing": "stricken: tears on her face"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "right",
+         "depth": "background",
+         "share": 0.15,
+         "facing": "Gerwin",
+         "doing": "wide-eyed and afraid"
+        }
+       ],
+       "light": "smoky torchlight from the right, the red brazier left",
+       "colour": "orange, red, grey",
+       "mood": "defeated, stricken",
+       "description": "The axe lies on the floor-stones at Gerwin's feet and two men in black surcoats grip his arms; torches fill the doorway behind them. Ermyn's hand is at her mouth.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh10-kf1",
+       "shot": "s2-3-sh10",
+       "composition": [
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.35,
+         "facing": "Gerwin, Ermyn",
+         "doing": "roused from sleep in fury: face dark, eyes glittering, mouth hard"
+        },
+        {
+         "entity": "c_odric",
+         "region": "left",
+         "depth": "midground",
+         "share": 0.2,
+         "facing": "Ragnald",
+         "doing": "quietly pleased: eyes lowered, humble pose"
+        },
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ragnald",
+         "doing": "defiant, held by men-at-arms, face bleeding, calm"
+        }
+       ],
+       "light": "smoky torchlight from the stair, the red brazier behind, hard shadows",
+       "colour": "orange, black, grey",
+       "mood": "hostile, oath-bound",
+       "description": "Ragnald in a half-buckled mail shirt, black cloak, a drawn sword, black hair loose, stands in the door. Odric at his elbow in the grey gown with horn box and keys. Gerwin held by the arms in the middle.",
+       "state": {}
+      },
+      {
+       "id": "s2-3-sh10-kf2",
+       "shot": "s2-3-sh10",
+       "composition": [
+        {
+         "entity": "c_ragnald",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ermyn",
+         "doing": "hard as iron: face closed, sword lowered"
+        },
+        {
+         "entity": "c_gerwin",
+         "region": "centre",
+         "depth": "midground",
+         "share": 0.3,
+         "facing": "Ermyn, as he is dragged",
+         "doing": "in irons, fearing for her: eyes on her face, straining back"
+        },
+        {
+         "entity": "c_ermyn",
+         "region": "left",
+         "depth": "foreground",
+         "share": 0.3,
+         "facing": "Gerwin",
+         "doing": "stricken: hand at her mouth, tears falling"
+        },
+        {
+         "entity": "c_wulfric",
+         "region": "bottom_left",
+         "depth": "background",
+         "share": 0.1,
+         "facing": "Gerwin",
+         "doing": "crying, small and frightened"
+        }
+       ],
+       "light": "smoky torchlight from the stair, the red brazier from the left",
+       "colour": "orange, black, red",
+       "mood": "grim, desperate",
+       "description": "The men drag Gerwin backward through the door, the irons shut on his wrists, his boots scraping, his eyes locked on Ermyn. Ragnald stands apart with his sword lowered.",
+       "state": {}
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "rationale": "Chapter 2 shots and keyframes; style.json left to the chapter 1 designer."
+}

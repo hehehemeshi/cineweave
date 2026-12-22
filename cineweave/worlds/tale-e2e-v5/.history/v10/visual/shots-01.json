@@ -1,0 +1,523 @@
+{
+  "shots": [
+    {
+      "id": "s1-1-sh1",
+      "scene": "s1-1",
+      "beats": [
+        "b1",
+        "b2"
+      ],
+      "entities": [
+        "sp_well",
+        "sp_house",
+        "c_ermyn",
+        "c_ashild"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "crane",
+      "duration_s": 12,
+      "action": "The camera cranes down from above the clearing at sunrise to Ermyn kneeling on the flat stone seat by the basin, drawing water.",
+      "dialogue": [],
+      "split_reason": "b1 sets the place and b2 finds Ermyn in it; one crane move joins them without a cut. Master axis for the chapter: camera on the west (road) side of the clearing looking east, so the house door is frame left, the well and elder frame right, and the wood behind both."
+    },
+    {
+      "id": "s1-1-sh2",
+      "scene": "s1-1",
+      "beats": [
+        "b3"
+      ],
+      "entities": [
+        "c_ermyn",
+        "sp_well"
+      ],
+      "size": "wide",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 5,
+      "action": "Over Ermyn's shoulder: she looks down the clearing to the high road, which is empty but for white dust and long shadows.",
+      "dialogue": [],
+      "split_reason": "b3 is what she wants and does not get; it needs its own look down the empty road, which also sets up the knight's entrance.",
+      "continuity_from_prev": "Reverse angle from the wood side, looking west down the slope: Ermyn's back is frame left foreground (seen over her right shoulder); the house is off frame right. Her eyeline goes away from camera, matching her glance up from the pail in sh1."
+    },
+    {
+      "id": "s1-1-sh3",
+      "scene": "s1-1",
+      "beats": [
+        "b4",
+        "b5"
+      ],
+      "entities": [
+        "c_ashild",
+        "sp_house"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 13,
+      "action": "Ashild sits spinning on the bench by the open house door and calls to Ermyn to stop gaping at the road and bring in the water, laughing.",
+      "dialogue": [
+        {
+          "speaker": "c_ashild",
+          "text": "Child, stand not gaping at the road as if the road owed thee somewhat. Bring in the water."
+        }
+      ],
+      "split_reason": "b4 introduces Ashild and b5 is her line from the same place; one set-up for both.",
+      "continuity_from_prev": "Back to the master side (camera west, looking east): Ashild on the bench is frame left, looking frame right toward the well, where Ermyn was."
+    },
+    {
+      "id": "s1-1-sh4",
+      "scene": "s1-1",
+      "beats": [
+        "b6",
+        "b7"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ermyn",
+        "c_ashild",
+        "i_sword",
+        "sp_well",
+        "sp_house"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 15,
+      "action": "A young knight and a great grey hound climb up from the high road into the clearing; he greets Ermyn courteously at the well, then walks on toward Ashild at the door.",
+      "dialogue": [],
+      "split_reason": "b6 (arrival) and b7 (who he is, whom he greets) are one continuous walk; a track keeps the distance real.",
+      "continuity_from_prev": "Starts on the reverse from sh2 (looking west down to the road, Ermyn's back frame left) so the road that was empty is now not; as he reaches the well the camera tracks round behind him to the master side, and he exits toward the house frame left, so his walk keeps right-to-left on the master side."
+    },
+    {
+      "id": "s1-1-sh5",
+      "scene": "s1-1",
+      "beats": [
+        "b8",
+        "b9"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ashild",
+        "i_sword",
+        "sp_house"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 35,
+      "action": "Gerwin stands before Ashild and names himself and his errand: his lord is wasting of a sickness and bids Wynna's daughter come and heal him, for silver and a safe-conduct.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "I am Sir Gerwin, a sworn knight of Lord Hulmar of Greyhallow; and I am come by my lord's command to seek Wynna's daughter, the keeper of the Elder Cup."
+        },
+        {
+          "speaker": "c_gerwin",
+          "text": "For my lord hath wasted all this summer long of a sickness that no leech may mend, and he biddeth her come to Greyhallow and heal him. Silver he will give, and that freely, and a safe-conduct going and coming, under his seal."
+        }
+      ],
+      "split_reason": "b8 and b9 are one speech; one set-up over Ashild's shoulder keeps her in the frame as the one being asked.",
+      "continuity_from_prev": "Over Ashild's right shoulder from the house side; Gerwin faces frame left toward her as he walked in sh4, Fell beside him; Ermyn is out of frame to the right."
+    },
+    {
+      "id": "s1-1-sh6",
+      "scene": "s1-1",
+      "beats": [
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_ashild",
+        "c_gerwin",
+        "sp_house"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 70,
+      "action": "Ashild lets the spindle hang and spin, looks at him a while, then names the price of the Cup: the keeper takes the hurt for three days and dies of a death-hurt; once in thirty days; common water in any other hand.",
+      "dialogue": [
+        {
+          "speaker": "c_ashild",
+          "text": "Sir knight, the Cup is not for sale, neither for silver nor for gold. Hearken now what it costeth. Whoso drinketh of it from the keeper's hand is made whole of his hurt; but the hurt goeth into the keeper's own body, and lieth on her three days; and if it be a death-hurt, she dieth thereof within the three days, and no man may help her."
+        },
+        {
+          "speaker": "c_ashild",
+          "text": "Moreover it healeth but once in thirty days, and no oftener; and if the Cup be spilled ere any drink of it, the healing is lost with the water, and it filleth not again till the thirty days be out. And it answereth no hand but a keeper's, and hers but till her fiftieth winter, as it left mine own; in any other hand it is but a wooden cup with common water in it. This is the price; and I trow thy lord would not pay it."
+        }
+      ],
+      "split_reason": "b10 is the silence that starts her answer and b11-b12 are one long answer; a slow push-in on her carries it instead of cutting.",
+      "continuity_from_prev": "Reverse of sh5: over Gerwin's left shoulder toward Ashild, who now faces frame right; the axis between them is kept."
+    },
+    {
+      "id": "s1-1-sh7",
+      "scene": "s1-1",
+      "beats": [
+        "b13",
+        "b14"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ashild",
+        "c_fell",
+        "sp_house"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 32,
+      "action": "Gerwin says his lord did not tell him so much; Ashild answers sharply that Wynna ran off with a pedlar and her daughter will never lift the Cup for any lord.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Dame, my lord told me not so much."
+        },
+        {
+          "speaker": "c_ashild",
+          "text": "And as for Wynna, she ran off with a pedlar when her child was a babe at the breast, and was never seen again in this land. And this I tell thee: Wynna's daughter shall never lift the Cup for any lord, neither for thine nor another. So go thy ways back to Greyhallow and say so."
+        }
+      ],
+      "split_reason": "b13 is his short reply and b14 her sharp answer; a two-shot holds the exchange and her turn to anger.",
+      "continuity_from_prev": "Profile two-shot on the master side: Gerwin frame right facing left, Ashild frame left facing right, as in sh5-sh6."
+    },
+    {
+      "id": "s1-1-sh8",
+      "scene": "s1-1",
+      "beats": [
+        "b15",
+        "b16"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_ashild",
+        "sp_well"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 22,
+      "action": "Ermyn, by the basin with the pail, sees her aunt's hands shake so that the thread runs thin and breaks; she rubs her thumb across the scar on her palm while her thought is heard in voice-over.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "How should a lord of Greyhallow, two days off by the high road, know my mother's name, that no man speaks in this clearing from one year's end to the next?"
+        }
+      ],
+      "split_reason": "b15 is what she sees and b16 what she thinks of it; one shot on her face with a focus pull from the far hands keeps the two together.",
+      "continuity_from_prev": "From the well side: Ermyn frame right foreground looking left to Ashild in the distance, matching her position in sh4; the line between them is kept."
+    },
+    {
+      "id": "s1-1-sh9",
+      "scene": "s1-1",
+      "beats": [
+        "b17",
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ashild",
+        "c_ermyn",
+        "i_sword",
+        "sp_house",
+        "sp_well"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 28,
+      "action": "Gerwin, puzzled, lays his hand on the hound's neck and says he will wait under the elder until the morrow; Ashild answers nothing and goes into the house, and he goes back to sit on the grass under the elder by the well.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Dame, I will not trouble you in your own house. But I will abide under the elder yonder until the morrow, if ye will suffer it, lest ye think better of it; and if ye do not, I will go back as I came."
+        }
+      ],
+      "split_reason": "b17-b19 are one exchange that ends the talk at the door; a pan follows Gerwin back from the door to the elder and ends the two-hander.",
+      "continuity_from_prev": "Master side: Gerwin faces frame left toward Ashild at the door; as she goes in he turns and walks frame right to the elder, the pan following him right."
+    },
+    {
+      "id": "s1-1-sh10",
+      "scene": "s1-1",
+      "beats": [
+        "b20"
+      ],
+      "entities": [
+        "c_fell",
+        "c_ermyn",
+        "c_gerwin",
+        "sp_well"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "Fell goes to Ermyn, smells her hands and lies down across her bare feet; she laughs a little and looks at the knight over the hound's back, and he looks at her.",
+      "dialogue": [],
+      "split_reason": "b20 is the turn of the scene (her hope rises); it gets its own held shot.",
+      "continuity_from_prev": "Closer on the well, same side: Ermyn frame left, Gerwin under the elder frame right in the background; the hound crosses from right to left to her, keeping the direction of sh9."
+    },
+    {
+      "id": "s1-2-sh1",
+      "scene": "s1-2",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "sp_well",
+        "sp_house",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "extreme_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 6,
+      "action": "The same clearing at evening: the knight still sits under the elder with his hound; the house door glows from the hearth inside.",
+      "dialogue": [],
+      "split_reason": "b1 marks the passing of the day; same place and side as the chapter's first shot (now at eye level) so the change of light tells it.",
+      "continuity_from_prev": "Same master set-up as s1-1 sh1 (camera west, house frame left, elder frame right) to show the same place at evening."
+    },
+    {
+      "id": "s1-2-sh2",
+      "scene": "s1-2",
+      "beats": [
+        "b2",
+        "b3"
+      ],
+      "entities": [
+        "c_ermyn",
+        "sp_house",
+        "i_cup"
+      ],
+      "size": "medium_wide",
+      "angle": "low",
+      "movement": "static",
+      "duration_s": 8,
+      "action": "Inside the house Ermyn is alone before the low hearth fire; she looks up at the niche above it where the Elder Cup stands and rubs her thumb across her scar.",
+      "dialogue": [],
+      "split_reason": "b2-b3 are staged inside sp_house (the scene's spot is the well, but these beats happen in the house). One set-up holds her and the Cup she is about to take.",
+      "continuity_from_prev": "New space (interior); Ermyn faces frame right toward the niche, keeping the master's sense of the house on the left and the well beyond it."
+    },
+    {
+      "id": "s1-2-sh3",
+      "scene": "s1-2",
+      "beats": [
+        "b4",
+        "b5"
+      ],
+      "entities": [
+        "c_ermyn",
+        "i_cup",
+        "sp_house"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "handheld",
+      "duration_s": 12,
+      "action": "She reaches up and takes the Cup down, the first time of her own will; she hides it under her grey hood and sets a common wooden drinking-cup in the niche in its place.",
+      "dialogue": [],
+      "split_reason": "b4 (taking it) and b5 (hiding it and the swap) are one guilty act; a close handheld shot follows her hands.",
+      "continuity_from_prev": "Continues sh2 from the same side, closer: her hands go up frame right to the niche."
+    },
+    {
+      "id": "s1-2-sh4",
+      "scene": "s1-2",
+      "beats": [
+        "b6"
+      ],
+      "entities": [
+        "c_ermyn",
+        "i_cup",
+        "sp_house",
+        "sp_well",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 10,
+      "action": "With bread and a bowl of milk she goes out of the door and down the twenty paces to the well; the hearth glows red behind her, the wood is black, a thin crescent moon hangs low in the west.",
+      "dialogue": [],
+      "split_reason": "b6 is the crossing from house to well, from the secret inside to the open; a following track shows both ends and what she sees before her.",
+      "continuity_from_prev": "The camera follows her out of the door from behind, looking west toward the road and the low crescent moon. This is the one reverse of the master in this scene: she walks away from the lens, so there is no left-right clash; the elder is now frame left."
+    },
+    {
+      "id": "s1-2-sh5",
+      "scene": "s1-2",
+      "beats": [
+        "b7",
+        "b8",
+        "b9"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ermyn",
+        "i_sword",
+        "sp_well"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 39,
+      "action": "Gerwin rises, takes the bread and milk, thanks her and eats; she asks of him, and he tells her he is a foundling Lord Hulmar raised and owes him everything.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "I have no kindred that I know of. Lord Hulmar found me a foundling at the gate of Greyhallow, a babe wrapped in a sack, and bade his folk rear me; he made me a squire in his house, and took my fealty when I was fifteen winters old."
+        },
+        {
+          "speaker": "c_gerwin",
+          "text": "So all that I am, I owe to my lord, and it is no wonder if I would have him live."
+        }
+      ],
+      "split_reason": "b7 (meeting, eating) leads straight into his story b8-b9; one two-shot under the elder.",
+      "continuity_from_prev": "Back to the master side (camera west): Gerwin by the elder frame right, Ermyn frame left facing him, as Ermyn stood toward the knight in s1-1 sh10."
+    },
+    {
+      "id": "s1-2-sh6",
+      "scene": "s1-2",
+      "beats": [
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "sp_well"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 35,
+      "action": "Ermyn sits on the flat stone seat by the basin, silent a while, then tells him she will not swear to heal his lord but will go and lay her palm on the sickness, and then choose.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Hearken, sir knight. I will not swear to you to heal your lord, for I wot not yet what I should be swearing. But this I will do: I will go with you to Greyhallow, and lay my palm upon his sickness."
+        },
+        {
+          "speaker": "c_ermyn",
+          "text": "For by touch a keeper knoweth whether a hurt be a death-hurt or no; and when I know, then I will choose, and none shall choose for me."
+        }
+      ],
+      "split_reason": "b10 is her silence and b11-b12 her decision; one slow push-in on her, the decision of the chapter.",
+      "continuity_from_prev": "Over Gerwin's left shoulder (Gerwin frame right foreground); Ermyn on the stone seat faces frame right toward him; axis kept, as in sh5 and sh7."
+    },
+    {
+      "id": "s1-2-sh7",
+      "scene": "s1-2",
+      "beats": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "i_sword",
+        "sp_well"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 26,
+      "action": "Gerwin kneels on the wet grass by the basin, draws his sword and lays it across her hands, and swears to guard her and bring her home safe; she feels its weight and cold, and gives it back.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Maiden, by this sword I swear to you that I will guard you on the way and at Greyhallow, and bring you home again safe to the Elder Well, whatsoever may befall."
+        }
+      ],
+      "split_reason": "b13-b15 are one oath: the act, the words, and the return of the sword.",
+      "continuity_from_prev": "Profile two-shot on the master side: Ermyn seated frame left facing right, Gerwin kneeling frame right facing left, continuing sh6."
+    },
+    {
+      "id": "s1-2-sh8",
+      "scene": "s1-2",
+      "beats": [
+        "b16",
+        "b17"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "i_cup",
+        "sp_well"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 19,
+      "action": "She puts back her hood a little and draws out the Elder Cup in the dusk; the thin moon glints on its silver; she tells him not to touch it, it answers no hand but hers.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "This is the Elder Cup; touch it not. It will answer no hand but mine; in yours, or your lord's, it should be but a wooden cup of water."
+        }
+      ],
+      "split_reason": "b16 shows the Cup and b17 is the warning about it; one close shot on the Cup between them.",
+      "continuity_from_prev": "Same side as sh7: Ermyn frame left, Gerwin frame right, the Cup between them."
+    },
+    {
+      "id": "s1-2-sh9",
+      "scene": "s1-2",
+      "beats": [
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "i_cup",
+        "sp_well"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 30,
+      "action": "He puts his hands behind him like a child; she laughs and hides the Cup again, and low-voiced she tells him they will leave before cock-crow by the keepers' path through Ashenleigh.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "We must set out before cock-crow, while my aunt yet sleeps; not by the high road but by the keepers' path through Ashenleigh, that goes under the trees by ways no stranger may find. But I know it, for I have walked it with my aunt to gather simples since I could walk at all."
+        }
+      ],
+      "split_reason": "b18 (the laugh, hiding the Cup) turns into b19 (the plan); one two-shot, voices low.",
+      "continuity_from_prev": "Wider on the same side: Ermyn frame left, Gerwin frame right; Fell now in the bottom right foreground."
+    },
+    {
+      "id": "s1-2-sh10",
+      "scene": "s1-2",
+      "beats": [
+        "b20"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "i_sword",
+        "i_cup",
+        "sp_well",
+        "sp_house"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 18,
+      "action": "She goes back to the house; the knight lies down under the elder with his sword beside him and his cloak over him, Fell's muzzle on his knees; at the door she looks up at the common cup in the niche, listens to her aunt milking in the byre, and says nothing.",
+      "dialogue": [],
+      "split_reason": "b20 ends the chapter in two places: the well (the knight bedding down) and the house (staged in sp_house), so one pan with two keyframes.",
+      "continuity_from_prev": "Master side: Ermyn walks frame right to frame left from the well to the house door, the pan following her left; then we hold on her inside the doorway."
+    }
+  ]
+}

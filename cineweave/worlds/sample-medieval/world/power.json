@@ -1,0 +1,105 @@
+{
+  "power": {
+    "sources": [
+      "võ nghệ hiệp sĩ",
+      "phép hiếm"
+    ],
+    "ranking": "Hiệp sĩ xếp theo tước và chiến công, không theo tầng. Phép hiếm không xếp hạng: cả vùng Brennmoor chỉ có một người dùng được.",
+    "skills": [
+      {
+        "id": "k_kiemkhien",
+        "name": "Kiếm khiên kỵ sĩ",
+        "kind": "võ nghệ hiệp sĩ",
+        "owner_faction": null,
+        "cost": "Giáp và ngựa đắt; một trận dài làm kiệt sức người và ngựa",
+        "acquired_by": "Bảy năm làm cận vệ (squire) dưới một hiệp sĩ, rồi được phong tước",
+        "counters": [],
+        "does": "đỡ khiên, đánh kiếm trên đất và trên lưng ngựa, giữ hàng trong trận",
+        "weapon": "kiếm",
+        "source": "sức người, ngựa chiến và giáp",
+        "duration": "một trận, rồi phải nghỉ và sửa giáp",
+        "limits": [
+          "không đánh được trong rừng rậm trên lưng ngựa",
+          "không cứu được ai khỏi vết thương"
+        ],
+        "weakness": [
+          "giáp nặng: ngã xuống bùn thì khó đứng dậy"
+        ],
+        "transmission": {
+          "by": "squire"
+        }
+      },
+      {
+        "id": "k_riu",
+        "name": "Rìu chiến nhà Holt",
+        "kind": "võ nghệ hiệp sĩ",
+        "owner_faction": "f_holt",
+        "levels": 2,
+        "cost": "Vung rìu hở cả thân trên",
+        "acquired_by": "Học trong đội lính nhà Holt",
+        "counters": [],
+        "level_notes": {
+          "1": "chặt khiên, chặt cán giáo",
+          "2": "một nhát làm ngã ngựa"
+        },
+        "weapon": "rìu",
+        "source": "sức cánh tay",
+        "duration": "vài nhát mạnh rồi chậm hẳn",
+        "limits": [
+          "không đỡ được đòn đâm nhanh"
+        ],
+        "weakness": [
+          "sau nhát chặt hụt, lưỡi rìu cắm đất một nhịp"
+        ],
+        "transmission": {
+          "by": "master"
+        }
+      },
+      {
+        "id": "k_giuhoi",
+        "name": "Phép Giữ Hơi",
+        "kind": "phép hiếm",
+        "owner_faction": null,
+        "cost": "Người làm phép mất một năm tuổi thọ mỗi lần dùng; tóc bạc thêm một lọn",
+        "pay_each_use": true,
+        "uses": {
+          "times": 1,
+          "per_days": 30
+        },
+        "magic": {
+          "standing": "witchcraft"
+        },
+        "acquired_by": "Mẹ truyền cho con gái, đọc thuộc lời cổ; không có sách",
+        "counters": [],
+        "does": "giữ hơi thở của một người sắp chết qua một đêm, đủ để vết thương bắt đầu lành",
+        "source": "tuổi thọ của chính người làm phép",
+        "duration": "một đêm, từ lúc mặt trời lặn đến lúc gà gáy",
+        "limits": [
+          "không làm người đã tắt thở sống lại",
+          "mỗi tuần trăng chỉ dùng được một lần",
+          "phải chạm tay vào người bệnh suốt đêm"
+        ],
+        "weakness": [
+          "nếu bị kéo tay ra trước gà gáy thì người bệnh chết và người làm phép vẫn mất năm tuổi thọ",
+          "Giáo hội coi là tà thuật: bị bắt gặp là bị đem ra xét xử"
+        ],
+        "transmission": {
+          "by": "family",
+          "family": "Lisk",
+          "restricted": "chỉ truyền từ mẹ sang con gái"
+        },
+        "cost_meter": {
+          "meter": "m_tuoitho",
+          "per_use": 1
+        }
+      }
+    ],
+    "meters": [
+      {
+        "id": "m_tuoitho",
+        "name": "tuổi thọ",
+        "unit": "năm"
+      }
+    ]
+  }
+}

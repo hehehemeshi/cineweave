@@ -1,0 +1,970 @@
+{
+  "shots": [
+    {
+      "id": "s1-1-sh1",
+      "scene": "s1-1",
+      "beats": [
+        "b1",
+        "b2"
+      ],
+      "entities": [
+        "sp_byre",
+        "c_corvin",
+        "c_thurstan",
+        "i_armour",
+        "i_sword"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "crane",
+      "duration_s": 12,
+      "action": "The camera sinks from above the fen onto Sedgewick, its reed-thatched houses and peat smoke, the fen running off to the right. Corvin and Lord Thurstan ride in along the causeway from the left while the village folk stand back and watch in silence.",
+      "dialogue": [],
+      "split_reason": "b1 sets the place and b2 brings the riders into it; one crane move joins them so the riders are seen inside the place."
+    },
+    {
+      "id": "s1-1-sh2",
+      "scene": "s1-1",
+      "beats": [
+        "b3"
+      ],
+      "entities": [
+        "c_odo",
+        "c_corvin",
+        "c_thurstan",
+        "sp_byre",
+        "i_torch"
+      ],
+      "size": "full",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 9,
+      "action": "Odo leads the riders on foot with his staff to the fold at the fen edge; Corvin and Thurstan dismount before the torn gate and the split gate-post with grey hair caught on it.",
+      "dialogue": [],
+      "split_reason": "Odo's arrival and the sight of the fold are one moving action; a new character and the spot are introduced together.",
+      "continuity_from_prev": "Cut in from the wide: the riders keep moving left to right, the pan follows Odo and comes to rest on the fold at screen right, the fen beyond it."
+    },
+    {
+      "id": "s1-1-sh3",
+      "scene": "s1-1",
+      "beats": [
+        "b4",
+        "b5"
+      ],
+      "entities": [
+        "c_odo",
+        "c_thurstan",
+        "sp_byre",
+        "i_torch"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 14,
+      "action": "Odo points his staff at the torn gate and the hair, then thrusts his hand into the split gate-post, draws out a lock of grey hair and holds it up before Lord Thurstan.",
+      "dialogue": [
+        {
+          "speaker": "c_odo",
+          "text": "Lord, this is the very place where the Marrow-wolf first showed itself. See yonder, the gate is torn off, and the long grey hair caught on the gate-post!"
+        }
+      ],
+      "split_reason": "Odo's line and the gesture that proves it belong to one take at the gate-post.",
+      "continuity_from_prev": "Closer on the gate-post; Odo stays left of the post and Thurstan enters frame from the left, so the fold and fen stay to screen right."
+    },
+    {
+      "id": "s1-1-sh4",
+      "scene": "s1-1",
+      "beats": [
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "entities": [
+        "c_odo",
+        "c_thurstan",
+        "c_corvin",
+        "i_torch"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 19,
+      "action": "Over Thurstan's shoulder Odo tells of the child Ebba taken from the fold, spits towards the fen, and lays the blame on the witch Hild.",
+      "dialogue": [
+        {
+          "speaker": "c_odo",
+          "text": "Two nights agone the Marrow-wolf took a little maiden out of this fold, the daughter of our shepherd. Her name was Ebba."
+        },
+        {
+          "speaker": "c_odo",
+          "text": "And the witch Hild sent it to us; for I saw her gathering bones on the mere-shore yesterday morning."
+        }
+      ],
+      "split_reason": "Three beats of one speech with a single gesture (the spit) in the middle; holding one angle keeps it as one accusation.",
+      "continuity_from_prev": "Reverse onto Odo over Thurstan's left shoulder; Thurstan keeps screen left, Odo screen right, so the spit goes right, towards the fen."
+    },
+    {
+      "id": "s1-1-sh5",
+      "scene": "s1-1",
+      "beats": [
+        "b9"
+      ],
+      "entities": [
+        "c_odo",
+        "c_corvin",
+        "i_torch",
+        "i_armour"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 9,
+      "action": "Odo turns from the lord to Corvin and names him the Black Knight that no blade can bite.",
+      "dialogue": [
+        {
+          "speaker": "c_odo",
+          "text": "But thou art the Black Knight, that no blade can bite. Now shalt thou see the dread of the witch Hild."
+        }
+      ],
+      "split_reason": "Odo's address changes from the lord to the knight; a new two-shot gives Corvin his first full frame.",
+      "continuity_from_prev": "Odo stays screen right and turns left to Corvin, who stands between him and Thurstan (Thurstan just off frame left); Corvin is screen left of Odo, facing right. No one crosses."
+    },
+    {
+      "id": "s1-1-sh6",
+      "scene": "s1-1",
+      "beats": [
+        "b10",
+        "b11"
+      ],
+      "entities": [
+        "c_thurstan",
+        "c_corvin"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 14,
+      "action": "Lord Thurstan strikes his glove against his palm, looks down on Corvin and orders him into Sallowfen that very night.",
+      "dialogue": [
+        {
+          "speaker": "c_thurstan",
+          "text": "Sir Knight, I bid thee go into Sallowfen this very night, and seek out the witch Hild, and fire her house, and bring her bound to Holmstead."
+        }
+      ],
+      "split_reason": "The order is the turn of the scene; Corvin's shoulder in the foreground keeps the lord's command aimed at him.",
+      "continuity_from_prev": "Cut to Thurstan over Corvin's left shoulder: Thurstan holds screen left as in sh1-sh4, facing right; Corvin is in the right foreground facing left. Same side of the Thurstan-Corvin line as sh5."
+    },
+    {
+      "id": "s1-1-sh7",
+      "scene": "s1-1",
+      "beats": [
+        "b12",
+        "b13"
+      ],
+      "entities": [
+        "c_corvin"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 9,
+      "action": "Corvin answers that he has sworn it, and that his peace with his own soul will be lessened by it.",
+      "dialogue": [
+        {
+          "speaker": "c_corvin",
+          "text": "I have sworn it, lord."
+        },
+        {
+          "speaker": "c_corvin",
+          "text": "And I know that my peace with my own soul shall be lessened thereby."
+        }
+      ],
+      "split_reason": "Corvin's answer gets its own frame so the second, quieter line can be read on his face.",
+      "continuity_from_prev": "Single on Corvin, reverse of sh6: Corvin at screen right faces left to Thurstan (off frame left); level camera, line kept."
+    },
+    {
+      "id": "s1-1-sh8",
+      "scene": "s1-1",
+      "beats": [
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_corvin",
+        "c_odo",
+        "i_armour",
+        "sp_byre"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 11,
+      "action": "Corvin lays his left hand on the split gate-post and mere-water runs from the gauntlet joints; he pulls the hand back out of Odo's sight and turns the gauntlet round on his wrist.",
+      "dialogue": [],
+      "split_reason": "The water and the hiding of it are one secret; a close shot keeps it between Corvin and the audience.",
+      "continuity_from_prev": "Corvin turns from Thurstan (left) to the right, back to the broken fold, which sits screen right as in sh2-sh3; Odo far left out of focus."
+    },
+    {
+      "id": "s1-1-sh9",
+      "scene": "s1-1",
+      "beats": [
+        "b16",
+        "b17"
+      ],
+      "entities": [
+        "c_odo",
+        "c_corvin",
+        "i_torch"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 10,
+      "action": "Odo hands Corvin the pitch-torch and the little pot of pitch; Corvin hangs the pot at his belt while Odo tells him to walk the log-path.",
+      "dialogue": [
+        {
+          "speaker": "c_odo",
+          "text": "Horses will not go into the fen. Thou must walk on the log-path."
+        }
+      ],
+      "split_reason": "The handing-over of the torch is a state change; it needs a clean frame showing who holds it.",
+      "continuity_from_prev": "Two-shot as sh5: Corvin left, Odo right; the torch passes right to left."
+    },
+    {
+      "id": "s1-1-sh10",
+      "scene": "s1-1",
+      "beats": [
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_corvin",
+        "c_thurstan",
+        "c_odo",
+        "sp_byre",
+        "i_torch",
+        "i_armour"
+      ],
+      "size": "extreme_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 16,
+      "action": "At sunset Corvin gives his horse to Lord Thurstan's men and walks alone out along the log-path into the fen with the unlit torch, while the folk stand about the sheepfold and watch.",
+      "dialogue": [],
+      "split_reason": "b18 marks the time jump to sunset and b19 is the departure; one long static wide lets him shrink into the fen.",
+      "continuity_from_prev": "Time cut to sunset; same geography, the fold at screen left now and the fen opening right, Corvin walking left to right as he rode in."
+    },
+    {
+      "id": "s1-2-sh1",
+      "scene": "s1-2",
+      "beats": [
+        "b1",
+        "b2"
+      ],
+      "entities": [
+        "c_corvin",
+        "i_torch",
+        "i_armour",
+        "i_sword"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 10,
+      "action": "Hours after nightfall Corvin comes along the sunk-log path through the black fen towards a far small light, the unlit torch in his hand and the pitch-pot at his belt.",
+      "dialogue": [],
+      "split_reason": "b1 sets night and place, b2 is the approach; one tracking shot carries both."
+    },
+    {
+      "id": "s1-2-sh2",
+      "scene": "s1-2",
+      "beats": [
+        "b3"
+      ],
+      "entities": [
+        "sp_hutdoor"
+      ],
+      "size": "wide",
+      "angle": "low",
+      "movement": "dolly",
+      "duration_s": 8,
+      "action": "The light is a fish-oil lamp in a horn by the narrow door of a reed-and-black-timber hut on stilts; bundles of bones and herbs hang from the eaves and click in the wind.",
+      "dialogue": [],
+      "split_reason": "Corvin's goal is revealed; the hut needs its own establishing frame.",
+      "continuity_from_prev": "Corvin's point of view continues the left-to-right travel: the hut stands centre-right, the path arriving from the left."
+    },
+    {
+      "id": "s1-2-sh3",
+      "scene": "s1-2",
+      "beats": [
+        "b4"
+      ],
+      "entities": [
+        "c_hild",
+        "sp_hutdoor"
+      ],
+      "size": "full",
+      "angle": "low",
+      "movement": "static",
+      "duration_s": 6,
+      "action": "Hild sits at the top of the ladder, waiting for him.",
+      "dialogue": [],
+      "split_reason": "Hild's first appearance is a separate reveal.",
+      "continuity_from_prev": "Closer on the ladder-head from the same low side; she sits right of the door facing left, down towards the path Corvin comes by."
+    },
+    {
+      "id": "s1-2-sh4",
+      "scene": "s1-2",
+      "beats": [
+        "b5",
+        "b6"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_torch",
+        "sp_hutdoor"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 15,
+      "action": "From behind Corvin at the ladder-foot, Hild mocks him: she heard his harness long before he came, and asks whether he will burn her before or after he has heard her.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "I heard the clink of thy harness long ere thou wert come, lord's knight."
+        },
+        {
+          "speaker": "c_hild",
+          "text": "Thou knowest why a lord's knight cometh into the fen. Wilt thou burn me before or after thou hast heard me?"
+        }
+      ],
+      "split_reason": "Two lines of one taunt; Corvin's back in frame keeps the threat (the torch) visible.",
+      "continuity_from_prev": "Over Corvin's right shoulder at the ladder-foot: he is screen left facing right and up, Hild top right facing down-left, matching sh3."
+    },
+    {
+      "id": "s1-2-sh5",
+      "scene": "s1-2",
+      "beats": [
+        "b7",
+        "b8"
+      ],
+      "entities": [
+        "c_corvin",
+        "c_hild",
+        "i_torch",
+        "sp_hutdoor",
+        "i_sword"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "crane",
+      "duration_s": 14,
+      "action": "Corvin climbs the ladder of poles and stands on the top rungs by the door face to face with Hild, the torch in his hand, and tells her he has come to take her to Lord Thurstan.",
+      "dialogue": [
+        {
+          "speaker": "c_corvin",
+          "text": "Whosoever I am, dame, I am a sworn knight of Lord Thurstan, and I have come hither to take you and bring you to him."
+        }
+      ],
+      "split_reason": "The climb changes the staging from below to face-to-face; the crane rises with him.",
+      "continuity_from_prev": "The camera rises with Corvin; he stays screen left facing right, Hild stands up at screen right by the door. Axis kept."
+    },
+    {
+      "id": "s1-2-sh6",
+      "scene": "s1-2",
+      "beats": [
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_bone",
+        "sp_hutdoor"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 18,
+      "action": "Hild brings a gnawed sheep's thigh-bone from under her cloak and holds it out in the lamp-light; she says the beast is not hers and that she has hunted it since the summer.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "Art thou sure that this beast is mine? It is not mine, nor any witch's."
+        },
+        {
+          "speaker": "c_hild",
+          "text": "I myself have been hunting it since the summer, and I gather its leavings on the mere-shore to follow it by its track."
+        }
+      ],
+      "split_reason": "The bone is the key proof of the scene (e3); one held frame keeps it in shot through both lines.",
+      "continuity_from_prev": "Reverse over Corvin's left shoulder onto Hild at screen right; the bone is held out right to left into the lamp."
+    },
+    {
+      "id": "s1-2-sh7",
+      "scene": "s1-2",
+      "beats": [
+        "b12",
+        "b13",
+        "b14"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_armour"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "Hild tilts her head as if listening to water and looks at the wet joints of his gauntlet; she asks what he gave the mere, and Corvin does not answer.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "Thy steel is wet with the Drowned Mere, knight. What didst thou give it?"
+        }
+      ],
+      "split_reason": "The plant pays off here; close framing lets the wet joints and his silence read.",
+      "continuity_from_prev": "Closer on the same axis: Hild right facing left, then a rack to Corvin's face at left; eyelines unchanged."
+    },
+    {
+      "id": "s1-2-sh8",
+      "scene": "s1-2",
+      "beats": [
+        "b15"
+      ],
+      "entities": [
+        "c_corvin",
+        "i_torch",
+        "sp_hutdoor"
+      ],
+      "size": "insert",
+      "angle": "high",
+      "movement": "tilt",
+      "duration_s": 12,
+      "action": "Corvin, torch in his right hand, takes the pitch-pot from his belt in his left, rubs pitch on the torch-head with his gauntleted left thumb but does not light it, lays the torch down unlit on the ladder and hangs the pot at his belt again.",
+      "dialogue": [],
+      "split_reason": "The torch leaves his hand here (item change e5); an insert makes the state change unmistakable.",
+      "continuity_from_prev": "Insert from Hild's eyeline, looking down at his hands at the ladder-head; his hands move left to right as in the wider frames."
+    },
+    {
+      "id": "s1-2-sh9",
+      "scene": "s1-2",
+      "beats": [
+        "b16"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "sp_hutdoor"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 7,
+      "action": "Hild asks whether he will now hear the tale of the beast of the Drowned Mere.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "And now, lord's knight, wilt thou hear the tale of the beast of the Drowned Mere?"
+        }
+      ],
+      "split_reason": "Back to the two-shot as the tension eases before the howl.",
+      "continuity_from_prev": "Returns to the sh5 two-shot: Corvin left, Hild right in the doorway; the torch now lies on the rungs below frame."
+    },
+    {
+      "id": "s1-2-sh10",
+      "scene": "s1-2",
+      "beats": [
+        "b17",
+        "b18"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "sp_hutdoor"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 9,
+      "action": "A howl like a man's voice comes from the reeds below; the lamp-flame shakes in its horn; Hild gives a little cry and whispers that the beast has followed her scent.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "The beast hath followed my scent from the mere-shore."
+        }
+      ],
+      "split_reason": "The key event e6 turns the scene; the flame and the faces react in one frame.",
+      "continuity_from_prev": "Same axis, tighter: Hild right, Corvin left, both turning their heads down towards the reeds below frame."
+    },
+    {
+      "id": "s1-3-sh1",
+      "scene": "s1-3",
+      "beats": [
+        "b1",
+        "b2"
+      ],
+      "entities": [
+        "c_corvin",
+        "i_sword",
+        "i_torch",
+        "i_armour"
+      ],
+      "size": "full",
+      "angle": "high",
+      "movement": "tilt",
+      "duration_s": 10,
+      "action": "In the fog near midnight Corvin draws his sword and climbs down the ladder to the reed-bank, leaving the torch lying unlit on the rungs.",
+      "dialogue": [],
+      "split_reason": "b1 sets the fog and hour, b2 the descent; the tilt down follows him from the ladder to the mud."
+    },
+    {
+      "id": "s1-3-sh2",
+      "scene": "s1-3",
+      "beats": [
+        "b3"
+      ],
+      "entities": [
+        "c_hild",
+        "i_torch"
+      ],
+      "size": "medium",
+      "angle": "low",
+      "movement": "static",
+      "duration_s": 6,
+      "action": "Hild stays at the top of the ladder, white-faced and shaking, holding the horn lamp out over the rail to light the mud below.",
+      "dialogue": [],
+      "split_reason": "Sets the only light source and Hild's place above for the whole fight.",
+      "continuity_from_prev": "Reverse from the bank looking up: Hild is top left of the bank's geography (hut and ladder at screen left, water to the right)."
+    },
+    {
+      "id": "s1-3-sh3",
+      "scene": "s1-3",
+      "beats": [
+        "b4"
+      ],
+      "entities": [
+        "c_corvin",
+        "sp_reedbank",
+        "i_sword",
+        "i_armour"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 8,
+      "action": "Corvin stands with his back to the water; something draws at his heart to spring into the mere, and he does not.",
+      "dialogue": [],
+      "split_reason": "An inner beat with no event; a slow push-in alone on him gives it room.",
+      "continuity_from_prev": "Corvin on the bank facing screen left (towards the reeds and the hut), the open water behind him at screen right; this axis holds for the fight."
+    },
+    {
+      "id": "s1-3-sh4",
+      "scene": "s1-3",
+      "beats": [
+        "b5",
+        "b6"
+      ],
+      "entities": [
+        "c_wolf",
+        "c_corvin",
+        "sp_reedbank",
+        "i_sword"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "The howl comes again; the Marrow-wolf steps out of the reeds without a splash, stops ten yards off, lifts its long head and opens its mouth on three rows of teeth with a deep cry of rage.",
+      "dialogue": [],
+      "split_reason": "The beast's full reveal needs a wide frame to show its size against Corvin; two keyframes for the stop and the cry.",
+      "continuity_from_prev": "Wide on the same axis: Corvin at right with his back to the water, facing left; the wolf comes out of the reeds at screen left, facing right."
+    },
+    {
+      "id": "s1-3-sh5",
+      "scene": "s1-3",
+      "beats": [
+        "b7"
+      ],
+      "entities": [
+        "c_wolf",
+        "c_corvin",
+        "i_sword",
+        "i_armour"
+      ],
+      "size": "full",
+      "angle": "eye",
+      "movement": "handheld",
+      "duration_s": 6,
+      "action": "The beast springs; the black armour wakes cold through Corvin, his arm does not tire and he strikes straight and sure.",
+      "dialogue": [],
+      "split_reason": "The fight begins; handheld for the impact.",
+      "continuity_from_prev": "Beast moves left to right at Corvin, who swings from right to left; axis kept."
+    },
+    {
+      "id": "s1-3-sh6",
+      "scene": "s1-3",
+      "beats": [
+        "b8"
+      ],
+      "entities": [
+        "c_wolf",
+        "i_armour"
+      ],
+      "size": "extreme_close",
+      "angle": "eye",
+      "movement": "handheld",
+      "duration_s": 3,
+      "action": "The beast's teeth slide off the black steel as off a file.",
+      "dialogue": [],
+      "split_reason": "One image the scene states plainly; an extreme close isolates it.",
+      "continuity_from_prev": "Cut in tight on the clash: the jaws come from the left onto Corvin's arm at right."
+    },
+    {
+      "id": "s1-3-sh7",
+      "scene": "s1-3",
+      "beats": [
+        "b9"
+      ],
+      "entities": [
+        "c_wolf",
+        "c_corvin",
+        "i_armour"
+      ],
+      "size": "medium",
+      "angle": "low",
+      "movement": "handheld",
+      "duration_s": 6,
+      "action": "The beast sets its claws in his harness and drags him down; a claw gets in under the left shoulder-plate and tears his shoulder to the bone.",
+      "dialogue": [],
+      "split_reason": "The wound (e3) is a state change that must be seen clearly.",
+      "continuity_from_prev": "Both fall towards screen right, to the water's edge; Corvin's left shoulder is turned to camera."
+    },
+    {
+      "id": "s1-3-sh8",
+      "scene": "s1-3",
+      "beats": [
+        "b10"
+      ],
+      "entities": [
+        "c_wolf",
+        "c_corvin",
+        "i_sword"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "handheld",
+      "duration_s": 5,
+      "action": "Corvin drives his sword home into the beast's throat; no blood comes, only black water.",
+      "dialogue": [],
+      "split_reason": "The decisive blow and its wrongness (black water) get their own frame.",
+      "continuity_from_prev": "Corvin, on one knee at right, thrusts up and left into the beast's throat."
+    },
+    {
+      "id": "s1-3-sh9",
+      "scene": "s1-3",
+      "beats": [
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_wolf",
+        "c_corvin",
+        "c_hild",
+        "sp_reedbank"
+      ],
+      "size": "wide",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 10,
+      "action": "The grey thing breaks away howling and runs off into the fog towards the Drowned Mere while Corvin lets it go; above, the lamp burns low in Hild's hand.",
+      "dialogue": [],
+      "split_reason": "The beast's exit and Hild's view from above are joined: we see it go from where she stands.",
+      "continuity_from_prev": "Over Hild's shoulder from the ladder-head, looking down: the beast exits screen right towards the water, Corvin below centre, the hut on the left as before."
+    },
+    {
+      "id": "s1-3-sh10",
+      "scene": "s1-3",
+      "beats": [
+        "b13",
+        "b14",
+        "b15",
+        "b16"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_torch",
+        "i_armour"
+      ],
+      "size": "medium",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 14,
+      "action": "Hild cries down to ask if he is hurt; Corvin answers he is hurt but not unto death, refuses to come into the house.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "O knight! What hast thou done? Art thou hurt?"
+        },
+        {
+          "speaker": "c_corvin",
+          "text": "I am hurt somewhat, but not unto death."
+        },
+        {
+          "speaker": "c_hild",
+          "text": "Thou shouldst abide in the house."
+        },
+        {
+          "speaker": "c_corvin",
+          "text": "Nay."
+        }
+      ],
+      "split_reason": "A short exchange between above and below; one angle from Hild's height keeps their positions clear.",
+      "continuity_from_prev": "High angle from beside Hild at the ladder-head; Corvin, kneeling at the end of sh9, rises as he answers and looks up and left to her, as in sh2."
+    },
+    {
+      "id": "s1-4-sh1",
+      "scene": "s1-4",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "c_corvin",
+        "i_sword",
+        "i_armour",
+        "sp_reedbank"
+      ],
+      "size": "wide",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 8,
+      "action": "On the reed-bank, the beast gone, Corvin sits leaning on his sword, his torn shoulder bleeding under the plate.",
+      "dialogue": [],
+      "split_reason": "Opens the aftermath at the place of the fight, seen from where the light comes."
+    },
+    {
+      "id": "s1-4-sh2",
+      "scene": "s1-4",
+      "beats": [
+        "b2",
+        "b3"
+      ],
+      "entities": [
+        "c_corvin",
+        "sp_reedbank"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "His lips move on the prayer his mother taught him; he stops, cannot remember her name, and strives for it in vain.",
+      "dialogue": [],
+      "split_reason": "The loss is shown only on his face; a close shot with two keyframes for the prayer and the stop.",
+      "continuity_from_prev": "Cut in from above to eye level; Corvin faces screen left as at the end of the fight."
+    },
+    {
+      "id": "s1-4-sh3",
+      "scene": "s1-4",
+      "beats": [
+        "b4"
+      ],
+      "entities": [
+        "c_corvin",
+        "i_armour",
+        "sp_reedbank"
+      ],
+      "size": "close",
+      "angle": "high",
+      "movement": "tilt",
+      "duration_s": 6,
+      "action": "He looks down at his black gauntlet, wet at the joints, and fears the armour has taken the name; he says nothing.",
+      "dialogue": [],
+      "split_reason": "The cause he suspects (the armour) is shown by his eyeline to it.",
+      "continuity_from_prev": "Tilt down from his face to the gauntlet in his lap, keeping his left-facing body direction."
+    },
+    {
+      "id": "s1-4-sh4",
+      "scene": "s1-4",
+      "beats": [
+        "b5"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "sp_hutdoor",
+        "i_torch"
+      ],
+      "size": "full",
+      "angle": "low",
+      "movement": "crane",
+      "duration_s": 10,
+      "action": "Hild comes down with the horn lamp and draws him up the ladder into the hut.",
+      "dialogue": [],
+      "split_reason": "The spot changes from the bank to the hut door; the crane rides up the ladder with them.",
+      "continuity_from_prev": "Hild enters from top left (where she stood) and leads him up; they climb from right to left past the unlit torch on the rungs."
+    },
+    {
+      "id": "s1-4-sh5",
+      "scene": "s1-4",
+      "beats": [
+        "b6",
+        "b7"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_armour"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 18,
+      "action": "Inside, Hild looses the buckles of the left shoulder-plate; mere-water runs from its joints and the wound beneath bleeds red; she binds the shoulder with fen herbs and the plate lies on the floor.",
+      "dialogue": [],
+      "split_reason": "The armour changes here (plate off, bound shoulder); two keyframes show before and after.",
+      "continuity_from_prev": "Interior: Corvin sits at screen left, three-quarter towards camera and camera-left, so his left shoulder points to screen right, towards both Hild and the camera; Hild kneels at screen right facing left, working on it. Hild left/right matches the door in s1-2. The horn lamp hangs by its cord from Hild's wrist while her hands work."
+    },
+    {
+      "id": "s1-4-sh6",
+      "scene": "s1-4",
+      "beats": [
+        "b8"
+      ],
+      "entities": [
+        "c_hild"
+      ],
+      "size": "insert",
+      "angle": "overhead",
+      "movement": "static",
+      "duration_s": 10,
+      "action": "Hild cuts her finger and lets blood fall into a bowl of still water, and sees only the cold of the mere and something vast lying under it.",
+      "dialogue": [],
+      "split_reason": "Her reading (e2) is a visual in the water; an overhead insert of the bowl.",
+      "continuity_from_prev": "Overhead cut-in on the bowl between them on the floor; Hild's hand enters from the right, as she sits right."
+    },
+    {
+      "id": "s1-4-sh7",
+      "scene": "s1-4",
+      "beats": [
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_armour"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 19,
+      "action": "Hild asks what the mere has taken from him; he answers he has lost a name he should never have lost; she bids him lie down and sleep.",
+      "dialogue": [
+        {
+          "speaker": "c_hild",
+          "text": "Tell me now, fair knight, what has the mere taken from thee? Hast thou lost thy soul or thine heart?"
+        },
+        {
+          "speaker": "c_corvin",
+          "text": "I have lost a name that I should never have lost."
+        },
+        {
+          "speaker": "c_hild",
+          "text": "Lie down in my bed and sleep the sleep of man."
+        }
+      ],
+      "split_reason": "One quiet exchange in one two-shot.",
+      "continuity_from_prev": "Back to the set-up of sh5: Corvin at left, three-quarter to camera with his bound left shoulder towards Hild and the camera; Hild at right facing left."
+    },
+    {
+      "id": "s1-4-sh8",
+      "scene": "s1-4",
+      "beats": [
+        "b12"
+      ],
+      "entities": [
+        "c_hild",
+        "c_corvin",
+        "i_armour"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 7,
+      "action": "He sleeps; she watches by him in the lamp-light.",
+      "dialogue": [],
+      "split_reason": "A time-passing frame between night and first light.",
+      "continuity_from_prev": "Wider on the same side: the bed against the left wall; Corvin lies on his back with his head to screen right and feet to the left, so his bound left shoulder is nearest the camera; Hild sits at right facing him."
+    },
+    {
+      "id": "s1-4-sh9",
+      "scene": "s1-4",
+      "beats": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_corvin",
+        "c_hild",
+        "sp_hutdoor"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 9,
+      "action": "First light greys the door; Corvin wakes and asks the hour, and Hild answers, the dawn.",
+      "dialogue": [
+        {
+          "speaker": "c_corvin",
+          "text": "What hour is it?"
+        },
+        {
+          "speaker": "c_hild",
+          "text": "The dawn."
+        }
+      ],
+      "split_reason": "b13 marks the time change to first light, carried by the short exchange.",
+      "continuity_from_prev": "Same set-up as sh8, closer: Corvin on his back, head to screen right, bound left shoulder nearest camera; now grey light comes from the door at screen right behind Hild."
+    },
+    {
+      "id": "s1-4-sh10",
+      "scene": "s1-4",
+      "beats": [
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_corvin",
+        "c_hild",
+        "sp_hutdoor",
+        "i_armour"
+      ],
+      "size": "full",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 22,
+      "action": "Corvin stands at the hut door, flings the pitch-pot over the edge into the mere with a great splash and a rumbling from below, tells Hild he will not burn her, and asks her to show him the beast's track to the mere.",
+      "dialogue": [
+        {
+          "speaker": "c_corvin",
+          "text": "Now I will not burn thee."
+        },
+        {
+          "speaker": "c_corvin",
+          "text": "Now shalt thou show me the beast's track over the mud to the mere, and where it entered the water."
+        }
+      ],
+      "split_reason": "The closing act and its two lines are one continuous action at the door; two keyframes for the throw and the asking.",
+      "continuity_from_prev": "Corvin moves to the door at screen right and throws outward to the right, towards the mere, keeping the fen direction; Hild stays left of him now, inside."
+    }
+  ]
+}

@@ -1,0 +1,1044 @@
+{
+  "scenes": [
+    {
+      "scene": "s1-1",
+      "set": "A small clearing at the west edge of Ashenleigh wood. An old elder leans over a round basin of mossy field-stone where the spring rises, with a flat stone seat beside it; twenty paces off stands a low grey field-stone house with a turf roof, a weathered bench by its open door and a dark room within. The white high road runs along the foot of the slope. The low sun from the east comes through the elder leaves and rims everything on the well side, while the house front takes the same light from the side.",
+      "props": [
+        "wooden pail",
+        "drop-spindle with pale wool",
+        "bench by the door",
+        "round mossy stone basin",
+        "flat stone seat",
+        "Gerwin's sword in its red-leather scabbard"
+      ],
+      "weather": "Still late-summer morning just after sunrise, clear sky, no wind, heavy dew on the grass, cool air; the knight's boots and hem are grey with road dust.",
+      "ambience": "The spring talking to itself in its basin, a few small birds in the wood, the soft whirr of the spindle, the hound's breathing; no wind.",
+      "music": "none - silence; at most a single low drone of a bowed string under sh10 as the morning opens, barely heard.",
+      "costume": {
+        "c_ermyn": "Green kirtle kilted up for work, grey hood thrown back on her shoulders, bare feet wet with dew, black hair in one long plait; hands and kirtle hem damp from the pail.",
+        "c_ashild": "Brown kirtle and blue apron, white hair under a linen coif, knotted brown hands on a drop-spindle; she carries no Cup in sight.",
+        "c_gerwin": "Shirt of mail under a grey surcoat with a black tower on the breast, short blue cloak creased and dusty, sword in a worn red-leather scabbard at his left hip; dust on boots and hem."
+      },
+      "grade": "Moss and elder green with dew silver and low morning gold; soft deep shadows, warm rim light on the well side, cooler grey in the shaded doorway; no saturated colour."
+    },
+    {
+      "scene": "s1-2",
+      "set": "Same clearing at evening, then the inside of the keepers' house. The house is one dim room of grey field-stone with a hearth in the middle of the floor, a niche in the wall above it where the Elder Cup stands, a shelf with common wooden cups, an ark for bread and a box-bed in shadow; the only light inside is the low fire, so it lights faces from below. Outside, the elder stands black against the wood, the basin shows pale, and the house door glows as a small red square.",
+      "props": [
+        "Elder Cup (dark elder-wood, silver band graven with elder leaves)",
+        "plain wooden drinking-cup",
+        "loaf of bread",
+        "bowl of milk",
+        "Gerwin's drawn sword",
+        "hearth fire burning low",
+        "niche above the hearth"
+      ],
+      "weather": "Same day at evening, clear and still, the last red light in the west above the high road, a thin crescent moon low in the west, dew coming on the grass again, the air cooling.",
+      "ambience": "The spring loud in the quiet, a far cow shifting and the hiss of milk in a pail from the byre, the crackle of low embers, crickets at the edge of the wood, Fell's sigh.",
+      "music": "none - silence; only a single thin note of a plucked string when Ermyn first lifts the Cup (sh3), then nothing.",
+      "costume": {
+        "c_ermyn": "Green kirtle kilted up for work, grey hood on her shoulders, then up over the hidden Cup from sh4 and pushed back a little in sh8; bare feet; the Cup a lump at her shoulder under the hood.",
+        "c_gerwin": "Same mail, grey surcoat with the black tower, blue cloak creased from sitting all day, sword in its red-leather scabbard (drawn and returned in sh7); cloak laid over him at the end."
+      },
+      "grade": "Ember and hearth red against dusk violet and black wood; skin warm from the fire inside, cooler violet outside as the red light dies; the Cup's silver the single dull cold note."
+    }
+  ],
+  "shots": [
+    {
+      "shot": "s1-1-sh1",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the whole clearing, then Ermyn small at the basin"
+      },
+      "transition_in": {
+        "type": "fade_in",
+        "why": "The tale opens; a slow rise from black on the still morning."
+      },
+      "sound": {
+        "sfx": [
+          "spring running in its basin",
+          "small birds in the wood",
+          "a slow spindle whirr far off"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "restless at her chores",
+          "emotion_to": "restless, a little absent",
+          "face": "eyes cast down on the pail, mouth set flat, a small line between her brows",
+          "body": "kneels on the flat seat, plait hanging, both hands lowering the pail; shoulders slightly hunched against the cold dew",
+          "eyeline": "the water in the pail"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "content",
+          "emotion_to": "content",
+          "face": "face too small to read; her head tilts a little toward her work",
+          "body": "sits on the bench by the open door, spindle turning, elbows loose and unhurried",
+          "eyeline": "her spindle"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh2",
+      "lens": {
+        "feel": "normal",
+        "dof": "deep",
+        "focus": "the white empty road at the foot of the slope"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A reverse onto what Ermyn sees; the empty road is the lack she feels."
+      },
+      "sound": {
+        "sfx": [
+          "the spring close behind her",
+          "one small bird",
+          "a pail knocking the stone rim"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "restless",
+          "emotion_to": "longing",
+          "face": "seen from behind: the nape of her neck bare, her head lifted and turned a little, the plait still",
+          "body": "stands with the pail held against the basin edge, weight on one foot, other bare foot rubbing the damp stone",
+          "eyeline": "down the slope to the empty road"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh3",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ashild's face and hands on the spindle"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A cut to the old woman; her laughter is the domestic world Ermyn is half leaving."
+      },
+      "sound": {
+        "sfx": [
+          "spindle whirr",
+          "Ashild's laugh",
+          "the spring behind"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ashild",
+          "emotion_from": "content",
+          "emotion_to": "content, fondly teasing",
+          "face": "eyes crinkled, mouth open in a short laugh, a hooked nose lit gold at the side",
+          "body": "knotted hands keep drawing the thread without pausing; shoulders shake with the laugh; her chin lifts to call",
+          "eyeline": "across the clearing toward the well, where Ermyn kneels",
+          "tone": "warm, dry, teasing, pitched to carry twenty paces"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh4",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the knight and hound climbing the slope"
+      },
+      "transition_in": {
+        "type": "match_cut",
+        "why": "The road that was empty in sh2 now has a figure: the same frame, filled."
+      },
+      "sound": {
+        "sfx": [
+          "boots on dry earth and gravel",
+          "the hound's panting and the jingle of a brass ring",
+          "mail faintly clinking",
+          "the spring"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful, weary from the road",
+          "emotion_to": "courteous, uncertain",
+          "face": "clear brow with the white scar through the left eyebrow, a polite half-smile that is tired at the eyes, dust on his cheek",
+          "body": "climbs steadily, one hand raised open in greeting, the other resting on his sword-hilt, his stride shortened by two days afoot",
+          "eyeline": "first at Ermyn by the well, then on to Ashild at the door",
+          "tone": "courteous, a little hoarse from dust"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "longing, restless",
+          "emotion_to": "startled, curious",
+          "face": "grey-green eyes widen and follow him, lips parted a little, her chin rises",
+          "body": "rises from the basin with the pail held in one hand, plait swinging, feet bare in the dew; she holds still",
+          "eyeline": "at the knight, then at the hound",
+          "tone": "none"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "content",
+          "emotion_to": "wary",
+          "face": "her smile goes; eyes narrow and follow him, nose lifted",
+          "body": "her spindle slows on her knee; the thread goes slack",
+          "eyeline": "at the knight, steadily",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh5",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Gerwin's face in the east light"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "Over the old woman's shoulder, so the request lands on her as it does on us."
+      },
+      "sound": {
+        "sfx": [
+          "Gerwin's voice",
+          "the spindle's soft whirr slowing",
+          "Fell's panting",
+          "spring behind"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful",
+          "emotion_to": "earnest, hopeful",
+          "face": "level steady eyes, brow lifted a little in appeal, mouth set in courtesy; the scar through his eyebrow whitens as he lifts it",
+          "body": "stands upright before the bench, right hand flat on his breast while he speaks, left hand loose at his side; weight even",
+          "eyeline": "Ashild's face",
+          "tone": "earnest and plain, slow, nothing in reserve"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "wary",
+          "emotion_to": "guarded, listening",
+          "face": "jaw tightens, the line of her mouth thins, eyes unblinking",
+          "body": "sits very still, spindle hanging from her fingers, shoulders drawn up under the apron",
+          "eyeline": "at Gerwin, never away",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh6",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Ashild's face, her hands soft behind"
+      },
+      "transition_in": {
+        "type": "j_cut",
+        "why": "Her voice begins over the end of the held silence before we see her speak, as she weighs him."
+      },
+      "sound": {
+        "sfx": [
+          "the spindle turning by itself on its thread",
+          "the spring far behind",
+          "a single bird",
+          "Ashild's measured voice"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ashild",
+          "emotion_from": "guarded",
+          "emotion_to": "afraid and grim, in command",
+          "face": "eyes hold his without blinking, mouth flat, nostrils tighten as she names the death-hurt; the skin about her lips grows grey",
+          "body": "lets the spindle hang and spin on its own; knotted hands lie still in her lap; she leans a very little toward him on the last words",
+          "eyeline": "at Gerwin",
+          "tone": "slow, flat, each word set down like a stone; low and steady, no heat"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "earnest, hopeful",
+          "emotion_to": "sobered, puzzled",
+          "face": "brow draws down over the scar, his lips close and press together, eyes narrow as he takes the words in",
+          "body": "stands with arms loose, head tilting a little, shifting once from one foot to the other; his hand drifts from his breast to hang at his side",
+          "eyeline": "at Ashild, holding her gaze"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh7",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "both faces in profile"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A clean profile two-shot so the sharpness of her answer is a plain exchange."
+      },
+      "sound": {
+        "sfx": [
+          "Ashild's sharp voice",
+          "spindle clicking",
+          "Fell's tail brushing grass",
+          "the spring behind"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "sobered",
+          "emotion_to": "taken aback, puzzled",
+          "face": "brows lift, mouth a little open, the scar stretches; his eyes flick sideways once and back",
+          "body": "stands rooted, hands open at his sides, the hound sitting against his boot",
+          "eyeline": "at Ashild",
+          "tone": "gentle, surprised, short"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "guarded",
+          "emotion_to": "afraid and sharp",
+          "face": "her mouth twists on the word pedlar, eyes bright and hard, a pulse showing at her throat",
+          "body": "leans forward, spindle clenched in her fist, her other hand cutting the air once as she says never",
+          "eyeline": "at Gerwin, hard, then past him once toward the well",
+          "tone": "clipped and fast, the voice rising a little on never"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh8",
+      "lens": {
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "Ashild's hands on the spindle in the distance; Ermyn's face then her thumb on her palm"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A cut to Ermyn's view: the only shot where the trembling is seen and noticed."
+      },
+      "sound": {
+        "sfx": [
+          "a thread snapping with a tiny sound",
+          "the spring",
+          "Fell's breath",
+          "low room tone"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "startled, curious",
+          "emotion_to": "uneasy, the first question",
+          "face": "grey-green eyes fixed and unblinking, brow drawn together, lips pressed; a small pause in her breath",
+          "body": "stands by the basin, pail hanging from her left hand, right thumb rubbing the white scar on her palm again and again; she does not move her feet",
+          "eyeline": "at her aunt's shaking hands",
+          "tone": "low, even (voice-over, thought, quiet and slow)"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "afraid and sharp",
+          "emotion_to": "afraid, shaken",
+          "face": "hands only: her knuckles white, her fingers shake until the thread thins and snaps",
+          "body": "spindle drops a little and swings; she catches it too late",
+          "eyeline": "her own hands, then away toward the house",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh9",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Gerwin's hand on the hound's neck"
+      },
+      "transition_in": {
+        "type": "l_cut",
+        "why": "The sound of his gentle offer carries over to Ashild's silent leaving, so her silence answers."
+      },
+      "sound": {
+        "sfx": [
+          "Gerwin's low voice",
+          "grass rustling underfoot",
+          "bench creaking as Ashild rises",
+          "her door scraping",
+          "the hound's collar ring"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "puzzled",
+          "emotion_to": "patient, rebuffed",
+          "face": "soft brow, a small unforced half-smile with sad eyes, the scar at rest",
+          "body": "rests his hand on Fell's neck, thumb stroking the rough coat; after she goes he turns, walks right, and lowers himself to the grass with a small sigh",
+          "eyeline": "at Ashild, then at the empty bench",
+          "tone": "gentle, unhurried, plain"
+        },
+        {
+          "who": "c_ashild",
+          "emotion_from": "afraid and sharp",
+          "emotion_to": "closed, shaken",
+          "face": "lips shut, eyes down, face grey and shut",
+          "body": "stands stiffly, spindle gripped in one fist; goes into the dark doorway without turning; her back stays straight",
+          "eyeline": "at the ground before her feet, never at him",
+          "tone": "none"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "uneasy",
+          "emotion_to": "curious, watchful",
+          "face": "grey-green eyes follow the knight, her head tilting, lips parted a little",
+          "body": "stands at the basin with the pail, thumb still on the scar of her palm; her gaze goes from the door to the knight",
+          "eyeline": "from the house door to the knight",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-1-sh10",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's face and the hound's back"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A soft cut to the well as the tension breaks; the hound is the warmth."
+      },
+      "sound": {
+        "sfx": [
+          "the hound's heavy sigh as he lies down",
+          "Ermyn's low laugh",
+          "the spring",
+          "birdsong swelling a little"
+        ],
+        "music": "under: a single bowed drone barely heard, out as she looks up"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "curious, watchful",
+          "emotion_to": "stirred, warm, a little amazed",
+          "face": "grey-green eyes light up, the corners crease, a small laugh with her mouth open, colour rises in her cheeks",
+          "body": "stands with the hound's weight across her bare feet, pail still hanging; she bends her knee a little, then lifts her face and looks over his back",
+          "eyeline": "at the knight over the hound's back",
+          "tone": "soft and breathless, one short laugh"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "patient, rebuffed",
+          "emotion_to": "glad, quietly hopeful",
+          "face": "a slow smile rises under the scar; his eyes brighten and hold hers",
+          "body": "sits under the elder with an arm across one knee, head turned toward the well; his shoulders ease",
+          "eyeline": "at Ermyn, steadily",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh1",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the elder and the glowing door; the knight small at the trunk"
+      },
+      "transition_in": {
+        "type": "dissolve",
+        "why": "A dissolve across the day, from morning gold to evening red; the same set-up shows the time gone."
+      },
+      "sound": {
+        "sfx": [
+          "the spring louder in the hush",
+          "far crickets",
+          "Fell's sigh",
+          "a distant cow"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "weary of waiting",
+          "emotion_to": "weary, patient",
+          "face": "too far to read the face; his head rests against the bole with eyes half closed",
+          "body": "sits back against the elder, one hand on Fell's flank, cloak creased, sword across his knee",
+          "eyeline": "at the house door's red glow",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh2",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's face and the niche above her"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A hard cut into the house's dim interior: the secret space, where only the fire speaks."
+      },
+      "sound": {
+        "sfx": [
+          "embers settling",
+          "a log shifting",
+          "Ashild's pail-and-stool knocks and the hiss of milk faint from the byre",
+          "the spring muffled through the wall, rising faintly under the hearth for one second as her palm lies flat"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "torn",
+          "emotion_to": "torn, secret, hesitant",
+          "face": "firelight from below warms her chin and cheeks; her eyes are fixed on the niche, lips parted, a muscle tensing at the jaw",
+          "body": "stands very still before the hearth, thumb rubbing the scar on her right palm; she lifts her chin a little as she looks up; then her eyes leave the niche and go unfocused, her right palm turns flat and level as if laid on water, her lips move once without sound; she blinks, looks back up at the niche and breathes in and holds it",
+          "eyeline": "up at the niche and the silver band of the Cup, once unfocused and away, then back up",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh3",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "her hands and the Cup, then her face above it"
+      },
+      "transition_in": {
+        "type": "match_cut",
+        "why": "The hands that rubbed the scar in sh2 now reach up for the Cup; the thumb gesture turns into action."
+      },
+      "sound": {
+        "sfx": [
+          "a soft scrape of wood on stone",
+          "cloth rustle as she hides it",
+          "her quick breath",
+          "a single thin plucked note as she lifts the Cup",
+          "the byre faint"
+        ],
+        "music": "in: one plucked string at the lift, out in two seconds"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "torn, hesitant",
+          "emotion_to": "awe, guilt, resolved to act",
+          "face": "eyes wide and then fluttering shut for a moment, lips parting in wonder, then pressing together; a small flush, her throat working as she swallows",
+          "body": "both hands lift the Cup down slowly, as if it were a living thing; pulls the hood over it; sets the plain cup in the niche with careful fingers and glances back at the byre door",
+          "eyeline": "from the Cup to the byre wall and back",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh4",
+      "lens": {
+        "feel": "wide",
+        "dof": "medium",
+        "focus": "Ermyn's back and the red door light spilling on the grass"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "She leaves through the door; the camera follows, and the cut moves us from secret to open evening."
+      },
+      "sound": {
+        "sfx": [
+          "her bare feet on cool grass",
+          "the bowl of milk sloshing a little",
+          "the spring rising loud",
+          "crickets",
+          "Fell's collar ring as he lifts his head"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "guilty, resolved",
+          "emotion_to": "resolved, steady, a little shy",
+          "face": "seen from behind; her head up, the line of her neck held straight, hood up over the hidden Cup",
+          "body": "walks twenty paces carrying a loaf in one hand and a bowl of milk in the other, her shoulders squared, her stride even and quiet",
+          "eyeline": "at the knight beneath the elder",
+          "tone": "none"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "weary of waiting",
+          "emotion_to": "alert, glad to see her",
+          "face": "his face lifts, eyes catch the firelight, the corner of his mouth begins to rise",
+          "body": "sits against the elder-bole, then straightens his back; Fell's head comes up beside him",
+          "eyeline": "at Ermyn as she walks to him",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh5",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "two faces in the last red light"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A straight cut to the well, the first face-to-face after the long wait."
+      },
+      "sound": {
+        "sfx": [
+          "bread torn by hand",
+          "the bowl handed over",
+          "Gerwin's low voice",
+          "the spring",
+          "a cow shifting in the byre"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "weary of waiting",
+          "emotion_to": "glad, frank, a little sad",
+          "face": "a quick grateful smile, eyes soften then dim as he speaks of the gate; the scar through his brow relaxes",
+          "body": "rises from the grass stiffly, takes bowl and bread in both hands, sits again with the bowl on his knee; eats a bite before he speaks; hands cupped round the bowl",
+          "eyeline": "at Ermyn, then down into the milk when he speaks of the sack",
+          "tone": "plain, frank, unhurried, a little rough from hunger"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "resolved, shy",
+          "emotion_to": "softened, drawn in",
+          "face": "eyes steady and listening, the hard set of her mouth easing, brow smoothing",
+          "body": "stands a pace off with her arms folded across the hidden Cup under the hood, one bare foot over the other; she tilts her head to listen",
+          "eyeline": "at Gerwin's face",
+          "tone": "quiet, curious, short questions"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh6",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Ermyn's face with the stone basin"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A reverse into her resolve; the shot is closer than any before it with her."
+      },
+      "sound": {
+        "sfx": [
+          "the spring loud beside her",
+          "Ermyn's low firm voice",
+          "a faint rustle of her hood",
+          "distant cow"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "softened, drawn in",
+          "emotion_to": "resolved, firm",
+          "face": "chin raised, grey-green eyes level and dry, mouth firm, the last red light across her cheek",
+          "body": "sits on the flat stone seat, hands folded in her lap over her kirtle, back straight; she stays still as she says choose",
+          "eyeline": "at Gerwin",
+          "tone": "steady and low, deliberate, no tremor"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "glad, frank",
+          "emotion_to": "grave, attentive",
+          "face": "brow lowers in thought, lips close, the scar tightens as he hears the word choose",
+          "body": "sits listening on the grass, bowl set aside, hands loose on his knees, face turned up to her",
+          "eyeline": "at Ermyn",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh7",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "the sword across her hands, both faces near it"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A profile two-shot for the oath: formal, plain, no movement but the kneeling."
+      },
+      "sound": {
+        "sfx": [
+          "sword drawn from leather with a long soft hiss",
+          "cloak rustle as he kneels",
+          "the wet grass squeak",
+          "Gerwin's low oath",
+          "the spring"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "grave",
+          "emotion_to": "glad and solemn",
+          "face": "eyes steady and bright, mouth set, a faint glad smile at the corners; the scar white against his brow",
+          "body": "kneels on the wet grass, draws the sword with his right hand and lays it flat across her open hands; takes it back in both hands hilt-first and slides it home into the scabbard",
+          "eyeline": "at Ermyn's face",
+          "tone": "low, sure, each word given weight"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "resolved, firm",
+          "emotion_to": "touched, trusting",
+          "face": "eyes wide at the weight of the blade, lips parted, then a slow nod; the corners of her mouth tuck in",
+          "body": "sits on the stone seat, her hands open in her lap and taking the cold blade, fingers tightening a little; then she lifts it with both hands and gives it back hilt first",
+          "eyeline": "at the sword, then at Gerwin",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh8",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "the Cup in her palm and its silver band"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A close cut onto the Cup, the one object the whole tale turns on."
+      },
+      "sound": {
+        "sfx": [
+          "her breath",
+          "the spring"
+        ],
+        "music": "in: nothing; deliberate hush",
+        "silence": true
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "touched, trusting",
+          "emotion_to": "grave, warning, proud",
+          "face": "grey-green eyes hold his, lips closed on the last word, the silver gleam in her eyes; skin pale in the dusk",
+          "body": "pushes her hood back a little with her left hand and holds out the Cup in her right palm, steady, not offering it; her thumb rests on the silver band",
+          "eyeline": "at Gerwin's eyes, once at the Cup",
+          "tone": "low, level, a quiet command"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "glad and solemn",
+          "emotion_to": "awed, restrained",
+          "face": "eyes wide on the Cup, lips parting, a swallow; he keeps his gaze from straying to her face",
+          "body": "kneels still, sword sheathed at his hip and his empty hands open on his thighs, shoulders held back; he leans in a little and then stops",
+          "eyeline": "at the Cup, not at her hand",
+          "tone": "none"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh9",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "their two faces and the hound's head low at the edge"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A wider cut so the shared laugh breathes; Fell enters at the lower edge to carry the warmth."
+      },
+      "sound": {
+        "sfx": [
+          "her low laugh",
+          "a rustle as his hands go behind him",
+          "Fell's sigh and settling",
+          "the spring",
+          "a faint hearth crackle far off"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "awed, restrained",
+          "emotion_to": "amused, eager",
+          "face": "a boyish half-grin, brows raised, scar bunched; then a nod, serious again",
+          "body": "puts both hands behind his back like a child, sits straighter; then leans in to hear her low voice",
+          "eyeline": "at Ermyn, then toward the wood she points to",
+          "tone": "low, hushed, quick"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "grave, warning",
+          "emotion_to": "amused, conspiratorial, eager",
+          "face": "she laughs once, a short breathy laugh, eyes bright, corners creasing; then her face sharpens and her brow lifts as she plans",
+          "body": "slips the Cup back under her hood with a quick hand; leans in, points one finger past the elder into the black wood",
+          "eyeline": "from Gerwin to the dark wood",
+          "tone": "hushed, quick and clear, low because of the byre"
+        }
+      ]
+    },
+    {
+      "shot": "s1-2-sh10",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "Ermyn walking left to the door; the elder and the knight beneath it"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "A wide cut and a slow pan to close the night; her walk gives the scene its hush."
+      },
+      "sound": {
+        "sfx": [
+          "her bare feet on grass",
+          "his cloak settling",
+          "the hound's long sigh",
+          "hearth embers settling",
+          "a cow lowing faintly in the byre",
+          "the spring"
+        ],
+        "music": "none"
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "conspiratorial, eager",
+          "emotion_to": "silent, resolved",
+          "face": "brow smooth and set, mouth closed, eyes steady and dry; the red of the embers on one cheek",
+          "body": "walks left toward the door with her arms crossed over the hidden Cup, stops inside, looks up at the plain cup in the niche, her head turning a little toward the byre wall; she does not speak",
+          "eyeline": "at the house door, the niche, then the byre wall",
+          "tone": "none"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "amused, eager",
+          "emotion_to": "settled, glad and solemn",
+          "face": "far to the side, the face soft, eyes closing as he lies back",
+          "body": "lies down under the elder with his cloak pulled over him and the sword laid beside him; Fell lays his grey muzzle across his master's knees",
+          "eyeline": "up at the elder boughs",
+          "tone": "none"
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "keyframe": "s1-1-sh1-kf1",
+      "expressions": {
+        "c_ermyn": "From far above, a small kneeling figure in green with her head bent to the water, her plait down her back.",
+        "c_ashild": "A small old woman on the bench by the open door, head bowed over her spinning, a faint pale coif catching the gold."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh1-kf2",
+      "expressions": {
+        "c_ermyn": "Eyes cast down on the pail, mouth set flat with a small line between the brows, the rim of light on her plait and shoulders; the look of a girl whose thoughts are elsewhere."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh2-kf1",
+      "expressions": {
+        "c_ermyn": "Seen from behind: head lifted and turned a little toward the road, shoulders loose, the pail held against the basin's edge, her plait still."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh3-kf1",
+      "expressions": {
+        "c_ashild": "Head tilted, eyes crinkled, mouth open in a short laugh, knotted hands steady on the spindle, her hooked nose and coif lit gold from the side."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh4-kf1",
+      "expressions": {
+        "c_ermyn": "Seen from behind and one side, risen with the pail in her hand, her chin lifted and her head still, bare feet in the dew; she has stopped moving to look.",
+        "c_gerwin": "Dusty and a little weary, a courteous half-smile at the eyes, climbing with the white scar through his left eyebrow lit by the low sun."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh4-kf2",
+      "expressions": {
+        "c_gerwin": "Walking on with one hand raised open in greeting, a small polite smile, his eyes already on the old woman at the door.",
+        "c_ermyn": "Standing at the basin, pail in hand, her grey-green eyes following him, her lips a little parted.",
+        "c_ashild": "Her spindle slack on her knee, face gone still, eyes narrowed and fixed on him."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh5-kf1",
+      "expressions": {
+        "c_gerwin": "Standing straight with his right hand flat on his breast, eyes level and earnest, brow lifted in appeal, the east light full on his face.",
+        "c_ashild": "From behind: very still, spindle hanging, shoulders drawn up under the blue apron, her head held a little back."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh6-kf1",
+      "expressions": {
+        "c_ashild": "Looking up at him without speaking, jaw tight, mouth a thin flat line, eyes unblinking, the spindle hanging and turning by itself beneath her still hands.",
+        "c_gerwin": "From behind his shoulder: standing quite still, head a little tilted, waiting for her to speak."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh6-kf2",
+      "expressions": {
+        "c_ashild": "Her face set and grey about the mouth, eyes hard on the knight's, nostrils tight, her hands lying still on the spindle in her lap."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh7-kf1",
+      "expressions": {
+        "c_ashild": "Leaning forward on the bench, mouth twisted on a sharp word, eyes hard and bright, the spindle clenched in her fist.",
+        "c_gerwin": "Standing taken aback, brows up, mouth a little open, the white scar stretched across his eyebrow, hands open at his sides."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh8-kf1",
+      "expressions": {
+        "c_ermyn": "Only her dark out-of-focus shoulder and plait, her head turned toward her aunt and perfectly still.",
+        "c_ashild": "Knotted hands sharp on the spindle, shaking, the thread thin and snapping, her face small and bent over her hands."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh8-kf2",
+      "expressions": {
+        "c_ermyn": "Grey-green eyes fixed and unblinking, brow drawn together, lips pressed, her right thumb rubbing the white scar on her palm while the pail hangs from her left hand."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh9-kf1",
+      "expressions": {
+        "c_gerwin": "Standing with his hand resting on the hound's neck, brow soft, a small sad half-smile, speaking gently and without hurry.",
+        "c_ashild": "Seated, eyes down on the ground, mouth shut, face grey and closed, the spindle motionless in her lap."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh9-kf2",
+      "expressions": {
+        "c_gerwin": "Sitting down on the grass with a small sigh, shoulders easing, his eyes turning toward the well; the sun now on his face.",
+        "c_ermyn": "Standing by the basin with the pail, her head turned toward the knight, grey-green eyes following him, lips a little parted."
+      }
+    },
+    {
+      "keyframe": "s1-1-sh10-kf1",
+      "expressions": {
+        "c_ermyn": "Laughing a little with her mouth open, the corners of her eyes creased, colour in her cheeks, looking over the hound's back with the pail still in her hand.",
+        "c_gerwin": "A slow smile under the scar, eyes bright and held on her, one arm across his knee, shoulders loose."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh1-kf1",
+      "expressions": {
+        "c_gerwin": "Small at the elder-bole, head back against the trunk, eyes half closed, one hand resting on the hound's flank, the red light on his boots."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh2-kf1",
+      "expressions": {
+        "c_ermyn": "Lit red from below, chin lifted, eyes fixed on the niche, lips parted and held, her right thumb rubbing the scar on her palm."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh3-kf1",
+      "expressions": {
+        "c_ermyn": "Eyes wide in the firelight, lips parted in wonder, a small flush, her two hands lifting the Cup down as if it were alive."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh3-kf2",
+      "expressions": {
+        "c_ermyn": "Glancing back over her shoulder toward the byre door, mouth pressed tight, cheeks flushed, one hand setting the plain cup in the niche while the hidden Cup makes a lump under her hood."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh4-kf1",
+      "expressions": {
+        "c_ermyn": "From behind: head up, hood over the hidden Cup, shoulders squared, a loaf in one hand and the bowl in the other, firelight throwing her shadow ahead.",
+        "c_gerwin": "His face lifting from the elder-bole, eyes catching the red light, the corner of his mouth beginning to rise."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh5-kf1",
+      "expressions": {
+        "c_gerwin": "Rising stiffly from the grass, a quick grateful smile, eyes bright with the last red light as he takes the bowl in both hands.",
+        "c_ermyn": "Holding out the bread with a steady hand, her face still shy and watchful, the grey hood up over her hair."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh5-kf2",
+      "expressions": {
+        "c_gerwin": "Sitting with the bowl in both hands, eyes dimmed and a little sad as he tells of the gate, speaking plainly, shoulders low.",
+        "c_ermyn": "Standing a pace off, head tilted, eyes steady on him, the hard set of her mouth easing."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh6-kf1",
+      "expressions": {
+        "c_ermyn": "Sitting straight on the stone seat with hands folded in her lap, chin raised, eyes level and dry, the last red light across her cheek.",
+        "c_gerwin": "From behind: head tilted up toward her, listening, still."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh7-kf1",
+      "expressions": {
+        "c_gerwin": "Kneeling on the wet grass, eyes bright and steady on hers, a faint glad smile with the mouth held grave, the white scar bunched above his eye.",
+        "c_ermyn": "Sitting very straight, hands open under the drawn blade, eyes wide at its weight, lips parted."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh7-kf2",
+      "expressions": {
+        "c_ermyn": "Lifting the heavy sword with both hands and holding it out hilt first, her face close and serious, her lips pressed together.",
+        "c_gerwin": "Taking the sword in both hands, eyes on her, glad and solemn at once, his face very close."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh8-kf1",
+      "expressions": {
+        "c_ermyn": "Hood pushed back a little, grey-green eyes holding his and lips closed, her right hand held out and steady with the Cup in the palm, face pale and grave in the dusk.",
+        "c_gerwin": "Kneeling with the sword sheathed at his hip and his empty hands still on his thighs, eyes wide on the Cup, lips parted."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh9-kf1",
+      "expressions": {
+        "c_gerwin": "Sitting straight with both hands behind his back, a boyish half-grin, brows raised.",
+        "c_ermyn": "Laughing once with bright eyes and creased corners, her hand slipping the Cup back under her hood."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh9-kf2",
+      "expressions": {
+        "c_ermyn": "Leaning in with one finger pointing east into the black wood, her brow lifted, her face sharp and eager, lips close to his ear to speak low.",
+        "c_gerwin": "Leaning in with a serious nod, eyes on the wood where she points, mouth set."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh10-kf1",
+      "expressions": {
+        "c_gerwin": "Lying back with the cloak up to his chest, eyes closing, face soft and settled, the hound's grey muzzle across his knees.",
+        "c_ermyn": "Walking away toward the red door with her head up and her arms crossed over the hidden Cup, her mouth closed."
+      }
+    },
+    {
+      "keyframe": "s1-2-sh10-kf2",
+      "expressions": {
+        "c_ermyn": "Standing inside the doorway in the dim red, mouth shut and jaw set, eyes dry and steady on the plain cup in the niche, her head turned slightly to listen to the milking."
+      }
+    }
+  ]
+}

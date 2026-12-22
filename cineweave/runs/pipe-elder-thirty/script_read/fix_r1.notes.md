@@ -1,0 +1,9 @@
+# Script fix r1 notes
+- Major 1 (Odric's counsel vs. ride timing): fixed. s_design now says Ragnald rode of his own will and Odric counselled going on up to the well that night when the ford said the Cup was spent; s3-2 b13 reworded to match. The s3-2 e4 event text still reads "counselled the riding"; events are outside a script fix.
+- Major 2 (Ragnald waiting at Holmford): fixed. In s1-1 b16 the dale-wife says the riders were seen on the high road this morning, riding toward Holmford, so they reach the ford that evening. The s1-1 e5 event text still says "yesterday".
+- Major 3 (Odric's needless boast): fixed. In s2-2 b12 the keeper clause is cut and the boast is plain old-servant pride; in b13 Ermyn works out the rest herself from what she knows of her mother's death.
+- Major 4 (Ragnald took the powder for physic): fixed. In s3-2 b9 he says he saw the powder, the hound struck the cup first, and he held his hand so the hall would see Odric named, with his man at the stair-foot to stop him fleeing. The s3-2 e2 event text still says he took it for physic.
+- Minors fixed: s2-3 b6 (the fever leaves in the afternoon); s2-3 b12 (Odric brings a cup of water at midnight, not the posset); s3-2 b12 (Gerwin hooks the boy free with his left hand and his weight).
+- Minor not fixed: Ashild is not in s3-3 present. That needs a new character id, which is outside a script fix.
+- Orchestrator decision: event texts s1-1 e5 (riders seen on the road this morning), s3-2 e2 (Ragnald saw the powder and held his hand for the hall, his man at the stair-foot) and s3-2 e4 (counselled going on up to the well that night) now match the fixed beats. Only the text changed; changes and keys are as before.
+- CD review r1: s2-2 e4 text (plain old-servant pride, no keeper clause; Ermyn infers), s2-3 e2 text and summary ("that afternoon"), s2-3 e4 text and summary (cup of water at midnight, not the posset) now match the beats. Text only; changes and keys are unchanged.

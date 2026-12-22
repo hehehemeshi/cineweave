@@ -1,0 +1,531 @@
+{
+  "shots": [
+    {
+      "id": "s1-1-sh1",
+      "scene": "s1-1",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "sp_loomhouse"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "pan",
+      "duration_s": 6,
+      "action": "Mist lies over the meadows by the river Wend; the camera pans slowly across to the low whitened loom-house by the bridge.",
+      "dialogue": [],
+      "split_reason": "Transition beat: sets time, weather and place before we go inside."
+    },
+    {
+      "id": "s1-1-sh2",
+      "scene": "s1-1",
+      "beats": [
+        "b2",
+        "b3"
+      ],
+      "entities": [
+        "c_elfled",
+        "c_gunnild",
+        "sp_loomhouse"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "pan",
+      "duration_s": 14,
+      "action": "Inside, Elfled weaves plain grey cloth at the great loom; the camera pans right to Gunnild winding wool on the floor by the hearth, then back as Elfled glances out through the open door at the grey bridge and river.",
+      "dialogue": [],
+      "split_reason": "b2 and b3 are one continuous look at the room and its two women; one pan keeps their places clear before the stranger comes.",
+      "continuity_from_prev": "Cut from exterior to interior of the same house; establishes the screen geography kept for the whole scene: loom and Elfled left facing right, hearth and Gunnild right facing left, open door background left of centre."
+    },
+    {
+      "id": "s1-1-sh3",
+      "scene": "s1-1",
+      "beats": [
+        "b4"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_sword",
+        "sp_loomhouse"
+      ],
+      "size": "full",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 8,
+      "action": "A tall young pilgrim comes in at the open door and walks to stand before the loom, leaning on his long staff.",
+      "dialogue": [],
+      "split_reason": "The stranger's entrance is the scene's turn (e2); it gets its own shot so his look is read in full before he speaks.",
+      "continuity_from_prev": "Same camera side; he enters from the door at background left of centre and the camera tracks with him to centre frame, so he stands between Elfled (left) and the hearth (right)."
+    },
+    {
+      "id": "s1-1-sh4",
+      "scene": "s1-1",
+      "beats": [
+        "b5"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_sword",
+        "sp_loomhouse"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 10,
+      "action": "Over Elfled's shoulder, the pilgrim names himself Wat and asks for the weaver who can weave a past day.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "Good people, men call me Wat the pilgrim. I am seeking the weaver who can weave a day that is past."
+        }
+      ],
+      "split_reason": "His first line carries the key rumour (e2); seen from Elfled's side because the scene is her point of view.",
+      "continuity_from_prev": "Reverse onto the pilgrim from behind Elfled at the loom; she stays frame left (back of shoulder), he faces screen left, as in the last frame."
+    },
+    {
+      "id": "s1-1-sh5",
+      "scene": "s1-1",
+      "beats": [
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "entities": [
+        "c_gunnild",
+        "c_hamond",
+        "c_elfled",
+        "i_sword",
+        "sp_loomhouse"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 24,
+      "action": "Gunnild answers from the hearth that no such thing is done in Wending any more; the pilgrim turns to her and asks how she fares, and she says fairly enough.",
+      "dialogue": [
+        {
+          "speaker": "c_gunnild",
+          "text": "How should such a one be here? No such thing is done in Wending any more. I am Gunnild, and this is my granddaughter, Elfled; we weave common cloth, and nought else."
+        },
+        {
+          "speaker": "c_hamond",
+          "text": "Then I must look to it, though it be somewhat hard. How farest thou, mother?"
+        },
+        {
+          "speaker": "c_gunnild",
+          "text": "Fairly enough."
+        }
+      ],
+      "split_reason": "b6-b8 are one quick exchange between Gunnild and the pilgrim; a three-shot keeps Elfled in it as the silent listener.",
+      "continuity_from_prev": "Wider, same side of the line: Elfled left, pilgrim centre now turned screen right toward Gunnild, Gunnild right facing screen left."
+    },
+    {
+      "id": "s1-1-sh6",
+      "scene": "s1-1",
+      "beats": [
+        "b9",
+        "b10"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "sp_loomhouse"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 18,
+      "action": "The pilgrim turns back to Elfled and tells her her heart would be better contented looking further than her little loom; she reddens and rubs a thread between finger and thumb.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "Maiden, ye seem a very pretty maid, and yet it seemeth to me that your heart would be better contented if it might look further than that little loom of yours."
+        }
+      ],
+      "split_reason": "His line and her answer without words belong together; over his shoulder we see her face take it.",
+      "continuity_from_prev": "Reverse of shot 4: now over the pilgrim's left shoulder onto Elfled; he is frame right facing screen left, she frame left facing screen right, so the line is kept."
+    },
+    {
+      "id": "s1-1-sh7",
+      "scene": "s1-1",
+      "beats": [
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_gunnild",
+        "c_hamond",
+        "c_elfled",
+        "i_sword",
+        "sp_loomhouse"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 32,
+      "action": "Gunnild bids the pilgrim go, for they have nothing to do with such matters; he asks one word more and, his hand at the breast of his gown, asks them to keep a cloak in pledge till to-morrow.",
+      "dialogue": [
+        {
+          "speaker": "c_gunnild",
+          "text": "Go thy ways now, pilgrim, for none can help thee here. We are a busy folk, and have nought to do with such matters; those days are gone indeed, and we forget them even in our dreams. Go now, and farewell!"
+        },
+        {
+          "speaker": "c_hamond",
+          "text": "One word more, and then I will depart. See ye this cloak? Keep it for me in pledge till to-morrow, when I come again. Farewell."
+        }
+      ],
+      "split_reason": "Her dismissal and his pledge are one push and one answer; the cloak itself stays unseen until he draws it out and lays it down in sh8.",
+      "continuity_from_prev": "Back to the three-shot of shot 5, same side: Gunnild right facing left, pilgrim centre, Elfled left."
+    },
+    {
+      "id": "s1-1-sh8",
+      "scene": "s1-1",
+      "beats": [
+        "b13"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_cloak",
+        "i_sword",
+        "sp_loomhouse"
+      ],
+      "size": "insert",
+      "angle": "high",
+      "movement": "tilt",
+      "duration_s": 10,
+      "action": "He lays the cloak on the bench beside the loom, the brown stain at the hem showing, and goes out at the door leaning on his staff.",
+      "dialogue": [],
+      "split_reason": "The stain is a plant (pl_stain) and must be seen clearly; an insert, then a tilt up to his exit.",
+      "continuity_from_prev": "Cut in to the bench beside the loom at frame left, where shot 7's cloak goes down; tilt up keeps the door at background left of centre as before, his exit moving away from camera."
+    },
+    {
+      "id": "s1-1-sh9",
+      "scene": "s1-1",
+      "beats": [
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_gunnild",
+        "c_elfled",
+        "i_cloak",
+        "sp_loomhouse"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 28,
+      "action": "Gunnild does not go back to her wool but counts on her fingers with her clouded eyes on the cloak, then tells Elfled her mother wove a day for a lord's gold and lost her eyes and her luck by it: every thread has its price.",
+      "dialogue": [
+        {
+          "speaker": "c_gunnild",
+          "text": "Now child, I will tell thee something concerning this cloak, and this weaving of days past. Thy mother learned that craft of me, at this loom, and wove once for a lord, who paid her in gold; and thereby she lost her eyes and her luck. Every thread has its price."
+        }
+      ],
+      "split_reason": "Her silent counting and her warning are one movement of fear (e5); a slow dolly in on her keeps the weight on her.",
+      "continuity_from_prev": "Gunnild stays frame right facing screen left toward the bench and Elfled, as in shot 7; the camera slowly dollies toward her."
+    },
+    {
+      "id": "s1-1-sh10",
+      "scene": "s1-1",
+      "beats": [
+        "b16"
+      ],
+      "entities": [
+        "c_elfled",
+        "i_cloak",
+        "sp_loomhouse"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 10,
+      "action": "Elfled looks on the cloak and touches the wool with her fingers, as if the wool remembered something, and a longing rises in her.",
+      "dialogue": [],
+      "split_reason": "The scene ends on her want (value - to +); a close on her face and hand on the cloak shows a longing that has no words.",
+      "continuity_from_prev": "Cut to the bench at frame left; Elfled faces screen right toward the cloak and the hearth side, as she has all scene."
+    },
+    {
+      "id": "s1-2-sh1",
+      "scene": "s1-2",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "sp_bridge"
+      ],
+      "size": "extreme_wide",
+      "angle": "low",
+      "movement": "crane",
+      "duration_s": 7,
+      "action": "That same night at moonrise: the camera cranes down from the bright moon to the old three-arched bridge over the Wend.",
+      "dialogue": [],
+      "split_reason": "Transition beat: new time and light, the mist of morning gone."
+    },
+    {
+      "id": "s1-2-sh2",
+      "scene": "s1-2",
+      "beats": [
+        "b2"
+      ],
+      "entities": [
+        "c_elfled",
+        "i_cloak",
+        "sp_bridge"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "track",
+      "duration_s": 8,
+      "action": "Elfled slips out with the blue cloak under her arm and goes straight onto the bridge.",
+      "dialogue": [],
+      "split_reason": "Her leaving with the cloak is the event that moves the item (e1); one tracking shot carries her from the bank onto the bridge.",
+      "continuity_from_prev": "From the bank end of the bridge; Elfled enters from frame left and walks screen right toward the middle, setting the direction kept for the scene."
+    },
+    {
+      "id": "s1-2-sh3",
+      "scene": "s1-2",
+      "beats": [
+        "b3",
+        "b4"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_cloak",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "full",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "By the wayside cross the pilgrim stands waiting, his back to the stone, his staff in his hand; as she comes up he says he has waited long and now they shall take counsel.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "Maiden, I have been waiting long for thee; now we shall talk together and take counsel."
+        }
+      ],
+      "split_reason": "His waiting and his greeting are one moment of meeting; a full shot shows both figures and the cross.",
+      "continuity_from_prev": "Elfled keeps her direction: she enters frame left walking screen right; Hamond at the cross on the right faces screen left to meet her."
+    },
+    {
+      "id": "s1-2-sh4",
+      "scene": "s1-2",
+      "beats": [
+        "b5",
+        "b6"
+      ],
+      "entities": [
+        "c_elfled",
+        "c_hamond",
+        "i_cloak",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 15,
+      "action": "Elfled asks his true name before anything else; he answers that he is Hamond, son of Lord Aymer of Ravenhold.",
+      "dialogue": [
+        {
+          "speaker": "c_elfled",
+          "text": "I will tell thee my mind, that thou mayst give me thine. But first, one question: what is thy true name?"
+        },
+        {
+          "speaker": "c_hamond",
+          "text": "My true name is Hamond, son of Lord Aymer of Ravenhold."
+        }
+      ],
+      "split_reason": "Question and answer of the key reveal (e2) in one two-shot so both faces are on screen when the name is said.",
+      "continuity_from_prev": "Closer two-shot, same line: Elfled left facing right, Hamond right facing left, cross behind him."
+    },
+    {
+      "id": "s1-2-sh5",
+      "scene": "s1-2",
+      "beats": [
+        "b7",
+        "b8"
+      ],
+      "entities": [
+        "c_elfled",
+        "i_cloak",
+        "sp_bridge"
+      ],
+      "size": "close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 8,
+      "action": "She turns pale for a moment, then comes to herself and asks how he came to be a pilgrim.",
+      "dialogue": [
+        {
+          "speaker": "c_elfled",
+          "text": "Now tell me how thou camest to be this pilgrim."
+        }
+      ],
+      "split_reason": "Her reaction to the name is the reveal landing; a close shot of her alone gives it room.",
+      "continuity_from_prev": "Single on Elfled from Hamond's side of the line; she is frame left of centre looking screen right toward him."
+    },
+    {
+      "id": "s1-2-sh6",
+      "scene": "s1-2",
+      "beats": [
+        "b9"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "dolly",
+      "duration_s": 27,
+      "action": "Hamond tells how his father was slain at Hart's Ford when he was thirteen, how his uncle Osbert took the hall and sent him away, and that he has come back to seek the whole truth.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "When my father was slain at Hart's Ford I was thirteen years old and far away from the ford. My uncle Osbert, my father's brother, took the hall of Ravenhold, and when he found me he sent me away, telling me that my father died like a fool among outlaws. I have come back to seek the whole truth."
+        }
+      ],
+      "split_reason": "His long account is one speech; a slow dolly in over her shoulder lets it play without cutting.",
+      "continuity_from_prev": "Over Elfled's right shoulder at frame left onto Hamond at frame right, facing screen left; the dolly moves in without crossing the line."
+    },
+    {
+      "id": "s1-2-sh7",
+      "scene": "s1-2",
+      "beats": [
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "entities": [
+        "c_elfled",
+        "c_hamond",
+        "i_cloak",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 23,
+      "action": "Elfled asks whether his father wore this cloak that day; he says it is the very same, and that he believes his uncle Osbert slew him and not the outlaws. She stands silent, the cloak held against her.",
+      "dialogue": [
+        {
+          "speaker": "c_elfled",
+          "text": "And this cloak: did thy father wear it on that day?"
+        },
+        {
+          "speaker": "c_hamond",
+          "text": "It is the very same that I saw him wearing when he rode to the ford. And I believe that my uncle Osbert slew him, and not the outlaws."
+        }
+      ],
+      "split_reason": "The cloak question, his accusation (e3) and her silence belong to one exchange; the cloak must be seen in her hands while he names the murder.",
+      "continuity_from_prev": "Back to the two-shot of shot 4: Elfled left facing right, Hamond right facing left."
+    },
+    {
+      "id": "s1-2-sh8",
+      "scene": "s1-2",
+      "beats": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_elfled",
+        "c_hamond",
+        "i_cloak",
+        "sp_bridge"
+      ],
+      "size": "medium_close",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 39,
+      "action": "She tells him the price: the weaver loses her sight for three days, and a Day-cloth is lawful only before a blessed altar. He asks where; she names the Chapel of the Seven Wells beyond Mirkhollow Wood, a long way off.",
+      "dialogue": [
+        {
+          "speaker": "c_elfled",
+          "text": "Thou seest, friend, it is hard to get me to trust any one; and before I trust thee, thou must know the price. The weaver loses her sight for three days, and a Day-cloth is lawful only if it be woven before a blessed altar."
+        },
+        {
+          "speaker": "c_hamond",
+          "text": "Where is such an altar?"
+        },
+        {
+          "speaker": "c_elfled",
+          "text": "In the Chapel of the Seven Wells, which lieth beyond Mirkhollow Wood, where a hermit-priest may bless the loom. It is a long way off and the road is not smooth."
+        }
+      ],
+      "split_reason": "Her terms (e4) and the place (e5) are one speech broken by one question; held over his shoulder on her face.",
+      "continuity_from_prev": "Reverse of shot 6: over Hamond's left shoulder at frame right onto Elfled at frame left, facing screen right."
+    },
+    {
+      "id": "s1-2-sh9",
+      "scene": "s1-2",
+      "beats": [
+        "b16",
+        "b17"
+      ],
+      "entities": [
+        "c_elfled",
+        "c_hamond",
+        "i_cloak",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 22,
+      "action": "He asks if she will go with him; she says yes, but warns him the work needs rest and peace, and he must serve and guard her and bring her home again.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "And wilt thou go with me?"
+        },
+        {
+          "speaker": "c_elfled",
+          "text": "Yes, indeed. Yet this much more must I tell thee: this work is not easy, and I need rest and peace; so do nothing to trouble me or make me afraid. Serve me and guard me, and bring me home again."
+        }
+      ],
+      "split_reason": "Question and her answer with conditions are one turn of the scene (value - to +).",
+      "continuity_from_prev": "Two-shot again as in shot 7: Elfled left facing right, Hamond right facing left."
+    },
+    {
+      "id": "s1-2-sh10",
+      "scene": "s1-2",
+      "beats": [
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_hamond",
+        "c_elfled",
+        "i_cloak",
+        "i_sword",
+        "sp_bridge"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 17,
+      "action": "Hamond kneels on the stones of the bridge and puts his hands between hers, and swears to serve and guard her until she is home again. So be it.",
+      "dialogue": [
+        {
+          "speaker": "c_hamond",
+          "text": "Here I am, and here are my hands between thine. I swear to serve thee and guard thee until thou art home again. So be it."
+        }
+      ],
+      "split_reason": "The oath (e6, key) is one act with its words; wide enough for the kneel and the cross, then in to the joined hands.",
+      "continuity_from_prev": "Same side: Elfled stays left facing right; Hamond kneels at right, still facing screen left, so his upturned face looks left to her."
+    }
+  ]
+}

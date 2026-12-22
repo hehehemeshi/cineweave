@@ -1,0 +1,272 @@
+{
+  "n": 3,
+  "place": "p_chapel",
+  "trial": "Weave the day through one night and pay for it",
+  "gained": "the Day-cloth",
+  "lost": "Elfled's sight for three days",
+  "realised": "the truth is now in cloth, and Osbert's men are at the door",
+  "stakes": "the weaving fails and her sight is lost for nothing",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_chapel",
+      "spot": "sp_altar",
+      "present": [
+        "c_elfled",
+        "c_hamond",
+        "c_wystan"
+      ],
+      "pov": "c_elfled",
+      "thread": "th_truth",
+      "mood": {
+        "c_elfled": {
+          "in": "afraid but steady",
+          "out": "blind and at peace"
+        },
+        "c_hamond": {
+          "in": "anxious for her",
+          "out": "grief and fury"
+        }
+      },
+      "summary": "Wystan blesses the loom; Elfled weaves all night, and at dawn the cloth shows Osbert striking down his brother at Hart's Ford, and her sight goes dark.",
+      "theme_note": "the truth is seen at the very moment the seer loses her eyes",
+      "rites": [
+        {
+          "who": "c_wystan",
+          "rite": "rt_loom"
+        },
+        {
+          "who": "c_elfled",
+          "rite": "rt_loom"
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_elfled",
+          "skill": "k_weaving",
+          "decisive": true
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_elfled",
+          "item": "i_cloak"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "That same evening, at sunset, Wystan sprinkles the loom with water from the seven wells and blesses it before the altar; it is the only blessing.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Elfled draws a thread from the stained hem of Lord Aymer's blue cloak, lays it in the warp, and weaves through the night by the hanging lamp, while Hamond keeps watch at the door with his arm bound.",
+          "changes": [],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "As the cloth grows, a picture comes into it: the ford under willows, and two riders, one in a blue cloak and one in a red.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_daycloth",
+              "to": "c_elfled"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Near dawn the cloth shows the rider in red striking the rider in blue from behind, and the blue cloak falling into the water.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_elfled",
+              "secret": "s_murder",
+              "to": "knows",
+              "how": "saw"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_hamond",
+              "secret": "s_murder",
+              "to": "knows",
+              "how": "saw"
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_stain"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "As the last thread is tied, the light goes out of Elfled's eyes, and she tells them quietly that she cannot see.",
+          "key": true,
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_elfled",
+              "skill": "k_weaving",
+              "text": "blind for three days"
+            },
+            {
+              "type": "injury",
+              "who": "c_elfled",
+              "add": "blind since the dawn of the weaving"
+            },
+            {
+              "type": "reveal",
+              "secret": "s_price",
+              "to": "knows"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Hamond looks on the cloth and knows the rider in red for his uncle Osbert, by the red cloak and the red beard, and he takes Elfled's hands and thanks her with tears.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_hamond",
+              "to": "c_elfled",
+              "add_debt": "gave three days of her sight to show him the truth",
+              "set": {
+                "feeling": "love"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_hamond",
+              "to": "c_osbert",
+              "add_grudge": {
+                "text": "slew his father at Hart's Ford",
+                "for": "family"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_hamond",
+              "to": "the truth is a thing given, and must be honoured"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "the truth of Hart's Ford",
+        "in": "-",
+        "out": "+"
+      }
+    },
+    {
+      "id": "s3-2",
+      "place": "p_chapel",
+      "spot": "sp_porch",
+      "days_before": 1,
+      "present": [
+        "c_wystan",
+        "c_gaut",
+        "c_hamond",
+        "c_elfled"
+      ],
+      "pov": "c_hamond",
+      "thread": "th_truth",
+      "mood": {
+        "c_hamond": {
+          "in": "ready to fight",
+          "out": "patient"
+        },
+        "c_gaut": {
+          "in": "bold",
+          "out": "shaken"
+        },
+        "c_wystan": {
+          "in": "calm",
+          "out": "calm"
+        }
+      },
+      "extras": [
+        {
+          "label": "foresters of Ravenhold",
+          "count": 6,
+          "faction": "f_ravenhold",
+          "fate": "turn back with Gaut"
+        }
+      ],
+      "summary": "On the Feast of Saint Elwin, Gaut comes with six foresters; Wystan bars the door, saying no weapon may be drawn on hallowed ground this day, and Gaut, shown the cloth, turns back troubled.",
+      "theme_note": "the truth protects those who honour the holy day",
+      "events": [
+        {
+          "id": "e1",
+          "text": "The next morning, the morning of the feast, while the blind Elfled sits by the altar, Gaut, the forester in green who led the ambush at the brook, comes into the glade with six foresters, bows strung.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_ravenhold",
+              "goal": "g_pilgrim",
+              "advance": 1
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Hamond would go out with his sword, but Wystan stops him and goes out alone to the porch.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Wystan tells Gaut that it is the Feast of Saint Elwin and that no man may draw a weapon on hallowed ground this day.",
+          "key": true,
+          "changes": [
+            {
+              "type": "payoff",
+              "plant": "pl_feast"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Gaut demands the pilgrim and the cloak; Wystan answers that the pilgrim is under the Church's peace, and says nothing of his name.",
+          "changes": []
+        },
+        {
+          "id": "e5",
+          "text": "Hamond comes to the door and holds up the Day-cloth, and Gaut, who was at Hart's Ford that day, stares at it and goes pale.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_gaut",
+              "secret": "s_murder",
+              "to": "suspects",
+              "how": "saw"
+            },
+            {
+              "type": "relation",
+              "from": "c_gaut",
+              "to": "c_osbert",
+              "set": {
+                "feeling": "doubt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Gaut leads his men away, and Hamond resolves to carry the cloth to the folk-moot at Ravenhold, with Elfled and Wystan as witnesses.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "safety at the chapel",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

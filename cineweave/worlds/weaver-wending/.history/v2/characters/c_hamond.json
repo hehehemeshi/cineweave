@@ -1,0 +1,57 @@
+{
+  "id": "c_hamond",
+  "name": "Hamond",
+  "age_at_start": 24,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": null,
+  "house": "Ravenhold",
+  "title": "squire",
+  "role": "Lord Aymer's son, travelling as a grey pilgrim",
+  "want": "to learn the truth of his father's death and win back his name",
+  "wound": "sent away as a boy and told his father died like a fool among outlaws",
+  "voice": {
+    "register": "grave and courteous, few words; thou to Elfled once they are friends",
+    "catchphrase": "So be it",
+    "address": {
+      "c_elfled": "maiden, later Elfled",
+      "c_gunnild": "mother",
+      "c_wystan": "Brother",
+      "c_osbert": "uncle"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_wending",
+    "known_as": "Wat the Pilgrim",
+    "skills": {
+      "k_sword": 1
+    },
+    "knows": {
+      "s_identity": "knows",
+      "s_murder": "suspects"
+    },
+    "relations": {
+      "c_osbert": {
+        "type": "nephew to uncle",
+        "feeling": "distrust and old fear"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and lean",
+    "face": "dark hair cut short, a thin scar on the left cheek",
+    "marks": "",
+    "dress": "a grey pilgrim's gown with a scallop shell, girt with a cord of worsted bound with gold thread; a staff that hides a sword",
+    "habit": "stands with his back to a wall"
+  },
+  "arc": {
+    "start": "the truth is a thing to be taken by the sword",
+    "end": "the truth is a thing given, and must be honoured"
+  },
+  "standing": {
+    "reputation": "a poor pilgrim",
+    "truth": "the rightful lord of Ravenhold"
+  },
+  "identity_secret": "s_identity"
+}

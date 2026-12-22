@@ -1,0 +1,34 @@
+{
+  "id": "c_hulmar",
+  "name": "Hulmar of Greyhallow",
+  "age_at_start": 58,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_greyhallow",
+  "house": "Greyhallow",
+  "title": "lord",
+  "role": "lord of Greyhallow, wasting of a death-sickness",
+  "want": "to live, whatever it costs another",
+  "wound": "he fears death more than shame",
+  "voice": {
+    "register": "heavy and commanding, wheedling when he wants something",
+    "catchphrase": "All things have their price, and I pay it",
+    "address": {"c_gerwin": "boy", "c_ermyn": "keeper", "c_ashild": "old woman"}
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_greyhallow",
+    "knows": {"s_wynna": "knows", "s_intent": "knows"},
+    "relations": {
+      "c_gerwin": {"type": "lord and sworn knight", "feeling": "use, with some fondness"}
+    }
+  },
+  "look": {
+    "build": "big-framed and fallen away to the bones",
+    "face": "a grey beard, a wasted yellow face",
+    "marks": "an old white scar across the breast where a boar's tusk went in",
+    "dress": "a long gown of dark red wool lined with fur, rings on every finger",
+    "habit": "turns the rings on his fingers"
+  },
+  "standing": {"reputation": "a hard but open-handed lord", "truth": "lives on a dead woman's gift and means to take another"}
+}

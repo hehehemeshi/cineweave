@@ -1,0 +1,46 @@
+{
+  "factions": [
+    {
+      "id": "f_thinhtuyet",
+      "name": "Thính Tuyết Môn",
+      "type": "môn phái nhỏ",
+      "base": "p_vongnguyet",
+      "leader_name": "Mạc Cô Chu",
+      "creed": "Mỗi đời chỉ truyền tâm pháp cho một đệ tử",
+      "standing": {
+        "reputation": "chính phái nhỏ, ít ai biết",
+        "truth": "giữ tâm pháp quá chặt; chính sự khắt khe ấy gây ra mối thù"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "f_thietkieu",
+      "name": "Thiết Kiều Bảo",
+      "type": "bảo trại",
+      "base": "p_thietkieu",
+      "leader_name": "Thạch Trấn Nhạc",
+      "creed": "Giữ đèo, thu thuế đường, không nhận người ngoài",
+      "standing": {
+        "reputation": "tà phái: bọn giữ đèo thu thuế",
+        "truth": "giữ cho đường núi không có cướp; trong bảo có người tốt"
+      },
+      "goals": [
+        {
+          "id": "g_tamphap",
+          "text": "Gom đủ hai quyển Thính Tuyết Tâm Pháp",
+          "steps": 3,
+          "start": 1,
+          "status": "reviewed"
+        }
+      ],
+      "status": "reviewed"
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_thinhtuyet",
+      "b": "f_thietkieu",
+      "relation": "trung lập"
+    }
+  ]
+}

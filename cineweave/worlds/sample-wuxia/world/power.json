@@ -1,0 +1,141 @@
+{
+  "power": {
+    "sources": [
+      "nội công",
+      "kiếm pháp",
+      "đao pháp",
+      "khinh công"
+    ],
+    "ranking": "Xếp theo danh tiếng và kết quả giao đấu, không có cấp số. Nội công quyết định ai trụ được lâu.",
+    "skills": [
+      {
+        "id": "k_thinhtuyet",
+        "name": "Thính Tuyết Tâm Pháp",
+        "kind": "nội công",
+        "owner_faction": "f_thinhtuyet",
+        "levels": 3,
+        "cost": "Mỗi tầng lấy đi một phần cảm giác nóng lạnh ở tay",
+        "acquired_by": "Sư truyền; phải có đủ quyển thượng và quyển hạ mới qua được tầng hai",
+        "counters": [],
+        "level_notes": {
+          "1": "nội lực đủ để kiếm pháp có sức; chịu lạnh tốt",
+          "2": "dồn nội lực xuống chân, đứng vững chỗ chênh vênh; một chưởng chấn lui được người thường",
+          "3": "nghe được tiếng tuyết rơi cách mười trượng; nội lực tự vận cả khi ngủ"
+        },
+        "source": "khí lạnh tích dần trong đan điền qua nhiều năm",
+        "duration": "vận liên tục chừng nửa canh giờ, sau đó phải ngồi điều tức",
+        "limits": [
+          "không làm vết thương lành nhanh hơn",
+          "không cho sức ra đòn đột ngột, chỉ cho sức bền"
+        ],
+        "weakness": [
+          "lúc điều tức sau khi vận lâu, người luyện không đỡ nổi một đòn"
+        ],
+        "transmission": {
+          "by": "master",
+          "restricted": "mỗi đời chỉ truyền cho một đệ tử",
+          "manuals": {
+            "1": [
+              "i_thuong"
+            ],
+            "2": [
+              "i_thuong",
+              "i_ha"
+            ],
+            "3": [
+              "i_thuong",
+              "i_ha"
+            ]
+          },
+          "deviation": "luyện vội thì kinh mạch lạnh dần, mất cảm giác lan từ tay lên vai"
+        },
+        "status": "reviewed"
+      },
+      {
+        "id": "k_kiem",
+        "name": "Thính Tuyết Kiếm",
+        "kind": "kiếm pháp",
+        "owner_faction": "f_thinhtuyet",
+        "levels": 2,
+        "cost": "Không có nội công đi kèm thì chỉ là chiêu thức",
+        "acquired_by": "Sư truyền cho mọi đệ tử",
+        "counters": [],
+        "level_notes": {
+          "1": "đủ chiêu để tự vệ trước vài người thường",
+          "2": "đánh ngang tay một cao thủ hạng trung"
+        },
+        "weapon": "kiếm",
+        "source": "chiêu thức; sức đến từ nội công đi kèm",
+        "duration": "bao lâu cũng được, miễn còn sức",
+        "limits": [
+          "không phá được thế thủ của người có nội công cao hơn"
+        ],
+        "weakness": [
+          "chiêu đẹp mà nhẹ, đánh lâu thì lộ nhịp"
+        ],
+        "transmission": {
+          "by": "master"
+        },
+        "status": "reviewed"
+      },
+      {
+        "id": "k_doankieu",
+        "name": "Đoạn Kiều Đao",
+        "kind": "đao pháp",
+        "owner_faction": null,
+        "levels": 3,
+        "cost": "Đường đao cương mãnh, hao sức, để lại vết chém chéo rất dễ nhận",
+        "acquired_by": "Gia truyền họ Khuất",
+        "counters": [],
+        "level_notes": {
+          "1": "chém thẳng, nặng tay",
+          "2": "đường chém chéo từ vai trái xuống; một đao phá được vòng vây",
+          "3": "một đao phá được thế thủ của cao thủ; vết chém không lẫn với ai"
+        },
+        "weapon": "đao",
+        "source": "sức cánh tay và nội lực dồn vào một đường chém",
+        "duration": "ba bốn đao là hết sức, phải lùi lại lấy hơi",
+        "limits": [
+          "không đánh được ở chỗ chật, cần chỗ vung đao"
+        ],
+        "weakness": [
+          "mỗi đường chém chéo từ vai trái để hở sườn phải trong một nhịp thở"
+        ],
+        "transmission": {
+          "by": "family",
+          "family": "Khuất"
+        },
+        "status": "reviewed"
+      },
+      {
+        "id": "k_yenhoi",
+        "name": "Yến Hồi Bộ",
+        "kind": "khinh công",
+        "owner_faction": "f_thietkieu",
+        "levels": 2,
+        "cost": "Chỉ dùng được quãng ngắn",
+        "acquired_by": "Truyền trong Thiết Kiều Bảo",
+        "counters": [
+          "k_doankieu"
+        ],
+        "level_notes": {
+          "1": "lướt ba bốn trượng không chạm đất",
+          "2": "đổi hướng giữa không trung, vượt được vực hẹp"
+        },
+        "source": "khinh công và hơi thở",
+        "duration": "vài hơi thở mỗi lần",
+        "limits": [
+          "không mang được người khác theo",
+          "không dùng được trên đất lún"
+        ],
+        "weakness": [
+          "đổi hướng xong phải chạm đất ngay, chỗ đặt chân dễ đoán"
+        ],
+        "transmission": {
+          "by": "master"
+        },
+        "status": "reviewed"
+      }
+    ]
+  }
+}

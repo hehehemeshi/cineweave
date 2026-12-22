@@ -1,0 +1,104 @@
+{
+  "naming": {
+    "pattern": "Old English or Norse-sounding given names (Ermyn, Gerwin, Ragnald, Odric, Wulfric, Wynna, Hulmar, Ashild); places are compound words (Elderwell, Ashenleigh, Greyhallow, the Holmdale, Holmford). No names from Arthurian legend, real history, William Morris's books, or the test tale The Weaver of Wending.",
+    "titles": [
+      "Sir",
+      "Lord",
+      "Dame",
+      "Mother"
+    ],
+    "banned_names": [
+      "Camelot",
+      "Arthur",
+      "Lancelot",
+      "Merlin",
+      "Excalibur",
+      "Avalon",
+      "Guinevere",
+      "Gawain",
+      "Percival",
+      "Galahad",
+      "Mordred",
+      "Morgan",
+      "Grail",
+      "Tristan",
+      "Isolde",
+      "Walter",
+      "Golden",
+      "Ralph",
+      "Ursula",
+      "Birdalone",
+      "Osberne",
+      "Elfhild",
+      "Hallblithe",
+      "Utterbol",
+      "Upmeads",
+      "Habundia",
+      "Atra",
+      "Elfled",
+      "Hamond",
+      "Osbert",
+      "Gunnild",
+      "Wystan",
+      "Gaut",
+      "Wending",
+      "Ravenhold",
+      "Mirkhollow",
+      "Aymer"
+    ]
+  },
+  "narrative_style": "Third person, close to one person in each scene. Plain, unhurried sentences joined by 'and'; some archaic words (yea, nay, thou to one person, ye to many); outward detail of water, wood, cloth and weather; feelings shown in deeds and speech.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "The Elder Cup heals only from a keeper's hand, and only until her fiftieth winter; in any other hand it holds common water.",
+      "check": [
+        {
+          "kind": "skill_users",
+          "skill": "k_cup",
+          "house": "the keepers of the Elder Well",
+          "gender": "female",
+          "max_age": 50
+        }
+      ],
+      "note": "Checked: who uses the Cup (a woman of the keepers' line, under fifty). Not checked: that the Cup in another hand holds common water."
+    },
+    {
+      "id": "h2",
+      "text": "The keeper takes the hurt into her own body for three days; a death-hurt taken kills her.",
+      "check": [
+        {
+          "kind": "use_brings",
+          "skill": "k_cup",
+          "change": "injury",
+          "on": "user"
+        }
+      ],
+      "note": "Checked: every use puts a hurt on the keeper. Not checked: the three days, and that a death-hurt kills her (no field marks a hurt as deadly)."
+    },
+    {
+      "id": "h3",
+      "text": "The Cup heals once in thirty days, and no more.",
+      "check": [
+        {
+          "kind": "skill_limit",
+          "skill": "k_cup",
+          "times": 1,
+          "per_days": 30,
+          "per": "world"
+        }
+      ],
+      "note": "Counted over everyone, not per keeper."
+    },
+    {
+      "id": "h4",
+      "text": "The dead are not raised by any craft.",
+      "check": [
+        {
+          "kind": "no_revival"
+        }
+      ]
+    }
+  ],
+  "scene_patterns": []
+}

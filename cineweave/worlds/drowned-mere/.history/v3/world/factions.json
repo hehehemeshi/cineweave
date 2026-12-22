@@ -1,0 +1,43 @@
+{
+  "factions": [
+    {
+      "id": "f_holmstead",
+      "name": "the House of Holmstead",
+      "type": "lord's house",
+      "base": "p_holmstead",
+      "leader_name": "Lord Thurstan of Holmstead",
+      "creed": "The fen must be made safe, whatever it costs",
+      "standing": {
+        "reputation": "a hard but fair lord",
+        "truth": "he fears the fen and will burn what he does not understand"
+      },
+      "goals": [
+        {
+          "id": "g_witch",
+          "text": "Burn the fen-witch and be rid of the beast",
+          "steps": 3,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "id": "f_sedgewick",
+      "name": "the folk of Sedgewick",
+      "type": "village",
+      "base": "p_sedgewick",
+      "leader_name": "Odo the reeve",
+      "creed": "What we lose to the fen, the fen owes us",
+      "standing": {
+        "reputation": "sheep-folk and reed-cutters",
+        "truth": "they have long gone to Hild for healing and now blame her for their fear"
+      }
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_holmstead",
+      "b": "f_sedgewick",
+      "relation": "lord and his tenants"
+    }
+  ]
+}

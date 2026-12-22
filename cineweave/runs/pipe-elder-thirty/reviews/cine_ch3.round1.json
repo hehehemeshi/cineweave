@@ -1,0 +1,34 @@
+{
+ "task_id": "cine-ch3",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1 (scene costume and weather)",
+   "issue": "Two lines in the s3-1 scene block would make a generator show things that do not happen. The weather text says 'about midnight a waning half moon rises and shows white in the east window', which breaks the standing ruling of no moon in s3-1. Ermyn's costume says 'from late in the night a grey cloak round her shoulders (Odric wrapped it round her)', which reads as Odric wrapping her in s3-1. He does not; that cloak is the one he wrapped her in on the night of her taking (s1-2-sh10, shown on screen).",
+   "required_change": "Remove the moon from the s3-1 weather: the windows go from dusk grey to black, then to the first grey of dawn. Write Ermyn's cloak as 'Odric's grey cloak from the night she was taken, about her shoulders from nightfall'. Do not suggest that he puts it on her in this scene."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1-sh3 (transition_in)",
+   "issue": "The transition reads 'cut on Ragnald's exit; the room is quiet'. Ragnald does not exit here: he is still in the bower for sh4-sh6, where she pleads with him and he grants the night. Showing an exit here also blurs the later trick, where he seems to leave but does not.",
+   "required_change": "Give a reason that keeps him in the room, e.g. 'cut as Ragnald steps back from the bed; Ermyn goes to the window'."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh5, s3-2-sh9, s3-3-sh6, s3-3-sh7 (Ragnald)",
+   "issue": "Ragnald has wet eyes or a wet face in five shots: s3-2-sh5, sh9, sh11, s3-3-sh6 and sh7. For a hard, lean lord in a restrained, earnest tale, that reads as melodrama, and it dulls the one moment that should land: kneeling with his face in his hands as his son asks for bread (s3-2-sh11).",
+   "required_change": "Keep the tears only in s3-2-sh11. Play the others dry with one visible sign each: the jaw working and eyes down (s3-2-sh5, sh9); head bowed, then lifted plain (s3-3-sh6); a firm grip and a short nod at the clasp (s3-3-sh7)."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3 (Ermyn's costume)",
+   "issue": "'Brogues on the road, bare feet once she is at the well' changes her footwear in the middle of the scene, and no shot shows it. The VD keyframes already show her barefoot (sh3, sh10).",
+   "required_change": "Use one footwear for all of s3-3. Either barefoot throughout, as in the VD keyframes, or show her slipping off the brogues in sh3 and say so in that shot."
+  }
+ ],
+ "checks": {
+  "lint": "cinelint: cine: no problems",
+  "notes": "Strong chapter. The hidden-watcher thread is played with care (s3-1-sh6 shows only his move toward the corner; in s3-2-sh3 'he gives nothing of what he saw'). Odric shows no fear until the box is torn away, then rage in sh8 (handheld, per the ruling). The palm verdicts and the hour of the Cup are heard. Costume and wounds follow the state: the wound is in the right shoulder, the cord is still on in sh9-kf1 and cut in kf2, the arm hangs dead and is then in a sling, the sword passes in s3-3-sh7, and the Cup goes to the niche. Sound comes from the place, with music only at the very end. On the coordinator's open point, the grey cloak Odric wrapped her in: it is NOT a fault in s3-1-sh9 or s3-2-sh1. Odric wraps her in it on screen in s1-2-sh10, and she wears it at Greyhallow in s2-2. Only the s3-1 costume wording that implies a new wrapping needs fixing (request 1). Minor, no request: s3-1-sh4 has 'the draught of the stair torch' as a sound, which is harmless but could simply be the stair's draught. Ermyn's tears in s3-3-sh3 at Ashild's hands are earned and can stay."
+ }
+}

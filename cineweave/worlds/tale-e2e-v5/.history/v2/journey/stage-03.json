@@ -1,0 +1,478 @@
+{
+  "n": 3,
+  "place": "p_elderwell",
+  "trial": "Choose whom the Cup will heal, with Hulmar at the well",
+  "gained": "Gerwin's life, her own choice, her aunt again, and a plighted man",
+  "lost": "three days of her own body's ease; the old lie",
+  "realised": "the price of the Cup is the keeper's to give, never another's to take",
+  "stakes": "Gerwin dies of his festering wound, or Ermyn dies of Hulmar's sickness",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_elderwell",
+      "spot": "sp_house",
+      "days_before": 2,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_ashild",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_wynna",
+      "mood": {
+        "c_ermyn": {
+          "in": "worn out and angry",
+          "out": "resolved, after a night of fear"
+        },
+        "c_ashild": {
+          "in": "frantic with worry",
+          "out": "unburdened"
+        },
+        "c_gerwin": {
+          "in": "feverish",
+          "out": "fevered, half asleep"
+        }
+      },
+      "summary": "After two days' flight back through Ashenleigh, Ermyn brings the fevered Gerwin home. She tells Ashild what Hulmar said; Ashild confesses she knew and lied for fear, and Ermyn forgives her. Ermyn feels Gerwin's wound: it is festering and will become a death-hurt if it is left another day.",
+      "theme_note": "a truth kept back to protect someone still costs them",
+      "events": [
+        {
+          "id": "e1",
+          "text": "On the second evening after Greyhallow, Ermyn brings Gerwin home by the keepers' path, his arm over her shoulders and the hound at their heels, and Ashild, who has watched the wood since the morning she found them gone and the Cup's niche holding a common cup, runs out and helps him in to the box-bed by the hearth.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ashild",
+              "to": "c_gerwin",
+              "set": {
+                "type": "wounded guest",
+                "feeling": "pity, and wary thanks for bringing the child home"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ermyn tells her aunt that Hulmar said her mother died in his bower of his death-wound, and asks her plainly whether she knew.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_ashild",
+              "set": {
+                "feeling": "anger and hurt"
+              }
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ashild",
+              "secret": "s_intent",
+              "to": "knows",
+              "how": "told",
+              "from": "c_ermyn"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Ashild weeps and owns that she learned it from a Greyhallow serving-man the winter Wynna died, and told the pedlar tale so the child would hate the Cup and never go to any lord.",
+          "key": true,
+          "changes": [
+            {
+              "type": "belief",
+              "who": "c_ashild",
+              "to": "the truth was hers to have"
+            },
+            {
+              "type": "answer",
+              "question": "q_wynna"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_ermyn",
+              "secret": "s_ashild",
+              "to": "knows",
+              "how": "told",
+              "from": "c_ashild"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Ermyn puts her arms about her aunt and says she forgives her, and Ashild tells her that Wynna went to Greyhallow of her own will, but Hulmar's people kept his wound bound in linen and swore it was a lesser hurt, so she never laid her palm on it; and that Hulmar sent the Cup home by a pedlar with the lie.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_ashild",
+              "set": {
+                "feeling": "love, and forgiveness"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_ashild",
+              "to": "c_ermyn",
+              "set": {
+                "feeling": "love, and relief"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Ermyn lays her palm on the spear-wound in Gerwin's left side and feels that it festers: it is not a death-hurt yet, but it will be one before another sunset. She owns she did not heal him on the road because she has never once used the Cup and fears it as her aunt taught her, and because three days lamed in the wood with Hulmar's men behind would have doomed them both.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "add": "fever from the festering wound"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Ashild warns her that the Cup heals once in thirty days and that Hulmar's litter will come up the high road after them. Ermyn sits by the bed all night with the Cup in her lap, torn between the fear of dying as her mother did and the wound that worsens hour by hour, knowing every hour she waits makes the hurt she must take heavier; at first grey she makes up her mind.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "the bond between Ermyn and Ashild",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "evening",
+      "light": {
+        "sources": [
+          {
+            "what": "the hearth fire in the middle of the room",
+            "placed_at": "sp_house",
+            "lit": true
+          },
+          {
+            "what": "a rush-light by the box-bed",
+            "placed_at": "sp_house",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "none",
+        "note": "two days after s2-2; a warm low room, smoke under the turf roof, the door shut against the night"
+      },
+      "thread_resolves": true
+    },
+    {
+      "id": "s3-2",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 1,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_ashild",
+        "c_hulmar",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_cup",
+      "mood": {
+        "c_ermyn": {
+          "in": "afraid but resolved",
+          "out": "in pain, and at peace"
+        },
+        "c_gerwin": {
+          "in": "fevered",
+          "out": "whole, and humbled"
+        },
+        "c_hulmar": {
+          "in": "desperate",
+          "out": "dead"
+        },
+        "c_ashild": {
+          "in": "afraid",
+          "out": "proud of her"
+        }
+      },
+      "extras": [
+        {
+          "label": "men of Greyhallow with Hulmar's litter",
+          "count": 10,
+          "faction": "f_greyhallow",
+          "fate": "carry their dead lord home"
+        }
+      ],
+      "summary": "At dawn, as Ermyn brings Gerwin out to the Elder Well, Hulmar's litter comes up into the clearing. With the full Cup in her hand and Hulmar begging and offering a manor, she gives it to Gerwin before his eyes and takes the spear-wound into her own side. Hulmar snatches the empty Cup, which is only water in his hand, and his death-sickness takes him at the basin; Fell brings back the Cup and the men carry their lord away.",
+      "theme_note": "the price is paid freely, before the one who would take it, and he gets nothing",
+      "uses_skills": [
+        {
+          "who": "c_ermyn",
+          "skill": "k_cup",
+          "decisive": true
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_ermyn",
+          "item": "i_cup"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "At dawn Ermyn and Ashild help the fevered Gerwin out to the stone seat by the Elder Well, and as Ermyn takes up the Cup, Hulmar's litter comes up from the high road into the clearing with ten men of Greyhallow; they have come the two days of the high road behind them.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Hulmar, gasping in his litter, bids the keeper heal him and offers her a manor and a hundred marks; his men stand at the edge of the clearing, Gerwin gets to his feet with his sword drawn, and Fell growls at his side.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Ermyn speaks the well's name and the Cup fills; before Hulmar's eyes she gives it to Gerwin, saying her mother paid Hulmar once and she will pay for whom she chooses. Gerwin drinks from her hand, the wound closes in his side and opens in hers, and she sinks down against the basin, the empty Cup falling onto the stone seat.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "heal": "a spear-thrust in his left side"
+            },
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "heal": "fever from the festering wound"
+            },
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "add": "Gerwin's spear-wound in her left side, for three days"
+            },
+            {
+              "type": "cost_paid",
+              "who": "c_ermyn",
+              "skill": "k_cup",
+              "text": "bears Gerwin's spear-wound in her own side for three days"
+            },
+            {
+              "type": "belief",
+              "who": "c_ermyn",
+              "to": "the price of the Cup is mine to give, and I give it where I choose"
+            },
+            {
+              "type": "answer",
+              "question": "q_heal"
+            },
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Hulmar staggers from the litter toward the seat; Gerwin lifts his sword, but Ermyn bids him let the lord take it, for it is only water in his hand. Hulmar snatches the Cup, dips it in the well and drinks, and it is common cold water; the two days in the litter have spent him, and his death-sickness takes him there by the basin.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_hulmar",
+              "taken": true
+            },
+            {
+              "type": "payoff",
+              "plant": "pl_otherhand"
+            },
+            {
+              "type": "status",
+              "who": "c_hulmar",
+              "to": "dead"
+            },
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Fell takes the Cup out of the wet grass in his mouth and lays it in Ermyn's lap, and the men of Greyhallow take up their dead lord in the litter and go back down the high road; Gerwin cuts the black tower of Greyhallow from his surcoat and throws it after them.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_fell"
+            },
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_ermyn"
+            },
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_keeper",
+              "advance": -2
+            },
+            {
+              "type": "look",
+              "who": "c_gerwin",
+              "key": "dress",
+              "value": "pierced mail and a tower-less grey surcoat; the black tower cut from the breast, a short blue cloak, a sword in a red-leather scabbard"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "who holds the keeper's life",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "the grey of dawn, then the first sun over Ashenleigh",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "the morning after s3-1; cold dew, mist lying on the high road below the clearing, the sun coming up over Ashenleigh while they stand at the well"
+      }
+    },
+    {
+      "id": "s3-3",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 3,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_ashild",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_cup",
+      "mood": {
+        "c_ermyn": {
+          "in": "weak but hopeful",
+          "out": "joyful"
+        },
+        "c_gerwin": {
+          "in": "anxious for her",
+          "out": "glad"
+        },
+        "c_ashild": {
+          "in": "watchful",
+          "out": "content"
+        }
+      },
+      "summary": "Three days later at sunrise the borrowed wound leaves Ermyn at the well. Gerwin's oath to bring her home is fulfilled; he asks to stay as warden of the Elder Well and her plighted man, and she takes his hands while Ashild carries the Cup back to its niche.",
+      "theme_note": "a price freely paid runs its course and is done",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Three days after the healing, at sunrise, Ermyn walks out to the Elder Well on her own feet, the Cup in her hand, with Gerwin beside her in his pierced mail and the grey surcoat with the tower cut away, and Fell at their heels; as the sun clears the wood to the east the wound leaves her side and the pain with it.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "heal": "Gerwin's spear-wound in her left side, for three days"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ashild comes out from the house with her spindle and says that Wynna would have been glad of this morning, and that the knight may eat at her hearth as long as he likes.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ashild",
+              "to": "c_gerwin",
+              "set": {
+                "type": "the child's chosen man",
+                "feeling": "trust"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Gerwin says his oath to bring her home safe to the Elder Well is fulfilled, and that he has no lord now and wants none.",
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_gerwin",
+              "to": "c_ermyn",
+              "kind": "love_service",
+              "act": "release",
+              "text": "to guard her and bring her home safe to the Elder Well whatever befalls"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "He asks to stay as warden of the Elder Well and her plighted man, and Ermyn takes his hands by the basin.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ermyn",
+              "set": {
+                "type": "plighted man and warden of the well",
+                "feeling": "love"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_gerwin",
+              "set": {
+                "type": "plighted",
+                "feeling": "love"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Ashild takes the Elder Cup from Ermyn, carries it in, and sets it back in its niche above the hearth in place of the common cup.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": null
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Ermyn's own life and heart",
+        "in": "-",
+        "out": "+"
+      },
+      "thread_resolves": true,
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "the sun rising over Ashenleigh",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "three days after s3-2; a bright late-summer sunrise, mist burning off the high road, dew on the stone seat"
+      }
+    }
+  ]
+}

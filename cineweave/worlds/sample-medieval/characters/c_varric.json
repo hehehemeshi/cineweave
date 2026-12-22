@@ -1,0 +1,35 @@
+{
+  "id": "c_varric",
+  "name": "Varric Holt",
+  "age_at_start": 38,
+  "gender": "nam",
+  "pronoun": "gã",
+  "faction": "f_holt",
+  "house": "Holt",
+  "title": "hiệp sĩ",
+  "role": "hiệp sĩ đứng đầu Nhà Holt, giữ Hollin",
+  "want": "Giữ Hollin, và để Haverel trả giá vì đã bội ước",
+  "wound": "Đã mang thuốc độc cho một người không có thù với mình",
+  "voice": {
+    "register": "thô, cười to, chửi thề bằng tên các thánh",
+    "catchphrase": "Đất thuộc về kẻ giữ được nó",
+    "address": {"c_aldwen": "thằng nhóc Corrow", "c_haverel": "lão Dunmere"}
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_hollin",
+    "skills": {"k_riu": 2},
+    "knows": {"s_thuocdoc": "knows"},
+    "relations": {
+      "c_haverel": {"type": "kẻ đồng lõa cũ", "feeling": "khinh, muốn trả thù vì bị lừa"}
+    }
+  },
+  "look": {
+    "build": "to ngang, tay dài",
+    "face": "mũi gãy, râu đỏ",
+    "marks": "sẹo bỏng trên mu bàn tay trái",
+    "dress": "áo giáp da, áo khoác màu gỉ sắt",
+    "habit": "gõ cán rìu xuống đất khi nói"
+  },
+  "arc": {"start": "Đất thuộc về kẻ giữ được nó", "end": "Đất thuộc về kẻ giữ được nó"}
+}

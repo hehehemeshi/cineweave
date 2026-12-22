@@ -1,0 +1,500 @@
+{
+  "shots": [
+    {
+      "id": "s1-1-sh1",
+      "scene": "s1-1",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "sp_well"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "crane",
+      "duration_s": 7,
+      "action": "Slow crane drift down over the wet clearing: the elder tree, the mossy basin, the low turf-roofed house, the wood dark on the right and the empty high road on the left. Nothing yet stirs but a light breath of wind in the elder leaves; the mood is mild, unhurried, a calm before the child arrives. Wide lens, deep focus, everything sharp to the tree line. Sound: the spring talking to itself, thrushes after the shower, dripping leaves; no music.",
+      "dialogue": [],
+      "split_reason": "Opening establishing shot; fixes the geography for the scene: the wood is to screen right (east), the high road to screen left (west)."
+    },
+    {
+      "id": "s1-1-sh2",
+      "scene": "s1-1",
+      "beats": [
+        "b2",
+        "b3"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "sp_well"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 11,
+      "action": "Gerwin stands at the basin, calm and watchful, one hand resting on Fell's neck, eyes drifting toward the road; Fell sits at his knee, ears up. At the left edge a woman with a child in her arms appears at the foot of the clearing and labours up the slope, bent under the weight, the boy's head lolling; Gerwin straightens, the watchfulness turning to concern. Normal lens, deep focus holding the dale-wife small and sharp in the distance. Sound: the spring, the woman's ragged breath and wet grass under her feet, the boy's thin choking cough; no music.",
+      "dialogue": [],
+      "split_reason": "A new picture: the fixed man at the well, then the woman entering from the road far behind him; kept in one frame so the eye travels from calm to trouble.",
+      "continuity_from_prev": "Cut from the empty wide; same clearing and light, now closer on the basin. Gerwin screen right of the basin, looking screen left toward the road; the dale-wife enters from the left (west)."
+    },
+    {
+      "id": "s1-1-sh3",
+      "scene": "s1-1",
+      "beats": [
+        "b4",
+        "b5"
+      ],
+      "entities": [
+        "c_ermyn",
+        "i_cup",
+        "c_gerwin"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 9,
+      "action": "Ermyn walks out of the house door toward the camera, quick and tall, the Cup held in her left hand, bare feet dark with wet grass; her eyes are already on the child, concern and steadiness in one look, and she raises her free arm to beckon the woman in as she speaks. The dolly backs away ahead of her. Normal lens, shallow focus holding her face and the Cup, Gerwin soft behind her. Sound: wet footfalls, the spring, a nearby wren; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Give him here, goodwife, and say it plainly: since when has he burned so?"
+        }
+      ],
+      "split_reason": "Change of subject: the keeper enters; it needs its own shot so her face and the Cup are seen before she speaks.",
+      "continuity_from_prev": "Cut on the sound of the woman's panting to the house door; Ermyn walks toward camera, screen left to right, then reaches the others who stand screen right of her (Gerwin at right background), so she keeps facing the road side."
+    },
+    {
+      "id": "s1-1-sh4",
+      "scene": "s1-1",
+      "beats": [
+        "b6",
+        "b7"
+      ],
+      "entities": [
+        "c_ermyn",
+        "i_cup"
+      ],
+      "size": "close",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "Ermyn crouches and lays her right palm, the scar toward the lens, flat on the boy's breast; her eyes go distant and her lips part, still as one listening, and when she has felt it her face settles and she looks up to the mother. The Cup stays in her left hand at the edge of frame. Macro-leaning long lens, very shallow focus on palm and small blue-lipped face. Sound: the boy's rasping breath, the rattle in his chest, the spring far behind; all else hushed, no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "It is no death-hurt yet, but by morning it will be one. My palm must lie on the hurt itself to tell it; the eye can never tell."
+        }
+      ],
+      "split_reason": "A change of picture from walking to touch: an insert of the palm on the breast is the key diagnostic action and needs its own frame.",
+      "continuity_from_prev": "Cut in close on the child from above; the mother's arms hold him from screen left, Ermyn kneels screen right, so the road is still behind the mother."
+    },
+    {
+      "id": "s1-1-sh5",
+      "scene": "s1-1",
+      "beats": [
+        "b8",
+        "b9"
+      ],
+      "entities": [
+        "c_ermyn",
+        "i_cup",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "medium_close",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 20,
+      "action": "Ermyn sits on the flat stone seat with the child across her knees, takes the Cup in her right hand and breathes the name of the well; the Cup fills without being dipped and she lifts it to the boy's lips, her face calm, then, as he drinks, the fever shoots into her: she shudders, coughs, sweat springs at her brow, her hand clenches on the seat while the boy sits up, rosy and asking for bread. Her eyes move from the boy to the water to the floor, calm turning to pain. Normal lens, shallow focus at the Cup, then racking to her face. Sound: the bright small trickle of water into wood, a long breath, then her cough and the boy's clear voice; no music.",
+      "dialogue": [],
+      "split_reason": "The cause and cost of the healing are one change of picture (calm, then fever); the second keyframe marks the turn, so the shot has two frames.",
+      "continuity_from_prev": "Continues from the palm insert: she is now seated at the stone seat beside the basin, facing screen left toward the mother; Gerwin remains screen right behind her, still watching."
+    },
+    {
+      "id": "s1-1-sh6",
+      "scene": "s1-1",
+      "beats": [
+        "b10",
+        "b11"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 16,
+      "action": "Over the dale-wife's shoulder: she weeps and holds out a cheese and a fleece; Gerwin steps in and takes them, eyes on Ermyn's shaking hands; Ermyn, weak and white on the seat, shakes her head gently and speaks the price, evenly, eyes level on the mother, steadying herself with a breath between clauses. Normal lens, medium depth holding both faces. Sound: the woman's sobs, the wind in the elder, Ermyn's laboured breathing; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Here is the price, goodwife. The fever lies on me three days, as it lay on him; a death-hurt taken would kill me. And the Cup heals once in thirty days, and no more."
+        }
+      ],
+      "split_reason": "Change of angle and speaker: the exchange of gifts and the price statement need the mother's view, to give Ermyn's refusal weight.",
+      "continuity_from_prev": "Cut from the Cup shot to the other side of the pair: camera now behind the dale-wife (screen left), Ermyn seated centre right, Gerwin standing at screen right; the road stays on the left."
+    },
+    {
+      "id": "s1-1-sh7",
+      "scene": "s1-1",
+      "beats": [
+        "b12",
+        "b13"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 13,
+      "action": "Two-shot: Gerwin with the gifts in his arms asks his question gently, eyes on her, and Ermyn lifts her head slowly and answers it with a flat look that admits the truth, then a sip of breath. Fell lies down across Ermyn's feet as she speaks. Normal lens, medium depth. Sound: the spring, her hoarse low voice; a gust in the elder; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "And hadst thou waited till morning, Ermyn?"
+        },
+        {
+          "speaker": "c_ermyn",
+          "text": "Then I had taken a death-hurt, for I take the hurt as it stands when the Cup is drunk, and it would have killed me."
+        }
+      ],
+      "split_reason": "Dialogue pair: the two voices share a frame to show his fear and her answer in one picture.",
+      "continuity_from_prev": "Cut to a two-shot from the front, same positions as before: Ermyn seated screen left, Gerwin standing at screen right, both facing the camera and the road side."
+    },
+    {
+      "id": "s1-1-sh8",
+      "scene": "s1-1",
+      "beats": [
+        "b14",
+        "b15"
+      ],
+      "entities": [
+        "c_gerwin",
+        "sp_house"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 14,
+      "action": "At the house door Gerwin draws his knife and cuts thirty notches, one under another, in the oak door-post, each cut a hard downward pull, wood chips falling; then he turns and speaks his oath with his face set and his voice level, a look of resolve. A slow push-in on the blade and the cuts, camera otherwise steady. Normal lens, shallow focus on the blade and the fresh pale cuts. Sound: the dry bite of the knife in oak, small chips pattering; his steady voice; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "On my faith, I will pare one away each morning, and when the last is gone, the Cup may heal again in the hour it was spent."
+        }
+      ],
+      "split_reason": "Change of place within the scene: the notching happens at the door-post, not at the well, so it needs its own picture.",
+      "continuity_from_prev": "Cut to the house door-post, twenty paces from the well: Gerwin stands at screen left of the post, facing screen right, with the road and the sunset out of frame to the left."
+    },
+    {
+      "id": "s1-1-sh9",
+      "scene": "s1-1",
+      "beats": [
+        "b16",
+        "b17"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "sp_well"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 17,
+      "action": "At the foot of the clearing the dale-wife goes down with her child on her hip, then turns and calls up the warning, small and sharp against the red west, and her off-screen line rings up the slope: 'Men with a black tower on their coats were seen on the high road this morning, riding toward Holmford and asking at every door what day the keeper last used the Cup.' Gerwin, hand on Fell's neck, watches her out of sight; Ermyn, shivering on the stone seat, looks the other way, east to the black wood. Her gaze lingers; the warning settles in her face as unease. Wide lens, deep focus from the seat to the road. Sound: the dale-wife's far, carrying voice speaking that line, the wind rising in the elder, a bird calling once; no music.",
+      "dialogue": [],
+      "split_reason": "A change of picture: the dale-wife's warning (road, red west) and the reaction (Ermyn turns east) are one beat each, shown with two keyframes.",
+      "continuity_from_prev": "Cut to a wide from the well looking along the road axis (road at screen left, wood at screen right); the setting sun is on the left (west), Gerwin screen left of the basin looking left, Ermyn on the seat at screen right turning right to the wood."
+    },
+    {
+      "id": "s1-1-sh10",
+      "scene": "s1-1",
+      "beats": [
+        "b18",
+        "b19"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ermyn",
+        "i_cup",
+        "sp_house"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 25,
+      "action": "Gerwin lifts the shaking Ermyn in his arms and carries her across the dark threshold; the dolly follows him in. Inside, by the red hearth, he lays her on the box-bed, tucks the blanket round her, and sets the spent Cup in the niche above the hearth, his hand lingering on it; Ashild's spinning stool stands empty beside. Ermyn, burning, gets up on one elbow, eyes bright with fever and anger, and speaks to him, her voice low and shaking. Her thumb rubs the scar on her palm. Normal lens, shallow focus on her face, the hearth soft behind. Sound: his boots on beaten earth, the hearth crackling, her harsh breath, the quiet; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Those riders are Greyhallow's, Gerwin. My mother Wynna died there of Hulmar's lie. Greyhallow has had one keeper's life; it shall never have a gift of mine."
+        }
+      ],
+      "split_reason": "Change of place and light: from the sunset clearing to the hearth-lit room; the shot follows Gerwin through the door, then holds on the bedside speech.",
+      "continuity_from_prev": "Cut on the door: from the sunset exterior to the hearth-lit interior as he carries her over the threshold; the door is screen left, the box-bed on the right, Gerwin facing right."
+    },
+    {
+      "id": "s1-2-sh1",
+      "scene": "s1-2",
+      "beats": [
+        "b1"
+      ],
+      "entities": [
+        "sp_house"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "static",
+      "duration_s": 8,
+      "action": "Frozen, hushed exterior: the low house small and dark in the clearing, a thin thread of smoke rising straight up and a dim red glow at the door chinks; frost white on the grass, the half moon low over the black wood on the right. The air is still and bitterly clear, the cold felt in the utter stillness. Wide lens, deep focus. Sound: the spring talking in the dark, one distant owl, a faint crackle of frost; no music.",
+      "dialogue": [],
+      "split_reason": "Opening establishing shot; the wood and half moon sit to screen right (east), the high road to screen left (west), as in the afternoon scene."
+    },
+    {
+      "id": "s1-2-sh2",
+      "scene": "s1-2",
+      "beats": [
+        "b2"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell",
+        "sp_house"
+      ],
+      "size": "wide",
+      "angle": "eye",
+      "movement": "dolly",
+      "duration_s": 12,
+      "action": "Inside the house a slow dolly across the room: Ermyn lies shaking in the box-bed, drenched and flushed, her thumb working the scar on her palm; Gerwin sits at the hearth in the red glow with the sword across his knees, his face tired and watchful, eyes on the fire; Fell lies across the threshold, ears twitching at each sound. Wide lens, deep focus to the door. Sound: the low fire, her fevered breath, the pop of a log; no music.",
+      "dialogue": [],
+      "split_reason": "Change of place: from the outside to the inside room, one picture of the three who share the night before it is broken.",
+      "continuity_from_prev": "Cut from the frozen exterior into the house: the door is at screen right, the hearth in the middle, the box-bed on the left; Gerwin sits facing screen right, toward the door."
+    },
+    {
+      "id": "s1-2-sh3",
+      "scene": "s1-2",
+      "beats": [
+        "b3",
+        "b4"
+      ],
+      "entities": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 14,
+      "action": "A woman's voice cries outside, muffled by the barred door; Fell's head snaps up; Gerwin turns toward the door, wary. Ermyn stirs in the bed and tries to rise, her face softening with pity over the fever; she speaks to Gerwin, hand held out to him, the voice weak and urgent. Normal lens, medium depth. Sound: the woman's cry through the wood, Fell's low growl, the fire and her hoarse breath; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ermyn",
+          "text": "Open to her, Gerwin. I cannot heal, but I can tell her which simples to give."
+        }
+      ],
+      "split_reason": "Change of speaker and action: the cry outside and Ermyn's answer share one frame so we see the room hear it.",
+      "continuity_from_prev": "Cut inside, same room, closer on the bed; Ermyn at screen left, Gerwin at screen right looking toward the door at screen right."
+    },
+    {
+      "id": "s1-2-sh4",
+      "scene": "s1-2",
+      "beats": [
+        "b5",
+        "b6"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "c_ragnald",
+        "c_odric",
+        "i_hornbox"
+      ],
+      "size": "wide",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 12,
+      "action": "Over Gerwin's right shoulder as he lifts the bar and hauls the door open, the sword in his right hand: smoky yellow torchlight floods in and eight men-at-arms with the black tower on their coats stand in a half-ring with torches, a woman of their household among them, and in the middle Lord Ragnald, tall and lean, with Odric on a mule beside him. The room's red goes yellow. Gerwin's shoulders go rigid, and Ragnald's face is cold and still. Normal lens, deep focus. Sound: the scrape of the bar, a gust of cold air, torches spitting, a mule's breath; no music.",
+      "dialogue": [],
+      "split_reason": "Change of place and the key reveal: the door opening and the sight of the Greyhallow party cannot share a frame with the room.",
+      "continuity_from_prev": "Hard cut from the bed to the door, camera over Gerwin's right shoulder looking out, so he sits screen left; Greyhallow's men are screen right of him, outside (we keep Gerwin screen left, enemies screen right on every later shot)."
+    },
+    {
+      "id": "s1-2-sh5",
+      "scene": "s1-2",
+      "beats": [
+        "b7",
+        "b8"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_ragnald"
+      ],
+      "size": "medium",
+      "angle": "eye",
+      "movement": "static",
+      "duration_s": 21,
+      "action": "Two-shot at the threshold: Gerwin speaks low and level, contempt in his eyes, to Ragnald, who answers coolly with the torchlight in his beard, then lifts his chin as if to command. Their eyelines meet and hold. Normal lens, medium depth. Sound: the torches hissing, the cold air, breath smoking; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "Ragnald. You come at midnight to a keeper's door with a lying woman and eight swords. What do you want here?"
+        },
+        {
+          "speaker": "c_ragnald",
+          "text": "My son Wulfric wastes to death, foundling. Thy keeper let my uncle die at her feet for spite; now she shall heal my son. What is owed shall be paid."
+        }
+      ],
+      "split_reason": "Dialogue pair: two enemies framed across the threshold to make the confrontation one picture.",
+      "continuity_from_prev": "Cut to a two-shot across the doorstep: Gerwin at screen left facing screen right, Ragnald at screen right facing screen left, the threshold between them."
+    },
+    {
+      "id": "s1-2-sh6",
+      "scene": "s1-2",
+      "beats": [
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_odric",
+        "c_ragnald"
+      ],
+      "size": "medium",
+      "angle": "over_shoulder",
+      "movement": "static",
+      "duration_s": 33,
+      "action": "Gerwin states that the Cup is spent, lightly and urgently; Odric, mule shifting beneath him, interposes mildly with a soft smile; Gerwin's gaze turns to him with stern force and he declares the keepers are under no lord, voice rising with hard conviction. Ragnald's face stays stone. Normal lens, medium depth. Sound: torches, the mule's hoof on frost, a distant owl; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_gerwin",
+          "text": "The Cup was spent this very day on a dale child. It will not heal again for thirty days."
+        },
+        {
+          "speaker": "c_odric",
+          "text": "By your leave, my lord, the dale-folk told us as much at the ford this evening. The keeper may wait out the thirty days at the little lord's bedside as well as here, and no harm meant."
+        },
+        {
+          "speaker": "c_gerwin",
+          "text": "The keepers are under no lord. Slay a keeper of the holy well, Ragnald, and the Church and every neighbour will put you out."
+        }
+      ],
+      "split_reason": "Three speeches in one exchange: Gerwin, Odric, Gerwin; one frame holds the pressure of the Greyhallow party against him.",
+      "continuity_from_prev": "Cut over the shoulder of Ragnald (screen right) looking back at Gerwin (screen left); Odric's mule is just right of centre; enemies stay screen right."
+    },
+    {
+      "id": "s1-2-sh7",
+      "scene": "s1-2",
+      "beats": [
+        "b12",
+        "b13"
+      ],
+      "entities": [
+        "c_ragnald",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "medium_wide",
+      "angle": "eye",
+      "movement": "handheld",
+      "duration_s": 10,
+      "action": "Ragnald flicks a hand: 'Take the keeper and the Cup.' The first man-at-arms rushes the door, and Gerwin plants himself in the narrow doorway and cuts him deep in the arm, the man reeling back, blood black in the torchlight; Fell hurls himself at the next man's throat and is clubbed down on the threshold, yelping. Gerwin's face contorts with fury and fear for the hound. Handheld, quick and rough. Normal lens, deep focus. Sound: a shout, steel hissing, a blade biting arm, Fell's snarl cut to a yelp, a grunt; no music.",
+      "dialogue": [
+        {
+          "speaker": "c_ragnald",
+          "text": "Take the keeper and the Cup."
+        }
+      ],
+      "split_reason": "The action turns to violence; a dedicated handheld shot for the fight at the door.",
+      "continuity_from_prev": "Cut on Ragnald's order to the doorway; Gerwin holds the threshold at screen left, the attackers press in from screen right."
+    },
+    {
+      "id": "s1-2-sh8",
+      "scene": "s1-2",
+      "beats": [
+        "b14"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell"
+      ],
+      "size": "medium_close",
+      "angle": "low",
+      "movement": "handheld",
+      "duration_s": 6,
+      "action": "From behind and below, a man rounds the corner from the byre with a cudgel and strikes Gerwin on the back of the head; Gerwin's eyes widen, then roll back, the sword hand slackening; he pitches forward onto the threshold beside Fell. Handheld, with a violent jolt on the blow. Normal lens, shallow focus on the falling face. Sound: the crack of wood on bone, a hollow gasp, the thud of mail on frozen earth; no music.",
+      "dialogue": [],
+      "split_reason": "A shock cut: the surprise blow comes from behind, off the previous shot's axis, so it gets its own frame.",
+      "continuity_from_prev": "Cut to the blow from behind the knight; Gerwin faces screen right with his back to the camera, the attacker enters screen left, from the byre side behind him."
+    },
+    {
+      "id": "s1-2-sh9",
+      "scene": "s1-2",
+      "beats": [
+        "b15"
+      ],
+      "entities": [
+        "c_ragnald",
+        "i_cup",
+        "i_sword"
+      ],
+      "size": "medium",
+      "angle": "pov",
+      "movement": "static",
+      "duration_s": 9,
+      "action": "From Gerwin's point of view on the frosted threshold, looking into the house, the picture swims: Ragnald steps over him and lifts the Elder Cup from its niche, turning it in the torchlight with cold satisfaction; at the edge of frame a gloved man-at-arms wrenches the bare blade from Gerwin's right hand. Normal lens, shallow focus drifting, blurred edges. Sound: a ringing in the ear, muffled voices, the scrape of the blade on stone, the hound's soft whine; no music.",
+      "dialogue": [],
+      "split_reason": "Point of view into the house: the taking of the Cup and the sword, shown from the floor.",
+      "continuity_from_prev": "Cut to Gerwin's eye level on the ground, looking into the house; the hearth is ahead, Ragnald crosses from screen right to screen left."
+    },
+    {
+      "id": "s1-2-sh10",
+      "scene": "s1-2",
+      "beats": [
+        "b16"
+      ],
+      "entities": [
+        "c_odric",
+        "c_ermyn"
+      ],
+      "size": "medium",
+      "angle": "pov",
+      "movement": "pan",
+      "duration_s": 11,
+      "action": "Gerwin's head turns on the frost and the view swings from the house toward the door and the clearing: old Odric wraps the fevered Ermyn kindly in his own grey cloak and has her lifted before a rider; her white face turns back toward the door, terrified, and the picture darkens. Normal lens, shallow focus drifting. Sound: muffled voices, a mule's hoof on frost, a ringing that thickens to silence; no music.",
+      "dialogue": [],
+      "split_reason": "A second angle for the same point of view: toward the door and the clearing, since Ermyn is carried outside and lies behind the first eyeline.",
+      "continuity_from_prev": "Continues Gerwin's point of view: the camera turns from the hearth to the open door, looking out over the frosted threshold; Greyhallow stays screen right, torches at the edge of frame."
+    },
+    {
+      "id": "s1-2-sh11",
+      "scene": "s1-2",
+      "beats": [
+        "b17"
+      ],
+      "entities": [
+        "c_gerwin",
+        "c_fell",
+        "sp_house"
+      ],
+      "size": "extreme_wide",
+      "angle": "high",
+      "movement": "crane",
+      "duration_s": 12,
+      "action": "The torches go away in a small string of orange down the clearing to the high road, dwindling; the crane rises slowly. At the house door Gerwin lies motionless on the threshold beside Fell, who stirs once and whimpers; frost glitters on the grass in the moonlight. Wide lens, deep focus. Sound: hooves fading, the spring still talking, Fell's thin whine, silence; no music.",
+      "dialogue": [],
+      "split_reason": "Closing wide: after the violence, the torches leave and the silence returns; it is a different picture from the personal shot before.",
+      "continuity_from_prev": "Cut to a crane up from the doorway, wider than the opening shot; the torches move away to screen left (the west road), the wood and half moon stay on the right."
+    }
+  ]
+}

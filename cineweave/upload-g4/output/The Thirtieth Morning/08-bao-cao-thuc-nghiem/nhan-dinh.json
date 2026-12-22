@@ -1,0 +1,95 @@
+{
+ "title": "Báo cáo thực nghiệm: pipeline CineWeave trên truyện mới \"The Thirtieth Morning\"",
+ "date": "2026-12-17",
+ "analyst": [
+  "Ghi chú của người điều phối (Claude), không phải người chấm độc lập.",
+  "Điểm 6/6 che đi một điều: cả hai người đọc đều ghi nhận cao trào hiệu quả, và lỗi nặng chủ yếu là logic chứ không phải giọng văn (giọng văn 3/5, bằng các run trước).",
+  "Lỗi Hulmar–Wynna có trong memory từ đầu: canon đúng, nhưng có hai sự kiện cùng tên ('Hulmar chết ở giếng' năm ngoái và 'vết thương do lợn rừng' 19 năm trước). Lời thoại Qwen viết từ thẻ đã nhập hai sự kiện này làm một.",
+  "Đồng hồ đếm ngược: lời thề 'treo cổ lúc bình minh' nằm trong memory, còn bản sửa kịch bản lại dời giờ chữa trị sang buổi chiều. Bản sửa sinh ra mâu thuẫn mới mà vòng duyệt CD sau không bắt được.",
+  "CD storyboard bắt được nhiều lỗi thật (28) mà cả apply lẫn sbcheck đều không thấy, như shot làm lộ cú lật Ragnald và ngón cái xoa sẹo trên chính bàn tay đó. Kiểm bằng code mới phủ được phần hình thức."
+ ],
+ "summary": "Thực nghiệm chạy toàn bộ pipeline CineWeave trên một truyện mới, viết tiếp thế giới The Elder Cup. Mục tiêu là kịch bản có nhiều cao trào hơn. Các bước: Story Architect dựng thế giới và kịch bản; Creative Director duyệt; một người đọc kịch bản lạnh soát logic; Qwen3-14B + LoRA v5-unit viết 400 bản nháp; Claude chọn và ghép; hai người đọc lạnh chấm; Visual Designer và CD làm storyboard và lớp điện ảnh. Phần Eval theo khuôn của skill chính thức skill-creator: kiểm từng tiêu chí đạt hay không đạt (grader), so sánh mù A/B (comparator) và một lượt phân tích (analyst).",
+ "takes": [
+  {
+   "kind": "good",
+   "fig": "8 vs 6",
+   "text": "So sánh mù A/B: người chấm không biết truyện nào mới, chọn truyện mới (8/10) hơn The Elder Cup (6/10). Cao trào 5/5 so với 3/5; đường căng thẳng có 3–4 đỉnh (9, 9, 10) thay vì 1 đỉnh."
+  },
+  {
+   "kind": "good",
+   "fig": "0/50",
+   "text": "Writer v5-unit: không thẻ nào phải viết lại (lượt 2 trên GPU bị bỏ qua). 87% bản nháp tự kết thúc."
+  },
+  {
+   "kind": "bad",
+   "fig": "6 / 6",
+   "text": "Hai người đọc lạnh đều cho 6/10, dưới mục tiêu 6.5. Lỗi nặng chung: câu chuyện quá khứ Hulmar–Wynna rối, lời thoại kể ba phiên bản khác nhau."
+  },
+  {
+   "kind": "info",
+   "fig": "4 + 2",
+   "text": "Người đọc kịch bản lạnh bắt được 4 lỗi nặng ở vòng 1 và 2 lỗi ở vòng 2, đều là lỗi CD bỏ sót. Nhưng nó không bắt được rối ở câu chuyện quá khứ, lỗi mà người đọc văn xuôi thấy ngay."
+  },
+  {
+   "kind": "info",
+   "fig": "28 → 0",
+   "text": "CD trả 28 yêu cầu sửa storyboard ở vòng 1, gồm lỗi ánh sáng, đạo cụ, hướng màn hình và một shot làm lộ cú lật. Sau 1 vòng sửa còn 0."
+  },
+  {
+   "kind": "good",
+   "fig": "≥94%",
+   "text": "Cinecheck: cả 10 mảng của cinematic checklist đều từ 94% trở lên (82 shot, khoảng 20 phút, 961 chữ lời dẫn). Không mảng nào dưới 70%."
+  }
+ ],
+ "question": "Một kịch bản có thiết kế cao trào rõ ràng (mỗi chương kết bằng một cú lật, có đồng hồ đếm ngược, có manh mối công bằng), cộng thêm bước người đọc kịch bản lạnh, có làm truyện cuốn hút hơn không? Và chất lượng văn có giữ được ở mức người đọc chấm từ 6.5 không?",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "text": "Truyện mới được người chấm mù đánh giá cuốn hút hơn The Elder Cup (nhiều cao trào và cú lật hơn)."
+  },
+  {
+   "id": "H2",
+   "text": "Bước người đọc kịch bản lạnh (script_read) bắt được lỗi logic mà CD bỏ sót, trước khi tốn GPU."
+  },
+  {
+   "id": "H3",
+   "text": "Writer v5-unit với một picker cho cả truyện cần ít lượt viết lại và ít token hơn tale-e2e."
+  },
+  {
+   "id": "H4",
+   "text": "Điểm người đọc lạnh đạt từ 6.5/10."
+  }
+ ],
+ "findings": [
+  "H1 được ủng hộ (một người chấm mù): 8 so với 6. Truyện mới thắng 6/7 tiêu chí (mở đầu 4–2, cao trào 5–3, số cao trào 4–2) nhưng thua về mạch lạc (3–4). Đây là đánh giá của một agent, chưa lặp lại.",
+  "H2 được ủng hộ một phần: script_read bắt được 6 lỗi nặng CD bỏ sót. Nhưng lỗi lớn nhất mà người đọc văn xuôi thấy (câu chuyện quá khứ Hulmar–Wynna) nằm sẵn trong memory mà không bị bắt. Lỗi lộ ra khi lời thoại do Qwen viết diễn giải nó theo nhiều cách.",
+  "H3 được ủng hộ: 0/50 thẻ phải viết lại; picker tốn 167k (tale-e2e: 563k với 7 agent).",
+  "H4 không đạt: 6 và 6. Hai người đọc nêu cùng 3 loại lỗi: câu chuyện quá khứ mâu thuẫn, động cơ Ragnald đứng nhìn con uống thuốc độc, và hạn chót lúc bình minh mâu thuẫn với giờ Chén đầy lại buổi chiều.",
+  "Thiết kế cao trào và mạch lạc kéo về hai phía: truyện mới thắng về độ cuốn hút nhưng thua về mạch lạc (3 so với 4). Càng nhiều cú lật thì càng nhiều chỗ dễ vỡ logic."
+ ],
+ "recommendations": [
+  "Thêm vào brief của script_reader một bước bắt buộc: kể lại câu chuyện quá khứ thành 3 câu theo thứ tự thời gian, rồi kiểm từng câu thoại nhắc đến nó.",
+  "Thêm vào checker một luật hạn chót: mọi deadline trong lời thề phải khớp với giờ của hành động giải quyết.",
+  "Khi cần sửa logic sau khi người đọc đã chấm, sửa ở memory (SA → CD) rồi cho viết lại các unit liên quan, không vá văn bằng tay.",
+  "Chạy lại so sánh mù với 2–3 người chấm và đảo thứ tự A/B để biết kết quả 8 vs 6 có ổn định không."
+ ],
+ "limits": [
+  "Mỗi điểm số đến từ 1–2 agent Claude. Không có người thật chấm, và không có khoảng tin cậy.",
+  "Người chấm so sánh mù có thể đoán ra truyện nào là phần tiếp theo từ nội dung, nên 'mù' chỉ là không biết pipeline hay phiên bản.",
+  "Truyện cũ và truyện mới khác nhau cả về cốt truyện lẫn quy trình (script_read, v5-unit), nên không tách được phần đóng góp của từng yếu tố.",
+  "Token của agent được tiếp tục (resume) ghi theo phần tăng thêm; phần ngữ cảnh đọc lại từ cache không được tính.",
+  "Ngân sách được nâng 3 lần (1.5M → 2.0M → 2.4M → 2.6M) vì ước tính ban đầu bỏ sót bước Visual Designer gốc."
+ ],
+ "previous_runs": [
+  {
+   "name": "tale-e2e (v4)",
+   "score": 6.0,
+   "note": "readers 6 / 6"
+  },
+  {
+   "name": "tale-e2e-v5",
+   "score": 5.5,
+   "note": "readers 6 / 5"
+  }
+ ]
+}

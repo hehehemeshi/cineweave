@@ -1,0 +1,57 @@
+{
+  "n": 3,
+  "place": "p_rungai",
+  "trial": "Sống qua một đêm với vết thương chết người",
+  "gained": "mạng sống; món nợ với một phù thủy",
+  "lost": "một năm tuổi thọ của Merrow Lisk (chàng không biết)",
+  "realised": "Mạng mình bây giờ thuộc về người mà Giáo hội gọi là tà",
+  "stakes": "Chết trong rừng trước khi kịp hỏi chúa công",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_rungai",
+      "spot": "sp_choi",
+      "days_before": 1,
+      "present": ["c_aldwen", "c_merrow"],
+      "pov": "c_aldwen",
+      "thread": "th_suthat",
+      "mood": {
+        "c_aldwen": {"in": "mê man, lạnh, sợ chết chưa kịp hỏi", "out": "sống, nặng nợ"},
+        "c_merrow": {"in": "bực vì bị làm phiền", "out": "kiệt sức, không nói ra"}
+      },
+      "summary": "Dân Hollin khiêng Aldwen vào rừng. Merrow Lisk giữ tay trên ngực chàng suốt đêm bằng Phép Giữ Hơi; đến gà gáy chàng còn thở.",
+      "theme_note": "Lời thề với chúa công không giữ được mạng chàng; một người ngoài Giáo hội giữ được",
+      "uses_skills": [
+        {"who": "c_merrow", "skill": "k_giuhoi", "decisive": true}
+      ],
+      "acts_on_secrets": [
+        {"who": "c_aldwen", "secret": "s_thuocdoc"}
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Merrow đặt tay lên vết thương từ lúc mặt trời lặn. Suốt đêm bà không rời tay; đến gần sáng một lọn tóc bà bạc trắng.",
+          "changes": [
+            {"type": "cost_paid", "who": "c_merrow", "skill": "k_giuhoi", "text": "mất một năm tuổi thọ; thêm một lọn tóc bạc"},
+            {"type": "look", "who": "c_merrow", "key": "marks", "value": "một lọn tóc bạc trắng mới bên thái dương"},
+            {"type": "reveal", "secret": "s_giaphep", "to": "knows"},
+            {"type": "injury", "who": "c_aldwen", "heal": "vết rìu sâu dưới sườn trái, máu không cầm"},
+            {"type": "injury", "who": "c_aldwen", "add": "vết rìu đang lành, chưa cưỡi ngựa được"}
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Tỉnh dậy, Aldwen hỏi bà muốn gì để trả ơn. Bà chỉ bảo chàng đừng nói với thầy tu nào là đã đến đây. Chàng nói chàng phải về Dunmere hỏi chúa công một điều.",
+          "changes": [
+            {"type": "relation", "from": "c_aldwen", "to": "c_merrow", "add_debt": "giữ mạng chàng qua một đêm", "set": {"type": "người mang ơn", "feeling": "biết ơn, ngờ vực"}},
+            {"type": "relation", "from": "c_aldwen", "to": "c_merrow", "set": {"obstacle": "Giáo hội coi bà là phù thủy; chàng đã thề bảo vệ Giáo hội"}},
+            {"type": "belief", "who": "c_aldwen", "to": "Lời thề với chúa công vẫn thiêng, nhưng chàng phải biết sự thật trước"},
+            {"type": "time", "days": 1}
+          ]
+        }
+      ],
+      "value": {"name": "mạng sống của Aldwen", "in": "-", "out": "+"}
+    }
+  ]
+}

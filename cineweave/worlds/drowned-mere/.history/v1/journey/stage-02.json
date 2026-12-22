@@ -1,0 +1,211 @@
+{
+  "n": 2,
+  "place": "p_mere",
+  "trial": "Follow the beast's trail to its lair",
+  "gained": "the truth of the beast",
+  "lost": "his belief that his strength is clean",
+  "realised": "the beast is made of his own memories",
+  "stakes": "they are caught on the open mere-shore and the beast kills them both",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_mere",
+      "spot": "sp_shore",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_beast",
+      "mood": {
+        "c_hild": {
+          "in": "watchful",
+          "out": "pitying"
+        },
+        "c_corvin": {
+          "in": "stubborn",
+          "out": "stricken"
+        }
+      },
+      "summary": "The same morning Hild leads Corvin by the beast's trail to the shore of the Drowned Mere, where they find its lair full of gnawed bones, and among them a carved wooden horse that Corvin knows as his own and cannot remember. Hild reads the water there, but keeps what she saw until evening.",
+      "theme_note": "the price is found lying on the shore",
+      "uses_skills": [
+        {
+          "who": "c_hild",
+          "skill": "k_fen"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "At sunrise Corvin buckles the black armour on again, its joints cold and wet, over his bound and aching left shoulder; he carries no torch and no pitch-pot, for the pot went into the mere at dawn. The clear sunrise soon clouds over to a low white sky, and Hild, in her sealskin cloak with her black hair in two plaits, leads him on foot along the beast's trail of crushed reeds and black water to the shore of the Drowned Mere, where the roof of a drowned church shows above the still water. She does not know his name yet and calls him only 'knight'.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "On the grey sand they find the beast's lair, a ring of gnawed bones, and among them a child's carved wooden horse with one ear broken.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_horse",
+              "to": "c_corvin"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Corvin takes up the wooden horse and his hands shake, for he knows it as his own, a toy of his childhood, and cannot remember who carved it, and the memory never comes back to him; he puts it inside his jerkin.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Hild cuts her finger over a still pool at the water's edge and reads the water; she goes white and is silent, and tells him only that she will say what she saw by the fire that evening, not here by the mere. What she saw is not told in this scene.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_hild",
+              "skill": "k_fen",
+              "text": "a drop of her blood on the water"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_hild",
+              "secret": "s_beast",
+              "to": "knows",
+              "how": "saw"
+            }
+          ],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "Corvin's peace",
+        "in": "+",
+        "out": "-"
+      }
+    },
+    {
+      "id": "s2-2",
+      "place": "p_hut",
+      "spot": "sp_hutdoor",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_witch",
+      "mood": {
+        "c_corvin": {
+          "in": "stricken",
+          "out": "resolved"
+        },
+        "c_hild": {
+          "in": "pitying",
+          "out": "tender"
+        }
+      },
+      "summary": "That evening in the hut Corvin tells Hild how he got the armour; she tells him the beast is made of his memories and every victory feeds it; he swears not to fight in the armour again. Then they see torches on the log-path.",
+      "theme_note": "strength confessed becomes a burden shared",
+      "events": [
+        {
+          "id": "e1",
+          "text": "That evening inside the hut, by the peat fire and the fish-oil lamp in its horn, with the black armour unbuckled and lying silent by the wall, the wooden horse inside his jerkin and his left shoulder bound, Corvin tells Hild how, seven years ago, dying after a lost battle, he crawled into the mere and a voice out of the water, the mere's voice, gave him the armour. Until he tells her his name she calls him only 'knight'.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_hild",
+              "secret": "s_pact",
+              "to": "knows",
+              "how": "told",
+              "from": "c_corvin"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Hild tells him what the water showed her at the mere: the beast was not born but made, out of the memories the armour has taken from him, and every fight he wins makes it stronger; and she has been hunting the beast since the summer, never sending it.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_beast",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hild"
+            },
+            {
+              "type": "answer",
+              "question": "q_beast"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_innocent",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hild"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Corvin swears to Hild that he will not fight in the black armour again, whatever comes.",
+          "changes": [
+            {
+              "type": "belief",
+              "who": "c_corvin",
+              "to": "some strength costs more than the man who holds it"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Hild asks him his name as a man and not as a knight, and he tells her it is Corvin; she says she will keep his memories for him if he tells them to her.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_hild",
+              "to": "c_corvin",
+              "set": {
+                "type": "friend",
+                "feeling": "tenderness"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_corvin",
+              "to": "c_hild",
+              "set": {
+                "type": "friend",
+                "feeling": "love he does not name"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Late in the night they stand at the door at the head of the ladder and see a line of torches far off across the fen, coming along the log-path from Sedgewick; the scene ends as they watch, and no one arrives yet.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_holmstead",
+              "goal": "g_witch",
+              "advance": 1
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "hope",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

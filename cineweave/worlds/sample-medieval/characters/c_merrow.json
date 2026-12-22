@@ -1,0 +1,44 @@
+{
+  "id": "c_merrow",
+  "name": "Merrow Lisk",
+  "age_at_start": 47,
+  "gender": "nữ",
+  "pronoun": "bà",
+  "faction": null,
+  "house": "Lisk",
+  "role": "bà lang trong rừng, người duy nhất ở Brennmoor biết Phép Giữ Hơi",
+  "want": "Sống yên trong rừng đến hết những năm còn lại, không để Giáo hội tìm thấy",
+  "wound": "Đã đổi gần hết tuổi thọ của mình cho người khác, chưa ai biết ơn",
+  "voice": {
+    "register": "cộc, châm chọc, gọi đúng tên mọi thứ",
+    "catchphrase": "Cái gì cũng có giá",
+    "address": {
+      "c_aldwen": "cậu hiệp sĩ",
+      "c_tamsel": "ông thầy tu"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_rungai",
+    "skills": {
+      "k_giuhoi": 1
+    },
+    "knows": {
+      "s_giaphep": "knows"
+    },
+    "meters": {
+      "m_tuoitho": 4
+    }
+  },
+  "look": {
+    "build": "nhỏ, nhanh nhẹn",
+    "face": "da rám, nếp nhăn sâu hơn tuổi",
+    "marks": "",
+    "dress": "váy len xám, tạp dề dính nhựa cây",
+    "habit": "đếm từng lọn tóc bạc khi nghĩ"
+  },
+  "arc": {
+    "start": "Không nợ ai, không ai nợ mình",
+    "end": "Có người đáng để trả giá"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "c_ermyn",
+  "name": "Ermyn",
+  "age_at_start": 19,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": null,
+  "house": "the keepers of the Elder Well",
+  "title": null,
+  "role": "the young keeper of the Elder Well, the only hand the Cup now answers",
+  "want": "to see the world beyond the wood's edge, and to know why her mother left her",
+  "wound": "told all her life that her mother went away with a pedlar and forgot her",
+  "voice": {
+    "register": "quick and plain, asks straight questions; ye to the knight at first, thou once she trusts him",
+    "catchphrase": "Say it plainly",
+    "address": {"c_ashild": "aunt", "c_gerwin": "sir knight, later Gerwin", "c_hulmar": "lord"}
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_elderwell",
+    "skills": {"k_cup": 1},
+    "relations": {
+      "c_ashild": {"type": "niece and foster-daughter", "feeling": "love, and weariness of being kept close"}
+    }
+  },
+  "look": {
+    "build": "tall and long-limbed",
+    "face": "black hair in one long plait, grey-green eyes",
+    "marks": "a small white scar on the palm of her right hand",
+    "dress": "a green kirtle kilted up for work, a grey hood, bare feet at home and brogues on the road",
+    "habit": "rubs her thumb across the scar on her palm when she is thinking"
+  },
+  "arc": {
+    "start": "the Cup is a thing to fear and hide from, as my aunt says",
+    "end": "the price of the Cup is mine to give, and I give it where I choose"
+  },
+  "standing": {"reputation": "the old keeper's niece", "truth": "the last keeper whose hand the Cup answers"}
+}

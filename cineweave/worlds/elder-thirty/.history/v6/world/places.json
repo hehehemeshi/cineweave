@@ -1,0 +1,99 @@
+{
+  "regions": [
+    {
+      "id": "r_holm",
+      "name": "the Holmdale",
+      "climate": "spring: cold clear nights with white frost on the grass, soft green days, quick showers off the hills; the beech woods in new leaf"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_elderwell",
+      "name": "Elderwell",
+      "type": "keeper's stead",
+      "region": "r_holm",
+      "terrain": "a small clearing at the west edge of Ashenleigh wood, with a spring under an old elder tree and one low house; the wood lies to the east, and the high road to Greyhallow runs along the foot of the clearing on its west side, then bends round the north of the wood",
+      "controlled_by": null,
+      "signature": "the spring talks to itself all night, and the elder flowers smell sweet and sour",
+      "spots": [
+        {
+          "id": "sp_house",
+          "name": "the keepers' house",
+          "detail": "a low house of grey field-stone roofed with turf; one room with a hearth in the middle, a box-bed, a spinning stool, and a niche in the wall above the hearth where the Elder Cup stands; a byre at the back"
+        },
+        {
+          "id": "sp_well",
+          "name": "the Elder Well",
+          "detail": "a spring rising into a round basin of mossy stone under an old elder tree, a flat stone seat beside the basin, the house door twenty paces off, the wood behind it to the east (the sun rises over the wood) and the high road below it to the west (the sun sets above the road)"
+        }
+      ]
+    },
+    {
+      "id": "p_ashenleigh",
+      "name": "Ashenleigh",
+      "type": "forest",
+      "region": "r_holm",
+      "terrain": "a wide wood of beech and holly between Elderwell on its west edge and Greyhallow beyond its east edge, with no road, only the keepers' path that a stranger would lose; a day and a half's walk through",
+      "controlled_by": null,
+      "signature": "grey beech trunks like pillars, and no sound of birds after noon",
+      "spots": [
+        {
+          "id": "sp_hearth",
+          "name": "the charcoal-burners' hearth",
+          "detail": "a round black floor of old charcoal in a beech glade, about half-way through the wood by the keepers' path: a long day's walk from Elderwell, half a day on to Greyhallow; a fallen trunk for a seat, a brook ten paces off"
+        }
+      ]
+    },
+    {
+      "id": "p_greyhallow",
+      "name": "Greyhallow",
+      "type": "lord's hall",
+      "region": "r_holm",
+      "terrain": "a grey stone hall and tower on a bare hill east of Ashenleigh, with a walled yard and a gate facing the wood",
+      "controlled_by": "f_greyhallow",
+      "signature": "wind always on the hill, and a black tower on a grey banner over the gate",
+      "spots": [
+        {
+          "id": "sp_bower",
+          "name": "the lord's bower",
+          "detail": "a high chamber in the tower above the hall, reached by the turning stair; once Lord Hulmar's, now the sick child's: a great bed hung with green, the hangings drawn back, a deep corner by the door where the hangings fall to the floor, two narrow windows, a brazier of coals, a stool by the bed, one door to the stair"
+        },
+        {
+          "id": "sp_stair",
+          "name": "the turning stair",
+          "detail": "a narrow stone stair turning down from the bower to the hall, wide enough for one man, a torch in an iron ring halfway down"
+        },
+        {
+          "id": "sp_gate",
+          "name": "the yard and gate",
+          "detail": "a walled yard of beaten earth below the hall door, stables along one wall, and a gate of oak facing the wood, kept by an old gate-ward; a postern beside the gate; the door to the undercroft, a vaulted cellar under the hall where prisoners are kept in irons, opens off the yard"
+        },
+        {
+          "id": "sp_hall",
+          "name": "the hall",
+          "detail": "a long hall of grey stone below the tower: a hearth down the middle, benches along the walls, the lord's high board on a dais at the upper end, the foot of the turning stair in one corner, and at the lower end one narrow door out to the yard, wide enough for one man"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_elderwell",
+      "to": "p_ashenleigh",
+      "days": 1,
+      "note": "a long day's walk on the keepers' path to the charcoal-burners' hearth"
+    },
+    {
+      "from": "p_ashenleigh",
+      "to": "p_greyhallow",
+      "days": 1,
+      "note": "half a day's walk from the hearth; routes count whole days, so arriving the next early afternoon is allowed"
+    },
+    {
+      "from": "p_elderwell",
+      "to": "p_greyhallow",
+      "days": 2,
+      "note": "the high road round the north of the wood"
+    }
+  ]
+}

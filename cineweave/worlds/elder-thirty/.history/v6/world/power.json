@@ -1,0 +1,72 @@
+{
+  "power": {
+    "sources": [
+      "craft of arms",
+      "the well-craft"
+    ],
+    "ranking": "Knights are known by their deeds, not by grades. The well-craft has no grades: in each generation one woman of the keepers' line, and seldom two, has a hand the Cup will answer.",
+    "rites": [],
+    "skills": [
+      {
+        "id": "k_cup",
+        "name": "the healing of the Elder Cup",
+        "kind": "the well-craft",
+        "owner_faction": null,
+        "magic": {
+          "standing": "lawful"
+        },
+        "does": "when a keeper holds the Elder Cup and speaks the name of the Elder Well, the Cup fills with the well's water wherever she is; whoever drinks it from her hand is made whole of one hurt or sickness",
+        "cost": "the hurt or sickness passes into the keeper's own body and lies on her for three days; if it was a death-hurt, she dies of it within the three days",
+        "pay_each_use": true,
+        "uses": {
+          "times": 1,
+          "per_days": 30
+        },
+        "needs_items": [
+          "i_cup"
+        ],
+        "source": "the keeper's own body, and the water of the Elder Well",
+        "duration": "the healing is at once; the keeper bears the hurt three days, then it leaves her",
+        "limits": [
+          "the Cup heals once in thirty days, and no more",
+          "it answers only a keeper's hand, and only until her fiftieth winter; in any other hand it is a wooden cup of common water",
+          "it cannot raise the dead",
+          "if the filled Cup is spilled on the ground before anyone drinks, the healing is lost with the water, and the Cup fills not again until thirty days are out"
+        ],
+        "weakness": [
+          "the keeper takes the hurt as it is at the moment of drinking: a hurt left until it has become a death-hurt will kill her",
+          "a keeper can feel by laying her palm on a hurt whether it is a death-hurt, but only by touch"
+        ],
+        "acquired_by": "it comes in the blood of the keepers' line; the old keeper teaches the words at the well",
+        "counters": [],
+        "transmission": {
+          "by": "family",
+          "family": "the keepers of the Elder Well",
+          "restricted": "only to a daughter of the keepers' line"
+        }
+      },
+      {
+        "id": "k_sword",
+        "name": "a knight's sword-play",
+        "kind": "craft of arms",
+        "owner_faction": null,
+        "weapon": "sword",
+        "does": "fights on foot or horseback with a long sword",
+        "cost": "a long fight leaves a man spent",
+        "source": "a strong arm and long training",
+        "duration": "one fight",
+        "limits": [
+          "one man against many can only hold a narrow place, a door or a stair"
+        ],
+        "weakness": [
+          "he fights without a shield when he travels light"
+        ],
+        "acquired_by": "years as a squire at Greyhallow, beside the young Ragnald",
+        "counters": [],
+        "transmission": {
+          "by": "squire"
+        }
+      }
+    ]
+  }
+}

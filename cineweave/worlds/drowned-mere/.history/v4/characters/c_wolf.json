@@ -1,0 +1,39 @@
+{
+  "id": "c_wolf",
+  "name": "the Marrow-wolf",
+  "age_at_start": 7,
+  "gender": "none",
+  "pronoun": "it",
+  "faction": null,
+  "house": "none",
+  "title": null,
+  "role": "the beast of Sallowfen",
+  "want": "to eat, and to grow",
+  "wound": "",
+  "voice": {
+    "register": "no speech; a howl like a man's voice far off",
+    "catchphrase": "",
+    "address": {}
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_mere",
+    "skills": {}
+  },
+  "look": {
+    "build": "grey and gaunt, as big as a bullock, with too many joints in its legs",
+    "face": "a long wolf's head with three rows of teeth and eyes like wet stones",
+    "marks": "fur matted with mere-water",
+    "dress": "",
+    "habit": "drags things it takes back to the mere"
+  },
+  "arc": {
+    "start": "it grows",
+    "end": "it goes back to the water"
+  },
+  "standing": {
+    "reputation": "the witch's beast",
+    "truth": "Corvin's lost memories made into flesh"
+  },
+  "speaks": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": "c_odo",
+  "name": "Odo",
+  "age_at_start": 45,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_sedgewick",
+  "house": "none",
+  "title": "reeve",
+  "role": "the reeve of Sedgewick",
+  "want": "to keep his village's sheep and children safe and have someone to blame",
+  "wound": "his wife died in childbed though Hild came to help her",
+  "voice": {
+    "register": "loud, bitter, quick to swear",
+    "catchphrase": "The fen takes, and takes",
+    "address": {
+      "c_corvin": "Sir knight",
+      "c_thurstan": "lord",
+      "c_hild": "witch"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_sedgewick",
+    "skills": {},
+    "relations": {
+      "c_hild": {
+        "type": "villager to the fen-wife",
+        "feeling": "hatred born of grief"
+      }
+    }
+  },
+  "look": {
+    "build": "broad and bow-legged",
+    "face": "a red beard going grey, a cast in his left eye",
+    "marks": "",
+    "dress": "a sheepskin coat and a reeve's staff",
+    "habit": "spits when he speaks of the fen"
+  },
+  "arc": {
+    "start": "the witch is to blame",
+    "end": "he was wrong about the witch"
+  },
+  "standing": {
+    "reputation": "an honest reeve",
+    "truth": "a grieving man looking for someone to burn"
+  }
+}

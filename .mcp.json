@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cineweave-langfuse": {
+      "command": "python3",
+      "args": ["cineweave/observability/cineweave_mcp.py"],
+      "env": {
+        "LANGFUSE_HOST": "http://localhost:3300",
+        "LANGFUSE_PUBLIC_KEY": "pk-lf-cineweave-local",
+        "LANGFUSE_SECRET_KEY": "sk-lf-cineweave-local"
+      }
+    }
+  }
+}

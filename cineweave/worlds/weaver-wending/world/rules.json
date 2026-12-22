@@ -1,0 +1,89 @@
+{
+  "naming": {
+    "pattern": "Old English-sounding given names (Elfled, Hamond, Osbert, Gunnild, Wystan, Gaut); places are compound words (Wending, Ravenhold, Mirkhollow). No names from Arthurian legend, real history, or William Morris's books.",
+    "titles": [
+      "Sir",
+      "Lord",
+      "Brother",
+      "Mother",
+      "Dame"
+    ],
+    "banned_names": [
+      "Camelot",
+      "Arthur",
+      "Lancelot",
+      "Merlin",
+      "Excalibur",
+      "Avalon",
+      "Guinevere",
+      "Gawain",
+      "Percival",
+      "Galahad",
+      "Mordred",
+      "Morgan",
+      "Grail",
+      "Tristan",
+      "Isolde",
+      "Walter",
+      "Golden",
+      "Langton",
+      "Bartholomew",
+      "Katherine",
+      "Arnold",
+      "Ralph",
+      "Ursula",
+      "Birdalone",
+      "Osberne",
+      "Elfhild",
+      "Hallblithe",
+      "Utterbol",
+      "Upmeads",
+      "Greywood"
+    ]
+  },
+  "narrative_style": "Third person, close to one person in each scene. Plain, unhurried sentences joined by 'and'; some archaic words (yea, nay, thou to one person, ye to many); outward detail of cloth, water, woods and weather; feelings shown in deeds and speech.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "The dead do not come back; no weaving can change what has happened, only show it.",
+      "check": [
+        {
+          "kind": "no_revival"
+        }
+      ],
+      "note": "Checked: the dead stay dead. Not checked: that weaving only shows and never changes the past."
+    },
+    {
+      "id": "h2",
+      "text": "Only a woman of the weaver's line can weave the Days, and each cloth takes her sight for three days.",
+      "check": [
+        {
+          "kind": "skill_users",
+          "skill": "k_weaving",
+          "house": "Gunnild's line",
+          "gender": "female"
+        },
+        {
+          "kind": "use_brings",
+          "skill": "k_weaving",
+          "change": "injury",
+          "on": "user"
+        }
+      ],
+      "note": "Not checked: that the blindness lasts three days."
+    },
+    {
+      "id": "h3",
+      "text": "A Day-cloth woven before a blessed altar is lawful; woven anywhere else the Church holds it witchcraft and false witness.",
+      "check": [],
+      "note": "Not checkable: no field says where a cloth was woven or whether the altar was blessed."
+    },
+    {
+      "id": "h4",
+      "text": "On a feast day no man may draw a weapon on hallowed ground.",
+      "check": [],
+      "note": "Not checkable: no field for feast days or hallowed ground."
+    }
+  ],
+  "scene_patterns": []
+}

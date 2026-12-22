@@ -1,0 +1,60 @@
+{
+  "id": "c_ragnald",
+  "name": "Ragnald of Greyhallow",
+  "age_at_start": 32,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_greyhallow",
+  "house": "Greyhallow",
+  "title": "lord",
+  "role": "lord of Greyhallow, Hulmar's nephew and heir, father of the wasting child",
+  "want": "that his son Wulfric live, at any cost to the keeper",
+  "wound": "his wife died bearing Wulfric, and the boy is all he has",
+  "voice": {
+    "register": "short, hard and proud; never begs, gives orders; softens only to his son",
+    "catchphrase": "What is owed shall be paid",
+    "address": {
+      "c_ermyn": "keeper",
+      "c_gerwin": "foundling",
+      "c_odric": "old friend",
+      "c_wulfric": "my son"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_greyhallow",
+    "relations": {
+      "c_wulfric": {
+        "type": "father and only son",
+        "feeling": "fierce love and fear"
+      },
+      "c_odric": {
+        "type": "lord and old steward",
+        "feeling": "trust"
+      },
+      "c_gerwin": {
+        "type": "squire beside him in boyhood, now a forsworn runaway",
+        "feeling": "scorn"
+      },
+      "c_ermyn": {
+        "type": "the keeper who let his uncle die",
+        "feeling": "hatred"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and lean, long in the arm",
+    "face": "a black beard cut close, deep-set dark eyes",
+    "marks": "a seal-ring of his uncle's on his thumb",
+    "dress": "a black surcoat with a grey tower on the breast over mail, a black cloak, a sword at his side",
+    "habit": "grips his sword-belt with both hands when he is crossed"
+  },
+  "arc": {
+    "start": "the keeper owes Greyhallow a life for my uncle's, and a lord takes what his house needs",
+    "end": "Greyhallow owes the keepers of the Elder Well a life, and pays it in peace"
+  },
+  "standing": {
+    "reputation": "a hard young lord, just and quick to anger",
+    "truth": "blind to the old man he trusts"
+  }
+}

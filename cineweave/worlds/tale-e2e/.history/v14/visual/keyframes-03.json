@@ -1,0 +1,1841 @@
+{
+  "keyframes": [
+    {
+      "id": "s3-1-sh1-kf1",
+      "shot": "s3-1-sh1",
+      "composition": [
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "door toward camera",
+          "doing": "low grey house, turf roof, door open, dark inside"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder over the basin, grey in the dusk"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "top",
+          "depth": "background",
+          "share": 0.04,
+          "facing": "toward camera",
+          "doing": "coming out of the trees bearing the knight's arm over her shoulders"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "top",
+          "depth": "background",
+          "share": 0.05,
+          "facing": "toward camera",
+          "doing": "stumbling, head down, leaning his weight on her"
+        },
+        {
+          "entity": "c_fell",
+          "region": "top",
+          "depth": "background",
+          "share": 0.02,
+          "facing": "toward camera",
+          "doing": "padding at their heels"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "away from camera, up toward the wood",
+          "doing": "half risen from her bench, spindle falling from her hand"
+        }
+      ],
+      "light": "the last grey of evening over the clearing from the west, behind the camera; no fire seen yet; the wood behind the house already dark",
+      "colour": "slate grey sky, black-green wood, grey field-stone, the green of Ermyn's kirtle and the blue of the knight's cloak dulled almost to grey",
+      "mood": "weary, anxious, a homecoming without joy",
+      "description": "The clearing at the last grey of evening, seen from the road side. On the left the low grey field-stone house with its turf roof, door open and dark; on the right the old elder over the round mossy basin. At the top of the frame, coming out from the black trees, a tall girl in a green kirtle and grey hood bears a broad-shouldered knight in bloodied mail and a slit grey surcoat with a black tower on the breast, his arm over her shoulders; a great grey hound follows at their heels. In the near left foreground a small stout old woman in a brown kirtle and blue apron starts up from her bench, her drop-spindle falling from her hand.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh2-kf1",
+      "shot": "s3-1-sh2",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "toward camera, head hanging",
+          "doing": "carried between the two women, feet dragging"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "toward the door, frame left",
+          "doing": "bearing his left arm over her shoulders"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward the door, frame left",
+          "doing": "her shoulder under his right arm"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "frame left",
+          "doing": "following close"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in its red-leather scabbard swinging at his hip"
+        },
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "background",
+          "share": 0.25,
+          "facing": "door toward them",
+          "doing": "the dark open doorway"
+        }
+      ],
+      "light": "the last grey of evening over the clearing from the west, behind the camera; no fire seen yet; the wood behind the house already dark; a faint red glow of the banked hearth inside the doorway",
+      "colour": "grey dusk, the dark mouth of the door, dried blood brown on grey mail",
+      "mood": "strain, haste",
+      "description": "The two women bring the knight down the grass toward the open door of the house at left. He hangs between them, head down; his grey surcoat is slit at the left side and the mail beneath is dark with dried blood, and his sword in its red-leather scabbard swings at his hip. Ermyn in green holds his left arm over her shoulders, little white-haired Ashild in her coif has her shoulder under his right. The great grey hound with the torn ear follows close behind.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh3-kf1",
+      "shot": "s3-1-sh3",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "up",
+          "doing": "lying in the box-bed, eyes shut, sunk in fever"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.14,
+          "facing": "frame left, toward Ashild",
+          "doing": "standing by the bed, about to speak"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.12,
+          "facing": "frame right, toward Ermyn",
+          "doing": "turned from the shut door, mouth open to chide"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "toward the bed",
+          "doing": "lying down by the bed-foot"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in its scabbard, laid along the bed beside him"
+        },
+        {
+          "entity": "sp_house",
+          "region": "full",
+          "depth": "background",
+          "share": 0.4,
+          "facing": "n/a",
+          "doing": "one low room: hearth fire in the middle, smoke under the turf roof, a niche above the hearth with a common cup in it"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight",
+      "colour": "red-orange firelight on grey stone, deep brown shadow, blue haze of smoke under the roof",
+      "mood": "close, smoky, a quarrel about to break",
+      "description": "One low room of grey field-stone, the hearth fire burning in the middle of the floor and blue smoke hanging under the turf roof; in the niche above the hearth stands a plain common cup. At right the knight lies in the box-bed in his bloodied mail and slit surcoat, eyes shut, his sword in its red-leather scabbard laid beside him, a rush-light burning on a ledge by his head; the great hound lies at the bed-foot. Ermyn stands by the bed, her grey hood still on, her face drawn and angry. At left, her back to the shut door, Ashild has turned toward her with her mouth open to chide.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh4-kf1",
+      "shot": "s3-1-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame left, toward Ashild",
+          "doing": "speaking hard and low, chin up"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "away from camera",
+          "doing": "the back of her coif and shoulder, still"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "background",
+          "share": 0.06,
+          "facing": "up",
+          "doing": "asleep in the box-bed, out of focus"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight; Ermyn lit from below and from frame right by the fire",
+      "colour": "warm red on her face, the rest in brown dark; the grey of her hood",
+      "mood": "anger held tight, a demand",
+      "description": "Ermyn, tall, black hair in one long plait over the shoulder of her green kirtle, her grey hood pushed back, faces us over the out-of-focus shoulder and white coif of her aunt. The firelight from below makes her grey-green eyes hard. Her right hand is shut into a fist at her side. Behind her, soft, the knight lies asleep in the box-bed by a small rush-light.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh5-kf1",
+      "shot": "s3-1-sh5",
+      "composition": [
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame right, head bowed",
+          "doing": "sitting on the spinning stool, face in her hands, weeping"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "frame left, away from camera",
+          "doing": "standing over her, still"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight",
+      "colour": "red firelight on the white coif and the knotted brown hands, blue apron dark",
+      "mood": "grief, shame, the end of a long secret",
+      "description": "Small stout Ashild sits bowed on the low spinning stool by the hearth, her knotted brown hands over her face, her shoulders shaking; her white hair is under a linen coif, and she wears her brown kirtle and blue apron. Her drop-spindle is not with her. At right in the near foreground the dark shoulder and long black plait of Ermyn, standing over her. Firelight from the hearth catches the coif and the backs of her hands.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh6-kf1",
+      "shot": "s3-1-sh6",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame left",
+          "doing": "kneeling, arms about her aunt"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame right, over Ermyn's shoulder",
+          "doing": "held, still tearful"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight",
+      "colour": "the two faces warm in the firelight, close together, dark all round",
+      "mood": "tenderness after anger",
+      "description": "Ermyn kneels on the earth floor by the stool and holds her aunt in her arms; the long black plait lies down her back. Ashild's wet face rests on her niece's shoulder, her coif askew, her knotted hands holding the green kirtle. The fire lights both faces from the side.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh6-kf2",
+      "shot": "s3-1-sh6",
+      "composition": [
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame right",
+          "doing": "telling it, looking past Ermyn into the fire"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "frame left",
+          "doing": "listening, her head turned to her aunt"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight",
+      "colour": "warm red faces, black behind",
+      "mood": "a hard old truth told quietly",
+      "description": "Later in the same embrace: Ashild has lifted her head and speaks low, looking past Ermyn into the fire, her hooked nose and white coif in profile. Ermyn, still kneeling with an arm about her, has turned her face to listen; her own face is grave and steady. Behind them the room is dark and the smoke hangs low.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh7-kf1",
+      "shot": "s3-1-sh7",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "up, eyes shut",
+          "doing": "fevered, sweating, the mail drawn back from his left side"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "top",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "down at the wound",
+          "doing": "her right palm flat on the wound, the white scar hidden under it"
+        },
+        {
+          "entity": "i_sword",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "in its scabbard beside him on the bed"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight; the rush-light close by the bed giving the strongest light on the wound",
+      "colour": "pale sweating skin, the dark crust of the wound, yellow rush-light",
+      "mood": "grave, listening",
+      "description": "Looking down at the box-bed: the knight lies with the slit grey surcoat and the mail drawn back from his left side, where the spear-wound is swollen and dark under old blood; his short yellow hair is wet with sweat and the white scar through his left eyebrow stands out on his flushed face. Ermyn's right hand lies flat upon the wound. Her face, lit by the rush-light, is bent and grave. His sword lies in its red-leather scabbard along the bed.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh8-kf1",
+      "shot": "s3-1-sh8",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "frame left, toward Ashild",
+          "doing": "sitting on the bed's edge, answering"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame right",
+          "doing": "standing by the hearth, asking"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "up",
+          "doing": "asleep between them in the box-bed"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight",
+      "colour": "red between them from the hearth, the rest dim",
+      "mood": "fear spoken out loud on both sides",
+      "description": "Ermyn sits on the edge of the box-bed at right, her hand still resting near the knight's side, and looks across at her aunt. Ashild stands at left by the hearth fire, her knotted hands clasped on her blue apron, leaning toward her. Between them, low in the frame, the fevered knight lies asleep. The fire throws both women's shadows up the stone wall.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh9-kf1",
+      "shot": "s3-1-sh9",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame left, toward the fire",
+          "doing": "sitting on the stool by the bed, the Cup in her lap"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in her lap, the silver rim catching the fire"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward the fire",
+          "doing": "lying across her feet"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "fevered in the box-bed, lips moving"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "background",
+          "share": 0.08,
+          "facing": "away from camera",
+          "doing": "lying in her clothes by the far wall, not asleep"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and red, lighting from below; a small rush-light by the box-bed; smoke hanging under the turf roof; the door shut, no daylight; early in the night: the fire still high",
+      "colour": "warm red and black; the dull silver gleam of the Cup's rim",
+      "mood": "a long wait",
+      "description": "Early in the night. Ermyn sits on the spinning stool beside the box-bed with the Elder Cup in her lap, a small dark wooden cup bound with silver at the rim; the great grey hound lies across her bare feet. In the bed behind her the knight mutters in his fever. At far left Ashild lies in her clothes by the far wall, her eyes open. The fire is still high.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh9-kf2",
+      "shot": "s3-1-sh9",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "down at her hands",
+          "doing": "rubbing her thumb hard across the scar on her right palm"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in her lap"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "head down",
+          "doing": "asleep across her feet"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "up",
+          "doing": "fevered, worse"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "background",
+          "share": 0.08,
+          "facing": "away from camera",
+          "doing": "still lying by the far wall"
+        }
+      ],
+      "light": "the hearth sunk to embers and mended, a fresh rush-light just lit by the bed; deep dark otherwise; no daylight yet",
+      "colour": "low ember red, one small yellow flame, much black",
+      "mood": "torn, sleepless",
+      "description": "Deep in the night, the same frame. The fire has sunk to a red heap with fresh sticks laid on it, and a new rush-light burns by the bed beside the stump of the old one. Ermyn sits bent forward over the Cup in her lap, rubbing her thumb across the white scar on her right palm till the skin is red. The hound sleeps across her feet; the knight's face in the bed is flushed and wet.",
+      "state": {}
+    },
+    {
+      "id": "s3-1-sh10-kf1",
+      "shot": "s3-1-sh10",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "toward camera, toward the door behind it",
+          "doing": "standing up from the stool, the Cup held in her right hand"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "in her right hand"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.08,
+          "facing": "up at her",
+          "doing": "lifting his head"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "background",
+          "share": 0.08,
+          "facing": "up",
+          "doing": "asleep in the bed"
+        },
+        {
+          "entity": "sp_house",
+          "region": "top",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "the smoke-hole in the turf roof, pale grey"
+        }
+      ],
+      "light": "the first grey of morning through the smoke-hole in the roof, cold and faint from above; the hearth embers dim red below",
+      "colour": "cold grey from above meets dull red from below on her face",
+      "mood": "decided",
+      "description": "From low by the shut door, looking in across the room: Ermyn stands up from the stool beside the box-bed, tall, and turns toward us and the door, her face set, the Elder Cup in her right hand. Above her a pale grey patch of morning shows at the smoke-hole in the turf roof and thins the smoke. The hound at her feet lifts his head to her. Behind her the knight lies in the box-bed, flushed with fever, and the embers of the hearth glow dull red to her left.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh1-kf1",
+      "shot": "s3-2-sh1",
+      "composition": [
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "door toward the well",
+          "doing": "door open, dark inside"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.08,
+          "facing": "frame right",
+          "doing": "walking between the women, bent, his arms over their shoulders"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.07,
+          "facing": "frame right",
+          "doing": "under his left arm"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "frame right",
+          "doing": "under his right arm"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "frame right",
+          "doing": "walking at their side"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder and the round basin, grey and wet"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "grey-green dew, white mist at the foot of the frame, grey stone; colours not yet awake",
+      "mood": "cold, hushed, a thing about to be done",
+      "description": "The clearing in the grey of dawn from the road side, with white mist lying along the foot of the frame. The two women walk the knight from the open house door at left toward the elder and the basin at right, his arms over their shoulders; his grey surcoat with the black tower is slit and his mail stained. The great grey hound walks beside them. Dew lies heavy and grey on the grass.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh1-kf2",
+      "shot": "s3-2-sh1",
+      "composition": [
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "n/a",
+          "doing": "the mossy basin, the spring rising"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward camera, eyes half shut",
+          "doing": "sitting on the stone seat, leaning back against the elder-bole"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "down at the basin",
+          "doing": "standing over it with the Cup in her two hands"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in her two hands"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in its scabbard at his side"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "toward camera",
+          "doing": "sitting by the seat"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "background",
+          "share": 0.04,
+          "facing": "toward the well",
+          "doing": "standing back by the house door"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "grey dew and grey stone, the green of her kirtle dim, the silver rim a dull grey",
+      "mood": "afraid but resolved",
+      "description": "Held on the well: the knight sits on the flat stone seat beside the basin, leaning against the elder-bole with his eyes half shut, flushed with fever, his sword in its scabbard at his side. Ermyn stands over the mossy basin holding the small dark Elder Cup in both hands, her face pale and set. The hound sits by the seat. Far back at left, small, Ashild stands by the house door, her hands knotted in her apron.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh2-kf1",
+      "shot": "s3-2-sh2",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.08,
+          "facing": "toward camera",
+          "doing": "a shape on cushions in the litter, borne on shoulders"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "away from camera, frame left",
+          "doing": "her back and shoulder, Cup held before her"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "frame left",
+          "doing": "on the seat, lifting his head"
+        },
+        {
+          "entity": "sp_well",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "n/a",
+          "doing": "the edge of the basin"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below; the men come out of the mist as grey shapes",
+      "colour": "white mist, dark spear-shafts, the dull red of the litter's gown the one colour",
+      "mood": "threat coming slowly",
+      "description": "Looking west from the well, past Ermyn's shoulder, down the grey slope to the high road: out of the white mist come men of Greyhallow, ten of them with spears, and four bear a litter on their shoulders. In it, propped on cushions, is a big man in a gown of dark red. At bottom right the knight on the stone seat lifts his head toward them.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh2-kf2",
+      "shot": "s3-2-sh2",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "toward camera and frame right, toward Ermyn",
+          "doing": "propped in the set-down litter, lifting his ringed hand, crying out"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.12,
+          "facing": "frame left",
+          "doing": "still, holding the Cup"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "yellow-grey wasted skin against dark red wool and brown fur, the glint of rings",
+      "mood": "pleading, greedy, dying",
+      "description": "Pushed in on the litter, now set down on the wet grass at the edge of the clearing with the spearmen standing back behind it. Lord Hulmar lies propped on cushions, a big frame fallen to the bones in a long gown of dark red wool lined with fur, his wasted yellow face and grey beard turned up the slope. He lifts one hand with rings on every finger toward the well and cries out, gasping. Ermyn's shoulder is a dark shape at frame right.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh3-kf1",
+      "shot": "s3-2-sh3",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "frame left",
+          "doing": "standing, the drawn sword held before him, swaying"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "drawn, bare steel, point toward the litter"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.12,
+          "facing": "frame left",
+          "doing": "stiff-legged, torn ear laid back, growling"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder behind him"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "grey steel, grey hound, the black tower on the grey surcoat, the blue cloak",
+      "mood": "defiance on the edge of collapse",
+      "description": "From low, the knight has got up from the stone seat in front of the elder and stands swaying, his drawn sword held out toward frame left, its empty red-leather scabbard at his hip. His face is flushed with fever, the white scar through his eyebrow drawn tight; the black tower still shows on his slit grey surcoat. Beside him the great grey hound stands stiff-legged with his torn left ear laid flat, lips drawn back, growling.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh4-kf1",
+      "shot": "s3-2-sh4",
+      "composition": [
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "n/a",
+          "doing": "held out over the basin, brimming, water running over the silver rim"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "down at the Cup",
+          "doing": "lips moving, speaking the well's name"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "left",
+          "depth": "background",
+          "share": 0.05,
+          "facing": "frame right, toward the Cup",
+          "doing": "propped in the set-down litter at the edge of the clearing, ringed hands stretched out toward the Cup from there"
+        },
+        {
+          "entity": "sp_well",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the mossy basin below the Cup"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below; the water in the Cup is clear and catches what grey light there is, with no glow of its own",
+      "colour": "clear water over dark wood and silver, grey moss, a red sleeve at the edge",
+      "mood": "awe, held breath",
+      "description": "Ermyn holds the small dark elder-wood Cup out over the mossy basin in both hands and speaks a word; the Cup is brimming with clear water that runs over the silver rim graven with elder leaves and drips into the basin. Her face is pale and steady. Far off in the background at left, small and soft, Hulmar lies propped in his set-down litter at the edge of the clearing, his spearmen standing behind him, and stretches out his ringed hands toward the Cup from there.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh4-kf2",
+      "shot": "s3-2-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "frame right, toward Gerwin",
+          "doing": "holding the full Cup to his lips"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "n/a",
+          "doing": "full, in her hands, at his mouth"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "frame left, toward her",
+          "doing": "standing, sword lowered, about to speak"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "left",
+          "depth": "background",
+          "share": 0.04,
+          "facing": "frame right",
+          "doing": "far behind her, hands still out"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "grey dawn on the two faces, the silver rim, the green and the grey",
+      "mood": "choice made",
+      "description": "Ermyn has turned her back on the litter and holds the full Cup up to the knight's mouth. He stands before the elder with his sword lowered, his lips parted as if to speak, looking at her. Her face is set and calm, though her hands shake a little. Far behind her at left the lord in the litter still holds out his ringed hands.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh5-kf1",
+      "shot": "s3-2-sh5",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "up toward Gerwin",
+          "doing": "sunk against the basin, her hand at her left side"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "down at her",
+          "doing": "standing whole, the fever gone from his face, horrified"
+        },
+        {
+          "entity": "i_cup",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "empty, lying on its side on the stone seat"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "n/a",
+          "doing": "bare in his hand, point to the ground"
+        },
+        {
+          "entity": "sp_well",
+          "region": "bottom_left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the mossy basin she leans on"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "his face clear and pale where it was flushed; a dark stain spreading on the left side of her green kirtle",
+      "mood": "pain and wonder at once",
+      "description": "Ermyn has sunk down on the wet grass against the mossy stone of the basin, one hand pressed to her left side, where a dull dark patch spreads through the green kirtle; her face is white with pain. Above her the knight stands whole, the flush of fever gone from his face, staring down at her with his bare sword hanging from his hand; under the torn mail at his left side the skin is clean. The small dark Cup lies empty on its side on the flat stone seat.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh6-kf1",
+      "shot": "s3-2-sh6",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "frame right",
+          "doing": "staggering across the grass in his fur-lined gown, hand out"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "frame left",
+          "doing": "the sword lifted to strike"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "raised high"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "up toward Gerwin",
+          "doing": "on the grass by the basin, one hand raised to stay him"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "lying on the stone seat"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder and the basin"
+        }
+      ],
+      "light": "the grey of dawn only, before the first sun: flat cold sky light, no shadows to speak of; white mist along the high road below",
+      "colour": "the dark red gown crossing grey-green wet grass; grey steel raised",
+      "mood": "desperate greed against held anger",
+      "description": "Wide across the clearing: the dying lord has left his litter and staggers across the wet grass from the left, a big wasted man in a long gown of dark red wool and fur, one ringed hand stretched out toward the stone seat where the empty Cup lies. Behind him at the edge of the clearing his spearmen stand and do not move. At right the knight lifts his sword to strike, and Ermyn, sitting against the basin with a hand pressed to her side, raises her other hand to stay him.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh7-kf1",
+      "shot": "s3-2-sh7",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "bottom_left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "face up",
+          "doing": "lying dead beside the basin, rings on his fingers"
+        },
+        {
+          "entity": "i_cup",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "lying in the wet grass where it fell from his hand"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "down at the dead man",
+          "doing": "standing, sword lowered"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "lowered, point in the grass"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "down at Hulmar",
+          "doing": "sitting against the basin, a hand at her side"
+        },
+        {
+          "entity": "sp_well",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the basin, its water stirred"
+        }
+      ],
+      "light": "the first sun coming up over Ashenleigh from the east (frame right, behind the elder), low gold light slanting across the dew; the mist still white below",
+      "colour": "the first warm gold of the day on grey stone and red wool; the dead face grey",
+      "mood": "stillness, the end of a long fear",
+      "description": "The lord lies dead on his back in the wet grass beside the basin, his long red gown spread, rings on every finger of his open hands, his wasted face grey. The small dark Cup lies in the grass a little way from his hand, with a few drops of water on it. The knight stands over him at right with his sword lowered, and Ermyn sits against the basin with one hand at her bleeding side, looking down at him. The first sun has come over the wood behind the elder and lays long gold light across the dew from frame right.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh8-kf1",
+      "shot": "s3-2-sh8",
+      "composition": [
+        {
+          "entity": "c_fell",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame right, toward Ermyn",
+          "doing": "laying the Cup in her lap from his mouth"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in her lap"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "down at the hound",
+          "doing": "one hand on the Cup, the other on his grey head"
+        }
+      ],
+      "light": "low early sun from the east (frame right), warm on her face and the hound's coat; long shadows",
+      "colour": "warm gold on grey fur and green wool, the silver rim bright",
+      "mood": "gentle",
+      "description": "Ermyn sits on the wet grass with her back against the mossy basin, pale, a dull dark patch on the left side of her kirtle. The great grey hound with the torn ear stoops to her and lays the small dark Cup in her lap from his mouth, gently, as he would carry a bird. She has one hand on the Cup and the other on his rough grey head. The low sun lies warm across them both.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh8-kf2",
+      "shot": "s3-2-sh8",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "toward Gerwin",
+          "doing": "smiling on him, in pain"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in her lap under her hand"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "toward Ermyn",
+          "doing": "kneeling, holding her"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "frame left, toward Ermyn",
+          "doing": "kneeling before her, head bowed, silent"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward Ermyn",
+          "doing": "lying by her"
+        },
+        {
+          "entity": "i_sword",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "drawn, laid on the grass by Gerwin's knee"
+        }
+      ],
+      "light": "low early sun from the east (frame right)",
+      "colour": "gold light, brown and blue of Ashild's clothes, grey mail",
+      "mood": "pain and peace together",
+      "description": "Ashild kneels beside her niece and holds her, the old face under the white coif proud amid its fear. The knight kneels before Ermyn at right, his drawn sword laid on the grass, his head bowed, the black tower still on his surcoat. Ermyn, pale, a hand pressed to her side, the Cup in her lap under her hand, smiles at him.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh9-kf1",
+      "shot": "s3-2-sh9",
+      "composition": [
+        {
+          "entity": "c_hulmar",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.08,
+          "facing": "n/a",
+          "doing": "laid in the litter, his face covered with the fur of his gown"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "away from camera, toward the road",
+          "doing": "standing, sword in hand, watching them"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "bare in his hand"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward the road",
+          "doing": "sitting against the basin, Ashild holding her"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "toward the road",
+          "doing": "kneeling by Ermyn"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.05,
+          "facing": "toward the road",
+          "doing": "watching, ears up"
+        },
+        {
+          "entity": "sp_well",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "n/a",
+          "doing": "the basin's edge"
+        }
+      ],
+      "light": "the risen sun behind the camera (east), throwing the watchers' long shadows down the slope toward the mist",
+      "colour": "gold slope, white mist below, the dark red litter going into it",
+      "mood": "an ending without triumph",
+      "description": "Looking west from the well down the gold, dewy slope: four men of Greyhallow carry the litter away on their shoulders, the lord's face covered with the fur of his gown, and the other spearmen walk with them toward the white mist on the high road; none looks back. In the right foreground the knight stands with his bare sword, his back half to us. Below him Ermyn sits against the basin in Ashild's arms, the hound beside them.",
+      "state": {}
+    },
+    {
+      "id": "s3-2-sh9-kf2",
+      "shot": "s3-2-sh9",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "frame left, down the slope",
+          "doing": "throwing a scrap of black cloth after them"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "in his other hand, its edge just used"
+        },
+        {
+          "entity": "c_hulmar",
+          "region": "left",
+          "depth": "background",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "the litter almost gone into the mist"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "up at Gerwin",
+          "doing": "watching him"
+        }
+      ],
+      "light": "the risen sun behind the camera, low and gold",
+      "colour": "a black scrap of cloth in the air against white mist",
+      "mood": "a bond cut",
+      "description": "The litter is almost lost in the white mist at the foot of the slope. The knight has cut the black tower from the breast of his grey surcoat with the edge of his sword, and his arm is thrown out as the scrap of black cloth flies down the slope after them; a ragged pale patch shows on his breast where it was. Ermyn watches him from the basin below.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh1-kf1",
+      "shot": "s3-3-sh1",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "up, then toward Gerwin",
+          "doing": "lying in the box-bed, waking, weak"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "held in her hand on the blanket"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "frame right, toward her",
+          "doing": "sitting on the stool by the bed, leaning to her"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "in its scabbard at his side"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "toward the bed",
+          "doing": "lying by the bed"
+        },
+        {
+          "entity": "sp_house",
+          "region": "full",
+          "depth": "background",
+          "share": 0.3,
+          "facing": "n/a",
+          "doing": "the low room, hearth fire, niche above with a common cup"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, the only light; no daylight yet",
+      "colour": "warm red-brown, the green of her kirtle, the blue cloak",
+      "mood": "weak but hopeful",
+      "description": "In the low firelit room, Ermyn lies in the box-bed by the hearth, pale and thin from three days of the wound, one hand pressed to her left side and the small dark Elder Cup held in the other on the blanket. The knight sits on the stool beside her, leaning close, in his pierced mail and a grey surcoat with a ragged patch where the black tower was cut away; his sword hangs in its red-leather scabbard at his side. She has turned her head to him and is speaking. The hound lies at the bed's foot, and in the niche above the hearth stands a common cup.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh2-kf1",
+      "shot": "s3-3-sh2",
+      "composition": [
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "door open",
+          "doing": "the low grey house"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "frame right",
+          "doing": "walking slowly, one hand at her side, the Cup in the other"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "in her hand"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "frame right, half turned to her",
+          "doing": "walking close beside her, hand ready at her elbow"
+        },
+        {
+          "entity": "i_sword",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.02,
+          "facing": "n/a",
+          "doing": "in its scabbard at his hip"
+        },
+        {
+          "entity": "c_fell",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "frame right",
+          "doing": "bounding ahead toward the well"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder and basin, waiting"
+        }
+      ],
+      "light": "before sunrise: the sky over Ashenleigh (east, behind the well) brightening gold, the clearing still in clear shadow; the mist lifting off the high road below",
+      "colour": "a clear pale gold sky over the dark green wood; dew-grey grass; colours clean and cool",
+      "mood": "careful, hopeful",
+      "description": "From the road side, the clearing in the clear light just before sunrise, the sky over the wood behind turning gold. Ermyn steps slowly out of the low grey house at left in her green kirtle and grey hood, one hand at her left side and the small dark Cup in the other. The knight walks close beside her with his hand ready at her elbow, in pierced mail and a grey surcoat with the tower cut from the breast, his sword at his hip. The great hound bounds ahead toward the elder and the basin at right.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh3-kf1",
+      "shot": "s3-3-sh3",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "away from camera, toward the wood",
+          "doing": "standing by the basin, her hand on the mossy stone, bent a little at the left side"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "in her other hand"
+        },
+        {
+          "entity": "sp_well",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "n/a",
+          "doing": "the basin, dew on the flat stone seat, the spring rising"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward her",
+          "doing": "a step behind, watching her"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.05,
+          "facing": "toward her",
+          "doing": "sitting, watching"
+        }
+      ],
+      "light": "before sunrise: the sky over Ashenleigh (east, behind the well) brightening gold, the clearing still in clear shadow; the mist lifting off the high road below",
+      "colour": "cool grey-green, gold sky edge above the black wood",
+      "mood": "waiting",
+      "description": "Ermyn stands by the round mossy basin under the elder with one hand on the stone, a little bent at her left side where the wound is, the Cup in her other hand. Dew lies on the flat stone seat beside her. The knight stands a step behind her at left, watching; the hound sits. Above the dark wood beyond, the sky is bright gold where the sun is about to come.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh4-kf1",
+      "shot": "s3-3-sh4",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "up, half toward camera",
+          "doing": "standing straight, head back, laughing"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "in her hand, the silver rim flashing"
+        },
+        {
+          "entity": "sp_well",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "n/a",
+          "doing": "the basin glittering"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward her",
+          "doing": "starting forward"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.05,
+          "facing": "toward her",
+          "doing": "ears up"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "warm gold rim on her hair and shoulders, green elder lit through, dew flashing",
+      "mood": "release, joy",
+      "description": "The sun has come up clear of the wood behind the elder and its light falls full on her. Ermyn stands up straight with her head back and laughs aloud, the long black plait swinging; her hand has left her side. The silver rim of the Cup in her hand flashes. The knight starts toward her at left.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh5-kf1",
+      "shot": "s3-3-sh5",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward Ermyn",
+          "doing": "laughing"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.12,
+          "facing": "toward Gerwin",
+          "doing": "laughing"
+        },
+        {
+          "entity": "c_fell",
+          "region": "right",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "up at them",
+          "doing": "leaping and barking"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "toward the well",
+          "doing": "standing in the house door, spindle in hand, watching"
+        },
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "door toward the well",
+          "doing": "door open"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "elder and basin"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "bright clear late-summer colour: green, gold, grey stone, blue apron",
+      "mood": "glad",
+      "description": "Wide on the sunlit clearing: at right by the basin the knight and Ermyn laugh together and the great hound leaps about them, barking. At left, small in the door of the low grey house, Ashild has come out with her drop-spindle in her hand and her coif on her white head, and stands looking at them.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh5-kf2",
+      "shot": "s3-3-sh5",
+      "composition": [
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "frame right, toward the two",
+          "doing": "come down to the well, speaking, spindle still in hand"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "toward Ashild",
+          "doing": "listening, smiling"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "toward Ashild",
+          "doing": "listening, his head bowed to her"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.06,
+          "facing": "toward Ashild",
+          "doing": "sitting"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder behind them"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "warm gold light on three faces",
+      "mood": "content",
+      "description": "Ashild has come down to the well and stands before the two at left, small and stout in her brown kirtle and blue apron, the spindle in her knotted hand. She looks first at Ermyn and then up at the knight as she speaks, and her old face is softened. Ermyn smiles; the knight bows his head to her.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh6-kf1",
+      "shot": "s3-3-sh6",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "down into her hands",
+          "doing": "kneeling on the seat, drinking from her hollowed palms"
+        },
+        {
+          "entity": "sp_well",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "n/a",
+          "doing": "the basin, the spring bright in it"
+        },
+        {
+          "entity": "i_cup",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "in the lap of her kirtle as she kneels"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "cold clear water, sun on wet skin, dew on stone",
+      "mood": "simple happiness",
+      "description": "Close on Ermyn kneeling on the wet stone seat by the basin: her face wet with spring water, she drinks from her two hollowed palms the clear cold water of the spring, eyes shut. Drops run down her chin and her black plait. The small dark Cup lies in the lap of her kilted kirtle.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh6-kf2",
+      "shot": "s3-3-sh6",
+      "composition": [
+        {
+          "entity": "sp_house",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the low grey house at the right edge, turf roof"
+        },
+        {
+          "entity": "sp_well",
+          "region": "top",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "elder branches with darkening berries across the top"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.1,
+          "facing": "frame right, looking down the slope",
+          "doing": "her wet face in profile at the frame edge"
+        }
+      ],
+      "light": "the sun risen over Ashenleigh behind the camera (east), lighting the slope and the road front-on; the mist gone off the road",
+      "colour": "turf green, grey stone, elder berries darkening red-black, the road white below",
+      "mood": "at home",
+      "description": "The end of her look round, the camera swung to the west: the clearing falls away down the dewy slope to the white high road below, the last of the mist gone off it. Elder branches with berries beginning to darken hang across the top of the frame, and the corner of the low grey turf-roofed house shows at the right edge. Her face, still wet from the spring, is at the bottom left edge in profile, looking down at the road she once longed for.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh7-kf1",
+      "shot": "s3-3-sh7",
+      "composition": [
+        {
+          "entity": "c_gerwin",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "frame left, toward Ermyn",
+          "doing": "speaking, then silent, hand on the hound's neck"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "up at Gerwin",
+          "doing": "under his hand"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "in its scabbard at his hip"
+        },
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "away from camera",
+          "doing": "her shoulder and plait, listening"
+        },
+        {
+          "entity": "sp_well",
+          "region": "right",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the elder behind him"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "sun behind him rimming his yellow hair; his face in soft reflected light",
+      "mood": "unsure, earnest",
+      "description": "Over Ermyn's shoulder: the knight stands by the elder and has just stopped speaking. His hand has gone down to rest on the great hound's rough neck, as it does when he is unsure; his short yellow hair is rimmed with sun and the white scar through his eyebrow shows. His grey surcoat has a ragged patch on the breast where the black tower was, and his sword hangs at his hip.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh8-kf1",
+      "shot": "s3-3-sh8",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "frame right, toward Gerwin",
+          "doing": "holding both his hands"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "frame left, toward Ermyn",
+          "doing": "his hands in hers"
+        },
+        {
+          "entity": "c_ashild",
+          "region": "left",
+          "depth": "background",
+          "share": 0.1,
+          "facing": "toward the two",
+          "doing": "holding the Elder Cup against her apron"
+        },
+        {
+          "entity": "i_cup",
+          "region": "left",
+          "depth": "background",
+          "share": 0.01,
+          "facing": "n/a",
+          "doing": "in Ashild's knotted hands"
+        },
+        {
+          "entity": "sp_well",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the basin between them"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "gold light, green and grey, the blue apron and the dark Cup",
+      "mood": "joy",
+      "description": "In profile by the basin, Ermyn at left has taken both the knight's hands in hers, and laughs up at him as she says her word; he faces her at right, his hands held. Just behind Ermyn, Ashild stands holding the small dark Elder Cup in her knotted hands against her blue apron. The sun shines across all three.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh8-kf2",
+      "shot": "s3-3-sh8",
+      "composition": [
+        {
+          "entity": "c_ermyn",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "frame right",
+          "doing": "standing, hands in his"
+        },
+        {
+          "entity": "c_gerwin",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "frame left",
+          "doing": "standing, hands in hers"
+        },
+        {
+          "entity": "c_fell",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "toward camera",
+          "doing": "lying across both their feet"
+        },
+        {
+          "entity": "sp_well",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "n/a",
+          "doing": "the basin and the elder behind"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "warm gold, long soft shadows, green grass",
+      "mood": "peace",
+      "description": "Lower now, full figures by the basin under the elder: Ermyn and the knight stand facing each other with their hands joined, in the full morning sun. At their feet the great grey hound has lain down across the feet of both of them together, his chin on his paws and his torn ear flat. Behind them the spring brims in its mossy stone.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh9-kf1",
+      "shot": "s3-3-sh9",
+      "composition": [
+        {
+          "entity": "c_ashild",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "down at the Cup",
+          "doing": "turning it in her hands as she walks"
+        },
+        {
+          "entity": "i_cup",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "n/a",
+          "doing": "in her hands, the silver rim graven with elder leaves catching the sun"
+        },
+        {
+          "entity": "sp_house",
+          "region": "left",
+          "depth": "background",
+          "share": 0.2,
+          "facing": "door open",
+          "doing": "the house door ahead of her"
+        }
+      ],
+      "light": "the sun risen clear of Ashenleigh in the east, behind the elder, bright and warm, rim-lighting the figures; dew shining; the mist burning off the road",
+      "colour": "sun on silver, knotted brown hands, white coif",
+      "mood": "quiet, thoughtful",
+      "description": "Ashild walks slowly toward the open door of the house, turning the small dark Elder Cup in her knotted brown hands and looking at the silver band at its rim, graven with elder leaves, which catches the sun. Her white hair is under her coif; her face is calm. The dark doorway waits beyond her.",
+      "state": {}
+    },
+    {
+      "id": "s3-3-sh10-kf1",
+      "shot": "s3-3-sh10",
+      "composition": [
+        {
+          "entity": "c_ashild",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "away from camera, up at the niche",
+          "doing": "standing back from the hearth, looking"
+        },
+        {
+          "entity": "i_cup",
+          "region": "top",
+          "depth": "background",
+          "share": 0.03,
+          "facing": "n/a",
+          "doing": "in its niche above the hearth, in its own place"
+        },
+        {
+          "entity": "sp_house",
+          "region": "full",
+          "depth": "background",
+          "share": 0.5,
+          "facing": "n/a",
+          "doing": "the low room, hearth fire, the niche on the back wall, the common cup on its shelf"
+        }
+      ],
+      "light": "the hearth fire in the middle of the room, low and warm, lighting the niche from below; daylight only as a bright doorway behind the camera",
+      "colour": "warm red-gold on grey stone; the silver rim catching the fire",
+      "mood": "content, an ending",
+      "description": "From low behind the hearth fire: small stout Ashild stands with her back to us, looking up at the niche in the stone wall above the hearth, where the small dark Elder Cup stands again in its own place, its silver rim catching the firelight. The plain common wooden cup is back on its shelf to the side. Her hands are folded on her blue apron.",
+      "state": {}
+    }
+  ]
+}

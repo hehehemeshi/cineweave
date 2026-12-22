@@ -1,0 +1,102 @@
+{
+  "power": {
+    "sources": [
+      "craft of arms",
+      "the weaving of days"
+    ],
+    "ranking": "Men at arms are known by their deeds, not by grades. The Weaving of Days has no grades: only one woman in the valley can do it.",
+    "rites": [
+      {
+        "id": "rt_loom",
+        "name": "the blessing of the loom",
+        "at": "chapel"
+      }
+    ],
+    "skills": [
+      {
+        "id": "k_weaving",
+        "name": "the Weaving of Days",
+        "kind": "the weaving of days",
+        "owner_faction": null,
+        "cost": "each cloth takes the weaver's sight for three days",
+        "pay_each_use": true,
+        "uses": {
+          "times": 1,
+          "per_days": 30
+        },
+        "magic": {
+          "standing": "lawful",
+          "needs": {
+            "rite": "rt_loom"
+          }
+        },
+        "needs_items": [
+          "i_cloak"
+        ],
+        "acquired_by": "taught by mother or grandmother to daughter at the loom, with words that are never written",
+        "counters": [],
+        "does": "weaves a cloth whose pattern shows one true day that the wool of a garment once saw",
+        "source": "the weaver's own sight, and a thread drawn from a garment that was there",
+        "duration": "the weaving takes one night; the cloth keeps the picture for ever",
+        "limits": [
+          "shows only what passed within sight of the garment the thread came from",
+          "cannot show what is to come",
+          "the same day can be woven only once"
+        ],
+        "weakness": [
+          "if the weaver stops before dawn the cloth shows nothing and her sight is lost all the same",
+          "woven away from an altar it is called witchcraft and false witness"
+        ],
+        "transmission": {
+          "by": "family",
+          "family": "Gunnild's line",
+          "restricted": "only from mother or grandmother to daughter"
+        }
+      },
+      {
+        "id": "k_sword",
+        "name": "the sword in the staff",
+        "kind": "craft of arms",
+        "owner_faction": null,
+        "cost": "a long fight leaves a man spent",
+        "acquired_by": "years as a squire under a knight",
+        "counters": [],
+        "does": "fights on foot with a sword drawn from his pilgrim's staff",
+        "weapon": "sword",
+        "source": "a strong arm and training",
+        "duration": "one fight",
+        "limits": [
+          "cannot fight well among thick trees"
+        ],
+        "weakness": [
+          "he has no shield, and a long fight wears him down"
+        ],
+        "transmission": {
+          "by": "squire"
+        }
+      },
+      {
+        "id": "k_bow",
+        "name": "the forester's bow",
+        "kind": "craft of arms",
+        "owner_faction": "f_ravenhold",
+        "cost": "a bow is slow to bend again",
+        "acquired_by": "learned among the foresters of Ravenhold",
+        "counters": [],
+        "does": "shoots far and true in open ground",
+        "weapon": "bow",
+        "source": "the arm and the eye",
+        "duration": "as long as the arrows last",
+        "limits": [
+          "useless at close quarters"
+        ],
+        "weakness": [
+          "wet strings fail in rain"
+        ],
+        "transmission": {
+          "by": "master"
+        }
+      }
+    ]
+  }
+}

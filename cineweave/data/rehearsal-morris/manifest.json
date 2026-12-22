@@ -1,0 +1,35 @@
+{
+ "source": "data/morris-books/cards_all_v4.jsonl",
+ "author": "William Morris",
+ "held_out": "Wood_Beyond",
+ "dropped_books": [
+  "Old French Romances"
+ ],
+ "lang": "en",
+ "val_share": 0.1,
+ "field_dropout": 0.3,
+ "seed": 13,
+ "counts": {
+  "train": 195,
+  "val": 21,
+  "heldout": 12,
+  "train_words": 186062,
+  "general": 125,
+  "general_words": 109631
+ },
+ "leakage_10gram_share": 0.0,
+ "sha256_16": {
+  "train_pairs.jsonl": "58d37d24b12c617d",
+  "val_pairs.jsonl": "4cc507e8ba879dbb",
+  "heldout_cards.jsonl": "32bfa85547aaa9c0",
+  "general_pairs.jsonl": "6de867ff37ee9db4"
+ },
+ "raw": {
+  "source": "data/morris-books/raw_books.txt",
+  "paragraphs_kept": 8303,
+  "paragraphs_dropped": 259,
+  "words": 723141,
+  "leak_10grams_left": 0,
+  "sha256_16": "1abf9bc3f71c64d1"
+ }
+}

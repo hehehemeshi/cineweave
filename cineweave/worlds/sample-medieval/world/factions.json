@@ -1,0 +1,48 @@
+{
+  "factions": [
+    {
+      "id": "f_dunmere",
+      "name": "Nhà Dunmere",
+      "type": "dòng họ lãnh chúa",
+      "base": "p_dunmere",
+      "leader_name": "Haverel Dunmere",
+      "creed": "Đất của tổ tiên không bao giờ mất vào tay người ngoài",
+      "standing": {
+        "reputation": "lãnh chúa sùng đạo, công bằng với chư hầu",
+        "truth": "giành lại đất bằng mọi giá, kể cả thuốc độc"
+      }
+    },
+    {
+      "id": "f_holt",
+      "name": "Nhà Holt",
+      "type": "dòng họ lãnh chúa láng giềng",
+      "base": "p_hollin",
+      "leader_name": "Varric Holt",
+      "creed": "Đất thuộc về kẻ giữ được nó",
+      "standing": {
+        "reputation": "bọn cướp đất",
+        "truth": "giữ Hollin hai năm mà dân làng không đói"
+      },
+      "goals": [
+        {"id": "g_hollin", "text": "Giữ cối xay Hollin qua mùa gặt", "steps": 3, "start": 2}
+      ]
+    },
+    {
+      "id": "f_church",
+      "name": "Giáo hội Thánh Lửa",
+      "type": "giáo hội",
+      "church": true,
+      "base": "p_dunmere",
+      "leader_name": null,
+      "creed": "Mọi phép lạ thuộc về Trời; phép ngoài Giáo hội là tà thuật",
+      "standing": {
+        "reputation": "người giữ linh hồn và lời thề",
+        "truth": "cần tiền thuế thập phân của Nhà Dunmere để xây lại tu viện"
+      }
+    }
+  ],
+  "faction_relations": [
+    {"a": "f_dunmere", "b": "f_holt", "relation": "tranh chấp thái ấp Hollin"},
+    {"a": "f_dunmere", "b": "f_church", "relation": "đồng minh"}
+  ]
+}

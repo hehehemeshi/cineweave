@@ -1,0 +1,44 @@
+{
+  "factions": [
+    {
+      "id": "f_greyhallow",
+      "name": "the House of Greyhallow",
+      "type": "lord's house",
+      "base": "p_greyhallow",
+      "leader_name": "Ragnald of Greyhallow",
+      "creed": "What the lord needs, the land gives",
+      "standing": {
+        "reputation": "a hard house, newly in the hands of Hulmar's nephew Ragnald, who blames the keeper of the Elder Well for his uncle's death",
+        "truth": "its old steward Odric is poisoning the heir and means to rule the house himself"
+      },
+      "goals": [
+        {
+          "id": "g_heal",
+          "text": "Make the keeper of the Elder Well heal the lord's son Wulfric, willing or no",
+          "steps": 3,
+          "start": 0
+        }
+      ]
+    },
+    {
+      "id": "f_well",
+      "name": "the keepers of the Elder Well",
+      "type": "keepers of a holy spring",
+      "base": "p_elderwell",
+      "leader_name": "Ermyn",
+      "creed": "The Cup is never bought",
+      "standing": {
+        "reputation": "the keeper's line of Elderwell, under no lord by old custom",
+        "truth": "one young keeper, her plighted warden and his hound"
+      },
+      "goals": []
+    }
+  ],
+  "faction_relations": [
+    {
+      "a": "f_greyhallow",
+      "b": "f_well",
+      "relation": "enmity since Lord Hulmar died at the Elder Well, denied the Cup"
+    }
+  ]
+}

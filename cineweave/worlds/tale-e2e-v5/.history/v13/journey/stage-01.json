@@ -1,0 +1,623 @@
+{
+  "n": 1,
+  "place": "p_elderwell",
+  "trial": "Decide whether to go with a stranger knight to heal his lord",
+  "gained": "a sworn protector and a road out of the wood",
+  "lost": "her aunt's trust, by taking the Cup in secret",
+  "realised": "her aunt is hiding something about her mother",
+  "stakes": "Ermyn stays hidden at the wood's edge all her life, never knowing what the Cup is for",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 2,
+      "present": [
+        "c_ermyn",
+        "c_ashild",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_cup",
+      "mood": {
+        "c_ermyn": {
+          "in": "restless at her chores",
+          "out": "stirred and curious"
+        },
+        "c_ashild": {
+          "in": "content",
+          "out": "afraid and sharp"
+        },
+        "c_gerwin": {
+          "in": "hopeful",
+          "out": "puzzled but patient"
+        }
+      },
+      "summary": "On a late-summer morning a young knight of Greyhallow comes up the high road with a great grey hound and asks the keepers to come and heal his dying lord. Ashild refuses, names the Cup's price, and tells Ermyn's old story of a mother who ran off with a pedlar; Ermyn sees her aunt's hands shake, so that the thread runs thin and breaks on the spindle.",
+      "theme_note": "the price of the Cup is named before anyone asks who should pay it",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At sunrise Ermyn, a tall maiden with her black hair in one long plait, grey-green eyes and bare feet, draws water at the Elder Well, while her aunt Ashild, small and stout, her white hair under a linen coif, sits spinning on the bench by the house door.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "A young knight comes up from the high road on foot, two days' walk from Greyhallow: yellow hair cut short, a white scar through his left eyebrow, a grey surcoat with a black tower, and at his heel a great wolfhound with a long grey muzzle and amber eyes.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_gerwin",
+              "set": {
+                "type": "stranger",
+                "feeling": "curiosity"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "He names himself Sir Gerwin, sworn knight of Lord Hulmar of Greyhallow, and by his lord's command asks for Wynna's daughter, the keeper of the Elder Cup, to come and heal his lord, who has wasted all summer of a sickness no leech can mend; he offers silver and a safe-conduct.",
+          "key": true,
+          "changes": [
+            {
+              "type": "rumour",
+              "skill": "k_cup",
+              "text": "the keeper of the Elder Well can heal a hurt no leech can mend with the Elder Cup"
+            },
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_keeper",
+              "advance": 1
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Ashild says the Cup is not for sale and names its price: the keeper takes the sickness into her own body for three days, and if it is a death-sickness she dies of it; it heals once in thirty days, and if the filled Cup is spilled before anyone drinks, it fills not again till the thirty days are out; it answers only a keeper's hand, and only until her fiftieth winter, as it left Ashild's own; in any other hand it holds only common water.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_otherhand",
+              "text": "in any hand but a keeper's the Elder Cup holds only common water"
+            },
+            {
+              "type": "relation",
+              "from": "c_ashild",
+              "to": "c_gerwin",
+              "set": {
+                "type": "stranger",
+                "feeling": "fear and anger"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "To put him off, Ashild says that Wynna ran off with a pedlar when her child was a babe and was never seen again, and that Wynna's daughter shall never lift the Cup for any lord; Ermyn sees her aunt's hands shake on the spindle, and wonders how a lord of Greyhallow knows her mother's name.",
+          "changes": [
+            {
+              "type": "false_belief",
+              "who": "c_ermyn",
+              "id": "fb_pedlar",
+              "about": "s_wynna",
+              "holds": "her mother Wynna ran off with a pedlar and forgot her",
+              "how": "told"
+            },
+            {
+              "type": "question",
+              "id": "q_wynna",
+              "text": "What became of Ermyn's mother Wynna, and why do Ashild's hands shake when she speaks of it?"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Gerwin says he will wait under the elder until the morrow in case they think better of it, and the hound Fell lies down across Ermyn's feet at the well.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ermyn",
+              "set": {
+                "type": "stranger",
+                "feeling": "liking and pity"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Ermyn's hope of a wider life",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "morning",
+      "light": {
+        "sources": [
+          {
+            "what": "low early sun slanting through the elder leaves",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "a still late-summer morning just after sunrise (the sun rises over the wood to the east); dew on the grass, the spring bright in its stone basin, the house door open twenty paces off"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Late summer, a still morning, the sun newly risen. Elderwell: a clearing at the west edge of Ashenleigh wood, a spring under an old elder tree, one low house.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Ermyn (tall, long of limb, black hair in one long plait hanging well-nigh to her girdle, grey-green eyes, a green kirtle kilted up for the work, bare feet cold with the dew) kneels on the flat stone seat by the round basin of mossy stone and draws water. Low early light slants through the elder leaves; the spring talks to itself.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Her heart is not in the pail. She looks down oft to the high road at the foot of the clearing and sees nought thereon but the white dust of it and the long shadows of the wood.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Twenty paces off, on the bench by the open house door, Ashild (small and stout, white hair under a linen coif, a hooked nose, a brown kirtle and a blue apron) sits spinning; her knotted brown hands never stint from the drop-spindle.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_ashild",
+          "text": "Child, stand not gaping at the road as if the road owed thee somewhat. Bring in the water. (She laughs as she says it, content with the morning.)",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Even therewith a man comes up from the high road on foot and climbs the bent into the clearing. At his heel goes Fell, a great rough-coated wolfhound as tall as a yearling calf, long grey muzzle, amber eyes, a torn left ear, a collar of red leather with a brass ring.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Gerwin: young, broad of shoulder, of middling height, yellow hair cut short, a white scar through his left eyebrow; a shirt of mail under a grey surcoat wrought with a black tower, a short blue cloak, a sword in a scabbard of red leather. Dusty, as one two days afoot. He greets the maiden courteously at the well, then goes toward the old woman at the door and greets her also.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "I am Sir Gerwin, a sworn knight of Lord Hulmar of Greyhallow; and I am come by my lord's command to seek Wynna's daughter, the keeper of the Elder Cup.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "For my lord hath wasted all this summer long of a sickness that no leech may mend, and he biddeth her come to Greyhallow and heal him. Silver he will give, and that freely, and a safe-conduct going and coming, under his seal.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Ashild lets the spindle hang and spin, and looks on him a while ere she answers.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_ashild",
+          "text": "Sir knight, the Cup is not for sale, neither for silver nor for gold. Hearken now what it costeth. Whoso drinketh of it from the keeper's hand is made whole of his hurt; but the hurt goeth into the keeper's own body, and lieth on her three days; and if it be a death-hurt, she dieth thereof within the three days, and no man may help her.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_ashild",
+          "text": "Moreover it healeth but once in thirty days, and no oftener; and if the Cup be spilled ere any drink of it, the healing is lost with the water, and it filleth not again till the thirty days be out. And it answereth no hand but a keeper's, and hers but till her fiftieth winter, as it left mine own; in any other hand it is but a wooden cup with common water in it. This is the price; and I trow thy lord would not pay it.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Dame, my lord told me not so much.",
+          "events": []
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "speaker": "c_ashild",
+          "text": "(sharp) And as for Wynna, she ran off with a pedlar when her child was a babe at the breast, and was never seen again in this land. And this I tell thee: Wynna's daughter shall never lift the Cup for any lord, neither for thine nor another. So go thy ways back to Greyhallow and say so.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Ermyn, standing by the basin with the pail in her hand, sees her aunt's hands shake upon the spindle, so that the thread runs thin and breaks. She has never seen those hands shake before. She rubs her thumb across the little white scar on the palm of her right hand.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "voice_over",
+          "speaker": "c_ermyn",
+          "text": "How should a lord of Greyhallow, two days off by the high road, know my mother's name, that no man speaks in this clearing from one year's end to the next?",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "action",
+          "text": "Gerwin stands a while as one puzzled, and lays his hand on the hound's neck.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Dame, I will not trouble you in your own house. But I will abide under the elder yonder until the morrow, if ye will suffer it, lest ye think better of it; and if ye do not, I will go back as I came.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "action",
+          "text": "Ashild answers him nought, but gets up and goes into the house. Gerwin sits down on the grass under the elder, nigh the well.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b20",
+          "kind": "action",
+          "text": "Fell goes to Ermyn, smells her hands, and lies down across her bare feet, heavy and warm, so she may not stir without stepping over him. She laughs a little and looks at the knight over the hound's back, and he looks at her; the morning seems wider than it was.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_cup",
+      "mood": {
+        "c_ermyn": {
+          "in": "torn",
+          "out": "resolved"
+        },
+        "c_gerwin": {
+          "in": "weary of waiting",
+          "out": "glad and solemn"
+        }
+      },
+      "summary": "That evening, while Ashild milks in the byre, Ermyn takes the Elder Cup from its niche and brings bread to the knight at the well; it is the first time she has held the Cup of her own will, and it is light and warm in her hand. He tells her Hulmar raised him from a foundling; she resolves to go and feel the lord's sickness with her hand before she promises anything, and he swears to bring her home safe. When she shows him the Cup and tells him not to touch it, he puts his hands behind him like a child. She knows the keepers' path through Ashenleigh from gathering simples on it with her aunt since she could walk.",
+      "theme_note": "a gift that is not yet given is still the giver's",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At evening, while Ashild is in the byre milking, Ermyn takes the Elder Cup down from its niche above the hearth, hides it under her hood, and sets a common wooden drinking-cup in its place so that the niche does not look empty. Looking at the niche, she remembers how Ashild taught her the name of the Elder Well and the laying-on of the palm at the well in her twelfth summer, and made her swear never to use the Cup.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_ermyn",
+              "taken": true
+            },
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_ashild",
+              "set": {
+                "feeling": "love, and guilt at deceiving her"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "She brings bread and a bowl of milk to Gerwin at the well; he tells her Lord Hulmar found him a foundling at the gate, raised him, and took his fealty at fifteen.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_gerwin",
+              "set": {
+                "type": "new friend",
+                "feeling": "trust, with caution"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Ermyn says she will not swear to heal his lord, but she will go to Greyhallow and lay her palm on the sickness, for by touch a keeper knows whether a hurt is a death-hurt, and then she will choose.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_touch",
+              "text": "a keeper knows by laying her palm on a hurt whether it is a death-hurt"
+            },
+            {
+              "type": "question",
+              "id": "q_heal",
+              "text": "Will Ermyn heal the lord of Greyhallow, and at what cost to herself?"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Gerwin kneels by the basin, lays his sword across her hands, and swears to guard her and bring her home safe to the Elder Well whatever befalls.",
+          "key": true,
+          "changes": [
+            {
+              "type": "oath",
+              "who": "c_gerwin",
+              "to": "c_ermyn",
+              "kind": "love_service",
+              "act": "swear",
+              "text": "to guard her and bring her home safe to the Elder Well whatever befalls"
+            },
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ermyn",
+              "set": {
+                "type": "sworn guard",
+                "feeling": "devotion"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "She shows him the Cup under her hood: a small cup of dark elder-wood bound at the rim with silver; she says it will answer no hand but hers.",
+          "changes": []
+        },
+        {
+          "id": "e6",
+          "text": "They agree to set out before cock-crow by the keepers' path through Ashenleigh, which no stranger can find, and Gerwin lies down to sleep under the elder with Fell beside him.",
+          "changes": []
+        }
+      ],
+      "value": {
+        "name": "Ermyn's freedom to choose",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "evening",
+      "light": {
+        "sources": [
+          {
+            "what": "the last red light in the west, above the high road",
+            "lit": true
+          },
+          {
+            "what": "the hearth fire, burning low in the midst of the floor; lights Ermyn inside the house in b2-b5, then seen red through the open door",
+            "placed_at": "sp_house",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "crescent",
+        "note": "the same day at evening; b2-b5 inside the keepers' house by the hearth, b6-b20 at the well; a thin crescent moon low in the west glints on the Cup's silver in b16; the wood black behind the elder, the spring loud in the quiet"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "The same day. All day the knight abides under the elder and Ashild speaks no word of him. Evening: the last red light lies in the west above the high road.",
+          "events": []
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Inside the keepers' house (sp_house), Ermyn is alone; Ashild has taken her pail and stool to the byre at the back to milk the kine. The fire burns low on the hearth in the midst of the floor.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Ermyn stands before the hearth and looks up at the niche in the wall above it, where the Elder Cup has stood all her life long. She rubs her thumb across the scar on her palm. For a moment she sees again a morning of her twelfth summer at the well: Ashild kneeling by the basin, guiding the child's right palm flat upon the water, whispering in her ear the name of the Elder Well so low that none else could hear it, and making her swear never to use the Cup.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "She reaches up and takes it down: the first time she has ever held it of her own will. It is light and warm in her hand.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "She hides it under her grey hood, takes a common wooden drinking-cup from the shelf and sets it in the niche in the Cup's place, so the niche shall not look empty. Her heart beats as if she were a thief.",
+          "events": []
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "She takes bread from the ark, fills a bowl with milk, and goes out of the door and down the twenty paces to the well. The hearth-fire shines red through the open door behind her; before her the wood is black behind the elder, a thin crescent moon hangs low in the west, and the spring is loud in the quiet.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Gerwin sits on the grass with his back against the elder-bole, Fell lying by him, weary of waiting. He rises when he sees her, takes the bread and the milk, thanks her, and eats and drinks, for he is hungry. She asks him of himself.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "I have no kindred that I know of. Lord Hulmar found me a foundling at the gate of Greyhallow, a babe wrapped in a sack, and bade his folk rear me; he made me a squire in his house, and took my fealty when I was fifteen winters old.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "So all that I am, I owe to my lord, and it is no wonder if I would have him live.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Ermyn sits down on the flat stone seat beside the basin and is silent a while.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "Hearken, sir knight. I will not swear to you to heal your lord, for I wot not yet what I should be swearing. But this I will do: I will go with you to Greyhallow, and lay my palm upon his sickness.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "For by touch a keeper knoweth whether a hurt be a death-hurt or no; and when I know, then I will choose, and none shall choose for me.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "He gazes on her a while; then he kneels on the wet grass by the basin, draws his sword out of the red scabbard, and lays it across her two hands as they lie in her lap.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "speaker": "c_gerwin",
+          "text": "Maiden, by this sword I swear to you that I will guard you on the way and at Greyhallow, and bring you home again safe to the Elder Well, whatsoever may befall.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "She feels the weight of the plain long sword in her hands, and the coldness of it, and gives it back to him. His face is glad and solemn both.",
+          "events": []
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "She puts back her hood a little and draws out the Cup in the dusk: a small cup of dark elder-wood, no bigger than two hands might hold, bound about the rim with a band of silver graven with elder leaves. The thin moon shines a little upon the silver.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "This is the Elder Cup; touch it not. It will answer no hand but mine; in yours, or your lord's, it should be but a wooden cup of water.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "He puts his hands behind him like a child; she laughs and hides it again. They take counsel together, speaking low because of the byre.",
+          "events": [
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "dialogue",
+          "speaker": "c_ermyn",
+          "text": "We must set out before cock-crow, while my aunt yet sleeps; not by the high road but by the keepers' path through Ashenleigh, that goes under the trees by ways no stranger may find. But I know it, for I have walked it with my aunt to gather simples since I could walk at all.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b20",
+          "kind": "action",
+          "text": "She goes back to the house. The knight lies down under the elder with his sword beside him and his cloak over him; Fell lies down beside him and lays his grey muzzle across his master's knees. Ermyn, going in at the door, looks up at the common cup in the niche and listens to her aunt at the milking in the byre. She says nought, but she is resolved.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

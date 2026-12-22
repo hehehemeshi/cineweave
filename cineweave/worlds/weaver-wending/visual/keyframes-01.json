@@ -1,0 +1,1089 @@
+{
+  "keyframes": [
+    {
+      "id": "s1-1-sh1-kf1",
+      "shot": "s1-1-sh1",
+      "composition": [
+        {
+          "entity": "sp_loomhouse",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "its door side to camera",
+          "doing": "a low thatched house of whitened brick lying flat against the river bank"
+        }
+      ],
+      "light": "flat grey misty daylight; the sun scarce shows as a dull red smudge through the mist",
+      "colour": "pale greys and grey-greens, the river dark and sluggish, one dull red point in the sky",
+      "mood": "dull, cold, still",
+      "description": "A high, wide view over flat meadows half lost in thin mist. The river runs dark between steep banks of grey stone, and an old stone bridge crosses it at frame right. Close by the bridge, low against the bank, sits a small house of whitened brick under thatch with small high windows. A dull red smudge of sun shows faintly through the mist at top left; no one is abroad.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh2-kf1",
+      "shot": "s1-1-sh2",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen right, three-quarter to camera",
+          "doing": "throwing the shuttle at the great loom, plain grey cloth on the beam"
+        },
+        {
+          "entity": "sp_loomhouse",
+          "region": "full",
+          "depth": "background",
+          "share": 0.6,
+          "facing": "",
+          "doing": "whitened brick walls, horn-paned windows high up, hanks of wool hanging from the beams, a second loom in shadow"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "whitewash grey, undyed wool grey, the blue of Elfled's kerchief the only clear colour",
+      "mood": "quiet, dull routine",
+      "description": "A low room with whitened brick walls and small high windows paned with horn; hanks of wool hang from the beams. At frame left Elfled, slender, grey-eyed and freckled, sits at the great loom in a grey kirtle, her brown hair bound up in a blue kerchief, her blue hood down on her shoulders. She is weaving plain grey cloth; blue dye shows in the creases of her hands. Behind her shoulder the open door beside the loom is a pale grey rectangle.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh2-kf2",
+      "shot": "s1-1-sh2",
+      "composition": [
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "screen left",
+          "doing": "sitting on the floor by the hearth winding wool"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "turned toward the open door, back of head to camera",
+          "doing": "looking out through the open door"
+        },
+        {
+          "entity": "sp_loomhouse",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.25,
+          "facing": "",
+          "doing": "the open door showing the bridge and the dark river streaked with blue"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "hearth amber at right, grey daylight in the doorway, a streak of dye-blue in the river",
+      "mood": "dull, the outside world small and far",
+      "description": "Gunnild, small and bent in black wool, sits on the floor at frame right by the hearth, her white hair loose over her shoulders, winding wool onto a ball. In the left foreground Elfled has turned from the loom to look out through the open door. Through the door, in the background, the stone bridge is nearly empty and the river runs dark and sluggish between grey stone banks, streaked with blue dye-water. The hearth glow warms only Gunnild's corner.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh3-kf1",
+      "shot": "s1-1-sh3",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.2,
+          "facing": "toward camera",
+          "doing": "stepping in through the open doorway, staff in his right hand"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.04,
+          "facing": "",
+          "doing": "hidden inside the long staff, which looks only like a staff"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "foreground",
+          "share": 0.15,
+          "facing": "screen right",
+          "doing": "looking up from the loom"
+        }
+      ],
+      "light": "grey daylight behind him in the doorway, so he is half a silhouette; faint hearth glow on his front",
+      "colour": "pilgrim grey against pale grey door light; a glint of gold thread at his waist",
+      "mood": "a stranger's arrival, held breath",
+      "description": "A tall, lean young man fills the open doorway, a dark shape against the grey daylight. He wears a grey pilgrim's gown with a scallop shell, girt with a cord of worsted bound with gold thread, and leans on a long staff. In the left foreground Elfled has stopped her shuttle and looks up at him.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh3-kf2",
+      "shot": "s1-1-sh3",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen left toward Elfled",
+          "doing": "standing before the loom, both hands on the staff"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "inside the staff, unseen"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "screen right",
+          "doing": "seated at the loom looking up at him"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "greys, the blue kerchief, the gold-bound cord",
+      "mood": "courteous but strange",
+      "description": "The pilgrim now stands before the loom at centre frame, turned toward Elfled at the left. His dark hair is cut short and a thin scar runs down his left cheek, which is toward the camera. The scallop shell shows on his grey gown and he rests both hands on the top of his long staff. Elfled sits at the loom looking up at him.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh4-kf1",
+      "shot": "s1-1-sh4",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "away from camera, toward him",
+          "doing": "blue kerchief and shoulder out of focus"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left",
+          "doing": "speaking, grave and courteous"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "inside the staff he holds upright"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "pilgrim grey, warm hearth edge on his right side",
+      "mood": "a strange request spoken plainly",
+      "description": "Seen past the back of Elfled's blue kerchief and grey shoulder, the pilgrim speaks down to her. His face is grave and courteous, the thin scar on his left cheek catching the grey window light. His staff stands upright in his right hand. Behind him hanks of wool hang from the beams.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh5-kf1",
+      "shot": "s1-1-sh5",
+      "composition": [
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "screen left",
+          "doing": "speaking sharply, hands still on the wool"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "screen right toward Gunnild",
+          "doing": "listening, leaning on the staff"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "screen right",
+          "doing": "watching from the loom"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "black wool and white hair at right in hearth amber; greys elsewhere",
+      "mood": "a door being shut politely",
+      "description": "A three-shot across the room: Elfled at the loom at left, the pilgrim standing at centre, Gunnild on the floor by the hearth at right. Gunnild, in black wool with her white hair loose, looks up toward his voice with clouded eyes and speaks sharply. The pilgrim has turned his head toward her, both hands on his staff.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh5-kf2",
+      "shot": "s1-1-sh5",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "screen right toward Gunnild",
+          "doing": "asking kindly how she fares"
+        },
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "screen left",
+          "doing": "answering shortly, eyes down to her wool"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.18,
+          "facing": "screen right",
+          "doing": "watching both"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "same greys and hearth amber",
+      "mood": "dry courtesy",
+      "description": "Same three-shot. The pilgrim inclines his head to Gunnild as he asks after her. Gunnild has dropped her clouded eyes back to the wool in her lap and answers in two words. Elfled at the loom looks from one to the other.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh6-kf1",
+      "shot": "s1-1-sh6",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.25,
+          "facing": "screen left, away from camera",
+          "doing": "shoulder and cheek, speaking to her"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen right toward him",
+          "doing": "listening, colour rising in her cheeks"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "warmth rising in her freckled face against the grey cloth",
+      "mood": "a gentle truth that stings",
+      "description": "Over the pilgrim's grey shoulder, Elfled sits at the loom looking up at him. Her grey eyes meet his and a flush rises over her freckles. The blue kerchief binds her brown hair; the half-woven grey cloth fills the space behind her.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh6-kf2",
+      "shot": "s1-1-sh6",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "eyes down",
+          "doing": "rubbing a loose thread between finger and thumb"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "screen left",
+          "doing": "silent now, watching her"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "red in her cheeks, blue dye in the creases of her fingers",
+      "mood": "embarrassed, stirred",
+      "description": "Elfled has dropped her eyes, red to the ears. Her fingers, blue dye in their creases, rub a loose grey thread from the loom between finger and thumb. The pilgrim's shoulder stays soft in the right foreground.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh7-kf1",
+      "shot": "s1-1-sh7",
+      "composition": [
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "screen left",
+          "doing": "half rising from the floor, one hand waving him off"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "screen right toward Gunnild",
+          "doing": "standing still, hearing her out"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.16,
+          "facing": "screen right",
+          "doing": "watching, the thread still in her fingers"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "black wool and white hair sharp in the hearth glow",
+      "mood": "firm refusal",
+      "description": "Gunnild has half risen on one knee by the hearth and waves the pilgrim away with one hand, her white hair loose over her black wool. The pilgrim stands at centre and hears her out without moving. Elfled at left still holds the thread between her fingers.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh7-kf2",
+      "shot": "s1-1-sh7",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen right toward Gunnild",
+          "doing": "one hand at the breast of his gown, speaking"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff in his right hand"
+        },
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "screen left",
+          "doing": "sinking back, listening"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.16,
+          "facing": "screen right",
+          "doing": "watching his hand"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "greys and hearth amber; the gold-bound cord at his waist",
+      "mood": "one word more, a pledge about to be given",
+      "description": "The pilgrim has not moved from the centre of the room; his left hand has gone to the breast of his grey gown, as if to something kept there, the staff still in his right. No cloak is seen yet. Gunnild sinks back on her heels by the hearth and listens with her clouded eyes on him. Elfled at the loom watches his hand.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh8-kf1",
+      "shot": "s1-1-sh8",
+      "composition": [
+        {
+          "entity": "i_cloak",
+          "region": "centre",
+          "depth": "foreground",
+          "share": 0.6,
+          "facing": "",
+          "doing": "laid folded on the bench, hem turned up to show a brown stain"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "top",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "down to the bench",
+          "doing": "only his hand withdrawing from the cloak"
+        }
+      ],
+      "light": "grey window daylight from above, flat on the cloth",
+      "colour": "faded blue wool, a dull brown stain at the hem edge, pale wood of the bench",
+      "mood": "something left behind on purpose",
+      "description": "From above, the faded blue cloak lies folded on a plain wooden bench beside the loom. At the edge of the hem is a brown stain, dull and old. A man's hand draws back from it out of the top of the frame. A few grey threads from the loom hang at the edge of the picture.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh8-kf2",
+      "shot": "s1-1-sh8",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.12,
+          "facing": "away from camera",
+          "doing": "going out at the open door leaning on his staff"
+        },
+        {
+          "entity": "i_sword",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.03,
+          "facing": "",
+          "doing": "inside the staff"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "bottom",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "",
+          "doing": "on the bench"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "screen right then toward the door",
+          "doing": "watching him go"
+        }
+      ],
+      "light": "grey misty daylight falling from the small high horn-paned windows; warm low glow of the hearth fire at frame right",
+      "colour": "blue cloak in foreground, grey figure going into grey light",
+      "mood": "quiet after the door",
+      "description": "The camera has tilted up from the cloak on the bench in the foreground. In the background the pilgrim, back to us, goes out at the open door leaning on his staff into the grey misty daylight. Elfled at the loom at left watches him go.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh9-kf1",
+      "shot": "s1-1-sh9",
+      "composition": [
+        {
+          "entity": "c_gunnild",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left toward the bench",
+          "doing": "counting on her fingers, wool idle in her lap"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "background",
+          "share": 0.08,
+          "facing": "",
+          "doing": "a blue shape on the bench, soft focus"
+        }
+      ],
+      "light": "hearth fire warm on her face from the right; grey window light from above",
+      "colour": "amber on white hair and black wool, a soft blue patch in the background",
+      "mood": "old fear waking",
+      "description": "Gunnild sits by the hearth with the wool idle in her lap. She counts on her fingers, her clouded eyes turned toward the blue cloak, a soft blue shape on the bench at the back left. The firelight from the right lies on her white hair and black wool. Her lips move but no sound comes yet.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh9-kf2",
+      "shot": "s1-1-sh9",
+      "composition": [
+        {
+          "entity": "c_gunnild",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "screen left toward Elfled",
+          "doing": "speaking low and hard, one finger raised"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "background",
+          "share": 0.05,
+          "facing": "",
+          "doing": "out of focus on the bench"
+        }
+      ],
+      "light": "hearth fire warm from the right; grey window light from above",
+      "colour": "amber and black, the blue only a blur",
+      "mood": "warning, grief",
+      "description": "Closer now, Gunnild speaks to Elfled off frame left, one bent finger raised as if counting a price. Her clouded eyes are wet in the firelight and her mouth is hard. Behind her the room falls into grey.",
+      "state": {}
+    },
+    {
+      "id": "s1-1-sh10-kf1",
+      "shot": "s1-1-sh10",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "screen right, down to the cloak",
+          "doing": "touching the blue wool with her fingertips"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.3,
+          "facing": "",
+          "doing": "folded on the bench, the stained hem near her hand"
+        }
+      ],
+      "light": "grey window light from above on her face and on the cloak",
+      "colour": "her blue-stained fingers on the faded blue wool; grey around",
+      "mood": "wondering, a held longing",
+      "description": "Elfled leans from the loom toward the bench, her freckled face close over the faded blue cloak. Her fingertips, blue dye in their creases, rest on the wool near the brown-stained hem. Her grey eyes are fixed and far away, as if listening to the cloth. The grey light from the high horn window falls across her kerchief and the cloak.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh1-kf1",
+      "shot": "s1-2-sh1",
+      "composition": [
+        {
+          "entity": "sp_bridge",
+          "region": "bottom",
+          "depth": "midground",
+          "share": 0.4,
+          "facing": "side on, running left to right",
+          "doing": "three stone arches black over moonlit water, the cross small at the middle"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver and blue-black; moonlight laid on the river in a broken stripe",
+      "mood": "still, clear, expectant",
+      "description": "A clear night sky with a bright full moon just risen over the far bank. Below, an old stone bridge of three arches crosses the river from left to right, black against the silvered water. A wayside cross stands small at the middle of the bridge. The morning mist is gone and the air looks cold and clean.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh2-kf1",
+      "shot": "s1-2-sh2",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "screen right",
+          "doing": "walking quickly, hood up"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "folded under her left arm"
+        },
+        {
+          "entity": "sp_bridge",
+          "region": "full",
+          "depth": "background",
+          "share": 0.5,
+          "facing": "",
+          "doing": "the stone roadway and low parapet running away to the right"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "grey kirtle and blue hood gone silver-grey in the moonlight, a darker blue bundle under her arm",
+      "mood": "secret, quick",
+      "description": "Elfled walks quickly onto the bridge from the left, her blue hood up over her kerchief and her grey kirtle pale in the moonlight. The faded blue cloak is folded under her arm. The stone roadway and its low parapet run ahead of her to the right, toward the small dark shape of the cross. Her shadow falls sharp across the stones.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh3-kf1",
+      "shot": "s1-2-sh3",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.2,
+          "facing": "screen left",
+          "doing": "standing with his back to the stone cross, staff in hand"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        },
+        {
+          "entity": "sp_bridge",
+          "region": "right",
+          "depth": "background",
+          "share": 0.15,
+          "facing": "",
+          "doing": "the stone wayside cross behind him, moon beyond"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.15,
+          "facing": "screen right",
+          "doing": "coming up to him, cloak under her arm"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "under her arm"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "black-and-silver figures; the gold thread at his waist a faint glint",
+      "mood": "a meeting kept",
+      "description": "At frame right the pilgrim stands with his back against the stone wayside cross, his long staff in his hand, the moon behind and to the side of him. His grey gown and scallop shell are silvered at the edges. Elfled comes up from the left with the blue cloak under her arm. He has turned his head toward her and begins to speak.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh4-kf1",
+      "shot": "s1-2-sh4",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen right",
+          "doing": "asking, chin up"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "under her arm"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left",
+          "doing": "answering plainly"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff at his side"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "cool silver on faces, deep shadow in the hood",
+      "mood": "direct, serious",
+      "description": "A two-shot on the bridge. Elfled at left, hood up, looks straight up at the pilgrim and asks her question. At right he faces her, the thin scar on his left cheek showing pale in the moonlight, and gives his true name. The arm of the stone cross stands dark behind him.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh5-kf1",
+      "shot": "s1-2-sh5",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.45,
+          "facing": "screen right",
+          "doing": "pale, then steadying"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.08,
+          "facing": "",
+          "doing": "the folded blue edge under her arm"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "her face drained to silver-white under the blue hood",
+      "mood": "shock held in check",
+      "description": "Close on Elfled under her blue hood. In the moonlight her face has gone pale and her freckles stand out; her grey eyes are wide. Then her mouth firms and she lifts her chin to speak. The edge of the folded blue cloak shows under her arm at the bottom of the frame.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh6-kf1",
+      "shot": "s1-2-sh6",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "away from camera, toward him",
+          "doing": "blue hood, listening"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left",
+          "doing": "telling his story, eyes on the river"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver and black, the river a dim glitter behind him",
+      "mood": "old grief told quietly",
+      "description": "Past the dark shoulder of Elfled's blue hood, Hamond speaks, his face half in moonlight and half in shadow. His eyes go now and then to the river below. The staff leans against his shoulder. Behind him the river runs silver under the arches.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh6-kf2",
+      "shot": "s1-2-sh6",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "centre",
+          "depth": "midground",
+          "share": 0.5,
+          "facing": "screen left toward her",
+          "doing": "ending his account, looking back at her"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "bottom_left",
+          "depth": "foreground",
+          "share": 0.12,
+          "facing": "away from camera",
+          "doing": "edge of her hood"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver on the side of his face, the rest in shadow",
+      "mood": "resolve under grief",
+      "description": "Closer now, Hamond's face fills the middle of the frame as he says he has come back to seek the whole truth. His eyes have come back to Elfled; his jaw is set. The thin scar on his left cheek catches the moonlight. Only the edge of her hood shows at bottom left.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh7-kf1",
+      "shot": "s1-2-sh7",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen right",
+          "doing": "holding out the folded cloak a little as she asks"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "",
+          "doing": "in both her hands, the hem hanging"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left",
+          "doing": "looking at the cloak"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "the cloak's blue darkened almost to black in the moonlight",
+      "mood": "the thing itself between them",
+      "description": "Elfled at left holds the folded blue cloak a little out from her in both hands as she asks. Hamond at right looks at it, not at her, as he answers. The moonlight makes the faded blue nearly black; the hem hangs loose below her hands.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh7-kf2",
+      "shot": "s1-2-sh7",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.32,
+          "facing": "screen right, eyes down",
+          "doing": "standing silent, the cloak pressed against her"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.1,
+          "facing": "",
+          "doing": "held against her breast"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.28,
+          "facing": "screen left",
+          "doing": "waiting"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver edges, deep shadows",
+      "mood": "silence, weighing",
+      "description": "Elfled stands silent at left, the cloak now pressed flat against her breast with both arms. Her eyes are down. At right Hamond waits without moving, his staff upright. The moon lies on the stones between them.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh8-kf1",
+      "shot": "s1-2-sh8",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "away from camera, toward her",
+          "doing": "his shoulder and short dark hair"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "screen right",
+          "doing": "speaking steadily, the cloak held against her"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "",
+          "doing": "against her breast"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver on her face inside the blue hood",
+      "mood": "plain, hard terms",
+      "description": "Over Hamond's dark shoulder, Elfled speaks to him steadily, the cloak still held against her. Her grey eyes are level and unsmiling under the blue hood. Behind her the parapet and the black water run away to the left, toward the town.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh8-kf2",
+      "shot": "s1-2-sh8",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "bottom_right",
+          "depth": "foreground",
+          "share": 0.2,
+          "facing": "away from camera",
+          "doing": "asking where"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.35,
+          "facing": "screen right, then looking off past him",
+          "doing": "naming the far chapel"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "",
+          "doing": "against her breast"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver and black",
+      "mood": "a long road opening",
+      "description": "Same framing. Elfled's eyes leave Hamond and look past him into the dark country to the right as she names the Chapel of the Seven Wells beyond Mirkhollow Wood. Her face is thoughtful. His shoulder in the foreground turns slightly as he follows her look.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh9-kf1",
+      "shot": "s1-2-sh9",
+      "composition": [
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen right",
+          "doing": "answering yes, then raising one hand as she sets her terms"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.06,
+          "facing": "",
+          "doing": "over her left forearm"
+        },
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.3,
+          "facing": "screen left",
+          "doing": "leaning toward her, waiting on her answer"
+        },
+        {
+          "entity": "i_sword",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.04,
+          "facing": "",
+          "doing": "inside the staff"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver, the blue hood and cloak the only colour",
+      "mood": "agreement with conditions",
+      "description": "Two-shot on the bridge. Hamond at right leans a little toward Elfled as he asks. At left she answers yes, then lifts one blue-stained hand to set her terms; the cloak now hangs over her left forearm. The stone cross stands dark between and behind them.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh10-kf1",
+      "shot": "s1-2-sh10",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.22,
+          "facing": "screen left, looking up at her",
+          "doing": "kneeling on the stones, hands held up together"
+        },
+        {
+          "entity": "i_sword",
+          "region": "bottom_right",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "the staff laid on the stones beside him"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen right, looking down",
+          "doing": "standing, taking his hands between hers"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "over her left forearm"
+        },
+        {
+          "entity": "sp_bridge",
+          "region": "centre",
+          "depth": "background",
+          "share": 0.2,
+          "facing": "",
+          "doing": "the wayside cross behind them, moon low beyond"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "two figures in silver and black before the cross",
+      "mood": "solemn, a vow",
+      "description": "Hamond has knelt on the stones of the bridge at right, his staff laid beside him, and holds up his joined hands. Elfled stands over him at left and takes his hands between both of hers, the cloak over her forearm. The stone cross rises behind them with the full moon low beyond. He looks up at her as he swears.",
+      "state": {}
+    },
+    {
+      "id": "s1-2-sh10-kf2",
+      "shot": "s1-2-sh10",
+      "composition": [
+        {
+          "entity": "c_hamond",
+          "region": "right",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen left, up",
+          "doing": "his joined hands between hers"
+        },
+        {
+          "entity": "c_elfled",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.25,
+          "facing": "screen right, down",
+          "doing": "her hands closed round his"
+        },
+        {
+          "entity": "i_cloak",
+          "region": "left",
+          "depth": "midground",
+          "share": 0.05,
+          "facing": "",
+          "doing": "edge hanging from her forearm"
+        }
+      ],
+      "light": "bright full moon rising low over the far bank; cool silver light, black shadows on the stone; no torch or lantern",
+      "colour": "silver light on four hands; blue dye in the creases of hers",
+      "mood": "trust given",
+      "description": "Closer, on the joined hands: his palms pressed together between hers. Her fingers have blue dye in their creases; his are long and hard. Above, his face turned up to her at right says the last words; at left her face looks down, grave and soft. The hanging edge of the cloak shows at left.",
+      "state": {}
+    }
+  ]
+}

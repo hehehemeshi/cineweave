@@ -1,0 +1,327 @@
+{
+  "n": 1,
+  "place": "p_elderwell",
+  "trial": "Keep the keeper and the spent Cup safe at the well while the borrowed fever lies on her",
+  "gained": "nothing but a count of thirty days",
+  "lost": "Ermyn, the Elder Cup and Gerwin's sword, carried off to Greyhallow by night",
+  "realised": "Greyhallow has not forgotten Hulmar, and its new lord means to take what he wants",
+  "stakes": "Ermyn's freedom and life, and Gerwin's",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_elderwell",
+      "spot": "sp_well",
+      "days_before": 2,
+      "present": [
+        "c_ermyn",
+        "c_gerwin",
+        "c_fell"
+      ],
+      "pov": "c_ermyn",
+      "thread": "th_well",
+      "extras": [
+        {
+          "label": "a dale-wife of Holmdale and her small son",
+          "count": 2,
+          "fate": "go home down the high road at sunset, the child healed"
+        }
+      ],
+      "mood": {
+        "c_ermyn": {
+          "in": "steady and tender with the sick child",
+          "out": "weak with fever, uneasy"
+        },
+        "c_gerwin": {
+          "in": "watchful",
+          "out": "anxious for her"
+        }
+      },
+      "summary": "On a spring afternoon a dale-wife carries her son, choking with lung-fever, up to the Elder Well. Ermyn feels with her palm that the hurt will be a death-hurt by morning, heals him with the Elder Cup and takes the fever into herself for three days; the Cup will not heal again for thirty days. Gerwin cuts thirty notches in the door-post to count them off. Going home, the dale-wife warns them that men with the black tower of Greyhallow were asking after the keeper at Holmford, and Gerwin carries the fevered Ermyn in to the box-bed and sets the spent Cup in its niche.",
+      "theme_note": "the price of the Cup is paid in full before the reader sees anyone demand it",
+      "uses_skills": [
+        {
+          "who": "c_ermyn",
+          "skill": "k_cup"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_ermyn",
+          "item": "i_cup"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "On a mild spring afternoon a dale-wife from Holmdale toils up from the high road to the Elder Well with her small son in her arms, choking and burning with lung-fever. Ermyn, a tall maiden with her black hair in one long plait and grey-green eyes, comes from the house with the Elder Cup in her hand; Gerwin, her warden, broad-shouldered, his yellow hair cut short and a white scar through his left eyebrow, the black tower cut from his grey surcoat, stands by the basin with his great wolfhound Fell, long grey muzzle and amber eyes, at his knee.",
+          "changes": [
+            {
+              "type": "rumour",
+              "skill": "k_cup",
+              "text": "the keeper of the Elder Well heals with the Elder Cup what no leech can mend, but only once in thirty days"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Ermyn lays her palm on the child's breast and feels that the fever is not yet a death-hurt, but will be one by morning; she sits on the stone seat by the basin, speaks the name of the Elder Well, and the Cup fills with the well's water in her hand.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "The child drinks from her hand; the fever goes out of him and comes into her, so that she shakes and coughs on the seat while he sits up in his mother's lap and asks for bread.",
+          "key": true,
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_ermyn",
+              "skill": "k_cup",
+              "text": "takes the dale child's lung-fever into her own body for three days"
+            },
+            {
+              "type": "injury",
+              "who": "c_ermyn",
+              "add": "the dale child's lung-fever, for three days"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "The dale-wife weeps and offers a cheese and a fleece; Ermyn tells her the price: the fever will lie on the keeper three days, a death-hurt taken would kill her, and the Cup heals once in thirty days and no more. Gerwin draws his knife and cuts thirty notches in the house door-post, saying he will pare one away each morning until the Cup can heal again.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_tally",
+              "text": "thirty notches cut in the door-post of the keepers' house, one to be pared away each morning"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Going down to the high road at sunset with her child, the dale-wife turns back to warn them that men with a black tower on their coats were at the ford of Holmford yesterday, asking what day the keeper had last used the Cup.",
+          "key": true,
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_riders",
+              "text": "What do the men of Greyhallow want with the keeper, and why do they ask when the Cup was last used?"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Gerwin carries Ermyn in to the box-bed by the hearth and sets the spent Cup in its niche above it; Ashild is away down the dale at the lambing. Burning with the fever, Ermyn tells him her mother Wynna died at Greyhallow of Hulmar's lie, and that Greyhallow has had one keeper's life and shall never have a gift of hers.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": null
+            },
+            {
+              "type": "reveal",
+              "secret": "s_wynna",
+              "to": "knows"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "the safety of the well",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "afternoon",
+      "light": {
+        "sources": [
+          {
+            "what": "soft spring sunlight slanting over the wood, turning to a red sunset above the high road",
+            "lit": true
+          },
+          {
+            "what": "the hearth fire in the keepers' house, at the very end",
+            "placed_at": "sp_house",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "a mild spring afternoon after a morning shower, the grass still wet and shining; the sun goes down red above the high road to the west as the dale-wife leaves; the last of the scene is by the hearth-fire indoors"
+      }
+    },
+    {
+      "id": "s1-2",
+      "place": "p_elderwell",
+      "spot": "sp_house",
+      "present": [
+        "c_gerwin",
+        "c_ermyn",
+        "c_fell",
+        "c_ragnald",
+        "c_odric"
+      ],
+      "pov": "c_gerwin",
+      "thread": "th_well",
+      "fight": true,
+      "extras": [
+        {
+          "label": "men-at-arms of Greyhallow with torches",
+          "count": 8,
+          "faction": "f_greyhallow",
+          "fate": "carry off the keeper and the Cup by the high road; one is cut in the arm by Gerwin"
+        }
+      ],
+      "mood": {
+        "c_gerwin": {
+          "in": "watchful and weary by the hearth",
+          "out": "beaten senseless, despairing"
+        },
+        "c_ermyn": {
+          "in": "fevered and half asleep",
+          "out": "carried off, afraid"
+        },
+        "c_ragnald": {
+          "in": "cold resolve",
+          "out": "grim satisfaction"
+        },
+        "c_odric": {
+          "in": "mild",
+          "out": "content"
+        }
+      },
+      "summary": "That night a woman's voice at the door begs the keeper for a choking child; Gerwin opens to find no dale-wife but torches, armed men of Greyhallow, Lord Ragnald and his old steward Odric. Ragnald, who believes Ermyn let his uncle die for spite, has come to carry her and the Cup to Greyhallow to heal his wasting son; told the Cup is spent for thirty days, he takes her anyway, on Odric's mild counsel that she may wait out the days at the boy's side. Gerwin holds the door with his sword until a man who came round by the byre clubs him down from behind; the last he sees is Odric wrapping the fevered Ermyn in his own cloak, and the torches going away down to the high road.",
+      "theme_note": "Greyhallow comes to collect what it thinks the well owes it",
+      "uses_skills": [
+        {
+          "who": "c_gerwin",
+          "skill": "k_sword"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_gerwin",
+          "item": "i_sword"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Near midnight Ermyn lies in the box-bed shaking with the fever and Gerwin sits by the hearth with his sword across his knees, when a woman's voice outside the door cries that her child is choking and begs the keeper for the love of God.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Gerwin unbars the door and finds no dale-wife but torches and eight men-at-arms with the black tower on their coats, a woman of the household who did the crying, and Lord Ragnald of Greyhallow, tall and lean, his black beard cut close, his uncle's seal-ring on his thumb, beside an old man on a mule, small and stooping, with a soft white beard, mild pale-blue eyes and keys at his girdle: Odric the steward.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_gerwin",
+              "to": "c_ragnald",
+              "set": {
+                "type": "enemy at the door",
+                "feeling": "anger and dread"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Ragnald says his son Wulfric is wasting to death and the keeper shall heal him, since she let his uncle die at her feet for spite; Gerwin answers that the Cup was spent this very day and will not heal for thirty days. Odric says mildly that the dale-folk told them as much at the ford this evening, and that the keeper may as well wait out the thirty days at the boy's bedside as here, and no harm meant.",
+          "key": true,
+          "changes": [
+            {
+              "type": "false_belief",
+              "who": "c_ragnald",
+              "id": "fb_spite",
+              "about": "s_wynna",
+              "holds": "the keeper let Lord Hulmar die at the Elder Well out of spite"
+            },
+            {
+              "type": "plant",
+              "id": "pl_night",
+              "text": "Odric already knew at the ford that the Cup was spent that very day, yet they rode on to the well that night"
+            },
+            {
+              "type": "clock",
+              "faction": "f_greyhallow",
+              "goal": "g_heal",
+              "advance": 1
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Ragnald bids his men take the keeper and the Cup; Gerwin holds the narrow house door with his sword and cuts the first man in the arm, and Fell flies at the second and is clubbed down on the threshold.",
+          "changes": []
+        },
+        {
+          "id": "e5",
+          "text": "A man who has come round through the byre at the back strikes Gerwin on the head from behind with a cudgel; he falls, and Ragnald takes the Elder Cup from its niche and his men take Gerwin's sword from his hand.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_gerwin",
+              "add": "a broken head from a cudgel",
+              "by": "c_ragnald"
+            },
+            {
+              "type": "item",
+              "item": "i_cup",
+              "to": "c_ragnald",
+              "taken": true
+            },
+            {
+              "type": "item",
+              "item": "i_sword",
+              "to": "c_ragnald",
+              "taken": true
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "As the dark takes him, Gerwin sees old Odric wrap the fevered Ermyn kindly in his own grey cloak and have her lifted before a rider, and the torches go away down the clearing to the high road.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_ermyn",
+              "to": "c_odric",
+              "set": {
+                "type": "stranger of Greyhallow",
+                "feeling": "wary thanks for his kindness"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "Gerwin's guard over the keeper",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "midnight",
+      "light": {
+        "sources": [
+          {
+            "what": "the low hearth fire in the keepers' house",
+            "placed_at": "sp_house",
+            "lit": true
+          },
+          {
+            "what": "pine torches held by the men of Greyhallow outside the door",
+            "lit": true
+          },
+          {
+            "what": "a half moon over Ashenleigh, low in the east",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "half",
+        "note": "a cold clear spring night with white frost coming on the grass; inside, only the red hearth-glow; when the door opens the torchlight floods in yellow and smoky, and the half moon stands over the black wood to the east"
+      }
+    }
+  ]
+}

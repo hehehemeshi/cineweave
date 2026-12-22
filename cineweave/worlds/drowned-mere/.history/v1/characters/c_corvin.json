@@ -1,0 +1,61 @@
+{
+  "id": "c_corvin",
+  "name": "Corvin",
+  "age_at_start": 30,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_holmstead",
+  "house": "none",
+  "title": "knight",
+  "role": "the sworn knight of Lord Thurstan, called the Black Knight of Holmstead",
+  "want": "to do his lord's bidding and keep the fen safe, and not to think on what his armour is",
+  "wound": "he remembers dying in the hills and does not remember what he paid to live",
+  "voice": {
+    "register": "slow, courteous, few words; thou to Hild once he trusts her",
+    "catchphrase": "I have sworn it",
+    "address": {
+      "c_thurstan": "lord",
+      "c_hild": "dame, later Hild",
+      "c_odo": "goodman"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_sedgewick",
+    "skills": {
+      "k_pact": 1,
+      "k_sword": 1
+    },
+    "knows": {
+      "s_pact": "suspects"
+    },
+    "oaths": [
+      {
+        "to": "c_thurstan",
+        "kind": "fealty",
+        "text": "to serve Lord Thurstan with his sword and do his bidding"
+      }
+    ],
+    "relations": {
+      "c_thurstan": {
+        "type": "knight to lord",
+        "feeling": "loyal, and in his debt"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and heavy-shouldered",
+    "face": "grey eyes, a close black beard, a white scar across the bridge of the nose",
+    "marks": "",
+    "dress": "the black armour over a dark red surcoat, no helm in peace",
+    "habit": "turns his left gauntlet round and round on his wrist when he is troubled"
+  },
+  "arc": {
+    "start": "strength is worth any price if it keeps his oath",
+    "end": "some strength costs more than the man who holds it"
+  },
+  "standing": {
+    "reputation": "the knight no blade can bite",
+    "truth": "a man slowly being eaten by his own armour"
+  }
+}

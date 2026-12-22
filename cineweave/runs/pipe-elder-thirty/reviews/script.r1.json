@@ -1,0 +1,22 @@
+{
+  "task_id": "sa-script",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s1-2/b11",
+      "issue": "Gerwin says the law wrong: 'Lay hands on a keeper of the holy well ... and the Church and every neighbour will put you out.' world/society.json says only 'a lord who SLAYS a keeper of the holy well is put out by the Church and his neighbours'. As written, Ragnald lays hands on her two beats later, nothing comes of it, and the rule Odric's whole design rests on (s_design: the lord hangs a keeper and is put out) no longer works: if laying hands were enough, Ragnald would already be undone and Odric would not need the boy dead. The proposal's rationale also repeats the wrong form ('lays hands on a keeper').",
+      "required_change": "Rewrite b11 to the canon threshold, e.g. 'The keepers are under no lord. Slay a keeper of the holy well, Ragnald, and the Church and every neighbour will put you out.' Fix the rationale line to match. Ragnald's own oath in s3-3 b11 ('lay a hand') is his vow, not the law, and may stay."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-2/b19",
+      "issue": "The climax beat does not carry why Ermyn lives or what she weighs. That the boy's hurt is not yet a death-hurt is only in b15; a writer seeing b18-b20 alone may write her drinking a death-hurt and dying, or the choice as a sacrifice of her life, which breaks h2 and the wish ('pays the Cup's price of her own choice and lives').",
+      "required_change": "In b19 add, in a clause, that her palm told her the boy's hurt is not yet a death-hurt, so she will bear it three days and live, while Gerwin's arm may never lift a sword again; keep the rest of the beat."
+    }
+  ],
+  "checks": {
+    "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 0",
+    "notes": "Cold read of all eight scripts against worlds/elder-thirty. Apply passes. Every event of every scene has beats, in event order; every speaker is present; every key event is shown happening on the page (healing, warning, taking, clubbing, notch, palm findings, posset and box, Odric's dose seen, Ragnald's oath, the naming, the knife, the choice, the oath of peace, the last notches). Times and light hold: s1-2 half moon low in the east near midnight fits a waning half, and s2-3 is rightly moonless at midnight two nights later; the day count (fever, 29 notches, twenty-ninth dusk, thirtieth sunrise, five weeks for Ashild) adds up. Outline-review remarks are met (threshold wake, door staged so Ermyn only assumes Ragnald left, small-dose motive in s3-1 b13, cords cut in s3-2 b17, four-man escort). Rules are told before they matter (palm by touch and taking the hurt as it stands in s1-1, common water in another hand in s2-2, hanging a man taken by night in s2-3), except the Church rule, misstated in s1-2 b11 (request 1). Clues to the poison are fairly planted (pl_away, posset, box, linen boast, market absence told in s3-1 before the reveal), Ragnald turns on what he saw, Odric's end follows from others' deeds, and all threads close. Request 2 is a small carry-over so the climax beat stands alone. Minor, no change required: (a) s3-1 b18 'her cloak': Ermyn has no cloak in her look; say 'the grey cloak Odric wrapped her in' so a writer does not guess; (b) s3-3 b8-b9 Ragnald says 'your/you' to Ermyn, then 'thy' in b11; pick one; (c) s2-2 b6 Ragnald reports the boy's four good days he did not see; 'they tell me' would help; (d) s3-3 never says Gerwin gets down from the horse before Ragnald mounts it in b18; (e) s3-2 does not say why Ragnald watched after refusing to spy in s3-1 b9; one clause in b8 ('thy count of the days would not leave me') would help, though the outline already accepted it. One more round should be enough."
+  }
+}

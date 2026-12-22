@@ -1,0 +1,126 @@
+{
+  "regions": [
+    {
+      "id": "r_wend",
+      "name": "the Wend valley",
+      "climate": "wet autumn, river mists at morning, early frost"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_wending",
+      "name": "Wending",
+      "type": "cloth-town",
+      "region": "r_wend",
+      "terrain": "a small walled town of weavers and dyers on the river Wend, with a stone bridge",
+      "controlled_by": null,
+      "signature": "the clack of looms in every street and blue dye-water in the river",
+      "spots": [
+        {
+          "id": "sp_loomhouse",
+          "name": "Gunnild's loom-house",
+          "detail": "a low house by the bridge, walls of whitened unburnt brick under a thatch, small high windows paned with horn; two great looms and hanks of wool hung from the beams"
+        },
+        {
+          "id": "sp_bridge",
+          "name": "the Wend bridge",
+          "detail": "an old stone bridge of three arches, a wayside cross at its middle"
+        }
+      ]
+    },
+    {
+      "id": "p_mirkhollow",
+      "name": "Mirkhollow Wood",
+      "type": "forest",
+      "region": "r_wend",
+      "terrain": "old oak and holly wood, deep in leaves, with one green track and many brooks",
+      "controlled_by": null,
+      "signature": "the brooks are loud and the birds are few",
+      "spots": [
+        {
+          "id": "sp_brook",
+          "name": "the Stony Brook",
+          "detail": "a brook with stepping stones and alder trees, a clearing on its far side"
+        }
+      ]
+    },
+    {
+      "id": "p_chapel",
+      "name": "the Chapel of the Seven Wells",
+      "type": "chapel",
+      "region": "r_wend",
+      "terrain": "a small grey chapel in a glade of the wood, with seven springs about it",
+      "controlled_by": "f_church",
+      "signature": "the sound of running water in every corner and a single bell",
+      "spots": [
+        {
+          "id": "sp_altar",
+          "name": "the chapel before the altar",
+          "detail": "a plain stone altar, a hanging lamp, a little loom set up on the floor"
+        },
+        {
+          "id": "sp_porch",
+          "name": "the chapel porch",
+          "detail": "an oaken door with iron bands and a stone bench under the eaves"
+        }
+      ]
+    },
+    {
+      "id": "p_ravenhold",
+      "name": "Ravenhold",
+      "type": "lord's hall",
+      "region": "r_wend",
+      "terrain": "a timber hall within an earthen wall on a hill above the river",
+      "controlled_by": "f_ravenhold",
+      "signature": "ravens on the roof-tree and a great hearth in the middle of the hall",
+      "spots": [
+        {
+          "id": "sp_hall",
+          "name": "the great hall",
+          "detail": "a long hall with benches, the lord's high seat at the end, the hearth smoking"
+        }
+      ]
+    },
+    {
+      "id": "p_hartsford",
+      "name": "Hart's Ford",
+      "type": "river ford",
+      "region": "r_wend",
+      "terrain": "a shallow ford of the Wend under willows",
+      "controlled_by": null,
+      "signature": "a white stone where the old lord fell"
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_wending",
+      "to": "p_mirkhollow",
+      "days": 1
+    },
+    {
+      "from": "p_mirkhollow",
+      "to": "p_chapel",
+      "days": 1
+    },
+    {
+      "from": "p_chapel",
+      "to": "p_ravenhold",
+      "days": 1
+    },
+    {
+      "from": "p_ravenhold",
+      "to": "p_hartsford",
+      "days": 1
+    },
+    {
+      "from": "p_ravenhold",
+      "to": "p_mirkhollow",
+      "days": 1
+    },
+    {
+      "from": "p_ravenhold",
+      "to": "p_wending",
+      "days": 1
+    }
+  ]
+}

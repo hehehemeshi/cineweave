@@ -1,0 +1,41 @@
+{
+  "id": "c_wystan",
+  "name": "Brother Wystan",
+  "age_at_start": 58,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_church",
+  "house": "none",
+  "title": "hermit-priest",
+  "role": "the hermit-priest of the Chapel of the Seven Wells",
+  "want": "to keep the chapel as a place where no lie is told",
+  "wound": "he once kept silent before a wrong and has never forgiven himself",
+  "voice": {
+    "register": "gentle, slow, a little merry",
+    "catchphrase": "God sees the weft and the warp",
+    "address": {
+      "c_elfled": "daughter",
+      "c_hamond": "my son",
+      "c_gaut": "forester"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_chapel"
+  },
+  "look": {
+    "build": "broad and stooped",
+    "face": "a round face and a white beard",
+    "marks": "",
+    "dress": "a brown habit with a rope girdle",
+    "habit": "hums psalms under his breath"
+  },
+  "arc": {
+    "start": "a priest should keep apart from the quarrels of lords",
+    "end": "a priest must stand up and bear witness"
+  },
+  "standing": {
+    "reputation": "a holy man",
+    "truth": "the only priest in the valley who will bless the loom"
+  }
+}

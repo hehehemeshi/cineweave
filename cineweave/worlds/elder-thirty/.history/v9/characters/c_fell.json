@@ -1,0 +1,33 @@
+{
+  "id": "c_fell",
+  "name": "Fell",
+  "age_at_start": 6,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": null,
+  "title": null,
+  "role": "Gerwin's great grey wolfhound",
+  "want": "to stay by his master and guard whom his master guards",
+  "wound": "",
+  "voice": {
+    "register": "no speech; a low growl, a deep bark",
+    "catchphrase": "",
+    "address": {}
+  },
+  "can_be_pov": false,
+  "speaks": false,
+  "initial": {
+    "place": "p_elderwell"
+  },
+  "look": {
+    "build": "a great rough-coated wolfhound, as tall as a yearling calf",
+    "face": "a long grey muzzle and amber eyes",
+    "marks": "a torn left ear",
+    "dress": "a collar of red leather with a brass ring",
+    "habit": "lies down across the feet of whoever he guards"
+  },
+  "standing": {
+    "reputation": "the knight's hound",
+    "truth": "a hound, and no more"
+  }
+}

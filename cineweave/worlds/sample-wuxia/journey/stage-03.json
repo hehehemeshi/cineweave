@@ -1,0 +1,211 @@
+{
+  "n": 3,
+  "place": "p_hannha",
+  "trial": "Bị phục kích ở đèo",
+  "gained": "được sư huynh cứu; gặp Thạch Tiểu Yên",
+  "lost": "lòng tin tuyệt đối vào sư huynh",
+  "realised": "Đường đao cứu mình giống vết chém giết thầy",
+  "stakes": "Chết ở đèo, hoặc sống mà mang một mối nghi",
+  "stakes_level": 3,
+  "scenes": [
+    {
+      "id": "s3-1",
+      "place": "p_hannha",
+      "spot": "sp_deo",
+      "days_before": 8,
+      "present": [
+        "c_han",
+        "c_lam"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "mood": {
+        "c_han": {
+          "in": "nóng lòng xuống núi",
+          "out": "biết ơn mà lạnh người"
+        },
+        "c_lam": {
+          "in": "lo cho sư đệ",
+          "out": "biết mình đã để lộ"
+        }
+      },
+      "extras": [
+        {
+          "label": "toán phục kích",
+          "count": 6,
+          "faction": "f_thietkieu",
+          "fate": "bị chém lui, hai người bị thương"
+        }
+      ],
+      "summary": "Đàm Thu Hàn bị người Thiết Kiều Bảo phục kích ở đèo; Khuất Bá Lâm xuất hiện giải vây.",
+      "theme_note": "Tình và nghĩa: Đàm Thu Hàn cảm ơn nhưng không nhìn vào mắt sư huynh",
+      "uses_skills": [
+        {
+          "who": "c_han",
+          "skill": "k_kiem"
+        },
+        {
+          "who": "c_lam",
+          "skill": "k_doankieu"
+        }
+      ],
+      "recalls": [
+        "m_chuonggio"
+      ],
+      "secrets_in_play": [
+        "s_killer"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Trong sương, một toán người Thiết Kiều Bảo chặn đèo. Đàm Thu Hàn chống đỡ bằng kiếm pháp, yếu thế dần.",
+          "changes": [
+            {
+              "type": "faction",
+              "a": "f_thinhtuyet",
+              "b": "f_thietkieu",
+              "relation": "thù địch"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Khuất Bá Lâm xông vào, lần đầu dùng Đoạn Kiều Đao trước mặt sư đệ, chém lui cả toán.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "add_debt": "cứu mạng ở Hàn Nha Lĩnh"
+            },
+            {
+              "type": "memory",
+              "who": "c_han",
+              "id": "m_duongdao",
+              "text": "đường đao của sư huynh, chém chéo từ vai trái xuống"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Đàm Thu Hàn nhận ra đường đao ấy giống vết chém trên người sư phụ. Hắn không nói ra.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_han",
+              "secret": "s_killer",
+              "to": "suspects",
+              "how": "inferred"
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "set": {
+                "feeling": "kính trọng, bắt đầu nghi ngờ"
+              }
+            },
+            {
+              "type": "belief",
+              "who": "c_han",
+              "to": "Ngay cả sư huynh cũng có thể giấu mình"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "lòng tin vào sư huynh",
+        "in": "+",
+        "out": "-"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "s3-2",
+      "place": "p_hannha",
+      "spot": "sp_chandeo",
+      "present": [
+        "c_han",
+        "c_lam",
+        "c_yen"
+      ],
+      "pov": "c_han",
+      "thread": "th_yen",
+      "mood": {
+        "c_han": {
+          "in": "rối",
+          "out": "dè chừng mà tò mò"
+        },
+        "c_lam": {
+          "in": "cảnh giác",
+          "out": "bực"
+        },
+        "c_yen": {
+          "in": "liều",
+          "out": "vương vấn"
+        }
+      },
+      "summary": "Đêm đó dưới chân đèo, Thạch Tiểu Yên tìm đến báo rằng trong bảo sẽ còn cử người xuống.",
+      "theme_note": "Người của phía kẻ thù lại là người đầu tiên nói thật",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Thạch Tiểu Yên báo tin rồi hỏi thẳng Khuất Bá Lâm học đao pháp ấy ở đâu. Khuất Bá Lâm cười cho qua.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_yen",
+              "to": "c_lam",
+              "set": {
+                "type": "người lạ",
+                "feeling": "ghét, ngờ hắn đang giấu điều gì"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_lam",
+              "to": "c_yen",
+              "set": {
+                "type": "người lạ",
+                "feeling": "coi là mối nguy cho sư đệ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Đàm Thu Hàn tiễn Thạch Tiểu Yên một quãng. Cả hai đều biết hai nhà đang là thù.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_yen",
+              "set": {
+                "type": "người lạ",
+                "feeling": "dè chừng, có thiện cảm",
+                "obstacle": "hai phái đang thù địch"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_yen",
+              "to": "c_han",
+              "set": {
+                "type": "người lạ",
+                "feeling": "có cảm tình",
+                "obstacle": "hai phái đang thù địch"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "người nói thật",
+        "in": "-",
+        "out": "+"
+      },
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

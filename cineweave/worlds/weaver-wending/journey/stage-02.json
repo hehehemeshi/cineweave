@@ -1,0 +1,246 @@
+{
+  "n": 2,
+  "place": "p_mirkhollow",
+  "trial": "Cross the wood with Osbert's men behind them",
+  "gained": "the hermit's blessing",
+  "lost": "Hamond's blood",
+  "realised": "Osbert already fears the pilgrim",
+  "stakes": "they are taken in the wood and the cloak is burned",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_mirkhollow",
+      "spot": "sp_brook",
+      "days_before": 1,
+      "present": [
+        "c_hamond",
+        "c_elfled",
+        "c_gaut"
+      ],
+      "pov": "c_hamond",
+      "thread": "th_truth",
+      "mood": {
+        "c_hamond": {
+          "in": "watchful",
+          "out": "wounded but fierce"
+        },
+        "c_elfled": {
+          "in": "weary",
+          "out": "frightened and brave"
+        },
+        "c_gaut": {
+          "in": "sure of his prey",
+          "out": "baffled"
+        }
+      },
+      "extras": [
+        {
+          "label": "two foresters of Ravenhold",
+          "count": 2,
+          "faction": "f_ravenhold",
+          "fate": "one wounded, both driven off"
+        }
+      ],
+      "summary": "At the Stony Brook, Gaut and two foresters fall on them; Hamond fights them off with the sword from his staff but takes an arrow in the arm, and Elfled hides the cloak.",
+      "theme_note": "the truth is already being hunted",
+      "uses_skills": [
+        {
+          "who": "c_hamond",
+          "skill": "k_sword"
+        },
+        {
+          "who": "c_gaut",
+          "skill": "k_bow"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_hamond",
+          "item": "i_sword"
+        },
+        {
+          "who": "c_gaut",
+          "item": "i_gautbow"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "They walk all day under the oaks of Mirkhollow and come at evening to the Stony Brook with its stepping stones.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "An arrow strikes the alder by Hamond's head, and Gaut the forester and two men in green come out of the trees on the far bank.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_ravenhold",
+              "goal": "g_pilgrim",
+              "advance": 1
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Gaut calls on the pilgrim to give up the cloak in the name of the lord of Ravenhold.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_hamond",
+              "secret": "s_murder",
+              "to": "suspects",
+              "how": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Elfled hides the cloak under her kirtle while Hamond draws his sword from his staff and wades across the brook.",
+          "changes": []
+        },
+        {
+          "id": "e5",
+          "text": "Hamond wounds one forester and drives the other back, but an arrow from Gaut pierces his left arm.",
+          "key": true,
+          "changes": [
+            {
+              "type": "injury",
+              "who": "c_hamond",
+              "add": "an arrow wound in the left arm",
+              "by": "c_gaut"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "The foresters fall back into the dark wood, and Elfled binds Hamond's arm with a strip of her hood.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_hamond",
+              "to": "c_elfled",
+              "add_debt": "bound his wound in the wood"
+            },
+            {
+              "type": "relation",
+              "from": "c_gaut",
+              "to": "c_hamond",
+              "set": {
+                "type": "quarry",
+                "feeling": "grudging respect"
+              }
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "safety of the quest",
+        "in": "+",
+        "out": "-"
+      }
+    },
+    {
+      "id": "s2-2",
+      "place": "p_chapel",
+      "spot": "sp_porch",
+      "days_before": 1,
+      "present": [
+        "c_elfled",
+        "c_hamond",
+        "c_wystan"
+      ],
+      "pov": "c_elfled",
+      "thread": "th_truth",
+      "mood": {
+        "c_elfled": {
+          "in": "anxious",
+          "out": "steady"
+        },
+        "c_wystan": {
+          "in": "wary of strangers",
+          "out": "willing"
+        },
+        "c_hamond": {
+          "in": "in pain",
+          "out": "unburdened"
+        }
+      },
+      "summary": "At the Seven Wells, Brother Wystan will bless the loom only if the asker tells him his true name and errand in confession; Hamond does, and Wystan agrees.",
+      "theme_note": "a lawful truth needs a witness who cannot lie",
+      "events": [
+        {
+          "id": "e1",
+          "text": "At noon they come into a glade with seven springs and a small grey chapel, and an old hermit in a brown habit comes out to the porch.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Elfled asks Brother Wystan to bless a loom before his altar so that she may weave a day that is past.",
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Wystan says he will not bless a loom for a man whose name he does not know, and bids the pilgrim confess to him.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Hamond confesses to Wystan inside the chapel while Elfled waits on the stone bench in the porch.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_wystan",
+              "secret": "s_identity",
+              "to": "knows",
+              "how": "confession",
+              "from": "c_hamond"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_wystan",
+              "secret": "s_murder",
+              "to": "suspects",
+              "how": "confession",
+              "from": "c_hamond"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Wystan comes out grave and tells Elfled: not now, but at sunset he will bless the loom; the morrow is the Feast of Saint Elwin; and he warns her again of the price to her eyes.",
+          "key": true,
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_wystan",
+              "to": "c_elfled",
+              "set": {
+                "type": "priest and penitent",
+                "feeling": "tender pity"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Elfled sets up a little loom on the chapel floor and makes ready the warp, but leaves it unblessed and unwoven, and they sit and wait for the sun to go down.",
+          "key": true,
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_feast",
+              "text": "Wystan says the morrow is the Feast of Saint Elwin"
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "the lawfulness of the weaving",
+        "in": "-",
+        "out": "+"
+      }
+    }
+  ]
+}

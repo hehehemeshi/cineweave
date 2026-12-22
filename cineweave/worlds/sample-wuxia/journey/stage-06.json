@@ -1,0 +1,257 @@
+{
+  "n": 6,
+  "place": "p_thietkieu",
+  "trial": "Đòi món thù trước mặt người mình nợ",
+  "gained": "món thù được trả bằng cách của mình",
+  "lost": "ý muốn giết người",
+  "realised": "Ơn và thù không xoá được nhau; phải trả cả hai",
+  "stakes": "Giết cha của ân nhân, hoặc tha kẻ giết thầy",
+  "stakes_level": 5,
+  "scenes": [
+    {
+      "id": "s6-1",
+      "place": "p_thietkieu",
+      "spot": "sp_cauxich",
+      "days_before": 2,
+      "present": [
+        "c_han",
+        "c_van",
+        "c_lam"
+      ],
+      "pov": "c_han",
+      "thread": "th_thu",
+      "value": {
+        "name": "công lý cho sư phụ",
+        "in": "-",
+        "out": "+"
+      },
+      "mood": {
+        "c_han": {
+          "in": "tĩnh, lạnh",
+          "out": "trống mà nhẹ"
+        },
+        "c_van": {
+          "in": "khinh",
+          "out": "nhục, không hiểu vì sao còn sống"
+        },
+        "c_lam": {
+          "in": "giằng xé",
+          "out": "đã chọn"
+        }
+      },
+      "summary": "Trên cầu xích, Đàm Thu Hàn đấu Khuất Mộ Vân; Khuất Bá Lâm đứng chặn người trong bảo để trận đấu chỉ còn hai người.",
+      "theme_note": "Trả thù cho thầy mà không lấy mạng cha của ân nhân: trả cả hai món",
+      "uses_skills": [
+        {
+          "who": "c_han",
+          "skill": "k_kiem",
+          "decisive": true
+        },
+        {
+          "who": "c_han",
+          "skill": "k_thinhtuyet"
+        },
+        {
+          "who": "c_van",
+          "skill": "k_doankieu"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_han",
+          "item": "i_kiem_han"
+        }
+      ],
+      "recalls": [
+        "m_duongdao"
+      ],
+      "secrets_in_play": [
+        "s_killer"
+      ],
+      "extras": [
+        {
+          "label": "người Thiết Kiều Bảo",
+          "count": 8,
+          "faction": "f_thietkieu",
+          "fate": "bị Khuất Bá Lâm chặn ở đầu cầu, không ai qua được"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Khuất Bá Lâm rút đao đứng ở đầu cầu, quay lưng về phía sư đệ, mặt hướng vào bảo.",
+          "changes": [
+            {
+              "type": "answer",
+              "question": "q_side"
+            },
+            {
+              "type": "false_belief",
+              "who": "c_van",
+              "id": "fb_lam",
+              "drop": true
+            },
+            {
+              "type": "relation",
+              "from": "c_van",
+              "to": "c_lam",
+              "set": {
+                "feeling": "đau như bị phản bội lần nữa"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_lam",
+              "to": "c_van",
+              "set": {
+                "feeling": "thương mà không theo"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Khuất Mộ Vân ra ba đao chéo. Đàm Thu Hàn giữ sức bằng nội công, chờ nhịp sườn phải hở, rồi một kiếm cắt gân tay cầm đao.",
+          "changes": [
+            {
+              "type": "payoff",
+              "plant": "p_hosuon"
+            },
+            {
+              "type": "injury",
+              "who": "c_van",
+              "add": "đứt gân tay phải, không cầm đao được nữa"
+            },
+            {
+              "type": "item",
+              "item": "i_dao_van",
+              "to": "c_lam"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Đàm Thu Hàn thu kiếm. Hắn nói món thù của sư môn đã trả, mạng lão là món nợ hắn trả cho sư huynh.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_van",
+              "settle_grudge": "giết sư phụ",
+              "set": {
+                "feeling": "hết hận, chỉ còn thương hại"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "settle_debt": "lo hậu sự cho sư phụ"
+            },
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_lam",
+              "settle_debt": "cứu mạng ở Hàn Nha Lĩnh",
+              "set": {
+                "feeling": "vẫn là sư huynh"
+              }
+            },
+            {
+              "type": "faction",
+              "a": "f_thinhtuyet",
+              "b": "f_thietkieu",
+              "relation": "đình chiến"
+            },
+            {
+              "type": "belief",
+              "who": "c_han",
+              "to": "Ơn và thù không xoá được nhau; phải trả cả hai"
+            },
+            {
+              "type": "reputation",
+              "who": "c_van",
+              "to": "kẻ giết Mạc Cô Chu, bị phế tay đao"
+            }
+          ]
+        }
+      ],
+      "thread_resolves": true,
+      "status": "reviewed"
+    },
+    {
+      "id": "s6-2",
+      "place": "p_vongnguyet",
+      "spot": "sp_hien",
+      "days_before": 5,
+      "present": [
+        "c_han",
+        "c_yen"
+      ],
+      "pov": "c_han",
+      "thread": "th_yen",
+      "value": {
+        "name": "mái nhà",
+        "in": "-",
+        "out": "+"
+      },
+      "mood": {
+        "c_han": {
+          "in": "trống",
+          "out": "bình yên"
+        },
+        "c_yen": {
+          "in": "lạ lẫm",
+          "out": "thuộc về"
+        }
+      },
+      "summary": "Về lại Vọng Nguyệt Trấn, Đàm Thu Hàn treo lại chuông gió dưới hiên nhà sư phụ; Thạch Tiểu Yên ở lại.",
+      "theme_note": "Món nợ với Thạch Tiểu Yên không trả bằng một việc, mà bằng việc ở cạnh nhau",
+      "recalls": [
+        "m_chuonggio"
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "Đàm Thu Hàn treo chuông gió mới. Tiếng chuông giống hệt đêm sư phụ mất, mà lần này hắn nghe được đến hết.",
+          "changes": [
+            {
+              "type": "memory",
+              "who": "c_han",
+              "id": "m_chuongmoi",
+              "text": "chuông gió mới dưới hiên, nghe đến hết"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Thạch Tiểu Yên hỏi có thể ở lại không. Hắn không trả lời, chỉ đưa nàng chiếc ghế thứ hai.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_han",
+              "to": "c_yen",
+              "set": {
+                "type": "người thương",
+                "obstacle": null
+              },
+              "settle_debt": "đưa quyển hạ và mở cửa ngục"
+            },
+            {
+              "type": "relation",
+              "from": "c_yen",
+              "to": "c_han",
+              "set": {
+                "type": "người thương",
+                "obstacle": null
+              }
+            }
+          ]
+        }
+      ],
+      "thread_resolves": true,
+      "status": "reviewed"
+    }
+  ],
+  "status": "reviewed"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "c_haverel",
+  "name": "Haverel Dunmere",
+  "age_at_start": 52,
+  "gender": "nam",
+  "pronoun": "ông",
+  "faction": "f_dunmere",
+  "house": "Dunmere",
+  "title": "lãnh chúa",
+  "role": "lãnh chúa của Brennmoor",
+  "want": "Lấy lại Hollin mà không ai biết cái giá đã trả",
+  "wound": "Sợ chết khi chưa được tha tội",
+  "voice": {
+    "register": "ấm áp, hay trích lời kinh, không bao giờ nói thẳng điều mình muốn",
+    "catchphrase": "Trời thấy hết",
+    "address": {"c_aldwen": "con trai", "c_tamsel": "thưa Cha", "c_varric": "kẻ cướp đất"}
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_dunmere",
+    "knows": {"s_thuocdoc": "knows"},
+    "relations": {
+      "c_aldwen": {"type": "lãnh chúa đối với chư hầu", "feeling": "quý như con, và sợ chàng biết", "hiding": "đã giết cha chàng"},
+      "c_varric": {"type": "kẻ đồng lõa cũ, nay là kẻ thù", "feeling": "căm"}
+    }
+  },
+  "look": {
+    "build": "thấp, bụng to",
+    "face": "râu bạc cắt ngắn",
+    "marks": "",
+    "dress": "áo lông chồn, chuỗi tràng hạt gỗ trên cổ tay",
+    "habit": "lần tràng hạt khi người khác nói"
+  },
+  "arc": {"start": "Đất của tổ tiên đáng giá một linh hồn", "end": "Đất của tổ tiên đáng giá một linh hồn"},
+  "standing": {"reputation": "lãnh chúa sùng đạo", "truth": "đã thuê giết người"}
+}

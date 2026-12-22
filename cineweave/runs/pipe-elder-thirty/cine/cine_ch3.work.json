@@ -1,0 +1,327 @@
+{
+ "scenes": [
+  {
+   "scene": "s3-1",
+   "set": "The tower bower of Greyhallow: a high chamber of grey dressed stone with two narrow east-facing windows cut deep in the wall. The great bed is hung with worn green wool, a fur coverlet rubbed thin by small fingers; an iron brazier of coals stands by it, the only fire. Rushes on the cold flags, a three-legged stool at the bedside, a heavy oak door to the turning stair, and beside it a corner where the hangings fall to the floor in a column of black.",
+   "props": [
+    "the Elder Cup",
+    "the yellow horn posset-cup with a silver lip",
+    "Odric's black horn box",
+    "Odric's horn lamp",
+    "the iron brazier",
+    "a three-legged stool",
+    "the green bed-hangings and fur coverlet"
+   ],
+   "weather": "sky indoors; the twenty-ninth evening, then the whole night by the red brazier; the windows go from dusk grey to black, then to the first grey of dawn at the end; the corner by the door where the hangings fall is black",
+   "ambience": "wind round the tower, the tick and settle of coals, the boy's thin breath, far hammering in the yard that stops at dusk, a first bird at the very end",
+   "music": "none - silence",
+   "costume": {
+    "c_ermyn": "a green kirtle kilted up for work, a grey hood, bare feet on the cold stone; Odric's grey cloak from the night she was taken, about her shoulders from nightfall",
+    "c_ragnald": "a black surcoat with a grey tower on the breast over mail, a black cloak, a sword at his side, the seal-ring on his thumb; he holds the Elder Cup only when he comes in",
+    "c_odric": "a long grey gown, a bunch of keys and a little black horn box hung at his girdle",
+    "c_wulfric": "a white linen shirt and a little gown of blue wool under a fur coverlet worn thin; flax hair dark with sweat; hurt: the poison laid in him a little each night since midwinter"
+   },
+   "grade": "dusk blue-grey in the windows against low brazier red; deep blue-black in the corner; by dawn a cold pale grey washing the red out"
+  },
+  {
+   "scene": "s3-3",
+   "set": "Elderwell at the seventh evening: a small clearing at the edge of Ashenleigh wood, a round mossy basin of grey stone under an old elder tree just coming into leaf, a flat stone seat by it, and twenty paces off the keepers' low house of grey field-stone with a turf roof, an oak door-post scratched with notches. Inside: one room, a hearth in the middle, a box-bed, a spinning stool, a niche above the hearth. The high road runs along the foot of the clearing to the west.",
+   "props": [
+    "the Elder Cup",
+    "Gerwin's sword in its red-leather scabbard",
+    "Ragnald's grey horse",
+    "Wulfric's apple",
+    "the notched door-post",
+    "Gerwin's knife",
+    "the sling on Gerwin's right arm"
+   ],
+   "weather": "sky clear; a warm still spring evening; the elder tree coming into leaf over the basin, long shadows of the wood across the clearing, the sun setting red above the high road as the riders go down",
+   "ambience": "the spring talking to itself, a blackbird, wind in new elder leaves, hooves and harness, the hound lapping, shavings falling, the last birds at sunset",
+   "music": "none until the last shot; then a soft low drone of a single bowed string, fading to silence",
+   "costume": {
+    "c_gerwin": "an old shirt of mail under a grey surcoat with the black tower cut from the breast, a short blue cloak, hair short again; no sword at his hip until sh7 (Ragnald carries it); right shoulder stitched and the arm strapped in a sling, too weak to close on a hilt; after sh7 the scabbarded sword rests in the sling",
+    "c_ermyn": "a green kirtle kilted up for work, a grey hood, bare feet throughout the scene, on the road and at the well; whole again, a little pale from the three days; no hurt",
+    "c_ragnald": "a black surcoat with a grey tower on the breast over mail, a black cloak, his own sword and Gerwin's sword in its red-leather scabbard slung at his belt, the seal-ring on his thumb; he gives Gerwin the sword in sh7",
+    "c_wulfric": "a white linen shirt and a little gown of blue wool, a fur coverlet round his shoulders; rosy, whole, an apple in his hand"
+   },
+   "grade": "warm still golden evening, long soft shadows of the wood, new-leaf green glowing at the edges; red-gold and violet at sunset"
+  }
+ ],
+ "shots": [
+  {
+   "shot": "s3-1-sh3",
+   "lens": {
+    "feel": "normal",
+    "dof": "medium",
+    "focus": "racks from the gallows seen at the window to the child on the bed"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut as Ragnald steps back from the bed; Ermyn goes to the window"
+   },
+   "sound": {
+    "sfx": [
+     "wind through the window slit",
+     "a distant saw ceasing",
+     "Fell shifting on the coverlet"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ermyn",
+     "emotion_from": "dread",
+     "emotion_to": "resolve softened by pity",
+     "face": "eyes narrow and fixed, skin going white, then the mouth sets hard and the eyes soften on the child",
+     "body": "rises, one hand flat on the stone sill, the Cup in the crook of her left arm; turns back with it against her chest",
+     "eyeline": "the new gallows, then the boy on the pillow",
+     "tone": "does not speak"
+    },
+    {
+     "who": "c_wulfric",
+     "emotion_from": "too weak to lift his head",
+     "emotion_to": "unchanged, sinking",
+     "face": "chin sunk, eyes half open, hair dark with sweat",
+     "body": "lies with hands open on the fur; cannot turn his head",
+     "eyeline": "the ceiling",
+     "tone": "does not speak"
+    }
+   ]
+  },
+  {
+   "shot": "s3-2-sh5",
+   "lens": {
+    "feel": "long",
+    "dof": "shallow",
+    "focus": "Ragnald's eyes"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut to a close on Ragnald on the dais, keeping the axis from the previous shot"
+   },
+   "sound": {
+    "sfx": [
+     "dead hush",
+     "the hearth",
+     "a sharp breath from the benches"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ragnald",
+     "emotion_from": "set and silent",
+     "emotion_to": "shamed anger hardening",
+     "face": "eyes hard and down, dry; the jaw working, the sleepless month all in his face, black beard flecked with grey",
+     "body": "steps up beside the board; the shoulders square; a slow push-in",
+     "eyeline": "Odric, locked, off-frame right",
+     "tone": "hoarse, level, cracks once on \"old friend\""
+    }
+   ]
+  },
+  {
+   "shot": "s3-2-sh9",
+   "lens": {
+    "feel": "normal",
+    "dof": "shallow",
+    "focus": "Ermyn's palm on the wound, then the faces"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut to a close group at the hearth after the fight"
+   },
+   "sound": {
+    "sfx": [
+     "tearing linen",
+     "a knife through cord",
+     "low voices"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ermyn",
+     "emotion_from": "afraid for Gerwin and the child",
+     "emotion_to": "torn between grief and resolve",
+     "face": "face intent and drawn, eyes closed as the palm reads, then opened on Gerwin",
+     "body": "kneels, right palm on his wound, then on the boy's breast, then back",
+     "eyeline": "Gerwin, then the boy",
+     "tone": "low, heard, even; she gives the verdict plainly"
+    },
+    {
+     "who": "c_gerwin",
+     "emotion_from": "stubborn, white with pain",
+     "emotion_to": "resigned, giving it away; glad for the child",
+     "face": "face white with pain and a faint steady smile for her",
+     "body": "sits against the pallet, right arm dropping dead and hanging, white-knuckled",
+     "eyeline": "down at her",
+     "tone": "weak, clear: give it to the lad"
+    },
+    {
+     "who": "c_wulfric",
+     "emotion_from": "near death",
+     "emotion_to": "near death",
+     "face": "eyes half shut, breath in shallows",
+     "body": "lies on the pallet beside them",
+     "eyeline": "up",
+     "tone": "does not speak"
+    },
+    {
+     "who": "c_ragnald",
+     "emotion_from": "set and silent",
+     "emotion_to": "shamed and grateful",
+     "face": "face grey with shame; jaw working, eyes down on the wound, dry",
+     "body": "stands over them, then kneels on one knee and winds linen tight round the wound with his own hands",
+     "eyeline": "down at Gerwin, then at Ermyn",
+     "tone": "low, rough: I release thee from my vow"
+    }
+   ]
+  },
+  {
+   "shot": "s3-2-sh11",
+   "lens": {
+    "feel": "normal",
+    "dof": "deep",
+    "focus": "the hearth group"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut from the close on the Cup to the medium of the hearth group"
+   },
+   "sound": {
+    "sfx": [
+     "the hearth",
+     "a child's hungry voice",
+     "a long exhale from the hall",
+     "a single sob"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ermyn",
+     "emotion_from": "calm, at peace",
+     "emotion_to": "weak with the poison, at peace",
+     "face": "face grey, eyes half closed, a calm spent smile",
+     "body": "sags at the edge of the pallet, one hand on the stone, cloak crumpled",
+     "eyeline": "toward the hearth, then the boy",
+     "tone": "a breath, a whisper"
+    },
+    {
+     "who": "c_wulfric",
+     "emotion_from": "trusting, about to be whole",
+     "emotion_to": "whole and hungry",
+     "face": "flushed cheeks, bright eyes, greedy and merry",
+     "body": "sits up, fur coverlet fallen to the waist, arms lifted",
+     "eyeline": "at his father",
+     "tone": "high, bright, demanding: bread"
+    },
+    {
+     "who": "c_ragnald",
+     "emotion_from": "held hope",
+     "emotion_to": "shamed and grateful, undone",
+     "face": "face hidden in both hands, shoulders shaking",
+     "body": "kneels beside his son, black cloak spread on the rushes, seal-ring bright on his thumb",
+     "eyeline": "nowhere, his face covered",
+     "tone": "a single sob"
+    },
+    {
+     "who": "c_gerwin",
+     "emotion_from": "tired and sure",
+     "emotion_to": "wounded and glad",
+     "face": "face softens into a smile",
+     "body": "sits on the bench, right arm bandaged, watches the boy",
+     "eyeline": "at the boy",
+     "tone": "does not speak"
+    }
+   ]
+  },
+  {
+   "shot": "s3-3-sh6",
+   "lens": {
+    "feel": "normal",
+    "dof": "medium",
+    "focus": "Ragnald kneeling, then Ermyn over him"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut to a low medium by the basin; Ragnald frame right, Ermyn frame left"
+   },
+   "sound": {
+    "sfx": [
+     "the water",
+     "wind in the elder leaves",
+     "a held pause"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ragnald",
+     "emotion_from": "humbled",
+     "emotion_to": "at peace, relief",
+     "face": "face stripped of pride, dry; head bowed, then lifted plain",
+     "body": "kneels on the wet stone, black cloak spread on the grass behind him, head bowed; rises with her hand on his forearm",
+     "eyeline": "up at Ermyn",
+     "tone": "low, plain, the pardon asked once"
+    },
+    {
+     "who": "c_ermyn",
+     "emotion_from": "whole again, glad",
+     "emotion_to": "pardoning, a first small smile",
+     "face": "face grave and still; eyes bright; then a small smile",
+     "body": "stands over him with the Cup to her chest; reaches out to lift him",
+     "eyeline": "down at him",
+     "tone": "plain, level, a keeper's voice"
+    }
+   ]
+  },
+  {
+   "shot": "s3-3-sh7",
+   "lens": {
+    "feel": "normal",
+    "dof": "shallow",
+    "focus": "the clasped left hands"
+   },
+   "transition_in": {
+    "type": "cut",
+    "why": "cut to a two-shot at the basin; the sword passes right"
+   },
+   "sound": {
+    "sfx": [
+     "the soft rasp of leather",
+     "the spring",
+     "a pause"
+    ],
+    "music": "none",
+    "silence": false
+   },
+   "performance": [
+    {
+     "who": "c_ragnald",
+     "emotion_from": "humbled",
+     "emotion_to": "at peace",
+     "face": "face open and humble, dry-eyed",
+     "body": "holds the scabbarded sword out in both hands; clasps Gerwin's left hand with a firm grip and gives a short nod",
+     "eyeline": "at Gerwin",
+     "tone": "does not speak"
+    },
+    {
+     "who": "c_gerwin",
+     "emotion_from": "content",
+     "emotion_to": "warm, at peace",
+     "face": "face stiff with pain, a slow smile",
+     "body": "takes the sword left-handed, tucks the scabbard into the crook of his sling, clasps with the left hand",
+     "eyeline": "at Ragnald",
+     "tone": "warm, dry, slow: a joke against himself"
+    }
+   ]
+  }
+ ],
+ "keyframes": []
+}

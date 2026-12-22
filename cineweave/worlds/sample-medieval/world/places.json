@@ -1,0 +1,48 @@
+{
+  "regions": [
+    {"id": "r_brennmoor", "name": "Brennmoor", "climate": "đồi thấp, đất đen, mưa phùn suốt mùa thu"}
+  ],
+  "places": [
+    {
+      "id": "p_dunmere",
+      "name": "Lâu đài Dunmere",
+      "type": "lâu đài của lãnh chúa",
+      "region": "r_brennmoor",
+      "terrain": "lâu đài đá trên gò, hào nước bao quanh, làng dưới chân tường",
+      "controlled_by": "f_dunmere",
+      "signature": "chuông nhà nguyện gõ giờ kinh, khói than bùn trong đại sảnh",
+      "spots": [
+        {"id": "sp_daisanh", "name": "đại sảnh", "detail": "lò sưởi lớn, ghế lãnh chúa trên bục gỗ, cờ nai trắng"},
+        {"id": "sp_nguyen", "name": "nhà nguyện trong tường thành", "detail": "phòng xưng tội có tấm lưới gỗ ngăn hai người"}
+      ]
+    },
+    {
+      "id": "p_hollin",
+      "name": "Cối xay Hollin",
+      "type": "thái ấp (làng và cối xay nước)",
+      "region": "r_brennmoor",
+      "terrain": "làng mười hai nóc nhà bên suối, cối xay nước bằng đá",
+      "controlled_by": "f_holt",
+      "signature": "tiếng bánh xe nước kẽo kẹt, bột mì bám trên mọi khung cửa",
+      "spots": [
+        {"id": "sp_coixay", "name": "sân cối xay", "detail": "bãi đất nện trước bánh xe nước, bao bột chất cao"}
+      ]
+    },
+    {
+      "id": "p_rungai",
+      "name": "Rừng Gai Đen",
+      "type": "rừng",
+      "region": "r_brennmoor",
+      "terrain": "rừng sồi già, bụi gai cao quá đầu, một lối mòn",
+      "controlled_by": null,
+      "signature": "không có tiếng chim sau hoàng hôn",
+      "spots": [
+        {"id": "sp_choi", "name": "chòi của Merrow Lisk", "detail": "mái rạ thấp, bó thảo dược treo kín xà, bếp lửa giữa nhà"}
+      ]
+    }
+  ],
+  "routes": [
+    {"from": "p_dunmere", "to": "p_hollin", "days": 2},
+    {"from": "p_hollin", "to": "p_rungai", "days": 1}
+  ]
+}

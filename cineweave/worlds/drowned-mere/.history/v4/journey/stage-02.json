@@ -1,0 +1,561 @@
+{
+  "n": 2,
+  "place": "p_mere",
+  "trial": "Follow the beast's trail to its lair",
+  "gained": "the truth of the beast",
+  "lost": "his belief that his strength is clean",
+  "realised": "the beast is made of his own memories",
+  "stakes": "they are caught on the open mere-shore and the beast kills them both",
+  "stakes_level": 2,
+  "scenes": [
+    {
+      "id": "s2-1",
+      "place": "p_mere",
+      "spot": "sp_shore",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_beast",
+      "mood": {
+        "c_hild": {
+          "in": "watchful",
+          "out": "pitying"
+        },
+        "c_corvin": {
+          "in": "stubborn",
+          "out": "stricken"
+        }
+      },
+      "summary": "The same morning Hild leads Corvin by the beast's trail to the shore of the Drowned Mere, where they find its lair full of gnawed bones, and among them a carved wooden horse that Corvin knows as his own and cannot remember. Hild reads the water there, but keeps what she saw until evening. Hild gives him her sealskin cloak to hold and cuts her finger on a sharp stone to read a still pool; mist rises off the mere and no bird is on it.",
+      "theme_note": "the price is found lying on the shore",
+      "uses_skills": [
+        {
+          "who": "c_hild",
+          "skill": "k_fen"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "At sunrise Corvin buckles the black armour on again, its joints cold and wet, over his bound and aching left shoulder; he carries no torch and no pitch-pot, for the pot went into the mere at dawn. The clear sunrise soon clouds over to a low white sky, and Hild, in her sealskin cloak with her black hair in two plaits, leads him on foot along the beast's trail of crushed reeds and black water to the shore of the Drowned Mere, where the roof of a drowned church shows above the still water. She does not know his name yet and calls him only 'knight'.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "On the grey sand they find the beast's lair, a ring of gnawed bones, and among them a child's carved wooden horse with one ear broken.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_horse",
+              "to": "c_corvin"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Corvin takes up the wooden horse and his hands shake, for he knows it as his own, a toy of his childhood, and cannot remember who carved it, and the memory never comes back to him; he puts it inside his jerkin.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "Hild cuts her finger over a still pool at the water's edge and reads the water; she goes white and is silent, and tells him only that she will say what she saw by the fire that evening, not here by the mere. What she saw is not told in this scene.",
+          "changes": [
+            {
+              "type": "cost_paid",
+              "who": "c_hild",
+              "skill": "k_fen",
+              "text": "a drop of her blood on the water"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_hild",
+              "secret": "s_beast",
+              "to": "knows",
+              "how": "saw"
+            }
+          ],
+          "key": true
+        }
+      ],
+      "value": {
+        "name": "Corvin's peace",
+        "in": "+",
+        "out": "-"
+      },
+      "time": "morning",
+      "light": {
+        "sources": [
+          {
+            "what": "cold daylight: clear at sunrise, then a low white sky",
+            "lit": true
+          }
+        ],
+        "sky": "overcast",
+        "moon": "none",
+        "note": "begins at sunrise in clear light, which soon clouds over to a low white sky; mist rises off the mere; no torch is carried"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Sunrise, the morning after the fight.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Corvin buckles the black armour on again, its joints cold and wet, over his bound and aching left shoulder. He carries no torch and no pitch-pot.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "The clear sunrise clouds over to a low white sky. Mist rises off the mere, and no bird is on it.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Hild, her sealskin cloak over her brown kirtle, black hair in two plaits, leads him on foot along the beast's trail: reeds crushed and beaten down, black water in the prints.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Corvin is still weak; he stumbles more than once, and she takes him by the hand.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "They come out on the shore of the Drowned Mere: grey wet sand running down into black, still water, and out on the water the roof of a drowned church.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "This is the place, knight, sure enough. The very place.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "Where the shore bends round, in a hollow sunk below the strand, lies a ring of gnawed bones, great and little, some whole, some broken, some just dust.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "action",
+          "text": "Among them lies a child's carved wooden horse, one ear broken off.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Corvin takes up the wooden horse, and his hands shake. He knows it as his own, a toy he loved as a boy, and cannot think who made it.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "He thrusts it inside his jerkin.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "Further along the shore Hild stops by a still pool at the water's edge, takes off her sealskin cloak, rolls it up and puts it into his hands.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "Hold this, knight, if thou wilt. The water is clear and still; I must read it quickly, lest aught trouble it.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "She kneels, cuts her finger on a sharp stone and lets the blood drop on the still pool.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "She starts up as one stricken. Her face goes white, her eyes wide, and she says nothing.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "I will tell thee what I see, but not here by the mere. By the fire this evening I will tell thee.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "action",
+          "text": "She turns and leads him back towards the hut. Corvin follows, his heart heavy and sick.",
+          "events": [
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-2",
+      "place": "p_hut",
+      "spot": "sp_hutdoor",
+      "days_before": 0,
+      "present": [
+        "c_corvin",
+        "c_hild"
+      ],
+      "pov": "c_corvin",
+      "thread": "th_witch",
+      "mood": {
+        "c_corvin": {
+          "in": "stricken",
+          "out": "resolved"
+        },
+        "c_hild": {
+          "in": "pitying",
+          "out": "tender"
+        }
+      },
+      "summary": "That evening in the hut Corvin tells Hild how he got the armour; she tells him the beast is made of his memories and every victory feeds it; he swears not to fight in the armour again. Then they see torches on the log-path. When she says she will keep his memories, he takes her hand and kisses it.",
+      "theme_note": "strength confessed becomes a burden shared",
+      "events": [
+        {
+          "id": "e1",
+          "text": "That evening inside the hut, by the peat fire and the fish-oil lamp in its horn, with the black armour unbuckled and lying silent by the wall, the wooden horse inside his jerkin and his left shoulder bound, Corvin tells Hild how, seven years ago, dying after a lost battle, he crawled into the mere and a voice out of the water, the mere's voice, gave him the armour. Until he tells her his name she calls him only 'knight'.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_hild",
+              "secret": "s_pact",
+              "to": "knows",
+              "how": "told",
+              "from": "c_corvin"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e2",
+          "text": "Hild tells him what the water showed her at the mere: the beast was not born but made, out of the memories the armour has taken from him, and every fight he wins makes it stronger; and she has been hunting the beast since the summer, never sending it.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_beast",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hild"
+            },
+            {
+              "type": "answer",
+              "question": "q_beast"
+            },
+            {
+              "type": "knowledge",
+              "who": "c_corvin",
+              "secret": "s_innocent",
+              "to": "knows",
+              "how": "told",
+              "from": "c_hild"
+            }
+          ],
+          "key": true
+        },
+        {
+          "id": "e3",
+          "text": "Corvin swears to Hild that he will not fight in the black armour again, whatever comes.",
+          "changes": [
+            {
+              "type": "belief",
+              "who": "c_corvin",
+              "to": "some strength costs more than the man who holds it"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Hild asks him his name as a man and not as a knight, and he tells her it is Corvin; she says she will keep his memories for him if he tells them to her.",
+          "changes": [
+            {
+              "type": "relation",
+              "from": "c_hild",
+              "to": "c_corvin",
+              "set": {
+                "type": "friend",
+                "feeling": "tenderness"
+              }
+            },
+            {
+              "type": "relation",
+              "from": "c_corvin",
+              "to": "c_hild",
+              "set": {
+                "type": "friend",
+                "feeling": "love he does not name"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Late in the night they stand at the door at the head of the ladder and see a line of torches far off across the fen, coming along the log-path from Sedgewick; the scene ends as they watch, and no one arrives yet.",
+          "changes": [
+            {
+              "type": "clock",
+              "faction": "f_holmstead",
+              "goal": "g_witch",
+              "advance": 1
+            }
+          ]
+        }
+      ],
+      "value": {
+        "name": "hope",
+        "in": "-",
+        "out": "+"
+      },
+      "time": "evening",
+      "light": {
+        "sources": [
+          {
+            "what": "the peat fire",
+            "placed_at": "p_hut",
+            "lit": true
+          },
+          {
+            "what": "the fish-oil lamp in its horn",
+            "placed_at": "sp_hutdoor",
+            "lit": true
+          },
+          {
+            "what": "a line of torches far off on the log-path from Sedgewick",
+            "placed_at": "the log-path from Sedgewick",
+            "lit": true
+          }
+        ],
+        "sky": "indoors",
+        "moon": "none",
+        "note": "evening inside the hut by peat fire and horn lamp; firelight flickers on the armour by the wall. The last beats (b18-b20) are late in the night at the door: chill mist over the fen, far torches on the log-path"
+      },
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "That evening. Inside Hild's hut.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Hild sits on the bench before the peat fire, the fish-oil lamp burning in its horn. Corvin stands beside her. The black armour lies unbuckled and silent by the wall, the firelight flickering over it.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Corvin is in his jerkin, the wooden horse inside it, his left shoulder bound.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "Knight, I wot not what thou art. But once more I would ask thee of thy tale.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "Seven years ago we fought a battle in the hills, and all went ill, and our folk were slain. So I lay down to die.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "I crawled down to the mere, and I heard a sound as of a voice, and it came from the mere: 'Lay thy hand on the water, and thou shalt find armour.'",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "I plunged in, and felt the coldness of the water. When I awoke on the shore, I was clad in black armour, and I knew that I should live.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "Knight, I will tell thee what I have seen in the water at the mere. This beast was not born, but made.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "It is made of the memories which the armour hath taken from thee, and each time thou winnest a battle, it groweth stronger.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Corvin's hand goes to the wooden horse inside his jerkin.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "I have been hunting this beast since the summer, and never sending it on its way.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "Dame, I swear to thee that I will not fight again in this armour, whatever may betide.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "What is thine earthly name? Not the knight's: the man's. I have called thee knight so often that I know no other name for thee.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "My name is Corvin; but my mother's name the mere hath taken.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "speaker": "c_hild",
+          "text": "Then tell me thy memories, Corvin, and I will keep them for thee.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "He takes her hand and kisses it.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "transition",
+          "text": "Late in the night.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "They stand together at the door at the head of the ladder and look out on the fen; the air is chill and misty.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "dialogue",
+          "speaker": "c_corvin",
+          "text": "Lo! Yonder! A line of torches moving slowly along the log-path!",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b20",
+          "kind": "action",
+          "text": "They watch the torches come on from Sedgewick. No one has come yet.",
+          "events": [
+            "e5"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "c_odric",
+  "name": "Odric",
+  "age_at_start": 64,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_greyhallow",
+  "role": "the old steward of Greyhallow, keeper of its keys and nurse of the sick child",
+  "want": "to rule Greyhallow himself after forty years of serving it",
+  "wound": "forty years a servant; Hulmar promised him a manor and never gave it",
+  "voice": {
+    "register": "soft, slow and fatherly, full of 'little lord' and 'by your leave'; never raises his voice until he is cornered",
+    "catchphrase": "By your leave, my lord",
+    "address": {
+      "c_ragnald": "my lord",
+      "c_ermyn": "mistress keeper",
+      "c_wulfric": "little lord",
+      "c_gerwin": "Gerwin, lad"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_greyhallow",
+    "knows": {
+      "s_poison": "knows",
+      "s_poisoner": "knows",
+      "s_design": "knows",
+      "s_linen": "knows",
+      "s_wynna": "knows"
+    },
+    "relations": {
+      "c_ragnald": {
+        "type": "steward to his lord",
+        "feeling": "hidden contempt"
+      },
+      "c_wulfric": {
+        "type": "steward and nurse to the heir",
+        "feeling": "cold patience"
+      }
+    }
+  },
+  "look": {
+    "build": "small and stooping, soft-handed",
+    "face": "a soft white beard, mild pale-blue eyes",
+    "marks": "",
+    "dress": "a long grey gown, a bunch of keys and a little black horn box hung at his girdle",
+    "habit": "rubs the little horn box at his girdle with his thumb when he is uneasy"
+  },
+  "arc": {
+    "start": "Greyhallow will be mine when the boy is dead and the lord is undone",
+    "end": "a servant who grasps at his lord's house hangs from its gate"
+  },
+  "standing": {
+    "reputation": "a faithful old servant who has given his life to the house",
+    "truth": "the boy's poisoner, who once helped cheat Wynna to her death"
+  }
+}

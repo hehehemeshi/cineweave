@@ -1,0 +1,37 @@
+{
+ "version": 3,
+ "chapters": {
+  "1": {
+   "panels": 24,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 2,
+   "findings": [
+    "SPEECH_NO_LINE s1-1-sh8: hành động có 'speaks his oath': lời đó cần một câu thoại hoặc ghi chú là không nghe thấy",
+    "SPEECH_NO_LINE s1-1-sh9: hành động có 'calls' mà shot không có câu thoại nào"
+   ]
+  },
+  "2": {
+   "panels": 35,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 4,
+   "findings": [
+    "SPEECH_NO_LINE s2-2-sh4: hành động có 'tells' mà shot không có câu thoại nào",
+    "SPEECH_NO_LINE s2-3-sh8: hành động có 'cries' mà shot không có câu thoại nào",
+    "SPEECH_NO_LINE s2-3-sh10: Wulfric 'cries' trong hành động mà không có câu thoại của Wulfric",
+    "COUNT s2-3: số men khác nhau trong cảnh: 2 (s2-3-sh9-kf2); 6 (s2-3-sh9)"
+   ]
+  },
+  "3": {
+   "panels": 38,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 5,
+   "findings": [
+    "OTS_SIDE s3-1-sh5-kf1: qua vai right của Ermyn thì Ermyn thường ở nửa trái khung, ở đây ghi region=right",
+    "TIME_BACK s3-2-sh2-kf1: ánh sáng lùi giờ: s3-2-sh1-kf1 là morning, khung này là dawn",
+    "SPEECH_NO_LINE s3-2-sh6: Odric 'named' trong hành động mà không có câu thoại của Odric",
+    "TIME_IN_SHOT s3-2-sh9: giờ trong ngày đổi trong một shot: s3-2-sh9-kf1=dawn, s3-2-sh9-kf2=morning (cần cắt hoặc chồng hình)",
+    "SPEECH_NO_LINE s3-2-sh10: hành động có 'whispers the name': lời đó cần một câu thoại hoặc ghi chú là không nghe thấy"
+   ]
+  }
+ }
+}

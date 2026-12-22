@@ -1,0 +1,84 @@
+{
+  "n": 1,
+  "place": "p_dunmere",
+  "trial": "Thề lại lời trung thành để được giao Hollin",
+  "gained": "lời hứa ban đất, hiến chương Hollin",
+  "lost": "không",
+  "realised": "Đất đến kèm điều kiện",
+  "stakes": "Mãi là hiệp sĩ không đất",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_dunmere",
+      "spot": "sp_daisanh",
+      "present": ["c_aldwen", "c_haverel", "c_tamsel"],
+      "pov": "c_aldwen",
+      "thread": "th_loithe",
+      "mood": {
+        "c_aldwen": {"in": "hồi hộp, sợ bị từ chối", "out": "tự hào, mang ơn"},
+        "c_haverel": {"in": "tính toán", "out": "nhẹ nhõm"}
+      },
+      "extras": [
+        {"label": "hiệp sĩ và người hầu trong sảnh", "count": 20, "faction": "f_dunmere", "fate": "làm chứng lời thề"}
+      ],
+      "summary": "Trước cả sảnh, Aldwen Corrow quỳ thề lại lời trung thành; Lãnh chúa Haverel hứa ban Hollin nếu chàng lấy lại nó từ Nhà Holt.",
+      "theme_note": "Lời thề được trao cho chính kẻ chàng phải nghi ngờ nhất",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Aldwen quỳ, chắp hai tay vào giữa hai tay Haverel, thề trên thánh tích trước mặt Cha Tamsel. Haverel hôn lên trán chàng.",
+          "changes": [
+            {"type": "oath", "who": "c_aldwen", "to": "c_haverel", "kind": "fealty", "act": "swear", "text": "trung thành với chúa công, theo chúa ra trận khi được gọi", "fief": "p_hollin", "service": "giữ Hollin cho chúa công và theo chúa ra trận"},
+            {"type": "relation", "from": "c_aldwen", "to": "c_haverel", "set": {"type": "chư hầu"}},
+            {"type": "relation", "from": "c_haverel", "to": "c_aldwen", "set": {"type": "lãnh chúa đã nhận lời thề, hứa ban Hollin"}},
+            {"type": "plant", "id": "p_phuockiem", "text": "Cha Tamsel ban phước cho kiếm của Aldwen và dặn: lưỡi kiếm đã thề không được vung vì thù riêng"}
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Haverel trao hiến chương Hollin, nhắc cha của Aldwen 'chết vì cơn sốt mùa đông, Trời thương ông'.",
+          "changes": [
+            {"type": "item", "item": "i_hienchuong", "to": "c_aldwen"},
+            {"type": "relation", "from": "c_aldwen", "to": "c_haverel", "add_debt": "nuôi chàng từ khi mồ côi và ban Hollin"},
+            {"type": "false_belief", "who": "c_aldwen", "id": "fb_sot", "holds": "Cha mình chết vì cơn sốt mùa đông", "about": "s_thuocdoc", "how": "told"}
+          ]
+        }
+      ],
+      "value": {"name": "chỗ đứng (có đất hay không)", "in": "-", "out": "+"}
+    },
+    {
+      "id": "s1-2",
+      "place": "p_dunmere",
+      "spot": "sp_nguyen",
+      "present": ["c_tamsel", "c_haverel"],
+      "pov": "c_tamsel",
+      "thread": "th_suthat",
+      "mood": {
+        "c_tamsel": {"in": "mệt sau buổi lễ", "out": "lạnh người, bị trói miệng"},
+        "c_haverel": {"in": "sợ chết khi chưa được tha", "out": "nhẹ lòng"}
+      },
+      "summary": "Đêm đó Haverel vào phòng xưng tội, kể việc đã trả tiền đầu độc cha Aldwen. Cha Tamsel nghe, và bị ấn tín buộc không được nói.",
+      "theme_note": "Sự thật nằm đúng ở người không được phép nói nó ra",
+      "events": [
+        {
+          "id": "e1",
+          "text": "Qua tấm lưới gỗ, Haverel thì thầm: hai năm trước ông trả Varric Holt ba mươi đồng bạc để mang thuốc độc đến Hollin.",
+          "changes": [
+            {"type": "knowledge", "who": "c_tamsel", "secret": "s_thuocdoc", "to": "knows", "how": "confession", "from": "c_haverel"},
+            {"type": "relation", "from": "c_tamsel", "to": "c_haverel", "set": {"feeling": "ghê sợ, vẫn phải tha tội"}},
+            {"type": "relation", "from": "c_tamsel", "to": "c_aldwen", "set": {"hiding": "biết ai giết cha chàng"}}
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "Cha Tamsel ra việc đền tội: Haverel phải xây lại mái tu viện. Ông tha tội rồi ngồi lại một mình đến khi nến tắt.",
+          "changes": [
+            {"type": "question", "id": "q_noi", "text": "Cha Tamsel sẽ làm gì với điều không được nói?"}
+          ]
+        }
+      ],
+      "value": {"name": "sự bình an của lương tâm Cha Tamsel", "in": "+", "out": "-"}
+    }
+  ]
+}

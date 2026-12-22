@@ -1,0 +1,41 @@
+{
+  "id": "c_gerwin",
+  "name": "Gerwin",
+  "age_at_start": 24,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_greyhallow",
+  "title": "knight",
+  "role": "a young knight of Greyhallow, Lord Hulmar's sworn man and foster-son",
+  "want": "to be worthy of the lord who raised him",
+  "wound": "a foundling left at Greyhallow's gate; he owes his name and his spurs to Hulmar",
+  "voice": {
+    "register": "courteous and earnest, slow to speak ill of anyone; ye to the women at first, thou to Ermyn later",
+    "catchphrase": "On my faith",
+    "address": {"c_ermyn": "maiden, later Ermyn", "c_ashild": "dame", "c_hulmar": "my lord", "c_fell": "Fell"}
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_greyhallow",
+    "skills": {"k_sword": 1},
+    "oaths": [
+      {"kind": "fealty", "to": "c_hulmar", "text": "to serve Lord Hulmar of Greyhallow as his sworn knight"}
+    ],
+    "relations": {
+      "c_hulmar": {"type": "sworn knight to his lord, and foster-son", "feeling": "loyalty and gratitude"},
+      "c_fell": {"type": "master and hound", "feeling": "trust"}
+    }
+  },
+  "look": {
+    "build": "broad-shouldered, of middling height",
+    "face": "yellow hair cut short, a white scar through his left eyebrow",
+    "marks": "",
+    "dress": "a shirt of mail under a grey surcoat with a black tower on the breast, a short blue cloak, a sword in a red-leather scabbard",
+    "habit": "rests his hand on the hound's neck when he is unsure"
+  },
+  "arc": {
+    "start": "a sworn man obeys his lord in all things",
+    "end": "an oath is owed only to one who keeps faith"
+  },
+  "standing": {"reputation": "Lord Hulmar's best young knight", "truth": "a foundling raised to be used"}
+}

@@ -1,0 +1,51 @@
+{
+  "id": "c_wulfric",
+  "name": "Wulfric",
+  "age_at_start": 7,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_greyhallow",
+  "house": "Greyhallow",
+  "role": "Ragnald's only son and heir, wasting in the tower bower",
+  "want": "to get up and run in the yard again, and to have a hound of his own",
+  "wound": "",
+  "voice": {
+    "register": "a small child's plain speech, grave and curious",
+    "catchphrase": "Will it be bitter?",
+    "address": {
+      "c_ragnald": "father",
+      "c_odric": "Odric",
+      "c_ermyn": "keeper",
+      "c_gerwin": "the knight",
+      "c_fell": "the great dog"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_greyhallow",
+    "relations": {
+      "c_ragnald": {
+        "type": "son and father",
+        "feeling": "love"
+      },
+      "c_odric": {
+        "type": "the old man who nurses him",
+        "feeling": "trust"
+      }
+    },
+    "injuries": [
+      "the poison laid in him a little each night since midwinter"
+    ]
+  },
+  "look": {
+    "build": "small and thin, wasted to the bone",
+    "face": "fair hair like flax, great dark eyes in a white face",
+    "marks": "",
+    "dress": "a white linen shirt and a little gown of blue wool, a fur coverlet",
+    "habit": "plucks at the fur of his coverlet"
+  },
+  "standing": {
+    "reputation": "the sick heir of Greyhallow",
+    "truth": "poisoned, not sick"
+  }
+}

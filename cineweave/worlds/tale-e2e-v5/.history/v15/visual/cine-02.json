@@ -1,0 +1,1088 @@
+{
+  "scenes": [
+    {
+      "scene": "s2-1",
+      "set": "A round floor of old black charcoal, packed hard and sooty, lies in a small beech glade; a great fallen beech trunk, grey-barked and mossed along its upper side, runs along the far edge and serves as the seat. Holly thickets crowd the dark margins and a brook runs ten paces off to the east, loud over stones. The small beech-wood fire is the only warm light and lights faces from below and in front; beyond it the glade falls to black.",
+      "props": [
+        "the fallen beech trunk",
+        "small fire of dead beech-wood",
+        "armfuls of dead grey beech sticks",
+        "loaf of bread",
+        "the Elder Cup hidden under Ermyn's hood",
+        "Gerwin's sword in its red-leather scabbard",
+        "holly snag and a dead beech bough"
+      ],
+      "weather": "Overcast, grey and close under the trees; a still evening with no wind in the beeches, the damp smell of leaf-mould; at full night no moon and no star show through the leaves.",
+      "ambience": "Dry leaves under feet, a distant wood-pigeon by day, then at dusk the brook loud over stones, the crackle and tick of beech-wood on the fire, Fell's breathing and the clink of his brass collar-ring.",
+      "music": "none - silence; at most one bowed string, very low, under the softening in sh8, gone before she finishes speaking",
+      "costume": {
+        "c_ermyn": "Green kirtle kilted up for work, brogues on her feet, grey hood up over the black plait with the Cup hidden under it; unhurt, the white scar on her right palm bare. At night she lies wrapped in the hood.",
+        "c_gerwin": "Shirt of mail under the grey surcoat with the black tower on the breast, short blue cloak, sword in its worn red-leather scabbard at his hip; unhurt until the holly snag scratches the back of his left hand in sh5. At night the cloak is round his shoulders and the sword is drawn across his knees."
+      },
+      "grade": "Cool grey-green moss and beech under flat overcast light, desaturated; once the fire is lit a single small pool of ember-red and low gold against blue-black; dew-silver on the leaves, no bright saturation."
+    },
+    {
+      "scene": "s2-2",
+      "set": "Greyhallow stands on a bare hill without a tree: a grey stone wall with a heavy oak gate, a beaten-earth yard, a long grey hall inside with a hearth fire down the middle of the floor and plain benches along the walls, and a narrow turning stone stair in the tower lit by one torch in an iron ring. At its top is the bower, a dim close chamber with a great bed hung with green, a brazier of coals at the bed's foot, two narrow windows in the back wall, floor-rushes, and a sick-room smell. The brazier warms the bed's side, the window-light is grey and thin.",
+      "props": [
+        "grey banner with a black tower",
+        "oak gate and an evening cart",
+        "hall hearth fire and benches",
+        "torch in an iron ring on the stair wall",
+        "green bed-hangings, fur-lined coverlet",
+        "brazier of coals",
+        "Hulmar's rings",
+        "Gerwin's drawn sword",
+        "the Elder Cup hidden under Ermyn's hood",
+        "a spear thrust from the dark"
+      ],
+      "weather": "Flat grey afternoon with a steady wind on the bare hill that makes the banner strain, no rain; dusk comes cold and grey-blue over the yard. No moon.",
+      "ambience": "Wind on the open hill and the snap of the banner; in the hall the low hearth fire and distant murmur of servants; in the bower the brazier's tick and Hulmar's laboured, whistling breath; on the stair boots, mail, steel on steel, Fell's growl; in the yard cart-wheels and a horse stamping.",
+      "music": "none - silence in the bower so the breath is heard; none in sh9 (feet, breath and cart are enough); at the gate in sh10 one low drone of a bowed string rising very slowly, cut off by Hulmar's cry",
+      "costume": {
+        "c_ermyn": "Same green kirtle kilted up, grey hood up, brogues, the Cup hidden under the hood; unhurt throughout, though dust of the road is on the hem.",
+        "c_gerwin": "Mail under the grey surcoat with the black tower, blue cloak, sword sheathed at the start; from the spear-thrust at the stair-foot (sh8) the mail is bloodied and the surcoat slit over a wound in his left side, the tower still on the breast; the sword drawn in his right hand, sheathed again outside the gate.",
+        "c_hulmar": "Long gown of dark red wool lined with fur, open at the breast, rings on every finger; he lies propped in the green-hung bed, grey beard on his chest, the old white boar-scar across his bare breast."
+      },
+      "grade": "Cold grey stone and grey-blue dusk outside; inside the bower dull ember-red from the brazier against faded green hangings and wasted yellow skin; the torch on the stair is the one warm yellow note; dusk violet creeping into the final shots."
+    }
+  ],
+  "shots": [
+    {
+      "shot": "s2-1-sh1",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the two walkers and the faint path between the trunks"
+      },
+      "transition_in": {
+        "type": "fade_in",
+        "why": "first shot of the chapter, opening on grey day after the narrated dawn departure"
+      },
+      "sound": {
+        "sfx": [
+          "leaves crunching underfoot",
+          "a distant wood-pigeon",
+          "Fell's paws and brass collar-ring as he runs ahead and back"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "glad to be abroad",
+          "emotion_to": "glad, at ease with her guide-craft",
+          "face": "eyes bright and moving over the trunks, mouth soft with a small smile, colour fresh in her cheeks",
+          "body": "tall, long steps in her brogues, plait swinging, one hand lifting a holly bough aside, her grey hood close over the Cup",
+          "eyeline": "ahead along the faint path, now and then back at Fell",
+          "tone": "light, unhurried, no speech"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "easy at heart",
+          "emotion_to": "easy and watchful of her",
+          "face": "relaxed brow, the white scar through his left eyebrow unmoving, eyes on her back, the ghost of a grin",
+          "body": "walks loose-shouldered a few paces behind, one hand resting on the sword hilt, head turning to the trees",
+          "eyeline": "at Ermyn, then at Fell running ahead"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh2",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the glade floor and the three small figures entering it"
+      },
+      "transition_in": {
+        "type": "dissolve",
+        "why": "the day's walk passes and the light fails"
+      },
+      "sound": {
+        "sfx": [
+          "the brook, loud in the dusk",
+          "leaves underfoot",
+          "Fell's nose snuffling over the charcoal"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "glad",
+          "emotion_to": "tired and settling, quiet",
+          "face": "face grey in the failing light, mouth closed, eyes going to the fallen trunk",
+          "body": "walks into the glade first, shoulders lowered, hood up, plait down her back",
+          "eyeline": "at the fallen trunk"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "easy",
+          "emotion_to": "tired and settling",
+          "face": "brow loosening, a slow blink, eyes sweeping the dark margin of the trees",
+          "body": "walks in behind her, hand off the hilt now, cloak swinging, small stretch of the shoulders",
+          "eyeline": "at the glade edge, then at Ermyn"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh3",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's pointing hand, then the first flame on the charcoal"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "on the master axis at ground level, closer, as they settle"
+      },
+      "sound": {
+        "sfx": [
+          "Ermyn's voice, quiet",
+          "sticks dropped one by one on charcoal",
+          "a flint struck, a small spark and the fire catching",
+          "the brook"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "tired",
+          "emotion_to": "tired, at home in her knowledge",
+          "face": "face plain and steady in blue-grey light, lips moving without strain, brows level",
+          "body": "stands by the trunk, one arm out and pointing down at the black floor, other hand holding her hood edge closed",
+          "eyeline": "at Gerwin, then at the ground",
+          "tone": "plain, matter-of-fact, a little low"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "tired",
+          "emotion_to": "content to be useful",
+          "face": "dust and sweat of the day's walk on his face, brow clear, jaw easy, eyes on the sticks then the spark",
+          "body": "comes in with an armful of dead beech held to his mail, kneels, builds the sticks over the charcoal and strikes light with his hands cupped round it",
+          "eyeline": "at the sticks, then the first flame"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh4",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Ermyn's face and her thumb on her palm in the firelight"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "the fire is now lit; same master axis, moving closer as the talk turns private"
+      },
+      "sound": {
+        "sfx": [
+          "fire ticking",
+          "the brook behind",
+          "bread being broken",
+          "water drunk from cupped hands"
+        ],
+        "music": "under: none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "companionable",
+          "emotion_to": "bitter and closed",
+          "face": "eyes warm for a moment while she breaks bread, then the grey-green eyes go flat, the jaw sets, the mouth thins on the word 'never'",
+          "body": "sits on the left of the trunk, bread in one hand, her left thumb rubbing the white scar on her right palm as she speaks, plait over her shoulder",
+          "eyeline": "at Gerwin at the question, then down into the flames",
+          "tone": "level and hard, each sentence closing flat, no raise in volume"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "companionable",
+          "emotion_to": "quietly sobered",
+          "face": "brow lifting to ask, then listening, firelight on the white scar through his left eyebrow, mouth closing without a smile",
+          "body": "sits on the right of the trunk, bread on his knee, body turned toward her, then very still",
+          "eyeline": "at Ermyn's face",
+          "tone": "gentle, hesitant on the name of her mother"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh5",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's still face by the fire; then Gerwin's hand with the fresh line of blood"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "a quiet beat after her speech; the pan follows his walk out and back"
+      },
+      "sound": {
+        "sfx": [
+          "the fire",
+          "the brook",
+          "a dry bough snapping in the dark",
+          "a short hiss of breath as the holly tears the skin",
+          "Fell's tail on the ground"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "bitter",
+          "emotion_to": "bitter, then alert to his hurt",
+          "face": "lips pressed together, eyes wet-bright and fixed on the flames, no tears; at the end the eyes lift sharply to his hand",
+          "body": "sits upright on the trunk, hands still in her lap, thumb quiet on her scar; she half rises when she sees the blood",
+          "eyeline": "into the fire, then at his left hand"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "tender and wordless",
+          "emotion_to": "troubled, hiding a small hurt",
+          "face": "brow lifting as if to speak and nothing coming, mouth working once, then a wince and a flat jaw on the scratch",
+          "body": "stands, turns away into the dark; comes back with a bough under his right arm and the left hand held low against his surcoat",
+          "eyeline": "at Ermyn, then away to the dark, then at the ground as he returns"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh6",
+      "lens": {
+        "feel": "long",
+        "dof": "shallow",
+        "focus": "her palm laid on the back of his hand"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "close-up for hands and faces at the moment of the healing sense"
+      },
+      "sound": {
+        "sfx": [
+          "the fire, near and soft",
+          "Ermyn's low voice",
+          "the brook faint behind"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "alert",
+          "emotion_to": "steady, certain",
+          "face": "eyes half shut, lids trembling a little, skin pale gold at the fire's edge, mouth still; she opens them on the last words",
+          "body": "right palm laid flat over the cut, left hand holding his wrist, shoulders very still, breath slow",
+          "eyeline": "at his hand, then at his face",
+          "tone": "low, sure, the words slow"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hurt, embarrassed",
+          "emotion_to": "awed and glad to be known",
+          "face": "brow drawn, then smoothing, lips parted, eyes on her face with the white scar in the eyebrow lit warm",
+          "body": "kneels close at her side, hand given up palm-down, fingers loose, no flinch",
+          "eyeline": "at her face"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh7",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Gerwin's face across the fire; Fell's neck under his hand"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "cut on b13, when she lets go of his hand and he goes round the fire; over her shoulder"
+      },
+      "sound": {
+        "sfx": [
+          "fire",
+          "a log settling",
+          "Fell's sigh and the jingle of his collar-ring",
+          "the brook"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady",
+          "emotion_to": "steady, still, listening",
+          "face": "only the back of the grey hood and plait is seen; her head does not move",
+          "body": "sits straight on the trunk, hands in her lap, thumb on the scar, no fidget",
+          "eyeline": "at Gerwin across the fire"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "troubled",
+          "emotion_to": "exposed, plain-spoken",
+          "face": "brow drawn, eyes on her, mouth dry, a swallow before 'liefer not tell'; later open and unhappy",
+          "body": "sits on the ground across the fire, right hand on Fell's rough neck, scratched left hand on his knee, then leans forward and opens that hand toward her",
+          "eyeline": "at Ermyn's hooded head, never at the fire",
+          "tone": "low, slow, a pause before 'willing or no', then plain"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh8",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Ermyn's face across the fire; then Gerwin's lowered eyes"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "reverse of sh7 on the same side of the axis, the dolly then arcs round the fire"
+      },
+      "sound": {
+        "sfx": [
+          "fire",
+          "a log shifting",
+          "Ermyn's voice, softened",
+          "a single bowed string, very low, entering under her smile"
+        ],
+        "music": "under",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "bitter",
+          "emotion_to": "trusting, softly warm",
+          "face": "the hardness leaves the jaw first, then the brow; the grey-green eyes steady and warm, the corner of the mouth lifts into a smile",
+          "body": "sits straight on the trunk, thumb stilled on the scar, shoulders dropping a little",
+          "eyeline": "straight at Gerwin across the flames",
+          "tone": "quiet, plain, warmer on 'Sir Gerwin'"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "troubled",
+          "emotion_to": "glad and uneasy at once",
+          "face": "a smile that does not reach the brow, the white scar through the brow tightening, eyes dropping to the flames",
+          "body": "sits with Fell along his right side, right hand on the hound, a space on his left side left empty",
+          "eyeline": "at Ermyn, then down at the fire"
+        }
+      ]
+    },
+    {
+      "shot": "s2-1-sh9",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the two sleepers and Gerwin sitting up beside the glowing embers"
+      },
+      "transition_in": {
+        "type": "dissolve",
+        "why": "night comes fully; time passes while the fire sinks"
+      },
+      "sound": {
+        "sfx": [
+          "embers ticking and sinking",
+          "the brook in the dark",
+          "the soft rasp of a sword drawn from its scabbard, the one sound that breaks the hush"
+        ],
+        "music": "none",
+        "silence": true
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "trusting",
+          "emotion_to": "asleep, at peace",
+          "face": "eyes closed, mouth slack, face half hidden in the grey hood",
+          "body": "lies on her side on the left of the fire wrapped in her hood, one hand tucked under her cheek, the Cup under her head-cloth",
+          "eyeline": "eyes closed"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "glad and uneasy",
+          "emotion_to": "watchful, alone with his thoughts",
+          "face": "brow drawn, eyes steady on the embers, red glow on the scar and cheekbone, mouth set",
+          "body": "lies in his blue cloak, then sits up on the right, cloak round his shoulders, drawn sword across his knees, head turning a little toward the brook",
+          "eyeline": "at the embers, then toward the sound of the brook"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh1",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the three small climbing figures against the grey hill and tower"
+      },
+      "transition_in": {
+        "type": "dissolve",
+        "why": "night in the wood gives way to the next day's grey afternoon on the open hill"
+      },
+      "sound": {
+        "sfx": [
+          "wind on the bare hill",
+          "the banner snapping over the gate",
+          "three sets of feet on short grass and stones",
+          "a horse stamping in the yard"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady",
+          "emotion_to": "steady and wary",
+          "face": "grey-green eyes narrowed against the wind, mouth closed, face lifted to the tower",
+          "body": "climbs beside Gerwin, grey hood held close with one hand, long strides on the slope",
+          "eyeline": "at the grey tower"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful for his lord",
+          "emotion_to": "hopeful",
+          "face": "head up, jaw easy, the look of a man coming home with what he was sent for",
+          "body": "leads the way, short cloak lifting in the wind, hand loose near the hilt",
+          "eyeline": "at the gate and the old gate-ward"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh2",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's hands in her lap and Gerwin's face; later the torch on the turning wall"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "continues the same rightward movement into the hall and up the stair"
+      },
+      "sound": {
+        "sfx": [
+          "the hall hearth fire, low and steady",
+          "distant servants' voices and a dropped pot",
+          "long idle silence",
+          "boots and brogues on stone steps",
+          "Fell's claws on the stair"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady and wary",
+          "emotion_to": "wary, braced",
+          "face": "lips pressed, eyes tracking the dark stair corner and the door, shoulders square under the hood",
+          "body": "sits on the bench with hands folded, thumb on the scar; later climbs with one hand on the curved stone wall",
+          "eyeline": "at the stair corner, then at Gerwin's back"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful",
+          "emotion_to": "hopeful, a little restless",
+          "face": "brow lifted, a small expectant press of the lips, glances back at her to reassure",
+          "body": "stands near her, shifts his weight, then climbs first and looks back down at her",
+          "eyeline": "at the stair corner, then back down at Ermyn"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh3",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "Hulmar propped in the green-hung bed, his hands turning rings"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "a new place: the bower, set on the master axis by the door wall"
+      },
+      "sound": {
+        "sfx": [
+          "the brazier ticking",
+          "Hulmar's whistling, labored breath",
+          "ring on ring clicking as he turns them",
+          "the door latch, then boots on rushes"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady and wary",
+          "emotion_to": "wary, braced",
+          "face": "eyes steady, nostrils flaring a little at the sick smell, mouth shut",
+          "body": "stands just inside the door, hands at her sides, hood still up",
+          "eyeline": "at Hulmar, then the bed"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful for his lord",
+          "emotion_to": "hopeful, deferential",
+          "face": "eyes on his lord with a half-smile, brow lifted, head a little bowed",
+          "body": "stands beside her, hand off the hilt, the cloak still",
+          "eyeline": "at Hulmar"
+        },
+        {
+          "who": "c_hulmar",
+          "emotion_from": "eager",
+          "emotion_to": "hungry",
+          "face": "wasted yellow face, eyes wide and greedy and bright in the sunken sockets, wet lips parting under the grey beard",
+          "body": "propped on pillows, thin hands turning the rings over and over, one hand lifting to bid her near",
+          "eyeline": "at Ermyn, never at Gerwin",
+          "tone": "dry, thin, urgent when he bids her come near"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh4",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's palm on the white scar; her face above"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "high angle at the bedside as she begins to heal"
+      },
+      "sound": {
+        "sfx": [
+          "brazier ticking",
+          "Hulmar's whistle of breath",
+          "the rustle of fur pushed aside",
+          "Ermyn's voice, even and low"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "wary",
+          "emotion_to": "cold dread, plain duty",
+          "face": "eyes half shut, listening inward, the colour draining from her lips; then eyes open and steady on his face, no tremor in the voice",
+          "body": "stands at the bedside, fur pushed back with her left hand, right palm flat on his breast over the scar; then straightens, hand drawn back",
+          "eyeline": "at his breast, then in his face",
+          "tone": "level, plain, slow, each word set down"
+        },
+        {
+          "who": "c_hulmar",
+          "emotion_from": "eager",
+          "emotion_to": "gloating, unmoved",
+          "face": "greedy eyes upturned, no surprise in the face, the corner of the mouth twitching",
+          "body": "lies still, ringed fingers on the coverlet, beard on his chest",
+          "eyeline": "up at Ermyn"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh5",
+      "lens": {
+        "feel": "normal",
+        "dof": "shallow",
+        "focus": "Hulmar's face and open mouth, the red coal glow on one cheek"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "reverse of sh4 over her right shoulder, then a slow dolly in"
+      },
+      "sound": {
+        "sfx": [
+          "Hulmar's short, wheezing laugh",
+          "his voice cracking on 'bar the door'",
+          "the brazier",
+          "the bed-hangings stirring as he rises on his elbow"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_hulmar",
+          "emotion_from": "gloating",
+          "emotion_to": "menacing, wrathful",
+          "face": "laughs short of breath, mouth wide in the grey beard, eyes fixed on her; then the face strains, neck cords standing, lips drawn back as he shouts",
+          "body": "one ringed hand pressed to his chest, then half raised on one elbow, the fur sliding from his shoulder",
+          "eyeline": "at Ermyn, then past her at the door",
+          "tone": "dry and breathy, rising to a cracked shout"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady",
+          "emotion_to": "still, struck inward",
+          "face": "only the hood is seen, held perfectly still",
+          "body": "stands motionless, back to camera, hands at her sides",
+          "eyeline": "at Hulmar"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh6",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Ermyn's drained face; then Gerwin's white face and Fell's lifted lip"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "back to the master line to show all four at once as the truth lands"
+      },
+      "sound": {
+        "sfx": [
+          "silence for a beat, brazier only",
+          "Fell's low growl",
+          "Gerwin's voice, tight and level",
+          "mail shifting as he steps between"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_ermyn",
+          "emotion_from": "steady and wary",
+          "emotion_to": "grief and fury",
+          "face": "blood gone from her face, eyes wide and unseeing; then her eyes drop to her own hands, a small intake of breath, her brow knitting in a new, colder way; then narrowing, lips shaking and pressed hard; her thumb stops on the scar of her palm",
+          "body": "stands mid-room as if struck, her fingers slowly closing as if on a thread, then one hand closing at her side",
+          "eyeline": "at nothing, then down at her own hands, then at Hulmar"
+        },
+        {
+          "who": "c_gerwin",
+          "emotion_from": "hopeful for his lord",
+          "emotion_to": "shamed, resolved",
+          "face": "face white, jaw clenched, eyes wet but steady, brow drawn",
+          "body": "steps into the gap between her and the bed, back to her, hand on the sword hilt but not drawing",
+          "eyeline": "straight down at Hulmar",
+          "tone": "low, shaking at first, hardening on 'I will not'"
+        },
+        {
+          "who": "c_hulmar",
+          "emotion_from": "gloating",
+          "emotion_to": "disbelieving, then wrathful",
+          "face": "mouth falling slack, eyes going hard, a flush rising in the wasted yellow face",
+          "body": "lies back on the pillows, rings still on the coverlet, then hand knotting in the fur",
+          "eyeline": "up at Gerwin"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh7",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Gerwin's back and drawn sword at the stair-head; Ermyn's shoulder in the foreground"
+      },
+      "transition_in": {
+        "type": "j_cut",
+        "why": "boots on the stair are heard before the cut, then handheld on the doorway"
+      },
+      "sound": {
+        "sfx": [
+          "boots and mail coming up the stair",
+          "steel scraping from the scabbard",
+          "the clash of blade on blade",
+          "Fell's snarl and a man's cry",
+          "Gerwin shouting 'Follow me!'"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "resolved",
+          "emotion_to": "fierce, urgent",
+          "face": "jaw clenched, teeth bared for an instant, eyes narrow on the first helmet; at the end he turns his face over his shoulder, urgent",
+          "body": "draws with his right hand, goes out to the stair-head, no shield, cloak hanging from one shoulder, blade low then cutting",
+          "eyeline": "down the stair at the first man, then over his shoulder at Ermyn",
+          "tone": "raw, a single loud cry"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "grief and fury",
+          "emotion_to": "fear held in, then ready to run",
+          "face": "pale, lips pressed, eyes wide on the stair and fixed on his back",
+          "body": "stands in the doorway, one hand holding the Cup under her hood, the other gathering the kirtle to go",
+          "eyeline": "down the stair at the fight, then at Gerwin"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh8",
+      "lens": {
+        "feel": "normal",
+        "dof": "medium",
+        "focus": "Gerwin coming down toward camera; then the spear's head in his left side"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "reverse to the stair-foot, so the descent comes at the lens"
+      },
+      "sound": {
+        "sfx": [
+          "boots on stone",
+          "blade on spear-shaft",
+          "Fell's snarl",
+          "a heavy thud and a grunt as the spear lands",
+          "dull ring of mail"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "fierce",
+          "emotion_to": "struck, unflinching",
+          "face": "jaw set, teeth clenched, a flash of pain across the eyes, no cry, the face going white",
+          "body": "comes down the stair sword swinging in his right hand; at the foot the spear takes him in the left side and he stops, sword still up in his right, left shoulder dropping",
+          "eyeline": "down at the spear, then up and ahead",
+          "tone": "a grunt, no more"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "fear held in",
+          "emotion_to": "horror held in",
+          "face": "face set under the grey hood, eyes wide and fixed on his side, lips parted on a breath",
+          "body": "follows close behind on the last steps, one hand on the wall, Cup held under her hood",
+          "eyeline": "at Gerwin's left side"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh9",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "Gerwin and Ermyn running hand in hand through the hall, then across the yard"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "tracking with their run toward the yard door, direction reversed from arrival"
+      },
+      "sound": {
+        "sfx": [
+          "running footsteps on stone, then on earth",
+          "Gerwin's ragged breath",
+          "cart-wheels and a horse in the yard",
+          "the evening cart creaking through the gate"
+        ],
+        "music": "none",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "struck",
+          "emotion_to": "grim, pushing on through pain",
+          "face": "face white and sweating, teeth bared, eyes on the door and then the gate",
+          "body": "runs with her hand in his left, sword in his right, left side dark with blood under the slit surcoat",
+          "eyeline": "at the yard door, then the gate"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "horror held in",
+          "emotion_to": "grief and fury turned into flight",
+          "face": "face pale and set, grey-green eyes wide and wet, mouth tight",
+          "body": "runs hand in hand with him, her free hand holding the hood closed over the Cup",
+          "eyeline": "at Gerwin's side, then ahead at the gate"
+        }
+      ]
+    },
+    {
+      "shot": "s2-2-sh10",
+      "lens": {
+        "feel": "wide",
+        "dof": "deep",
+        "focus": "the two figures against the hill, then the small high window with a red glow"
+      },
+      "transition_in": {
+        "type": "cut",
+        "why": "outside the wall; the pan carries them to the first trees and back up to the tower"
+      },
+      "sound": {
+        "sfx": [
+          "running feet on grass",
+          "the wind on the open hill",
+          "Gerwin's labored breath",
+          "the scrape of the sword going home in its scabbard",
+          "Hulmar's high broken cry from the window",
+          "the first trees, a rustle of leaves"
+        ],
+        "music": "under: low drone, cut off at Hulmar's cry",
+        "silence": false
+      },
+      "performance": [
+        {
+          "who": "c_gerwin",
+          "emotion_from": "grim",
+          "emotion_to": "pained, resolved",
+          "face": "face grey with pain, mouth tight, sweat at the hairline",
+          "body": "sheathes the sword while running, right hand pressed across his body to the wound, left hand holding hers",
+          "eyeline": "down the hill toward the wood, then back up at the tower"
+        },
+        {
+          "who": "c_ermyn",
+          "emotion_from": "grief and fury",
+          "emotion_to": "grief and fury, hardening",
+          "face": "eyes wet and hard, lips drawn tight, face turned up toward the window, colour high in her cheeks",
+          "body": "runs close beside him, stops under the first trees and turns, Cup under her hood",
+          "eyeline": "up at the bower window"
+        },
+        {
+          "who": "c_hulmar",
+          "emotion_from": "wrathful",
+          "emotion_to": "wrathful, broken",
+          "face": "a gaunt face at the high window lit faintly red, mouth wide, hair and beard wild",
+          "body": "leans out of the window, one ringed hand on the sill, shouting down the hill",
+          "eyeline": "down at the fleeing pair",
+          "tone": "high, cracked, breaking on 'keeper'"
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "keyframe": "s2-1-sh1-kf1",
+      "expressions": {
+        "c_ermyn": "Eyes bright and moving along the trunks, mouth in a small easy smile, her grey hood close and the plait swinging as she steps lightly ahead.",
+        "c_gerwin": "Brow loose, the white scar through his left eyebrow still, eyes on her back, one hand resting on the sword hilt, shoulders easy."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh2-kf1",
+      "expressions": {
+        "c_ermyn": "Face grey in the failing light, mouth closed and eyes on the fallen trunk, shoulders dropped with tiredness under the hood.",
+        "c_gerwin": "Brow loosening, a slow blink, eyes sweeping the dark edge of the trees, hand off the hilt, tired and quiet."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh3-kf1",
+      "expressions": {
+        "c_ermyn": "Face plain and steady in blue-grey light, brows level, one arm out and finger pointing down at the black charcoal floor.",
+        "c_gerwin": "Dust and sweat of the day's walk on his face, brow clear, jaw easy, an armful of grey beech-wood held against his mail and eyes on her pointing hand."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh3-kf2",
+      "expressions": {
+        "c_gerwin": "Kneeling, firelight on his front and the black tower, eyes on the first flames, brow easy and mouth slightly parted.",
+        "c_ermyn": "Standing by the trunk, one side of her face warm with firelight, grey-green eyes on the fire catching, mouth soft."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh4-kf1",
+      "expressions": {
+        "c_ermyn": "Face warm with firelight from below, bread in her hand, eyes turned to him and still open and easy.",
+        "c_gerwin": "Turned toward her on the trunk with his bread on his knee, brow lifted to ask, firelight on his yellow hair and the white scar in his eyebrow."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh4-kf2",
+      "expressions": {
+        "c_ermyn": "Jaw set, grey-green eyes flat, going from his face down into the flames, her left thumb rubbing the white scar on her right palm.",
+        "c_gerwin": "A blurred edge of face at the frame's edge, head bowed a little, listening, mouth closed."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh5-kf1",
+      "expressions": {
+        "c_ermyn": "Sitting very still, lips pressed together, eyes bright and fixed on the flames with no tear falling.",
+        "c_gerwin": "Standing, brow lifted as if to speak and nothing coming, mouth closing, then turning away toward the black trees."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh5-kf2",
+      "expressions": {
+        "c_gerwin": "Jaw flat, eyes lowered to the ground, a bough under his right arm and the scratched left hand held low against his surcoat with a thin line of blood.",
+        "c_ermyn": "Head lifted from the fire, grey-green eyes sharp and fixed on his left hand, a half-rise in her shoulders."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh6-kf1",
+      "expressions": {
+        "c_ermyn": "Eyes half shut, lids trembling a little, face very still and pale gold in the firelight, mouth closed, right palm over the back of his hand.",
+        "c_gerwin": "Kneeling, brow smoothing as he watches her face, lips a little parted, the white eyebrow scar lit warm from below."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh7-kf1",
+      "expressions": {
+        "c_ermyn": "Back of the grey hood and plait, head still, shoulders straight, listening.",
+        "c_gerwin": "Brow drawn, eyes fixed on her, a dry swallow, right hand on Fell's neck, scratched left hand on his knee."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh7-kf2",
+      "expressions": {
+        "c_ermyn": "The hooded head not moving by a hair, the thumb of her unseen hand on her scar.",
+        "c_gerwin": "Leaning forward over the fire, face earnest and unhappy, brow drawn, left hand open toward her."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh8-kf1",
+      "expressions": {
+        "c_gerwin": "Shoulder and blue cloak at the frame edge, head tilted toward her, still.",
+        "c_ermyn": "The hardness gone from the jaw and brow, grey-green eyes steady and warm, the corner of her mouth lifting into a smile."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh8-kf2",
+      "expressions": {
+        "c_gerwin": "A smile fading from the mouth, the white scar tightening in the brow, eyes dropping to the flames, his hand still on Fell and the space beside him empty."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh9-kf1",
+      "expressions": {
+        "c_ermyn": "Asleep on her side, eyes closed, mouth slack, face half in her grey hood, wrapped close.",
+        "c_gerwin": "Lying in his blue cloak, eyes open and turned to the low fire, brow drawn, not yet asleep."
+      }
+    },
+    {
+      "keyframe": "s2-1-sh9-kf2",
+      "expressions": {
+        "c_gerwin": "Sitting up with the drawn sword across his knees, the plain blade red with the embers, eyes on the glow, brow drawn, head turned a little toward the brook.",
+        "c_ermyn": "Asleep under her grey hood, face hidden and turned from the camera, her breathing slow."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh1-kf1",
+      "expressions": {
+        "c_gerwin": "Head up and jaw easy, eyes on the gate, wind in his cloak, a man coming home with what he was sent for.",
+        "c_ermyn": "Grey-green eyes narrowed against the wind, mouth closed, face lifted to the tower, hood held close."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh2-kf1",
+      "expressions": {
+        "c_ermyn": "Sitting very straight on the bench, hands folded in her lap, lips pressed, eyes fixed on the dark stair corner.",
+        "c_gerwin": "Standing, weight shifting, brow lifted in hope, eyes on the stair corner."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh2-kf2",
+      "expressions": {
+        "c_gerwin": "Looking back down over his shoulder at her, brow lifted and mouth set in a small hopeful smile, torchlight yellow on his face.",
+        "c_ermyn": "Face set and wary under the grey hood, one hand on the curved wall, eyes on his back."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh3-kf1",
+      "expressions": {
+        "c_hulmar": "Wasted yellow face and sunken eyes wide and greedy, wet lips parted in the grey beard, ringed fingers turning the rings over and over.",
+        "c_ermyn": "Face steady and set, nostrils tight at the sick smell, hood up, eyes on the bed.",
+        "c_gerwin": "Head slightly bowed and brow lifted in hope, a half-smile for his lord."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh4-kf1",
+      "expressions": {
+        "c_ermyn": "Eyes half shut, face still and cold, right palm flat on his bony breast over the white scar, fur pushed aside.",
+        "c_hulmar": "Wasted yellow face turned up to hers, eyes greedy and unblinking, grey beard on his chest, ringed fingers lying on the coverlet."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh4-kf2",
+      "expressions": {
+        "c_ermyn": "Standing straight with her hand taken back, face pale and steady, grey-green eyes level on his face.",
+        "c_hulmar": "Looking up at her with no surprise in the face at all, the corner of the mouth twitching."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh5-kf1",
+      "expressions": {
+        "c_ermyn": "Only the back of her grey hood is seen, perfectly still, shoulders square.",
+        "c_hulmar": "Laughing short of breath, mouth open in the grey beard, one ringed hand pressed to his chest, eyes fixed on her and glittering."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh5-kf2",
+      "expressions": {
+        "c_hulmar": "Raised on one elbow with the fur sliding off his shoulder, neck cords standing out, face strained and wrathful as he shouts at the door.",
+        "c_ermyn": "Edge of her hood at the frame side, not moving."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh6-kf1",
+      "expressions": {
+        "c_ermyn": "Standing as if struck, the colour gone from her face, eyes wide and unseeing, her left thumb stopped on the scar of her right palm.",
+        "c_hulmar": "Lying back in the green-hung bed, watching her closely, mouth slightly open and eyes bright and satisfied.",
+        "c_gerwin": "White-faced behind her, jaw slack and then clenching, eyes on Hulmar, his hand moving toward the hilt."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh6-kf2",
+      "expressions": {
+        "c_gerwin": "Back to her, face white, jaw clenched, eyes wet and steady, speaking straight down at Hulmar with the black tower on his breast turned toward the lord.",
+        "c_ermyn": "Behind him, face changing from shock (eyes just come up from her own closed hands, brow knit cold) to grief and anger, lips shaking and pressed, eyes hard and bright.",
+        "c_hulmar": "Staring up at Gerwin in disbelief, mouth falling slack, a flush rising in the yellow face."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh7-kf1",
+      "expressions": {
+        "c_ermyn": "Standing in the doorway, pale and wide-eyed, one hand holding the Cup under her hood, eyes on the stair and Gerwin's back.",
+        "c_gerwin": "Back to us at the stair-head, sword drawn in his right hand, cloak hanging from one shoulder, shoulders squared for the fight."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh7-kf2",
+      "expressions": {
+        "c_gerwin": "Face turned back over his shoulder toward us, teeth bared, jaw set, eyes urgent as he shouts to her to follow, a dull dark smear of blood along the lower blade, no drips, no bright red.",
+        "c_ermyn": "Pale, lips pressed, eyes fixed on him, kirtle gathered in one hand ready to run."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh8-kf1",
+      "expressions": {
+        "c_gerwin": "Coming down at us with sword in his right hand, jaw clenched, teeth set, eyes narrow and fierce; the mail clean at the left side, at most a fleck of the men-at-arms' blood on his sleeve.",
+        "c_ermyn": "Close behind him on the steps, face set under the grey hood, eyes wide and fixed on his back."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh8-kf2",
+      "expressions": {
+        "c_gerwin": "Face white and set with pain, jaw clenched and no cry, sword still in his right hand, eyes going down to the spear in his left side.",
+        "c_ermyn": "On the last steps, face white, lips parted on a breath, grey-green eyes fixed on his side."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh9-kf1",
+      "expressions": {
+        "c_gerwin": "Face white and wet with sweat, teeth bared in pain, eyes on the yard door, left hand gripping hers and his left side dark with blood.",
+        "c_ermyn": "Face pale and set, grey-green eyes wide and wet, her free hand holding the hood closed over the Cup, running hand in hand."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh9-kf2",
+      "expressions": {
+        "c_gerwin": "Face grey and sweating, jaw tight, eyes on the open gate, still holding her hand.",
+        "c_ermyn": "Face pale and hard, mouth tight, eyes ahead on the gate."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh10-kf1",
+      "expressions": {
+        "c_gerwin": "Grey with pain, mouth tight, sweat at the hairline, right hand pressed across to the bloody wound, eyes down the hill.",
+        "c_ermyn": "Eyes wet and hard, lips drawn tight, running close beside him with her hand held in his."
+      }
+    },
+    {
+      "keyframe": "s2-2-sh10-kf2",
+      "expressions": {
+        "c_ermyn": "Face turned up toward the window, eyes wet and hard, lips drawn tight, grief and fury high in her cheeks.",
+        "c_gerwin": "Hand pressed to his bloody side, face grey and tight with pain, eyes up at the tower.",
+        "c_hulmar": "A gaunt figure leaning from the high window with his mouth wide, lit faintly red from behind, one ringed hand on the sill."
+      }
+    }
+  ]
+}

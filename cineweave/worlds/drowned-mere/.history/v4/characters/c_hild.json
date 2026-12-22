@@ -1,0 +1,53 @@
+{
+  "id": "c_hild",
+  "name": "Hild",
+  "age_at_start": 26,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": null,
+  "house": "none",
+  "title": null,
+  "role": "the fen-wife of Sallowfen, called the fen-witch",
+  "want": "to find the beast's lair and end it, and be let alone",
+  "wound": "the old fen-wife who raised her was drowned by village men as a witch when Hild was twelve",
+  "voice": {
+    "register": "dry, quick, mocking when afraid; thou to everyone",
+    "catchphrase": "The water does not lie",
+    "address": {
+      "c_corvin": "knight, later Corvin",
+      "c_odo": "Odo",
+      "c_thurstan": "lord"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_hut",
+    "skills": {
+      "k_fen": 1
+    },
+    "knows": {
+      "s_innocent": "knows"
+    },
+    "relations": {
+      "c_odo": {
+        "type": "healer of his household",
+        "feeling": "contempt and old pity"
+      }
+    }
+  },
+  "look": {
+    "build": "small and wiry",
+    "face": "black hair in two plaits, pale green eyes, a thin face",
+    "marks": "small cuts on the pads of her fingers from her blood-readings",
+    "dress": "a brown kirtle kilted to the knee, bare feet, a sealskin cloak",
+    "habit": "tilts her head to listen to water"
+  },
+  "arc": {
+    "start": "trust no one from the dry land",
+    "end": "a man from the dry land can choose her over his oath"
+  },
+  "standing": {
+    "reputation": "the fen-witch who sends the beast",
+    "truth": "the only one who has been hunting it"
+  }
+}

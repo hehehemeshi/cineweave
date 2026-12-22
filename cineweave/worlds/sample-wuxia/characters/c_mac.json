@@ -1,0 +1,45 @@
+{
+  "id": "c_mac",
+  "name": "Mạc Cô Chu",
+  "age_at_start": 61,
+  "gender": "nam",
+  "pronoun": "ông",
+  "faction": "f_thinhtuyet",
+  "role": "sư phụ, môn chủ Thính Tuyết Môn",
+  "want": "Tâm pháp không rơi vào tay kẻ nóng vội",
+  "wound": "Ân hận vì năm xưa từ chối một người quá nặng lời",
+  "voice": {
+    "register": "chậm, dùng nhiều hình ảnh thời tiết",
+    "catchphrase": null,
+    "address": {
+      "c_han": "Hàn nhi",
+      "c_lam": "Lâm nhi"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_vongnguyet",
+    "skills": {
+      "k_thinhtuyet": 3,
+      "k_kiem": 2
+    },
+    "relations": {
+      "c_han": {
+        "type": "sư đồ",
+        "feeling": "thương, đặt hết kỳ vọng"
+      },
+      "c_lam": {
+        "type": "sư đồ",
+        "feeling": "quý, nhưng không truyền tâm pháp"
+      }
+    }
+  },
+  "look": {
+    "build": "gầy, lưng hơi còng",
+    "face": "râu tóc bạc",
+    "marks": "",
+    "dress": "áo trắng đã cũ",
+    "habit": "ngồi nghe chuông gió mỗi tối"
+  },
+  "status": "reviewed"
+}

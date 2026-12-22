@@ -1,0 +1,23 @@
+{
+  "prehistory": [
+    {
+      "id": "pre1",
+      "when": "hai năm trước chặng 1",
+      "text": "Cha của Aldwen giữ Hollin cho Nhà Dunmere; ông chết trong một đêm mùa đông, người ta nói vì sốt. Nhà Holt chiếm Hollin ngay mùa xuân sau.",
+      "involves": [
+        "c_aldwen",
+        "c_haverel",
+        "c_varric"
+      ],
+      "secret": "s_thuocdoc"
+    },
+    {
+      "id": "pre_merrow",
+      "when": "bốn mươi năm trước truyện",
+      "text": "Mẹ của Merrow, cũng là bà lang trong rừng Brennmoor, dạy con gái thuộc lòng lời cổ của Phép Giữ Hơi trước khi mất; từ đó Merrow là người duy nhất ở Brennmoor còn biết phép ấy.",
+      "involves": [
+        "c_merrow"
+      ]
+    }
+  ]
+}

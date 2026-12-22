@@ -1,0 +1,52 @@
+{
+  "naming": {
+    "pattern": "Tên riêng Hán-Việt hai chữ + một chữ chỉ loại (trấn, cốc, lĩnh, bảo, độ, môn). Khuôn tạm, sẽ thay bằng khuôn rút từ tác giả.",
+    "banned_names": [
+      "Thiếu Lâm",
+      "Võ Đang",
+      "Nga Mi",
+      "Hoa Sơn",
+      "Côn Lôn",
+      "Cái Bang",
+      "Minh Giáo",
+      "Đào Hoa Đảo",
+      "Tương Dương",
+      "Đại Lý",
+      "Quang Minh Đỉnh",
+      "Hắc Mộc Nhai"
+    ]
+  },
+  "narrative_style": "Ngôi thứ ba, bám sát một nhân vật trong mỗi cảnh. Câu ngắn khi giao đấu, câu dài khi tả cảnh. Mô tả tạm, sẽ thay bằng lối kể rút từ tác giả.",
+  "hard_rules": [
+    {
+      "id": "h1",
+      "text": "Không ai luyện xong một tầng tâm pháp trong ít hơn một tháng",
+      "status": "reviewed",
+      "check": [],
+      "note": "Not checkable yet: no world records the day each level of a method is finished."
+    },
+    {
+      "id": "h2",
+      "text": "Người chết không sống lại",
+      "status": "reviewed",
+      "check": [
+        {
+          "kind": "no_revival"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "text": "Không có phép thuật, thần tiên hay yêu quái",
+      "status": "reviewed",
+      "check": [
+        {
+          "kind": "no_skill_with",
+          "field": "magic"
+        }
+      ],
+      "note": "Checked: no skill is magic. Not checked: gods and monsters (no part of memory lists creatures)."
+    }
+  ],
+  "scene_patterns": []
+}

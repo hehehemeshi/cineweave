@@ -1,0 +1,12 @@
+# Script fix r2 notes
+- Major 1 (where the watcher stood): fixed. In s3-2 b8 Ragnald stood "behind the green hangings by the door"; the s3-2 e2 text and summary match.
+- Major 2 (gate vs. gallows in the yard): fixed. The gallows is raised "in the yard just inside the gate" (s3-1 b4, e1, summary), and Ragnald's oath in s2-3 b18 says "hangs at my gate".
+- Minors fixed:
+  - s2-3 b9 and e3, summary: Ermyn says Odric brings the posset himself and she fears him, though she cannot prove it.
+  - s2-2 b13 and e4: Odric does not know the keeper learned how the linen hid the wound.
+  - Thirty full days (h3): the Cup heals again "in the hour it was spent" (s1-1 b15, e4, summary). In s3-2 Ermyn says so at sunrise (b5) and heals the boy in the afternoon of the thirtieth day (b19, e6, summary). Ragnald binds Gerwin in b17/e5, not at the end. s3-1 b3/b13, e1–e3 and summary now say "on the morrow" instead of "at sunrise". In s3-3 Odric hangs at sunset (b7, e2, summary) and the poison leaves Ermyn on the third afternoon (b3, e1).
+  - Guard: Ragnald bids Odric watch her (s2-2 b19, e6), and the man-at-arms is set the night Gerwin is taken (s2-3 b19, e6, summary; s3-1 e2).
+  - s2-1 b8 and e3: the badge scrap is dropped.
+- Minor not fixed: Ashild is not on the s3-3 present list. She needs a character id, and the CD accepted her as an extra.
+- s3-2 time is set to "afternoon" (the climax healing), and the light note runs from sunrise (naming, knife) to the afternoon healing, on the orchestrator's decision. The summary and events already open at sunrise and put the healing in the afternoon.
+- CD review r2: s3-2 b19 and e6: at the afternoon hour Ermyn lays her palm on the boy again and finds the hurt still not a death-hurt before she gives the Cup (h2). s2-3 e6 and summary say "at the gate" (text only; the oath change text is as before).

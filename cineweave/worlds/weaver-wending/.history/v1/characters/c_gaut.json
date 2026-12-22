@@ -1,0 +1,49 @@
+{
+  "id": "c_gaut",
+  "name": "Gaut",
+  "age_at_start": 35,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_ravenhold",
+  "house": "none",
+  "title": "forester",
+  "role": "Osbert's chief forester",
+  "want": "to do his lord's bidding and be paid for it",
+  "wound": "a landless man who has only his lord",
+  "voice": {
+    "register": "rough and short",
+    "catchphrase": "Orders are orders",
+    "address": {
+      "c_osbert": "lord",
+      "c_hamond": "pilgrim"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_ravenhold",
+    "skills": {
+      "k_bow": 1
+    },
+    "relations": {
+      "c_osbert": {
+        "type": "man to lord",
+        "feeling": "loyal for pay"
+      }
+    }
+  },
+  "look": {
+    "build": "short and broad",
+    "face": "weathered, a broken nose",
+    "marks": "",
+    "dress": "green leather",
+    "habit": "tests his bowstring with his thumb"
+  },
+  "arc": {
+    "start": "orders are orders",
+    "end": "some orders are not worth obeying"
+  },
+  "standing": {
+    "reputation": "the lord's hound",
+    "truth": "he was at Hart's Ford that day, too far off to see clearly"
+  }
+}

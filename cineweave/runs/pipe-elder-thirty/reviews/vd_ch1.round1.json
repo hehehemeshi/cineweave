@@ -1,0 +1,52 @@
+{
+ "task_id": "vd-ch1",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-2-sh7-kf1",
+   "issue": "The description says 'The door-post is unnotched oak'. Gerwin cut thirty notches in that post a few hours earlier (s1-1 e4, plant pl_tally), and none has been pared yet.",
+   "required_change": "Show the oak door-post with thirty fresh pale notches in a column. Do not show it unnotched in any s1-2 keyframe."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-2-sh4-kf1, s1-2-sh6-kf1, s1-2-sh7-kf1, s1-2-sh8-kf1",
+   "issue": "The men-at-arms wear 'black surcoats with a grey tower on the breast'. Script b5, the dale-wife's warning (e5) and the prose all give them 'the black tower on their coats', which is Greyhallow's grey-with-black-tower livery, the same as Gerwin's old surcoat. Chapter 3 (s3-3-sh2) dresses them 'in grey'.",
+   "required_change": "Dress the men-at-arms in grey surcoats with a black tower on the breast, over mail. Keep the black surcoat with the grey tower for Ragnald alone."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh9",
+   "issue": "The dale-wife's warning is a key event (e5), but the shot only says she 'calls up the warning'. No words are given, so the actor and the sound designer have to guess, and the audience never learns that the riders asked when the Cup was last used (q_riders). sbcheck also flags this (SPEECH_NO_LINE). Separately, Ermyn still holds the Cup until b18, yet kf1 has her 'wrapped in her own arms' and neither keyframe says where the Cup is.",
+   "required_change": "Put the words she calls into the action as an audible off-screen line from the dale-wife (an extra). Take the words from beat b16 / prose s1-1, e.g. 'Men with a black tower on their coats were seen on the high road this morning, riding toward Holmford and asking at every door what day the keeper last used the Cup.' Do not invent new content. In both keyframes, say where the Cup is (for example in her lap or in her hand)."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-2-sh9",
+   "issue": "This is a static POV from Gerwin on the threshold looking into the house (kf1: Ragnald takes the Cup from the niche over the hearth). Yet kf2 shows Ermyn outside being lifted before a rider under the moon, which lies behind that eyeline. kf2 also puts 'Gerwin's dim shape' in the foreground of his own POV. The i_sword entry describes the sword 'in a worn red-leather scabbard' while it is being wrenched from his hand; sh10 says the scabbard is empty.",
+   "required_change": "Split this into two shots: the POV into the house (Cup and sword), then a second angle toward the door and the clearing (Odric, Ermyn, the rider). Or keep one shot, set movement to a pan or head-turn, and state where the camera looks in each keyframe. Remove Gerwin from any true POV frame. Describe the sword as a bare blade pulled from his right hand."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh8",
+   "issue": "movement 'handheld' with a 'slight handheld shake' breaks this proposal's own style.json ('handheld only for violence'). Cutting a tally into a door-post is not violence.",
+   "required_change": "Make the shot static or a slow push-in on the blade and the cuts."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh5, s1-1-sh6",
+   "issue": "Both keyframes describe the hound in frame ('the hound lying against his boot', 'the hound lying down against his feet'), but c_fell is missing from the shots' entities, so the code fills no state for him. In s1-1-sh5-kf2 the Cup is in her left hand, though b8 and kf1 put it in her right, and no change of hand is shown.",
+   "required_change": "Add c_fell to the entities of both shots. In sh5-kf2, keep the Cup in her right hand, or have the action show her shift it to her left."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh3, s1-2-sh4",
+   "issue": "Screen direction contradicts itself. In s1-1-sh3 the continuity says the others stand 'screen left of her', while the keyframe puts Gerwin at right background. s1-2-sh4 is shot 'over Gerwin's left shoulder' with Gerwin at region left. Seen over a man's left shoulder, he sits in the right half of the frame (sbcheck OTS_SIDE), and that breaks the stated rule 'Gerwin screen left, enemies screen right'.",
+   "required_change": "In s1-1-sh3, make the continuity text and the composition agree on one side. In s1-2-sh4, shoot over his right shoulder so that Gerwin stays screen left with the enemies screen right."
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 3",
+  "notes": "memory.py apply passes on a copy (0 errors, 0 warnings). Applied with --commit to a scratch copy, sbcheck ch1 gives 0 errors and 3 warnings: SPEECH_NO_LINE on s1-1-sh8 is a false alarm (the oath line is there); s1-1-sh9 and s1-2-sh4 are covered by requests. Every beat b1-b19 / b1-b17 has a shot. The keyframe descriptions match the replayed state on the fever (from b9), the Cup's holder (Ermyn, then the niche, then Ragnald), the sword, and Gerwin's broken head. Light stays within sun/sunset/hearth and hearth/torches/half moon. The cinematic coverage (emotion, lens, sound, transitions, costume) is strong. Minor, no request: s1-1-sh1-kf1 has 'thin clouds' though the sky is clear. s1-1-sh9 continuity says 'looking west' but the frame follows the established axis (road left, wood right), so it is really looking north. Odric's 'smile that does not reach the eyes' (s1-2-sh4) tips the poisoner secret a little early; a plain mild smile would be safer. Elder 'flowers just opening' here, while s3-3 says the elder is only 'coming into leaf' five weeks later; pick one season look. style.json is sound."
+ }
+}

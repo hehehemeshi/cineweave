@@ -1,0 +1,76 @@
+{
+ "task_id": "vd-ch3",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1-sh6",
+   "issue": "The action says Ragnald 'sends the man-at-arms down the stair and leaves'. In memory he never leaves: he stands all night behind the green hangings by the door (s3-2 e2, b8), and Ermyn only thinks he has gone (b10). If the shot shows him leaving, it contradicts the reveal in s3-2.",
+   "required_change": "Show only the guard going down and the door shutting while Ermyn's back is to it. Ragnald moves out of frame toward the door/corner and is never shown going through it. Rewrite the action so it does not say he leaves."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1-sh4-kf1, s3-1-sh7-kf2",
+   "issue": "'Her right thumb' rubs the scar on her right palm. A thumb cannot rub its own palm that way (sbcheck SAME_HAND, 2 errors). Chapter 1 (s1-1-sh10-kf2) correctly uses the left thumb.",
+   "required_change": "Make it her left thumb on the scar of her right palm, in both keyframes."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1-sh7",
+   "issue": "Odric holds the horn lamp, the horn box and the posset cup at the same time (kf1 composition and description). That is three objects in two hands.",
+   "required_change": "Have him set the lamp or the cup down before he doses (on the brazier ledge or the stool) and say where, so that the prop and the blocking can be staged."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh7",
+   "issue": "kf2 has the blade 'standing in his shoulder' and also 'still in his fist' (Odric). Pick one. In kf1, Gerwin 'fills the narrow yard doorway' but is placed right midground beside Odric, not in the door at the far end of the frame.",
+   "required_change": "kf2: the knife stays either in the wound or in Odric's hand, not both. kf1: place Gerwin in the doorway (background, centre, against the light), with Odric between him and the camera."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh9-kf1",
+   "issue": "One keyframe shows both Ragnald kneeling to cut the cord from Gerwin's wrists and Gerwin's 'right arm hanging dead at his side'. With his wrists still bound, the arm cannot hang at his side.",
+   "required_change": "Split the shot into two keyframes. First: wrists bound, Ermyn's palm on the wound. Second: cord cut, the right arm dropping dead, Ragnald binding it with linen."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh3, s3-2-sh9",
+   "issue": "Ermyn 'answers' (b5: the Cup fills only at the afternoon hour it was spent) and 'tells them the verdicts' (b15), but no words are given. The actor must guess, and the time jump to the afternoon depends on the first of these lines.",
+   "required_change": "In the action, give the heard words taken from the beat text or the prose (no new content), or state that her words are not heard and carry the point by action alone."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh8",
+   "issue": "Odric confesses in 'an even, almost proud voice' with 'a curious relief' and his 'voice flat'. The scene mood is 'cornered and raging' for him at the end, and e4 says he 'spits out the whole of it'.",
+   "required_change": "Play it as rage: straining against the hands that hold him, spitting the words. Pride can stay as contempt, but not calm or relief."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh6",
+   "issue": "The continuity says 'Ragnald frame left, Ermyn frame right, same sides as before', but s3-3-sh5 had Ragnald frame right and Ermyn frame left. The line is crossed with no explanation.",
+   "required_change": "Keep Ragnald frame right and Ermyn frame left, or show the move that crosses them."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh7",
+   "issue": "Gerwin takes the sword in his left hand (b13, the right is in a sling). Then the two 'free left hands meet in a clasp' (b14), but Gerwin has no free hand.",
+   "required_change": "Show what he does with the sword before the clasp (for example tucks it under the sling arm or leans it on the stone seat), and keep it visible."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh8-kf1, s3-3-sh3",
+   "issue": "s3-3-sh8-kf1 adds 'a little firelight in the hearth', but s3-3's only light source is the evening sun. s3-3-sh3 is handheld for the reunion, which breaks style.json ('handheld only for violence').",
+   "required_change": "Remove the hearth firelight (smoke is fine), or ask the Story Architect to add the hearth to s3-3's light. Make sh3 static or a gentle track."
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-2-sh10, s3-2-sh11",
+   "issue": "s3-2-sh10's description has Ragnald standing behind them, and s3-2-sh11 has Gerwin watching from the bench, but neither is in that shot's entities, so the code fills no state for them.",
+   "required_change": "Add c_ragnald to sh10 and c_gerwin to sh11, or take them out of the descriptions."
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 3",
+  "notes": "memory.py apply passes on a copy (0 errors, 0 warnings). On a scratch commit (with ch1 style.json), sbcheck ch3 gives 2 errors (SAME_HAND, see request) and 5 warnings. TIME_BACK s3-2-sh2 is harmless (still sunrise). SPEECH_NO_LINE s3-2-sh6 ('named') is a false alarm. In s3-2-sh10, 'speaks the name' of the well is fine if it is whispered or unheard. Write it as such, here and in s1-1-sh5. Every beat has a shot. The keyframes agree with the replayed state on the Cup (Ragnald to Ermyn to the niche), the posset (Odric to the floor to under her cloak to the high board), the horn box (Odric to Ragnald), the sword (returned in s3-3), and Gerwin's knife-wound and sling. Light follows dusk / brazier / lamp / dawn, sunrise to afternoon, and evening sun, apart from the requests. The s3-1 tension and the hidden-watcher set-up are well built. Minor, no request: 'brogues on her feet' in s3-1-sh1 must follow whatever the chapter 2 footwear fix settles. In s3-1-sh2 Ragnald 'kneels' in the action but 'stands bent' in the keyframe. s3-1-sh9 does not say where the Elder Cup is while both her hands are busy. The elder is 'white-flowered' in s3-3-sh1/sh4 but 'coming into leaf' in memory. s3-3-sh2 does not show where Gerwin's sword is carried before it is handed back in sh7."
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "version": 3,
+ "seams": [
+  {
+   "scene": "s1-1",
+   "after": "s1-1/u1",
+   "added": "And out of the low stone house came Ermyn, the young keeper.",
+   "cut": "Then she came forth of the low stone house, and"
+  },
+  {
+   "scene": "s2-2",
+   "after": "s2-2/u1",
+   "added": "",
+   "cut": "\"Hither, Ragnald,\" said the lord: \"I have been telling the young keeper of thy son here.\" So Ragnald came up beside the bed, and"
+  },
+  {
+   "scene": "s2-3",
+   "after": "s2-3/u4",
+   "added": "",
+   "cut": "And one of them was the old gate-ward, whom Odric had been telling what he had seen."
+  },
+  {
+   "scene": "s2-3",
+   "after": "s2-3/u5",
+   "added": "",
+   "cut": "But the old gate-ward of Greyhallow went up to the lord's bower again that night, and"
+  }
+ ],
+ "fixes": [
+  {
+   "scene": "s1-1",
+   "kind": "missing_beat",
+   "before": "She was tall and somewhat slender",
+   "after": "And out of the low stone house came Ermyn, the young keeper. She was tall and somewhat slender",
+   "why": "'She' read as the dale-wife; Ermyn was not named before her speech (seam u1/u2)"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "repeat",
+   "before": "Then she came forth of the low stone house, and the Elder Cup was in her left hand:",
+   "after": "Now the Elder Cup was in her left hand:",
+   "why": "entrance of Ermyn said twice"
+  },
+  {
+   "scene": "s1-2",
+   "kind": "person",
+   "before": "\"Ragnald,\" said he, \"You come",
+   "after": "\"Ragnald,\" said Gerwin, \"You come",
+   "why": "'he' after Odric's description read as Odric"
+  },
+  {
+   "scene": "s1-2",
+   "kind": "person",
+   "before": "so he stood there holding it",
+   "after": "so Gerwin stood there holding it",
+   "why": "'he' after Ragnald's order read as Ragnald"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": "knew that there the man had been slain, and he came up to it, and found the blood of him still lying in the grass where he had fallen.",
+   "after": "knew that there the man had been wounded, and he came up to it, and found the blood of him still lying in the grass where he had fallen.",
+   "why": "Gerwin only cut the man in the arm, he did not slay him"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "repeat",
+   "before": "foundling-boy",
+   "after": "foundling-boy.",
+   "why": "missing full stop at the seam (u3/u4)"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "a thin child of four summers",
+   "after": "a thin child of eight summers",
+   "why": "Wulfric is eight"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "person",
+   "before": "\"Hither, Ragnald,\" said the lord: \"I have been telling the young keeper of thy son here.\" So Ragnald came up beside the bed, and stood looking down",
+   "after": "Ragnald stood looking down",
+   "why": "an unnamed 'lord' (Hulmar is dead, Ragnald is lord) speaks to Ragnald"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "But Gerwin had come out of Ashenleigh at sundown the day before, when he might have been back again at the house in due time and season. And he had come just in time",
+   "after": "But Gerwin had come out of Ashenleigh at sundown on the day after he left the well. And he had come just in time",
+   "why": "time of arrival: card says sundown the day after he left; stray clause about the house"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "And he had lain all night under the beech-trees",
+   "after": "And he had lain a night and a day under the beech-trees",
+   "why": "card: a night and a day among the beeches"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "repeat",
+   "before": "Gerwin comes to the postern",
+   "after": "Gerwin came to the postern",
+   "why": "present tense in past narration"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "person",
+   "before": "And one of them was the old gate-ward, whom Odric had been telling what he had seen.",
+   "after": "",
+   "why": "invented: gate-ward among the men, told by Odric"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "person",
+   "before": "But the old gate-ward of Greyhallow went up to the lord's bower again that night, and Ragnald of Greyhallow set",
+   "after": "But Ragnald of Greyhallow set",
+   "why": "invented: gate-ward goes up to the bower"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "in the hall of Greyhallow; and in the two narrow windows",
+   "after": "at Greyhallow; and in the two narrow windows",
+   "why": "the scene is in the tower bower, not the hall"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "a surcoat of black velvet",
+   "after": "a black surcoat",
+   "why": "memory: a black surcoat"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": ", whose collar of red leather Ermyn knew well, since she had first seen him come howling to the gate",
+   "after": ", whose collar of red leather Ermyn knew well; he had come howling to the gate",
+   "why": "Ermyn knew Fell long before; she did not first see him then"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "All the month, or nearly, he had given",
+   "after": "All the months since midwinter he had given",
+   "why": "memory: the poisoning began at midwinter"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "person",
+   "before": "\"Keeper,\" he said, \"the Cup can heal.",
+   "after": "\"Keeper,\" said Ragnald, \"the Cup can heal.",
+   "why": "'he' had no antecedent (Fell was last named)"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "; she sank down by the hearth; grey was her face, and as though she had lost her memory.",
+   "after": "; she sank down by the hearth; grey was her face.",
+   "why": "'lost her memory' is invented"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "name",
+   "before": "cried: “Bread, mother! Bread!”",
+   "after": "cried: “Bread, keeper! Bread!”",
+   "why": "Wulfric's mother died at his birth; he calls Ermyn keeper"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "too weak yet to make a fist of the sword-hilt with his other hand",
+   "after": "too weak yet to make a fist of the sword-hilt with his right hand",
+   "why": "the wounded arm is the right one"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": ", so that she was as merry as if she had been with them all through the battle;",
+   "after": ";",
+   "why": "there was no battle"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "By the basin he stood now, and gazed along the green sod, and remembered",
+   "after": "By the basin Gerwin stood now, and gazed along the green sod, and remembered",
+   "why": "it is Gerwin who remembers, not Wulfric"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "name",
+   "before": "gallows which they had built for him",
+   "after": "gallows which they had built for Gerwin",
+   "why": "'him' was ambiguous between Odric and Gerwin"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "name",
+   "before": "So she took the Elder Cup into the house",
+   "after": "So Ermyn took the Elder Cup into the house",
+   "why": "'she' had no antecedent"
+  }
+ ],
+ "left": [
+  "s2-1/u3 and s2-3/u2 end mid-sentence in the picked text (s2-1 foundling-boy given a full stop; s2-3 'and held him' left as is)",
+  "s2-3 Ermyn repeats 'I cannot prove' twice in one speech; left (dialogue)",
+  "s3-1 Odric's 'Drink, as thou mayst...' speech is padded and muddled; left (dialogue)",
+  "s3-2 Ragnald 'bound the wound with strips of linen he had got ready beforehand' is an odd invention; left",
+  "s3-2 omits that Ragnald says nothing but the Cup could help the boy once he saw the powder; left (not story-changing)",
+  "s3-3 Ashild's greeting ('lords and ladies', 'what I bade her do') and Ermyn's 'token of my kindness' are invented/odd; left (dialogue)",
+  "s3-3 Gerwin's line 'On my faith, Ragnald...' has no quotation marks; left",
+  "s2-3 Gerwin said to be 'in irons' for three days while s3-2 shows a cord at the wrists; left, card says bound at the wrists in s3-2 and irons in s2-3"
+ ]
+}
