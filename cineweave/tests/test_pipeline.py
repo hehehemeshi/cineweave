@@ -28,6 +28,13 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("Narration: third person", u["card"])
         self.assertRegex(u["card"], r"Length: about \d+ words")
 
+    def test_a_full_scene_may_have_more_words(self):
+        plain = pipeline.units(TALE, 900, 3)
+        sid = plain[0]["scene"]
+        more = pipeline.units(TALE, 900, 3, {sid: 1800})
+        for a, b in zip(plain, more):
+            self.assertEqual(b["length"] > a["length"], a["scene"] == sid)
+
     def test_status_lists_stages_and_next(self):
         s = pipeline.status(TALE)
         for st in ("world", "script", "plan", "pack", "write1", "pick1", "write2", "collect", "stitch", "readers", "report"):

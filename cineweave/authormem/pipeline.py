@@ -357,13 +357,16 @@ def _known(w):
     return known
 
 
-def units(world_dir, length=900, per=3):
-    """Scene units of about `per` script beats, each with a train-shaped card whose events are the beats."""
+def units(world_dir, length=900, per=3, scene_length=None):
+    """Scene units of about `per` script beats, each with a train-shaped card whose events are the beats.
+    scene_length {scene id: words} gives a fuller scene more room than `length`."""
     from readback import fact_sheet
     w = load_world(world_dir)
     names = _id_names(w)
     out = []
+    base = length
     for _, sc in scenes(w):
+        length = (scene_length or {}).get(sc["id"], base)
         full = _card(world_dir, sc["id"], length)
         lit = "; ".join(x["what"] for x in sc.get("light", {}).get("sources", []) if x.get("lit", True))
         hour = ", ".join(x for x in [str(sc.get("time", "")).replace("_", " "), lit] if x)
@@ -414,7 +417,7 @@ def _job(c, item):
 
 def pack(world_dir, R, v):
     c = cfg(R)
-    us = units(world_dir, c["length"], c["beats_per_unit"])
+    us = units(world_dir, c["length"], c["beats_per_unit"], c.get("scene_length"))
     _put(R / "units.json", {"version": v, "units": us, "known": sorted(_known(load_world(world_dir)))})
     with open(R / "write1_in.jsonl", "w") as f:
         for u in us:

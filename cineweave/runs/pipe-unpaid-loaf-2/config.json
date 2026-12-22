@@ -7,7 +7,7 @@
  "beats_per_unit": 3,
  "n1": 8,
  "n2": 16,
- "keep": 16,
+ "keep": 6,
  "trim": 2.3,
  "one_picker": false,
  "max_review_rounds": 2,
@@ -15,5 +15,11 @@
  "script_read": true,
  "min_score": 7,
  "compare_with": "runs/pipe-unpaid-loaf/tale.md",
- "budget_note": "3.6M by user 2026-12-22, counted together with run unpaid-loaf"
+ "budget_note": "3.6M by user 2026-12-22, counted together with run unpaid-loaf",
+ "scene_length": {
+  "s1-1": 1000,
+  "s2-2": 1000,
+  "s3-2": 1150,
+  "s3-3": 1150
+ }
 }

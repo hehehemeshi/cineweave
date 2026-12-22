@@ -150,6 +150,141 @@
           "who": "c_sunnifa",
           "item": "i_cord"
         }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "It is dusk on the Longest Night, clear and frosty, with the last green light in the west. At the bottom of the last field of Marlhope stands the Wall, a drift of old snow higher than a house. With a sound like a long breath let go, a gap opens in it.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Corin, a tall young man of the Evenland with fair hair and grey eyes, steps out through the gap in his grey coat, with a full pack on his back. He has never come through it before. Behind Corin come his elder sister Sunnifa and their people in grey, two by two.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Corin stops at the edge of the gap. In the old snow, which is as hard as stone, a man's hand is pressed flat. Low down beside it is the print of another hand, and that one is very small.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Corin pulls off his right glove and lays his bare hand in the large print. It fits, finger for finger.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Sunnifa, who has black hair in one long plait and a long grey knotted cord in her left hand, takes Corin by the arm and pulls his hand out of the print. 'That is not a thing to try on,' says Sunnifa.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "text": "He was one of ours. He told our grandmother, who kept the cord then, that he had given his cup to a child who was crying; and he named no price for it.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "text": "Could he not have named one afterwards?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "He had until dawn. At dawn the gap was snow to him. What became of him I do not know.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b9",
+          "kind": "action",
+          "text": "Sunnifa runs the grey cord through her fingers to a place far up it, and holds it out for Corin to see. All the other knots are tied in pairs. This knot stands alone.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "And the small one?",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Sunnifa shakes her head. Beside the lone knot her thumb has found another, only half tied. 'Grandmother began this one earlier that same night, before there was any cup,' says Sunnifa. 'She had seen something given. She looked up to ask what, and to whom, and there was no one there.'",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "At the thorn hedge at the top of the field old Tibb is waiting for them, a short round cheese-maker of Marlhope with red cheeks and white whiskers, in a sheepskin coat. A row of cheeses stands before him in the snow. Sunnifa puts a tall white candle, already lighted, into Tibb's thick mitten.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "One cheese for it. No? Two, then. You are a hard woman, mistress. Three, and not a crumb more.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_tibb"
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Sunnifa has not said a word. All this while Tibb has held the lighted candle slantwise, and not one drop of wax has fallen. 'Why does it not drip?' says Corin. 'It is not paid for yet,' says Sunnifa.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Two of the people in grey take up the three cheeses. 'It is even,' says Sunnifa. 'It is even,' says old Tibb after her, slowly, with great relish; and the first drop of wax runs down the candle.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "'I had the better of them again,' Tibb tells Corin, and winks. 'He pays three times over every year,' says Sunnifa to Corin as they go up the lane. Corin looks back. Old Tibb is still standing by the hedge in the last of the light, admiring his candle.",
+          "events": [
+            "e6"
+          ]
+        }
       ]
     },
     {
@@ -277,6 +412,143 @@
               "id": "q_even",
               "text": "Will Corin be even with Maud before the Wall is shut to him?"
             }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "It is late on the same night, and the market green of Marlhope is nearly dark. One stall is still open, a board under a wooden shutter, with one lantern on it. Behind the board stands Maud, the young baker, small and strong, with brown hair under a white kerchief and flour to her elbows.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Old Tibb has come up from the hedge for his supper, and Corin waits behind him at the stall. 'One egg for a bun,' says Tibb to Maud. 'It is a good bun. Two eggs.' Maud has not opened her mouth. Tibb lays two eggs on the board, winks at Corin, and goes off with the bun.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "dialogue",
+          "text": "He would pay for the rain, if he could get it dear enough.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Corin steps up to the board into the lantern light. He has traded all his goods for wool, and his people have carried the wool home. His pack hangs empty on his back, and he has forgotten to trade for any supper.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "text": "Forgive me, baker. What is it worth, the white dust that you wear on your arms?",
+          "events": [
+            "e2"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud looks at her two arms, and laughs so much that she has to hold on to the board. 'That is flour,' says Maud. 'We try to get it off.'",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "The last loaf lies on the board beside the lantern, still smoking from the oven, with the mark of Maud's thumb in its crust. Maud sees Corin look at it. She takes up the loaf and puts it into his two hands.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "What does it cost?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "Nothing.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "How much is that?",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Maud only smiles at him. Corin looks down at his own right hand, the hand that fitted the print in the snow. He holds the loaf out to Maud again across the board. Maud puts both her hands behind her back.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "Take my pack for it. Take my boots. Take this coat; it is a good coat.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "Keep your coat on. You were hungry, that is all. Eat it.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Maud reaches up for the shutter of her stall. 'You do not know what you have done,' says Corin. 'If I am not even by dawn,' and the wooden shutter comes down between them. On the other side of it Maud is still laughing.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Corin runs round to the back of the stall, with the loaf held against his chest. The lantern is out, and Maud has gone home.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "The stone cottages round the green are all dark alike, and Corin does not know which door is Maud's. He goes from one to the next and knocks. The loaf is warm against his chest; and nobody wakes.",
+          "events": [
+            "e6"
           ]
         }
       ]
@@ -441,6 +713,143 @@
         {
           "who": "c_sunnifa",
           "item": "i_cord"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "It is Yule morning, grey before sunrise. Corin comes down the last field alone, with the loaf inside his coat. There is no one at the thorn hedge now; a few drops of cold wax lie on the snow under it. At the bottom of the field the gap still stands open in the Wall.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Corin stops at the gap, by the print of the large hand. He pulls off his right glove, and shuts his eyes, and puts out his hand beside the print. It goes on into the air.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Sunnifa is waiting just inside the gap in her long grey cloak, with the cord in her hands. Corin opens his coat and shows her the loaf. 'The baker would take nothing for it,' says Corin.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "text": "They always take something.",
+          "events": [
+            "e2"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Sunnifa looks at the loaf again, and then at her brother's face, and she stops being stern. She ties one knot in the cord. She has no second knot to tie beside it.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "text": "Then I will leave it on her board next year.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "text": "She gave it. It is yours wherever it lies. One who gives knows what he has done, and has until dawn. One who is given a thing may not know it, and has three dawns.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "'And this is the first,' says Corin. 'You may carry it home twice,' says Sunnifa. 'At the third dawn, or if you eat it, the gap is snow to you.'",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "Then I will tell her so, and she will take a button for it.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "A price that is begged is no price. Be glad that she shut her shutter on you.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "text": "Then I will send someone to tell her.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "Nor that. What she asks for herself, and is told, is her own. Do they ask, in Marlhope?",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "Corin does not answer that. 'And you?' he says. Sunnifa turns the one new knot round with her thumb. 'The keeper may count a thing, and tie it,' says Sunnifa. 'She may not beg a price for anyone.'",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Corin is shivering. 'I will lend you my cloak for the walk home,' says Sunnifa. 'What does it cost?' says Corin. 'Your gloves,' says Sunnifa; and Corin gives her his gloves.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "'It is even,' says Sunnifa. 'It is even,' says Corin. Then Sunnifa takes off her long grey cloak and puts it round her brother's shoulders.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Through the gap comes the song of the brown bird that sings nowhere but in the Evenland, in the thorn by Corin's own door: two notes, and a silence, and two that answer from over the water. Corin has heard it every morning of his life, and has never stood still for it until now. Then he goes in with the loaf in his arms, and the gap closes behind him and Sunnifa.",
+          "events": [
+            "e6"
+          ]
         }
       ]
     }
