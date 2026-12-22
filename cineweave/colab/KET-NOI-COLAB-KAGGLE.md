@@ -58,6 +58,8 @@ Colab không có API để chạy notebook từ xa, nên bước bấm chạy l�
 
 Cách gọn nhất: `python3 scripts/bundle_notebook.py colab/train_writer_dunsany_g4.ipynb data/rehearsal-dunsany dunsany <file ra>` đóng gói dữ liệu vào một notebook; mở file đó trên Colab rồi Run all, bỏ qua bước 1. Drive nên còn trống khoảng 12 GB (ước tính, do giữ checkpoint).
 
+Notebook đóng gói (`colab/train_dunsany_colab.ipynb`) tự commit kết quả đọc được (cấu hình, loss, văn viết thử) vào `cineweave/runs/<tên lượt>/` sau mỗi bước, nếu Colab có secret `GITHUB_TOKEN` (fine-grained, chỉ repo này, quyền Contents: Read and write). Không có secret thì vẫn train, kết quả ở Drive. Adapter quá 100 MB nên chỉ nằm trên Drive. Không dán token vào ô code hay khung chat.
+
 1. Claude tải 5 file của `data/rehearsal-dunsany/` lên Drive, thư mục `author-memory/dunsany/` (qua connector Google Drive; cần bạn đồng ý lúc đó).
 2. Bạn mở `colab/train_writer_dunsany_g4.ipynb` trên Colab, chọn L4 hoặc A100, bấm Run all. Notebook ghi mọi thứ về Drive và chạy tiếp được nếu phiên bị ngắt.
 3. Claude đọc `author-memory/runs/dunsany-qwen3-14b/` trên Drive (`config.json`, `loss_*.json`, `write_tuned.jsonl`), rồi chấm bằng `scripts/score_rehearsal.py` so với `data/rehearsal-dunsany/heldout_reference.jsonl`.
