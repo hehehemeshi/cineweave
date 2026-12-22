@@ -1,0 +1,52 @@
+{
+  "id": "c_maud",
+  "name": "Maud",
+  "age_at_start": 23,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_marlhope",
+  "house": "none",
+  "role": "the young baker of Marlhope",
+  "want": "to see her bread eaten, and someone the gladder for it",
+  "wound": "she has kept the oven alone since the old baker died, and no one asks if she is tired",
+  "voice": {
+    "register": "plain, quick and warm, with a laugh in it",
+    "catchphrase": "Bread is for eating",
+    "address": {
+      "c_corin": "Corin; at first 'you there'",
+      "c_sunnifa": "mistress",
+      "c_tibb": "neighbour"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_marlhope",
+    "skills": {
+      "k_baking": 1
+    },
+    "knows": {
+      "s_nothing": "knows"
+    },
+    "relations": {
+      "c_tibb": {
+        "type": "neighbour",
+        "feeling": "amused patience"
+      }
+    }
+  },
+  "look": {
+    "build": "small and strong",
+    "face": "brown hair under a white kerchief",
+    "marks": "flour to the elbows, and hands cracked with cold and work",
+    "dress": "a brown gown",
+    "habit": "presses her thumb into each loaf before it goes to the oven"
+  },
+  "arc": {
+    "start": "bread is for eating, and there is no more to be said of it",
+    "end": "a gift is a thing you do not count, even when it costs you something to say so"
+  },
+  "standing": {
+    "reputation": "the baker, who is always up",
+    "truth": "she is lonely at the oven, and would not say so"
+  }
+}

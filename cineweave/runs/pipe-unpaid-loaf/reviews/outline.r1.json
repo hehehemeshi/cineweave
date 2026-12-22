@@ -1,0 +1,52 @@
+{
+  "task_id": "outline",
+  "decision": "revise",
+  "requests": [
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s1-3/e2",
+      "issue": "Sunnifa 'finds one knot on the cord that has no fellow'. She was not there when the loaf was given, so the knot seems to have tied itself. That contradicts k_tally (the keeper ties the knots), hard rule h1 (no other wonder) and s3-3 e1, where she ties the knot for the coal by hand.",
+      "required_change": "Reorder e2: she sees the loaf, asks what he gave for it, he says that the baker would take nothing; then she ties one knot for the loaf and has no second to tie beside it. Leave s2-3 and s3-3 as they are."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s1-3/e4",
+      "issue": "The law says that an unpaid thing is not spent. In s3-3 the coal is never paid for, yet it ashes over and needs wood from that dawn. Nothing earlier on the page prepares this, so the last image looks like a broken rule.",
+      "required_change": "Plant it in the tale of the cup with one short clause: from that dawn the cup was a cup like any other, and in time it chipped (or similar). Add the matching clause to the rl_even law in realms.json: a thing given without a price leaves the law at dawn, when the Wall shuts to its giver, and a thing used unmatched leaves it when it is used. Register it as a plant if that is easy, paid off in s3-3 e6."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-1/e1",
+      "issue": "Corin and Maud first tell each other their names in s2-2 e5, but this event, in Maud's point of view, calls him Corin with no warning. The writer will probably have her greet or think of him by name.",
+      "required_change": "Say in e1 that she does not know his name (for example: 'until one of them is on the young man who had her last loaf, Corin, whose name she has never heard'). Keep the exchange of names in s2-2."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s2-2/e6",
+      "issue": "'He has nothing to match it with' is false as written: the silver collar is in his coat. It also blurs why he keeps silent, when a word from him would now make her name any small price.",
+      "required_change": "Replace that clause with the true reason: she would then name a price only to save him, and he will not ask her to count a thing she had not counted. Keep 'that would lay a weight on her'."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-1/e4",
+      "issue": "Maud offers the button that would make him even and safe, both are present, and he only says that he has not come to pay. The reader cannot tell why he refuses, and the writer must guess whether he has already decided to stay.",
+      "required_change": "Add one plain clause of motive: she gave the loaf for nothing, he has understood that at last, and he will not make a bargain of it now. Make clear that he has not eaten it and has not yet settled whether he stays, so that the choice in s3-3 is still open."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-2/e2",
+      "issue": "The loaf comes in under Corin's arm in e1 and is not mentioned again until e6. In between he empties the pot, works at the trough with both hands, and forty hungry people eat in the room. The wish asks that the loaf's place always be plain, and h3 says that no one else takes it.",
+      "required_change": "Before he tips out the coal, have him lay the loaf in a named place apart from the new bread, such as the empty wood-shelf, and in e6 have him take it down from there and put it inside his coat (which s3-3 e1 needs)."
+    },
+    {
+      "target_role": "story_architect",
+      "artifact_id": "s3-3/e6",
+      "issue": "The thread th_oven asks whether there will always be bread at Yule. At the end the only oven is still cracked, the wood is gone, and the coal is now an ordinary coal, so the village's trouble is only put off by one night.",
+      "required_change": "Close it with one short clause as they go up the lane: there is a crack to be stopped with clay and wood to be cut, and now two pairs of hands to do it. Keep the twig as the main act and add no new event."
+    }
+  ],
+  "checks": {
+    "apply": "memory.py check worlds/unpaid-loaf: 0 errors, 0 warnings; 9 writer cards generated (s1-1..s3-3) with --allow-draft",
+    "notes": "Round 1. The plan is sound and close to approval: the three nights build clearly, the choice and its price are real, no one tricks or shames Corin, the bird is a good small thing to miss, and every scene has one clear spot, a light source and at most three speakers. All seven requests are small text edits to existing events; no scene needs to be added, moved or split. Two concern the magic rule (who ties the unmatched knot; why an unpaid coal becomes ordinary), two concern Corin's motive (s2-2, s3-1), and three are bridge facts (his name, where the loaf lies in s3-2, the cracked oven at the end). Minor remarks, no change required: (a) s3-2 carries six full events in 900 words; the writer should keep the Tibb bargaining and the feast brief. (b) s3-3 e4 should show him drawing the loaf out of his coat before he looks at it. (c) s2-3 follows a warm parting, so Maud's apology should read as something she remembers only once he has run. (d) The s1-3 card says that Corin does not know Maud wanted nothing, while e2 has him report that she would take nothing; the writer should read it as heard but not understood."
+  }
+}

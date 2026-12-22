@@ -1,0 +1,46 @@
+{
+  "id": "c_tibb",
+  "name": "Tibb",
+  "age_at_start": 69,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_marlhope",
+  "house": "none",
+  "role": "an old cheese-maker of Marlhope",
+  "want": "to get the better of the Evenland once more",
+  "wound": "nobody has ever told him that he loses",
+  "voice": {
+    "register": "loud, sly and pleased with himself",
+    "catchphrase": "I had the better of them",
+    "address": {
+      "c_maud": "my girl",
+      "c_corin": "young master",
+      "c_sunnifa": "mistress"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_marlhope",
+    "relations": {
+      "c_maud": {
+        "type": "neighbour",
+        "feeling": "fatherly pride"
+      }
+    }
+  },
+  "look": {
+    "build": "round and short",
+    "face": "red cheeks and white whiskers",
+    "marks": "",
+    "dress": "a sheepskin coat",
+    "habit": "winks after every bargain"
+  },
+  "arc": {
+    "start": "a man who bargains well is never the loser",
+    "end": "there are nights when nobody need win"
+  },
+  "standing": {
+    "reputation": "the sharpest bargainer in Marlhope",
+    "truth": "he pays three times over every year, and is happy"
+  }
+}

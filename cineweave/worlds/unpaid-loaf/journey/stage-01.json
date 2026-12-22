@@ -1,0 +1,421 @@
+{
+  "n": 1,
+  "place": "p_marlhope",
+  "trial": "To take a thing for which nothing is asked",
+  "gained": "a loaf of bread",
+  "lost": "his evenness",
+  "realised": "what he carries is not his until it is matched",
+  "stakes": "Corin owes for one loaf, and does not know how much",
+  "stakes_level": 1,
+  "scenes": [
+    {
+      "id": "s1-1",
+      "place": "p_marlhope",
+      "spot": "sp_green",
+      "present": [
+        "c_maud",
+        "c_tibb",
+        "c_sunnifa"
+      ],
+      "pov": "c_maud",
+      "thread": "th_oven",
+      "mood": {
+        "c_maud": {
+          "in": "busy and cheerful",
+          "out": "curious"
+        },
+        "c_tibb": {
+          "in": "sly",
+          "out": "triumphant"
+        },
+        "c_sunnifa": {
+          "in": "grave",
+          "out": "satisfied"
+        }
+      },
+      "summary": "At dusk on the Longest Night the people of the Evenland come through the gap to the Yule market. Tibb bargains with Sunnifa for a candle that does not burn down until it is paid for.",
+      "theme_note": "the law is seen at work as a thing of the market, before it matters to anyone",
+      "time": "dusk",
+      "light": {
+        "sources": [
+          {
+            "what": "lanterns on poles about the green",
+            "lit": true,
+            "placed_at": "sp_green"
+          },
+          {
+            "what": "the candle in Sunnifa's hand",
+            "lit": true,
+            "held_by": "c_sunnifa"
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "dusk of a clear frosty day; the last green light in the west, then stars and lantern light on trodden snow"
+      },
+      "value": {
+        "name": "the village's ease with its strange guests",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "At dusk on the Longest Night Maud, the young baker, with brown hair under a white kerchief and flour to her elbows, sets out her loaves on her stall on the green of Marlhope. She has baked them in the only oven the village has, and there is no bread in Marlhope without a hot oven.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_oven",
+              "text": "Marlhope has only the one oven"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "The children on the wall see them first: tall people in grey, with little bells on their packs, coming two by two up the lane from the last field, where on this one night there is a gap in the Wall of snow. The village says good evening to them, and does not say where they come from.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e3",
+          "text": "Sunnifa, a tall woman of the Evenland with black hair in one long plait and a knotted cord at her belt, holds up a lighted candle; and old Tibb, with his red cheeks and white whiskers, bargains for it so long that Maud sees a strange thing: the candle burns, and grows no shorter.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_candle",
+              "text": "an unpaid candle burns and does not burn down"
+            },
+            {
+              "type": "wonder",
+              "who": "c_maud",
+              "realm": "rl_even",
+              "at": "a candle that burns and grows no shorter"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "Maud asks her about it, and Sunnifa says that with her people nothing is spent until it is paid for.",
+          "changes": []
+        },
+        {
+          "id": "e5",
+          "text": "Tibb gives three cheeses and a grey goose for the candle. Sunnifa makes him say with her, 'It is even', for a thing is not counted until both have said so; then she ties a second knot beside the first on her cord, and at once the wax begins to run.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_candle",
+              "to": "c_tibb"
+            },
+            {
+              "type": "rumour",
+              "skill": "k_tally",
+              "text": "two things are counted even only when both who gave them say so"
+            },
+            {
+              "type": "plant",
+              "id": "pl_both",
+              "text": "two things are counted even only when both who gave them stand there and say so"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "Tibb goes home behind his candle, telling everyone that he has had the better of the Evenland again, and Maud laughs and turns to her next customer.",
+          "changes": []
+        }
+      ],
+      "extras": [
+        {
+          "label": "people of the Evenland in grey",
+          "count": 20,
+          "fate": "trade until the night is old"
+        },
+        {
+          "label": "children and neighbours of Marlhope",
+          "count": 30,
+          "fate": "trade and stare"
+        }
+      ],
+      "uses_skills": [
+        {
+          "who": "c_sunnifa",
+          "skill": "k_tally"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_sunnifa",
+          "item": "i_cord"
+        }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "place": "p_marlhope",
+      "spot": "sp_green",
+      "present": [
+        "c_maud",
+        "c_corin"
+      ],
+      "pov": "c_corin",
+      "thread": "th_loaf",
+      "mood": {
+        "c_corin": {
+          "in": "wondering",
+          "out": "troubled"
+        },
+        "c_maud": {
+          "in": "tired and merry",
+          "out": "merry"
+        }
+      },
+      "summary": "Late in the night Corin, who has nothing left to trade, stands so long before Maud's stall that she puts a loaf in his hands and will take nothing for it. He tries to give it back; she laughs and shuts the stall.",
+      "theme_note": "a gift meets someone who has no word for it",
+      "time": "night",
+      "light": {
+        "sources": [
+          {
+            "what": "Maud's lantern on the stall",
+            "lit": true,
+            "placed_at": "sp_green"
+          },
+          {
+            "what": "a few lanterns on poles, burning low",
+            "lit": true,
+            "placed_at": "sp_green"
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "late at night, many stars and no moon; the lanterns burn low, and it is dark when Maud takes hers away"
+      },
+      "value": {
+        "name": "Corin's evenness",
+        "in": "+",
+        "out": "-"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "Late in the same night, when the market is thinning, Corin, a tall slight young man of the Evenland with fair hair and grey eyes, stands before Maud's stall. It is his first Longest Night, and he has traded away everything he brought.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "He looks a long while at the steam that goes up from the bread, and then at the flour on her sleeves, and asks her very courteously what the white dust is worth, for he supposes that it is the finest thing in the market, since she wears it.",
+          "changes": [
+            {
+              "type": "wonder",
+              "who": "c_corin",
+              "realm": "rl_marlhope",
+              "at": "the flour on a baker's sleeves"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "Maud laughs, and asks if he is hungry; and he says that he has nothing left to match a loaf with.",
+          "changes": []
+        },
+        {
+          "id": "e4",
+          "text": "She takes her last loaf, still warm, with the mark of her thumb in the crust, and puts it into his hands. He asks what it costs, and she says, 'Nothing'; and he asks her how much that is.",
+          "key": true,
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_loaf",
+              "to": "c_corin"
+            },
+            {
+              "type": "plant",
+              "id": "pl_thumb",
+              "text": "the mark of Maud's thumb in the crust"
+            },
+            {
+              "type": "relation",
+              "from": "c_corin",
+              "to": "c_maud",
+              "set": {
+                "type": "stranger who owes her for a loaf",
+                "feeling": "wonder and trouble"
+              },
+              "add_debt": "one loaf of bread, unmatched"
+            },
+            {
+              "type": "relation",
+              "from": "c_maud",
+              "to": "c_corin",
+              "set": {
+                "type": "stranger",
+                "feeling": "amusement and liking"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Troubled, he holds the loaf out to her again across the board; but she puts her hands behind her back, and laughs, and lets down the shutter of the stall, and goes home with her lantern.",
+          "key": true,
+          "changes": []
+        },
+        {
+          "id": "e6",
+          "text": "Corin is left on the dark green with the loaf warm in both his hands.",
+          "changes": [
+            {
+              "type": "question",
+              "id": "q_even",
+              "text": "How will Corin be even with Maud for the loaf?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1-3",
+      "place": "p_marlhope",
+      "spot": "sp_lastfield",
+      "present": [
+        "c_corin",
+        "c_sunnifa"
+      ],
+      "pov": "c_corin",
+      "thread": "th_loaf",
+      "mood": {
+        "c_corin": {
+          "in": "troubled",
+          "out": "burdened, and strangely glad"
+        },
+        "c_sunnifa": {
+          "in": "watchful",
+          "out": "afraid for him"
+        }
+      },
+      "summary": "At dawn Corin comes to the gap with the loaf. Sunnifa, who keeps the tally, tells him what he is carrying, what he may not do with it, and what befell a man who gave and would name no price.",
+      "theme_note": "the price of a gift is told by one who loves him",
+      "time": "dawn",
+      "light": {
+        "sources": [
+          {
+            "what": "the grey light before sunrise",
+            "lit": true
+          },
+          {
+            "what": "a dim even light through the gap",
+            "lit": true,
+            "placed_at": "sp_lastfield"
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "the grey before sunrise on Yule morning; the snow of the Wall is blue, and the sun comes only as the gap closes"
+      },
+      "value": {
+        "name": "Corin's safe way home",
+        "in": "-",
+        "out": "+"
+      },
+      "events": [
+        {
+          "id": "e1",
+          "text": "In the grey before dawn Corin comes down the lane to the last field, holding the loaf like something that might wake. There stands the Wall, the great drift of snow that lies there winter and summer, and in it the gap, and his people are going home through it two by two.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "Beside the gap stands his elder sister Sunnifa, counting them home on her cord. She sees the loaf, and asks him what he gave for it; and he says that the baker would take nothing, and that he does not understand it. So she ties one knot on the cord for the loaf, and has no second to tie beside it.",
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_sunnifa",
+              "secret": "s_nothing",
+              "to": "suspects",
+              "how": "told",
+              "from": "c_corin"
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "text": "She tells him what he is carrying. It is not his; he holds it in trust, and it will not go stale. He may take it home whole, and must bring it back with an offer on the next Longest Night; but if he eats it unmatched, the Wall will not open to him again.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corin",
+              "secret": "s_trust",
+              "to": "knows",
+              "how": "told",
+              "from": "c_sunnifa"
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "text": "She tells him too of a man of theirs, in their grandmother's time, who gave a cup to a crying child at this market and would name no price. No one was angry with him; but at dawn he walked to the gap, and to him it was only snow; and from that dawn the cup was a cup like any other, and in time it chipped.",
+          "key": true,
+          "changes": [
+            {
+              "type": "knowledge",
+              "who": "c_corin",
+              "secret": "s_noprice",
+              "to": "knows",
+              "how": "told",
+              "from": "c_sunnifa"
+            },
+            {
+              "type": "plant",
+              "id": "pl_cup",
+              "text": "a thing given without a price is an ordinary thing from the dawn when the Wall shuts to its giver"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "text": "Then through the gap they hear the small brown bird that lives in the thorn by their own door. It sings two notes, and waits, and two notes answer it from over the water; and Corin smiles, for he has heard it every morning of his life.",
+          "changes": [
+            {
+              "type": "plant",
+              "id": "pl_bird",
+              "text": "the brown bird by Corin's door sings two notes and is always answered"
+            },
+            {
+              "type": "memory",
+              "who": "c_corin",
+              "id": "mem_bird",
+              "text": "the brown bird in the thorn by his own door, that sings two notes and is always answered from over the water"
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "text": "He puts the loaf inside his coat and goes through beside his sister; and as the sun rises the gap closes behind them, with a sound like a long breath let go.",
+          "changes": []
+        }
+      ],
+      "days_before": 1,
+      "uses_skills": [
+        {
+          "who": "c_sunnifa",
+          "skill": "k_tally"
+        }
+      ],
+      "uses_items": [
+        {
+          "who": "c_sunnifa",
+          "item": "i_cord"
+        }
+      ],
+      "extras": [
+        {
+          "label": "people of the Evenland going home",
+          "count": 20,
+          "fate": "go through the gap before the talk is done"
+        }
+      ]
+    }
+  ]
+}
