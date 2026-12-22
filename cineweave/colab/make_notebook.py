@@ -4,6 +4,9 @@ import json, sys
 #   second author: python3 colab/make_notebook.py colab/train_writer_dunsany_g4.ipynb dunsany-qwen3-14b dunsany
 RUN_NAME = sys.argv[2] if len(sys.argv) > 2 else 'morris-qwen3-14b'
 DATA_SUB = ('/' + sys.argv[3].strip('/')) if len(sys.argv) > 3 else ''
+#   Kaggle: python3 colab/make_notebook.py kaggle/dunsany/train.ipynb dunsany-qwen3-14b dunsany kaggle:DATASET_SLUG
+#   (data is read from /kaggle/input/DATASET_SLUG, outputs go to /kaggle/working; see colab/KET-NOI-COLAB-KAGGLE.md)
+KAGGLE = sys.argv[4].split(':', 1)[1] if len(sys.argv) > 4 and sys.argv[4].startswith('kaggle:') else None
 cells = []
 def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n")})
 def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")})
@@ -243,6 +246,22 @@ model.save_pretrained_gguf(f'{OUT}/gguf', tok, quantization_method=QUANT)
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
       "kernelspec": {"display_name": "Python 3", "name": "python3"}, "language_info": {"name": "python"}},
       "nbformat": 4, "nbformat_minor": 0}
+if KAGGLE:    # same cells, three changes: where files live, a 16 GB path for the 14B model, no GGUF step
+    def swap(old, new):
+        hit = [c for c in cells if old in c["source"]]
+        assert len(hit) == 1, old
+        hit[0]["source"] = hit[0]["source"].replace(old, new)
+    swap("from google.colab import drive\ndrive.mount('/content/drive')\n", "")
+    swap("DRIVE_DIR   = '/content/drive/MyDrive/author-memory'      # folder you uploaded the data to",
+         "DRIVE_DIR   = '/kaggle/working'                           # outputs; the data set is mounted read-only below")
+    for f in ("train_pairs.jsonl", "val_pairs.jsonl", "heldout_cards.jsonl", "raw_author.txt", "general_pairs.jsonl"):
+        swap("f'{DRIVE_DIR}@SUB@/" + f + "'", "'/kaggle/input/" + KAGGLE + "/" + f + "'")
+    swap("else:\n    raise SystemExit(f'GPU {GPU} has only",
+         "elif _gb >= 14:      # Kaggle T4 or P100 (16 GB): 14B in 4-bit with a shorter window. NOT yet proven: watch for out-of-memory\n"
+         "    FOUR_BIT, BATCH, GRAD_ACC, MAX_SEQ = True, 1, 8, min(MAX_SEQ, 3072)\n"
+         "    print(f'{GPU} has {_gb:.0f} GB: 4-bit (QLoRA), batch 1 x 8, MAX_SEQ {MAX_SEQ}')\n"
+         "else:\n    raise SystemExit(f'GPU {GPU} has only")
+    cells[:] = [c for c in cells if "save_pretrained_gguf" not in c["source"]]   # /kaggle/working holds 20 GB only
 for c in cells:
     c["source"] = c["source"].replace("@RUN@", RUN_NAME).replace("@SUB@", DATA_SUB)
 json.dump(nb, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)

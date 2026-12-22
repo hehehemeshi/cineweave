@@ -1,0 +1,206 @@
+{
+ "author": "dunsany",
+ "name": "Lord Dunsany",
+ "lang": "en",
+ "status": "draft",
+ "note": "Machine-measured draft. layer is 'unsure' everywhere: one contrast author is not enough to call an item the author's own (spec section 4). No code reads this file yet.",
+ "corpus": {
+  "source": "data/dunsany-books/cards_house_fit.jsonl",
+  "passages": 206,
+  "words": 127680,
+  "works": {
+   "The King of Elfland's Daughter": 96,
+   "Don Rodriguez": 81,
+   "The Sword of Welleran": 8,
+   "A Dreamer's Tales": 3,
+   "Tales of Wonder": 7,
+   "Tales of Three Hemispheres": 1,
+   "The Book of Wonder": 10
+  }
+ },
+ "narrative": [
+  {
+   "id": "nar.sentence_length",
+   "kind": "narrative",
+   "text": "Mean sentence length in words",
+   "layer": "unsure",
+   "measure": {
+    "name": "sentence_words_mean",
+    "value": 29.8,
+    "per": "sentence"
+   },
+   "contrast": "William Morris: 42.9 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "nar.dialogue_share",
+   "kind": "narrative",
+   "text": "Share of words inside quoted speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "dialogue_share",
+    "value": 0.05,
+    "per": "word"
+   },
+   "contrast": "William Morris: 0.27 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "nar.thou",
+   "kind": "narrative",
+   "text": "thou/thee/thy/thine per 1000 words",
+   "layer": "unsure",
+   "measure": {
+    "name": "thou_per_1000",
+    "value": 0.13,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 15.63 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "nar.yea_nay",
+   "kind": "narrative",
+   "text": "yea/nay per 1000 words",
+   "layer": "unsure",
+   "measure": {
+    "name": "yea_nay_per_1000",
+    "value": 0.03,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 1.82 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "nar.narrator_I",
+   "kind": "narrative",
+   "text": "Narrator says 'I' outside speech, per 1000 words",
+   "layer": "unsure",
+   "measure": {
+    "name": "narrator_I_per_1000",
+    "value": 0.78,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 5.06 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7004 seg 2",
+     "quote": "And thus she came from the palace that may only be told of in song, over the fields of which I need not tell, for they were the familiar fields of Earth, that the ages change but little and only for a while, and came at evening with Alveric to his home."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7040 seg 2",
+     "quote": "And of those obsequies I tell not here, for they are fully told in the Black Books of Spain, and the deeds of that old lord's youth are told in the Golden Stories."
+    },
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7208 seg 1",
+     "quote": "Far down the dim precipice on which the pillars stood he could see windows small and closely barred, and between the bars there showed at moments, and disappeared again, things that I shall not speak of."
+    }
+   ]
+  },
+  {
+   "id": "nar.reader_address",
+   "kind": "narrative",
+   "text": "The narrator speaks to the reader directly",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7025 seg 2",
+     "quote": "If any such reader have followed the fortunes of Orion so far he will be hungry by now for a date or a historical fact."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7042 seg 1",
+     "quote": "I do not know how to describe this village to you, my reader, for the words that mean to you what it was are all the wrong words to use."
+    },
+    {
+     "work": "Tales of Wonder",
+     "where": "row 7237 seg 1",
+     "quote": "Meanwhile, O my reader, believe the story, resting assured that if you are taken in the thing shall be a matter for the hangman."
+    }
+   ],
+   "status": "draft"
+  }
+ ],
+ "naming": {
+  "id": "nam.own_names",
+  "kind": "naming",
+  "layer": "author",
+  "status": "draft",
+  "text": "Names of this author's own people and places: banned in any world written in this voice, so the writer does not retell the source books. Add them to world/rules.json naming.banned_names.",
+  "banned_names": [
+   "Rodriguez",
+   "Morano",
+   "Alveric",
+   "Orion",
+   "Lirazel",
+   "Ziroonderel",
+   "Lurulu",
+   "Elfland",
+   "Erl",
+   "Alderon",
+   "Niv",
+   "Serafina",
+   "Zend",
+   "Threl",
+   "Narl",
+   "Oth",
+   "Vand",
+   "Shard",
+   "Leothric",
+   "Lowlight",
+   "Mirana",
+   "Sladden",
+   "Guhic",
+   "Rannok",
+   "Bill",
+   "Gazic",
+   "Jack",
+   "Joe",
+   "Puglioni",
+   "Thyl",
+   "Tong",
+   "Will",
+   "Alderic",
+   "Ali",
+   "Athelvok",
+   "Bombasharna",
+   "Bongerok",
+   "Cubbidge",
+   "England",
+   "Frank",
+   "Gaznak",
+   "Ged",
+   "Gonzalez",
+   "Hilnaric",
+   "Ird",
+   "Ith",
+   "Jane",
+   "Jones",
+   "Lod",
+   "Loz",
+   "Lunk",
+   "Mary",
+   "Miguel",
+   "Paris",
+   "Perez",
+   "Peters",
+   "Santiago",
+   "Shep",
+   "Shooshan",
+   "Smerdrak",
+   "Spain",
+   "Tarrup",
+   "Tharagavverug",
+   "Thok",
+   "Tom",
+   "Vyria",
+   "Warner",
+   "Wong"
+  ]
+ }
+}
