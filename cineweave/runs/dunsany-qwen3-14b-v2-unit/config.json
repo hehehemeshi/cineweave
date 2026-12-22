@@ -1,0 +1,21 @@
+{
+ "DRIVE_DIR": "/content/drive/MyDrive/author-memory",
+ "V4": "/content/drive/MyDrive/author-memory/runs/dunsany-qwen3-14b/lora_pairs",
+ "DATA": "/content/drive/MyDrive/author-memory/sft-unit-dunsany",
+ "OUT": "/content/drive/MyDrive/author-memory/runs/dunsany-qwen3-14b-v2-unit",
+ "MODEL_NAME": "Qwen/Qwen3-14B-Base",
+ "MAX_SEQ": 2048,
+ "LORA_R": 32,
+ "EPOCHS": 2,
+ "LR": 5e-05,
+ "BATCH": 4,
+ "GRAD_ACC": 2,
+ "SEED": 3407,
+ "DRAFTS": 4,
+ "data_sha256_16": {
+  "train_unit_pairs.jsonl": "78d9adc452661240",
+  "val_unit_pairs.jsonl": "ce382b299e3ef102",
+  "eval_cards.jsonl": "cc06fa66ca329786"
+ },
+ "started": "2026-12-22 13:33"
+}
