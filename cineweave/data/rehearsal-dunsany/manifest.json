@@ -1,0 +1,24 @@
+{
+ "source": "data/dunsany-books/cards_with_text.jsonl",
+ "author": "Lord Dunsany",
+ "held_out": "A Dreamer's Tales",
+ "dropped_books": [],
+ "lang": "en",
+ "val_share": 0.1,
+ "field_dropout": 0.3,
+ "seed": 13,
+ "counts": {
+  "train": 196,
+  "val": 24,
+  "heldout": 18,
+  "train_words": 126321,
+  "general": 0,
+  "general_words": 0
+ },
+ "leakage_10gram_share": 0.0,
+ "sha256_16": {
+  "train_pairs.jsonl": "7fc82e7ad38d0a11",
+  "val_pairs.jsonl": "de7d7aa22a6f2a5d",
+  "heldout_cards.jsonl": "77c4645cb65a8ce4"
+ }
+}
