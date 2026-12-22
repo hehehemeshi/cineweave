@@ -5,9 +5,14 @@ Targets are William Morris's own text only. Claude writes only the card side (ev
 
   prep      split passages into units (paragraph boundaries, 80-250 words) -> runs/sft-unit/work_NN.md + units.json
   assemble  read the agents' events files -> upload-g4/sft-unit/{train,val}_pairs.jsonl + report
-  check     sanity checks on the events files (coverage, count, ids)
+  check     sanity checks on the events files (coverage, count, ids; for Dunsany also words copied from the text)
+  eval      Dunsany only: unit cards to test on (new scenes and the held-out book) -> OUT/eval_cards.jsonl
+Default is Morris. AUTHOR=dunsany python3 scripts/sft_units.py prep  does the same for Lord Dunsany: his val passages
+are those of the first training run, his held-out book stays out, and events must be in plain words of our own
+(v5-unit learned to copy card wording into the prose; a card that says less makes the writer supply the detail).
 Stdlib only."""
 import json
+import os
 import random
 import re
 import sys
@@ -21,6 +26,13 @@ PER_BOOK, VAL_PER_BOOK, GROUPS = 15, 2, 3
 LO, HI, TARGET = 70, 200, 110
 PREFIX_SHARE, PREFIX_WORDS = 0.5, 300
 SEED = 13
+DUNSANY = os.environ.get("AUTHOR") == "dunsany"
+if DUNSANY:
+    SRC = ROOT / "data" / "dunsany-books" / "cards_house_fit.jsonl"
+    RUN = ROOT / "runs" / "sft-unit-dunsany"
+    OUT = ROOT / "data" / "sft-unit-dunsany"
+    PER_BOOK, GROUPS, HELD_OUT = 34, 4, "The Book of Wonder"
+    SKIP = {"p060.u1"}
 
 
 def _w(t):
@@ -81,14 +93,19 @@ def _book(src):
 def prep():
     rows = [json.loads(l) for l in open(SRC, encoding="utf-8")]
     rnd = random.Random(SEED)
-    by = {}
+    by, chosen = {}, []
+    if DUNSANY:
+        first = lambda t: " ".join(t.split())[:200]
+        val = {first(json.loads(l)["output"]) for l in open(ROOT / "data/rehearsal-dunsany/val_pairs.jsonl", encoding="utf-8")}
+        chosen = [(i, "val") for i, r in enumerate(rows) if first(r["text"]) in val]
     for i, r in enumerate(rows):
+        if DUNSANY and (_book(r["source"]) == HELD_OUT or (i, "val") in chosen):
+            continue
         by.setdefault(_book(r["source"]), []).append(i)
-    chosen = []
     for b, ix in sorted(by.items()):
         rnd.shuffle(ix)
         for k, i in enumerate(sorted(ix[:PER_BOOK])):
-            chosen.append((i, "val" if k < VAL_PER_BOOK else "train"))
+            chosen.append((i, "val" if k < VAL_PER_BOOK and not DUNSANY else "train"))
     RUN.mkdir(parents=True, exist_ok=True)
     passages = []
     for n, (i, split) in enumerate(chosen):
@@ -98,7 +115,7 @@ def prep():
     json.dump(passages, open(RUN / "units.json", "w"), ensure_ascii=False, indent=1)
     groups = [passages[g::GROUPS] for g in range(GROUPS)]
     for g, ps in enumerate(groups, 1):
-        L = [f"# Work file {g}: Morris passages cut into units", ""]
+        L = [f"# Work file {g}: {'Dunsany' if DUNSANY else 'Morris'} passages cut into units", ""]
         for p in ps:
             c = p["card"]
             who = "; ".join(f"{x['name']} ({x.get('role', '')})" for x in c.get("present", []))
@@ -145,6 +162,11 @@ def check():
             for j, x in enumerate(ev, 1):
                 if not _content(x) & words:
                     probs.append(f"{uid}: event {j} shares no content word with the unit")
+            if DUNSANY:
+                grams = lambda t: {tuple(x) for x in zip(*[re.findall(r"[a-z']+", t.lower())[i:] for i in range(5)])}
+                for j, x in enumerate(ev, 1):
+                    if grams(x) & grams(u):
+                        probs.append(f"{uid}: event {j} copies five words running from the text")
             if not e.get("summary"):
                 probs.append(f"{uid}: no summary")
     print(f"{n} units, {len(E)} with events, {len(probs)} problems")
@@ -189,7 +211,11 @@ def assemble():
             e = E.get(uid)
             if not e or not e.get("events"):
                 continue
-            u = _clean(u)
+            u = _clean(u).replace("√©", "é")          # one mis-encoded letter in a source text
+            if DUNSANY and (re.match(r"[a-z]", u) or uid in SKIP):
+                dropped.append(uid)                    # starts inside a sentence, or holds the end of a preface
+                prev_sum = e.get("summary") or prev_sum
+                continue
             if not re.search(r"[.!?][\"'’”)]*\s*$", u):
                 # a unit ending on "said:" or ";" would teach the writer to stop mid-sentence
                 dropped.append(uid)
@@ -209,10 +235,37 @@ def assemble():
     rep = {"train": len(rows["train"]), "val": len(rows["val"]), "train_words": sum(ws),
            "unit_words_median": ws[len(ws) // 2] if ws else 0, "with_prefix": sum(1 for x in rows["train"] if x["prefix"]),
            "dropped_mid_sentence_end": len(dropped),
-           "source": "Morris text only (targets); cards: events + summaries written by Claude, header fields from v4 scene cards",
-           "held_out_book_untouched": "Wood_Beyond (not in cards_with_text)"}
+           "source": f"{'Dunsany' if DUNSANY else 'Morris'} text only (targets); cards: events + summaries written by Claude, header fields from the scene cards",
+           "held_out_book_untouched": HELD_OUT if DUNSANY else "Wood_Beyond (not in cards_with_text)"}
     json.dump(rep, open(OUT / "report.json", "w"), indent=1)
     print(json.dumps(rep, indent=1))
+
+
+def eval_cards():
+    """Whole scene cards cut into unit cards of 2-3 events: three scenes from new worlds and the held-out book."""
+    read = lambda f: [json.loads(l) for l in open(ROOT / f, encoding="utf-8") if l.strip()]
+    ref = {r["id"]: _w(r["text"]) for r in read("data/rehearsal-dunsany/heldout_reference.jsonl")}
+    out = []
+    for c in read("runs/dunsany-new-cards/cards.jsonl") + read("data/rehearsal-dunsany/heldout_cards.jsonl"):
+        lines = c["input"].split("\n")
+        head = [x for x in lines if x.startswith(("Narration:", "Place:", "Time:", "Point of view:", "Present:", "Mood:"))]
+        ev = [re.sub(r"^\d+\. ", "", x) for x in lines if re.match(r"\d+\. ", x)]
+        total = ref.get(c["id"]) or int(re.search(r"Length: about (\d+)", c["input"])[1])
+        n = max(1, round(len(ev) / 2.6))
+        cuts = [round(k * len(ev) / n) for k in range(n + 1)]
+        before = "(this opens the scene)"
+        for k, (a, b) in enumerate(zip(cuts, cuts[1:]), 1):
+            length = max(60, min(220, round(total * (b - a) / len(ev) / 5) * 5))
+            out.append({"id": f"{c['id']}.u{k}", "length": length, "card": "\n".join(
+                head + [f"Just before: {before}", "Events:"] + [f"{i}. {x}" for i, x in enumerate(ev[a:b], 1)]
+                + [f"Length: about {length} words"])})
+            before = ev[b - 1]
+        if c["id"].startswith("new-"):       # the whole card too, to compare with the first run's drafts
+            out.append({"id": c["id"], "length": total, "card": c["input"]})
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "eval_cards.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in out)
+    print(len(out), "eval cards")
 
 
 def _stats(rows, cards):
@@ -242,4 +295,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "measure":
         measure(sys.argv[2])
     else:
-        {"prep": prep, "check": check, "assemble": assemble}[sys.argv[1]]()
+        {"prep": prep, "check": check, "assemble": assemble, "eval": eval_cards}[sys.argv[1]]()

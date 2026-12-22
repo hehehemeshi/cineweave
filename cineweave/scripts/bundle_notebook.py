@@ -96,14 +96,20 @@ def code(src):
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src.splitlines(keepends=True)}
 
 
-def bundle(notebook, data, folder):
-    nb, buf, sha = json.loads(Path(notebook).read_text(encoding="utf-8")), io.BytesIO(), {}
+def pack(data, folder, files=FILES):
+    """The source of a cell that writes these files to author-memory/<folder>/ on Drive."""
+    buf, sha = io.BytesIO(), {}
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_LZMA) as z:
-        for f in FILES:
+        for f in files:
             b = (Path(data) / f).read_bytes()
             sha[f] = hashlib.sha256(b).hexdigest()
             z.writestr(f, b)
-    src = CELL % (json.dumps(sha), base64.b64encode(buf.getvalue()).decode(), folder)
+    return CELL % (json.dumps(sha), base64.b64encode(buf.getvalue()).decode(), folder)
+
+
+def bundle(notebook, data, folder):
+    nb = json.loads(Path(notebook).read_text(encoding="utf-8"))
+    src = pack(data, folder)
     cells = [c for c in nb["cells"] if "save_pretrained_gguf" not in "".join(c["source"])]
     at = next(i for i, c in enumerate(cells) if "DRIVE_DIR   =" in "".join(c["source"]))
     cells.insert(at, {"cell_type": "code", "execution_count": None, "metadata": {"cellView": "form"}, "outputs": [],

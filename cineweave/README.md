@@ -22,7 +22,7 @@ Mọi thông tin của câu chuyện được giữ trong một **memory**: th�
 | `schema/` | `memory.schema.json`: schema của memory, proposal và review |
 | `docs/` | `QUY-TRINH.md` (các bước: ai làm, làm gì, đầu ra), `worldbuilding-memory-catalog.md` / `.json` (291 thành phần memory dựng thế giới đã brainstorm, mỗi cái ghi đã có trong memory chưa, ở đâu, ví dụ thật), `memory-design-thao-luan.md` + `nguon-thiet-ke/` (nguyên văn các buổi thiết kế memory và tài liệu nghiên cứu làm nguồn), `role-contracts.md` (hợp đồng từng vai), `role-briefs/` (brief giao cho từng agent), `memory-layer.md` (mô tả tầng memory) |
 | `skills/` | Skill Claude Code: `cineweave` (vòng điều phối), `cinematic-checklist` (11 khía cạnh điện ảnh) |
-| `colab/` | `qwen_writer.ipynb` (viết nháp), `train_unit_g4.ipynb` (huấn luyện LoRA v5-unit), `qwen_instruct_jobs.ipynb`, cùng script sinh notebook |
+| `colab/` | `qwen_writer.ipynb` (viết nháp), `train_unit_g4.ipynb` (huấn luyện LoRA v5-unit), `train_dunsany_colab.ipynb` và `train_dunsany_round2.ipynb` (writer Dunsany, vòng 1 và 2, có sẵn dữ liệu), `qwen_instruct_jobs.ipynb`, cùng script sinh notebook |
 | `scripts/` | Công cụ phụ: dữ liệu SFT, cứu nhịp thiếu (beat_rescue), đo phong cách |
 | `worlds/` | Các memory. `elder-thirty` là truyện mẫu đã chạy xong ("The Thirtieth Morning", bản 6). `tale-e2e` là truyện gốc "The Elder Cup". Còn lại là các thế giới mẫu cho test |
 | `runs/pipe-elder-thirty/` | Mọi dữ liệu trung gian của lần chạy mẫu: brief, proposal, review, bản nháp Qwen, lượt chọn, ghép, người đọc, eval, sổ chi token |
