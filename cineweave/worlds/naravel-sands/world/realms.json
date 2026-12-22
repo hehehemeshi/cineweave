@@ -1,0 +1,114 @@
+{
+  "realms": [
+    {
+      "id": "rm_shore",
+      "name": "the shore country",
+      "home": true,
+      "regions": [
+        "r_shore",
+        "r_upland"
+      ],
+      "law": "All that begins comes to an end: tides, loaves, fevers, songs and people.",
+      "time": "by tide, by lamp and by the bell on the hill",
+      "manner": "plain, thrifty, slow to speak of what matters",
+      "marvels_at": "flames no wind can move, and work that nobody ever lays by"
+    },
+    {
+      "id": "rm_naravel",
+      "name": "Naravel and the country past it",
+      "regions": [
+        "r_naravel"
+      ],
+      "law": "Nothing comes to its end, and nobody there has noticed; a thing may be nearly done for ever.",
+      "time": "always the hour before lamps are lit; a guest grows hungry and tired there by the time of her own country",
+      "manner": "kind, busy, curious, exact about bargains; no one says goodbye",
+      "marvels_at": "a song that stops, a loaf that is baked, a door that shuts, a person who says that is all",
+      "price": true
+    }
+  ],
+  "crossings": [
+    {
+      "id": "x_sands",
+      "name": "the way over the Long Sands",
+      "a": "rm_shore",
+      "b": "rm_naravel",
+      "open": {
+        "from_day": 10,
+        "to_day": 22
+      },
+      "days": 1,
+      "note": "a night and a day on foot, only while the sea stands off in the twelve nights of Candlefall; there is no boat that finds Naravel"
+    }
+  ],
+  "wishes": [
+    {
+      "id": "w_light",
+      "who": "f_council",
+      "text": "a light over Ostrey that will never go out",
+      "why": "three boats were lost last winter when the wind put out the shore lantern",
+      "unseen": "no one asked what else would never end beside it"
+    }
+  ],
+  "left": [
+    {
+      "id": "l_quarrel",
+      "who": "c_morwick",
+      "what": "the end of her quarrel with her sister",
+      "for": "i_comb",
+      "realm": "rm_naravel"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "mo_window",
+      "text": "a light kept in a window for someone not home",
+      "scenes": [
+        "s1-2",
+        "s2-2",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "mo_last",
+      "text": "a thing that wants only its last part: a feather, a pane, a stair, a verse",
+      "scenes": [
+        "s1-2",
+        "s2-1",
+        "s2-2",
+        "s2-3",
+        "s3-1",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "mo_song",
+      "text": "the cradle song, hummed when hands are busy, and where it stops",
+      "scenes": [
+        "s1-2",
+        "s2-1",
+        "s2-2",
+        "s2-3",
+        "s3-1",
+        "s3-2",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "mo_bread",
+      "text": "the feast loaves, and whether they are done",
+      "scenes": [
+        "s2-3",
+        "s3-1",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "mo_count",
+      "text": "Hask counting the boats",
+      "scenes": [
+        "s1-1",
+        "s2-3"
+      ]
+    }
+  ]
+}

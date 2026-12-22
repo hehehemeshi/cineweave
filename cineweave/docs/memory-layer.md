@@ -26,7 +26,7 @@ Code cũng chia theo việc, trong thư mục `authormem/`:
 | `report.py` | In bảng trạng thái cho người đọc |
 | `cli.py`, `base.py` | Dòng lệnh; hằng số dùng chung |
 | `genre.py` | Chọn gói thể loại theo `meta.genre`; danh sách tên một gói được phép có |
-| `packs/wuxia.py`, `packs/medieval.py` | Gói kiếm hiệp, gói trung cổ pha phép hiếm |
+| `packs/wuxia.py`, `packs/medieval.py`, `packs/faery.py` | Gói kiếm hiệp, gói trung cổ pha phép hiếm, gói cổ tích hai xứ (lối Dunsany; xây trên gói trung cổ) |
 
 `memory.py` chỉ là cửa vào. Có 114 test, chạy bằng `python3 -m unittest discover -s tests`:
 
@@ -60,7 +60,7 @@ Code chia hai phần:
 {"meta": {"genre": "medieval", "calendar": {...}}}
 ```
 
-- Có hai gói: `wuxia` (kiếm hiệp) và `medieval` (trung cổ pha phép hiếm).
+- Có ba gói: `wuxia` (kiếm hiệp), `medieval` (trung cổ pha phép hiếm) và `faery` (cổ tích hai xứ).
 - Không ghi `genre` thì chỉ chạy phần lõi, kèm cảnh báo `GENRE`.
 - Ghi một thể loại không có thì báo lỗi `GENRE`.
 
@@ -93,6 +93,22 @@ Code chia hai phần:
 Thế giới `sample-medieval` đã chuyển sang các tên trên. Những chỗ nó từng phải ép (bảng "Chỗ tôi đã ép" trong
 `research/2026-12-12-cho-khuon-hong.md`) nay ghi bằng cấu trúc riêng: phép và kiếm không còn tầng, lễ thề là `oath`,
 Hollin đổi chủ bằng `hold`, ấn tín là `how: "confession"`, giá đã trả là `cost_paid`.
+
+### Gói `faery`: cổ tích hai xứ (lối Dunsany)
+
+Chọn bằng `"genre": "faery"`; world mẫu là `worlds/naravel-sands`. Gói giữ mọi luật của gói trung cổ và thêm:
+
+| Thành phần | Ghi ở đâu | Code kiểm |
+|---|---|---|
+| Các xứ, luật và nếp của từng xứ | `world/realms.json`: `realms` | mỗi vùng thuộc một xứ (`REALMS`) |
+| Đường qua biên giới | `crossings` (ngày mở, số ngày đi) | sang xứ khác phải có đường đang mở (`CROSSING`) |
+| Điều ước và mặt kia của nó | `wishes`; đổi `wish_granted`, `wish_turned` | `WISH`, `WISH_OPEN`, `WISH_FLAT` |
+| Món để lại làm giá | `left`; đổi `leave`, `leave_end` | vật xứ lạ phải được trả giá (`UNPAID`); người để lại không tự khép được (`LEFT`) |
+| Luật xứ lạ rò sang | đổi `spill`, `spill_end` | chỉ hết khi vật đã mất (`SPILL`, `SPILL_OPEN`) |
+| Kinh ngạc hai chiều | đổi `wonder` | cả hai bên đều phải thấy lạ (`WONDER_ONE_WAY`) |
+| Hình ảnh trở lại | `motifs` | ít nhất hai cảnh có thật (`MOTIF`) |
+
+Chưa có: thời gian hai xứ trôi lệch (chỉ ghi chữ), biên giới tự dời chỗ, các thần kiểu Pegana, xứ trong mơ.
 
 ## Lệnh
 

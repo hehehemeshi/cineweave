@@ -97,6 +97,29 @@ CHANGES = {
     "known_as": (["who", "to"], {"who": S, "to": NS}),
     "rumour": (["skill", "text"], {"skill": S, "text": S}),
     "title": (["who", "to"], {"who": S, "to": NS}),
+    # the faery pack
+    "leave": (["id", "who", "what", "for", "realm"], {"id": S, "who": S, "what": S, "for": S, "realm": S}),
+    "leave_end": (["left", "by"], {"left": S, "by": S, "text": S}),
+    "spill": (["id", "item", "text"], {"id": S, "item": S, "text": S}),
+    "spill_end": (["spill"], {"spill": S}),
+    "wonder": (["who", "realm", "at"], {"who": S, "realm": S, "at": S}),
+    "wish_granted": (["wish", "text"], {"wish": S, "text": S}),
+    "wish_turned": (["wish", "text"], {"wish": S, "text": S}),
+}
+
+
+_list = lambda req, props: {"type": "array", "items": obj(req, props)}
+FAERY = {   # world/realms.json, read by the faery pack
+    "realms": _list(["id", "name", "regions", "law", "marvels_at"], {
+        "id": S, "name": S, "home": B, "regions": {"type": "array", "items": S}, "law": S, "marvels_at": S,
+        "time": S, "manner": S, "price": B, "status": S}),
+    "crossings": _list(["id", "name", "a", "b", "open"], {
+        "id": S, "name": S, "a": S, "b": S, "days": I, "note": S, "status": S,
+        "open": {"type": ["object", "null"], "required": ["from_day", "to_day"],
+                 "properties": {"from_day": I, "to_day": I}}}),
+    "wishes": _list(["id", "who", "text", "why", "unseen"], {"id": S, "who": S, "text": S, "why": S, "unseen": S, "status": S}),
+    "left": _list(["id", "who", "what", "for", "realm"], {"id": S, "who": S, "what": S, "for": S, "realm": S, "status": S}),
+    "motifs": _list(["id", "text", "scenes"], {"id": S, "text": S, "scenes": {"type": "array", "items": S}, "status": S}),
 }
 
 
@@ -211,6 +234,8 @@ def build():
     d["world_part"]["properties"]["scene_patterns"] = {"type": "array", "items": {   # links to authors/<code>/patterns.json
         "type": "object", "properties": {"author": {"type": "string"}, "pattern": {"type": "string"}},
         "required": ["author", "pattern"], "additionalProperties": False}}
+    d["world_part"]["properties"].update(FAERY)
+    d["world_part"]["properties"]["items"]["items"]["properties"]["realm"] = {"type": "string"}
     hr = d["world_part"]["properties"]["hard_rules"]["items"]["properties"]
     hr["check"] = {"type": "array", "items": ref("rule_check")}
     hr["note"] = {"type": "string"}

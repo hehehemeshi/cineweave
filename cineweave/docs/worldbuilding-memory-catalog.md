@@ -292,7 +292,7 @@ Không tính vào danh mục: phần train model, đánh giá văn, chọn bản
 | Chủ đề hiện ra trong tình cảm (`in_relations`) | Tình cảm va vào chủ đề ở đâu | [86] [98] | có trong schema và có dữ liệu | `world_part.themes[].in_relations` (code không đọc) | `Ragnald demands a life from the well for his uncle's` (elder-thirty/world/themes.json) |
 | Chủ đề rút từ lựa chọn và kết cục quen thuộc của tác giả | Tác giả hay để nhân vật chọn giữa hai điều gì | [86] [98] | chỉ bàn, chưa làm | chờ kho văn | — |
 | Chủ đề phụ | Các chủ đề nhỏ bên cạnh chủ đề chính | [573] | chỉ bàn, chưa làm | chỉ có một mục trong `themes` | — |
-| Hình ảnh lặp lại (motif) | Chuông gió, tuyết, sương lặp lại qua truyện | [573]; HS 2.5 | chỉ bàn, chưa làm | không có trường | — |
+| Hình ảnh lặp lại (motif) | Chuông gió, tuyết, sương lặp lại qua truyện | [573]; HS 2.5 | có trong schema và có dữ liệu (làm 2026-12-22, chỉ gói faery) | `world/realms.json` `motifs[]` | — |
 
 ## 12. Lối kể, khuôn dựng cảnh, hồ sơ tác giả
 
@@ -385,7 +385,7 @@ Không tính vào danh mục: phần train model, đánh giá văn, chọn bản
 | Sinh memory theo từng lượt cho mỗi tầng | Mỗi tầng một lượt, ghi vào một kho chung (Agents' Room) | [180] [193] [201] | có trong schema, chưa có dữ liệu | khung đề xuất theo vai `$defs.proposal`/`op`/`review` (SCH S7); chưa có bản ghi trong hai thế giới | — |
 | Sinh thế giới đầy đủ theo khuôn rút từ tác giả | Bước 5 của thứ tự dựng | [174] [193] [400] | chỉ bàn, chưa làm | README: chưa có bước sinh thế giới đầy đủ | — |
 | Đường nạp văn: đề xuất mục memory từ chương truyện thô | Đọc một chương, đề xuất nhân vật, lời thề, ai biết gì ở dạng nháp | [1938] [1972] (việc B) | chỉ bàn, chưa làm | chưa có cho memory (chỉ có rút thẻ train) | — |
-| Tách lõi chung và gói thể loại | Lõi dùng chung, gói kiếm hiệp và gói trung cổ | [1710] [1725] [1752]; KK; CH mục 3 | có trong code, chưa có trong schema | `authormem/genre.py`, `packs/wuxia.py`, `packs/medieval.py` | — |
+| Tách lõi chung và gói thể loại | Lõi dùng chung, gói kiếm hiệp, gói trung cổ và gói cổ tích hai xứ (`packs/faery.py`) | [1710] [1725] [1752]; KK; CH mục 3 | có trong code, chưa có trong schema | `authormem/genre.py`, `packs/wuxia.py`, `packs/medieval.py` | — |
 
 ## 15. Đã bàn nhưng chưa làm
 

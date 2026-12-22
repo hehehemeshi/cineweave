@@ -175,6 +175,9 @@
        },
        "weapon_type": {
         "type": "string"
+       },
+       "realm": {
+        "type": "string"
        }
       },
       "required": [
@@ -808,6 +811,202 @@
        "in_relations",
        "question"
       ]
+     }
+    },
+    "realms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "regions",
+       "law",
+       "marvels_at"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "home": {
+        "type": "boolean"
+       },
+       "regions": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "law": {
+        "type": "string"
+       },
+       "marvels_at": {
+        "type": "string"
+       },
+       "time": {
+        "type": "string"
+       },
+       "manner": {
+        "type": "string"
+       },
+       "price": {
+        "type": "boolean"
+       },
+       "status": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "crossings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "a",
+       "b",
+       "open"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "a": {
+        "type": "string"
+       },
+       "b": {
+        "type": "string"
+       },
+       "days": {
+        "type": "integer"
+       },
+       "note": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "open": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "required": [
+         "from_day",
+         "to_day"
+        ],
+        "properties": {
+         "from_day": {
+          "type": "integer"
+         },
+         "to_day": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     }
+    },
+    "wishes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "who",
+       "text",
+       "why",
+       "unseen"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "who": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "why": {
+        "type": "string"
+       },
+       "unseen": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "left": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "who",
+       "what",
+       "for",
+       "realm"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "who": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       },
+       "for": {
+        "type": "string"
+       },
+       "realm": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "motifs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text",
+       "scenes"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "scenes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "status": {
+        "type": "string"
+       }
+      }
      }
     }
    }
@@ -2912,6 +3111,158 @@
         "string",
         "null"
        ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "id",
+      "who",
+      "what",
+      "for",
+      "realm"
+     ],
+     "properties": {
+      "type": {
+       "const": "leave"
+      },
+      "id": {
+       "type": "string"
+      },
+      "who": {
+       "type": "string"
+      },
+      "what": {
+       "type": "string"
+      },
+      "for": {
+       "type": "string"
+      },
+      "realm": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "left",
+      "by"
+     ],
+     "properties": {
+      "type": {
+       "const": "leave_end"
+      },
+      "left": {
+       "type": "string"
+      },
+      "by": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "id",
+      "item",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "spill"
+      },
+      "id": {
+       "type": "string"
+      },
+      "item": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "spill"
+     ],
+     "properties": {
+      "type": {
+       "const": "spill_end"
+      },
+      "spill": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "who",
+      "realm",
+      "at"
+     ],
+     "properties": {
+      "type": {
+       "const": "wonder"
+      },
+      "who": {
+       "type": "string"
+      },
+      "realm": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "wish",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "wish_granted"
+      },
+      "wish": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "wish",
+      "text"
+     ],
+     "properties": {
+      "type": {
+       "const": "wish_turned"
+      },
+      "wish": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
       }
      }
     }

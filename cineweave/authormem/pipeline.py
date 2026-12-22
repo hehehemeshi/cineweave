@@ -44,7 +44,8 @@ WRITERS = {   # one entry per trained adapter. lora: its folder on Drive (relati
                 "voice": _MORRIS},
     # trained by colab/train_writer_dunsany_g4.ipynb on data/rehearsal-dunsany (passage pairs only: it has not yet
     # had the unit training that v5-unit had, so expect it to follow the unit card's length and stop less closely)
-    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "voice": _DUNSANY},
+    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "voice": _DUNSANY,
+                "genre": "faery", "example": "worlds/naravel-sands"},
 }
 
 
@@ -133,8 +134,12 @@ def prep_world(world_dir, R, v):
     ways = authors.world_menu(c.get("lora")) if c["writer"] == "qwen-beats" else ""
     if ways:        # only for a world written for that author's own adapter
         voice += "\n\nDevelop the world the way this author does (never with the author's own places, people or plots):" + ways
+    own = writer_of(c) if c["writer"] == "qwen-beats" else {}
+    if own.get("genre"):
+        voice += (f"\n\nSet meta.genre to \"{own['genre']}\". Its fields and change types are described at the top of "
+                  f"authormem/packs/{own['genre']}.py; the example world uses them all.")
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
-                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu())
+                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=own.get("example", EXAMPLE_WORLD), VOICE=voice, PATTERNS=authors.menu())
 
 
 def prep_outline_review(world_dir, R, v):

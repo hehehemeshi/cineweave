@@ -67,6 +67,12 @@
               "type": "injury",
               "who": "c_morwick",
               "add": "a dying that does not end while the light burns"
+            },
+            {
+              "type": "spill",
+              "id": "sp_dying",
+              "item": "i_light",
+              "text": "Morwick cannot die, and the child's fever will not break"
             }
           ]
         },
@@ -149,6 +155,11 @@
             {
               "type": "payoff",
               "plant": "pl_bread"
+            },
+            {
+              "type": "wish_turned",
+              "wish": "w_light",
+              "text": "nothing that begins beside the light comes to its end, not even a dying"
             }
           ],
           "key": true
@@ -176,6 +187,14 @@
           "count": 2,
           "fate": "still waiting for the fever to break"
         }
+      ],
+      "recalls": [
+        "m_door"
+      ],
+      "secrets_in_play": [
+        "s_comb",
+        "s_light",
+        "s_verse"
       ]
     },
     {
@@ -236,13 +255,25 @@
               "type": "belief",
               "who": "c_hask",
               "to": "a council may be wrong aloud"
+            },
+            {
+              "type": "reputation",
+              "who": "c_hask",
+              "to": "the man of the council who said before everyone that he was wrong"
             }
           ]
         },
         {
           "id": "e2",
           "text": "At midnight the sea comes over the Long Sands, a white line under the half moon, and no one speaks. It comes to the foot of the Tide-stone, and to the notch that it has never passed, and passes it.",
-          "changes": []
+          "changes": [
+            {
+              "type": "spill",
+              "id": "sp_tide",
+              "item": "i_light",
+              "text": "the tide passes its mark and does not stop"
+            }
+          ]
         },
         {
           "id": "e3",
@@ -283,6 +314,12 @@
             {
               "type": "answer",
               "question": "q_song"
+            },
+            {
+              "type": "leave_end",
+              "left": "l_song",
+              "by": "c_davin",
+              "text": "he sings the last verse for her"
             }
           ],
           "key": true
@@ -303,6 +340,15 @@
             {
               "type": "payoff",
               "plant": "pl_term"
+            },
+            {
+              "type": "spill_end",
+              "spill": "sp_tide"
+            },
+            {
+              "type": "reputation",
+              "who": "c_davin",
+              "to": "he sang once, badly, and the sea stopped"
             }
           ],
           "key": true
@@ -322,7 +368,14 @@
         }
       ],
       "uses_items": [],
-      "thread_resolves": true
+      "thread_resolves": true,
+      "recalls": [
+        "m_under",
+        "m_go"
+      ],
+      "secrets_in_play": [
+        "s_verse"
+      ]
     },
     {
       "id": "s3-3",
@@ -373,6 +426,14 @@
               "type": "status",
               "who": "c_morwick",
               "to": "dead"
+            },
+            {
+              "type": "spill_end",
+              "spill": "sp_bread"
+            },
+            {
+              "type": "spill_end",
+              "spill": "sp_dying"
             }
           ],
           "key": true
@@ -405,6 +466,10 @@
             {
               "type": "payoff",
               "plant": "pl_bird"
+            },
+            {
+              "type": "spill_end",
+              "spill": "sp_bird"
             }
           ],
           "key": true
@@ -446,7 +511,13 @@
         {
           "id": "e6",
           "text": "At dusk she trims the old shore lantern and lights it, and watches a while to see how it does in the wind.",
-          "changes": []
+          "changes": [
+            {
+              "type": "reputation",
+              "who": "c_ilvane",
+              "to": "the keeper of Ostrey's lantern"
+            }
+          ]
         }
       ],
       "days_before": 1,

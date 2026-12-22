@@ -51,7 +51,7 @@
         ],
         "sky": "clear",
         "moon": "crescent",
-        "note": "the stove-door is open; the sea has drawn off and small pear-coloured lights stand far over the Sands"
+        "note": "the stove-door is open until the fires are put out, then one candle; the sea has drawn off and small pear-coloured lights stand far over the Sands"
       },
       "value": {
         "name": "the safety of the boats",
@@ -114,7 +114,7 @@
         },
         {
           "id": "e6",
-          "text": "After midnight on the Twelfth Night, Hask reminds them, the sea comes back over the Sands to the notch in the Tide-stone, as it has always done. Ilvane must be home before it.",
+          "text": "After midnight on the Twelfth Night, Hask reminds them, the sea comes back over the Sands to the notch in the Tide-stone, as it has always done. Ilvane must be home before it. Then every fire in Ostrey is put out, and in the dark he lights the one candle from which they will all be lit again.",
           "changes": [
             {
               "type": "plant",
@@ -123,6 +123,19 @@
             }
           ]
         }
+      ],
+      "rites": [
+        {
+          "who": "c_hask",
+          "rite": "r_relight"
+        }
+      ],
+      "recalls": [
+        "m_go",
+        "m_watch"
+      ],
+      "secrets_in_play": [
+        "s_comb"
       ]
     },
     {
@@ -232,6 +245,12 @@
             }
           ]
         }
+      ],
+      "recalls": [
+        "m_under"
+      ],
+      "secrets_in_play": [
+        "s_verse"
       ]
     }
   ]

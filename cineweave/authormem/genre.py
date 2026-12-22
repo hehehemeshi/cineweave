@@ -36,9 +36,9 @@ import re
 from types import SimpleNamespace
 
 from .base import FOR_VI, HOW_VI
-from .packs import medieval, wuxia
+from .packs import faery, medieval, wuxia
 
-PACKS = {"wuxia": wuxia, "medieval": medieval}
+PACKS = {"wuxia": wuxia, "medieval": medieval, "faery": faery}
 NEUTRAL = SimpleNamespace(NAME=None)       # a world that names no genre gets the core only
 
 LABELS = {

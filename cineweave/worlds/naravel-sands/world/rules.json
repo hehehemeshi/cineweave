@@ -1,9 +1,11 @@
 {
   "naming": {
-    "pattern": "Short soft invented names, chosen by sound and belonging to no real tongue: people Ilvane, Davin Thole, Morwick, Hask, Sarrowen; places Ostrey, Naravel. Plain things have plain names (the Long Sands, the Tide-stone, the Net-loft). No names from Lord Dunsany's books, real history or real countries.",
+    "pattern": "Short soft invented names, chosen by sound and belonging to no real tongue: people Ilvane, Davin Thole, Morwick, Hask, Sarrowen, Ansey, Perrin; places Ostrey, Naravel. Plain things have plain names (the Long Sands, the Tide-stone, the Net-loft). No names from Lord Dunsany's books, real history or real countries.",
     "titles": [
       "Dame",
-      "Goodman"
+      "Goodman",
+      "Brother",
+      "Goodwife"
     ],
     "banned_names": [
       "Erl",
@@ -58,7 +60,7 @@
       "id": "h2",
       "text": "Naravel can be reached only on foot over the Long Sands, in the twelve nights of Candlefall, when the sea stands far out; the crossing takes a night and a day.",
       "check": [],
-      "note": "Not checkable: no field ties a road to days of the calendar."
+      "note": "Checked by the faery pack (CROSSING): a road between the two realms, open days and days on foot."
     },
     {
       "id": "h3",
@@ -78,19 +80,19 @@
           "per": "user"
         }
       ],
-      "note": "Not checked: that the thing left stays unended for the one who left it."
+      "note": "Checked: one bargain a year and its price, and (UNPAID, LEFT) that nothing from Naravel is held here unpaid for and that the one who left a thing cannot end it herself."
     },
     {
       "id": "h4",
       "text": "Nothing that begins within the light of Naravel comes to its end while that light burns: not bread, nor fever, nor a tide.",
       "check": [],
-      "note": "Not checkable: no field marks what has begun or ended."
+      "note": "Partly checked (SPILL): each thing kept from its end is opened and closed by name, and none closes while the light is still held. Whether every such thing was named is not checkable."
     },
     {
       "id": "h5",
-      "text": "The light of Naravel cannot be blown out, drowned or covered; only an ending given freely, of the very thing that was left for it, puts it out.",
+      "text": "The light of Naravel cannot be blown out, drowned or covered; only an ending given freely by another, of the very thing that was left for it, puts it out.",
       "check": [],
-      "note": "Not checkable: no field says how a flame is put out."
+      "note": "Partly checked (UNPAID): once the thing left has been ended, the light may no longer be in anyone's hands."
     }
   ],
   "scene_patterns": [
