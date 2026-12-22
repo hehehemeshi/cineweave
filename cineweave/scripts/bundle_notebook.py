@@ -2,6 +2,8 @@
 
   python3 scripts/bundle_notebook.py colab/train_writer_dunsany_g4.ipynb data/rehearsal-dunsany dunsany OUT.ipynb
 
+  python3 scripts/bundle_notebook.py unpack FINISHED.ipynb OUT_DIR     (read the results back out of a saved run)
+
 A cell is added before the settings cell: it writes the data files to author-memory/<folder>/ on Drive and checks
 each sha256. After each step the readable results are committed to GitHub (see SAVE). The GGUF step is left out (about 12 GB on Drive; colab/qwen_writer.ipynb needs only the adapter).
 OUT holds a copy of the data: build it again whenever the data or the notebook changes. colab/train_dunsany_colab.ipynb
@@ -11,8 +13,10 @@ import base64
 import hashlib
 import io
 import json
+import re
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 
 FILES = ("train_pairs.jsonl", "val_pairs.jsonl", "heldout_cards.jsonl", "raw_author.txt", "general_pairs.jsonl")
@@ -76,6 +80,13 @@ def push_results(step):
     print(f'NOT saved to GitHub ({why}); results are safe on Drive. 401/403/404 = check the token and its Contents permission')
 
 push_results('run started')"""
+LAST = """# 8. Results packed into this cell's output, so that File > Save a copy in GitHub carries them (no token needed).
+import base64, glob, json, zlib
+_r = {os.path.basename(f): open(f, encoding='utf-8').read()
+      for p in ('config.json', 'loss_*.json', 'write_*.jsonl') for f in sorted(glob.glob(f'{OUT}/{p}'))}
+print('files:', ', '.join(_r))
+print('RESULTS<' + base64.b64encode(zlib.compress(json.dumps(_r).encode(), 9)).decode() + '>END')
+print('DONE. Now: File > Save a copy in GitHub')"""
 STEPS = (("# 4. Baseline", "baseline passages before training"), ("# 5. Optional stage 1", "read the raw books"),
          ("# 5b. Stage 1b", "learned to follow the card"), ("# 6. Stage 2", "trained on the author's pairs"),
          ("# 7. The trained model", "passages after training"))
@@ -102,11 +113,28 @@ def bundle(notebook, data, folder):
         assert len(hit) == 1, (mark, len(hit))
         hit[0]["source"] = "".join(hit[0]["source"]) + f"\npush_results({step!r})"
     cells.insert(at + 2, code(SAVE))
+    cells.append(code(LAST))
     nb["cells"] = cells
     return nb
 
 
+def unpack(notebook, out):
+    """Write the results held in a finished notebook's last output to files."""
+    nb = json.loads(Path(notebook).read_text(encoding="utf-8"))
+    text = "".join("".join(o.get("text", "")) for c in nb["cells"] for o in c.get("outputs", []))
+    packed = re.search(r"RESULTS<([A-Za-z0-9+/=]+)>END", text)
+    if not packed:
+        sys.exit("no results in this notebook's outputs: was it saved after the last cell ran?")
+    Path(out).mkdir(parents=True, exist_ok=True)
+    for name, body in json.loads(zlib.decompress(base64.b64decode(packed[1]))).items():
+        (Path(out) / Path(name).name).write_text(body, encoding="utf-8")
+        print(name, len(body))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "unpack":
+        unpack(*sys.argv[2:])
+        sys.exit()
     book, data, folder, out = sys.argv[1:]
     Path(out).write_text(json.dumps(bundle(book, data, folder), ensure_ascii=False), encoding="utf-8")
     print(out, Path(out).stat().st_size // 1024, "KB")
