@@ -88,9 +88,9 @@
     },
     {
       "id": "h2",
-      "text": "To one of the Evenland who uses an unmatched thing, or gives and names no price, the gap is only snow. A gift may be matched until that dawn; after it the Wall is shut to him for good, and the thing is a thing like any other.",
+      "text": "To one of the Evenland who uses a thing unmatched the gap is snow from then on, and what is eaten cannot be matched. To one who gives and names no price it is snow at dawn, unless the gift is matched before. One who is shut out may still trade, and what he matches is matched.",
       "check": [],
-      "note": "Not checkable: no field says that the Wall is shut to one person. Seen in s1-1, told in s1-3 and s2-3, used in s3-2 and s3-3."
+      "note": "Not checkable: no field says that the Wall is shut to one person. Told in s1-1 and s1-3; decides s3-2 and s3-3. The candle that Tibb buys (s1-1) shows that a shut-out man can match."
     },
     {
       "id": "h3",
@@ -100,9 +100,9 @@
     },
     {
       "id": "h4",
-      "text": "The keeper of an unmatched thing may not say what it will cost him, nor may the keeper of the cord say it for him; a price that is begged is no price. Others may speak, and a price freely offered counts.",
+      "text": "The keeper of an unmatched thing may not say what it will cost him, nor send another to say it; the keeper of the cord may count and tie and may not beg. What the giver finds out by her own asking is her own, and a price she then names counts.",
       "check": [],
-      "note": "Not checkable by code; it binds every line of Corin and Sunnifa spoken to Maud before s3-1."
+      "note": "Not checkable by code; it binds every line that Corin and Sunnifa speak to Maud before s3-1."
     },
     {
       "id": "h5",
@@ -145,6 +145,12 @@
         }
       ],
       "note": "Not checked: that nobody tricks or shames Corin into staying."
+    },
+    {
+      "id": "h7",
+      "text": "Nobody lies, and the teller does not lie; a truth that is held back shows itself in things that can be read another way.",
+      "check": [],
+      "note": "Not checkable. Until s2-3 no line may say that Tibb is of the Evenland; until s3-2 no line may say why the man of the cup named no price, or whose the small hand is."
     }
   ],
   "scene_patterns": [
@@ -158,7 +164,7 @@
     },
     {
       "author": "dunsany",
-      "pattern": "village_takes_note"
+      "pattern": "both_sides_laugh"
     },
     {
       "author": "dunsany",

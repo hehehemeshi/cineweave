@@ -1,8 +1,8 @@
 {
   "n": 2,
   "place": "p_marlhope",
-  "trial": "To make her see what he may not say",
-  "gained": "a friend, and the truth, too late",
+  "trial": "To let her see what he may not say",
+  "gained": "a friend, and half of the truth",
   "lost": "the second night",
   "realised": "nobody ever wanted anything for the loaf",
   "stakes": "One more dawn after this, and the Wall is shut to Corin for good",
@@ -168,8 +168,8 @@
           "out": "uneasy, and half in love"
         }
       },
-      "summary": "In the bakehouse Corin works beside Maud and tries to make her see without telling her. The cup with the blue ring is on her shelf. She comes within a word of the truth; and the bells call him home.",
-      "theme_note": "he may not tell her, so he asks her a question",
+      "summary": "In the bakehouse Corin carries wood for Maud, and they laugh over a bird's song that she has wrong. He drinks from her mother's cup, and asks what became of the man who gave it. She comes within a word of asking the right thing; and the bells call him home.",
+      "theme_note": "he may not tell her, and she begins to ask",
       "time": "midnight",
       "light": {
         "sources": [
@@ -186,7 +186,7 @@
         ],
         "sky": "snow",
         "moon": "hidden",
-        "note": "the room dark red from the oven"
+        "note": "the room dark red from the oven; at the end the window is grey"
       },
       "value": {
         "name": "Maud's understanding",
@@ -196,19 +196,13 @@
       "events": [
         {
           "id": "e1",
-          "text": "At midnight Corin comes to the bakehouse door. Maud has the Yule bread for all Marlhope to bake in the one oven the village has, and tells him that she has no time for proud people; he may carry wood or go. He lays the loaf on the table and carries wood.",
+          "text": "At midnight Corin comes to the bakehouse door, with the silver put away in his pack. Maud has the Yule bread for all Marlhope to bake in the one oven the village has; there is no bread there without it. He lays the loaf on the table and carries wood. A tray slips from her cold, cracked hands, and he catches it. 'Thank you,' she says. 'What does that pay?' 'Nothing. It is what one says when one is not paying.'",
           "changes": [
             {
               "type": "plant",
               "id": "pl_oven",
               "text": "Marlhope has only the one oven, and no bread without it"
-            }
-          ]
-        },
-        {
-          "id": "e2",
-          "text": "They work without a word, until a tray slips from her cracked hands and he catches it. 'Thank you,' she says. He asks what that pays; and she says that it pays nothing, it is what one says when one is not paying. He sees her warm her hands at the oven's mouth; and he whistles as he works, two notes, and she answers him with three, which is wrong.",
-          "changes": [
+            },
             {
               "type": "plant",
               "id": "pl_thanks",
@@ -217,18 +211,29 @@
             {
               "type": "plant",
               "id": "pl_hands",
-              "text": "Maud's hands are cracked with cold"
-            },
+              "text": "Maud's hands are cold and cracked"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "He whistles as he works, the two notes of the bird by his own door; and Maud, with her head in the flour bin, answers him with three. 'It is two,' says Corin. 'It is three,' says Maud. 'My mother had it so.' He supposes that she heard his people whistle it in the lane. They try it over, and she goes wrong in the same place every time, and they laugh until she forgets that she is angry.",
+          "changes": [
             {
               "type": "development",
               "id": "pl_bird",
               "status": "advanced"
+            },
+            {
+              "type": "plant",
+              "id": "pl_three",
+              "text": "Maud answers the bird of the Evenland with three notes; her mother had it so"
             }
           ]
         },
         {
           "id": "e3",
-          "text": "She pours him milk for the wood he has carried, and mocks him: 'Is it even?' 'It is even,' he says, quite gravely, and drinks it to the bottom. It is so easy that his hand shakes. He pushes the loaf across the table to her. 'And this?' he says. 'You were hungry,' says Maud. 'That is all it was for. I'll not be paid for that.'",
+          "text": "She pours him milk. 'Milk for wood,' she says, mocking his people's way of it. 'It is even.' 'It is even,' he says gravely, and drinks it to the bottom. It is so easy that his hand shakes. He pushes the loaf across the table. 'And this?' 'You were hungry,' says Maud. 'That is all it was for. I'll not be paid for that.'",
           "key": true,
           "changes": [
             {
@@ -252,7 +257,7 @@
         },
         {
           "id": "e4",
-          "text": "Then he sees what he has been drinking from. It is a white cup with a blue ring, and there is a chip in the rim. He asks what was given for it. Nothing, says Maud; some stranger gave it to her mother, who was a child, and crying.",
+          "text": "When the last trays are out the window is turning grey. He looks at what he has been drinking from: a white cup with a blue ring, and the blue worn off on both sides by two small hands. What was given for it? Nothing, says Maud. A stranger gave it to her mother when she was little, and crying; she never could remember what for. What became of him? 'Nobody ever asked.'",
           "key": true,
           "changes": [
             {
@@ -264,13 +269,13 @@
         },
         {
           "id": "e5",
-          "text": "'And what became of him?' says Corin. She does not know; nobody ever asked. She looks at his face, and at the loaf that he has not eaten, and puts down her cloth. 'What becomes of you?' she says. He opens his mouth; and if he answers, no price she names will ever count. He puts his hand over it.",
+          "text": "She hears herself say it, and puts down her cloth. 'You said a thing last year, when I shut the shutter. If you were not even by dawn. What becomes of you?' He opens his mouth; and if he answers, no price that she names will ever count. He puts his hand over it.",
           "key": true,
           "changes": []
         },
         {
           "id": "e6",
-          "text": "Down the lane the bells of his people are going home. He takes the loaf and backs to the door, with his eyes on the cup. He has said nothing of himself, and may say no more than this: 'Ask who gave it.' And he runs.",
+          "text": "Down the lane the bells of his people are going home. He takes the loaf. 'Nobody ever asked,' he says, looking at the cup; and he runs.",
           "changes": [
             {
               "type": "question",
@@ -319,11 +324,11 @@
         },
         "c_tibb": {
           "in": "dry",
-          "out": "shaken out of his dryness"
+          "out": "shaken, and saying less than he knows"
         }
       },
-      "summary": "Maud carries the cup to old Tibb at the top of the last field and asks who gave it. He did. While he tells her what it cost, Corin is walking down to the gap; she runs, and the gap closes when she is half the field away.",
-      "theme_note": "she finds it out by asking, and one field too late",
+      "summary": "Maud takes the cup to old Tibb at the hedge and asks who gave it. He did. He tells her what it cost him, and that a price she names herself will count. She runs; Corin hears her too late, and the gap closes between them.",
+      "theme_note": "she asks at last, and is answered, and is one field too late",
       "time": "dawn",
       "light": {
         "sources": [
@@ -349,19 +354,20 @@
       "events": [
         {
           "id": "e1",
-          "text": "Maud goes down the lane with the cup in her hand, for there is one man older than anybody's questions. Tibb stands at the thorn hedge at the top of the last field, as he does every Longest Night, listening to the bells go home. She asks him who gave her mother this.",
-          "changes": []
-        },
-        {
-          "id": "e2",
-          "text": "Tibb begins a joke. Then he takes the cup, and turns it, and finds the chip with his thumb. 'I did,' he says. 'It is the only bargain I ever lost.' She laughs; and then she sees that he is not laughing.",
-          "key": true,
+          "text": "There is one man in Marlhope old enough to ask. Maud goes down the lane with the cup, and finds Tibb at the thorn hedge at the top of the last field, where he always is on this night. She asks him who gave her mother this. He begins a joke. Then he pulls off his mitten, and takes the cup, and finds the chip with his bare thumb.",
           "changes": [
             {
               "type": "item",
               "item": "i_cup",
               "to": "c_tibb"
-            },
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "text": "'I did,' says Tibb. 'It is the only bargain I ever lost.' She laughs, and then sees that he is not laughing. He nods down the field, where the grey people are going in. 'You see a gap there. I see snow. I named no price for it, and that was that. They will still sell me a candle.' And her mother? 'She was no trouble,' says Tibb.",
+          "key": true,
+          "changes": [
             {
               "type": "answer",
               "question": "q_cup"
@@ -375,6 +381,14 @@
               "from": "c_tibb"
             },
             {
+              "type": "knowledge",
+              "who": "c_maud",
+              "secret": "s_gift",
+              "to": "knows",
+              "how": "told",
+              "from": "c_tibb"
+            },
+            {
               "type": "development",
               "id": "pl_cup",
               "status": "advanced"
@@ -383,21 +397,7 @@
         },
         {
           "id": "e3",
-          "text": "He nods down the field, where the grey people are going in. 'You see a gap there,' he says. 'I see snow. I named no price for it, and that was that.' He says it as he might speak of a bad year for cheese.",
-          "changes": [
-            {
-              "type": "knowledge",
-              "who": "c_maud",
-              "secret": "s_gift",
-              "to": "knows",
-              "how": "told",
-              "from": "c_tibb"
-            }
-          ]
-        },
-        {
-          "id": "e4",
-          "text": "Maud asks what becomes of one who is given a loaf, and does not eat it. 'You gave one of them a loaf,' says Tibb, 'and never told me?' It was only a loaf, she says, a year ago; and why did he not say? 'Because he may not,' says Tibb. 'If he begs, it does not count. He may take it home this once more. After the next dawn it is all one whether he eats it or no.'",
+          "text": "Then what becomes of a man, says Maud, who is given a loaf, and does not eat it? Tibb turns round. 'Did he send you to me?' 'No. He only said over what I had said.' 'Then it will count, if you name a price. Twice he may take it home, and this is the second. Run, my girl.'",
           "key": true,
           "changes": [
             {
@@ -424,19 +424,35 @@
           ]
         },
         {
-          "id": "e5",
-          "text": "At the bottom of the field the last grey coat has come to the gap, with one arm held close over something. Maud runs. She calls out that she will take a button for it, she will take anything, and the bells are louder than she is. He hears at last, and turns, and starts back towards her with his hand out; and the gap closes between them.",
-          "key": true,
+          "id": "e4",
+          "text": "At the bottom of the field Corin has been standing before the gap with his face to the village, letting all the others go in first; but the light is grey, and he cannot see two people behind a hedge. The last bell calls, and he goes in.",
           "changes": []
         },
         {
+          "id": "e5",
+          "text": "Maud runs. She calls out that she will take a button for it, she will take anything. He is some steps inside when he hears her, and turns, and comes back with his hand held out; and the gap closes between them.",
+          "key": true,
+          "changes": [
+            {
+              "type": "development",
+              "id": "pl_button",
+              "status": "advanced"
+            }
+          ]
+        },
+        {
           "id": "e6",
-          "text": "There are his footprints, and there they stop. Maud puts her palm against the Wall, and it is only snow. After a while Tibb comes down the field and gives her back the cup. 'One night more,' he says.",
+          "text": "His footprints go up to the Wall and stop. Maud puts her palm on the snow. Close by it are two old prints, a man's hand and a little one, that she has seen all her life and never wondered at. Tibb has not come down after her. When she has climbed back to the hedge he gives her the cup. 'One night more,' he says.",
           "changes": [
             {
               "type": "item",
               "item": "i_cup",
               "to": "c_maud"
+            },
+            {
+              "type": "development",
+              "id": "pl_prints",
+              "status": "advanced"
             },
             {
               "type": "relation",
@@ -445,15 +461,6 @@
               "set": {
                 "type": "the man she has nearly ruined with a loaf",
                 "feeling": "love and dread"
-              }
-            },
-            {
-              "type": "relation",
-              "from": "c_tibb",
-              "to": "c_maud",
-              "set": {
-                "type": "daughter of the child he gave the cup to",
-                "feeling": "tenderness"
               }
             }
           ]
@@ -464,7 +471,7 @@
         {
           "label": "people of the Evenland, far down the field",
           "count": 20,
-          "fate": "go home two by two, Corin last"
+          "fate": "go home two by two, Corin last and alone"
         }
       ]
     }

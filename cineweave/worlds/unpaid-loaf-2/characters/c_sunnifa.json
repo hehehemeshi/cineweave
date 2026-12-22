@@ -8,7 +8,7 @@
   "house": "none",
   "role": "Corin's elder sister, keeper of the cord",
   "want": "to bring all her people home by dawn, her brother first",
-  "wound": "every year she must walk past the one man the cord has lost",
+  "wound": "she has never given anyone anything, and has never thought it strange",
   "voice": {
     "register": "stern, brief and exact; tender only in what she does",
     "catchphrase": "It is even",
@@ -27,8 +27,7 @@
     "knows": {
       "s_gift": "knows",
       "s_trust": "knows",
-      "s_silence": "knows",
-      "s_cup": "knows"
+      "s_silence": "knows"
     },
     "relations": {
       "c_corin": {
@@ -36,8 +35,8 @@
         "feeling": "stern love"
       },
       "c_tibb": {
-        "type": "the man on her oldest single knot",
-        "feeling": "respect and dread"
+        "type": "an old customer",
+        "feeling": "courteous regard"
       }
     }
   },
@@ -50,7 +49,7 @@
   },
   "arc": {
     "start": "whoever is not even is lost",
-    "end": "a knot may stand alone, and the one it was tied for not be lost"
+    "end": "there is a thing that nobody can count, and for once she did it"
   },
   "standing": {
     "reputation": "the one who counts them home",

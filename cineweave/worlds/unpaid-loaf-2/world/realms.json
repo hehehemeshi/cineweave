@@ -18,7 +18,7 @@
       "regions": [
         "r_even"
       ],
-      "law": "Everything that passes from hand to hand must be matched, and it is matched only when both who gave stand there and say 'It is even'. Nothing is spent until it is matched: a loaf does not go stale or cold, a candle does not burn down. To one who uses an unmatched thing, or gives a thing and names no price, the gap is only snow; a gift may still be matched until that dawn, and after that dawn the Wall is shut to him for good. An unmatched thing may be carried home twice, held in trust; at the third dawn the Wall is shut to its keeper, whether he has used it or not. He may not say what it will cost him, nor may the keeper of the cord say it for him, for a price that is begged is no price. It is no punishment. A thing used leaves the law when it is used, and a thing given without a price leaves it at that dawn; from then on it is spent like any other.",
+      "law": "Everything that passes from hand to hand must be matched, and it is matched only when both who gave stand there and say 'It is even'. Nothing is spent until it is matched: a loaf does not go stale or cold, a lighted candle does not burn down. To one who uses a thing unmatched, by eating it for instance, the gap is snow from then on, and what is eaten can no longer be matched. To one who gives a thing and names no price the gap is snow at dawn, unless it is matched before; after that dawn the Wall is shut to him for good, and the thing is a thing like any other. An unmatched thing may be carried home twice, held in trust; at the third dawn the Wall is shut to its keeper whether he has used it or not. He may not say what it will cost him, nor send another to say it, nor may the keeper of the cord say it for him, for a price that is begged is no price; what the giver finds out by her own asking is her own. The keeper of the cord may count and tie, and may not beg. One who is shut out may still trade, and what he matches is matched. It is no punishment.",
       "marvels_at": "flour worn on a sleeve, and bread put into a stranger's hands for nothing",
       "time": "A year is a year there too, but every day has a night of its own length, so that they have no longest night.",
       "manner": "courteous, exact and a little sad; they go two by two, and say 'It is even' where we say farewell"
@@ -49,8 +49,8 @@
   ],
   "motifs": [
     {
-      "id": "m_palm",
-      "text": "an open hand laid on the Wall, that meets only snow",
+      "id": "m_prints",
+      "text": "the two old hand prints at the edge of the gap, a man's and a small one",
       "scenes": [
         "s1-1",
         "s1-3",
@@ -60,19 +60,27 @@
     },
     {
       "id": "m_cup",
-      "text": "the white cup with the blue ring, whole in the telling and chipped on Maud's shelf",
+      "text": "a white cup with a blue ring",
       "scenes": [
-        "s1-1",
         "s2-2",
         "s2-3"
       ]
     },
     {
       "id": "m_bird",
-      "text": "two notes of a bird, and the two that answer",
+      "text": "two notes of a bird, the two that answer them, and Maud's three",
       "scenes": [
         "s1-3",
         "s2-2",
+        "s3-2",
+        "s3-3"
+      ]
+    },
+    {
+      "id": "m_howmuch",
+      "text": "'What does it cost?' 'Nothing.' 'How much is that?'",
+      "scenes": [
+        "s1-2",
         "s3-3"
       ]
     },

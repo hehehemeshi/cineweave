@@ -1,0 +1,134 @@
+{
+  "twists": [
+    {
+      "id": "tw_tibb",
+      "reader_believes": "Tibb is a vain, comic villager who thinks that he robs the Evenland every year, and the man of the cup is long gone.",
+      "truth": "Tibb is the man of the cup. He was shut out fifty years ago, and overpays for a candle because then he may say 'It is even' with his own people.",
+      "secret": "s_cup",
+      "revealed_in": "s2-3",
+      "clues": [
+        {
+          "scene": "s1-1",
+          "what": "he beats himself up from one cheese to three, and is delighted",
+          "reads_as": "a vain man who bargains badly"
+        },
+        {
+          "scene": "s1-1",
+          "what": "he says 'It is even' slowly, with great relish",
+          "reads_as": "he is mocking them, or pleased with his bargain"
+        },
+        {
+          "scene": "s1-1",
+          "what": "he waits at the hedge, in thick mittens, and stays there when the others go up to the market",
+          "reads_as": "he is admiring his candle"
+        },
+        {
+          "scene": "s1-2",
+          "what": "he will not touch a bun until he has laid down a coin and seen it taken",
+          "reads_as": "a proud and particular old man"
+        },
+        {
+          "scene": "s1-2",
+          "what": "'My mother used to say that he would pay for the rain.'",
+          "reads_as": "a joke about villagers"
+        }
+      ],
+      "changes": "Maud learns what a thing given for nothing can cost, and from one who may tell her; a price that she names will count, and she runs."
+    },
+    {
+      "id": "tw_purpose",
+      "reader_believes": "The man of the cup was careless and the law caught him, as it has caught Corin; and the crying child was some child of Marlhope.",
+      "truth": "The child was of the Evenland, shut out for a bun that a kind baker gave her. Tibb kept silent about the price on purpose, so that she should not be alone; and she was Maud's mother.",
+      "secret": "s_purpose",
+      "revealed_in": "s3-2",
+      "clues": [
+        {
+          "scene": "s1-1",
+          "what": "there is a small hand in the snow, low down beside the man's",
+          "reads_as": "a bit of mystery, or a village child's game"
+        },
+        {
+          "scene": "s1-1",
+          "what": "the knot half tied for someone who was not there when the keeper looked up",
+          "reads_as": "an old woman's slip"
+        },
+        {
+          "scene": "s1-3",
+          "what": "the brown bird sings nowhere but in the Evenland",
+          "reads_as": "a thing for Corin to be homesick for"
+        },
+        {
+          "scene": "s2-2",
+          "what": "Maud answers the bird with three notes, wrong in the same place every time; 'My mother had it so'",
+          "reads_as": "a joke between two people falling in love"
+        },
+        {
+          "scene": "s2-2",
+          "what": "her mother could never remember what she had been crying for",
+          "reads_as": "how children are"
+        },
+        {
+          "scene": "s2-3",
+          "what": "'She was no trouble,' says Tibb",
+          "reads_as": "small talk about the dead"
+        },
+        {
+          "scene": "s2-3",
+          "what": "Tibb does not come down to the Wall after Maud",
+          "reads_as": "he is old, and it is snow to him"
+        }
+      ],
+      "changes": "Until now the Wall was a trap that one falls into. Now Corin and Maud know that a person may stand before it with his mouth shut on purpose; and Maud can no longer say that such a thing must be prevented."
+    },
+    {
+      "id": "tw_cloak",
+      "reader_believes": "The last question is whether Corin will take 'a loaf for a fire'; when he has eaten the loaf it is settled.",
+      "truth": "Sunnifa, who has counted all her life, will give her cloak for nothing and be shut out too, rather than leave her brother alone; and it is Corin who must save her, with the word 'even'.",
+      "secret": "s_cloak",
+      "revealed_in": "s3-3",
+      "clues": [
+        {
+          "scene": "s1-1",
+          "what": "Tibb buys his candle, and it counts",
+          "reads_as": "how the market works"
+        },
+        {
+          "scene": "s2-3",
+          "what": "'I see snow. They will still sell me a candle': one who is shut out can still be even",
+          "reads_as": "a sad joke"
+        },
+        {
+          "scene": "s1-2",
+          "what": "'What does it cost?' 'Nothing.' 'How much is that?'",
+          "reads_as": "a joke about a stranger"
+        },
+        {
+          "scene": "s1-3",
+          "what": "Sunnifa has never given anyone anything, and says so without shame",
+          "reads_as": "the oddness of her people"
+        },
+        {
+          "scene": "s1-3",
+          "what": "she lends her own brother her cloak, and it costs him his gloves",
+          "reads_as": "comic exactness"
+        },
+        {
+          "scene": "s1-3",
+          "what": "'She will take a button for it'",
+          "reads_as": "any small price"
+        },
+        {
+          "scene": "s3-1",
+          "what": "Corin takes hold of his top button and does not pull it off",
+          "reads_as": "the chance that he lets go by"
+        },
+        {
+          "scene": "s3-2",
+          "what": "'I did not tell the keeper why. She would have found me a price.'",
+          "reads_as": "the end of Tibb's story"
+        }
+      ],
+      "changes": "Corin, who would not count to save himself, must count to save her; 'even', which stood against love all through the tale, is what love says last."
+    }
+  ]
+}
