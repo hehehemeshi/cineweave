@@ -654,6 +654,7 @@ def _tale(world_dir, R):
             if p.exists():
                 lines += [p.read_text(encoding="utf-8"), ""]
     (R / "tale.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "upload-g4" / "tale-doc").mkdir(parents=True, exist_ok=True)
     shutil.copy(R / "tale.md", ROOT / "upload-g4" / "tale-doc" / f"{Path(world_dir).name}.md")
     return len(" ".join(lines).split())
 

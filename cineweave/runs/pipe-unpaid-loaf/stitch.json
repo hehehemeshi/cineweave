@@ -1,0 +1,613 @@
+{
+ "version": 2,
+ "seams": [
+  {
+   "scene": "s1-1",
+   "after": "s1-1/u5",
+   "added": "",
+   "cut": "\"It is even,\" said Sunnifa, and then she gave him the candle."
+  },
+  {
+   "scene": "s3-2",
+   "after": "s3-2/u1",
+   "added": "",
+   "cut": "\"Master Corin,\" said Tibb, \"we are all hungry.\""
+  },
+  {
+   "scene": "s3-2",
+   "after": "s3-2/u4",
+   "added": "",
+   "cut": "For as soon as that little window flashed out red upon the white snow, there came folk creeping downstairs in their sleepiest way out of their houses, and coming along the lanes to the bakehouse in twos and threes."
+  }
+ ],
+ "fixes": [
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "over her dress all down to her elbows",
+   "after": "over her arms all down to her elbows",
+   "why": "flour is on her arms"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "when she looked towards the Yule bell in its wooden frame, and set forth on a board",
+   "after": "when she stood close by the Yule bell in its wooden frame, and set forth on the board of her stall",
+   "why": "stall stands close by the bell"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "the round brown loaves that she had baked for the children of Marlhope,",
+   "after": "the round brown loaves that she had baked,",
+   "why": "loaves are for the stall, not for the children"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "And not far from her was the one chimney of Marlhope that smoked",
+   "after": "And across the green she looked to the one chimney of Marlhope that smoked",
+   "why": "she looks across the green to the chimney"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "walking two by two out of the darkness towards them over the fields",
+   "after": "walking two by two, all in grey, up the lane towards them from the last field",
+   "why": "people in grey, up the lane from the last field"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "stood the Wall, and that beyond the Wall nothing grew but snow;",
+   "after": "stood the Wall, the great drift of snow;",
+   "why": "the Evenland lies beyond the Wall"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "name",
+   "before": "a woman of the Evenland, came up to the market green",
+   "after": "a woman of the Evenland, who was named Sunnifa, came up to the market green",
+   "why": "Sunnifa used by name later, never introduced"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "she held up a candle, which had a white flame tall already",
+   "after": "she held up a tall white candle, which had a flame already",
+   "why": "tall white candle, already lighted"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "missing_beat",
+   "before": "\"and the candle is small.\"",
+   "after": "\"and the candle is small, and I am a poor man.\"",
+   "why": "Tibb pleads he is poor"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "contradicts",
+   "before": "peering out from behind her wooden shutter",
+   "after": "peering out from behind her stall",
+   "why": "shutter not yet let down"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "person",
+   "before": "\"With us, baker,\" she said,",
+   "after": "\"With us, baker,\" said Sunnifa,",
+   "why": "'she' read as Maud"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "name",
+   "before": "then he put the goose under her left arm",
+   "after": "then he put a grey goose under her left arm",
+   "why": "goose not yet introduced"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "missing_beat",
+   "before": "until both have said so.\"",
+   "after": "until both have said so. It is even.\"",
+   "why": "Sunnifa says it first"
+  },
+  {
+   "scene": "s1-1",
+   "kind": "repeat",
+   "before": "And Sunnifa gave him the candle in her hand.",
+   "after": "And Sunnifa put the lighted candle into his hand.",
+   "why": "candle handed over once, into Tibb's hand"
+  },
+  {
+   "scene": "s1-2",
+   "kind": "contradicts",
+   "before": "had burned to such a tallowey glow that the market thinned.",
+   "after": "had burned to a low tallowey glow, and the market was thinning.",
+   "why": "low lanterns do not cause the thinning"
+  },
+  {
+   "scene": "s1-2",
+   "kind": "contradicts",
+   "before": "\"I have nothing,\" said Corin, \"to match it with.\"",
+   "after": "\"I have nothing left,\" said Corin, \"to match a loaf with.\"",
+   "why": "'it' had no referent; nothing left to trade"
+  },
+  {
+   "scene": "s1-2",
+   "kind": "contradicts",
+   "before": "a long way off in the darkness was the blackness",
+   "after": "close by in the darkness was the blackness",
+   "why": "bell is close by the stall"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "Through it came the dim light of evening,",
+   "after": "Through it came a dim even light,",
+   "why": "grey before dawn"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "and there went two by two people of the Evenland through the gap,",
+   "after": "and there went home through the gap two by two the people of the Evenland,",
+   "why": "they are going home"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "name",
+   "before": "Beside the gap stood Sunnifa,",
+   "after": "Beside the gap stood his elder sister Sunnifa,",
+   "why": "relation not otherwise stated"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": " For she knew well that the Wall would not open again if any of the Evenland used an unmatched thing. So when she saw the loaf she left off counting, for she saw by it that Corin had used something that was not matched.",
+   "after": "",
+   "why": "not told here; Corin has used nothing"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "now that she came to tie another the cord hung waiting",
+   "after": "now that she came to tie a second knot beside this one the cord hung waiting",
+   "why": "she ties one knot; the second is lacking"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "passed through the gap and went over the Wall",
+   "after": "passed into the gap",
+   "why": "into the gap, not over the Wall"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "far over the waters of the South,",
+   "after": "far over the water,",
+   "why": "the water of the Evenland"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "person",
+   "before": "And when he had heard the two notes",
+   "after": "And when Corin had heard the two notes",
+   "why": "'he' read as the bird"
+  },
+  {
+   "scene": "s1-3",
+   "kind": "contradicts",
+   "before": "closed again behind them as men breathe out;",
+   "after": "closed again behind them with a sound like a long breath let go;",
+   "why": "sound of the closing"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "name",
+   "before": "all the look of Christmas",
+   "after": "all the look of Yule",
+   "why": "no Christmas in this world"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": "for there was snow upon the shoulders of his cloak,",
+   "after": "with snow upon his shoulders,",
+   "why": "coat, not cloak; snow is no reason"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "missing_beat",
+   "before": "And so it was he.\n\n\"I thought,\" said Maud,",
+   "after": "\"So it is you. I thought,\" said Maud,",
+   "why": "Maud's spoken line"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": "upon the table with both hands carefully in the centre of it between them",
+   "after": "upon the board of her stall with both hands carefully between them",
+   "why": "board, not table"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "person",
+   "before": "as they laid this down",
+   "after": "as he laid this down",
+   "why": "Corin alone"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": "\"I give this for your loaf.\"",
+   "after": "\"This is my offer for the loaf.\"",
+   "why": "an offer, not a gift"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": ", which shone at the back of the stall for years, even before she was born",
+   "after": "",
+   "why": "last year's Evenland candle"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": ", if it were indeed the only loaf of all that they possessed",
+   "after": "",
+   "why": "nothing of the kind"
+  },
+  {
+   "scene": "s2-1",
+   "kind": "contradicts",
+   "before": "the story of the magical loaf",
+   "after": "the reason",
+   "why": "no magic"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "a little darker than its colour",
+   "after": "a little lighter than its colour",
+   "why": "fire lights the room"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "; and that the young baker of Marlhope, the one who had refused the loaf without money, yet wanted nothing for that loaf but the doing of its work, nor had asked anything more of the loaf than that it should feed a man.",
+   "after": ".",
+   "why": "he understands this only at the door"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": ", and went out again into the yard.",
+   "after": ".",
+   "why": "he stays in the bakehouse"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "person",
+   "before": "from hand to hand.\" \"But what you said just now?\" said Corin. \"What",
+   "after": "from hand to hand. But what you said just now? What",
+   "why": "one speech of Corin's"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "It pays nothing but what one says",
+   "after": "It pays nothing. It is what one says",
+   "why": "Maud's line"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "\"Midnight,\" said Maud. \"The last loaf is baking. My",
+   "after": "\"The last loaf is baking,\" said Maud. \"My",
+   "why": "she does not announce the hour"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "And Corin whistled twice,",
+   "after": "And Corin whistled the two notes,",
+   "why": "the bird's two notes"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "tried to whistle again, but could only do it thrice",
+   "after": "tried to whistle the answer, and whistled three notes",
+   "why": "she whistles three"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "she had cared nothing for it",
+   "after": "she had wanted nothing for it, nothing at all",
+   "why": "wanted, not cared"
+  },
+  {
+   "scene": "s2-2",
+   "kind": "contradicts",
+   "before": "So he bowed once more to her",
+   "after": "So he bowed to her",
+   "why": "no earlier bow there"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "person",
+   "before": "stretched out her left arm as she ran",
+   "after": "stretched out her left arm as Maud ran",
+   "why": "'she' unclear"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": " and then ran away into the dusk",
+   "after": "",
+   "why": "nonsense; it is dawn"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "person",
+   "before": "\"Nothing,\" she said.\n\n\"I gave it to him.\"",
+   "after": "\"Nothing,\" said Maud. \"I gave it to him.\"",
+   "why": "'she said' read as Sunnifa"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "\"Even if one of us gives a thing",
+   "after": "\"And if one of us gives a thing",
+   "why": "Sunnifa's line"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "\"anything!\" And then she saw something gleaming on the arm of her chair.\n\n\"A button!\" she said.",
+   "after": "\"anything! A button!\"",
+   "why": "there is no chair"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "But the moment was past now, for he was gone beyond calling. The gap would close ere she could come back.\"",
+   "after": "But the moment is past now, for he is gone beyond calling. The gap will close ere I could bring him back.\"",
+   "why": "this is Sunnifa's speech"
+  },
+  {
+   "scene": "s2-3",
+   "kind": "contradicts",
+   "before": "until her fingers were cold",
+   "after": "until the roll was cold",
+   "why": "the roll grows cold"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "it was already dusk when the sun went down",
+   "after": "it was already dusk",
+   "why": "muddled"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": " since Corin came to the village",
+   "after": "",
+   "why": "Corin never came to live there"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "holding a shawl over her white kerchief",
+   "after": "with a shawl over her white kerchief",
+   "why": "her hands are under her arms"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": "no one came down the lane,",
+   "after": "no one came,",
+   "why": "he is awaited out of the gap"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "person",
+   "before": "\"Corin,\" said Maud.\n\n\"Your sister told me everything,\" said Corin.\n\n\"I will take a button for the loaf,\" said Maud. \"Give",
+   "after": "\"Corin,\" said Maud. \"Your sister told me everything. I will take a button for the loaf. Give",
+   "why": "the line is Maud's"
+  },
+  {
+   "scene": "s3-1",
+   "kind": "contradicts",
+   "before": " She could have warmed them with her breath, but her heart was cold.",
+   "after": "",
+   "why": "her heart is not cold"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "; for when the great round door of clay was opened to take out the bread there was nothing but cold air blowing from the chimney.",
+   "after": ".",
+   "why": "there is no bread to take out"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "came Corin, coming back along the lane, and",
+   "after": "came Corin, and",
+   "why": "he has not been in the lane to the bakehouse before"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "Then he took the iron pot from the table and carried it to the oven.",
+   "after": "Then he carried the iron pot to the oven.",
+   "why": "he never set it down"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "person",
+   "before": ", as he stood looking at the red glow in the oven.",
+   "after": ".",
+   "why": "'he' unclear (Corin or Tibb)"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "missing_beat",
+   "before": "Corin standing at the trough, his hands",
+   "after": "Corin standing at the trough and kneading the dough, his hands",
+   "why": "he kneads"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "shone over the snow above the one window",
+   "after": "shone over the snow from the one window",
+   "why": "glow shines from the window"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "went down to the bakehouse",
+   "after": "went to the bakehouse",
+   "why": "they come up the lane"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": ", and turned back to his seat.",
+   "after": ".",
+   "why": "he stays by Maud"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "repeat",
+   "before": "and went back to his seat again without counting any slices",
+   "after": "without counting any slices",
+   "why": "second return to the seat"
+  },
+  {
+   "scene": "s3-2",
+   "kind": "contradicts",
+   "before": "; and when the others were gone they went",
+   "after": "; and they went",
+   "why": "all have gone already"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "As she came near Sunnifa saw",
+   "after": "As Maud came near, Sunnifa saw",
+   "why": "'she' unclear"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": ": it had been the very coal that he had given to her on their wedding day.",
+   "after": ", and that Corin had given it away.",
+   "why": "no wedding, no gift to Sunnifa"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "There was only one knot, and that was all alone:",
+   "after": "There was only one knot that stood alone:",
+   "why": "the cord has other knots in pairs"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "\"Take my fire home,\"",
+   "after": "\"Take your fire home,\"",
+   "why": "it is Corin's fire"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "She had seen him so once at her stall, when she would not take his money.",
+   "after": "She had done so herself once at her stall, when she would not take back the loaf.",
+   "why": "it was Maud who did so"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "She set the iron pot upon the snow",
+   "after": "Maud set the iron pot upon the snow",
+   "why": "'She' read as Sunnifa"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "\"Let it be counted, Corin,\" she said.",
+   "after": "\"Let it be counted, Corin,\" said Maud.",
+   "why": "speaker plain"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "through the gap on the Wall",
+   "after": "through the gap in the Wall",
+   "why": "gap is in the Wall"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "and over the water answered him with two more notes",
+   "after": "and over the water he was answered with two more notes",
+   "why": "sentence lacked a subject; answered over the water"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "where her thumb had been",
+   "after": "where Maud's thumb had been",
+   "why": "'her' unclear"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "\"It was never for each other,\"",
+   "after": "\"They were never for each other,\"",
+   "why": "his words"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": " as in the days of old",
+   "after": "",
+   "why": "this bread was never cold before"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "person",
+   "before": "on our side of it",
+   "after": "on this side of it",
+   "why": "narrator broke into first person"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "contradicts",
+   "before": "a thin film of grey,",
+   "after": "a thin film of grey ash,",
+   "why": "name the ash"
+  },
+  {
+   "scene": "s3-3",
+   "kind": "missing_beat",
+   "before": "and now they should have work for two hands each.",
+   "after": "and there were two pairs of hands to do it now.",
+   "why": "closing beat"
+  }
+ ],
+ "left": [
+  "s3-2: 'leaves of beeches in November' (code flag): a month name in a world that otherwise names only Yule; a simile, not false, left.",
+  "s3-2: Tibb's mother made his sheepskin coat 'twenty years ago', when Tibb was about fifty; possible but odd, left.",
+  "s1-1: the villagers 'talked of the sheep they had this day' is odd phrasing; taste, left.",
+  "s2-3: Sunnifa says Corin 'went in first. I am the last' – loose (others of their people go too), not clearly false, left.",
+  "Scene openings in 'And now' left as the writer's voice."
+ ]
+}
