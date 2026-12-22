@@ -24,7 +24,7 @@
 |---|---|
 | Memory, bộ kiểm, 35 bước pipeline tới storyboard và video | Đã có, 248 test đạt |
 | Writer Morris (`v4`, `v5-unit`) | Đã train, adapter trên Drive của nhóm |
-| Dữ liệu Dunsany: 196 cặp train, 24 val, 18 thẻ held-out | Đã có ở `data/rehearsal-dunsany/`; thẻ chưa có người duyệt |
+| Dữ liệu Dunsany (đã lọc cho khớp khuôn world): 128 cặp train, 14 val, 10 thẻ held-out | Đã có ở `data/rehearsal-dunsany/`; thẻ chưa có người duyệt |
 | Đăng ký writer `dunsany`, notebook `colab/train_writer_dunsany_g4.ipynb` | Đã có; notebook chưa chạy thử trên Colab |
 | Adapter Dunsany | **Chưa có** (chưa train) |
 | Luồng trang của story book (`pages`) | **Chưa có**: memory mới có `shots`, `keyframes`, `cine` cho video |
@@ -39,14 +39,14 @@ Mục đích: có ít nhất một writer đủ tốt cho truyện Giáng sinh. 
 |---|---|---|---|---|
 | A1 | Người đọc duyệt mẫu 20 thẻ Dunsany bằng `scripts/review_sheet.py`; sửa hướng dẫn gắn thẻ nếu sai có hệ thống | Bạn | Máy | Tỉ lệ thẻ sai dưới mức bạn chấp nhận |
 | A2 | Tải 3 file dữ liệu lên `author-memory/dunsany/`, chạy notebook train | Bạn | Colab L4 hoặc A100 | Có `runs/dunsany-qwen3-14b/lora_pairs/`; loss kiểm giảm rồi dừng |
-| A3 | Chấm: `scripts/score_rehearsal.py` trên 18 thẻ held-out (Delta so với văn thật, tỉ lệ chép nguyên văn) và đọc mù | Claude chạy, bạn đọc mù | Máy | Văn sau train gần Dunsany hơn văn trước train; chép gần 0 |
+| A3 | Chấm: `scripts/score_rehearsal.py` trên 10 thẻ held-out (Delta so với văn thật, tỉ lệ chép nguyên văn) và đọc mù | Claude chạy, bạn đọc mù | Máy | Văn sau train gần Dunsany hơn văn trước train; chép gần 0 |
 | A4 | Dựng dữ liệu unit cho Dunsany bằng `scripts/sft_units.py` (cần bỏ đường dẫn Morris ghi cứng), train lượt unit | Claude dựng, bạn train | Máy, rồi Colab | Có `lora_unit`; writer dừng đúng độ dài thẻ unit |
 | A5 | Chọn writer cho truyện Giáng sinh: viết cùng 6 thẻ bằng Morris `v5-unit` và Dunsany, đọc mù | Bạn | Máy | Chọn một trong hai |
 
 Lưu ý:
 - A4 có thể bỏ ở lần đầu: khi đó Dunsany chạy như `v4` (bám thẻ unit kém hơn), hoặc truyện đầu dùng Morris.
 - Nhiều đoạn Dunsany có người kể xưng "I" chen vào văn ngôi ba. Nếu A3 cho thấy writer học thói này, lọc các cặp đó ra rồi train lại.
-- Bước đọc văn thô (`raw_author.txt`) chưa có cho Dunsany; phải bỏ văn của *A Dreamer's Tales* trước khi dùng.
+- Bước đọc văn thô (`raw_author.txt`) chưa có cho Dunsany; phải bỏ văn của *The Book of Wonder* trước khi dùng.
 
 ## 3. Giai đoạn B: memory của truyện Giáng sinh
 
