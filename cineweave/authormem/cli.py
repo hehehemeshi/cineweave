@@ -45,6 +45,7 @@ def main(argv=None):
     p = sub.add_parser("pipeline", help="CineWeave cho một thế giới: tình trạng từng bước, hoặc 'run' để chạy mọi bước tự động đang chờ")
     p.add_argument("world"); p.add_argument("action", nargs="?", default="status", choices=["status", "run", "new", "spend", "vocheck", "scope", "cinecheck", "cinelint", "voqwen", "scriptlint", "cineblanks", "cinepatch", "voapply", "reporthtml"])
     p.add_argument("rest", nargs="*"); p.add_argument("--wish"); p.add_argument("--writer", choices=["qwen-beats", "claude"])
+    p.add_argument("--lora", choices=["v4", "v5-unit", "dunsany"], help="which trained writer adapter writes this story (pipeline.WRITERS); default v5-unit (Morris)")
     p.add_argument("--chapters", type=int); p.add_argument("--scope", choices=["prose", "storyboard", "video"]); p.add_argument("--budget", type=int); p.add_argument("--compare-with", help="an earlier tale (.md) for the blind A/B eval stage")
     p = sub.add_parser("schema", help="kiểm mọi file của thế giới theo schema/memory.schema.json")
     p.add_argument("world")
@@ -95,7 +96,7 @@ def main(argv=None):
     if a.cmd == "pipeline":
         from . import pipeline
         if a.action == "new":
-            print(pipeline.new(a.world, a.wish, writer=a.writer, chapters=a.chapters, scope=a.scope, budget_tokens=a.budget, compare_with=a.compare_with))
+            print(pipeline.new(a.world, a.wish, writer=a.writer, lora=a.lora, chapters=a.chapters, scope=a.scope, budget_tokens=a.budget, compare_with=a.compare_with))
             return 0
         if a.action == "spend":
             print(pipeline.spend(a.world, a.rest[0], a.rest[1]))

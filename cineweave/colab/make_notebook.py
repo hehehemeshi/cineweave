@@ -1,4 +1,9 @@
 import json, sys
+# python3 colab/make_notebook.py OUT.ipynb [RUN_NAME [DATA_SUBFOLDER]]
+#   default: the Morris run, data files directly in My Drive/author-memory/
+#   second author: python3 colab/make_notebook.py colab/train_writer_dunsany_g4.ipynb dunsany-qwen3-14b dunsany
+RUN_NAME = sys.argv[2] if len(sys.argv) > 2 else 'morris-qwen3-14b'
+DATA_SUB = ('/' + sys.argv[3].strip('/')) if len(sys.argv) > 3 else ''
 cells = []
 def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n")})
 def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")})
@@ -23,13 +28,13 @@ from google.colab import drive
 drive.mount('/content/drive')
 
 DRIVE_DIR   = '/content/drive/MyDrive/author-memory'      # folder you uploaded the data to
-RUN_NAME    = 'morris-qwen3-14b'                           # one name per run; outputs go to DRIVE_DIR/runs/RUN_NAME
+RUN_NAME    = '@RUN@'   # one name per run; outputs go to DRIVE_DIR/runs/RUN_NAME
 MODEL_NAME  = 'Qwen/Qwen3-14B-Base'                        # second run: 'mistralai/Mistral-Nemo-Base-2407'
-TRAIN_FILE  = f'{DRIVE_DIR}/train_pairs.jsonl'             # {"input": card, "output": passage}
-VAL_FILE    = f'{DRIVE_DIR}/val_pairs.jsonl'               # same shape; loss measured on it after each epoch
-CARDS_FILE  = f'{DRIVE_DIR}/heldout_cards.jsonl'           # {"id", "input": card}
-RAW_FILE    = f'{DRIVE_DIR}/raw_author.txt'                # optional: the author's full books as plain text; skipped if missing
-GEN_FILE    = f'{DRIVE_DIR}/general_pairs.jsonl'           # other authors' card -> passage pairs: teaches following the card; skipped if missing
+TRAIN_FILE  = f'{DRIVE_DIR}@SUB@/train_pairs.jsonl'             # {"input": card, "output": passage}
+VAL_FILE    = f'{DRIVE_DIR}@SUB@/val_pairs.jsonl'               # same shape; loss measured on it after each epoch
+CARDS_FILE  = f'{DRIVE_DIR}@SUB@/heldout_cards.jsonl'           # {"id", "input": card}
+RAW_FILE    = f'{DRIVE_DIR}@SUB@/raw_author.txt'                # optional: the author's full books as plain text; skipped if missing
+GEN_FILE    = f'{DRIVE_DIR}@SUB@/general_pairs.jsonl'           # other authors' card -> passage pairs: teaches following the card; skipped if missing
 
 MAX_SEQ     = 4096     # tokens; card + a 2,000-word passage fits
 LORA_R      = 32
@@ -238,4 +243,6 @@ model.save_pretrained_gguf(f'{OUT}/gguf', tok, quantization_method=QUANT)
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
       "kernelspec": {"display_name": "Python 3", "name": "python3"}, "language_info": {"name": "python"}},
       "nbformat": 4, "nbformat_minor": 0}
+for c in cells:
+    c["source"] = c["source"].replace("@RUN@", RUN_NAME).replace("@SUB@", DATA_SUB)
 json.dump(nb, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)

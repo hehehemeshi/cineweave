@@ -1,6 +1,6 @@
 """CineWeave pipeline for any world: a wish -> memory -> prose -> checks -> readers (-> storyboard).
 
-  python3 memory.py pipeline WORLD new --wish FILE [--writer qwen-beats|claude] [--chapters 3] [--scope prose|storyboard]
+  python3 memory.py pipeline WORLD new --wish FILE [--writer qwen-beats|claude] [--lora v5-unit|v4|dunsany] [--chapters 3] [--scope prose|storyboard]
   python3 memory.py pipeline WORLD                 # status of every stage, Claude tokens spent, the next thing to do
   python3 memory.py pipeline WORLD run             # run every automatic stage that can run now; prepare the brief of
                                                    # the next agent stage or the upload folder of the next GPU stage
@@ -31,10 +31,26 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 LOGIC = {"SKILL_SOURCE", "THREAT_IDLE", "RULE_SETUP", "DEADLINE", "PROTECTOR_IDLE"}
 ADAPTER = "runs/morris-qwen3-14b-v4"          # on Drive: My Drive/author-memory/runs/morris-qwen3-14b-v4 (jobs folder)
-WRITERS = {   # adapter on Drive (relative to My Drive/author-memory) and card lines the adapter was never trained on
-    "v4": {"lora": "runs/morris-qwen3-14b-v4/lora_pairs", "drop": []},
-    "v5-unit": {"lora": "runs/morris-qwen3-14b-v5-unit/lora_unit", "drop": ["Value turn"]},
+_MORRIS = ("The prose will be written by a small model trained only on William Morris's late prose romances: keep the "
+           "world, names and speech in that late-medieval romance register, in English.")
+_DUNSANY = ("The prose will be written by a small model trained only on Lord Dunsany's early fantasy (The King of Elfland's "
+            "Daughter, Don Rodriguez and his tales of wonder): keep the world, names and speech in that fairy-tale romance "
+            "register, in English, with a border between the fields men know and a land of faery or wonder.")
+WRITERS = {   # one entry per trained adapter. lora: its folder on Drive (relative to My Drive/author-memory);
+              # drop: card lines the adapter was never trained on; author and voice: whose prose it learned, and
+              # what the Story Architect is told so the world fits that voice. One story uses one adapter.
+    "v4": {"lora": "runs/morris-qwen3-14b-v4/lora_pairs", "drop": [], "author": "William Morris", "voice": _MORRIS},
+    "v5-unit": {"lora": "runs/morris-qwen3-14b-v5-unit/lora_unit", "drop": ["Value turn"], "author": "William Morris",
+                "voice": _MORRIS},
+    # trained by colab/train_writer_dunsany_g4.ipynb on data/rehearsal-dunsany (passage pairs only: it has not yet
+    # had the unit training that v5-unit had, so expect it to follow the unit card's length and stop less closely)
+    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "voice": _DUNSANY},
 }
+
+
+def writer_of(c):
+    """The adapter entry a run's config names (config "lora"; runs made before the field existed used v4)."""
+    return WRITERS[c.get("lora", "v4")]
 BRIEFS = ROOT / "docs" / "role-briefs"
 EXAMPLE_WORLD = "worlds/weaver-wending"
 DEFAULTS = {"writer": "qwen-beats", "scope": "prose", "chapters": 3, "budget_tokens": 600000, "length": 900,
@@ -113,9 +129,7 @@ def new(world_dir, wish_file, **opts):
 # ---------- story stages (agent) ----------
 def prep_world(world_dir, R, v):
     c = cfg(R)
-    voice = ("The prose will be written by a small model trained only on William Morris's late prose romances: keep the "
-             "world, names and speech in that late-medieval romance register, in English." if c["writer"] == "qwen-beats"
-             else "Match the voice the wish asks for.")
+    voice = writer_of(c)["voice"] if c["writer"] == "qwen-beats" else "Match the voice the wish asks for."
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
                   WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice)
 
@@ -354,7 +368,7 @@ def units(world_dir, length=900, per=3):
 # ---------- pack / write rounds ----------
 GUIDE = """# Lượt viết {round} cho thế giới `{name}` (chạy 1 lần)
 
-1. Trên Google Drive, tải `{job}_in.jsonl` (cùng thư mục với file này) vào đúng chỗ: `{drive}/jobs/{name}/{job}_in.jsonl` (tạo thư mục nếu chưa có; KHÔNG để ở `My Drive/author-memory/jobs/`). Adapter mà job ghi trong trường `lora` phải có trên Drive, với writer mặc định v5-unit là `My Drive/author-memory/runs/morris-qwen3-14b-v5-unit/lora_unit/adapter_model.safetensors`.
+1. Trên Google Drive, tải `{job}_in.jsonl` (cùng thư mục với file này) vào đúng chỗ: `{drive}/jobs/{name}/{job}_in.jsonl` (tạo thư mục nếu chưa có; KHÔNG để ở `My Drive/author-memory/jobs/`). Adapter mà job ghi trong trường `lora` phải có trên Drive; với writer của lần chạy này ({author}) đó là `My Drive/author-memory/{lora}/adapter_model.safetensors`.
 2. Trên Colab: chọn **File → Upload notebook** → `qwen_writer.ipynb`. GPU nào cũng được (L4, A100, G4). Chọn **Runtime → Run all**.
    - Nếu phiên bị ngắt, Run all lại là chạy tiếp từ chỗ dừng.
 3. Tải `jobs/{name}/{job}_out.jsonl` về thư mục `{run}/` trên Mac, rồi báo Claude.
@@ -368,13 +382,14 @@ def _upload(world_dir, R, job, rnd):
     shutil.copy(R / f"{job}_in.jsonl", up / f"{job}_in.jsonl")
     shutil.copy(ROOT / "colab" / "qwen_writer.ipynb", up / "qwen_writer.ipynb")
     (up / f"HUONG-DAN-{job}.md").write_text(GUIDE.format(name=name, run=_rel(R), drive="My Drive/author-memory/" + ADAPTER,
-                                                         job=job, round=rnd), encoding="utf-8")
+                                                         job=job, round=rnd, lora=writer_of(cfg(R))["lora"],
+                                                         author=writer_of(cfg(R))["author"]), encoding="utf-8")
     return up
 
 
 def _job(c, item):
     """Card as the chosen writer adapter was trained on it, plus the adapter path for the notebook."""
-    w = WRITERS[c.get("lora", "v4")]
+    w = writer_of(c)
     card = "\n".join(l for l in item["card"].split("\n") if not any(l.startswith(d + ":") for d in w["drop"]))
     return {**item, "card": card, "lora": w["lora"]}
 
@@ -1103,7 +1118,7 @@ def package(world_dir, R, v):
              "| 00-thanh-pham | (sản phẩm cuối) | truyen.md; video-script.md (đọc) và .json (đưa vào công cụ dựng video) |",
              "| 01-story-architect | Story Architect (Claude) | thế giới, dàn ý, kịch bản theo nhịp |",
              "| 02-creative-director | Creative Director (Claude) | nhận xét duyệt dàn ý / kịch bản / hình |",
-             "| 03-writer-qwen | Writer (Qwen 14B + LoRA Morris) | văn gốc Qwen từng cảnh, trước khi nối |",
+             f"| 03-writer-qwen | Writer (Qwen 14B + LoRA {writer_of(cfg(R))['author'].split()[-1]}) | văn gốc Qwen từng cảnh, trước khi nối |",
              "| 04-editor | Picker + Stitcher (Claude) | đoạn nào chọn bản nào, viết lại; chỗ nối và sửa dữ kiện |",
              "| 05-visual-designer | Visual Designer (Claude) | phong cách hình, danh sách shot, storyboard từng chương |",
              "| 06-danh-gia | Người đọc độc lập + báo cáo | điểm, lỗi, chi phí |",

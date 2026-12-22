@@ -69,3 +69,13 @@ Mọi kết quả nằm ở `My Drive/author-memory/runs/<RUN_NAME>/`.
 - Mỗi lượt: khoảng 1–2 giờ G4.
 - Theo một bài đo của người ngoài, G4 tốn khoảng 10 compute unit mỗi giờ.
 - Hãy xem lượt đầu thực tế mất bao lâu rồi điều chỉnh `EPOCHS_PAIR`.
+
+## Writer thứ hai: Lord Dunsany (thêm 2026-12-22)
+
+Morris giữ nguyên. Dunsany là một adapter riêng, train từ model gốc, dùng cho truyện cổ tích lãng mạn.
+
+1. Trên Drive, tạo thư mục `author-memory/dunsany/` và tải lên 3 file trong `data/rehearsal-dunsany/`: `train_pairs.jsonl` (196 cặp), `val_pairs.jsonl` (24 cặp), `heldout_cards.jsonl` (18 thẻ của *A Dreamer's Tales*). Các file `heldout_reference.jsonl` và `ref_Dunsany.txt` để lại trên máy để chấm.
+2. Mở `colab/train_writer_dunsany_g4.ipynb` (sinh bằng `python3 colab/make_notebook.py colab/train_writer_dunsany_g4.ipynb dunsany-qwen3-14b dunsany`), chọn GPU như mục B, rồi Run all. Kết quả nằm ở `author-memory/runs/dunsany-qwen3-14b/`, adapter là `lora_pairs/`.
+3. Chạy truyện với writer này: thêm `--lora dunsany` vào lệnh `new`. Brief dựng thế giới sẽ dặn Story Architect giữ giọng Dunsany, và job viết sẽ trỏ tới `runs/dunsany-qwen3-14b/lora_pairs`. Thư mục job trên Drive vẫn là `runs/morris-qwen3-14b-v4/jobs/<tên>/` (notebook viết đọc mọi job ở đó; mỗi phiên chỉ nạp một adapter).
+
+Chưa làm cho Dunsany: bước đọc văn thô (`raw_author.txt`) và lượt train theo unit như `v5-unit` của Morris. Vì vậy adapter này có thể bám độ dài và điểm dừng của thẻ unit kém hơn.

@@ -69,6 +69,24 @@ class PipelineTest(unittest.TestCase):
         finally:
             shutil.rmtree(d)
 
+    def test_second_writer_has_its_own_adapter_and_voice(self):
+        d = Path(tempfile.mkdtemp())
+        try:
+            (d / "wish.md").write_text("a wish")
+            (d / "config.json").write_text(json.dumps({"lora": "dunsany"}))
+            pipeline.prep_world("worlds/x", d, 0)
+            text = next((d / "briefs").glob("sa_world*")).read_text(encoding="utf-8")
+            self.assertIn("Lord Dunsany", text)
+            self.assertNotIn("William Morris", text)
+            job = pipeline._job(pipeline.cfg(d), {"id": "s1-1/u1", "card": "Place: x\nValue turn: y\nLength: about 100 words"})
+            self.assertEqual(job["lora"], "runs/dunsany-qwen3-14b/lora_pairs")
+            self.assertIn("Value turn", job["card"])
+            (d / "config.json").write_text("{}")                      # the default writer is still Morris v5-unit
+            self.assertEqual(pipeline.writer_of(pipeline.cfg(d))["author"], "William Morris")
+            self.assertEqual(pipeline._job(pipeline.cfg(d), {"card": "x"})["lora"], "runs/morris-qwen3-14b-v5-unit/lora_unit")
+        finally:
+            shutil.rmtree(d)
+
     def test_raw_ids_become_names(self):
         names = {"c_ermyn": "Ermyn", "sp_gate": "the gate"}
         self.assertEqual(pipeline._unid("c_ermyn came to sp_gate; c_unknown stays.", names),
