@@ -28,7 +28,8 @@
      "quote": "it was like a church bell tolling beyond hills for the death of some one unknown and far away."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "time"
   },
   {
    "id": "sky_clock",
@@ -54,7 +55,11 @@
      "quote": "there were no clouds, only the chill blue sky and the imminence of stars"
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "time",
+   "needs": [
+    "scene_time"
+   ]
   },
   {
    "id": "homely_beside_wonder",
@@ -80,7 +85,8 @@
      "quote": "It was not for many days that any other man tried to make for himself an iron sword by cooking the same kind of small furry beast that Loz had tried to cook."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "making"
   },
   {
    "id": "quiet_end",
@@ -101,7 +107,8 @@
      "quote": "until his hoof-beats were heard no more in Lowlight and he and his horse were one dim shape between the night and the twilight."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "telling"
   },
   {
    "id": "thing_speaks",
@@ -122,7 +129,11 @@
      "quote": "the rose had lain there before the rain had fallen."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "person",
+   "needs": [
+    "item"
+   ]
   },
   {
    "id": "beasts_know",
@@ -143,7 +154,11 @@
      "quote": "but Lo's dog, Warner, heard him coming, and he growled softly by his master's door."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "beast",
+   "needs": [
+    "beast"
+   ]
   },
   {
    "id": "last_house",
@@ -164,7 +179,8 @@
      "quote": "He who dwelt on the edge of the ravine that ran into that dark mountain was wholly without neighbours."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "place"
   },
   {
    "id": "common_council",
@@ -185,7 +201,11 @@
      "quote": "And none of the elders made immediate answer, but said that they must take counsel one with another"
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "person",
+   "needs": [
+    "faction"
+   ]
   },
   {
    "id": "season_in_the_house",
@@ -206,7 +226,621 @@
      "quote": "for in the misty evenings with the threat of frost in the air they sat no longer by the myrtle tree."
     }
    ],
-   "status": "draft"
+   "status": "draft",
+   "group": "time",
+   "needs": [
+    "months_pass"
+   ]
+  },
+  {
+   "id": "hint_from_home",
+   "name": "The far place hinted from our own",
+   "text": "To show a wonderful place, offer the nearest thing at home, seen at its best hour, and then say how it falls short.",
+   "use_when": "first sight of a far or magical place",
+   "limit": "One likeness, or two; then a person does something there.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7002 seg 1",
+     "quote": "there is almost a hint there sometimes of the glow of the lawns of Elfland; but then it passes so quickly that we can never be sure."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7042 seg 1",
+     "quote": "I do not know how to describe this village to you, my reader, for the words that mean to you what it was are all the wrong words to use."
+    }
+   ],
+   "status": "draft",
+   "group": "place"
+  },
+  {
+   "id": "left_untold",
+   "name": "Something the teller will not tell",
+   "text": "Pass by one sight or deed with a plain refusal to tell it, and go on at once.",
+   "use_when": "the greatest beauty; the worst horror; old fame",
+   "limit": "Once in a scene; never for a fact the reader needs.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7208 seg 1",
+     "quote": "things that I shall not speak of."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7040 seg 2",
+     "quote": "And of those obsequies I tell not here, for they are fully told in the Black Books of Spain"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7010 seg 1",
+     "quote": "in the palace that may not be told of except only in song."
+    }
+   ],
+   "status": "draft",
+   "group": "place"
+  },
+  {
+   "id": "land_looks_back",
+   "name": "Houses and hills look at the traveller",
+   "text": "Let towers, windows or hills be the ones that look, greet or wonder, as a journey nears its end.",
+   "use_when": "arrivals; coming home",
+   "limit": "It is the teller's way of speaking, not magic.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7423 seg 1",
+     "quote": "the upper parts of the towers of Erl looked at them out of blue distance"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7020 seg 1",
+     "quote": "The windows of Erl at last flashed to them the glow of their welcome."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7079 seg 2",
+     "quote": "they entered the young park that seemed to wonder at its own ancient trees"
+    }
+   ],
+   "status": "draft",
+   "group": "place"
+  },
+  {
+   "id": "one_lit_window",
+   "name": "One small lit window",
+   "text": "In the dark give one window its colour against the wall or the night, and let it work on whoever sees it.",
+   "use_when": "night roads; hope or fear from far off",
+   "limit": "The light is in the scene's light sources.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7412 seg 1",
+     "quote": "a little window towards him that shone bright yellow out of a wall pale blue with a tint that it had from the moon."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7406 seg 1",
+     "quote": "the little yellow window shone into his dreams"
+    }
+   ],
+   "status": "draft",
+   "group": "place",
+   "needs": [
+    "scene_light"
+   ]
+  },
+  {
+   "id": "strange_by_degrees",
+   "name": "The strange begins a little at a time",
+   "text": "On a road out of the known land let odd things come seldom, then oftener, and be met with the same calm.",
+   "use_when": "crossings; the first day in a far land",
+   "limit": "The order is from slight to great.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Tales of Wonder",
+     "where": "row 7231 seg 1",
+     "quote": "it is there that the incredible begins, infrequently at first, but happening more and more as you go up the hills."
+    },
+    {
+     "work": "Tales of Wonder",
+     "where": "row 7231 seg 2",
+     "quote": "revealing, as they trailed away, more and more astonishing things."
+    }
+   ],
+   "status": "draft",
+   "group": "place",
+   "needs": [
+    "two_realms"
+   ]
+  },
+  {
+   "id": "village_takes_note",
+   "name": "The village takes note",
+   "text": "When strangers come in, give one line to who looks and from where: children, gossips, dogs, people at doors.",
+   "use_when": "arrivals in a village or inn",
+   "limit": "Extras only; none of them explains the plot.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7062 seg 2",
+     "quote": "Children peered at the strangers, gossips peeped out of doors to gather material concerning them, dogs noted their coming"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7018 seg 2",
+     "quote": "when villagers were mostly at their doors to notice the length of the evening, there came a man up the street whom nobody knew."
+    }
+   ],
+   "status": "draft",
+   "group": "person"
+  },
+  {
+   "id": "worn_by_the_land",
+   "name": "A person worn to the colour of the land",
+   "text": "Tell a hard life by clothes and tools that have taken the colour or age of the place.",
+   "use_when": "first appearance; return after years",
+   "limit": "Fits the character's look and trade.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7018 seg 2",
+     "quote": "they were mellowed by the clay of the high fields to its own deep brown."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7011 seg 2",
+     "quote": "The leather-worker was wonderfully aged; even the table on which he worked was much older."
+    }
+   ],
+   "status": "draft",
+   "group": "person"
+  },
+  {
+   "id": "answers_all_but_one",
+   "name": "He answers everything but the one thing",
+   "text": "Let someone speak freely of all matters and leave out one, so that the gap itself tells.",
+   "use_when": "asking the way; old secrets; a hurt",
+   "limit": "The thing left out is a secret in memory.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7001 seg 2",
+     "quote": "spoke of North and South and West and even of north-east, but of East or south-east he spoke never a word."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7406 seg 2",
+     "quote": "making some comments of his own only when Alveric spoke of the fields we know."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7044 seg 1",
+     "quote": "And Morano sometimes crossed himself as he looked at it, and said nothing."
+    }
+   ],
+   "status": "draft",
+   "group": "person",
+   "needs": [
+    "secret"
+   ]
+  },
+  {
+   "id": "eyes_not_questions",
+   "name": "Read in the eyes, not asked",
+   "text": "Let an old or loving person learn the matter from a look and ask nothing.",
+   "use_when": "after bad news; young love; a return",
+   "limit": "The reader already knows, or learns it at once.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7014 seg 2",
+     "quote": "she saw more in Alveric's eyes than any questions of hers would have drawn from his tongue."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7436 seg 2",
+     "quote": "Dona Mirana glanced once at her daughter's eyes and said nothing."
+    }
+   ],
+   "status": "draft",
+   "group": "person",
+   "needs": [
+    "secret"
+   ]
+  },
+  {
+   "id": "talk_beside_the_matter",
+   "name": "Talk about a pot when the matter is love or death",
+   "text": "Let two people discuss a small object very seriously, while the great thing between them stays unsaid.",
+   "use_when": "servant and master; lovers; the eve of danger",
+   "limit": "Few short lines; the object is an item in memory.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7071 seg 2",
+     "quote": "\"He would kill you for your mandolin,\" Morano went on eagerly, \"as he would kill me for my frying-pan.\""
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7071 seg 2",
+     "quote": "Morano looked sideways at his frying-pan."
+    }
+   ],
+   "status": "draft",
+   "group": "person",
+   "needs": [
+    "item"
+   ]
+  },
+  {
+   "id": "guest_admires_our_dust",
+   "name": "A stranger admires what we sweep away",
+   "text": "Show a common corner of a house through eyes that have never seen it, and let them praise the wrong thing.",
+   "use_when": "a far-land guest; a child",
+   "limit": "What they see is really there; they stay polite.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7028 seg 1",
+     "quote": "He did not know what cobwebs were, never having seen them in Elfland, but he admired their workmanship."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7418 seg 2",
+     "quote": "This, he told them, was sleep; and, cautioning them to continue to breathe"
+    }
+   ],
+   "status": "draft",
+   "group": "beast",
+   "needs": [
+    "two_realms"
+   ]
+  },
+  {
+   "id": "fabulous_natural_history",
+   "name": "A fabled beast described like any other",
+   "text": "Give an invented creature its habits, hours, diet and weak sense in the voice of a countryman.",
+   "use_when": "first meeting; a hunt; a hunter's tale",
+   "limit": "Its habits agree with memory and are used.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7214 seg 2",
+     "quote": "(for the gariachs, who can see little in the dark forests, rely on hearing and smell)"
+    },
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7207 seg 1",
+     "quote": "One third of his man he would eat at the time he found him, and the rest at noon and evening."
+    }
+   ],
+   "status": "draft",
+   "group": "beast",
+   "needs": [
+    "beast"
+   ]
+  },
+  {
+   "id": "both_sides_laugh",
+   "name": "Each finds the other funny",
+   "text": "Let two kinds of folk meet and each think the other the joke.",
+   "use_when": "markets; first contact; feasts",
+   "limit": "No scorn from the teller.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7419 seg 1",
+     "quote": "as often happens with minds of unequal weight, each laughed at the other."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7028 seg 1",
+     "quote": "They came back and sat on the sills of their little windows and looked in with one eye at the troll."
+    }
+   ],
+   "status": "draft",
+   "group": "beast"
+  },
+  {
+   "id": "what_dogs_know",
+   "name": "What a dog knows",
+   "text": "Allow a dog or horse a sensible opinion about people and sticks, told as common knowledge.",
+   "use_when": "roads; farms; a stranger's coming",
+   "limit": "Only what a beast could know.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7006 seg 1",
+     "quote": "And dogs, that know so much, that know how far a man can throw a stone"
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7043 seg 1",
+     "quote": "a dog comes back to his master, that is all, panting a little perhaps"
+    }
+   ],
+   "status": "draft",
+   "group": "beast",
+   "needs": [
+    "beast"
+   ]
+  },
+  {
+   "id": "years_as_callers",
+   "name": "Days and evenings come and go like people",
+   "text": "Let days, evenings or memories arrive, bring something and pass by, as visitors would.",
+   "use_when": "memory; tired travellers; years going",
+   "limit": "One such figure, then plain telling.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7054 seg 1",
+     "quote": "Smiling they came, but all wistfully anxious, as though their errand were paramount and their span short"
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7062 seg 2",
+     "quote": "past those two tired men the mellow evening glided by like a dream."
+    }
+   ],
+   "status": "draft",
+   "group": "time"
+  },
+  {
+   "id": "sound_grows_small",
+   "name": "A thing leaves by growing small in the ear",
+   "text": "Follow something going away by its sound, less and less, until it cannot be heard.",
+   "use_when": "partings; falls; the end of magic",
+   "limit": "Stop when it cannot be heard; add no comment.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7208 seg 1",
+     "quote": "he fell till his scream sounded no louder than a whistle and then could be heard no more."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7012 seg 1",
+     "quote": "growing fainter and fainter, as though they could not live long in the fields we know."
+    }
+   ],
+   "status": "draft",
+   "group": "time"
+  },
+  {
+   "id": "dread_in_a_room",
+   "name": "Dread is a room gone quiet",
+   "text": "Let the talk of plain people die down before anything has come, and keep them sitting there.",
+   "use_when": "before a great event; bad councils",
+   "limit": "What comes is on its way in memory.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 2",
+     "quote": "And there they sat in silence, for what could they say?"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 2",
+     "quote": "But at sunset the talk died down."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7075 seg 1",
+     "quote": "In this mournful atmosphere while no one spoke, and no one seemed to watch"
+    }
+   ],
+   "status": "draft",
+   "group": "time"
+  },
+  {
+   "id": "waiting_filled",
+   "name": "Waiting filled with small arrivals",
+   "text": "Make a wait long by what comes in its hour, bird after bird, and not the thing waited for; it comes when hope is given up.",
+   "use_when": "hunts; watches; lovers waiting",
+   "limit": "Creatures and hours that belong to the place.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7214 seg 2",
+     "quote": "all the birds came in that home at night, and the bat was abroad, and the hour of the duck went by"
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7214 seg 2",
+     "quote": "And just as this grew to a certainty in his mind the thicket parted noiselessly"
+    }
+   ],
+   "status": "draft",
+   "group": "time"
+  },
+  {
+   "id": "made_from_the_land",
+   "name": "A made thing gathered from the land",
+   "text": "Make a magical or precious thing step by step out of real things found outdoors at the right hour.",
+   "use_when": "spells; gifts; craft",
+   "limit": "The maker and the price are in power.json.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7200 seg 1",
+     "quote": "there they gathered a large piece of gossamer that the spider had laid by twilight; and the dew was on it."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7000 seg 1",
+     "quote": "And she bade him gather thunderbolts in her garden, in the soft earth under her cabbages."
+    }
+   ],
+   "status": "draft",
+   "group": "making",
+   "needs": [
+    "skill"
+   ]
+  },
+  {
+   "id": "likeness_from_the_yard",
+   "name": "A great thing likened to farm or kitchen",
+   "text": "Measure terror, crowds or shame by something every villager has seen.",
+   "use_when": "battles; crowds; awkward visits",
+   "limit": "The likeness is exact and short.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7208 seg 1",
+     "quote": "it was like all the ploughshares in a county working together in one field behind tired and struggling horses"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7418 seg 2",
+     "quote": "In a brown mass thicker than young pigs are along the edge of a trough"
+    },
+    {
+     "work": "The Sword of Welleran",
+     "where": "row 7207 seg 1",
+     "quote": "It was as though a tired man was ringing a bell."
+    }
+   ],
+   "status": "draft",
+   "group": "making"
+  },
+  {
+   "id": "gentle_words_to_danger",
+   "name": "Gentle words to a dangerous thing",
+   "text": "Let someone speak to a weapon or a terror as one speaks to a restless animal.",
+   "use_when": "night; before violence",
+   "limit": "The gentleness is what frightens the listener.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7223 seg 1",
+     "quote": "he heard Lo talking gently to his sword."
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7223 seg 1",
+     "quote": "he did not like the gentle tone of Lo as he spoke to his sword."
+    }
+   ],
+   "status": "draft",
+   "group": "making",
+   "needs": [
+    "item"
+   ]
+  },
+  {
+   "id": "small_general_truth",
+   "name": "A small truth let fall in passing",
+   "text": "After an odd act let the teller remark, in half a sentence, that people are often so, and go on.",
+   "use_when": "folly; bravery; crowds",
+   "limit": "Wry, short, and never the lesson of the tale.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7423 seg 1",
+     "quote": "as often happens where men follow leaders that are crazy or blind or deceived; they reach some port or other"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7418 seg 2",
+     "quote": "for nothing dwells by the brink of any danger and lives ignorant of its menace"
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7418 seg 1",
+     "quote": "for whatever is solemn always moves trolls to levity."
+    }
+   ],
+   "status": "draft",
+   "group": "telling"
+  },
+  {
+   "id": "dry_correction",
+   "name": "A dry correction",
+   "text": "Let the teller put right a statement just made, drily, without stopping the action.",
+   "use_when": "comic or tense moments",
+   "limit": "One clause.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7054 seg 1",
+     "quote": "And though this remark turned out to be strictly untrue, it well enough answered its purpose."
+    },
+    {
+     "work": "Tales of Wonder",
+     "where": "row 7231 seg 1",
+     "quote": "an incident that struck me as unlikely"
+    }
+   ],
+   "status": "draft",
+   "group": "telling"
+  },
+  {
+   "id": "question_left_standing",
+   "name": "Questions asked and left standing",
+   "text": "At a high moment ask two or three short questions and answer that it is enough to have seen.",
+   "use_when": "visions; ships; strangers passing",
+   "limit": "Not for a question the plot must answer.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7436 seg 2",
+     "quote": "What ship was it? Whither bound? Why there? Enough that he has seen it."
+    },
+    {
+     "work": "Don Rodriguez",
+     "where": "row 7436 seg 2",
+     "quote": "Did he see them truly? Enough that he saw them in vision."
+    }
+   ],
+   "status": "draft",
+   "group": "telling"
+  },
+  {
+   "id": "quick_questions_at_the_door",
+   "name": "Quick questions, short answers",
+   "text": "When someone returns, let the crowd ask in single words and be answered in as few.",
+   "use_when": "returns; news brought home",
+   "limit": "Four to six lines, then silence.",
+   "layer": "unsure",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7018 seg 2",
+     "quote": "\"Whither?\" they asked. \"To the North,\" he said."
+    },
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7018 seg 2",
+     "quote": "\"Why have you left him?\" they asked. \"I lost the hope,\" he said."
+    }
+   ],
+   "status": "draft",
+   "group": "telling"
   }
  ],
  "world_patterns_note": "How this author develops a world; ways of building, never his plots. Loose elements for new tales are in elements.json.",
@@ -388,7 +1022,157 @@
     }
    ],
    "status": "draft"
+  },
+  {
+   "id": "creatures_have_habits",
+   "name": "Its creatures live, they do not only appear",
+   "text": "Give each creature of the far land a home, hours, food and temper, so that it would go on living there with no hero by.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7028 seg 1",
+     "quote": "So thick are the brown trolls in the dells they inhabit that none feels lonely there."
+    },
+    {
+     "work": "A Dreamer's Tales",
+     "where": "row 7214 seg 2",
+     "quote": "the hour of the duck went by"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "far_land_keeps_watch",
+   "name": "The far land has its own wardens",
+   "text": "Let the far land guard itself from us, as we do from it.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7415 seg 1",
+     "quote": "echo carried it on from the monstrous marble faces of rocks that repeated the call to all their barbarous company"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "workshop_is_the_parliament",
+   "name": "Common affairs are settled where people work",
+   "text": "Give the village its real place of rule: a forge, a loft, an inn's back room.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7037 seg 2",
+     "quote": "they gathered again at the forge of Narl."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "rare_road_names",
+   "name": "Far names given as if everyone knew them",
+   "text": "Name the stages of a road calmly, with one dry fact each, and leave most unexplained.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "Tales of Wonder",
+     "where": "row 7231 seg 1",
+     "quote": "he went past Bleth: he went along the Hills of Neol-Hungar and came to the Gap of Poy."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "danger_known_at_the_edge",
+   "name": "Those at the edge know its danger and go anyway",
+   "text": "Let the folk on both sides of the border know the price of crossing, and let some cross for wonder's sake.",
+   "layer": "work",
+   "evidence": [
+    {
+     "work": "The King of Elfland's Daughter",
+     "where": "row 7418 seg 2",
+     "quote": "they that dwell near Earth's border knew well the danger of time. And yet they came."
+    }
+   ],
+   "status": "draft"
   }
  ],
- "genre": "faery"
+ "genre": "faery",
+ "chains_note": "Orders found in Dunsany's own passages (the first habit stands before the second in the row named). The why is our reading, a draft.",
+ "chains": [
+  {
+   "from": "beasts_know",
+   "to": "gentle_words_to_danger",
+   "why": "The dog's warning makes the listener stop, and so he hears the gentle voice.",
+   "where": "row 7223 seg 1"
+  },
+  {
+   "from": "answers_all_but_one",
+   "to": "last_house",
+   "why": "The one direction he leaves out tells the traveller where the edge is.",
+   "where": "row 7001 seg 2"
+  },
+  {
+   "from": "common_council",
+   "to": "dread_in_a_room",
+   "why": "They meet to make a plan; when what they asked for is near, their own plan silences them.",
+   "where": "row 7037 seg 2"
+  },
+  {
+   "from": "sound_grows_small",
+   "to": "left_untold",
+   "why": "One danger is gone from hearing; what remains is worse for not being told.",
+   "where": "row 7208 seg 1"
+  },
+  {
+   "from": "strange_by_degrees",
+   "to": "dry_correction",
+   "why": "Each oddity is a little greater, so a calm remark is enough to mark it.",
+   "where": "row 7231 seg 1"
+  },
+  {
+   "from": "village_takes_note",
+   "to": "worn_by_the_land",
+   "why": "Many eyes see a stranger first; his clothes then say where he has been.",
+   "where": "row 7018 seg 2"
+  },
+  {
+   "from": "worn_by_the_land",
+   "to": "quick_questions_at_the_door",
+   "why": "Once he is known by what the road did to him, they ask, and his short answers are believed.",
+   "where": "row 7018 seg 2"
+  },
+  {
+   "from": "village_takes_note",
+   "to": "years_as_callers",
+   "why": "The village is all eyes and the tired guests see nothing: the evening passes them by.",
+   "where": "row 7062 seg 2"
+  },
+  {
+   "from": "eyes_not_questions",
+   "to": "question_left_standing",
+   "why": "The mother asks nothing, and the teller too leaves the vision unasked.",
+   "where": "row 7436 seg 2"
+  },
+  {
+   "from": "guest_admires_our_dust",
+   "to": "both_sides_laugh",
+   "why": "First the guest wonders at the house, then the house looks back at the guest.",
+   "where": "row 7028 seg 1"
+  },
+  {
+   "from": "waiting_filled",
+   "to": "fabulous_natural_history",
+   "why": "The long wait earns the beast; its habits then decide what the hunter can do.",
+   "where": "row 7214 seg 2"
+  },
+  {
+   "from": "fabulous_natural_history",
+   "to": "likeness_from_the_yard",
+   "why": "Its hunger is known, so its weakness can be told by a homely likeness.",
+   "where": "row 7207 seg 1"
+  }
+ ]
 }

@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import authors, craft, tracing
+from . import authors, tracing
 from .canon import _version
 from .checks import validate
 from .loader import load_world, scenes
@@ -39,13 +39,15 @@ _DUNSANY = ("The prose will be written by a small model trained only on Lord Dun
 WRITERS = {   # one entry per trained adapter. lora: its folder on Drive (relative to My Drive/author-memory);
               # drop: card lines the adapter was never trained on; author and voice: whose prose it learned, and
               # what the Story Architect is told so the world fits that voice. One story uses one adapter.
-    "v4": {"lora": "runs/morris-qwen3-14b-v4/lora_pairs", "drop": [], "author": "William Morris", "voice": _MORRIS},
+    "v4": {"lora": "runs/morris-qwen3-14b-v4/lora_pairs", "drop": [], "author": "William Morris", "library": "morris",
+           "voice": _MORRIS},
     "v5-unit": {"lora": "runs/morris-qwen3-14b-v5-unit/lora_unit", "drop": ["Value turn"], "author": "William Morris",
+                "library": "morris",
                 "voice": _MORRIS},
     # trained by colab/train_writer_dunsany_g4.ipynb on data/rehearsal-dunsany (passage pairs only: it has not yet
     # had the unit training that v5-unit had, so expect it to follow the unit card's length and stop less closely)
-    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "voice": _DUNSANY,
-                "genre": "faery"},
+    "dunsany": {"lora": "runs/dunsany-qwen3-14b/lora_pairs", "drop": [], "author": "Lord Dunsany", "library": "dunsany",
+                "voice": _DUNSANY, "genre": "faery"},
 }
 
 
@@ -140,7 +142,8 @@ def prep_world(world_dir, R, v):
         voice += (f"\n\nSet meta.genre to \"{own['genre']}\". Its fields and change types are described at the top of "
                   f"authormem/packs/{own['genre']}.py; the example world shows the file layout only.")
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
-                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu(), RICHNESS=craft.brief())
+                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice,
+                  PATTERNS=authors.menu(own.get("library", "")))
 
 
 def prep_outline_review(world_dir, R, v):

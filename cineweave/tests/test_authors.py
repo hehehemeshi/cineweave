@@ -68,9 +68,43 @@ class Authors(unittest.TestCase):
             for p in ps:
                 self.assertTrue(p["name"] and p["text"] and p["use_when"] and p["limit"], p["id"])
                 self.assertTrue(p["evidence"] and all(len(e["quote"]) >= 15 for e in p["evidence"]), p["id"])
-                self.assertIn(f"{f.parent.name} / {p['id']}:", authors.menu())
-                if f.parent.name == "craft":
-                    self.assertTrue(p["why"], p["id"])
+
+    def test_an_authors_memory_stays_the_authors_own(self):
+        self.assertNotIn("morris /", authors.menu("dunsany"))
+        self.assertNotIn("dunsany /", authors.menu("morris"))
+        for p in authors.library("dunsany").values():     # nothing but Dunsany's own books, each habit shown twice
+            self.assertTrue(all(e["where"].startswith("row ") for e in p["evidence"]), p["id"])
+            self.assertGreaterEqual(len(p["evidence"]), 2, p["id"])
+        w = copy.deepcopy(load_world(LINKED))
+        w["canon"]["scene_patterns"] = [{"author": "dunsany", "pattern": "far_sound"}]
+        self.assertNotIn("AUTHOR_MIX", {x["code"] for x in validate(w)[1]})
+        w["canon"]["scene_patterns"].append({"author": "morris", "pattern": "silence_answers"})
+        self.assertIn("AUTHOR_MIX", {x["code"] for x in validate(w)[1]})
+
+    def test_chains_follow_the_order_of_the_authors_text(self):
+        lib = json.loads((ROOT / "authors/dunsany/patterns.json").read_text(encoding="utf-8"))
+        rows = {f"row {r['row']} seg {r['seg']}": norm(r["text"])
+                for r in map(json.loads, open(ROOT / lib["source"], encoding="utf-8"))}
+        at = lambda pid, where: min(rows[where].find(norm(e["quote"]))
+                                    for e in authors.library("dunsany")[pid]["evidence"] if e["where"] == where)
+        for c in lib["chains"]:
+            self.assertLess(at(c["from"], c["where"]), at(c["to"], c["where"]), c)
+            self.assertIn(f"{c['from']} -> {c['to']}", authors.menu("dunsany"))
+
+    def test_a_pattern_without_its_ground_is_warned(self):
+        w = copy.deepcopy(load_world(LINKED))
+        self.assertEqual(authors.unmet(w), [])
+        w["canon"]["scene_patterns"] = [{"author": "dunsany", "pattern": p} for p in authors.library("dunsany")]
+        w["canon"].update(items=[], secrets=[], factions=[], power={"skills": []})
+        for c in w["characters"]:
+            c.pop("speaks", None)
+        for sc in authors._scenes(w):
+            sc.pop("time", None), sc.pop("light", None)
+        self.assertEqual({n for _, n in authors.unmet(w)} | {"months_pass"}, set(authors.NEEDS))
+        w = copy.deepcopy(load_world(LINKED))
+        w["journey"]["complete"] = True
+        w["canon"]["scene_patterns"] = [{"author": "dunsany", "pattern": "strange_by_degrees"}]
+        self.assertIn("PATTERN_NEEDS", {x["code"] for x in validate(w)[1]})
 
     def test_craft_report_names_what_is_thin(self):
         w = load_world(str(ROOT / "worlds" / "sample-medieval"))

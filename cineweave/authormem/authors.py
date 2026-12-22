@@ -5,8 +5,8 @@ authors/<code>/profile.json    measured voice and the author's own names
 
 A world connects to a library in world/rules.json:
   "scene_patterns": [{"author": "dunsany", "pattern": "far_sound"}, ...]
-A pattern is about what happens and what is shown, so it fits any writer adapter. Voice is not mixed:
-the sentences still come from the one adapter the story uses.
+Each author's memory is that author's alone: every pattern is taken from their own text, and a new world is
+shown only the library of the author whose adapter will write it. A world that links two authors is warned.
 """
 import json
 import random
@@ -21,6 +21,43 @@ def library(code):
     if not f.exists():
         return {}
     return {p["id"]: p for p in json.loads(f.read_text(encoding="utf-8"))["patterns"]}
+
+
+def chains(code):
+    """Which pattern prepares which, as found in the author's own passages."""
+    f = AUTHORS / str(code) / "patterns.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("chains", []) if f.exists() else []
+
+
+def _scenes(w):
+    return [sc for st in w["journey"].get("stages", []) for sc in st.get("scenes", [])]
+
+
+def _months(w):
+    days = [sc.get("days_before") or 0 for sc in _scenes(w)]
+    days += [c.get("days") or 0 for sc in _scenes(w) for e in sc.get("events", []) for c in e.get("changes", []) if c["type"] == "time"]
+    return max(days, default=0) >= 60
+
+
+NEEDS = {   # what memory must hold before a pattern can work: (for the brief, for the warning, test)
+    "beast": ("a beast in characters (speaks: false)", "một con vật trong characters (speaks: false)",
+              lambda w: any(c.get("speaks") is False for c in w["characters"])),
+    "item": ("an item in items.json", "một vật trong items.json", lambda w: bool(w["canon"].get("items"))),
+    "secret": ("a secret in memory", "một bí mật (secrets)", lambda w: bool(w["canon"].get("secrets"))),
+    "skill": ("a skill in power.json", "một phép hoặc nghề trong power.json",
+              lambda w: bool(w["canon"].get("power", {}).get("skills"))),
+    "faction": ("a group of folk in factions", "một nhóm người trong factions", lambda w: bool(w["canon"].get("factions"))),
+    "two_realms": ("two realms in realms.json", "hai xứ trong realms.json", lambda w: len(w["canon"].get("realms", [])) > 1),
+    "scene_time": ("time set in the scenes", "cảnh có ghi giờ (time)", lambda w: any(sc.get("time") for sc in _scenes(w))),
+    "scene_light": ("light sources in a scene", "cảnh có nguồn sáng (light.sources)",
+                    lambda w: any((sc.get("light") or {}).get("sources") for sc in _scenes(w))),
+    "months_pass": ("a jump of two months or more between scenes", "một quãng nhảy từ hai tháng trở lên", _months),
+}
+
+
+def unmet(world):
+    """[(linked pattern, need)] for what the world's memory does not hold yet."""
+    return [(p, n) for p in linked(world) for n in p.get("needs", []) if not NEEDS[n][2](world)]
 
 
 def world_menu(code):
@@ -76,11 +113,17 @@ def line(p):
     return f"{p['name']}: {p['text']} (Limit: {p['limit']})"
 
 
-def menu():
-    """Every pattern of every author, as lines for the Story Architect's brief."""
+def menu(code):
+    """One author's patterns, as lines for the Story Architect's brief."""
+    lib = library(code)
+    if not lib:
+        return "  (none: leave scene_patterns empty)"
     out = []
-    for d in sorted(AUTHORS.glob("*/patterns.json"), key=lambda f: (f.parent.name != "craft", f.parent.name)):
-        out.append(f"  {json.loads(d.read_text(encoding='utf-8'))['name']}:")
-        for p in library(d.parent.name).values():
-            out.append(f"  - {d.parent.name} / {p['id']}: {p['text']} Use for: {p['use_when']}. Limit: {p['limit']}")
-    return "\n".join(out) or "  (none)"
+    for p in lib.values():
+        needs = "; ".join(NEEDS[n][0] for n in p.get("needs", []))
+        out.append(f"  - {code} / {p['id']}: {p['text']} Use for: {p['use_when']}. Limit: {p['limit']}"
+                   + (f" Needs: {needs}." if needs else ""))
+    if chains(code):
+        out.append("  One prepares another, in this order (in the same scene or the next):")
+        out += [f"  - {c['from']} -> {c['to']}: {c['why']}" for c in chains(code)]
+    return "\n".join(out)

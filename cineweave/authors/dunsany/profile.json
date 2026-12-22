@@ -124,6 +124,97 @@
     }
    ],
    "status": "draft"
+  },
+  {
+   "id": "habit.sentence_opens_with_And",
+   "kind": "narrative",
+   "text": "sentence opens with And, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "sentence_opens_with_And",
+    "value": 7.43,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 1.7 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.we_us_our_of_the_teller",
+   "kind": "narrative",
+   "text": "we us our of the teller, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "we_us_our_of_the_teller",
+    "value": 5.85,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 8.02 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.likeness_like_or_as_though",
+   "kind": "narrative",
+   "text": "likeness like or as though, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "likeness_like_or_as_though",
+    "value": 2.44,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 2.26 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.question_by_the_teller",
+   "kind": "narrative",
+   "text": "question by the teller, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "question_by_the_teller",
+    "value": 2.78,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 2.82 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.colour_words",
+   "kind": "narrative",
+   "text": "colour words, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "colour_words",
+    "value": 3.65,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 3.49 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.evening_and_twilight",
+   "kind": "narrative",
+   "text": "evening and twilight, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "evening_and_twilight",
+    "value": 3.95,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 1.19 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
+  },
+  {
+   "id": "habit.for_giving_a_reason",
+   "kind": "narrative",
+   "text": "for giving a reason, per 1000 words outside speech",
+   "layer": "unsure",
+   "measure": {
+    "name": "for_giving_a_reason",
+    "value": 3.57,
+    "per": "1000 words"
+   },
+   "contrast": "William Morris: 3.77 (data/rehearsal-morris/train_pairs.jsonl)",
+   "status": "draft"
   }
  ],
  "naming": {

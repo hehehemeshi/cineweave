@@ -3,7 +3,7 @@
   python3 memory.py craft worlds/<name>
 
 Reads authors/craft/choices.json (choices on which human and machine stories differ, with the study's
-figures) and shows, for those the memory can answer, what this world has. The rest are questions for a reader.
+figures; it is not any author's memory and no writer's brief carries it) and shows, for those the memory can answer, what this world has. The rest are questions for a reader.
 """
 import json
 from collections import Counter
@@ -16,11 +16,6 @@ CHOICES = authors.AUTHORS / "craft" / "choices.json"
 
 def choices():
     return json.loads(CHOICES.read_text(encoding="utf-8"))["choices"]
-
-
-def brief():
-    """The choices as lines for the Story Architect."""
-    return "\n".join(f"  - {c['do']} (human stories: {c['human']}; machine stories: {c['machine']})" for c in choices())
 
 
 def _changes(sc):
@@ -72,6 +67,6 @@ def report(world):
         else:
             ask.append(f"- {c['do']}")
     n = len(authors.linked(world))
-    out.append(f"- {'MỎNG' if not n else 'được '} | nối tới {n} khuôn của các nhà văn")
+    out.append(f"- {'MỎNG' if not n else 'được '} | nối tới {n} khuôn của tác giả")
     out += (["", "## Nên làm giàu"] + thin) if thin else []
     return "\n".join(out + ["", "## Máy không đo được, cần người đọc tự hỏi"] + ask)

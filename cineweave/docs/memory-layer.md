@@ -94,6 +94,12 @@ Thế giới `sample-medieval` đã chuyển sang các tên trên. Những chỗ
 `research/2026-12-12-cho-khuon-hong.md`) nay ghi bằng cấu trúc riêng: phép và kiếm không còn tầng, lễ thề là `oath`,
 Hollin đổi chủ bằng `hold`, ấn tín là `how: "confession"`, giá đã trả là `cost_paid`.
 
+### Memory của tác giả (`authors/<mã>/`)
+
+Memory của tác giả nào chỉ lấy từ sách của chính người đó. Truyện mới chỉ được xem thư viện của tác giả mà adapter đã học; thế giới nối tới hai tác giả bị cảnh báo `AUTHOR_MIX`. Dunsany có 34 khuôn dựng cảnh (nhóm: place, person, beast, time, making, telling) và 17 lối dựng thế giới, đều là bản nháp, câu trích khớp với `data/dunsany-books/cards_house_fit.jsonl`.
+
+Hai lớp logic: `needs` ghi khuôn cần memory có sẵn gì (thiếu thì cảnh báo `PATTERN_NEEDS` khi truyện đã xong); `chains` ghi khuôn nào dọn đường cho khuôn nào, theo thứ tự có thật trong một đoạn văn của ông (lời giải thích `why` là cách ta đọc, bản nháp).
+
 ### Gói `faery`: cổ tích hai xứ (lối Dunsany)
 
 Chọn bằng `"genre": "faery"`. Nguyên liệu để tự ghép truyện mới (không phải cốt truyện) nằm ở `authors/dunsany/elements.json`; rút thử: `python3 scripts/draw_elements.py dunsany --seed 3`. Gói giữ mọi luật của gói trung cổ và thêm:

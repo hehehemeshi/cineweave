@@ -185,7 +185,13 @@ def validate(world):
     for x in authors.broken(world):
         errs.append({"code": "PATTERN", "where": "world/rules.json",
                      "msg": f"scene_patterns: không có khuôn '{x.get('pattern')}' trong authors/{x.get('author')}/patterns.json"})
-    for code in sorted({p["author"] for p in authors.linked(world)}):
+    sources = sorted({p["author"] for p in authors.linked(world)})
+    if len(sources) > 1:
+        warn("AUTHOR_MIX", "world/rules.json", f"scene_patterns trộn khuôn của nhiều tác giả: {', '.join(sources)}")
+    if world["journey"].get("complete"):
+        for p, need in authors.unmet(world):
+            warn("PATTERN_NEEDS", "world/rules.json", f"khuôn '{p['id']}' cần {authors.NEEDS[need][1]} mà memory chưa có")
+    for code in sources:
         for name, kind, rid in all_names(world):
             if any(name_hit(b, name) for b in authors.own_names(code)):
                 warn("AUTHOR_NAME", rid, f"tên '{name}' trùng tên trong sách của tác giả '{code}' mà thế giới đang nối tới")
