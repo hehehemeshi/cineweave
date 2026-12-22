@@ -24,7 +24,7 @@
 |---|---|
 | Memory, bộ kiểm, 35 bước pipeline tới storyboard và video | Đã có, 248 test đạt |
 | Writer Morris (`v4`, `v5-unit`) | Đã train, adapter trên Drive của nhóm |
-| Dữ liệu Dunsany (đã lọc cho khớp khuôn world): 128 cặp train, 14 val, 10 thẻ held-out | Đã có ở `data/rehearsal-dunsany/`; thẻ chưa có người duyệt |
+| Dữ liệu Dunsany (đã lọc cho khớp khuôn world): 127 cặp train, 15 val, 10 thẻ held-out | Đã có ở `data/rehearsal-dunsany/`; thẻ chưa có người duyệt |
 | Đăng ký writer `dunsany`, notebook `colab/train_writer_dunsany_g4.ipynb` | Đã có; notebook chưa chạy thử trên Colab |
 | Adapter Dunsany | **Chưa có** (chưa train) |
 | Luồng trang của story book (`pages`) | **Chưa có**: memory mới có `shots`, `keyframes`, `cine` cho video |
