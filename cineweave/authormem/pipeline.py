@@ -202,7 +202,7 @@ def prep_script_read(world_dir, R, v):
     from . import scriptread
     d, nfix = _sr(R)
     doc = scriptread.doc(world_dir, d / f"doc_v{v}.md")
-    return _brief(R, "script_reader", "script_reader.md", DOC=_rel(doc), OUT=_rel(d / "read.json"), VERSION=v,
+    return _brief(R, "script_reader", "script_reader.md", AUTHOR=writer_of(cfg(R))["author"], DOC=_rel(doc), OUT=_rel(d / "read.json"), VERSION=v,
                   ROUND=nfix + 1, WORLD=world_dir)
 
 

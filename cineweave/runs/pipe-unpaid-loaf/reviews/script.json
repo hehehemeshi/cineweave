@@ -1,34 +1,9 @@
 {
   "task_id": "sa-script",
-  "decision": "revise",
-  "requests": [
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-2/b16",
-      "issue": "Maud puts the lid on the iron pot here, and no later beat takes it off. But in s3-3/b2 Sunnifa sees the red coal in the pot, in s3-3/b18 Maud sees ash on it and lays a twig on it, and the light of s3-3 counts the open coal as a source. The last image of the tale depends on this prop.",
-      "required_change": "Have Maud leave the lid off (for example, she leaves it lying by the oven), so that the red coal lights their way in b18 and stays open to view in s3-3. Then s3-3 needs no change for the lid."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s3-3/b2",
-      "issue": "One beat carries the place, two arrivals, who holds what, Sunnifa's inference and the tying of the second lonely knot. The offer 'a loaf for a fire' rests on that knot, and a small model is likely to drop or blur the end of so long a beat.",
-      "required_change": "Split it in two: first the meeting at the gap (Sunnifa waiting, Maud with the open pot, Corin with the loaf inside his coat); then Sunnifa sees the coal in Maud's hand, knows that Corin has given it, and ties the second knot beside the one that stands alone for the loaf. Renumber the later beats; add no new fact."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-2/b10",
-      "issue": "Maud 'looks straight at him for the first time that night' is false: she looked at him and spoke to him at the stall in s2-1/b3-b4, on the same night.",
-      "required_change": "Change it to 'for the first time since he came in'."
-    },
-    {
-      "target_role": "story_architect",
-      "artifact_id": "s2-1/b16",
-      "issue": "Maud lets down the shutter between herself and Corin in b16 and then says good night in b17, so the writer must guess whether she speaks through the shutter or has come round the stall.",
-      "required_change": "Move the shutter to the start of b18: she gives back the loaf and the collar (b16), says good night to his face (b17), then lets down the shutter, takes her lantern and goes (b18)."
-    }
-  ],
+  "decision": "approve",
+  "requests": [],
   "checks": {
     "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 0",
-    "notes": "Round 1. The script is strong and close to approval: 9 scenes of 18 beats, every event carried in order, every key event shown happening, people named in the beats, and the spoken lines plain, short and courteous as intended. The rules are told before they matter (candle and 'both must say it' in s1-1, trust, eating and the cup in s1-3, the same law told to Maud in s2-3), Maud does not use Corin's name before they exchange names in s2-2, the loaf can be followed from hand to hand, and the refusal in s3-1 leaves the choice in s3-3 open and earned. The four requests are small edits: one prop continuity break that reaches the last image, one overloaded beat at the hinge of the climax, one false phrase and one unclear order of actions. Minor remarks, no change required: (a) s1-3/b7 'lets the cord fall' may be read as dropping it on the snow; 'lets it hang' is safer. (b) Tibb's barrow in s1-1 is not mentioned when he goes home with both hands at his candle. (c) In s3-3/b9 a glance from the loaf to the coal would make 'They were never for each other' plainer."
+    "notes": "Round 2. All four round-1 requests are met. (1) s3-2 b16 leaves the lid by the oven, b18 has the open coal light the way, and s3-3 b2, b3, b7 and b19 agree with an open pot. (2) The meeting at the gap and the tying of the second lonely knot are now two beats (s3-3 b2 and b3), and the scene is renumbered b1 to b19. (3) s2-2 b10 reads 'since he came in'. (4) In s2-1 Maud says good night first and lets down the shutter in b18. The three optional remarks are also taken up: the cord hangs in s1-3 b7, Tibb leaves his barrow till morning in s1-1 b18, and Corin looks from the loaf to the coal in s3-3 b10, which makes 'They were never for each other' plain. I read all nine scenes again: every event is carried in order, every key event is shown happening, the loaf, coal, collar and candle can be followed by hand, time and light agree with memory, the law is told before it decides anything, and the ending is earned. Minor remarks for the writer and the picker, no change required: (a) s2-2 b5, s3-1 b6, s3-3 b4 and s3-3 b19 are the fullest beats; check that the prose keeps their last action (the wood and Maud's hands, the pot in Corin's right hand, Sunnifa's change of face, the twig and the walk up the lane). (b) In s2-1 Maud must not speak Corin's name. (c) In s3-3 the ash must not appear before b19."
   }
 }

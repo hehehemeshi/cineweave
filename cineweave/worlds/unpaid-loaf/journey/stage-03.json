@@ -114,7 +114,161 @@
           "changes": []
         }
       ],
-      "days_before": 359
+      "days_before": 359,
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "Another year has gone by. It is dusk on the third Longest Night, very clear, in the greatest frost that Marlhope remembers. The road is shut by snow. On the market green no stall is set and no lantern is lit.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "From the last field Maud looks up the lane to the one small window of her bakehouse, and it is dark. The great clay oven behind it has a crack in its side as wide as a finger. It lost its heat as fast as Maud could feed it, and all the dry wood of the village has been burnt in trying. There is flour in Marlhope, and no bread.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Maud stands alone in the last field, with a shawl over her white kerchief and her cracked hands under her arms, and waits before the Wall. The Wall is all snow from end to end, and there is no gap in it yet.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "While Maud waits, the rooks go over the field to their wood. Then a hare comes out of the thorn hedge, and crosses the snow, and is gone. Then the first star comes out above the Wall.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "The gap opens in the Wall, with a sound like a long breath let go. The people in grey look out of it, past Maud, up the lane to the green; they see no lanterns there, and they turn back by twos into the dim even light.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud waits until there is no one left in the gap, and gives up hope, and turns to go home. Then she hears one step behind her on the frozen snow. Corin comes out of the gap, last of all and alone, in his grey coat. Under his left arm is the round brown loaf. From his right hand hangs a small iron pot with a lid, and there is red light all round the edge of the lid.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "dialogue",
+          "text": "Corin! Sunnifa told me everything. I will take a button for the loaf. Give me a button, and say that it is even, and you are safe.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "I have not come to pay for it, Maud.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "Then why have you come?",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b10",
+          "kind": "dialogue",
+          "text": "You gave it for nothing. I have understood that at last. I will not make a bargain of it now.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Maud looks at the loaf under Corin's arm, and sees that the crust is whole, and that he has not eaten it.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "dialogue",
+          "text": "And at dawn? Will you go home?",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "I do not know yet.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "Corin sets the iron pot down on the snow between himself and Maud, and lifts the lid. In the pot lies one red coal, and it lights Maud's face and the snow about their feet.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "dialogue",
+          "text": "It is from my own hearth. No one has paid for it, and so it is not spent. I had thought of your hands.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "Maud kneels in the snow and holds her two cracked hands over the coal in the pot, and they grow warm. For a while neither Maud nor Corin says anything at all.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "text": "My oven is cracked, Corin, and the wood is burnt. There is no bread in Marlhope tonight.",
+          "events": [
+            "e6"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Corin looks up the lane at the small window of the bakehouse, which is dark. He puts the lid on the iron pot, and takes it up in his right hand, with the loaf under his left arm; and Corin and Maud go up the lane together.",
+          "events": [
+            "e6"
+          ]
+        }
+      ]
     },
     {
       "id": "s3-2",
@@ -260,6 +414,158 @@
           "label": "hungry folk of Marlhope",
           "count": 40,
           "fate": "eat, and go home to sleep"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "The same Longest Night, full dark now, with stars over the snow. In Maud's bakehouse the great clay oven is cold, the wood-shelf is empty, and the last stump of Tibb's candle burns on the long table.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Old Tibb sits by his candle in his sheepskin coat, hungry, because this is where bread used to be. Maud comes in from the snow, and Corin after her, with the iron pot in his right hand and the loaf under his left arm; and Tibb sees the loaf.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "dialogue",
+          "text": "A goose for that loaf, young master! Two geese!",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_tibb"
+        },
+        {
+          "beat": "b4",
+          "kind": "dialogue",
+          "text": "I am sorry, sir. It is not for sale.",
+          "events": [
+            "e1"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Corin lays the loaf by itself on the empty wood-shelf, high against the wall. Then he carries the iron pot to the cold oven, and takes off the lid, and tips the one red coal out of the pot onto the oven floor.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "The heat comes out of the oven's mouth like summer. It comes faster than the crack in the clay can let it go; and Maud, stooping to look in, sees that the coal is no smaller than before.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Maud takes hold of Corin's sleeve, and draws him aside from Tibb, close to the oven, and speaks low.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "You must name a price for the fire. You know what comes of it if you do not. Say a crust. Say anything.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b9",
+          "kind": "dialogue",
+          "text": "It is not for anything.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Corin shakes his head, and smiles at Maud in the red light. Maud looks at Corin and cannot speak. Then Maud takes her apron from its nail and ties it on, for there is a village to feed.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "action",
+          "text": "Maud and Corin work side by side. Corin stands at the trough with flour to his elbows and kneads the dough; Maud slides the white loaves into the oven on the long peel, and draws them out brown.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "Outside, the small window of the bakehouse shines red over the snow, the one bright thing in the dark village. People see the red window from their beds, and put on their boots, and come up the lane by twos and threes.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "action",
+          "text": "All Marlhope stands in the warm bakehouse and eats hot bread, too hungry to talk. Tibb, with a crust in each hand, pushes through his neighbours to Maud.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b14",
+          "kind": "dialogue",
+          "text": "What do I owe you, my girl?",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_tibb"
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Nobody troubles to answer Tibb. He looks about him at all the people eating; and then he takes his last cheese out of his sheepskin coat, and sets it on the long table with a knife in it, and does not count the slices.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "action",
+          "text": "The last of the neighbours goes home to sleep, and Tibb with them, and the night is nearly over. Maud rakes the red coal out of the oven into the iron pot, and takes up the pot in her own hand. She leaves the lid lying by the oven.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b17",
+          "kind": "dialogue",
+          "text": "Come with me to the Wall, Corin. The gap is open still.",
+          "events": [
+            "e6"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "Corin takes his loaf down from the wood-shelf, where no one has touched it, and puts it inside his grey coat. Maud opens the door, and they go out into the dark snow, Maud in front with the open iron pot, and the red coal lighting their way, and Corin after her.",
+          "events": [
+            "e6"
+          ]
         }
       ]
     },
@@ -458,6 +764,166 @@
         {
           "who": "c_sunnifa",
           "item": "i_cord"
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "transition",
+          "text": "The last of the night before Yule morning. The stars grow pale over the last field. At its end stands the Wall, blue and high, and in the Wall the gap is still open, with a dim even light in it.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Sunnifa stands by the gap in her long grey cloak, with the cord in her hands, looking for her brother. Maud comes down the field to her with the open iron pot in her hand, and Corin walks beside Maud, with the loaf inside his coat.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "Sunnifa sees the red coal in the pot in Maud's hand, and knows that Corin has given it away. On the grey cord there is one knot that stands alone, for the loaf. Beside it Sunnifa ties a second knot for the fire, and that knot stands alone too.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "Maud turns to Corin and holds out the iron pot to him with both hands, for him to take his fire home again. Corin puts his hands behind his back, as Maud did once at her stall, and he will not take the pot. Sunnifa looks at the coal, and at the front of Corin's coat, and then down at the two lonely knots; and her face changes.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "dialogue",
+          "text": "Brother, there is a way. A loaf for a fire. Say, both of you, that the one was for the other, and I will tie these two knots together. You will be even, and you may come home.",
+          "events": [
+            "e2"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b6",
+          "kind": "dialogue",
+          "text": "If it is not counted, you will not see your own land again.",
+          "events": [
+            "e2"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "Maud sets the iron pot down on the snow between herself and Corin. She does not look at Corin; she looks at the snow.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "dialogue",
+          "text": "Let it be counted, Corin.",
+          "events": [
+            "e3"
+          ],
+          "speaker": "c_maud"
+        },
+        {
+          "beat": "b9",
+          "kind": "action",
+          "text": "Through the gap comes the song of the brown bird in the thorn by Corin's own door. It sings two notes, and waits, and two notes answer it from over the water. Corin lifts his head and listens until it is done.",
+          "events": [
+            "e3"
+          ]
+        },
+        {
+          "beat": "b10",
+          "kind": "action",
+          "text": "Corin draws the loaf out of his coat. He holds it in both hands and looks at it a long time, at the round brown crust and the mark of Maud's thumb. Then he looks from the loaf to the red coal in the pot on the snow. Maud and Sunnifa stand still, and neither of them helps him.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b11",
+          "kind": "dialogue",
+          "text": "They were never for each other.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b12",
+          "kind": "action",
+          "text": "Corin breaks the loaf in two, and the steam goes up from it. He puts one half into Maud's hands, and he eats of the other half, standing there before the gap; and Maud eats too.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b13",
+          "kind": "dialogue",
+          "text": "Thank you.",
+          "events": [
+            "e4"
+          ],
+          "speaker": "c_corin"
+        },
+        {
+          "beat": "b14",
+          "kind": "action",
+          "text": "The steam stops. The bread that is left grows cold in Corin's hands and in Maud's hands, like any other bread on a frosty morning.",
+          "events": [
+            "e4"
+          ]
+        },
+        {
+          "beat": "b15",
+          "kind": "action",
+          "text": "Sunnifa does not tie the two knots together. She lets the cord hang from her belt, and comes to Corin, and lays her hand against his cheek.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b16",
+          "kind": "dialogue",
+          "text": "I shall look for you at the market, on the next Longest Night.",
+          "events": [
+            "e5"
+          ],
+          "speaker": "c_sunnifa"
+        },
+        {
+          "beat": "b17",
+          "kind": "action",
+          "text": "Sunnifa goes in through the gap alone, and does not look back until she is through. Then the gap closes, with a sound like a long breath let go; and Corin stands on this side of it, beside Maud, before the Wall of snow.",
+          "events": [
+            "e5"
+          ]
+        },
+        {
+          "beat": "b18",
+          "kind": "action",
+          "text": "The first light touches the top of the Wall. Corin whistles two notes to the snow, and waits, and nothing answers. Then Maud, beside him, whistles the answer, and whistles three notes; and Corin laughs.",
+          "events": [
+            "e6"
+          ]
+        },
+        {
+          "beat": "b19",
+          "kind": "action",
+          "text": "Maud looks down at the iron pot. There is grey ash on the red coal, the first that it ever had. Maud breaks a dry twig from the thorn hedge and lays it on the coal, and the twig catches, as it would in any other fire. Then Maud takes up the iron pot, and Maud and Corin go up the lane together, for there is a crack to be stopped with clay, and wood to be cut, and two pairs of hands to do it now.",
+          "events": [
+            "e6"
+          ]
         }
       ]
     }
