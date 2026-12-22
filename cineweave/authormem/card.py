@@ -388,7 +388,7 @@ def _oath_lines(ix, st, present, pack):
 
 SOCIETY_VI = {"titles": "Tước vị và xưng hô", "etiquette": "Lễ nghi", "money": "Tiền",
               "law": "Luật", "belief": "Tín ngưỡng", "food": "Món ăn", "work": "Nghề và nếp làm",
-              "sayings": "Câu cửa miệng", "naravel_ways": "Nếp sống ở Naravel"}
+              "sayings": "Câu cửa miệng"}
 
 
 def _look_line(x):

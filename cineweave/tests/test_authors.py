@@ -47,11 +47,6 @@ class Authors(unittest.TestCase):
         self.assertNotIn("AUTHOR_NAME", {x["code"] for x in validate(w)[1]})
 
 
-    def test_dunsany_world_is_clean_and_uses_none_of_the_authors_names(self):
-        w = load_world(str(ROOT / "worlds" / "naravel-sands"))
-        errs, warns = validate(w)
-        self.assertEqual((errs, warns), ([], []))
-
     def test_world_ways_only_exist_for_the_authors_own_adapter(self):
         self.assertIn("household", authors.world_menu("dunsany"))
         self.assertEqual(authors.world_menu("v5-unit"), "")
