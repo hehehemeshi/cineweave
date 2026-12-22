@@ -84,7 +84,7 @@ Then she leaned over the board and peered at Corin's thin face in the light of t
 
 "I have nothing left," said Corin, "to match a loaf with."
 
-Maud took up the last loaf. It was round as a star, and brown like the earth when rain has fallen on it and the sun is shining again. It was still warm, and had the mark of Maud's own thumb in the crust. Maud reached over the stall to Corin and put the loaf into his hands. Then she folded his fingers around the loaf as one does the wings of some cold bird. As she did so he looked at the loaf and said:
+Maud took up the last loaf. It was round, and brown like the earth when rain has fallen on it and the sun is shining again. It was still warm, and had the mark of Maud's own thumb in the crust. Maud reached over the stall to Corin and put the loaf into his hands. Then she folded his fingers around the loaf as one does the wings of some cold bird. As she did so he looked at the loaf and said:
 
 "What does it cost?"
 
@@ -108,7 +108,7 @@ Beside the gap stood his elder sister Sunnifa, looking into the dim light.
 
 She was tall in her long cloak, and her black plait hung over one shoulder.
 
-She held the knotted cord in both her hands and was counting the folk from home.
+She held the knotted cord in both her hands and was counting her folk as they went home.
 
 When she saw Corin holding up his loaf she left off counting. And she said:
 
@@ -138,9 +138,9 @@ And then she said: "There was a man of ours in our grandmother's time, he gave a
 
 "No," said Sunnifa. "At dawn he walked to the gap, and to him it was only snow. And from that dawn the cup was a cup like any other, for all his giving of it; yet in time it chipped."
 
-Now they heard through the gap a small brown bird that lived in the thorn by their own door, and that had sung once on a tree near the Wall. He sang now his song of two notes. After those two notes he waited awhile, but still no note came back from the Wall. Yet a little while later, far over the water, two notes came back and answered him.
+Now they heard through the gap a small brown bird that lived in the thorn by their own door. He sang now his song of two notes. After those two notes he waited awhile, but still no note came back. Yet a little while later, far over the water, two notes came back and answered him.
 
-And when Corin had heard the two notes from across the water he lifted his head up and smiled. For he knew those two notes, as he had known them every morning all his life, as he had known each season with the turning of the years, as he knew the very snows that came down from the Wall.
+And when Corin had heard the two notes from across the water he lifted his head up and smiled. For he knew those two notes, as he had known them every morning all his life, as he had known each season with the turning of the years.
 
 Sunnifa looked first into her brother's face and then to the loaf, and laid hold of his left sleeve. "Come home, brother," she said; "it is nearly day."
 
@@ -154,7 +154,7 @@ And Maud stood with her back to the wooden shutter of her stall, with one of the
 
 "So it is you. I thought," said Maud, "that you had forgotten the way."
 
-He bowed to Maud. And then he drew from his pocket a loaf; and it was round and brown. Then, as though it had been made of glass, he set it down upon the board of her stall with both hands carefully between them.
+He bowed to Maud. And then he drew from inside his coat a loaf; and it was round and brown. Then, as though it had been made of glass, he set it down upon the board of her stall with both hands carefully between them.
 
 Maud took it up, and it was warm; and turning it over towards the lantern, she saw a little mark in the crust where once some one's thumb had rested. And she put her thumb into the mark, and it fitted in. This was the loaf she had given him a year ago. None had broken it since.
 
@@ -162,11 +162,11 @@ Then Corin took from the pocket of his coat a collar of silver, and as he laid t
 
 And he told how a smith of the Evenland had made it. And he asked Maud if she thought it was even.
 
-Now old Tibb, whose cheeks were rosy with his sheepskin, leaned over the end of the stall and peered at the silver collar. He held his lantern close to it, and in it was still burning the candle of last year's longest night. The thin leaves stirred when the snow touched them.
+Now old Tibb, whose cheeks were rosy with his sheepskin, leaned over the end of the stall and peered at the silver collar. He held his lantern close to it, and in it was burning the short stump of the candle of last year's Longest Night. The thin leaves stirred when the snow touched them.
 
 "Ask him for two," said Old Tibb. "They always have another at home." And Maud stood there with the loaf still in her hands, and her eyes were not on Tibb nor yet upon the silver collar.
 
-She knew well now why the loaf was still warm; for she remembered the candle in Tibb's lantern. But she knew not why no one had eaten it. She supposed that the law of the Evenland was for things that were sold; but she had given him the loaf, and a gift was paid for already. So she believed that this young man was too proud to eat what he had not bought.
+She knew well now why the loaf was still warm; for she remembered the candle in Sunnifa's hand, that did not burn down till it was paid for. But she knew not why no one had eaten it. She supposed that the law of the Evenland was for things that were sold; but she had given him the loaf, and a gift was paid for already. So she believed that this young man was too proud to eat what he had not bought.
 
 "You did not eat it," she said. "You have kept it a whole year, and you have not so much as broken the crust."
 
@@ -242,7 +242,7 @@ There was nobody near the gap but Sunnifa, wearing her long grey cloak, and the 
 
 "Where is Corin?" said Maud. "I have something to say to him."
 
-"He has gone in," said Sunnifa, "baker; he went in first. I am the last."
+"He has gone in," said Sunnifa, "baker. I am the last."
 
 And she stood looking at the gap.
 
@@ -286,7 +286,7 @@ The road was full of snow, the fields were full of snow, all the hedges were ful
 
 And now she stood waiting while the rooks went over the field and across the wall of the wood; and then a hare came out of the thorn hedge, and across the snow, and was gone; and then came out of the sky the first star, and shone just over the Wall.
 
-Then the Wall breathed out again with the long breath of men letting a breath go, and opened up a gap between two banks of snow. And the people in grey looked out of it, and looked over the snow, past Maud, up the lane towards the green; but they saw no lanterns there. So they turned again by twos, and all that peered out of the gap walked back into the dim even light of the evening.
+Then the Wall breathed out again with a long breath, and opened up a gap between two banks of snow. And the people in grey looked out of it, and looked over the snow, past Maud, up the lane towards the green; but they saw no lanterns there. So they turned again by twos, and all that peered out of the gap walked back into the dim even light of the evening.
 
 And as she waited still, and the darkness grew and no one came, Maud gave up hope and turned away.
 
@@ -316,9 +316,9 @@ For some time neither spoke.
 
 Then Corin looked up the lane and saw the small window of the bakehouse and saw it black. Then he put on the lid of his iron pot. He took it up in his right hand and carried it before him, and under his left arm he put his loaf. And so he and Maud went up the lane together.
 
-It was the Longest Night, and it was dark as the dark of deep snow, and only the stars were shining.
+It was the Longest Night, and only the stars were shining.
 
-In Maud's bakehouse there was not even a glow in the oven. All the wood that had been laid upon the shelf to warm the house was gone, and the oven was empty and cold, and there was neither fire nor light in the bakehouse. The small window looked out on the lane, all white with snow, and there was no light to shine through its single pane. The long table stood there alone in the darkness, and old Tibb sat in the dark, all huddled up in his sheepskin coat, which his mother had made him twenty years ago, and he was hungry. For there had always been bread here, and now there was none.
+In Maud's bakehouse there was not even a glow in the oven. All the wood that had been laid upon the shelf to warm the house was gone, and the oven was empty and cold, and there was neither fire nor light in the bakehouse. The small window looked out on the lane, all white with snow, and there was no light to shine through its single pane. The long table stood there alone in the darkness, and old Tibb sat in the dark, all huddled up in his sheepskin coat, and he was hungry. For there had always been bread here, and now there was none.
 
 And then Maud came home from the snow, and behind her came Corin, and he had an iron pot in his right hand and a loaf of bread under his left arm. And as soon as Tibb heard them come in he struck a light, and lit the last stump of his candle, and held it up on the table so that he might see who came into the darkened bakehouse. And when he saw the loaf he said: "Young master, a goose for that loaf!" and then he added more softly: "Two geese."
 
@@ -346,7 +346,7 @@ She went and took her apron from its nail, and tied it round her, for there were
 
 Side by side they worked; Corin standing at the trough and kneading the dough, his hands up to the elbows in flour, his face in the light of the great oven, while Maud slid the great white loaves of dough upon the peel and pushed them into the oven, or drew them back again brown as the backs of the leaves of beeches in November. All outside was black and bitter cold, but there shone over the snow from the one window of the bakehouse that little glow of red; and in all the village this red was the only thing that glowed. And those who lay abed saw it, and said: "The baker of Marlhope has risen." And they put on their boots and went to the bakehouse by twos and threes, coming up the lane towards the light.
 
-And they found it all so warm and so full of such good smell that they forgot to speak, and stood with their hands on the table or leaned against the wall, and ate bread that was hot from the oven, and were too hungry even to speak.
+And they found it all so warm and so full of such good smell that they forgot to speak, and stood with their hands on the table or leaned against the wall, and ate bread that was hot from the oven.
 
 Tibb had two crusts of bread in his hands. He pushed slowly through his neighbours towards Maud, and said:
 
@@ -384,7 +384,7 @@ Maud set the iron pot upon the snow, and it stood between them like a small hous
 
 "Let it be counted, Corin," said Maud.
 
-And as soon as she had said this the song of the brown bird came through the gap in the Wall. It was the same brown bird that came all through the summer to Corin's window, and had perched now in one of the thorns outside the door of his house. He sang two notes and ceased: and then he waited awhile; and over the water he was answered with two more notes, so that they might know each other again; and then he sang no more. And Corin lifted up his head and listened, till the song was done, and the lonely twitters were hushed away by the calmness of the morning.
+And as soon as she had said this the song of the brown bird came through the gap in the Wall. It was the same brown bird that lived in the thorn by the door of his house. He sang two notes and ceased: and then he waited awhile; and over the water he was answered with two more notes, so that they might know each other again; and then he sang no more. And Corin lifted up his head and listened, till the song was done.
 
 And Corin drew out the loaf from his grey coat and held it awhile in both his hands looking at it. And the crust was round and brown, and there was a mark upon it where Maud's thumb had been. And he looked at the crust a while, and then he looked at the red coal in the pot.
 

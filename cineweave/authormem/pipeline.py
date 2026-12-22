@@ -1105,6 +1105,7 @@ def package(world_dir, R, v):
 
     # 00 finished products
     copy(R / "tale.md", "00-thanh-pham/truyen.md")
+    copy(R / "tale.vi.md", "00-thanh-pham/truyen-vi.md")
     copy(up / "video" / name / "video-script.md", "00-thanh-pham/video-script.md")
     copy(up / "video" / name / "video-script.json", "00-thanh-pham/video-script.json")
     copy(up / "video" / name / "cinecheck.md", "00-thanh-pham/cinecheck.md")
@@ -1148,7 +1149,7 @@ def package(world_dir, R, v):
     vj = _j(R / "video" / "video.json") or {}
     lines = [f"# {title}", "", f"Gói kết quả của pipeline CineWeave cho thế giới `{name}` (memory v{v}). Mỗi thư mục là sản phẩm của một vai.", "",
              "| Thư mục | Vai | Có gì |", "|---|---|---|",
-             "| 00-thanh-pham | (sản phẩm cuối) | truyen.md; video-script.md (đọc) và .json (đưa vào công cụ dựng video) |",
+             "| 00-thanh-pham | (sản phẩm cuối) | truyen.md (tiếng Anh); truyen-vi.md nếu có (bản dịch tiếng Việt); video-script.md (đọc) và .json (đưa vào công cụ dựng video) |",
              "| 01-story-architect | Story Architect (Claude) | thế giới, dàn ý, kịch bản theo nhịp |",
              "| 02-creative-director | Creative Director (Claude) | nhận xét duyệt dàn ý / kịch bản / hình |",
              f"| 03-writer-qwen | Writer (Qwen 14B + LoRA {writer_of(cfg(R))['author'].split()[-1]}) | văn gốc Qwen từng cảnh, trước khi nối |",
