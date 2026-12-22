@@ -1,0 +1,58 @@
+{
+  "id": "c_sunnifa",
+  "name": "Sunnifa",
+  "age_at_start": 37,
+  "gender": "female",
+  "pronoun": "she",
+  "faction": "f_even",
+  "house": "none",
+  "role": "Corin's elder sister, keeper of the cord",
+  "want": "to bring all her people home by dawn, her brother first",
+  "wound": "she has never given anyone anything, and has never thought it strange",
+  "voice": {
+    "register": "stern, brief and exact; tender only in what she does",
+    "catchphrase": "It is even",
+    "address": {
+      "c_corin": "brother",
+      "c_maud": "baker",
+      "c_tibb": "sir"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_evenland",
+    "skills": {
+      "k_tally": 1
+    },
+    "knows": {
+      "s_gift": "knows",
+      "s_trust": "knows",
+      "s_silence": "knows"
+    },
+    "relations": {
+      "c_corin": {
+        "type": "sister",
+        "feeling": "stern love"
+      },
+      "c_tibb": {
+        "type": "an old customer",
+        "feeling": "courteous regard"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and upright",
+    "face": "black hair in one long plait",
+    "marks": "",
+    "dress": "a long grey cloak",
+    "habit": "runs the cord through her fingers"
+  },
+  "arc": {
+    "start": "whoever is not even is lost",
+    "end": "there is a thing that nobody can count, and for once she did it"
+  },
+  "standing": {
+    "reputation": "the one who counts them home",
+    "truth": "she would give the whole cord to keep her brother"
+  }
+}

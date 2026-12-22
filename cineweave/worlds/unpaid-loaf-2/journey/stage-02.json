@@ -331,7 +331,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "At midnight Corin comes to the bakehouse door, with the silver put away in his pack. The painted sign is burning in the oven, and Maud has the Yule bread for all Marlhope to bake in the one oven the village has; there is no bread there without it. He lays the loaf on the table and carries wood. A tray slips from her cold, cracked hands, and he catches it. 'Thank you,' she says, and asks his name; it is Corin, and hers is Maud. 'What does that pay?' 'Nothing. It is what one says when one is not paying.'",
+          "text": "At midnight Corin comes to the bakehouse door, with the silver put away in his pack. The painted sign is burning in the oven, and Maud has the Yule bread for all Marlhope to bake in the one oven the village has; none is baked yet, for she spent the day painting a sign, and there is no bread there without it. He lays the loaf on the table and carries wood. A tray slips from her cold, cracked hands, and he catches it. 'Thank you,' she says, and asks his name; it is Corin, and hers is Maud. 'What does that pay?' 'Nothing. It is what one says when one is not paying.'",
           "changes": [
             {
               "type": "plant",
@@ -461,7 +461,7 @@
         {
           "beat": "b3",
           "kind": "dialogue",
-          "text": "This is the only oven in Marlhope. If it stops, there is no bread for anybody, and tomorrow is Yule. Carry wood, or shut the door.",
+          "text": "This is the only oven in Marlhope, and the Yule bread for all of them is still to bake. I spent the day painting a sign. Carry wood, or shut the door.",
           "events": [
             "e1"
           ],
@@ -666,7 +666,7 @@
         },
         {
           "id": "e3",
-          "text": "Then what becomes of a man, says Maud, who is given a loaf, and does not eat it? Tibb turns round. 'I thought you had sold it to him. Did he send you to me?' 'No. He only said over what I had said.' 'Then it will count, if you name a price. Twice he may take it home, and this is the second. Run, my girl.'",
+          "text": "Then what becomes of a man, says Maud, who is given a loaf, and does not eat it? Tibb turns round. 'Given? I read your sign, and I thought you had sold it. Did he send you to me?' 'No. He only said over what I had said.' 'Then it will count, if you name a price. Twice he may take it home, and this is the second. Run, my girl.'",
           "key": true,
           "changes": [
             {
@@ -822,7 +822,7 @@
         {
           "beat": "b10",
           "kind": "action",
-          "text": "Tibb turns right round to look at Maud. 'I thought you had sold it to him,' he says. 'Did he send you to me?' 'No,' says Maud. 'He only said over what I had said.'",
+          "text": "Tibb turns right round to look at Maud. 'Given?' he says. 'I read your sign, and I thought you had sold it. Did he send you to me?' 'No,' says Maud. 'He only said over what I had said.'",
           "events": [
             "e3"
           ]
