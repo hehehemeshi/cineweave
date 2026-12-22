@@ -49,6 +49,8 @@ def main(argv=None):
     p.add_argument("--chapters", type=int); p.add_argument("--scope", choices=["prose", "storyboard", "video"]); p.add_argument("--budget", type=int); p.add_argument("--compare-with", help="an earlier tale (.md) for the blind A/B eval stage")
     p = sub.add_parser("schema", help="kiểm mọi file của thế giới theo schema/memory.schema.json")
     p.add_argument("world")
+    p = sub.add_parser("craft", help="soi thế giới nghèo ở đâu so với lựa chọn của người viết (lời khuyên, không chặn gì)")
+    p.add_argument("world")
     p = sub.add_parser("parts", help="liệt kê các phần của memory và tình trạng từng phần")
     p.add_argument("world")
     p = sub.add_parser("state", help="in các bảng trạng thái")
@@ -199,6 +201,10 @@ def main(argv=None):
         _print_problems(errs, warns)
         print(f"{len(errs)} lỗi, {len(warns)} cảnh báo")
         return 1 if errs else 0
+    if a.cmd == "craft":
+        from . import craft
+        print(craft.report(load_world(a.world)))
+        return 0
     if a.cmd == "parts":
         print(render_parts(world))
         return 0

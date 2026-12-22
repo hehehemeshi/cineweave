@@ -1,0 +1,94 @@
+{
+ "author": "dickens",
+ "name": "Charles Dickens",
+ "source": "Project Gutenberg texts, 2026-12-22; every quote checked word for word",
+ "note": "Ways of showing things, read out of the author's own text. Techniques only: never his or her places, people or plots.",
+ "patterns": [
+  {
+   "id": "weather_comes_indoors",
+   "name": "The weather gets into the house",
+   "text": "Let fog, frost or wind come through the keyhole and act on the room and the people in it.",
+   "use_when": "winter interiors; a mean or lonely house",
+   "limit": "The weather is the scene's own; it does not mirror a feeling every time.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "The fog came pouring in at every chink and keyhole"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "goods_with_manners",
+   "name": "Goods with manners",
+   "text": "Describe food or wares as if they had a character and were up to something.",
+   "use_when": "markets, kitchens, feast days",
+   "limit": "Once in a tale, in a warm scene; two or three things at most.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "There were ruddy, brown-faced, broad-girthed Spanish Onions, shining in the fatness of their growth like Spanish Friars"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "habit_is_the_man",
+   "name": "One habit is the whole man",
+   "text": "Introduce a person by one small economy or habit and their satisfaction in it, not by a list of features.",
+   "use_when": "first appearance",
+   "limit": "The habit is in the character's look.habit or voice.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "Darkness is cheap, and Scrooge liked it."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "words_come_home",
+   "name": "A person's own words come home",
+   "text": "Let a careless saying be said back to the speaker later, exactly, when it has a face to it.",
+   "use_when": "a hard-hearted person; before a change of heart",
+   "limit": "Plant the saying in an earlier scene; the later speaker adds little.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "they had better do it, and decrease the surplus population."
+    },
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "If he be like to die, he had better do it, and decrease the surplus population."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "one_left_behind",
+   "name": "The one left out of the holiday",
+   "text": "In a glad season show the single person whom it has passed by, busy with something small.",
+   "use_when": "feasts; memories; the turn toward kindness",
+   "limit": "No pleading by the narrator; one or two details only.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "A solitary child, neglected by his friends, is left there still."
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

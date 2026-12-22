@@ -113,6 +113,7 @@ Chưa có: thời gian hai xứ trôi lệch (chỉ ghi chữ), biên giới t�
 ## Lệnh
 
 ```
+python3 memory.py craft worlds/sample-wuxia      # soi thế giới nghèo ở đâu (lời khuyên)
 python3 memory.py parts worlds/sample-wuxia      # các phần và tình trạng từng phần
 python3 memory.py check worlds/sample-medieval
 python3 memory.py check worlds/sample-wuxia

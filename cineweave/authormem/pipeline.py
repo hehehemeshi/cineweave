@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import authors, tracing
+from . import authors, craft, tracing
 from .canon import _version
 from .checks import validate
 from .loader import load_world, scenes
@@ -140,7 +140,7 @@ def prep_world(world_dir, R, v):
         voice += (f"\n\nSet meta.genre to \"{own['genre']}\". Its fields and change types are described at the top of "
                   f"authormem/packs/{own['genre']}.py; the example world shows the file layout only.")
     return _brief(R, "sa_world", "sa_world_from_wish.md", WORLD=world_dir, RUN=_rel(R),
-                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu())
+                  WISH=(R / "wish.md").read_text(encoding="utf-8").strip(), STAGES=c["chapters"], EXAMPLE=EXAMPLE_WORLD, VOICE=voice, PATTERNS=authors.menu(), RICHNESS=craft.brief())
 
 
 def prep_outline_review(world_dir, R, v):

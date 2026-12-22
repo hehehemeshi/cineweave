@@ -79,7 +79,8 @@ def line(p):
 def menu():
     """Every pattern of every author, as lines for the Story Architect's brief."""
     out = []
-    for d in sorted(AUTHORS.glob("*/patterns.json")):
+    for d in sorted(AUTHORS.glob("*/patterns.json"), key=lambda f: (f.parent.name != "craft", f.parent.name)):
+        out.append(f"  {json.loads(d.read_text(encoding='utf-8'))['name']}:")
         for p in library(d.parent.name).values():
             out.append(f"  - {d.parent.name} / {p['id']}: {p['text']} Use for: {p['use_when']}. Limit: {p['limit']}")
     return "\n".join(out) or "  (none)"

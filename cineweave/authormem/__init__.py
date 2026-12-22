@@ -9,6 +9,7 @@ One module per responsibility:
   draft   cheap checks on a written scene
   report  state tables for a human reader
   cli     command line
+  craft   where a world is thin as a story, against the choices in authors/craft/
   genre   pick the world's genre pack (packs/wuxia.py, packs/medieval.py, packs/faery.py) from meta.genre
 """
 from .base import *      # noqa: F401,F403

@@ -1,0 +1,267 @@
+{
+ "author": "craft",
+ "name": "General craft",
+ "source": "Project Gutenberg texts, 2026-12-22; every quote checked word for word",
+ "note": "Techniques shared by several of the authors read here. 'why' gives the research behind each, or says that there is none.",
+ "patterns": [
+  {
+   "id": "feeling_named_plainly",
+   "name": "Name the feeling, plainly",
+   "text": "At one point in the scene say outright what the person felt, in a common word, and go on. Do not turn it into hearts, breath and hands.",
+   "use_when": "strong feeling; after an action",
+   "limit": "Once or twice in a scene.",
+   "why": "StoryScope (Russell et al., 2026, arXiv 2604.03136): human stories name feelings outright more often (29% against 8%); machine stories show them through the body (81% against 38%).",
+   "evidence": [
+    {
+     "author": "Hans Christian Andersen",
+     "work": "Andersen's Fairy Tales",
+     "where": "Gutenberg 1597",
+     "quote": "Little Gerda was very frightened, and began to cry"
+    },
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "Then Ralph sat down again somewhat abashed and looked on"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "lesson_left_out",
+   "name": "The lesson is not spoken",
+   "text": "End on what is done or seen. If anyone states a moral, let it be the wrong person or the wrong moral.",
+   "use_when": "last beats of a scene or tale",
+   "limit": "The meaning must already be clear from the events.",
+   "why": "StoryScope (Russell et al., 2026, arXiv 2604.03136): narrators explain the theme in 77% of machine stories, 52% of human ones.",
+   "evidence": [
+    {
+     "author": "Oscar Wilde",
+     "work": "The Happy Prince, and Other Tales",
+     "where": "Gutenberg 902",
+     "quote": "“I am afraid you don’t quite see the moral of the story,” remarked the Linnet."
+    },
+    {
+     "author": "Hans Christian Andersen",
+     "work": "Hans Andersen's Fairy Tales, First Series",
+     "where": "Gutenberg 32571",
+     "quote": "the tree's life was past and the story also past"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "ordinary_made_strange",
+   "name": "The ordinary seen as if for the first time",
+   "text": "Describe one common thing by an exact and unexpected likeness from the character's own work or yard.",
+   "use_when": "arrivals; before a wonder; quiet scenes",
+   "limit": "One in a scene; the likeness fits the world and the viewpoint.",
+   "why": "Miall and Kuiken (1994): passages with such foregrounding were read more slowly and rated more striking and more moving, in four studies; the idea is Shklovsky's.",
+   "evidence": [
+    {
+     "author": "Hans Christian Andersen",
+     "work": "Andersen's Fairy Tales",
+     "where": "Gutenberg 1597",
+     "quote": "“It is the white bees that are swarming,” said Kay's old grandmother."
+    },
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "had a dismal light about it, like a bad lobster in a dark cellar."
+    },
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "darkness caught them by the heels"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "particulars_not_kinds",
+   "name": "Particulars, not kinds",
+   "text": "Name three exact things instead of one general word: not flowers but which flowers.",
+   "use_when": "setting a place in few words",
+   "limit": "Things the world's memory allows; a short list, then move on.",
+   "why": "House judgement from the authors read here; not tested.",
+   "evidence": [
+    {
+     "author": "George MacDonald",
+     "work": "Phantastes",
+     "where": "Gutenberg 325",
+     "quote": "over carpets of primroses, anemones, and little white starry things"
+    },
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "signed by the clergyman, the clerk, the undertaker, and the chief mourner."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "end_known_first",
+   "name": "The outcome told first",
+   "text": "Give the reader the outcome at the start and let them wonder how it came about.",
+   "use_when": "openings; a chapter that needs pull",
+   "limit": "Mark the scene order in chapters (told_as) if events are told out of order.",
+   "why": "Brewer and Lichtenstein (1981): the order of telling makes curiosity, suspense or surprise. StoryScope (Russell et al., 2026, arXiv 2604.03136): human stories jump in time more.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "MARLEY was dead: to begin with."
+    },
+    {
+     "author": "Selma Lagerlöf",
+     "work": "Christ Legends (tr. Velma Swanston Howard)",
+     "where": "Gutenberg 44818",
+     "quote": "It was then my grandmother died."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "each_try_fails_differently",
+   "name": "Each try fails for its own reason",
+   "text": "Before the thing works, let two tries fail, each for a different concrete reason that changes what is tried next.",
+   "use_when": "errands, rescues, mendings",
+   "limit": "Reasons come from the world's rules, not bad luck.",
+   "why": "Xie and Riedl (2024, arXiv 2402.17119): planning why the hero's actions could fail is the base of their suspense method.",
+   "evidence": [
+    {
+     "author": "Selma Lagerlöf",
+     "work": "Christ Legends (tr. Velma Swanston Howard)",
+     "where": "Gutenberg 44818",
+     "quote": "But the sheep lay back to back and so close to one another that he couldn’t pass them."
+    },
+    {
+     "author": "George MacDonald",
+     "work": "The Princess and the Goblin",
+     "where": "Gutenberg 708",
+     "quote": "although he was not afraid of the cobs, he was afraid of not finding his way out."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "three_with_a_change",
+   "name": "Three times, and the third is different",
+   "text": "Repeat a small action or phrase; keep it the same twice so that the change in the third is felt.",
+   "use_when": "courtship, tests, farewells",
+   "limit": "Do not use it in two scenes running.",
+   "why": "A set habit of the oral tale; from the authors read here, not tested.",
+   "evidence": [
+    {
+     "author": "Oscar Wilde",
+     "work": "The Happy Prince, and Other Tales",
+     "where": "Gutenberg 902",
+     "quote": "will you not stay with me for one night, and be my messenger?"
+    },
+    {
+     "author": "Oscar Wilde",
+     "work": "The Happy Prince, and Other Tales",
+     "where": "Gutenberg 902",
+     "quote": "will you not stay with me one night longer?"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "jest_beside_the_grave",
+   "name": "A jest beside the grave thing",
+   "text": "Let the narrator or a bystander be a little funny close to the serious matter, and then be serious.",
+   "use_when": "deaths told early; danger that lasts",
+   "limit": "Never at the expense of the one who suffers.",
+   "why": "House judgement from the authors read here; not tested.",
+   "evidence": [
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "I don't mean to say that I know, of my own knowledge, what there is particularly dead about a door-nail."
+    },
+    {
+     "author": "George MacDonald",
+     "work": "The Light Princess",
+     "where": "Gutenberg 697",
+     "quote": "But how a princess who had no gravity could fall into anything is a difficulty--perhaps THE difficulty."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "word_to_the_listener",
+   "name": "A word to the listener",
+   "text": "Once in a tale let the teller turn to the listener with a short aside, as someone telling it aloud would.",
+   "use_when": "openings; before a hard part; spoken storybooks",
+   "limit": "Only where narrative_style allows; no 'I' when the card says third person.",
+   "why": "StoryScope (Russell et al., 2026, arXiv 2604.03136): 28% of human stories address the reader, 7% of machine ones.",
+   "evidence": [
+    {
+     "author": "Hans Christian Andersen",
+     "work": "Andersen's Fairy Tales",
+     "where": "Gutenberg 1597",
+     "quote": "for you know it was New Year's Eve"
+    },
+    {
+     "author": "Charles Dickens",
+     "work": "A Christmas Carol",
+     "where": "Gutenberg 46",
+     "quote": "as close to it as I am now to you, and I am standing in the spirit at your elbow."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "later_fact_turns_the_earlier",
+   "name": "A later fact turns an earlier scene",
+   "text": "Let a small thing the reader has already seen get a different meaning from what is learned later.",
+   "use_when": "second half; reunions",
+   "limit": "Plant it openly; the first meaning must also have made sense.",
+   "why": "StoryScope (Russell et al., 2026, arXiv 2604.03136): revelations in human stories recast earlier scenes more. Yun et al. (2026, arXiv 2601.07033): keeping track of set-up and payoff improves generated stories.",
+   "evidence": [
+    {
+     "author": "Selma Lagerlöf",
+     "work": "Christ Legends (tr. Velma Swanston Howard)",
+     "where": "Gutenberg 44818",
+     "quote": "he saw what he had not been able to see before and heard what he could not have heard before."
+    },
+    {
+     "author": "George MacDonald",
+     "work": "Phantastes",
+     "where": "Gutenberg 325",
+     "quote": "the flowers die because the fairies go away; not that the fairies disappear because the flowers die."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "deed_without_reason",
+   "name": "The deed without the reason",
+   "text": "Tell what a person did, cleanly, and leave out why; let the next person's behaviour show that it was noticed.",
+   "use_when": "choices; kindness; betrayals",
+   "limit": "The reason is in memory even if the text does not give it.",
+   "why": "Lüthi calls this the flatness of the folktale; StoryScope (Russell et al., 2026, arXiv 2604.03136): machine stories go deeper into inner life than human ones.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "Ralph hearkened, but said nought"
+    },
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "On he went and on, until his shoes were dusty, and his feet were sore"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

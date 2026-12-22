@@ -77,7 +77,7 @@ class PipelineTest(unittest.TestCase):
             pipeline.prep_world("worlds/x", d, 0)
             text = next((d / "briefs").glob("sa_world*")).read_text(encoding="utf-8")
             self.assertIn("Lord Dunsany", text)
-            self.assertNotIn("William Morris", text)
+            self.assertNotIn("William Morris", text.split("Voice constraint:")[1].split("Read first:")[0])
             job = pipeline._job(pipeline.cfg(d), {"id": "s1-1/u1", "card": "Place: x\nValue turn: y\nLength: about 100 words"})
             self.assertEqual(job["lora"], "runs/dunsany-qwen3-14b/lora_pairs")
             self.assertIn("Value turn", job["card"])

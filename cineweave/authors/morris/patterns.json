@@ -1,0 +1,112 @@
+{
+ "author": "morris",
+ "name": "William Morris",
+ "source": "Project Gutenberg texts, 2026-12-22; every quote checked word for word",
+ "note": "Ways of showing things, read out of the author's own text. Techniques only: never his or her places, people or plots.",
+ "patterns": [
+  {
+   "id": "silence_answers",
+   "name": "Silence as the answer",
+   "text": "Let someone be asked or told a hard thing and answer nothing, or answer something else; show only what they do next.",
+   "use_when": "bad news; a love not yet spoken; a warning",
+   "limit": "The reader must already know enough to guess what is held back.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "Ralph looked no brighter for this word, and he answered nought to it"
+    },
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "but said nought to them; and only called on his boy to lead the destrier to stable."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "table_before_trouble",
+   "name": "A plain meal before the trouble",
+   "text": "Seat people at board and let them eat and be served before the hard matter comes. What is on the table shows the house.",
+   "use_when": "arrivals; guests; the evening before a parting",
+   "limit": "Food fits the world's society file; no feast without a reason.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "So they brought him bread and flesh, and good wine of the hill-side, in a little hall well arrayed as of its kind"
+    },
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "So he sat to table, and the meat and drink was of the best"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "day_by_small_sounds",
+   "name": "The hour told by birds and bells",
+   "text": "Begin or turn a scene by what is heard at that hour: first song, a clock, a gate.",
+   "use_when": "waking; setting out; waiting for day",
+   "limit": "One sound, not a list; it agrees with the scene's time.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "before the sun had arisen, while the throstle-cocks were yet amidst their first song."
+    },
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "saw that day was dawning, and heard the minster clock strike three"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "gift_with_a_hope",
+   "name": "A gift that carries a hope",
+   "text": "When someone gives a useful thing at parting, let them say what they hope by it, in one line.",
+   "use_when": "partings; oaths; a parent and child",
+   "limit": "The gift is an item in memory and is used later.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "a neck-guard which I will give thee, son, in token that I look to see thee again"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "story_promised",
+   "name": "A story asked for and put off",
+   "text": "Let one ask for another's story and be told: soon. Keep the debt open for a scene or more.",
+   "use_when": "new friends; someone with a past",
+   "limit": "Open it as a question in memory and answer it.",
+   "evidence": [
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "wilt thou not tell me in words the story of those pictures?"
+    },
+    {
+     "author": "William Morris",
+     "work": "The Well at the World's End",
+     "where": "Gutenberg 169",
+     "quote": "well, I will tell thee the story very soon"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

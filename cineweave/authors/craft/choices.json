@@ -1,0 +1,17 @@
+{
+ "status": "draft",
+ "source": "StoryScope: Russell, Rajendhran, Pham, Iyyer, Wieting (2026), arXiv 2604.03136: 10,272 prompts, each written by one human author and five language models. The figures say how the two groups differ, not that every story must follow the human average.",
+ "choices": [
+  {"id": "side_story", "do": "Give the tale a second thread that mirrors the first in a smaller or lighter way.", "human": "42% have a parallel subplot", "machine": "21%", "measure": "threads"},
+  {"id": "mixed_choice", "do": "Let the main person's choice be partly wrong, or cost someone who did not deserve it.", "human": "59% morally mixed protagonists", "machine": "38%", "measure": null},
+  {"id": "not_only_the_hero", "do": "Let the outcome come partly from someone else, or from the world, not only from the hero's decision.", "human": "46% settled by the hero's choice", "machine": "69%", "measure": null},
+  {"id": "outer_ending", "do": "Settle the matter by something that happens, not only by someone coming to understand.", "human": "27% end in inner acceptance", "machine": "47%", "measure": "last_scene_events"},
+  {"id": "more_places", "do": "Use several places, each with its own work and smell of life.", "human": "more locations", "machine": "fewer", "measure": "places"},
+  {"id": "jump_in_time", "do": "Once, leave the straight line: open late, look back, or skip a year.", "human": "more jumps and flashbacks", "machine": "straight line", "measure": "time_jump"},
+  {"id": "second_reading", "do": "Plan one fact that makes an earlier scene mean something else.", "human": "3.28 of 5", "machine": "2.95 of 5", "measure": "second_reading"},
+  {"id": "rising_trouble", "do": "Make each stage cost more than the last, and by a different kind of trouble.", "human": "stronger", "machine": "notably flat in Claude's stories", "measure": "rising"},
+  {"id": "more_talk", "do": "Let people talk, to get something from each other, not to discuss the theme.", "human": "more dialogue; 34% use it for philosophy", "machine": "59% use it for philosophy", "measure": "talk"},
+  {"id": "unsaid_theme", "do": "Keep the theme out of the narrator's mouth.", "human": "52% of narrators explain it", "machine": "77%", "measure": null},
+  {"id": "weather_is_weather", "do": "Let the setting sometimes disagree with the mood.", "human": "3.58 of 5 for setting as mirror", "machine": "4.07 of 5", "measure": null}
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "author": "pyle",
+ "name": "Howard Pyle",
+ "source": "Project Gutenberg texts, 2026-12-22; every quote checked word for word",
+ "note": "Ways of showing things, read out of the author's own text. Techniques only: never his or her places, people or plots.",
+ "patterns": [
+  {
+   "id": "road_in_the_shoes",
+   "name": "The long road told by the shoes",
+   "text": "Pass over a journey in one swinging sentence by what it does to feet, bread and shoes.",
+   "use_when": "travel between scenes",
+   "limit": "Agrees with the days in routes.",
+   "evidence": [
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "On he went and on, until his shoes were dusty, and his feet were sore, and after a while he came to the end of the earth"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "feast_seen_from_outside",
+   "name": "The feast seen by its smoke",
+   "text": "Announce a wedding or feast by chimneys, smells and running about before anyone is shown at table.",
+   "use_when": "weddings, homecomings",
+   "limit": "One look from outside, then go in.",
+   "evidence": [
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "At last came the wedding-day, and the smoke went up from the chimneys in clouds"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "work_in_sounds",
+   "name": "Quick work told by its sounds",
+   "text": "Give a fight or a job of work in a few beats of sound and have done with it.",
+   "use_when": "fights with a sure end; craft; comic scenes",
+   "limit": "Never for a wound or a death that matters.",
+   "evidence": [
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "So Bearskin just rattled away the blows at the dragon—slish, slash, snip, clip—until all three heads were off, and there was an end of it."
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "the_old_clock_wakes",
+   "name": "The forgotten household thing wakes",
+   "text": "Let the tale begin when someone winds, lights or opens a thing that has long stood idle.",
+   "use_when": "openings; frame tales",
+   "limit": "It has an owner and a history in memory.",
+   "evidence": [
+    {
+     "author": "Howard Pyle",
+     "work": "The Wonder Clock",
+     "where": "Gutenberg 63383",
+     "quote": "Over in the corner was a great, tall clock, that had stood there silently with never a tick or a ting"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

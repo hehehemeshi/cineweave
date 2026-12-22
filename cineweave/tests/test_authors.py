@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from authormem import authors
+from authormem import authors, craft
 from authormem.card import cut_card, render_card
 from authormem.checks import validate
 from authormem.loader import load_world, render_parts
@@ -59,6 +59,28 @@ class Authors(unittest.TestCase):
         text = " ".join(o for g in e["groups"] for o in g["options"])
         self.assertEqual([n for n in authors.own_names("dunsany") if re.search(rf"\b{re.escape(n)}\b", text)], [])
         self.assertIn("Never retell", authors.elements_menu("dunsany"))
+
+
+    def test_every_library_is_whole(self):
+        for f in sorted(authors.AUTHORS.glob("*/patterns.json")):
+            ps = json.loads(f.read_text(encoding="utf-8"))["patterns"]
+            self.assertEqual(len({p["id"] for p in ps}), len(ps))
+            for p in ps:
+                self.assertTrue(p["name"] and p["text"] and p["use_when"] and p["limit"], p["id"])
+                self.assertTrue(p["evidence"] and all(len(e["quote"]) >= 15 for e in p["evidence"]), p["id"])
+                self.assertIn(f"{f.parent.name} / {p['id']}:", authors.menu())
+                if f.parent.name == "craft":
+                    self.assertTrue(p["why"], p["id"])
+
+    def test_craft_report_names_what_is_thin(self):
+        w = load_world(str(ROOT / "worlds" / "sample-medieval"))
+        before = craft.measures(w)
+        self.assertEqual(set(before), {c["measure"] for c in craft.choices() if c["measure"]})
+        for sc in (s for st in w["journey"]["stages"] for s in st["scenes"]):
+            sc["thread"], sc["place"] = "one", "p_one"
+        after = craft.measures(w)
+        self.assertTrue(after["threads"][0] and after["places"][0])
+        self.assertIn("MỎNG", craft.report(w))
 
 
 if __name__ == "__main__":
