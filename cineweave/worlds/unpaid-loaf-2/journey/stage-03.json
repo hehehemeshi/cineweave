@@ -92,7 +92,7 @@
         },
         {
           "id": "e4",
-          "text": "He takes hold of the top button of his coat. He has only to say three words. His thumb has found the mark of her thumb in the crust. 'If I say it,' says Corin, 'I have bought a loaf.' And then, 'Let me have it until dawn.'",
+          "text": "He sets the pot down on the snow, and takes hold of the top button of his coat. He has only to say three words. His thumb has found the mark of her thumb in the crust. 'If I say it,' says Corin, 'I have bought a loaf.' And then, 'Let me have it until dawn.'",
           "key": true,
           "changes": [
             {
@@ -115,7 +115,7 @@
         },
         {
           "id": "e6",
-          "text": "When she can speak she tells him that there is no bread in Marlhope, and why. He looks up the lane at the one small dark window. He shuts the lid, and goes up towards it with the pot in his hand; and she goes after him.",
+          "text": "When she can speak she tells him that there is no bread in Marlhope, and why. He looks up the lane at the one small dark window. He shuts the lid, and buttons the loaf inside his coat, and takes up the pot.",
           "changes": []
         }
       ],
@@ -174,7 +174,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "In the cold bakehouse the dough stands ready, and Tibb is telling the hungry children what he once got for a goose. 'Keep your coat buttoned,' says Maud to Corin at the door. 'One loaf among thirty is a quarrel. An oven is a supper.' Then she stands in front of the oven. She will not have his fire until he names a price for it. A crust will do. 'You did not name one,' says Corin.",
+          "text": "In the cold bakehouse the dough stands ready, and Tibb has been telling the hungry children, in the dark, what he once got for a goose. He lights the one tallow dip as they come in. 'Keep your coat buttoned,' says Maud to Corin at the door. 'One loaf among thirty is a quarrel. An oven is a supper.' Then she stands in front of the oven. She will not have his fire until he names a price for it. A crust will do. 'You did not name one,' says Corin.",
           "key": true,
           "changes": [
             {
@@ -190,13 +190,8 @@
         },
         {
           "id": "e2",
-          "text": "Tibb gets up, and for once he is not joking. Let the lad name it, he says. A fire given for nothing shuts the Wall at dawn, loaf or no loaf; and that snow is very cold. 'Would you take a price for the cup now?' says Corin. 'No.' 'You had until dawn to name one.' 'I had,' says Tibb.",
+          "text": "Tibb gets up, and for once he is not joking. Let the lad name it, he says. A fire given for nothing shuts the Wall at dawn, loaf or no loaf. 'That snow is very cold. I have had my hand on it.' Corin looks at the old man's mittens. 'It was you who gave the cup,' he says. 'Would you take a price for it now?' 'No.' 'You had until dawn to name one.' 'I had,' says Tibb.",
           "key": true,
-          "changes": []
-        },
-        {
-          "id": "e3",
-          "text": "'Then why?' says Maud. 'She had eaten a bun,' says Tibb. 'The baker put it in her hand, and meant it kindly, and was a mother to her after. She was six. What is eaten cannot be matched. She was nobody's child, and on nobody's cord; so the count was right, and no one missed her. I was the last. I put my hand in the gap, and it was air; and I looked round, and she had hers flat on the snow.'",
           "changes": [
             {
               "type": "knowledge",
@@ -207,6 +202,11 @@
               "from": "c_tibb"
             }
           ]
+        },
+        {
+          "id": "e3",
+          "text": "'Then why?' says Maud. 'She had eaten a bun,' says Tibb. 'The baker put it in her hand, and meant it kindly, and was a mother to her after. She was six. What is eaten cannot be matched. She was nobody's child, and on nobody's cord; so the count was right, and no one missed her. I was the last. I put my hand in the gap, and it was air; and I looked round, and she had hers flat on the snow.'",
+          "changes": []
         },
         {
           "id": "e4",
@@ -307,7 +307,7 @@
         },
         {
           "id": "e6",
-          "text": "When they have gone the night is nearly over. Maud rakes the coal back into the pot, no smaller than it was. 'If it goes home, nothing was given,' she says, and carries it out towards the Wall. Corin buttons his coat over the loaf, and follows her.",
+          "text": "When they have gone the night is nearly over. Maud rakes the coal back into the pot, no smaller than it was. 'If it goes home, nothing was given,' she says, and carries it out towards the Wall. Corin goes with her, the loaf still buttoned in his coat, and Tibb comes behind.",
           "changes": []
         }
       ],
@@ -389,7 +389,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "Sunnifa stands in the gap, with Maud and Corin before it; Tibb has stopped at the hedge. Maud holds out the pot, for Corin to take his fire home, and he puts his hands behind his back. Sunnifa ties a knot for the coal beside the loaf's. 'I may not beg,' she says. 'I may count. A loaf for a fire. Say it, both of you, and come home with me.'",
+          "text": "Sunnifa stands in the gap, with Maud and Corin before it; Tibb has stopped at the hedge. Maud holds out the pot, for Corin to take his fire home, and he puts his hands behind his back. Sunnifa makes a loop in the cord for the coal, beside the loaf's one knot, and holds it open. 'I may not beg,' she says. 'I may count. A loaf for a fire. Say it, both of you, and come home with me.'",
           "changes": [
             {
               "type": "payoff",
@@ -404,7 +404,7 @@
         },
         {
           "id": "e2",
-          "text": "Maud sets the pot on the snow. Her other hand is fast in Corin's sleeve. 'It is even,' she says, and lets him go. He looks at the loaf, and at the coal. 'They were never for each other,' he says. He breaks the loaf, and gives half to Maud, and eats. 'Thank you,' he says; and the bread grows cold in their hands.",
+          "text": "Maud sets the pot on the snow. Her other hand is fast in Corin's sleeve. 'It is even,' she says, and lets him go. He looks at the loaf, and at the coal. 'They were never for each other,' he says. He breaks the loaf, and gives half to Maud, and eats. 'Thank you,' he says; and the bread grows cold in their hands. The loop slips out of the cord in Sunnifa's fingers.",
           "key": true,
           "changes": [
             {
@@ -457,7 +457,7 @@
         },
         {
           "id": "e3",
-          "text": "He puts out his hand by the old prints, and it stops flat on the open gap. 'The small one was yours too,' says Maud to Sunnifa. 'She was given a bun. She was my mother.' And Tibb, who in fifty years has come no nearer than the hedge, has come down the field. He pulls off his mitten, and lays his hand in the large print.",
+          "text": "He puts out his hand by the old prints, and it stops flat on the open gap. 'The small one was yours too,' says Maud to Sunnifa. 'She was given a bun. She was my mother.' Tibb, who in fifty years has come no nearer than the hedge, has come down the field. He pulls off his mitten, and lays his hand in the large print. 'He had a price,' says Maud, 'and would not name it. He stayed with her.'",
           "changes": [
             {
               "type": "knowledge",
@@ -482,7 +482,7 @@
         },
         {
           "id": "e4",
-          "text": "Sunnifa finds the half-tied knot, and ties it, and draws it close to his; and they are a pair. Corin's stands alone. She takes off her grey cloak, and comes out of the gap, and puts it round him. 'What does it cost?' says Corin. 'Nothing,' says Sunnifa. She has never said that word before. The light is coming down the Wall.",
+          "text": "Sunnifa looks from the small print to the large one. She finds the half-tied knot, and ties it, and draws it close to his; and they are a pair. Corin's stands alone. She takes off her grey cloak, and comes out of the gap, and puts it round him. 'What does it cost?' says Corin. 'Nothing,' says Sunnifa. She has never said that word before. The light is coming down the Wall.",
           "key": true,
           "changes": [
             {
@@ -550,7 +550,7 @@
         },
         {
           "id": "e6",
-          "text": "The brown bird sings two notes; and the gap closes before the answer. Corin lays his palm on the snow beside the two old hands, and whistles, and waits. It is Maud who answers, with three. He laughs, though his face is wet, and takes up the pot. Tibb has gone ahead, and is holding the gate. There is grey ash on the coal; and Maud breaks a dry twig from the hedge, and lays it on.",
+          "text": "The brown bird sings two notes; and the gap closes before the answer. Corin lays his palm on the snow beside the two old hands, and whistles, and waits. It is Maud who answers, with three. He laughs, though his face is wet, and takes up the pot. They go up the field together to the hedge, where Tibb is holding the gate. There is grey ash on the coal; and Maud breaks a dry twig from the hedge, and lays it on.",
           "changes": [
             {
               "type": "payoff",

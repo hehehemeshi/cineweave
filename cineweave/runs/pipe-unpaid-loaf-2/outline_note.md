@@ -33,7 +33,7 @@ Fifty years ago a child of the Evenland, six years old and nobody's, was given a
 | s1-1: he bids himself up from one cheese to three, delighted | he bargains badly |
 | s1-1: he says "It is even" slowly, with relish | mockery, or pleasure |
 | s1-1: he stays at the hedge, in mittens | he is admiring his candle |
-| s1-2: he beats himself up from one penny to two for a bun; "he would pay for the rain" | the same comic habit |
+| s1-2: he beats himself up from one egg to two for a bun; "he would pay for the rain" | the same comic habit |
 
 He tells half, and it is true: "I named no price for it, and that was that."
 
