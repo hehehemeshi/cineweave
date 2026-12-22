@@ -9,6 +9,7 @@ A pattern is about what happens and what is shown, so it fits any writer adapter
 the sentences still come from the one adapter the story uses.
 """
 import json
+import random
 from pathlib import Path
 
 AUTHORS = Path(__file__).resolve().parent.parent / "authors"
@@ -27,6 +28,28 @@ def world_menu(code):
     f = AUTHORS / str(code) / "patterns.json"
     rows = json.loads(f.read_text(encoding="utf-8")).get("world_patterns", []) if f.exists() else []
     return "".join(f"\n  - {p['name']}: {p['text']}" for p in rows)
+
+
+def elements(code):
+    """Loose elements for making new tales in this author's manner ({} when none)."""
+    f = AUTHORS / str(code) / "elements.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def draw(code, seed, groups=None):
+    """One option from each group, the same for the same seed: [(group name, option)]."""
+    rng = random.Random(seed)
+    picks = [(g["id"], g["name"], rng.choice(g["options"])) for g in elements(code).get("groups", [])]
+    return [(n, o) for i, n, o in picks if not groups or i in groups]
+
+
+def elements_menu(code):
+    e = elements(code)
+    if not e:
+        return ""
+    return ("".join(f"\n  - {g['id']}: {g['how']} (e.g. {'; '.join(g['options'][:3])})" for g in e["groups"])
+            + "\nThe examples only show the kind of thing: invent your own.\nNever retell these plots of the author's:"
+            + "".join(f"\n  - {a}" for a in e["avoid"]))
 
 
 def own_names(code):

@@ -96,7 +96,7 @@ Hollin đổi chủ bằng `hold`, ấn tín là `how: "confession"`, giá đã 
 
 ### Gói `faery`: cổ tích hai xứ (lối Dunsany)
 
-Chọn bằng `"genre": "faery"`; world mẫu là `worlds/naravel-sands`. Gói giữ mọi luật của gói trung cổ và thêm:
+Chọn bằng `"genre": "faery"`. Nguyên liệu để tự ghép truyện mới (không phải cốt truyện) nằm ở `authors/dunsany/elements.json`; rút thử: `python3 scripts/draw_elements.py dunsany --seed 3`. Gói giữ mọi luật của gói trung cổ và thêm:
 
 | Thành phần | Ghi ở đâu | Code kiểm |
 |---|---|---|

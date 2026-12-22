@@ -1,0 +1,202 @@
+{
+ "author": "dunsany",
+ "status": "draft",
+ "note": "Loose elements for making new tales. The groups and their 'how' lines come from how the author builds a world (see patterns.json). The options were invented for this project and are examples: mix them, change them, or add your own. 'avoid' lists the author's own plots, which a new tale must not retell.",
+ "groups": [
+  {
+   "id": "near_land",
+   "name": "Xứ thường: nơi người ta sống và làm ăn",
+   "how": "Xứ thường phải có nghề, món ăn và nỗi lo của riêng nó trước khi có điều lạ.",
+   "options": [
+    "a ferry-house on a river too wide to see across",
+    "a hill village that burns charcoal and never sees the sea",
+    "a town of bell-ringers paid by the hour",
+    "a row of beekeepers along an old wall",
+    "a toll-road inn kept by three generations at once",
+    "a valley that mends clocks for richer valleys",
+    "a winter camp of reed-cutters on the ice",
+    "an orchard parish that counts its age in trees"
+   ]
+  },
+  {
+   "id": "far_law",
+   "name": "Luật của xứ lạ: đúng một điều khác",
+   "how": "Chọn một luật, giữ thật nhất quán, không giải thích và không coi là ác.",
+   "options": [
+    "shadows stay where they were cast",
+    "nothing can be said twice",
+    "every debt is remembered by the ground",
+    "sleep is shared, so that one wakes when another does",
+    "things are heavier the more they are loved",
+    "no one there can be alone, or has a word for it",
+    "fire is cold and snow is warm",
+    "whatever is named must answer",
+    "the old grow young and are sorry for it",
+    "colours have to be fetched each morning"
+   ]
+  },
+  {
+   "id": "way_between",
+   "name": "Đường sang: đi bằng cách nào, khi nào mở",
+   "how": "Đường sang là chỗ có thật, có hình, có tiếng, có giờ mở.",
+   "options": [
+    "a door in a hedge, only while it is snowing",
+    "the last step of a cellar stair, counted aloud",
+    "a river crossed on the one night it runs without sound",
+    "through the smoke of a fire lit with a borrowed coal",
+    "a lane that is there only for someone carrying bread",
+    "the far side of a bell's note, before it dies",
+    "a frozen pond, walking backward",
+    "any gate, for those who have been truly forgiven that day"
+   ]
+  },
+  {
+   "id": "wonder",
+   "name": "Cái lạ nhìn từ hai phía",
+   "how": "Mỗi phía sững sờ trước điều phía kia coi là thường.",
+   "options": [
+    "they have never seen anyone sneeze",
+    "they keep our lost buttons as jewels",
+    "our people stare at rain that falls by appointment",
+    "they do not understand locks, and find them very funny",
+    "a guest from there is afraid of mirrors, and fond of soup",
+    "our people cannot get used to being thanked by doors",
+    "they ask to be shown an argument",
+    "a child of ours is asked to teach them yawning"
+   ]
+  },
+  {
+   "id": "dweller",
+   "name": "Người của xứ lạ: có việc, có nết, không phải kẻ ác",
+   "how": "Cho họ một nghề và một điều họ muốn biết.",
+   "options": [
+    "a clerk who files the winds",
+    "a giantess who is shy of her own footsteps",
+    "a gatekeeper who has forgotten which side he guards",
+    "a tailor who sews for rivers",
+    "a very small king with excellent manners",
+    "a fox who keeps other people's promises for them",
+    "twins who take turns existing",
+    "an old frost that would like a chair by the fire"
+   ]
+  },
+  {
+   "id": "beast",
+   "name": "Con vật biết trước người",
+   "how": "Con vật nhận ra điều lạ trước, và cư xử theo cách riêng.",
+   "options": [
+    "geese that will not cross a certain field",
+    "a cart-horse that bows to somebody",
+    "a cat with a second home nobody can find",
+    "moths that all fly one way at Candlemas",
+    "a dog that waits at the wrong door, and is right"
+   ]
+  },
+  {
+   "id": "price",
+   "name": "Cái giá: trả bằng thứ không cân được",
+   "how": "Giá là thứ riêng của người trả, và nghe thì tưởng rẻ.",
+   "options": [
+    "the memory of one ordinary afternoon",
+    "being recognised by one's own dog",
+    "the ability to whistle",
+    "one's place in other people's stories",
+    "the taste of bread",
+    "ever again being the last to leave",
+    "a year in which nothing happens",
+    "the right to say 'home'"
+   ]
+  },
+  {
+   "id": "thing",
+   "name": "Vật mang theo: đồ nhà bếp, đồ nghề",
+   "how": "Dùng đồ thường, cho nó một việc thật trong truyện.",
+   "options": [
+    "a kettle that sings a little before bad news",
+    "a pair of mittens, one knitted here and one there",
+    "a key kept so long that no one recalls the door",
+    "a ladder one rung longer going down than up",
+    "a jar of last summer",
+    "a candle-end given instead of wages",
+    "a map with a stain that is also a place"
+   ]
+  },
+  {
+   "id": "longing",
+   "name": "Nỗi mong: động cơ, thay cho kẻ ác",
+   "how": "Nhân vật hành động vì mong một điều; mong của hai người không khớp nhau.",
+   "options": [
+    "to hear once more a voice whose words are forgotten",
+    "to be the one who stays, for once",
+    "to give back a gift without giving offence",
+    "to find who has been leaving the firewood",
+    "to be asked to dance by someone who has never noticed",
+    "to bring one winter guest home before the thaw",
+    "to be ordinary, in a family of wonders",
+    "to finish a letter somebody else began"
+   ]
+  },
+  {
+   "id": "love",
+   "name": "Tuyến tình cảm: điều gì giữ hai người xa nhau",
+   "how": "Vật cản là thời gian, lời chưa nói hoặc luật hai xứ, không phải tình địch.",
+   "options": [
+    "they meet only on the shortest day",
+    "each has promised not to speak first",
+    "one of them grows a year older at every crossing",
+    "they know each other only by handwriting",
+    "one has forgotten and the other is too kind to say so",
+    "they are betrothed by an old mistake, and grow fond of it"
+   ]
+  },
+  {
+   "id": "yule",
+   "name": "Chất Giáng sinh, giữa mùa đông",
+   "how": "Hơi ấm đến từ việc nhỏ người ta làm cho nhau; lễ do thế giới tự đặt.",
+   "options": [
+    "a chair is always left for whoever is late",
+    "for one night the animals are told the year's news",
+    "every quarrel is lent to the river until spring",
+    "gifts must be made in the dark, and are the better for it",
+    "the longest night is kept awake by turns, house by house",
+    "a stranger must be given the first slice, whatever he is",
+    "the snow is swept from the graves before the doorsteps"
+   ]
+  },
+  {
+   "id": "turn",
+   "name": "Bước ngoặt: việc nhỏ xoay chuyện lớn",
+   "how": "Người thường xoay chuyện bằng một việc họ vẫn làm hằng ngày.",
+   "options": [
+    "someone simply says sorry",
+    "a child counts wrongly, and it holds",
+    "the thing is mended instead of fought",
+    "someone opens the door and asks it in",
+    "a promise is kept long after it has stopped mattering",
+    "the wrong person is thanked, and deserves it"
+   ]
+  },
+  {
+   "id": "ending",
+   "name": "Dư âm cuối: còn lại một điều nhỏ",
+   "how": "Khép chuyện chính, để lại một dấu nhỏ và không giải thích.",
+   "options": [
+    "one more plate is set, every year after",
+    "the road is gone, and the dog still looks at it",
+    "she keeps the mitten, he the other",
+    "the bell is rung a little late from then on, and no one corrects it",
+    "someone in the far land has learned to yawn"
+   ]
+  }
+ ],
+ "avoid": [
+  "a village council asks its lord for magic and gets too much of it",
+  "a young lord is sent over a twilight border to win the elf-king's daughter",
+  "a witch forges a sword from thunderbolts",
+  "a fairy wife cannot learn human ways and is blown home like a leaf",
+  "a husband searches for years for a land that has drawn its border away",
+  "a half-elfin boy hunts unicorns, with trolls to keep his hounds",
+  "a king spends his last great spells for his daughter, and the far land flows over the village",
+  "a younger son with a sword and a guitar goes looking for a war and a castle, with a fat cook for servant"
+ ]
+}

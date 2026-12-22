@@ -1,4 +1,5 @@
 """Author libraries: worlds connect to scene patterns; quotes are real; a world without links is unchanged."""
+import re
 import copy
 import json
 import unittest
@@ -54,6 +55,15 @@ class Authors(unittest.TestCase):
     def test_world_ways_only_exist_for_the_authors_own_adapter(self):
         self.assertIn("household", authors.world_menu("dunsany"))
         self.assertEqual(authors.world_menu("v5-unit"), "")
+
+
+    def test_elements_can_be_drawn_and_hold_none_of_the_authors_names(self):
+        e = authors.elements("dunsany")
+        self.assertEqual(authors.draw("dunsany", 7), authors.draw("dunsany", 7))
+        self.assertEqual(len(authors.draw("dunsany", 7)), len(e["groups"]))
+        text = " ".join(o for g in e["groups"] for o in g["options"])
+        self.assertEqual([n for n in authors.own_names("dunsany") if re.search(rf"\b{re.escape(n)}\b", text)], [])
+        self.assertIn("Never retell", authors.elements_menu("dunsany"))
 
 
 if __name__ == "__main__":
