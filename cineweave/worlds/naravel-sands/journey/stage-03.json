@@ -380,7 +380,13 @@
         {
           "id": "e2",
           "text": "Ilvane comes from the old woman's house with the bone comb in her pocket, to the last house. The sea lies where the Sands were, all grey and shining. She sits down on the bench among the shavings and does not hum.",
-          "changes": []
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_comb",
+              "to": "c_ilvane"
+            }
+          ]
         },
         {
           "id": "e3",

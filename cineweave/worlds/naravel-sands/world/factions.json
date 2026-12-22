@@ -31,6 +31,31 @@
         "reputation": "in Ostrey they are lights seen over the Sands, and not much spoken of",
         "truth": "they mean no harm and do not know what an ending is"
       }
+    },
+    {
+      "id": "f_chapel",
+      "name": "the chapel on the hill",
+      "type": "church",
+      "church": true,
+      "base": "p_hallow",
+      "leader_name": null,
+      "creed": "What is ended is kept",
+      "standing": {
+        "reputation": "buries whom it can and names the rest",
+        "truth": "it has never forbidden the Sands; it only asks those who mean to cross what they would leave"
+      }
+    },
+    {
+      "id": "f_salters",
+      "name": "the salters",
+      "type": "trade",
+      "base": "p_saltern",
+      "leader_name": null,
+      "creed": "Do not look at what you do not want",
+      "standing": {
+        "reputation": "close-mouthed, and honest by weight",
+        "truth": "most of their families had someone who crossed the Sands and is still about to come home"
+      }
     }
   ],
   "faction_relations": [
@@ -38,6 +63,21 @@
       "a": "f_council",
       "b": "f_naravel",
       "relation": "neighbours who see each other's lights twelve nights in the year and do not visit"
+    },
+    {
+      "a": "f_council",
+      "b": "f_salters",
+      "relation": "fish for salt, and an old joke about who began it"
+    },
+    {
+      "a": "f_council",
+      "b": "f_chapel",
+      "relation": "trust, and a boat carried up the hill each spring to be blessed"
+    },
+    {
+      "a": "f_salters",
+      "b": "f_naravel",
+      "relation": "they turn their backs on the lights"
     }
   ]
 }
