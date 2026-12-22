@@ -1,9 +1,9 @@
 {
- "in": 238,
- "kept": 152,
+ "in": 294,
+ "kept": 206,
  "kept_by_book": {
-  "The King of Elfland's Daughter": 62,
-  "Don Rodriguez": 61,
+  "The King of Elfland's Daughter": 96,
+  "Don Rodriguez": 81,
   "The Sword of Welleran": 8,
   "A Dreamer's Tales": 3,
   "Tales of Wonder": 7,
@@ -11,7 +11,7 @@
   "The Book of Wonder": 10
  },
  "dropped_by_book": {
-  "The King of Elfland's Daughter": 1,
+  "The King of Elfland's Daughter": 3,
   "The Sword of Welleran": 10,
   "A Dreamer's Tales": 15,
   "Tales of Wonder": 15,
@@ -535,6 +535,18 @@
    "seg": 1,
    "book": "Time and the Gods",
    "why": "narration frame"
+  },
+  {
+   "row": 7400,
+   "seg": 1,
+   "book": "The King of Elfland's Daughter",
+   "why": "gods: gods"
+  },
+  {
+   "row": 7408,
+   "seg": 2,
+   "book": "The King of Elfland's Daughter",
+   "why": "gods: prophets"
   }
  ]
 }

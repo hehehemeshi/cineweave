@@ -8,17 +8,26 @@
  "field_dropout": 0.3,
  "seed": 13,
  "counts": {
-  "train": 127,
-  "val": 15,
+  "train": 178,
+  "val": 18,
   "heldout": 10,
-  "train_words": 79303,
-  "general": 0,
-  "general_words": 0
+  "train_words": 110236,
+  "general": 115,
+  "general_words": 97874
  },
  "leakage_10gram_share": 0.0,
  "sha256_16": {
-  "train_pairs.jsonl": "9179b3eb8fb8e088",
-  "val_pairs.jsonl": "7a9d133687d9f10d",
+  "train_pairs.jsonl": "0e08ec0405370a16",
+  "val_pairs.jsonl": "d59cdff4f000456b",
   "heldout_cards.jsonl": "29728bb2e37120b1"
- }
+ },
+ "raw": {
+  "source": "data/dunsany-books/raw_house_fit.txt",
+  "paragraphs_kept": 1904,
+  "paragraphs_dropped": 120,
+  "words": 138786,
+  "leak_10grams_left": 0,
+  "sha256_16": "c490130cbb511f77"
+ },
+ "general_source": "data/rehearsal-morris/general_pairs.jsonl minus pairs that share a 10-word run with any Dunsany book text"
 }
