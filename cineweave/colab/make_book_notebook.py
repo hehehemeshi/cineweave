@@ -24,12 +24,20 @@ ONE = ("Image 1 is a page of a picture book on which the figures have only been 
        "Keep the place, and keep each person's position, size, face, hair and clothes. Let the light and the shadows of the place fall on the people. Change only what they do:")
 KEEP = "Keep the place, the light, the painting style and both people with their faces, hair and clothes exactly."
 DAWN = ONE.replace("muted night colours", "quiet grey colours of early morning before sunrise, smooth soft washes, no hard spots")
+BOARD = [(440, 480), (640, 470), (1062, 518), (1125, 520), (1125, 704), (440, 704)]  # the baker stands behind this
+BOTH = "Both are grown people of twenty-five. Exactly as on the page: the man's fair hair is long and falls below his jaw to his collar; the woman has an adult face with a defined jaw. Exactly two people."
+
+
+def stall(place="D_stall"):
+    return on(place, ("maud", 880, 880, 660, 0), ("corin", 345, 695, 640, 1), front=BOARD)
+
+
 LOAF = "one small round brown loaf, smaller than his head"
 
 
-def on(place, *people, crop=None):
+def on(place, *people, crop=None, front=None):
     """A place with cut-out people in it: (name, middle x, foot y, height, turned round?)."""
-    return {"on": place, "people": [list(p) for p in people], "crop": crop}
+    return {"on": place, "people": [list(p) for p in people], "crop": crop, "front": front}
 
 
 # name: (people wanted, loaves wanted, width, height, how many, [(references, what to do)]); "@x" is this seed's own picture x
@@ -40,7 +48,12 @@ PAGES = {
     "p11": (2, 1, 1280, 704, 4, [([on("D_even", ("corin", 560, 690, 520, 1), ("sunnifa", 850, 695, 560, 0))], f"{DAWN} the fair-haired man at the left holds {LOAF}, in both hands before him and looks at the woman; the black-haired woman at the right looks at him, grave, her hands hidden under her cloak. Exactly two people, well apart.")]),
     "p11b": (2, 1, 1280, 704, 5, [([on("D_even", ("corin", 400, 1010, 880, 1), ("sunnifa", 900, 1030, 950, 0))], f"{DAWN} the black-haired woman at the right looks severe and lifts one open hand to forbid something. The fair-haired man at the left holds {LOAF}, in both hands and looks down at it, sad. Exactly two people, well apart.")]),
     "p12": (2, 1, 1280, 704, 4, [([on("D_even", ("sunnifa", 470, 700, 580, 1), ("corin", 830, 700, 550, 0))], f"{DAWN} the black-haired woman at the left has lent her cloak to the man: she stands in her plain long dark-blue gown without a cloak and holds a pair of grey gloves; the fair-haired man at the right wears her long grey cloak over his coat and holds {LOAF}, in both hands. They look at each other. Exactly two people, well apart.")]),
-    "p15": (2, 1, 1280, 704, 4, [(["D_p07"], f"{KEEP} Change only this: the woman is hurt and angry, frowning, with natural skin and only a slight blush on her cheeks; she holds in both hands a small painted wooden sign with a picture of a loaf on it, without letters. The man holds the round loaf in his two hands, with a small ring of thin silver leaves lying on top of the loaf, and looks at her sadly.")]),
+    "p06": (2, 1, 1280, 704, 4, [([stall()], f"{ONE} the woman behind the board laughs aloud with her eyes shut and holds on to the board with both floury hands. The man stands with his arms hanging and looks at her, grave and puzzled. {LOAF[0].upper() + LOAF[1:]}, lies on the board beside the lantern, and flour is spilt on the board. {BOTH}")]),
+    "p07": (2, 1, 1280, 704, 4, [([stall()], f"{ONE} the man holds {LOAF}, before his chest in his two hands and looks at the woman, his mouth a little open, astonished. The woman behind the board smiles at him, her two hands resting on the board, which is empty but for the lantern and some flour. {BOTH}")]),
+    "p08": (1, 1, 1280, 704, 4, [([on("D_stallshut", ("corin", 345, 695, 640, 1))], f"{ONE} the man holds {LOAF}, against his chest in his two hands and looks at the closed wooden shutter of the stall, dismayed. The stall stays shut. His fair hair is long and falls below his jaw to his collar. Only one person.")]),
+    "p13": (2, 0, 1280, 704, 4, [([stall("D_stallsign")], f"{ONE} the man reaches out one hand over the end of the board and lays down there a ring of thin silver leaves; his other arm hangs down. The woman behind the board looks at the silver ring, surprised, her hands resting on the board. The little painted sign with a loaf on it stays at the right. No bread on the board. {BOTH}")]),
+    "p14": (5, 1, 1280, 704, 5, [([stall("D_stallfolk")], f"{ONE} on the board between them lie {LOAF}, and a ring of thin silver leaves. The woman behind the board is hurt, looks down at the loaf, her cheeks lightly flushed. The man stands with his arms hanging, unhappy. Far behind at the left three small grown village people laugh. {BOTH.replace('Exactly two people.', '')}")]),
+    "p15": (2, 1, 1280, 704, 4, [([stall()], f"{ONE} the woman behind the board is hurt and angry, frowning, with natural skin and only a slight blush; she holds in both hands a small painted wooden sign with a picture of a loaf on it, without letters. The man holds {LOAF}, in his two hands, and a small ring of thin silver leaves lies on top of the loaf; he looks at her sadly. {BOTH}")]),
     "p16": (2, 1, 1280, 704, 4, [(["D_p17"], f"{KEEP} Change only this: nobody laughs. The plank door behind the man stands wide open on the snowy blue night; he stands in the doorway with snow on his hair, without logs, and holds {LOAF}, in both arms, looking at the woman. The woman, turned away from him, stern, lifts a tray of dough with both hands. In the fire of the oven a small painted wooden board is burning.")]),
     "p18": (2, 1, 1280, 704, 4, [(["D_p17"], f"{KEEP} Change only this: the man has put down the logs and stands close to the table. The woman holds out a small white cup of milk to him over the table with one hand, her face playfully grave; he reaches for it with one hand, smiling a little. {LOAF[0].upper() + LOAF[1:]}, lies alone on the table between them; the trays are gone.")]),
     "p19": (2, 0, 1280, 704, 4, [(["D_p17"], f"{KEEP} Change only this: nobody laughs. The man, without logs, stands close to the table and holds a small white cup in both hands, looking down into it. The woman stands still with one hand on a cloth on the table and looks past him, as if a thought had struck her. The trays are gone.")]),
@@ -54,10 +67,10 @@ PAGES = {
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
-       '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head}')
+       '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head, "short_hair": true if there is a fair-haired man whose hair does not reach below his jaw}')
 
 CELLS = [
-    ("md", "# Sách tranh: tập 3 và sáu trang sửa\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 60 phút."),
+    ("md", "# Sách tranh: tập 3 và mười hai trang vẽ lại\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 80 phút."),
     ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nT0 = time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 35, 'Can GPU A100: Runtime > Change runtime type'"),
     ("code", """# 2. The good pictures of the first trial, the ground for these
 exec(JOB['tools'])
@@ -79,7 +92,7 @@ def pic(n, seed):
     if isinstance(n, dict):
         im = pic(n['on'], seed)
         if n['crop']: x, y, cw, ch = n['crop']; im = im.crop((x, y, x + cw, y + ch)).resize((1280, 704), 3)
-        return compose(im, n['people'], cuts)
+        return compose(im, n['people'], cuts, front=n['front'])
     return grade(Image.open(f'out/{n[1:]}_{seed}.png'), ref['K_' + n[1:]], .7) if n[0] == '@' else ref[n]
 print('ready', round(time.time() - T0), 's')"""),
     ("code", """# 4. The pages, one person added at a time
@@ -103,7 +116,7 @@ try:
                 x = pr.apply_chat_template(m, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors='pt').to('cuda')
                 a = pr.batch_decode(eye.generate(**x, max_new_tokens=200, do_sample=False)[:, x['input_ids'].shape[1]:], skip_special_tokens=True)[0]
                 d = json.loads(re.search(r'[{].*[}]', a, re.S)[0])
-                bad = 3 * (d['people'] != people) + 3 * bool(d['stray_limb']) + 3 * bool(d['merged']) + 3 * any(h > 2 for h in d['hands'] + d['legs']) + 2 * (bool(d['child']) and pg != 'child') + (d['loaves'] != loaves) + bool(d['loaf_too_big'])
+                bad = 3 * (d['people'] != people) + 3 * bool(d['stray_limb']) + 3 * bool(d['merged']) + 3 * any(h > 2 for h in d['hands'] + d['legs']) + 2 * (bool(d['child']) and pg != 'child') + (d['loaves'] != loaves) + bool(d['loaf_too_big']) + 3 * bool(d.get('short_hair'))
                 S[n] = {'bad': bad, **d}
             except Exception as e: S[n] = {'bad': 99, 'error': repr(e)[:200]}
             print(n, S[n])

@@ -209,3 +209,8 @@ Kết quả tập 1 và 2 (2026-12-23): đặt sẵn người rồi vẽ một l
 - Vẽ lại: 2, 4, 10 (dấu tay to gấp ba bàn tay Corin, trong khi truyện nói vừa khít; nay `D_face.jpg` có dấu tay đúng cỡ), 11, 11b, 12 (cảnh Evenland bị tăng tương phản nên gắt; 11b còn đổi vai hai người, nay lời vẽ gọi theo màu tóc), 15 (mặt Maud đỏ rực).
 - `colab/book_ep3.ipynb`: bảy trang trên và chín trang tập 3.
 - `colab/film.py`: ghép tranh, tiếng, chữ, tuyết rơi và máy lia thành mp4.
+
+Người dùng xem tập 1 (2026-12-23) và chê ba điều:
+- Corin đổi mặt, tóc dài thành tóc ngắn. Nguyên nhân: trang 6, 7, 8, 14 sửa từ tranh thử đầu tiên, trước khi khuôn mặt được duyệt; Maud ở các trang ấy cũng khác. Quy tắc từ nay: mọi trang có người đều ghép từ hình đã duyệt (`P_*`), không sửa từ tranh cũ. Sáu trang quầy bánh (6, 7, 8, 13, 14, 15) vẽ lại trong `colab/book_ep3.ipynb`; mô hình đếm tay chân nay hỏi thêm tóc Corin có ngắn không.
+- Quá nhiều "said". Lời để nghe nay nằm riêng ở `heard.json`: ai nói, câu gì, nói thế nào. Chỉ cắt câu dẫn; bản truyện giữ nguyên.
+- Giọng chưa phải người kể chuyện. Đang thử VoxCPM2 (Apache 2.0): nhận chỉ dẫn cách nói cho từng câu; giọng tạo từ lời mô tả, không nhái ai.

@@ -23,15 +23,17 @@ def grade(im, like, amount=1.0):
     return Image.fromarray(c.astype("uint8"), "LAB").convert("RGB")
 
 
-def compose(place, people, cuts, tint=.82):
-    """people: [name, middle x, foot y, height, turned round?], drawn in this order."""
+def compose(place, people, cuts, tint=.82, front=None):
+    """people: [name, middle x, foot y, height, turned round?], drawn in this order. front: the outline of a thing the first person stands behind."""
     im = place.convert("RGB").copy(); sh = Image.new("L", im.size); d = ImageDraw.Draw(sh)
     for n, x, y, h, _ in people:
         w = cuts[n].width * h / cuts[n].height; d.ellipse((x - w * .55, y - h * .035, x + w * .55, y + h * .03), fill=110)
     im.paste((40, 54, 88), (0, 0), sh.filter(ImageFilter.GaussianBlur(7)))
-    for n, x, y, h, turn in people:
+    for i, (n, x, y, h, turn) in enumerate(people):
         c = cuts[n].resize((int(cuts[n].width * h / cuts[n].height), int(h)), 3)
         if turn: c = c.transpose(Image.FLIP_LEFT_RIGHT)
         a = c.getchannel("A"); r = np.asarray(c.convert("RGB")).astype(float) * np.array([tint * .95, tint * .98, tint * 1.08])
         im.paste(Image.fromarray(np.clip(r, 0, 255).astype("uint8")), (int(x - c.width / 2), int(y - h)), a)
+        if front and not i:
+            m = Image.new("L", im.size); ImageDraw.Draw(m).polygon([tuple(p) for p in front], fill=255); im.paste(place.convert("RGB"), (0, 0), m.filter(ImageFilter.GaussianBlur(1)))
     return im
