@@ -1,0 +1,58 @@
+{
+  "regions": [
+    {
+      "id": "r_upland",
+      "name": "the uplands of Marlhope",
+      "climate": "short summers, long frosts, deep snow at Yule"
+    },
+    {
+      "id": "r_even",
+      "name": "the Evenland beyond the Wall",
+      "climate": "mild and still, with days and nights of one length"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_marlhope",
+      "name": "Marlhope",
+      "type": "village",
+      "region": "r_upland",
+      "controlled_by": null,
+      "terrain": "a plain upland village of stone cottages about a green, with one lane going down to the last field",
+      "signature": "one oven for all the village",
+      "spots": [
+        {
+          "id": "sp_green",
+          "name": "the market green",
+          "detail": "a small green with stone cottages about it, lanterns on poles, and Maud's stall, a board under a wooden shutter"
+        },
+        {
+          "id": "sp_bakehouse",
+          "name": "Maud's bakehouse",
+          "detail": "a low stone room with one great clay oven, a kneading trough, a shelf for wood, a shelf for cups, a long table and one small window looking down the lane"
+        },
+        {
+          "id": "sp_lastfield",
+          "name": "the last field, before the Wall",
+          "detail": "a long sloping field with a thorn hedge and a gate along the top, and at the bottom the Wall, a drift of snow higher than a house that lies there winter and summer, its old snow as hard as stone; at the edge of the place where the gap opens are two old hand prints"
+        }
+      ]
+    },
+    {
+      "id": "p_evenland",
+      "name": "the Evenland",
+      "type": "far land",
+      "region": "r_even",
+      "controlled_by": "f_even",
+      "terrain": "a country of still water and low hills behind the Wall, never entered in the tale",
+      "signature": "two notes of a bird, and two that answer from over the water"
+    }
+  ],
+  "routes": [
+    {
+      "from": "p_marlhope",
+      "to": "p_evenland",
+      "days": 0
+    }
+  ]
+}

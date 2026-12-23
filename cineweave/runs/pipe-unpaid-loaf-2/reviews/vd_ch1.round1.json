@@ -1,0 +1,103 @@
+{
+ "task_id": "vd-ch1",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh6-kf1",
+   "issue": "The light field puts the candle in her hand, but the shot and its description stand it in the snow.",
+   "required_change": "visual/keyframes-01.json, s1-1-sh6-kf1, light: replace \"The candle flame makes a small warm pool about her hand.\" with \"The candle, standing in the snow, makes a small warm pool about its foot.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh7-kf1",
+   "issue": "The light field puts the candle in her hand, but the shot and its description stand it in the snow.",
+   "required_change": "visual/keyframes-01.json, s1-1-sh7-kf1, light: replace \"The candle flame makes a small warm pool about her hand.\" with \"The candle, standing in the snow, makes a small warm pool about its foot.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-1-sh7-kf2",
+   "issue": "The light field puts the candle in her hand, but the shot and its description stand it in the snow.",
+   "required_change": "visual/keyframes-01.json, s1-1-sh7-kf2, light: replace \"The candle flame makes a small warm pool about her hand.\" with \"The candle, standing in the snow, makes a small warm pool about its foot.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-2-sh2-kf1",
+   "issue": "A mitten shows no two fingers, and the description has both his hands busy with the eggs and the bun.",
+   "required_change": "visual/keyframes-01.json, s1-2-sh2-kf1, composition[c_tibb].doing: replace \"holds up two fingers of his mitten, sly and solemn\" with \"sets two eggs on the board with one mitten, a bun in the other, sly and solemn\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-3-sh2",
+   "issue": "The old prints are low in the snow (Corin crouches to the large one in s1-1-sh3, Tibb kneels to it in s3-3-sh5); here Corin reaches beside it standing.",
+   "required_change": "visual/shots-01.json, s1-3-sh2, action: replace \"He stops by the large print, pulls off his right glove,\" with \"He stops by the large print, crouches to it, pulls off his right glove,\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-3-sh2-kf1",
+   "issue": "The old prints are low in the snow (Corin crouches to the large one in s1-1-sh3, Tibb kneels to it in s3-3-sh5); here Corin reaches beside it standing.",
+   "required_change": "visual/keyframes-01.json, s1-3-sh2-kf1, description: replace \"Corin stands at the gap with his eyes shut\" with \"Corin crouches at the gap with his eyes shut\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s1-3-sh4",
+   "issue": "The line is not copied from the script (b8): \"; but at\" was added.",
+   "required_change": "visual/shots-01.json, s1-3-sh4, dialogue[c_sunnifa]: replace \"You may carry it home twice; but at the third dawn,\" with \"You may carry it home twice. At the third dawn,\""
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 5",
+  "notes": "All beats carried in order; dialogue otherwise matches the script. s1-2-sh5 (asker left, giver right, level static medium two-shot, normal lens) is the pattern for s3-3-sh7. No picture hints at Tibb. Hands and props follow from shot to shot.",
+  "patches": [
+   {
+    "file": "visual/keyframes-01.json",
+    "id": "s1-1-sh6-kf1",
+    "field": "light",
+    "old": "The candle flame makes a small warm pool about her hand.",
+    "new": "The candle, standing in the snow, makes a small warm pool about its foot."
+   },
+   {
+    "file": "visual/keyframes-01.json",
+    "id": "s1-1-sh7-kf1",
+    "field": "light",
+    "old": "The candle flame makes a small warm pool about her hand.",
+    "new": "The candle, standing in the snow, makes a small warm pool about its foot."
+   },
+   {
+    "file": "visual/keyframes-01.json",
+    "id": "s1-1-sh7-kf2",
+    "field": "light",
+    "old": "The candle flame makes a small warm pool about her hand.",
+    "new": "The candle, standing in the snow, makes a small warm pool about its foot."
+   },
+   {
+    "file": "visual/keyframes-01.json",
+    "id": "s1-2-sh2-kf1",
+    "field": "composition[c_tibb].doing",
+    "old": "holds up two fingers of his mitten, sly and solemn",
+    "new": "sets two eggs on the board with one mitten, a bun in the other, sly and solemn"
+   },
+   {
+    "file": "visual/shots-01.json",
+    "id": "s1-3-sh2",
+    "field": "action",
+    "old": "He stops by the large print, pulls off his right glove,",
+    "new": "He stops by the large print, crouches to it, pulls off his right glove,"
+   },
+   {
+    "file": "visual/keyframes-01.json",
+    "id": "s1-3-sh2-kf1",
+    "field": "description",
+    "old": "Corin stands at the gap with his eyes shut",
+    "new": "Corin crouches at the gap with his eyes shut"
+   },
+   {
+    "file": "visual/shots-01.json",
+    "id": "s1-3-sh4",
+    "field": "dialogue[c_sunnifa]",
+    "old": "You may carry it home twice; but at the third dawn,",
+    "new": "You may carry it home twice. At the third dawn,"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "version": 5,
+ "chapters": {
+  "1": {
+   "panels": 42,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 3,
+   "findings": [
+    "OTS_SIDE s1-1-sh5-kf1: qua vai left của Corin thì Corin thường ở nửa phải khung, ở đây ghi region=left",
+    "SPEECH_NO_LINE s1-1-sh9: hành động có 'says the words': lời đó cần một câu thoại hoặc ghi chú là không nghe thấy",
+    "OTS_SIDE s1-3-sh5-kf1: qua vai right của Sunnifa thì Sunnifa thường ở nửa trái khung, ở đây ghi region=right"
+   ]
+  },
+  "2": {
+   "panels": 37,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 1,
+   "findings": [
+    "SPEECH_NO_LINE s2-3-sh6: hành động có 'calls' mà shot không có câu thoại nào"
+   ]
+  },
+  "3": {
+   "panels": 46,
+   "sbcheck_errors": 0,
+   "sbcheck_warnings": 5,
+   "findings": [
+    "SPEECH_NO_LINE s3-3-sh1: hành động có 'says the words': lời đó cần một câu thoại hoặc ghi chú là không nghe thấy",
+    "OTS_SIDE s3-3-sh2-kf1: qua vai left của Corin thì Corin thường ở nửa phải khung, ở đây ghi region=left",
+    "OTS_SIDE s3-3-sh2-kf2: qua vai left của Corin thì Corin thường ở nửa phải khung, ở đây ghi region=left",
+    "SPEECH_NO_LINE s3-3-sh8: hành động có 'says the words': lời đó cần một câu thoại hoặc ghi chú là không nghe thấy",
+    "SPEECH_NO_LINE s3-3-sh9: hành động có 'answers' mà shot không có câu thoại nào"
+   ]
+  }
+ }
+}

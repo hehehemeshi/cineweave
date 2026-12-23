@@ -1,0 +1,90 @@
+{
+ "task_id": "vd-ch3",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-1-sh1",
+   "issue": "The field is missing, so the editor has no transition into the chapter.",
+   "required_change": "visual/shots-03.json, s3-1-sh1, continuity_from_prev: add the field with \"Fade in from black. The Wall is at screen right, the hedge and the dark village at upper left.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh1",
+   "issue": "Maud offers him the pot from the left; if he faces right he has his back to it.",
+   "required_change": "visual/shots-03.json, s3-3-sh1, continuity_from_prev: replace \"Maud and Corin between facing right\" with \"Maud and Corin between, she facing right and he turned left to her\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh1-kf1",
+   "issue": "He looks at the pot Maud holds out from the left, so he cannot face right.",
+   "required_change": "visual/keyframes-03.json, s3-3-sh1-kf1, composition[c_corin].facing: replace \"right\" with \"left, to Maud\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh4",
+   "issue": "The old prints are low in the snow (Corin crouches to the large one in s1-1-sh3, Tibb kneels to it in s3-3-sh5); here Corin reaches beside it standing.",
+   "required_change": "visual/shots-03.json, s3-3-sh4, action: replace \"inside his coat and reaches his right hand out beside the old prints\" with \"inside his coat, goes down on one knee and reaches his right hand out beside the old prints\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh4-kf2",
+   "issue": "The old prints are low in the snow (Corin crouches to the large one in s1-1-sh3, Tibb kneels to it in s3-3-sh5); here Corin reaches beside it standing.",
+   "required_change": "visual/keyframes-03.json, s3-3-sh4-kf2, description: replace \"Corin's bare right hand is held upright\" with \"Corin is down on one knee, and his bare right hand is held upright\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s3-3-sh5-kf1",
+   "issue": "Follows from the kneeling in s3-3-sh4; he is on his feet again behind the others in kf2.",
+   "required_change": "visual/keyframes-03.json, s3-3-sh5-kf1, composition[c_corin].doing: replace \"hand fallen to his side, watching\" with \"risen to his feet, hand fallen to his side, watching\""
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 5",
+  "notes": "All beats carried in order; dialogue matches the script. s3-3-sh7 matches s1-2-sh5 in size, angle, movement, lens and sides (Corin left, giver right): neither needs changing. The light on the Wall is first seen in s3-3-sh7 (b11), and s3-3-sh6 keeps the top of the Wall out of view; Sunnifa's fear before that is for Corin. One coal throughout. Cloak, button, loaf halves, cord and mitten follow from shot to shot.",
+  "patches": [
+   {
+    "file": "visual/shots-03.json",
+    "id": "s3-1-sh1",
+    "field": "continuity_from_prev",
+    "old": null,
+    "new": "Fade in from black. The Wall is at screen right, the hedge and the dark village at upper left."
+   },
+   {
+    "file": "visual/shots-03.json",
+    "id": "s3-3-sh1",
+    "field": "continuity_from_prev",
+    "old": "Maud and Corin between facing right",
+    "new": "Maud and Corin between, she facing right and he turned left to her"
+   },
+   {
+    "file": "visual/keyframes-03.json",
+    "id": "s3-3-sh1-kf1",
+    "field": "composition[c_corin].facing",
+    "old": "right",
+    "new": "left, to Maud"
+   },
+   {
+    "file": "visual/shots-03.json",
+    "id": "s3-3-sh4",
+    "field": "action",
+    "old": "inside his coat and reaches his right hand out beside the old prints",
+    "new": "inside his coat, goes down on one knee and reaches his right hand out beside the old prints"
+   },
+   {
+    "file": "visual/keyframes-03.json",
+    "id": "s3-3-sh4-kf2",
+    "field": "description",
+    "old": "Corin's bare right hand is held upright",
+    "new": "Corin is down on one knee, and his bare right hand is held upright"
+   },
+   {
+    "file": "visual/keyframes-03.json",
+    "id": "s3-3-sh5-kf1",
+    "field": "composition[c_corin].doing",
+    "old": "hand fallen to his side, watching",
+    "new": "risen to his feet, hand fallen to his side, watching"
+   }
+  ]
+ }
+}

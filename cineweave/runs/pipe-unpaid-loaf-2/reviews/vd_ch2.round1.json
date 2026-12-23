@@ -1,0 +1,64 @@
+{
+ "task_id": "vd-ch2",
+ "decision": "revise",
+ "requests": [
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh8-kf2",
+   "issue": "The gap has closed at b14, yet the light field still lets light through it.",
+   "required_change": "visual/keyframes-02.json, s2-3-sh8-kf2, light: replace \"Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.\" with \"Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh9-kf1",
+   "issue": "The gap has closed at b14, yet the light field still lets light through it.",
+   "required_change": "visual/keyframes-02.json, s2-3-sh9-kf1, light: replace \"Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.\" with \"Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh9-kf2",
+   "issue": "The gap has closed at b14, yet the light field still lets light through it.",
+   "required_change": "visual/keyframes-02.json, s2-3-sh9-kf2, light: replace \"Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.\" with \"Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps.\""
+  },
+  {
+   "target_role": "visual_designer",
+   "artifact_id": "s2-3-sh10-kf1",
+   "issue": "The gap has closed at b14, yet the light field still lets light through it.",
+   "required_change": "visual/keyframes-02.json, s2-3-sh10-kf1, light: replace \"Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.\" with \"Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps.\""
+  }
+ ],
+ "checks": {
+  "apply": "đạt, chưa ghi; 0 lỗi, 0 cảnh báo; memory bản 5",
+  "notes": "All beats carried in order; dialogue matches the script. Nothing before s2-3/b5 marks Tibb as the giver beyond the scripted stop of his wink at b4; the laugh by the cheeses in s2-1-sh6 shows no face. Corin is in s2-3 only in sh6 and sh8, at the gap. Cup, loaf, collar, sign and mitten follow from shot to shot.",
+  "patches": [
+   {
+    "file": "visual/keyframes-02.json",
+    "id": "s2-3-sh8-kf2",
+    "field": "light",
+    "old": "Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.",
+    "new": "Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps."
+   },
+   {
+    "file": "visual/keyframes-02.json",
+    "id": "s2-3-sh9-kf1",
+    "field": "light",
+    "old": "Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.",
+    "new": "Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps."
+   },
+   {
+    "file": "visual/keyframes-02.json",
+    "id": "s2-3-sh9-kf2",
+    "field": "light",
+    "old": "Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.",
+    "new": "Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps."
+   },
+   {
+    "file": "visual/keyframes-02.json",
+    "id": "s2-3-sh10-kf1",
+    "field": "light",
+    "old": "Grey light before sunrise under an overcast sky, shadowless, and a dim even light through the gap below; no lamps.",
+    "new": "Grey light before sunrise under an overcast sky, shadowless; the gap is shut and gives no light; no lamps."
+   }
+  ]
+ }
+}

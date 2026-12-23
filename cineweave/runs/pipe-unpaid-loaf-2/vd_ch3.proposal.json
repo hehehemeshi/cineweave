@@ -33,7 +33,8 @@
          "text": "I would come in and say it, if you ever let any of us in."
         }
        ],
-       "split_reason": "Sets the night, the famine and the one who waits before anything opens."
+       "split_reason": "Sets the night, the famine and the one who waits before anything opens.",
+       "continuity_from_prev": "Fade in from black. The Wall is at screen right, the hedge and the dark village at upper left."
       },
       {
        "id": "s3-1-sh2",
@@ -574,7 +575,7 @@
         }
        ],
        "split_reason": "The offer and Maud's letting go are one standoff.",
-       "continuity_from_prev": "Fade from the lane to the field before morning; gap and Sunnifa screen right, hedge far upper left, Maud and Corin between facing right."
+       "continuity_from_prev": "Fade from the lane to the field before morning; gap and Sunnifa screen right, hedge far upper left, Maud and Corin between, she facing right and he turned left to her."
       },
       {
        "id": "s3-3-sh2",
@@ -648,7 +649,7 @@
        "angle": "eye",
        "movement": "dolly",
        "duration_s": 24,
-       "action": "The empty loop slides out of the knotting in Sunnifa's fingers. Corin thanks Maud, the steam on both halves dies, he tucks the rest of his half inside his coat and reaches his right hand out beside the old prints: it stops flat against nothing, palm whitening, while the grey field stays perfectly clear beyond. He pushes once, then lets it rest; Maud's eyes go from the field to the hand. Long lens, both hand and far field readable, slow push; Sound: cord slithering, then dead quiet, a soft flat pat like a palm on packed snow.",
+       "action": "The empty loop slides out of the knotting in Sunnifa's fingers. Corin thanks Maud, the steam on both halves dies, he tucks the rest of his half inside his coat, goes down on one knee and reaches his right hand out beside the old prints: it stops flat against nothing, palm whitening, while the grey field stays perfectly clear beyond. He pushes once, then lets it rest; Maud's eyes go from the field to the hand. Long lens, both hand and far field readable, slow push; Sound: cord slithering, then dead quiet, a soft flat pat like a palm on packed snow.",
        "dialogue": [
         {
          "speaker": "c_corin",
@@ -1969,7 +1970,7 @@
          "region": "centre",
          "depth": "midground",
          "share": 0.2,
-         "facing": "right",
+         "facing": "left, to Maud",
          "doing": "hands locked behind him, jaw set, eyes on the pot"
         },
         {
@@ -2349,7 +2350,7 @@
        "light": "Dim even blue-grey light through the gap clear and unchanged through the opening; red coal light low.",
        "colour": "blue-grey, pale pressed palm",
        "mood": "shut, though open",
-       "description": "Corin's bare right hand is held upright and flat in the open mouth of the gap, fingers spread and pressed white, just beside the large old print's side. Nothing is there to see: no pane, no shimmer; the grey field, thorn tree and door show sharp past his fingers. Maud, half loaf in hand, stares. The top button is still at his collar.",
+       "description": "Corin is down on one knee, and his bare right hand is held upright and flat in the open mouth of the gap, fingers spread and pressed white, just beside the large old print's side. Nothing is there to see: no pane, no shimmer; the grey field, thorn tree and door show sharp past his fingers. Maud, half loaf in hand, stares. The top button is still at his collar.",
        "state": {}
       },
       {
@@ -2378,7 +2379,7 @@
          "depth": "background",
          "share": 0.15,
          "facing": "down",
-         "doing": "hand fallen to his side, watching"
+         "doing": "risen to his feet, hand fallen to his side, watching"
         },
         {
          "entity": "i_cord",
