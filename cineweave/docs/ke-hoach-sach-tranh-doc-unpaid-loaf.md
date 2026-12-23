@@ -203,3 +203,9 @@ Kết quả lượt Bức Tường (2026-12-23):
 - Hỏng: trang 1 và 5 (vẽ chồng lần hai cháy màu, Tibb và Sunnifa đứng sai chỗ), trang 9 (cửa sáng quá). `soft()` không đủ.
 - Cách dùng từ nay (`colab/collage.py`): cắt nhân vật khỏi ảnh chuẩn, đặt sẵn vào nơi chốn theo toạ độ, mô hình chỉ vẽ một lần; `grade()` kéo màu về đúng bảng màu. Xem trước bố cục được mà không cần GPU.
 - `colab/book_ep12.ipynb`: cảnh Evenland và 14 trang còn lại của tập 1, 2.
+
+Kết quả tập 1 và 2 (2026-12-23): đặt sẵn người rồi vẽ một lần là cách đúng.
+- Đạt: trang 1, 3, 5, 5b, 9, 13, 14 (`look/D_p*.jpg`), cộng 6, 7, 8, 17 từ trước.
+- Vẽ lại: 2, 4, 10 (dấu tay to gấp ba bàn tay Corin, trong khi truyện nói vừa khít; nay `D_face.jpg` có dấu tay đúng cỡ), 11, 11b, 12 (cảnh Evenland bị tăng tương phản nên gắt; 11b còn đổi vai hai người, nay lời vẽ gọi theo màu tóc), 15 (mặt Maud đỏ rực).
+- `colab/book_ep3.ipynb`: bảy trang trên và chín trang tập 3.
+- `colab/film.py`: ghép tranh, tiếng, chữ, tuyết rơi và máy lia thành mp4.
