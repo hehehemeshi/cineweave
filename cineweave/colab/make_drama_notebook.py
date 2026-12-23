@@ -34,8 +34,9 @@ def sh(c):
     if r.returncode: print((r.stdout + r.stderr)[-5000:])
     return r.returncode == 0
 print(out('nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv'), out('lsb_release -ds; nvcc --version | tail -2; g++ --version | head -1; cmake --version | head -1; free -g | head -2'), sep='\\n')
-gb = int(out('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits').split()[0]) / 1024
-assert gb > 20, 'Can GPU L4: Runtime > Change runtime type'
+gb = int(out('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits').split()[0]) / 1024; os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+assert gb > 14, 'Can GPU T4 hoac L4'
+CPU_LAYERS = 4 if gb > 20 else 12  # a small card leaves more of the model in the computer's memory
 OK = sh('g++-13 --version') or sh('apt-get install -y -qq g++-13') or sh('add-apt-repository -y ppa:ubuntu-toolchain-r/test && apt-get update -qq && apt-get install -y -qq g++-13')
 OK = OK and (sh('git config --global url."https://github.com/".insteadOf "git@github.com:"') and sh(f"git clone -q https://github.com/0xShug0/audio.cpp.git && cd audio.cpp && git checkout -q {JOB['commit']} && git submodule update --init --recursive -q"))
 def last(f):
@@ -71,9 +72,9 @@ if OK and CLI:
             if bad > 1: break
             f = f'{kind}_{h}.wav'; t = time.time()
             c = [CLI, '--task', 'tts', '--family', 'fish_drama3', '--backend', 'cuda', '--model', 'model/' + JOB['file'], '--text', text, '--max-tokens', '1500', '--seed', '7', '--threads', str(os.cpu_count()), '--out', f,
-                 '--session-option', 'moe_cpu_expert_layers=4', '--session-option', 'fish_drama3.context_length=4096', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
+                 '--session-option', f'moe_cpu_expert_layers={CPU_LAYERS}', '--session-option', 'fish_drama3.context_length=4096', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
             if refs: c += ['--request-option', 'multi_reference_cond=' + json.dumps(refs, ensure_ascii=False)]
-            good = watch({f'{kind}_{h}': c}, 900); print(kind, h, 'xong' if good else 'LOI', round(time.time() - t), 's')
+            good = watch({f'{kind}_{h}': c}, 1500); print(kind, h, 'xong' if good else 'LOI', round(time.time() - t), 's')
             if good and os.path.exists(f): fs.append(f)
             else: bad += 1
         if len(fs) == len(JOB['scene']):
