@@ -17,8 +17,10 @@ REPO = "https://github.com/hehehemeshi/cineweave.git"
 def main(what, name, *rest):
     with KaggleClient(api_token=os.environ.get("KAGGLE_API_TOKEN", "proxy-injected")) as k:
         api = k.kernels.kernels_api_client
-        r = K.ApiListKernelsRequest(); r.group = KernelsListViewType.PROFILE; r.page_size = 1
-        user = api.list_kernels(r).kernels[0].ref.split("/")[0]
+        user = os.environ.get("KAGGLE_USER")  # saves a call: Kaggle refuses callers who ask too often
+        if not user:
+            r = K.ApiListKernelsRequest(); r.group = KernelsListViewType.PROFILE; r.page_size = 1
+            user = api.list_kernels(r).kernels[0].ref.split("/")[0]
         slug = "cineweave-" + name
 
         def ask(R):
