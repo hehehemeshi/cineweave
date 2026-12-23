@@ -60,7 +60,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "On the third Longest Night the oven of Marlhope is cracked by the great frost, and has eaten all the dry wood without baking a loaf; the road is shut by snow, and no market is set. Maud has stood before the Wall since noon, with one thing to say; and she would have gone in to say it, if any could go in who are not on the cord.",
+          "text": "On the third Longest Night the oven of Marlhope is cracked by the great frost, and has eaten every stack of cut wood without baking a loaf; the road is shut by snow, and no market is set. Maud has stood before the Wall since noon, with one thing to say; and she would have gone in to say it, if any could go in who are not on the cord.",
           "changes": []
         },
         {
@@ -92,7 +92,7 @@
         },
         {
           "id": "e4",
-          "text": "He sets the pot down on the snow, and takes hold of the top button of his coat. He has only to say three words. His thumb has found the mark of her thumb in the crust. 'If I say it,' says Corin, 'I have bought a loaf.' And then, 'Let me have it until dawn.'",
+          "text": "He sets the pot down on the snow, and takes hold of the top button of his coat. He has only to say three words. His thumb has found the mark of her thumb in the crust. 'If I say it,' says Corin, 'I have bought a loaf. I have bought everything I ever had.' Then let him buy it, says Maud, and go home, and come again next year. 'For one night,' says Corin, 'and in by dawn, every year until we are old.' He lets the button go. 'This one I was given. Let me have it until dawn.'",
           "key": true,
           "changes": [
             {
@@ -104,7 +104,7 @@
         },
         {
           "id": "e5",
-          "text": "She would shake him; but he has knelt and taken the lid from the pot, and there is one red coal in it, from his own hearth. 'Is that for the loaf?' says Maud, hoping. 'It is for your hands,' says Corin. She holds them over it, and has to look away.",
+          "text": "She would shake him; but he has knelt and taken the lid from the pot, and there is one red coal in it, from his own hearth. 'Is that for the loaf?' says Maud, hoping. 'It is for your hands,' says Corin. She holds them over it, and has to look away. It will be ash in an hour, she says. 'Not before dawn,' says Corin. 'It is not paid for. It is like old Tibb's candle.'",
           "key": true,
           "changes": [
             {
@@ -115,7 +115,7 @@
         },
         {
           "id": "e6",
-          "text": "When she can speak she tells him that there is no bread in Marlhope, and why. He looks up the lane at the one small dark window. He shuts the lid, and buttons the loaf inside his coat, and takes up the pot.",
+          "text": "When she can speak she tells him that there is no bread in Marlhope, and why. He looks at the red coal, and up the lane at the one small dark window. He shuts the lid, and buttons the loaf inside his coat, and takes up the pot.",
           "changes": []
         }
       ],
@@ -124,7 +124,7 @@
         {
           "beat": "b1",
           "kind": "transition",
-          "text": "It is dusk on the third Longest Night, clear and bitterly cold. Above the last field Marlhope is dark. The great frost has cracked the only oven, and the cracked oven has eaten all the dry wood without baking a loaf. The road is shut by snow, and there is no market.",
+          "text": "It is dusk on the third Longest Night, clear and bitterly cold. Above the last field Marlhope is dark. The great frost has cracked the only oven, and the cracked oven has eaten every stack of cut wood without baking a loaf. The road is shut by snow, and there is no market.",
           "events": [
             "e1"
           ]
@@ -198,7 +198,7 @@
         {
           "beat": "b10",
           "kind": "dialogue",
-          "text": "If I say it, I have bought a loaf.",
+          "text": "If I say it, I have bought a loaf. I have bought everything I ever had.",
           "events": [
             "e4"
           ],
@@ -207,7 +207,7 @@
         {
           "beat": "b11",
           "kind": "action",
-          "text": "Corin lets go of the button, and it is still on his coat. 'Let me have it until dawn,' says Corin.",
+          "text": "'Then buy it, and go home, and come again next year,' says Maud. 'For one night,' says Corin, 'and in by dawn, every year until we are old.' He lets go of the button, and it is still on his coat. 'This one I was given,' says Corin. 'Let me have it until dawn.'",
           "events": [
             "e4"
           ]
@@ -241,7 +241,7 @@
         {
           "beat": "b15",
           "kind": "action",
-          "text": "Maud kneels in the snow across from Corin and holds her two cracked hands over the red coal. For some time she looks the other way, at the hedge.",
+          "text": "Maud kneels in the snow across from Corin and holds her two cracked hands over the red coal. For some time she looks the other way, at the hedge. 'It will be ash in an hour,' says Maud. 'Not before dawn,' says Corin. 'It is not paid for. It is like old Tibb's candle.'",
           "events": [
             "e5"
           ]
@@ -249,7 +249,7 @@
         {
           "beat": "b16",
           "kind": "action",
-          "text": "'The oven is cracked, and the wood is gone,' says Maud at last. 'There is no bread in Marlhope tonight.' Corin shuts the lid. He buttons the loaf inside his coat, and takes up the pot, and looks up the lane at one small dark window.",
+          "text": "'The oven is cracked, and the wood is gone,' says Maud at last. 'There is no bread in Marlhope tonight.' Corin looks at the red coal. He shuts the lid. He buttons the loaf inside his coat, and takes up the pot, and looks up the lane at one small dark window.",
           "events": [
             "e6"
           ]
@@ -407,7 +407,7 @@
         },
         {
           "id": "e5",
-          "text": "A small girl, who has understood none of it, has come up and put both her hands round the warm pot. Maud looks at the two small hands, and stands aside. Corin tips the coal into the oven, and the heat comes faster than the crack can let it go. The window shines red over the snow; all Marlhope comes and eats; and Tibb takes a loaf from Maud, and does not bargain.",
+          "text": "A small girl, who has understood none of it, has come up and put both her hands round the warm pot. Maud looks at the two small hands, and stands aside. Corin tips the coal into the oven, with no wood under it, and the heat comes faster than the crack can let it go. The window shines red over the snow; all Marlhope comes and eats; and Tibb takes a loaf from Maud, and does not bargain. 'Is he not hungry?' says a boy, looking at Corin, who eats nothing. 'He was,' says Maud, 'two years ago.'",
           "changes": [
             {
               "type": "item",
@@ -572,7 +572,7 @@
         {
           "beat": "b14",
           "kind": "action",
-          "text": "Corin lifts the lid and tips the red coal into the oven. The heat comes faster than the crack can let it go. Maud turns up her sleeves, and puts in the first of the dough.",
+          "text": "Corin lifts the lid and tips the red coal into the oven. There is no wood under it, and it wants none. The heat comes faster than the crack can let it go. Maud turns up her sleeves, and puts in the first of the dough.",
           "events": [
             "e5"
           ]
@@ -580,7 +580,7 @@
         {
           "beat": "b15",
           "kind": "action",
-          "text": "The small window shines red over the snow, and all Marlhope comes in out of the dark and eats. Old Tibb takes a loaf from Maud's hand, and does not bargain.",
+          "text": "The small window shines red over the snow. All Marlhope comes in out of the dark, with snow on its boots, and eats the bread too hot to hold. Old Tibb takes a loaf from Maud's hand, and does not bargain. A boy looks at Corin, who is eating nothing. 'Is he not hungry?' says the boy. 'He was,' says Maud, 'two years ago.'",
           "events": [
             "e5"
           ]
@@ -657,7 +657,7 @@
       "events": [
         {
           "id": "e1",
-          "text": "Sunnifa stands in the gap, with Maud and Corin before it; Tibb has stopped at the hedge. Maud holds out the pot, for Corin to take his fire home, and he puts his hands behind his back. Sunnifa makes a loop in the cord for the coal, beside the loaf's one knot, and holds it open. 'I may not beg,' she says. 'I may count. A loaf for a fire. Say it, both of you, and come home with me.'",
+          "text": "Sunnifa stands in the gap, with Maud and Corin before it; Tibb has stopped at the hedge. Maud holds out the pot, for Corin to take his fire home, and he puts his hands behind his back. Sunnifa makes a loop in the cord for the coal, beside the loaf's one knot, and holds it open. 'I may not beg,' she says. 'I may count. A loaf for a fire.' She says no more; but the loop is shaking in her fingers.",
           "changes": [
             {
               "type": "payoff",
@@ -672,7 +672,7 @@
         },
         {
           "id": "e2",
-          "text": "Maud sets the pot on the snow. Her other hand is fast in Corin's sleeve. 'It is even,' she says, and lets him go. He looks at the loaf, and at the coal. 'They were never for each other,' he says. He breaks the loaf, and gives half to Maud, and eats. 'Thank you,' he says; and the bread grows cold in their hands. The loop slips out of the cord in Sunnifa's fingers.",
+          "text": "Maud sets the pot on the snow. Her other hand is fast in Corin's sleeve. 'It is even,' she says, and lets him go. He looks past Sunnifa through the gap, at the grey field and the thorn tree and his own door, for as long as it takes one star to go out; and Sunnifa sees him look, and begins to smile. Then he takes out the loaf, and looks at it, and at the coal. 'They were never for each other,' he says. He breaks the loaf, and gives half to Maud, and eats. 'Thank you,' he says; and the bread grows cold in their hands. The loop slips out of the cord in Sunnifa's fingers.",
           "key": true,
           "changes": [
             {
@@ -880,7 +880,7 @@
         {
           "beat": "b2",
           "kind": "action",
-          "text": "Sunnifa has the cord in her hands. Beside the one knot for the loaf she makes a loop for the coal, and holds it open. 'I may not beg,' says Sunnifa. 'I may count. A loaf for a fire. Say it, both of you, and come home with me.'",
+          "text": "Sunnifa has the cord in her hands. Beside the one knot for the loaf she makes a loop for the coal, and holds it open. 'I may not beg,' says Sunnifa. 'I may count. A loaf for a fire.' She says no more than that; but the loop is shaking in her fingers.",
           "events": [
             "e1"
           ]
@@ -896,7 +896,7 @@
         {
           "beat": "b4",
           "kind": "action",
-          "text": "Corin unbuttons his grey coat and takes out the loaf. He looks at the loaf, and at the coal. 'They were never for each other,' says Corin. He breaks the loaf in two, and gives half to Maud, and eats.",
+          "text": "Corin looks past Sunnifa through the open gap. There are the grey field, and the thorn tree, and his own door. He looks at them for as long as it takes one star to go out. Sunnifa sees him look, and begins to smile.",
           "events": [
             "e2"
           ]
@@ -904,7 +904,7 @@
         {
           "beat": "b5",
           "kind": "action",
-          "text": "The loop slips out of the cord in Sunnifa's fingers. 'Thank you,' says Corin to Maud; and the bread grows cold in their hands.",
+          "text": "Corin unbuttons his grey coat and takes out the loaf. He looks at the loaf, and at the coal. 'They were never for each other,' says Corin. He breaks the loaf in two, and gives half to Maud, and eats.",
           "events": [
             "e2"
           ]
@@ -912,7 +912,7 @@
         {
           "beat": "b6",
           "kind": "action",
-          "text": "Corin puts what is left of his bread inside his coat, and holds out his right hand beside the old prints. The gap is open. Maud can see a grey field through it, and a thorn tree. Corin's hand stops flat on the air.",
+          "text": "The loop slips out of the cord in Sunnifa's fingers. 'Thank you,' says Corin to Maud; and the bread grows cold in their hands. Corin puts what is left of his half inside his coat, and holds out his right hand beside the old prints. The gap is open, and his hand stops flat, as if on snow.",
           "events": [
             "e3"
           ]
