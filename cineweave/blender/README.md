@@ -5,20 +5,23 @@ sau đó dùng lại ở mọi cảnh. Blender lo phối cảnh, bố cục, má
 
 ## Tình trạng
 
+Hướng đang đi: **phông nền là tranh có sẵn** (phạm vi công cộng), **nhân vật sinh một lần** bằng model ảnh mã nguồn mở
+chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu sách tranh.
+
 | Bước | Tình trạng |
 |---|---|
-| 1. Dựng khối 3D bối cảnh và nhân vật từ `elements.json` (`build_assets.py` → `library/*.blend`) | Chạy được |
-| 2. Dàn cảnh, máy quay cho 4 shot đầu của s1-1 (`scenes/s1_1.py`) | Chạy được |
-| 3. Xuất khung phối cảnh cho model ảnh (`layout.py` → `layout/s1-1/<shot>/`) | Chạy được |
-| 4. Sinh tranh nền và tranh nhân vật theo khung đó (`ART.md`) | **Chưa làm**: cần máy có model ảnh |
-| 5. Ghép tranh thành lớp 2D trong Blender (nền nhiều lớp, nhân vật cắt rời, máy lia/đẩy) và render | **Chưa làm**: chờ có tranh ở bước 4 |
+| Tìm phông nền có sẵn (`art/bg/`, nguồn trong `art/SOURCE.md`) | 3 tranh, mới dùng 1 |
+| Sinh nhân vật một lần (`tools/gen_art.py`) và tách nền (`tools/cutout.py`) → `art/ch/` | Chạy được trên CPU, khoảng 1 phút mỗi tấm |
+| Ghép và diễn hoạt 2D trong Blender (`cwb/flat.py`, `scenes/s1_1_flat.py`, `render_flat.py`) | Chạy được: `samples/s1-1_sach-tranh.mp4` (39 giây, 4 shot) |
+| Giữ một nhân vật giống nhau giữa các dáng | **Chưa giải quyết**: mỗi lần sinh ra một người hơi khác |
+| Bám đúng mô tả nhân vật và bố cục nhiều người | **Chưa đạt**: xem cột "lệch" trong `art/SOURCE.md` |
+| Miệng, mắt, bước chân cử động | **Chưa làm**: nhân vật chỉ trượt, nhún và đổi dáng |
+| Tiếng | **Chưa làm**: clip chỉ có phụ đề |
 
-Thử thêm (`storybook_test.py` → `samples/storybook_test.mp4`): dựng từ tranh có sẵn thuộc phạm vi công cộng
-(3 tranh của Arthur Rackham, xem `art_pd/SOURCE.md`). Ra đúng chất phim cổ tích xưa, nhưng nhân vật không phải
-nhân vật của truyện, mỗi nhân vật chỉ có một dáng, và tách nền tự động chỉ được 1 trên 3 tranh.
-
-Bản dựng khối 3D ở bước 1-2 **không phải** hình ảnh cuối cùng (quá thô so với yêu cầu). Nó chỉ còn vai trò
-"bản nháp bố cục": cho ra nét phối cảnh, độ sâu và vị trí, cỡ người đúng theo máy quay để tranh vẽ bám theo.
+Các thử nghiệm trước, giữ lại để tham khảo:
+- `samples/storybook_test.mp4`: dựng hoàn toàn từ tranh có sẵn của Arthur Rackham (`storybook_test.py`, `art_pd/`).
+- Bản dựng khối 3D (`build_assets.py`, `scenes/s1_1.py`, `layout.py`, `layout/`): quá thô để làm hình ảnh cuối;
+  chỉ còn dùng được làm khung phối cảnh. `ART.md` là bộ prompt viết cho hướng đó.
 
 ## Chạy
 
@@ -28,6 +31,11 @@ Cần Python 3.13 và `pip install bpy` (Blender 5.3 dạng module, render bằn
 python build_assets.py              # dựng lại thư viện khối 3D + ảnh xem trước library/preview/
 python layout.py s1_1               # xuất khung phối cảnh cho từng shot
 python render.py s1_1 --still 150   # xem thử một khung của bản dựng khối (out/, không commit)
+
+# hướng 2D sách tranh (cần thêm: opencv-contrib-python-headless, "rembg[cpu]", torch, diffusers, transformers, peft)
+python tools/gen_art.py tools/jobs_s1-1_characters.json   # sinh tranh vào art/raw/ (một lần)
+python tools/cutout.py art/raw/x.png art/ch/x.png         # tách nền một tấm đã chọn
+python render_flat.py s1_1_flat                           # ghép và render -> out/s1-1-flat/
 ```
 
 ## Thư mục
