@@ -34,3 +34,11 @@ Cách giữ nhân vật nhất quán và đúng dáng:
 | `ch/dale-wife_kneel.png` | chỉ tham chiếu (không khung), seed 4 | đạt |
 | `ch/fell-1_sit.png` | lần sinh đầu, seed 21, không tham chiếu | tai trái không rách |
 | `ch/elder-well.png` | props, seed 5 | góc nhìn từ trên xuống, phải ép dẹt khi ghép |
+
+## Cử động
+
+- `ch/<hình>.rig.json`: toạ độ khớp của hình cắt rời. Với hình vẽ theo khung xương thì chép từ `pose/<dáng>.json`
+  (`tools/rig_cutouts.py`); `dale-wife_kneel` và `fell-1_sit` không có khung nên toạ độ cổ, đầu, hông đặt bằng tay (`"hand": true`).
+- `ch/ermyn-1_beckon__open.png`, `__half.png`, `__blink.png`, `ch/ermyn-1_walk__blink.png`: cùng hình gốc, chỉ vùng miệng hoặc mắt
+  được vẽ lại (SDXL inpaint, `tools/jobs_s1-1_3-faces.json`; chọn 1 trong 3 seed).
+- `ermyn-1_kneel` (mặt cúi nghiêng): thử vẽ miệng mở nhưng gần như không đổi, nên shot 4 chỉ có gật đầu, không có cử động miệng.

@@ -1,10 +1,11 @@
 """Xuất hình KHUNG XƯƠNG (chuẩn OpenPose) từ bộ khung 3D, để model ảnh vẽ nhân vật đúng dáng.
 
-    python pose_guides.py     ->  art/pose/<tên dáng>.png  (768x1152, nền đen)
+    python pose_guides.py     ->  art/pose/<tên dáng>.png  (768x1152, nền đen) và <tên dáng>.json (toạ độ các khớp)
 
 Mỗi dáng = tư thế các khớp (độ, như trong scenes/s1_1.py) + hướng quay người so với máy.
 heading 0 = nhìn thẳng vào máy; âm = quay về bên trái khung hình.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -40,6 +41,8 @@ POSES = {
                                      hip_R=(14, 0, 0), knee_R=(20, 0, 0), shoulder_L=(-32, -10, 0),
                                      shoulder_R=(-38, 10, 0), elbow_L=(-88, 0, 0), elbow_R=(-80, 0, 0)), None),
 }
+NAMES = ["nose", "neck", "shoulder_R", "elbow_R", "hand_R", "shoulder_L", "elbow_L", "hand_L", "hip_R", "knee_R",
+         "foot_R", "hip_L", "knee_L", "foot_L", "eye_R", "eye_L", "ear_R", "ear_L"]
 PAIRS = [(1, 2), (1, 5), (2, 3), (3, 4), (5, 6), (6, 7), (1, 8), (8, 9), (9, 10), (1, 11), (11, 12), (12, 13),
          (1, 0), (0, 14), (14, 16), (0, 15), (15, 17)]
 COL = [(255, 0, 0), (255, 85, 0), (255, 170, 0), (255, 255, 0), (170, 255, 0), (85, 255, 0), (0, 255, 0),
@@ -111,6 +114,8 @@ def main():
         if heading > 25:
             hidden.add(16)
         cv2.imwrite(str(out / f"{name}.png"), draw(pts, hidden))
+        (out / f"{name}.json").write_text(json.dumps({"size": [W, H], "kp": {n: [round(x, 1), round(y, 1)] for n, (x, y)
+                                                                             in zip(NAMES, pts)}}))
         print(name)
 
 

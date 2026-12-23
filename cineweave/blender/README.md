@@ -16,7 +16,8 @@ chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu 
 | Giữ một nhân vật giống nhau giữa các dáng | Trang phục, tóc, màu sắc giữ được nhờ tấm chuẩn + ảnh tham chiếu (`samples/s1-1_nhan-vat.jpg`); khuôn mặt còn xê dịch |
 | Điều khiển dáng (quỳ, giơ tay, quay người) | Đạt: khung xương xuất từ bộ khung 3D (`pose_guides.py`) ép model vẽ đúng dáng; đổi lại nhân vật lệch khỏi tấm chuẩn nhiều hơn |
 | Bám đúng mô tả nhân vật và bố cục nhiều người | **Chưa đạt**: xem cột "lệch" trong `art/SOURCE.md` |
-| Miệng, mắt, bước chân cử động | **Chưa làm**: nhân vật chỉ trượt, nhún và đổi dáng |
+| Cử động khớp (đầu, tay, chân) | Có: hình cắt rời thành rối gập khớp (`flat.Puppet`), dùng lại chính khung xương đã vẽ ra nó; chỉ hợp với góc xoay nhỏ |
+| Miệng nói, chớp mắt | Có cho mặt nhìn chính diện: vẽ lại một lần vùng miệng/mắt (`tools/face_variants.py`) rồi đổi hình theo khung; mặt nghiêng cúi chưa làm được |
 | Tiếng | **Chưa làm**: clip chỉ có phụ đề |
 
 Các thử nghiệm trước, giữ lại để tham khảo:
@@ -38,6 +39,8 @@ python tools/gen_art.py tools/jobs_s1-1_1-reference.json  # tấm chuẩn -> art
 python pose_guides.py                                     # khung xương từng dáng -> art/pose/
 python tools/gen_art.py tools/jobs_s1-1_2-poses.json      # các dáng theo tấm chuẩn + khung xương -> art/raw/pose/
 python tools/cutout.py art/raw/x.png art/ch/x.png         # tách nền một tấm đã chọn
+python tools/rig_cutouts.py art/ch/x.png art/raw/x.png art/pose/<dáng>.json   # gắn khung xương -> art/ch/x.rig.json
+python tools/face_variants.py tools/jobs_s1-1_3-faces.json  # miệng mở, mắt nhắm -> art/raw/face/ (chọn, lưu art/ch/x__open.png ...)
 python render_flat.py s1_1_flat                           # ghép và render -> out/s1-1-flat/
 ```
 
