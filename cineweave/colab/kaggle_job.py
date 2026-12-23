@@ -1,4 +1,4 @@
-"""Runs on Kaggle (GPU T4 x2), started by colab/kaggle.py, or on one T4 of Colab (pictures only): python kaggle_job.py voice | draw '<json list of pictures>'
+"""Runs on Kaggle (GPU T4 x2), started by colab/kaggle.py, or on one T4 of Colab (pictures only): python kaggle_job.py voice | draw '<json list of pictures>' | both '<json>' (one after the other: only one GPU run at a time)
 A picture is {page, seed, steps: 4|8, area: pixels of each reference}.
 The painter must be in 8 bits: in 4 bits (nf4, whole) it came out speckled, with strange faces, and in plain fp16 black (trial of 2026-12-23).
 So it lies across both cards; a single T4 is too small for it."""
@@ -131,5 +131,8 @@ if __name__ == "__main__":
     what = sys.argv[1]
     if what == "voice":
         voice()
+    elif what == "both":
+        codes = [subprocess.run([sys.executable, "-u", __file__, *a]).returncode for a in (["voice"], ["draw", sys.argv[2]])]
+        say("BOTH DONE, voice and pictures:", codes)
     else:
         {"draw": draw, "read": read, "paint": paint}[what](json.loads(sys.argv[2]))

@@ -1,5 +1,5 @@
 """Runs a job on Kaggle's free GPU T4 x2 and brings the result back. Needs `pip install kagglesdk` and a Kaggle token, which the caller's environment supplies.
-  python colab/kaggle.py push <name> <commit> voice | draw '<json>'   start (a private notebook)
+  python colab/kaggle.py push <name> <commit> voice | draw '<json>' | both '<json>'   start (a private notebook)
   python colab/kaggle.py state <name>
   python colab/kaggle.py log <name>
   python colab/kaggle.py pull <name> <folder>
@@ -29,7 +29,7 @@ def main(what, name, *rest):
         if what == "push":
             commit, *job = rest
             r = K.ApiSaveKernelRequest(); r.slug = f"{user}/{slug}"; r.new_title = slug; r.language = "python"; r.kernel_type = "script"; r.is_private = True
-            r.enable_gpu = True; r.enable_internet = True; r.machine_shape = "NvidiaTeslaT4"; r.kernel_execution_type = K.KernelExecutionType.SAVE_AND_RUN_ALL; r.session_timeout_seconds = 3 * 3600
+            r.enable_gpu = True; r.enable_internet = True; r.machine_shape = "NvidiaTeslaT4"; r.kernel_execution_type = K.KernelExecutionType.SAVE_AND_RUN_ALL; r.session_timeout_seconds = 9 * 3600
             r.text = f"""import subprocess, sys
 print(subprocess.run('nvidia-smi -L; free -g | head -2; df -h /tmp /kaggle/working; nvcc --version | tail -2; g++ --version | head -1', shell=True, capture_output=True, text=True).stdout, flush=True)
 subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', {REPO!r}, '/tmp/cw'], check=True)

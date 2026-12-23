@@ -229,3 +229,7 @@ Tìm trên GitHub (2026-12-23):
 Người dùng không có A100, có L4 (24 GB), ngày 2026-12-23:
 - Giọng: `colab/drama_try.ipynb` chạy Drama 3 bản GGUF Q3 (18,9 GiB, `Jmica/Drama-3-GGUF`) bằng audio.cpp, biên dịch từ mã nguồn, 4 lớp chuyên gia đặt ở CPU cho đỡ chật.
 - Tranh: `colab/book_l4.ipynb` nén mô hình vẽ còn 4 bit; mỗi lượt chỉ vẽ 12 trang, 3 bản mỗi trang. Lượt này: phần còn thiếu của tập 1 và 2. Tập 3 để lượt sau (đổi `NOW`).
+
+Chuyển sang Kaggle (hai T4, miễn phí), 2026-12-23: `colab/kaggle.py` gửi bài và lấy kết quả, `colab/kaggle_job.py` chạy bên đó.
+- Tranh: 4 bit trên một T4 ra lấm tấm và méo mặt, bỏ. 8 bit chia hai card giữ đúng nhân vật; 4 bước tốt ngang 8 bước, khoảng 5 phút một tranh.
+- Vì vậy Colab miễn phí (một T4) không vẽ được, notebook `book_l4.ipynb` (4 bit) cũng không nên dùng.
