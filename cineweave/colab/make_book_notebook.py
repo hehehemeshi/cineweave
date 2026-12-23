@@ -167,7 +167,7 @@ def unpack(nb, folder):
         sys.exit("no pictures in this notebook's outputs: was it saved after the last cell ran?")
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name, data in json.loads(m[1]).items():
-        assert re.fullmatch(r"[\w.]+\.(jpg|mp4|json)", name), name
+        assert re.fullmatch(r"[\w.]+\.(jpg|mp4|json|ogg)", name), name
         (Path(folder) / name).write_bytes(base64.b64decode(data))
         print(name)
 

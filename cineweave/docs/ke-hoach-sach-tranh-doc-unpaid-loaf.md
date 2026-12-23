@@ -214,3 +214,8 @@ Người dùng xem tập 1 (2026-12-23) và chê ba điều:
 - Corin đổi mặt, tóc dài thành tóc ngắn. Nguyên nhân: trang 6, 7, 8, 14 sửa từ tranh thử đầu tiên, trước khi khuôn mặt được duyệt; Maud ở các trang ấy cũng khác. Quy tắc từ nay: mọi trang có người đều ghép từ hình đã duyệt (`P_*`), không sửa từ tranh cũ. Sáu trang quầy bánh (6, 7, 8, 13, 14, 15) vẽ lại trong `colab/book_ep3.ipynb`; mô hình đếm tay chân nay hỏi thêm tóc Corin có ngắn không.
 - Quá nhiều "said". Lời để nghe nay nằm riêng ở `heard.json`: ai nói, câu gì, nói thế nào. Chỉ cắt câu dẫn; bản truyện giữ nguyên.
 - Giọng chưa phải người kể chuyện. Đang thử VoxCPM2 (Apache 2.0): nhận chỉ dẫn cách nói cho từng câu; giọng tạo từ lời mô tả, không nhái ai.
+
+Dàn giọng (2026-12-23, người dùng yêu cầu mỗi nhân vật một giọng, sinh trên Colab):
+- `colab/cast.py`: bảy giọng tạo từ lời mô tả (người dẫn chuyện, Corin, Maud, Sunnifa, Tibb, cô bé, cậu bé). `heard.json` có đủ 5 tập, 267 câu, mỗi câu ghi người nói và cách nói.
+- Bản tạm chọn: tiếng Việt lấy bản 1, riêng Corin bản 2; tiếng Anh lấy bản 2, riêng Sunnifa và Tibb bản 1. Chờ người dùng nghe.
+- `colab/voice_book.ipynb`: đọc cả hai thứ tiếng; Whisper nghe lại từng câu, câu nào sai chữ thì đọc lại, tối đa ba lần.
