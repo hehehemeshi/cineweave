@@ -695,7 +695,8 @@
         "c_maud",
         "c_tibb",
         "i_cup",
-        "sp_lastfield"
+        "sp_lastfield",
+        "c_corin"
        ],
        "size": "extreme_wide",
        "angle": "over_shoulder",
@@ -739,7 +740,8 @@
        ],
        "entities": [
         "c_maud",
-        "sp_lastfield"
+        "sp_lastfield",
+        "c_corin"
        ],
        "size": "medium_wide",
        "angle": "eye",
@@ -1896,6 +1898,14 @@
          "doing": "tense: eyes narrowed, mouth shut hard"
         },
         {
+         "entity": "c_corin",
+         "region": "right",
+         "depth": "background",
+         "share": 0.04,
+         "facing": "up toward the village",
+         "doing": "lonely and searching: small before the gap, pack on his back, loaf in his arms"
+        },
+        {
          "entity": "i_cup",
          "region": "bottom_left",
          "depth": "foreground",
@@ -1972,6 +1982,14 @@
          "share": 0.4,
          "facing": "screen right, into the gap",
          "doing": "hope and terror: eyes wide on him, mouth open, arm stretched to the fingertips"
+        },
+        {
+         "entity": "c_corin",
+         "region": "right",
+         "depth": "midground",
+         "share": 0.25,
+         "facing": "screen left, out of the gap",
+         "doing": "sudden joy: eyes bright, running, right hand stretched out, loaf in his left arm"
         },
         {
          "entity": "sp_lastfield",

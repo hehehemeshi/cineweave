@@ -1,0 +1,27 @@
+{
+ "project_id": "unpaid-loaf-2",
+ "task_id": "sa-script",
+ "role": "story_architect",
+ "artifact_type": "scene_script",
+ "schema_version": "1.0",
+ "base_version": 4,
+ "content": {
+  "ops": [
+   {
+    "op": "set",
+    "file": "journey/stage-02.json",
+    "path": [
+     "scenes",
+     "id=s2-3",
+     "present"
+    ],
+    "value": [
+     "c_maud",
+     "c_tibb",
+     "c_corin"
+    ]
+   }
+  ]
+ },
+ "rationale": "Corin acts on the page in s2-3 (stands at the gap, goes in, runs back), so he must be listed as present for the pictures."
+}
