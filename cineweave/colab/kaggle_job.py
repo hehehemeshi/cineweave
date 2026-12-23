@@ -1,10 +1,10 @@
-"""Runs on Kaggle (GPU T4 x2), started by colab/kaggle.py: python kaggle_job.py voice | draw '<json list of pictures>'
+"""Runs on Kaggle (GPU T4 x2), started by colab/kaggle.py, or on one T4 of Colab (pictures only): python kaggle_job.py voice | draw '<json list of pictures>'
 A picture is {page, seed, steps: 4|8, area: pixels of each reference, half: compute in fp16}."""
 import json, math, os, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = Path("/kaggle/working/out")
+OUT = Path(os.environ.get("CW_OUT", "/kaggle/working/out"))  # on Colab: CW_OUT=/content/out
 REPO, REV = "seochan99/Qwen-Image-Edit-2511-bnb-nf4", "13ad7a9d0890fc08014b7765e0be274093cbe7b9"  # Apache 2.0, 4 bits
 FAST = "lightx2v/Qwen-Image-Edit-2511-Lightning"
 T0 = time.time()
@@ -109,7 +109,8 @@ def draw(jobs):
     me = [sys.executable, __file__]
     subprocess.run([*me, "read", json.dumps(jobs)], check=True, env={**env, "CUDA_VISIBLE_DEVICES": "0"}); say("requests read")
     subprocess.run([sys.executable, "-c", f"from huggingface_hub import snapshot_download as d; d({REPO!r}, revision={REV!r}, allow_patterns=['transformer/*'])"], check=True, env=env); say("painter downloaded")
-    ps = [subprocess.Popen([*me, "paint", json.dumps(jobs[c::2])], env={**env, "CUDA_VISIBLE_DEVICES": str(c)}) for c in range(2) if jobs[c::2]]
+    cards = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout.count("GPU ")
+    ps = [subprocess.Popen([*me, "paint", json.dumps(jobs[c::2])], env={**env, "CUDA_VISIBLE_DEVICES": str(c)}) for c in range(cards) if jobs[c::cards]]
     codes = [p.wait() for p in ps]; say("DONE", codes, len(list(OUT.glob("*.png"))), "pictures")
     assert not any(codes)
 
