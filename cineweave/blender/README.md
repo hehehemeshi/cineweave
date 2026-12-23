@@ -13,7 +13,8 @@ chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu 
 | Tìm phông nền có sẵn (`art/bg/`, nguồn trong `art/SOURCE.md`) | 3 tranh, mới dùng 1 |
 | Sinh nhân vật một lần (`tools/gen_art.py`) và tách nền (`tools/cutout.py`) → `art/ch/` | Chạy được trên CPU, khoảng 1 phút mỗi tấm |
 | Ghép và diễn hoạt 2D trong Blender (`cwb/flat.py`, `scenes/s1_1_flat.py`, `render_flat.py`) | Chạy được: `samples/s1-1_sach-tranh.mp4` (39 giây, 4 shot) |
-| Giữ một nhân vật giống nhau giữa các dáng | **Chưa giải quyết**: mỗi lần sinh ra một người hơi khác |
+| Giữ một nhân vật giống nhau giữa các dáng | Trang phục, tóc, màu sắc giữ được nhờ tấm chuẩn + ảnh tham chiếu (`samples/s1-1_nhan-vat.jpg`); khuôn mặt còn xê dịch |
+| Điều khiển dáng (quỳ, giơ tay, quay người) | **Chưa đạt**: model bám dáng của tấm chuẩn, bỏ qua phần lớn yêu cầu về dáng |
 | Bám đúng mô tả nhân vật và bố cục nhiều người | **Chưa đạt**: xem cột "lệch" trong `art/SOURCE.md` |
 | Miệng, mắt, bước chân cử động | **Chưa làm**: nhân vật chỉ trượt, nhún và đổi dáng |
 | Tiếng | **Chưa làm**: clip chỉ có phụ đề |
@@ -33,7 +34,8 @@ python layout.py s1_1               # xuất khung phối cảnh cho từng shot
 python render.py s1_1 --still 150   # xem thử một khung của bản dựng khối (out/, không commit)
 
 # hướng 2D sách tranh (cần thêm: opencv-contrib-python-headless, "rembg[cpu]", torch, diffusers, transformers, peft)
-python tools/gen_art.py tools/jobs_s1-1_characters.json   # sinh tranh vào art/raw/ (một lần)
+python tools/gen_art.py tools/jobs_s1-1_1-reference.json  # tấm chuẩn -> art/raw/ref/ (chọn, tách nền, lưu art/ref/)
+python tools/gen_art.py tools/jobs_s1-1_2-poses.json      # các dáng theo tấm chuẩn -> art/raw/pose/
 python tools/cutout.py art/raw/x.png art/ch/x.png         # tách nền một tấm đã chọn
 python render_flat.py s1_1_flat                           # ghép và render -> out/s1-1-flat/
 ```
