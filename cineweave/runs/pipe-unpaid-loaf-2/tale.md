@@ -472,5 +472,62 @@ Beyond the gap the brown bird sang two notes; and the gap closed before the answ
 
 Corin laid down his palm on the snow beside the two old hands and whistled those same two notes, and waited. Then it was Maud who answered, with three notes.
 
-And Corin laughed, though his face was wet, and took up the iron pot, and he and Maud walked up the white field together. Old Tibb had gone ahead of them to the hedge, and was holding open the gate. There was grey ash on the red coal, the first that it had ever had; and Maud broke a dry twig from the thorn, and laid it on.
+And Corin laughed, though his face was wet, and took up the iron pot, and he and Maud walked up the white field together. Old Tibb had gone ahead of them to the hedge, and was holding open the gate. There was grey ash on the red coal, the first that it had ever had.
 
+"It never did that before," said Corin.
+
+"It is a coal like any other now," said Maud. "Somebody will have to feed it." And she broke a dry twig from the thorn, and laid it on.
+
+
+And a year had passed away, and here was the Longest Night once more.
+
+The lanterns were lit upon the poles that stood all round the green of Marlhope. Behind the board of the stall stood Maud, selling loaves and cakes; and Corin worked beside her. He had flour to his elbows, and there was no button at the top of his grey coat.
+
+Then came the folk of the Evenland up the lane, two by two; and foremost of them went Sunnifa, looking very severe. She came to the stall, and took from a pouch a round horn button, and laid it on the board.
+
+"A loaf, baker," said Sunnifa.
+
+Corin put a loaf into her hands that was steaming warm.
+
+"It is even," they said, both of them together. And for a while neither let go of the loaf.
+
+The people in grey went on their way over the green; and one had been left behind. She was a little girl, and she wore a grey hood. And there was not anyone holding her hand, as there is always someone holding children's hands when they are going to the market. She stood looking at a bun that lay upon the board.
+
+Maud saw her looking, and took up the bun, and put it into both the child's hands.
+
+"What does it cost?" said the child.
+
+Maud's mouth opened to speak, and then shut again; for the word "Nothing" was already on her tongue. Once that word had come through her lips at the very same place where she now stood. And she looked at Corin, and saw his face suddenly become white as a blossom in the spring. And he said nothing, but his eyes were still upon her.
+
+"A song," said Maud.
+
+The child thought for a moment. And then she whistled two notes, and looked at Maud, and waited for the answer. And Maud answered her with three.
+
+The little girl laughed, because they were the wrong notes.
+
+"It is even," said Maud.
+
+"It is even," said the little girl, and bit into the bun.
+
+And Corin took hold of the edge of the board with both his floury hands.
+
+
+It was Yule morning, and the grey light before sunrise. Maud and Corin stood at the thorn hedge with old Tibb. Far down the last field the people in grey went through the gap, two by two, and Sunnifa counted them with the cord in her hands.
+
+Last of all came the child, walking by herself, half of a bun in her hand, and nothing else. She stopped at the edge of the gap, close by the two old hand prints, and laid her own small hand in the small one; and it fitted like a glove that she knew.
+
+Nobody breathed at the thorn hedge. Old Tibb had pulled off his mitten, and was holding his bare hand out before him, flat.
+
+Then the child put out her hand to the gap; and her hand went straight into the air.
+
+The little girl ran in like a swallow. Sunnifa tied two knots in the cord, and drew them close together, and the gap was gone.
+
+"Fifty years I have stood here," said Tibb, "in case there should be another."
+
+He looked at his bare hand, and drew on his mitten again.
+
+"I am hungry," he said.
+
+Then he turned his back on the Wall and went up the lane, and Maud and Corin followed him to breakfast.
+
+And the hedge stood alone in the first light of the morning, for the first time in fifty years; for there was nobody lost.

@@ -472,4 +472,62 @@ Bên kia khe cửa, con chim nâu hót hai nốt; và khe cửa khép lại trư
 
 Corin đặt lòng bàn tay lên tuyết, bên cạnh hai bàn tay cũ, huýt đúng hai nốt ấy, và đợi. Rồi chính Maud là người đáp lại, bằng ba nốt.
 
-Và Corin cười, dù mặt chàng ướt, rồi chàng xách cái nồi sắt lên, cùng Maud đi ngược lên cánh đồng trắng. Lão Tibb đã lên trước hai người, đến hàng rào, và đang giữ cánh cổng mở. Trên hòn than đỏ có một lớp tro xám, lớp tro đầu tiên của nó từ trước đến nay; và Maud bẻ một cành gai khô trên hàng rào, đặt lên hòn than.
+Và Corin cười, dù mặt chàng ướt, rồi chàng xách cái nồi sắt lên, cùng Maud đi ngược lên cánh đồng trắng. Lão Tibb đã lên trước hai người, đến hàng rào, và đang giữ cánh cổng mở. Trên hòn than đỏ có một lớp tro xám, lớp tro đầu tiên của nó từ trước đến nay.
+
+“Trước giờ nó chưa thế bao giờ,” Corin nói.
+
+“Giờ nó là một hòn than như mọi hòn than khác,” Maud nói. “Rồi phải có người tiếp củi cho nó.” Và nàng bẻ một cành gai khô trên hàng rào, đặt lên hòn than.
+
+
+Rồi một năm trôi qua, và Đêm Dài Nhất lại về.
+
+Những ngọn đèn lồng đã thắp trên các cây cột quanh bãi chợ Marlhope. Sau tấm ván của quầy hàng, Maud đứng bán bánh mì và bánh ngọt; và Corin làm việc bên cạnh nàng. Bột dính đến tận khuỷu tay chàng, và trên cùng tấm áo xám của chàng không có chiếc cúc nào.
+
+Rồi người Evenland đi lên theo con đường làng, từng đôi một; và đi đầu là Sunnifa, vẻ mặt rất nghiêm. Chị đến bên quầy, lấy trong túi ra một chiếc cúc sừng tròn, đặt lên tấm ván.
+
+“Một ổ bánh, anh thợ bánh,” Sunnifa nói.
+
+Và Corin đặt vào tay chị một ổ bánh còn bốc hơi nóng.
+
+“Thế là sòng phẳng,” hai chị em cùng nói. Và một lúc lâu, chẳng ai chịu buông ổ bánh ra.
+
+Rồi những người áo xám đi tiếp qua bãi chợ; và có một người bị bỏ lại. Đó là một cô bé con, đội mũ trùm xám. Và chẳng có ai nắm tay cô bé, như người ta vẫn luôn nắm tay trẻ con khi đi chợ. Cô bé đứng nhìn một cái bánh ngọt nằm trên tấm ván.
+
+Maud thấy cô bé nhìn, liền cầm cái bánh lên, đặt vào cả hai bàn tay nó.
+
+“Phải trả gì ạ?” đứa bé hỏi.
+
+Maud mở miệng định nói, rồi lại ngậm miệng; vì mấy tiếng “Không gì cả” đã ở sẵn đầu lưỡi. Đã có một lần, lời ấy bật ra khỏi môi nàng, ở đúng chỗ nàng đang đứng đây. Nàng nhìn Corin, và thấy mặt chàng bỗng trắng như một đóa hoa mùa xuân. Chàng không nói gì, nhưng mắt chàng vẫn không rời nàng.
+
+“Một bài hát,” Maud nói.
+
+Đứa bé nghĩ một lát. Rồi nó huýt hai nốt, nhìn Maud, và đợi tiếng đáp. Và Maud đáp lại bằng ba nốt.
+
+Cô bé bật cười, vì mấy nốt ấy sai bét.
+
+“Thế là sòng phẳng,” Maud nói.
+
+“Thế là sòng phẳng,” cô bé nói, rồi cắn một miếng bánh.
+
+Và Corin bám lấy mép tấm ván bằng cả hai bàn tay đầy bột.
+
+
+Sáng Yule, trong ánh sáng xám trước lúc mặt trời mọc. Maud và Corin đứng bên hàng rào gai cùng lão Tibb. Xa tít dưới cánh đồng cuối, những người áo xám đi qua khe cửa, từng đôi một, và Sunnifa đếm họ, sợi dây trong tay.
+
+Sau cùng là đứa bé, đi một mình, trên tay có nửa cái bánh ngọt, ngoài ra chẳng có gì. Nó dừng lại ở mép khe cửa, sát bên hai dấu tay cũ, và đặt bàn tay nhỏ của mình vào dấu tay nhỏ; và bàn tay vừa khít, như xỏ vào một chiếc găng quen.
+
+Bên hàng rào gai, chẳng ai dám thở. Lão Tibb đã tháo găng, và đang chìa bàn tay trần ra trước mặt, xòe phẳng.
+
+Rồi đứa bé đưa tay về phía khe cửa; và bàn tay nó đi thẳng vào khoảng không.
+
+Cô bé chạy vụt vào như một con én. Sunnifa thắt hai cái nút trên sợi dây, kéo chúng sát lại bên nhau, và khe cửa biến mất.
+
+“Năm mươi năm lão đứng ở đây,” Tibb nói, “phòng khi lại có thêm một đứa nữa.”
+
+Lão nhìn bàn tay trần của mình, rồi xỏ găng vào.
+
+“Lão đói rồi,” lão nói.
+
+Và lão quay lưng lại Bức Tường, đi lên con đường làng; Maud và Corin theo sau lão về ăn sáng.
+
+Và hàng rào đứng một mình trong ánh sáng đầu tiên của buổi sớm, lần đầu tiên sau năm mươi năm; vì chẳng còn ai bị lạc.
