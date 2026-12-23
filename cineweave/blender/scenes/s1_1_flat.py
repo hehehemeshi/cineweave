@@ -22,7 +22,7 @@ def build():
     walk = flat.Cutout("ermyn-1_walk", ART / "ch" / "ermyn-1_walk.png", bg, 0.165)
     beckon = flat.Cutout("ermyn-1_beckon", ART / "ch" / "ermyn-1_beckon.png", bg, 0.165)
     kneel = flat.Cutout("dale-wife_kneel", ART / "ch" / "dale-wife_kneel.png", bg, 0.098)
-    tend = flat.Cutout("ermyn-1_tend", ART / "ch" / "ermyn-1_tend.png", bg, 0.088)
+    tend = flat.Cutout("ermyn-1_kneel", ART / "ch" / "ermyn-1_kneel.png", bg, 0.090)
     well.show(1).at(1, 0.475, 0.895, squash=0.6)
 
     # sh1 (7s): toàn cảnh, máy hạ chậm từ trời xuống bãi cỏ có cái giếng; chưa có ai
@@ -54,14 +54,14 @@ def build():
     walk.show(n, False)
     beckon.show(n).walk(n, 324, mid, b, scale=(smid, 1.25))
 
-    # sh4 (12s): cận cảnh trên bãi cỏ. Người mẹ quỳ ôm con; Ermyn cúi xuống bên đứa bé rồi ngẩng lên nói.
+    # sh4 (12s): cận cảnh trên bãi cỏ. Người mẹ quỳ ôm con; Ermyn quỳ bên cạnh, vươn tay tới đứa bé.
     beckon.show(325, False)
-    flat.camera(sc, 325, bg, 0.405, 0.862, 0.25)
-    flat.camera(sc, 468, bg, 0.405, 0.858, 0.215)
+    flat.camera(sc, 325, bg, 0.410, 0.862, 0.25)
+    flat.camera(sc, 468, bg, 0.410, 0.858, 0.215)
     kneel.show(325).at(325, 0.372, 0.930)
     tend.show(325)
-    for f, u, t in ((325, 0.452, -3), (336, 0.440, 2), (392, 0.440, 2.6), (404, 0.444, -1), (468, 0.444, -1)):
-        tend.at(f, u, 0.930, tilt=t)
+    for f, u, t in ((325, 0.462, 4), (340, 0.448, 0), (392, 0.448, -1.5), (410, 0.450, 1), (468, 0.450, 1)):
+        tend.at(f, u, 0.932, tilt=t)                                      # Ermyn quỳ xuống, vươn tay tới đứa bé
     for f, t in ((325, 0), (360, 0.8), (400, 0), (440, 0.8), (468, 0)):   # người mẹ đung đưa rất nhẹ
         kneel.at(f, 0.372, 0.930, tilt=t)
     end = 468

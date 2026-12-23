@@ -15,20 +15,22 @@ Lấy từ Open Access của Cleveland Museum of Art (giấy phép CC0), thu nh�
 Sinh bằng Stable Diffusion XL base 1.0 với LoRA SDXL-Lightning 8 bước, chạy tại chỗ trên CPU (`tools/gen_art.py`),
 rồi tách nền bằng rembg (`tools/cutout.py`). Prompt và seed nằm trong `tools/jobs_s1-1_*.json`.
 
-Cách giữ nhân vật nhất quán:
+Cách giữ nhân vật nhất quán và đúng dáng:
 1. `jobs_s1-1_1-reference.json`: sinh 4 phương án **tấm chuẩn** cho mỗi nhân vật, chọn 1, tách nền, đặt lên nền kem → `ref/<nhân vật>_card.png`.
-2. `jobs_s1-1_2-poses.json`: sinh các dáng khác với tấm chuẩn làm ảnh tham chiếu (IP-Adapter Plus, mức bám 0.4), chọn 1 trong 2 seed, tách nền → `ch/`.
+2. `pose_guides.py`: dựng dáng trên bộ khung 3D rồi xuất **hình khung xương** → `pose/<tên dáng>.png`.
+3. `jobs_s1-1_2-poses.json`: sinh từng dáng với tấm chuẩn làm ảnh tham chiếu (IP-Adapter Plus, mức 0.4) và khung xương ép dáng
+   (ControlNet OpenPose, mức 0.9); chọn 1 trong 2 seed, tách nền → `ch/`. Cần khoảng 13 GB RAM, 70 giây mỗi tấm trên CPU.
 
-| File | Lấy từ | Lệch so với `elements.md` hoặc so với dáng yêu cầu |
+| File | Lấy từ | Lệch so với `elements.md` hoặc so với tấm chuẩn |
 |---|---|---|
 | `ref/ermyn-1_card.png` | reference, seed 2 | đi ủng thay vì chân trần; váy không vén tới gối; không cầm Chén |
-| `ch/ermyn-1_walk.png` | poses, `ermyn-1_walk` seed 1 | khuôn mặt hơi khác tấm chuẩn; không cầm Chén |
-| `ch/ermyn-1_beckon.png` | poses, `ermyn-1_beckon` seed 1 | tay đưa ngang chứ không giơ cao vẫy |
-| `ch/ermyn-1_tend.png` | poses, `ermyn-1_kneel` seed 4 | model không vẽ được dáng quỳ: đây là dáng đứng cúi đầu, cắt ngang đùi |
+| `ch/ermyn-1_walk.png` | khung `walk_front_cup`, seed 4 | váy nhạt màu hơn tấm chuẩn, mặt khác; vật cầm tay không rõ là chén; tay kia cầm thêm một que gỗ |
+| `ch/ermyn-1_beckon.png` | khung `beckon_front`, seed 4 | cùng người với `walk`; ảnh gốc cụt bàn chân |
+| `ch/ermyn-1_kneel.png` | khung `kneel_reach_left`, seed 1 | tóc búi thay vì bím; còn sót một mảng nền cạnh cánh tay |
 | `ref/gerwin-1_card.png` | reference, seed 1 | tay cầm kiếm tuốt trần; không có sẹo ở lông mày |
-| `ch/gerwin-1_stand.png`, `ch/gerwin-1_look.png` | poses, seed 1 | vẫn cầm kiếm dù prompt yêu cầu tay không |
+| `ch/gerwin-1_stand.png`, `ch/gerwin-1_look.png` | khung `stand_3q_left_*`, seed 1 | áo choàng ngả màu kem thay vì xám; vẫn cầm kiếm; trẻ hơn tấm chuẩn |
 | `ref/dale-wife_card.png` | reference, seed 1 | đứa bé nhỏ tuổi hơn mô tả |
-| `ch/dale-wife_carry.png` | poses, seed 1 | nhìn chính diện thay vì nghiêng sang phải |
-| `ch/dale-wife_kneel.png` | poses, seed 4 | đạt |
+| `ch/dale-wife_carry.png` | khung `carry_walk_right`, seed 4 | đứa bé quấn tã như trẻ sơ sinh |
+| `ch/dale-wife_kneel.png` | chỉ tham chiếu (không khung), seed 4 | đạt |
 | `ch/fell-1_sit.png` | lần sinh đầu, seed 21, không tham chiếu | tai trái không rách |
 | `ch/elder-well.png` | props, seed 5 | góc nhìn từ trên xuống, phải ép dẹt khi ghép |
