@@ -1,6 +1,6 @@
 """Trial pictures for the picture book, on Colab.
 
-  python3 colab/make_book_notebook.py make   -> colab/book_ep3.ipynb
+  python3 colab/make_book_notebook.py make   -> colab/book_l4.ipynb
   python3 colab/make_book_notebook.py unpack <saved notebook> <folder>
 How limbs are kept in order: a strong editing model; one person added at a time to an approved place; one gesture to a
 picture, and hands that have nothing to do are out of sight; several drawings of each page, counted over by a second model.
@@ -64,14 +64,16 @@ PAGES = {
     "p23": (2, 1, 1280, 704, 6, [([on("D_wall", ("corin", 655, 588, 190, 1), ("maud", 300, 770, 600, 1))], f"{ONE} the woman in front, seen from the side, runs to the right over the snow towards the gap, holding up her brown skirt with one hand and stretching out the other, calling. The man, small and far away in the gap, has turned round to her; he holds a small round brown loaf under one arm and stretches his other hand out to her. Footprints in the snow. Exactly two people, far apart.")]),
     "p24": (1, 0, 1280, 704, 5, [([on("D_faceshut", ("maud", 950, 1090, 1000, 0))], f"{ONE} the woman lays one palm flat upon the snow wall, not far from the two old handprints, and leans her forehead towards it, grieving, her eyes lowered; her other arm hangs down. The two handprints stay as they are. Only one person.")]),
 }
+NOW = "p02 p04 p06 p07 p08 p10 p11 p11b p12 p13 p14 p15".split()  # what this run draws: the rest of episodes 1 and 2; episode 3 waits for the next one
+PAGES = {k: (*PAGES[k][:4], 3, PAGES[k][5]) for k in NOW}
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
        '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head, "short_hair": true if there is a fair-haired man whose hair does not reach below his jaw}')
 
 CELLS = [
-    ("md", "# Sách tranh: tập 3 và mười hai trang vẽ lại\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 80 phút."),
-    ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nT0 = time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 35, 'Can GPU A100: Runtime > Change runtime type'"),
+    ("md", "# Sách tranh: mười hai trang còn thiếu của tập 1 và 2\n\nChọn GPU **L4** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng một tiếng đến một tiếng rưỡi."),
+    ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nT0 = time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 20, 'Can GPU L4: Runtime > Change runtime type'"),
     ("code", """# 2. The good pictures of the first trial, the ground for these
 exec(JOB['tools'])
 ref = {n: Image.open(io.BytesIO(base64.b64decode(b))) for n, b in JOB['look'].items()}
@@ -81,7 +83,7 @@ print(list(ref))"""),
     ("code", """# 3. The strong editing model, made small enough for the card
 from diffusers import BitsAndBytesConfig as DQ, FlowMatchEulerDiscreteScheduler, PipelineQuantizationConfig, QwenImageEditPlusPipeline
 from transformers import BitsAndBytesConfig as TQ
-q = PipelineQuantizationConfig(quant_mapping={'transformer': DQ(load_in_8bit=True), 'text_encoder': TQ(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16)})
+q = PipelineQuantizationConfig(quant_mapping={'transformer': DQ(load_in_8bit=True) if GB > 35 else DQ(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16), 'text_encoder': TQ(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16)})
 sch = FlowMatchEulerDiscreteScheduler.from_config({'base_image_seq_len': 256, 'base_shift': math.log(3), 'max_image_seq_len': 8192, 'max_shift': math.log(3), 'num_train_timesteps': 1000, 'shift': 1.0, 'shift_terminal': None, 'time_shift_type': 'exponential', 'use_dynamic_shifting': True})
 big = QwenImageEditPlusPipeline.from_pretrained(JOB['qwen'], scheduler=sch, quantization_config=q, torch_dtype=torch.bfloat16)
 big.load_lora_weights(JOB['fast'], weight_name=JOB['fast_file'])
@@ -153,8 +155,8 @@ def make():
         if kind == "code":
             c.update(execution_count=None, outputs=[])
         cells.append(c)
-    nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "A100", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
-    out = ROOT / "colab/book_ep3.ipynb"
+    nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "L4", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
+    out = ROOT / "colab/book_l4.ipynb"
     out.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out.relative_to(ROOT))
 
