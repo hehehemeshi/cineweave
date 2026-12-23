@@ -13,6 +13,10 @@ sau đó dùng lại ở mọi cảnh. Blender lo phối cảnh, bố cục, má
 | 4. Sinh tranh nền và tranh nhân vật theo khung đó (`ART.md`) | **Chưa làm**: cần máy có model ảnh |
 | 5. Ghép tranh thành lớp 2D trong Blender (nền nhiều lớp, nhân vật cắt rời, máy lia/đẩy) và render | **Chưa làm**: chờ có tranh ở bước 4 |
 
+Thử thêm (`storybook_test.py` → `samples/storybook_test.mp4`): dựng từ tranh có sẵn thuộc phạm vi công cộng
+(3 tranh của Arthur Rackham, xem `art_pd/SOURCE.md`). Ra đúng chất phim cổ tích xưa, nhưng nhân vật không phải
+nhân vật của truyện, mỗi nhân vật chỉ có một dáng, và tách nền tự động chỉ được 1 trên 3 tranh.
+
 Bản dựng khối 3D ở bước 1-2 **không phải** hình ảnh cuối cùng (quá thô so với yêu cầu). Nó chỉ còn vai trò
 "bản nháp bố cục": cho ra nét phối cảnh, độ sâu và vị trí, cỡ người đúng theo máy quay để tranh vẽ bám theo.
 
