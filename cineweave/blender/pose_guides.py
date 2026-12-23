@@ -40,6 +40,17 @@ POSES = {
     "carry_walk_right": (62, 0, dict(spine=(6, 0, 0), neck=(14, 0, 0), hip_L=(-20, 0, 0), knee_L=(8, 0, 0),
                                      hip_R=(14, 0, 0), knee_R=(20, 0, 0), shoulder_L=(-32, -10, 0),
                                      shoulder_R=(-38, 10, 0), elbow_L=(-88, 0, 0), elbow_R=(-80, 0, 0)), None),
+    # --- các shot 5-10 ---
+    "sit_3q_left_cup": (-35, 0.42, dict(spine=(6, 0, 0), neck=(8, 0, 0), hip_L=(-85, 0, 0), hip_R=(-85, 0, 0),
+                                        knee_L=(85, 0, 0), knee_R=(85, 0, 0), shoulder_R=(-35, 8, 0),
+                                        elbow_R=(-70, 0, 0), shoulder_L=(-10, -10, 0), elbow_L=(-30, 0, 0)), None),
+    "stand_3q_left_hold": (-30, 0, dict(shoulder_L=(-15, -8, 0), shoulder_R=(-20, 8, 0), elbow_L=(-95, 0, 0),
+                                        elbow_R=(-95, 0, 0), hip_L=(0, -4, 0), hip_R=(0, 4, 0)), None),
+    "carve_right": (60, 0, dict(spine=(5, 0, 0), neck=(6, 0, 0), shoulder_R=(-95, 6, 0), elbow_R=(-35, 0, 0),
+                                shoulder_L=(-40, -6, 0), elbow_L=(-60, 0, 0), hip_L=(-10, 0, 0), hip_R=(8, 0, 0)), None),
+    "carry_3q_left": (-30, 0, dict(spine=(-4, 0, 0), shoulder_L=(-30, -10, 0), shoulder_R=(-30, 10, 0),
+                                   elbow_L=(-85, 0, 0), elbow_R=(-85, 0, 0), hip_L=(-14, 0, 0), knee_L=(10, 0, 0),
+                                   hip_R=(10, 0, 0), knee_R=(14, 0, 0)), None),
 }
 NAMES = ["nose", "neck", "shoulder_R", "elbow_R", "hand_R", "shoulder_L", "elbow_L", "hand_L", "hip_R", "knee_R",
          "foot_R", "hip_L", "knee_L", "foot_L", "eye_R", "eye_L", "ear_R", "ear_L"]
@@ -82,10 +93,12 @@ def draw(pts, hidden=()):
     return im
 
 
-def main():
+def main(only=None):
     out = HERE / "art" / "pose"
     out.mkdir(parents=True, exist_ok=True)
     for name, (heading, drop, pose, reach) in POSES.items():
+        if only and name not in only:
+            continue
         sc = stage.new_scene(res=(W, H))
         a = stage.Actor(sc, "ermyn-1")
         # thu nhỏ đầu hoạt hình về tỉ lệ người thật (khoảng 7 đầu) để khung xương hợp với model ảnh
@@ -120,4 +133,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

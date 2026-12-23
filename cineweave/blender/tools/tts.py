@@ -42,7 +42,8 @@ tts = Kokoro(hf_hub_download(REPO, "onnx/model.onnx"), str(voices_npz))
 track = np.zeros(int((float(rows[-1]["end_s"]) - t0) * SR), np.float32)
 lines = []
 for r in rows:
-    s0, s1 = float(r["start_s"]) - t0, float(r["end_s"]) - t0
+    s0 = float(r["start_s"]) - t0
+    s1 = max(float(x["end_s"]) for x in rows if x["shot"] == r["shot"]) - t0   # shot chia nhiều phần: câu được trải hết shot
     parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
     t = s0 + LEAD

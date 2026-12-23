@@ -48,3 +48,24 @@ Cách giữ nhân vật nhất quán và đúng dáng:
 Sinh bằng Kokoro-82M (bản ONNX, giấy phép Apache 2.0) chạy tại chỗ, `tools/tts.py`. Người dẫn chuyện: giọng `bm_george`;
 Ermyn: `bf_emma`; Gerwin: `bm_lewis`. Lời lấy nguyên văn từ `dung-phim.csv`.
 `ch/ermyn-1_walk__open.png`, `__half.png`: miệng mở cho dáng đang đi (inpaint seed 1 và 2).
+
+## Shot 5 đến 10 (`tools/jobs_s1-1_4-shots5-10.json`)
+
+Tấm tham chiếu cho mẻ này là chính hình cắt rời đã dùng ở shot 2-4 (`ref/ermyn-1b_card.png` từ `ch/ermyn-1_walk.png`,
+`ref/gerwin-1b_card.png` từ `ch/gerwin-1_stand.png`), để nhân vật giống với phần đầu cảnh.
+
+| File | Lấy từ | Lệch so với phân cảnh |
+|---|---|---|
+| `ch/ermyn-1_sit.png` | khung `sit_3q_left_cup`, seed 4 | ngồi ghế gỗ thay vì ghế đá; cầm một que gỗ thay vì Chén; tóc hai bím |
+| `ch/gerwin-1_carve.png` | khung `carve_right`, seed 1 | cầm dao găm (đúng) nhưng tay kia cầm thêm kiếm; có giáp vai |
+| `ch/ermyn-1_bed.png` | chỉ tham chiếu, seed 4 | ngồi trên giường thay vì chống khuỷu tay; tóc búi; giường là giường gỗ có cột, không phải giường hộp |
+| `bg/s1-1_house-door.png` | sinh, seed 2 | cửa gỗ đóng, mái tranh thay vì mái cỏ; không có cột cửa gỗ sồi riêng (vạch khắc đặt lên mép khung cửa) |
+| `bg/s1-1_house-room.png` | sinh, seed 1 | bếp lửa sát tường và có ống khói, có cửa sổ kính; không có ghế kéo sợi và hốc tường rõ ràng |
+
+Không vẽ được, đã bỏ khỏi cảnh:
+- Gerwin ôm pho mát và cuộn lông cừu (`gerwin-1_hold`): model không vẽ ra quà, chỉ vẽ kiếm. Shot 6-7 dùng lại `gerwin-1_stand`.
+- Gerwin bế Ermyn (`gerwin-1_carry`, và thử lại không khung `gerwin-1_carry2`): ra hai người ôm nhau, không đúng nhân vật.
+  Shot 10 mở đầu với Ermyn đã ở trên giường, Gerwin bước vào.
+- Ghế đá riêng (`stone-seat`): không cần vì hình Ermyn ngồi đã có ghế.
+- Đứa bé nằm trên đùi Ermyn rồi ngồi dậy (shot 5): đứa bé vẫn nằm trong tay mẹ.
+- Miệng mở cho các mặt nghiêng (`ermyn-1_sit`, `gerwin-1_stand`, `gerwin-1_carve`, `ermyn-1_bed`): chỉ ra mức hé nhẹ.

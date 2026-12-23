@@ -108,6 +108,15 @@ class Cutout:
         self.ob.keyframe_insert("hide_render", frame=f)
         return self
 
+    def cut(self, f):
+        """Gọi trước at(f, ...) ở chỗ cắt cảnh: giữ nguyên vị trí cũ tới khung f-1, để hình không trôi dần sang vị trí mới."""
+        for fc in fcurves(self.ob):
+            if fc.data_path in ("location", "scale", "rotation_euler"):
+                before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
+                if before:
+                    fc.keyframe_points.insert(f - 1, max(before, key=lambda k: k.co[0]).co[1])
+        return self
+
     def walk(self, f0, f1, a, b, scale=(1.0, 1.0), step=4, bob=0.004, rock=1.6, flip=False, stride=0.0, swing=0.0):
         """Đi từ a=(u,v) tới b: trượt, nhún và lắc nhẹ theo nhịp bước (kiểu rối giấy).
 
@@ -307,6 +316,32 @@ class Puppet(Cutout):
         for f in frames:
             self.face(f, key).face(f + hold, None)
         return self
+
+
+def mark(plate, u, v, w, h, color, f_on, name="mark"):
+    """Một vệt màu nhỏ trên tranh nền (vết khắc, giọt nước...), hiện ra từ khung f_on."""
+    x, z = plate.xz(u, v)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], [], [(0, 1, 2, 3)])
+    m = bpy.data.materials.new(name)
+    try:
+        m.use_nodes = True
+    except Exception:
+        pass
+    nt = m.node_tree
+    nt.nodes.clear()
+    em, out = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+    em.inputs["Color"].default_value = (*color, 1)
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    me.materials.append(m)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = (x, -0.001, z)
+    ob.hide_render = True
+    ob.keyframe_insert("hide_render", frame=1)
+    ob.hide_render = False
+    ob.keyframe_insert("hide_render", frame=f_on)
+    return ob
 
 
 def camera(sc, f, plate, u, v, w, linear=True):

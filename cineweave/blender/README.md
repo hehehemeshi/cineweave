@@ -12,7 +12,7 @@ chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu 
 |---|---|
 | Tìm phông nền có sẵn (`art/bg/`, nguồn trong `art/SOURCE.md`) | 3 tranh, mới dùng 1 |
 | Sinh nhân vật một lần (`tools/gen_art.py`) và tách nền (`tools/cutout.py`) → `art/ch/` | Chạy được trên CPU, khoảng 1 phút mỗi tấm |
-| Ghép và diễn hoạt 2D trong Blender (`cwb/flat.py`, `scenes/s1_1_flat.py`, `render_flat.py`) | Chạy được: `samples/s1-1_sach-tranh.mp4` (39 giây, 4 shot) |
+| Ghép và diễn hoạt 2D trong Blender (`cwb/flat.py`, `scenes/s1_1_flat.py`, `render_flat.py`) | Chạy được: `samples/s1-1_sach-tranh.mp4` (cả cảnh s1-1: 144 giây, 10 shot) |
 | Giữ một nhân vật giống nhau giữa các dáng | Trang phục, tóc, màu sắc giữ được nhờ tấm chuẩn + ảnh tham chiếu (`samples/s1-1_nhan-vat.jpg`); khuôn mặt còn xê dịch |
 | Điều khiển dáng (quỳ, giơ tay, quay người) | Đạt: khung xương xuất từ bộ khung 3D (`pose_guides.py`) ép model vẽ đúng dáng; đổi lại nhân vật lệch khỏi tấm chuẩn nhiều hơn |
 | Bám đúng mô tả nhân vật và bố cục nhiều người | **Chưa đạt**: xem cột "lệch" trong `art/SOURCE.md` |
@@ -41,7 +41,7 @@ python pose_guides.py                                     # khung xương từng
 python tools/gen_art.py tools/jobs_s1-1_2-poses.json      # các dáng theo tấm chuẩn + khung xương -> art/raw/pose/
 python tools/cutout.py art/raw/x.png art/ch/x.png         # tách nền một tấm đã chọn
 python tools/rig_cutouts.py art/ch/x.png art/raw/x.png art/pose/<dáng>.json   # gắn khung xương -> art/ch/x.rig.json
-python tools/tts.py s1-1 --shots 4                         # giọng đọc -> audio/s1-1.wav + .json (render_flat tự ghép vào video)
+python tools/tts.py s1-1                                   # giọng đọc -> audio/s1-1.wav + .json (render_flat tự ghép vào video)
 python tools/face_variants.py tools/jobs_s1-1_3-faces.json  # miệng mở, mắt nhắm -> art/raw/face/ (chọn, lưu art/ch/x__open.png ...)
 python render_flat.py s1_1_flat                           # ghép và render -> out/s1-1-flat/
 ```
