@@ -153,3 +153,9 @@ Mô hình: thử Wan2.2 TI2V-5B trước (Apache 2.0; 720p, 24 hình/giây; hợ
 Người dùng chọn ngày 2026-12-23: mức 1 cho mọi trang, thêm mức 2 cho 12 trang đinh; giọng Thiện Minh cho tiếng Việt. Notebook vẽ thử: `colab/book_pilot.ipynb` (hai kiểu nét, trang 6 đến 9, trang 7 và 8 có cử động).
 
 Thứ tự: giọng, rồi tranh tĩnh, rồi mới động. Độ dài cảnh lấy từ giọng, khung đầu lấy từ tranh đã duyệt.
+
+### Vẽ thử lần 1 (2026-12-23): chưa đạt
+
+- Đạt: trang 6 và 7 ở cả hai kiểu; ánh đèn, tuyết, chỗ đứng đúng; mỗi tranh khoảng 3 giây trên A100.
+- Hỏng: Maud giống trẻ con, Corin mặc như học trò; trang 8 trộn hai người làm một ở cả bốn bản; trang 9 kiểu B thừa đứa bé, ổ bánh quá to; bốn đoạn cử động hết bộ nhớ.
+- Sửa cho lần 2 (`colab/book_pilot2.ipynb`): ghi tuổi và dáng người lớn, thêm ảnh chuẩn của Sunnifa và Tibb; trang 8 vẽ tiếp từ tranh trang 7; ba bản mỗi trang; phần cử động đưa bớt mô hình ra khỏi GPU.
