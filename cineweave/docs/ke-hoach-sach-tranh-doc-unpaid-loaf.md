@@ -191,3 +191,9 @@ Theo luật 1, trang 8 đổi thành: cửa chớp đã đóng, Corin đứng m�
 
 - Người dùng đã duyệt mặt Maud (`C_maud_3`), Corin (`C_corin_1`), Sunnifa (`C_sunnifa_2`) ngày 2026-12-23.
 - Lượt này vẽ bảy nơi (quầy, Tường mở, Tường khép, dấu tay, hàng rào, lò bánh, ngõ làng), Tibb, đứa bé, người Evenland, và trang 7, 8, 9 để thử nơi chốn có giữ nguyên không. Chọn xong mới vẽ cả 50 trang.
+
+Kết quả lượt nơi chốn (2026-12-23), bản chọn là `look/D_*.jpg`:
+- Đạt: quầy, lò bánh, ngõ làng, Tibb, đứa bé, người Evenland, trang 7 và 8 (quầy giữ nguyên qua ba trang).
+- Hỏng: Bức Tường, dấu tay, hàng rào. Mô hình sửa ảnh bám bố cục của ảnh mẫu, nên người và quầy của trang 6 lọt vào; vẽ chồng lần hai thì màu gắt.
+- Cách mới (`colab/book_wall.ipynb`): `colab/sketch_places.py` phác bố cục (`look/K_*.jpg`), mô hình chỉ tô; ảnh được làm dịu màu trước mỗi lần vẽ chồng. Thử luôn trang 1, 5, 9, 17.
+- Máy đếm hay chấm Corin là trẻ con vì mặt tròn khi vẽ nhỏ: Claude tự xem, không theo máy ở điểm này.
