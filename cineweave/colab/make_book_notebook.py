@@ -1,8 +1,11 @@
-"""Pictures and short movements for the picture book, on Colab.
+"""Trial pictures for the picture book, on Colab.
 
-  python3 colab/make_book_notebook.py make A   -> colab/book_pilot2.ipynb (style A, four faces, pages 6 to 9, two moving pages)
+  python3 colab/make_book_notebook.py make A   -> colab/book_pilot3.ipynb
   python3 colab/make_book_notebook.py unpack <saved notebook> <folder>
-Models: black-forest-labs/FLUX.2-klein-4B and Wan-AI/Wan2.2-TI2V-5B-Diffusers, both Apache 2.0, read 2026-12-23.
+How limbs are kept in order: a strong editing model; one person added at a time to an approved place; one gesture to a
+picture, and hands that have nothing to do are out of sight; six drawings of each page, counted over by a second model.
+Models, all Apache 2.0 (read 2026-12-23): FLUX.2-klein-base-4B (faces, empty place), Qwen-Image-Edit-2511 with its
+Lightning 8-step LoRA (pages), Qwen3-VL-8B-Instruct (counting). The movement cell is in git, commit cf3d0c7, for later.
 """
 import base64
 import json
@@ -22,89 +25,108 @@ PEOPLE = {
     "sunnifa": "Sunnifa, a grown woman of thirty-five, tall and upright, black hair in one long plait, long grey wool cloak with a clasp at the throat, a stern fine face, a long grey knotted cord in her hands",
     "tibb": "Tibb, a man of seventy, short and round, red cheeks, white side-whiskers, thick sheepskin coat, big wool mittens, sly kind eyes",
 }
-STALL = ("a small baker's stall at night on a snowy village green, a worn wooden board under a raised plank shutter, one lantern on the board as the only light, "
-         "dark stone cottages behind, breath smoking in the cold")
+STAGE = ("an empty small baker's stall at night on a snowy village green, seen level from the front and a little from the left: a worn wooden board as wide as two people, "
+         "a plank roof, a wooden plank shutter hinged above the board and propped open, one lit lantern at the left end of the board as the only light, "
+         "low dark medieval stone cottages behind, open snow at the left. No people at all")
+KEEP = "Keep the drawing style, the stall, the lantern and the village of image 1 exactly."
+# page: (people wanted, [(references, what to do)]); "stage" is the empty place, "prev" the picture made by the step before
 PAGES = {
-    "p06": (["corin", "maud"], f"Medium shot, {STALL}. On the right behind the board Maud laughs helplessly, eyes screwed up, gripping the board with both floury hands. On the left in front of the board Corin blinks at her, puzzled and shy. A round brown loaf lies on the board."),
-    "p07": (["corin", "maud"], f"Level side-on two-shot, {STALL}. On the left in front of the board Corin holds one round brown loaf in both hands and looks at Maud, grave and astonished. On the right behind the board Maud rests her floury hands on the wood with an easy kind smile. Both quite still. Exactly two people. The loaf is no bigger than his head."),
-    "p08": (["@p07", "corin", "maud"], "Reference image 1 is the picture before this one: keep its stall, its village, its two people, their places and the lantern exactly. Exactly two people. Now the woman, still behind the board on the right, stretches one arm up and holds the lower edge of the raised plank shutter above her, smiling, about to pull it down. The man, still in front of the board on the left, holds the small round loaf against his chest with both hands and leans toward her, frightened, his mouth open to speak."),
-    "p09": (["corin"], "Exactly one person in the picture. Wide shot, deep blue night, no lamp lit, only the pallor of snow. A row of low medieval stone cottages, all alike, each with a dark plank door and a small dark window. The man, small in the picture, stands at a door and knocks with his raised right fist; in the crook of his left arm he holds one small round brown loaf no bigger than his head. Footprints in the snow go from door to door. No children."),
+    "p06": (1, [(["stage", "maud"], f"{KEEP} Put the woman from image 2 behind the board, in the middle, seen from the waist up, filling much of the frame. She laughs helplessly with her eyes shut, leaning forward, both hands flat on the board. One small round brown loaf lies beside the lantern. She is the only person.")]),
+    "p07": (2, [(["stage", "maud"], f"{KEEP} Put the woman from image 2 behind the right half of the board, seen from the waist up, turned to the left, smiling kindly. Her two arms are folded behind her back, so that no hand is seen. She is the only person."),
+                (["prev", "corin"], "Keep image 1 exactly as it is, with the woman, the stall and the lantern unchanged. Add the man from image 2 standing in the snow in front of the left end of the board, seen from the side, looking at the woman, grave and astonished. He holds one small round brown loaf in front of him in his two hands. Exactly two people, well apart from each other.")]),
+    "p08": (1, [(["stage", "corin"], "Keep the drawing style, the stall and the village of image 1. The wooden shutter of the stall is now down and shut, so the stall is a closed plank wall, and the lantern light shows only as a thin warm line under the shutter. The man from image 2 stands alone in the snow close before the shut stall, seen from the side, staring at the planks, stricken. He holds one small round brown loaf against his chest under his folded arms. He is the only person.")]),
+    "p09": (1, [(["corin"], "Draw in the same style as image 1: a wide picture, deep blue night, no lamp lit, only the pallor of snow; a row of low medieval stone cottages, all alike, each with a dark plank door and one small dark window. The man from image 1, small in the picture, stands before a door, seen from the side, and knocks on it with his one raised fist; his other arm presses one small round brown loaf to his side. His footprints in the snow go from door to door. He is the only person.")]),
 }
-MOVES = {
-    "p07": "Painted picture-book illustration, the drawing style does not change. Fixed camera. Steam curls from the loaf, the lantern flame flickers, breath smokes; the young man lowers his eyes to the loaf and raises them again; the woman smiles. Slow and gentle.",
-    "p08": "Painted picture-book illustration, the drawing style does not change. Fixed camera. The woman pulls the wooden shutter down; it drops shut between her and the young man, and the lantern light narrows to a thin line; he stands staring at the wood.",
-}
-NEG = "photorealistic, 3d render, style change, morphing face, extra fingers, extra limbs, text, subtitles, blurry, jpeg artifacts, camera shake, fast motion"
+ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
+       '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
+       '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
+       '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head}')
 
 CELLS = [
-    ("md", "# Sách tranh: vẽ thử lần 2, trang 6 đến 9\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào."),
-    ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 ftfy imageio imageio-ffmpeg accelerate\nimport json, os, gc, time, io, base64, zlib, torch\nfrom PIL import Image, ImageDraw\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nVRAM = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(VRAM), 'GB')"),
-    ("code", """# 2. The people, then the four pages, in each style. The people's pictures are given to every page as references.
+    ("md", "# Sách tranh: vẽ thử lần 3, chống hỏng tay chân\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Lần này lâu hơn vì mô hình lớn hơn."),
+    ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nW, H, T0 = 1280, 704, time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 35, 'Can GPU A100: Runtime > Change runtime type'"),
+    ("code", """# 2. The four people and the empty place
 from diffusers import Flux2KleinPipeline
-pipe = Flux2KleinPipeline.from_pretrained(JOB['flux'], torch_dtype=torch.bfloat16)
-pipe.to('cuda') if VRAM > 20 else pipe.enable_model_cpu_offload()
-def draw(prompt, refs, w, h, seed):
+pipe = Flux2KleinPipeline.from_pretrained(JOB['klein'], torch_dtype=torch.bfloat16).to('cuda')
+def klein(prompt, w, h, seed, refs=None):
     k = {'image': refs} if refs else {}
-    return pipe(prompt=prompt, width=w, height=h, guidance_scale=1.0, num_inference_steps=4, generator=torch.Generator('cuda').manual_seed(seed), **k).images[0]
-for s, style in JOB['styles'].items():
-    ref = {}
-    for who, look in JOB['people'].items():
-        ref[who] = draw(f"{style}. Full-length character portrait on a plain pale paper background, standing, facing three-quarters: {look}. {JOB['end']}", None, 768, 1024, 11)
-        ref[who].save(f'out/{s}_{who}.png')
-    for pg, (who, scene) in JOB['pages'].items():
-        look = ' '.join(f"The person in reference image {i + 1} is {JOB['people'][n]}; keep the same face, hair and clothes." for i, n in enumerate(who) if n[0] != '@')
-        for n in who:
-            if n[0] == '@': ref[n] = Image.open(f"out/{s}_{n[1:]}_{JOB['seeds'][0]}.png").convert('RGB')
+    return pipe(prompt=prompt, width=w, height=h, guidance_scale=4.0, num_inference_steps=40, generator=torch.Generator('cuda').manual_seed(seed), **k).images[0]
+ref = {}
+for who, look in JOB['people'].items():
+    ref[who] = klein(f"{JOB['style']}. Full-length character portrait of one person on a plain pale paper background, standing, facing three-quarters, arms hanging easily: {look}. {JOB['end']}", 768, 1024, 21)
+ref['stage'] = klein(f"{JOB['style']}. {JOB['stage']}. {JOB['end']}", W, H, 21)
+for n, im in ref.items(): im.save(f'out/ref_{n}.png')
+print('refs', round(time.time() - T0), 's')"""),
+    ("code", """# 3. The strong editing model, made small enough for the card. If it will not load, the first model draws the pages.
+try:
+    del pipe; gc.collect(); torch.cuda.empty_cache()
+    from diffusers import BitsAndBytesConfig as DQ, FlowMatchEulerDiscreteScheduler, PipelineQuantizationConfig, QwenImageEditPlusPipeline
+    from transformers import BitsAndBytesConfig as TQ
+    q = PipelineQuantizationConfig(quant_mapping={'transformer': DQ(load_in_8bit=True), 'text_encoder': TQ(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16)})
+    sch = FlowMatchEulerDiscreteScheduler.from_config({'base_image_seq_len': 256, 'base_shift': math.log(3), 'max_image_seq_len': 8192, 'max_shift': math.log(3), 'num_train_timesteps': 1000, 'shift': 1.0, 'shift_terminal': None, 'time_shift_type': 'exponential', 'use_dynamic_shifting': True})
+    big = QwenImageEditPlusPipeline.from_pretrained(JOB['qwen'], scheduler=sch, quantization_config=q, torch_dtype=torch.bfloat16)
+    big.load_lora_weights(JOB['fast'], weight_name=JOB['fast_file'])
+    big.to('cuda')
+    def draw(prompt, refs, seed):
+        return big(image=refs, prompt=prompt, negative_prompt=' ', true_cfg_scale=1.0, guidance_scale=1.0, num_inference_steps=8, width=W, height=H, generator=torch.Generator('cuda').manual_seed(seed)).images[0]
+    draw('Keep this picture as it is.', [ref['stage']], 1); MODEL = 'qwen'
+except Exception as e:
+    print('MO HINH LON KHONG NAP DUOC:', repr(e)[:600]); big = None; gc.collect(); torch.cuda.empty_cache()
+    pipe = Flux2KleinPipeline.from_pretrained(JOB['klein'], torch_dtype=torch.bfloat16).to('cuda'); MODEL = 'klein'
+    def draw(prompt, refs, seed): return klein(prompt, W, H, seed, refs)
+print('MODEL', MODEL, round(time.time() - T0), 's')"""),
+    ("code", """# 4. The pages, one person added at a time
+for pg, (people, steps) in JOB['pages'].items():
+    for seed in JOB['seeds']:
+        t = time.time(); prev = None
+        for refs, todo in steps:
+            prev = draw(f"{todo} {JOB['end']}", [prev if n == 'prev' else ref[n] for n in refs], seed)
+        prev.save(f'out/{pg}_{seed}.png'); print(pg, seed, round(time.time() - t), 's')
+pipe = big = None; del draw; gc.collect(); torch.cuda.empty_cache()"""),
+    ("code", """# 5. A second model counts people, hands and legs; the best come first
+S = {}
+try:
+    from transformers import AutoModelForImageTextToText, AutoProcessor
+    pr = AutoProcessor.from_pretrained(JOB['eye']); eye = AutoModelForImageTextToText.from_pretrained(JOB['eye'], dtype=torch.bfloat16).to('cuda')
+    for pg, (people, _) in JOB['pages'].items():
         for seed in JOB['seeds']:
-            t = time.time()
-            draw(f"{style}. {scene} {look} {JOB['end']}", [ref[n] for n in who], 1280, 704, seed).save(f'out/{s}_{pg}_{seed}.png')
-            print(s, pg, seed, round(time.time() - t, 1), 's')
-del pipe; gc.collect(); torch.cuda.empty_cache()"""),
-    ("code", """# 3. Look at them
+            n = f'{pg}_{seed}'
+            try:
+                m = [{'role': 'user', 'content': [{'type': 'image', 'image': Image.open(f'out/{n}.png')}, {'type': 'text', 'text': JOB['ask']}]}]
+                x = pr.apply_chat_template(m, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors='pt').to('cuda')
+                a = pr.batch_decode(eye.generate(**x, max_new_tokens=200, do_sample=False)[:, x['input_ids'].shape[1]:], skip_special_tokens=True)[0]
+                d = json.loads(re.search(r'[{].*[}]', a, re.S)[0])
+                bad = 3 * (d['people'] != people) + 3 * bool(d['stray_limb']) + 3 * bool(d['merged']) + 3 * any(h > 2 for h in d['hands'] + d['legs']) + 2 * bool(d['child']) + (d['loaves'] != 1) + bool(d['loaf_too_big'])
+                S[n] = {'bad': bad, **d}
+            except Exception as e: S[n] = {'bad': 99, 'error': repr(e)[:200]}
+            print(n, S[n])
+except Exception as e: print('KHONG DEM DUOC:', repr(e)[:400])
+json.dump({'model': MODEL, 'scores': S}, open('out/scores.json', 'w'))"""),
+    ("code", """# 6. Look, and pack everything into this cell's output
+import glob
 from IPython.display import display, Image as Show
-for s in JOB['styles']:
-    fs = [f'out/{s}_{p}_{k}.png' for p in JOB['pages'] for k in JOB['seeds']]
-    sheet = Image.new('RGB', (640 * len(JOB['seeds']), 352 * len(JOB['pages'])))
-    for i, f in enumerate(fs):
-        sheet.paste(Image.open(f).resize((640, 352)), (640 * (i % len(JOB['seeds'])), 352 * (i // len(JOB['seeds']))))
-    sheet.save(f'out/{s}_sheet.jpg', quality=70); print('Kieu', s); display(Show(filename=f'out/{s}_sheet.jpg'))"""),
-    ("code", """# 4. Two pages move, two drawings of each (4 seconds each). A page that fails is told and skipped.
-import numpy as np
-from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
-from diffusers.utils import export_to_video
-vae = AutoencoderKLWan.from_pretrained(JOB['wan'], subfolder='vae', torch_dtype=torch.float32)
-wan = WanImageToVideoPipeline.from_pretrained(JOB['wan'], vae=vae, torch_dtype=torch.bfloat16)
-wan.enable_model_cpu_offload()  # the text encoder and the picture model do not fit together with the last decoding step
-wan.vae.enable_tiling()
-for s in JOB['styles']:
-    for pg, k, move in [(p, k, m) for p, m in JOB['moves'].items() for k in JOB['seeds'][:2]]:
-        t = time.time()
-        try:
-            im = Image.open(f"out/{s}_{pg}_{k}.png").convert('RGB')
-            fr = wan(image=im, prompt=move, negative_prompt=JOB['neg'], width=1280, height=704, num_frames=97, num_inference_steps=30, guidance_scale=5.0, generator=torch.Generator('cuda').manual_seed(3)).frames[0]
-            export_to_video(fr, f'out/{s}_{pg}_{k}_move.mp4', fps=24); print(s, pg, k, 'moves', round(time.time() - t), 's')
-        except Exception as e:
-            print('KHONG DUOC', s, pg, k, repr(e)[:300]); gc.collect(); torch.cuda.empty_cache()"""),
-    ("code", """# 5. Pack everything into this cell's output
-import glob, subprocess, imageio_ffmpeg
-R = {}
+k = len(JOB['seeds']) // 2
+sheet = Image.new('RGB', (560 * k, 308 * 2 * len(JOB['pages'])))
+for r, pg in enumerate(JOB['pages']):
+    o = sorted(JOB['seeds'], key=lambda s: S.get(f'{pg}_{s}', {}).get('bad', 50))
+    for i, s in enumerate(o): sheet.paste(Image.open(f'out/{pg}_{s}.png').resize((560, 308)), (560 * (i % k), 308 * (2 * r + i // k)))
+    print(pg, 'tot nhat truoc:', o)
+sheet.save('sheet.jpg', quality=70); display(Show(filename='sheet.jpg'))
+R = {'scores.json': base64.b64encode(open('out/scores.json', 'rb').read()).decode()}
 for f in sorted(glob.glob('out/*.png')):
     b = io.BytesIO(); Image.open(f).convert('RGB').save(b, 'JPEG', quality=85); R[os.path.basename(f)[:-3] + 'jpg'] = base64.b64encode(b.getvalue()).decode()
-for f in sorted(glob.glob('out/*_move.mp4')):
-    g = f.replace('.mp4', '.s.mp4')
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', f, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '25', g], check=True)
-    R[os.path.basename(f)] = base64.b64encode(open(g, 'rb').read()).decode()
-print(len(R), 'files', round(sum(map(len, R.values())) / 1e6, 1), 'MB')
+print(len(R), 'files', round(sum(map(len, R.values())) / 1e6, 1), 'MB', round((time.time() - T0) / 60), 'phut')
 print('BOOK<' + json.dumps(R) + '>END')
 print('DONE. Now: File > Save a copy in GitHub')"""),
 ]
 
 
-def make(styles):
-    job = {"flux": "black-forest-labs/FLUX.2-klein-4B", "wan": "Wan-AI/Wan2.2-TI2V-5B-Diffusers", "styles": {k: STYLES[k] for k in styles}, "end": END,
-           "people": PEOPLE, "pages": PAGES, "moves": MOVES, "neg": NEG, "seeds": [1, 2, 3]}
+def make(style):
+    job = {"klein": "black-forest-labs/FLUX.2-klein-base-4B", "qwen": "Qwen/Qwen-Image-Edit-2511", "fast": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+           "fast_file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors", "eye": "Qwen/Qwen3-VL-8B-Instruct",
+           "style": STYLES[style], "end": END, "people": PEOPLE, "stage": STAGE, "pages": PAGES, "ask": ASK, "seeds": [1, 2, 3, 4, 5, 6]}
     text = json.dumps(job, ensure_ascii=False)
-    assert "'''" not in text and "\\" not in text
+    assert "'''" not in text
     cells = []
     for kind, src in CELLS:
         c = {"cell_type": "markdown" if kind == "md" else "code", "metadata": {}, "source": src.replace("__JOB__", text).splitlines(True)}
@@ -112,7 +134,7 @@ def make(styles):
             c.update(execution_count=None, outputs=[])
         cells.append(c)
     nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "A100", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
-    out = ROOT / "colab/book_pilot2.ipynb"
+    out = ROOT / "colab/book_pilot3.ipynb"
     out.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out.relative_to(ROOT))
 
@@ -125,10 +147,10 @@ def unpack(nb, folder):
         sys.exit("no pictures in this notebook's outputs: was it saved after the last cell ran?")
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name, data in json.loads(m[1]).items():
-        assert re.fullmatch(r"[\w.]+\.(jpg|mp4)", name), name
+        assert re.fullmatch(r"[\w.]+\.(jpg|mp4|json)", name), name
         (Path(folder) / name).write_bytes(base64.b64decode(data))
         print(name)
 
 
 if __name__ == "__main__":
-    make(sys.argv[2:] or list(STYLES)) if sys.argv[1] == "make" else unpack(sys.argv[2], sys.argv[3])
+    make(sys.argv[2] if len(sys.argv) > 2 else "A") if sys.argv[1] == "make" else unpack(sys.argv[2], sys.argv[3])

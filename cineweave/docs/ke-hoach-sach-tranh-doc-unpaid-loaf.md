@@ -158,4 +158,15 @@ Thứ tự: giọng, rồi tranh tĩnh, rồi mới động. Độ dài cảnh l
 
 - Đạt: trang 6 và 7 ở cả hai kiểu; ánh đèn, tuyết, chỗ đứng đúng; mỗi tranh khoảng 3 giây trên A100.
 - Hỏng: Maud giống trẻ con, Corin mặc như học trò; trang 8 trộn hai người làm một ở cả bốn bản; trang 9 kiểu B thừa đứa bé, ổ bánh quá to; bốn đoạn cử động hết bộ nhớ.
-- Sửa cho lần 2 (`colab/book_pilot2.ipynb`): ghi tuổi và dáng người lớn, thêm ảnh chuẩn của Sunnifa và Tibb; trang 8 vẽ tiếp từ tranh trang 7; ba bản mỗi trang; phần cử động đưa bớt mô hình ra khỏi GPU.
+- Nguyên nhân tay chân lộn xộn: mô hình vẽ nhỏ, chạy rút còn 4 bước; mỗi tranh đòi hai người làm hai việc cùng lúc; đưa hai ảnh người vào một lượt nên hai thân nhập một.
+
+### Luật chống hỏng tay chân (dùng từ lần 3, `colab/book_pilot3.ipynb`)
+
+1. Mỗi tranh một cử chỉ. Bàn tay nào không có việc thì khuất: sau lưng, dưới mặt bàn, trong găng, dưới áo choàng.
+2. Vẽ nơi chốn trống trước, rồi thêm từng người một.
+3. Trang vẽ bằng Qwen-Image-Edit-2511 (Apache 2.0) với bản chạy 8 bước; mô hình nhỏ chỉ vẽ ảnh chuẩn và nơi chốn.
+4. Mỗi trang sáu bản; Qwen3-VL đếm người, tay, chân rồi xếp hạng; Claude xem lại bằng mắt; người dùng duyệt.
+5. Bản tốt mà chỉ hỏng một bàn tay thì sửa riêng chỗ đó, không vẽ lại cả trang.
+6. Chỉ cho cử động những tranh đã đạt.
+
+Theo luật 1, trang 8 đổi thành: cửa chớp đã đóng, Corin đứng một mình, vệt đèn lọt qua khe (đúng khung hình s1-2-sh7-kf2).
