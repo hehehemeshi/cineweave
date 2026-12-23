@@ -176,3 +176,13 @@ Theo luật 1, trang 8 đổi thành: cửa chớp đã đóng, Corin đứng m�
 - 24 tranh: máy đếm không thấy tay chân thừa hay thân nhập; Claude xem bảng tranh cũng không thấy. Cách thêm từng người một dùng được.
 - Mất nét vẽ: tranh thành hoạt hình bóng, nền xanh gắt, người như dán lên nền; Maud mập và già, Corin tóc nâu và áo khoác hiện đại, Tibb mặc quần bò, mỗi trang một kiểu nét. Nguyên nhân: ảnh chuẩn và nơi chốn vẽ bằng FLUX.2-klein-base, đã sai nét từ đầu.
 - Lần 4 (`colab/book_pilot4.ipynb`): lấy tranh đẹp của lần 1 (`runs/pipe-unpaid-loaf-2/book/look/`) làm gốc, chỉ sửa người; bỏ FLUX.
+
+### Vẽ thử lần 4 (2026-12-23): đạt cách vẽ
+
+- Giữ được nét màu vẽ tay của lần 1, người thành người lớn, máy đếm và Claude xem bảng tranh không thấy tay chân thừa trong 36 tranh. Bản chọn tạm nằm ở `runs/pipe-unpaid-loaf-2/book/look/C_*.jpg`, chờ người dùng duyệt mặt nhân vật.
+- Phải sửa khi vẽ cả cuốn:
+  1. Quầy bánh mỗi trang một hình. Chốt một quầy (mẫu `C_p06_3`), mọi trang có quầy đều vẽ từ nó.
+  2. Trang 8: đèn phải nằm sau cửa chớp, không ở ngoài.
+  3. Trang 9: cửa có khe thư là hiện đại, tường sáng quá, Corin quay lưng với cửa. Vẽ lại từ ngôi làng của `C_p06_3`.
+  4. Tibb: mũ nỉ vành kiểu hiện đại và mặt cau có. Cần mũ trùm nỉ, mắt hiền tinh quái.
+  5. Tóc Corin lúc ngắn lúc dài: chốt dài chấm hàm như `C_corin_1`; giày Maud bỏ dây buộc.

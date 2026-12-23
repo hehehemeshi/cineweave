@@ -100,7 +100,7 @@ print('DONE. Now: File > Save a copy in GitHub')"""),
 def make():
     job = {"qwen": "Qwen/Qwen-Image-Edit-2511", "fast": "lightx2v/Qwen-Image-Edit-2511-Lightning", "fast_file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
            "eye": "Qwen/Qwen3-VL-8B-Instruct", "end": END, "pages": PAGES, "ask": ASK,
-           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("*.jpg"))}}
+           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("A_*.jpg"))}}
     text = json.dumps(job, ensure_ascii=False)
     assert "'''" not in text
     cells = []
