@@ -37,6 +37,8 @@ print(out('nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv'
 gb = int(out('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits').split()[0]) / 1024; os.environ['CUDA_VISIBLE_DEVICES'] = '0'
 assert gb > 14, 'Can GPU T4 hoac L4'
 CPU_LAYERS = 4 if gb > 20 else 12  # a small card leaves more of the model in the computer's memory
+# the build looks for the driver under its plain name, which some machines do not have
+if not os.path.exists('/usr/lib/x86_64-linux-gnu/libcuda.so'): sh('L=$( (ldconfig -p | grep -o "/[^ ]*libcuda[.]so.*"; find /usr/local/cuda/ /usr/local/nvidia /usr/lib64-nvidia /opt -name "libcuda.so*") 2>/dev/null | head -1); echo $L; test -n "$L" && ln -s $L /usr/lib/x86_64-linux-gnu/libcuda.so')
 OK = sh('g++-13 --version') or sh('apt-get install -y -qq g++-13') or sh('add-apt-repository -y ppa:ubuntu-toolchain-r/test && apt-get update -qq && apt-get install -y -qq g++-13')
 OK = OK and (sh('git config --global url."https://github.com/".insteadOf "git@github.com:"') and sh(f"git clone -q https://github.com/0xShug0/audio.cpp.git && cd audio.cpp && git checkout -q {JOB['commit']} && git submodule update --init --recursive -q"))
 def last(f):

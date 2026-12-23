@@ -59,13 +59,13 @@ def paint(jobs):
     card = os.environ["CUDA_VISIBLE_DEVICES"]
     real = F.scaled_dot_product_attention
 
-    def attention(q, k, v, attn_mask=None, **kw):
+    def attention(query, key, value, attn_mask=None, **kw):
         # a T4 has no lean attention for bf16; without this it needs many GB
-        if q.dtype != torch.bfloat16:
-            return real(q, k, v, attn_mask=attn_mask, **kw)
-        d = torch.half if v.abs().max() < 6e4 else torch.float32
+        if query.dtype != torch.bfloat16:
+            return real(query, key, value, attn_mask=attn_mask, **kw)
+        d = torch.half if value.abs().max() < 6e4 else torch.float32
         m = attn_mask if attn_mask is None or attn_mask.dtype == torch.bool else attn_mask.to(d)
-        return real(q.to(d), k.to(d), v.to(d), attn_mask=m, **kw).to(torch.bfloat16)
+        return real(query.to(d), key.to(d), value.to(d), attn_mask=m, **kw).to(torch.bfloat16)
     F.scaled_dot_product_attention = attention
     net = QwenImageTransformer2DModel.from_pretrained(REPO, revision=REV, subfolder="transformer", torch_dtype=torch.bfloat16)
     s = math.log(3)
@@ -75,7 +75,7 @@ def paint(jobs):
     pipe.vae.to("cuda"); pipe.vae.enable_tiling(); pipe.set_progress_bar_config(disable=True)
     encode = pipe.vae.encode
     pipe.vae.encode = lambda x, *a, **k: encode(x.to(pipe.vae.dtype), *a, **k)
-    now = {"d": torch.bfloat16, "steps": 0}
+    now = {"d": torch.bfloat16, "steps": 0}; failed = 0
     net.register_forward_pre_hook(lambda m, a, k: (a, {n: v.to(now["d"]) if torch.is_tensor(v) and v.is_floating_point() else v for n, v in k.items()}), with_kwargs=True)
     for j in jobs:
         name = "{page}_{seed}_{steps}_{area}{x}".format(x="_half" if j.get("half") else "", **j); t = time.time()
@@ -99,7 +99,8 @@ def paint(jobs):
             im.save(OUT / f"{name}.png"); say("card", card, name, round(time.time() - t), "s", round(torch.cuda.max_memory_allocated() / 2**30, 1), "GB, darkest and lightest", im.convert("L").getextrema())
         except Exception as e:
             import traceback
-            say("card", card, name, "FAILED", repr(e)[:600]); traceback.print_exc(); torch.cuda.empty_cache()
+            failed += 1; say("card", card, name, "FAILED", repr(e)[:600]); traceback.print_exc(); torch.cuda.empty_cache()
+    sys.exit(bool(failed))
 
 
 def draw(jobs):
