@@ -12,7 +12,7 @@
  "one_picker": false,
  "max_review_rounds": 2,
  "lora": "dunsany",
- "script_read": true,
+ "script_read": false,
  "min_score": 7,
  "compare_with": "runs/pipe-unpaid-loaf/tale.md",
  "budget_note": "3.6M by user 2026-12-22, raised to 3.85M by user 2026-12-23 for the readers; counted together with run unpaid-loaf; raised to 4.1M by user 2026-12-23 to mend Corin's choice first, then two new readers",
@@ -21,5 +21,6 @@
   "s2-2": 1000,
   "s3-2": 1150,
   "s3-3": 1150
- }
+ },
+ "script_read_note": "read twice before the prose (script_read/); the mend after the prose readers was reviewed by the Creative Director (mend/review.json)"
 }
