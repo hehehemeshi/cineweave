@@ -150,4 +150,6 @@ Mô hình: thử Wan2.2 TI2V-5B trước (Apache 2.0; 720p, 24 hình/giây; hợ
 
 Đạt khi: mặt và áo không đổi trong lúc động; bàn tay không thừa ngón; nét vẽ không hóa ảnh chụp. Trang nào không đạt sau 3 lần thì lùi về mức 1.
 
+Người dùng chọn ngày 2026-12-23: mức 1 cho mọi trang, thêm mức 2 cho 12 trang đinh; giọng Thiện Minh cho tiếng Việt. Notebook vẽ thử: `colab/book_pilot.ipynb` (hai kiểu nét, trang 6 đến 9, trang 7 và 8 có cử động).
+
 Thứ tự: giọng, rồi tranh tĩnh, rồi mới động. Độ dài cảnh lấy từ giọng, khung đầu lấy từ tranh đã duyệt.
