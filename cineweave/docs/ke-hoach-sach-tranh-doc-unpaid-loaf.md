@@ -197,3 +197,9 @@ Kết quả lượt nơi chốn (2026-12-23), bản chọn là `look/D_*.jpg`:
 - Hỏng: Bức Tường, dấu tay, hàng rào. Mô hình sửa ảnh bám bố cục của ảnh mẫu, nên người và quầy của trang 6 lọt vào; vẽ chồng lần hai thì màu gắt.
 - Cách mới (`colab/book_wall.ipynb`): `colab/sketch_places.py` phác bố cục (`look/K_*.jpg`), mô hình chỉ tô; ảnh được làm dịu màu trước mỗi lần vẽ chồng. Thử luôn trang 1, 5, 9, 17.
 - Máy đếm hay chấm Corin là trẻ con vì mặt tròn khi vẽ nhỏ: Claude tự xem, không theo máy ở điểm này.
+
+Kết quả lượt Bức Tường (2026-12-23):
+- Đạt: trang 17 (`look/D_p17.jpg`), dấu tay, vách tuyết khép, hàng rào. Khe mở được ghép bằng code vào chính vách khép, nên Tường mở và khép là một.
+- Hỏng: trang 1 và 5 (vẽ chồng lần hai cháy màu, Tibb và Sunnifa đứng sai chỗ), trang 9 (cửa sáng quá). `soft()` không đủ.
+- Cách dùng từ nay (`colab/collage.py`): cắt nhân vật khỏi ảnh chuẩn, đặt sẵn vào nơi chốn theo toạ độ, mô hình chỉ vẽ một lần; `grade()` kéo màu về đúng bảng màu. Xem trước bố cục được mà không cần GPU.
+- `colab/book_ep12.ipynb`: cảnh Evenland và 14 trang còn lại của tập 1, 2.

@@ -121,7 +121,29 @@ def hedge():
     return im
 
 
+def even():
+    """Just inside the gap: the Evenland before sunrise."""
+    im = img(paint(ramp((92, 104, 134), (176, 180, 190), 0, 300), 51, 12)); d = ImageDraw.Draw(im)
+    hill = line(272, 26, 52)
+    im.paste(img(paint(ramp((128, 138, 156), (150, 158, 172), 250, 360), 53, 14)), (0, 0), mask(hill + [(W + 10, 380), (-10, 380)]))
+    im.paste((186, 192, 202), (0, 0), mask([(-10, 344), (W + 10, 338), (W + 10, 372), (-10, 376)]))
+    pts = line(372, 8, 54); im.paste(img(paint(ramp((132, 140, 146), (168, 174, 180), 360, H), 55, 22)), (0, 0), mask(pts + [(W + 10, H), (-10, H)]))
+    d.polygon([(214, 300), (214, 392), (356, 392), (356, 300)], fill=(108, 112, 122)); d.polygon([(196, 304), (285, 236), (374, 304)], fill=(84, 90, 104)); d.rectangle((268, 330, 302, 392), fill=(66, 58, 56))
+    r = random.Random(12)
+    def twig(x, y, a, n, w):
+        x1, y1 = x + n * math.cos(a), y - n * math.sin(a); d.line((x, y, x1, y1), fill=(48, 48, 56), width=max(1, int(w)))
+        if n > 9:
+            for _ in range(3): twig(x1, y1, a + r.uniform(-.9, .9), n * r.uniform(.55, .8), w * .66)
+    twig(436, 396, math.pi / 2 + .15, 40, 9)
+    for side in (0, 1):
+        e = [(W - 118 + 14 * math.sin(y * .015) + r.uniform(-4, 4), y) for y in range(-10, H + 20, 18)]
+        if side: e = [(W - x, y) for x, y in e]
+        o = [(-10, H + 20), (-10, -10)] if side else [(W + 10, H + 20), (W + 10, -10)]
+        im.paste(img(paint(ramp((150, 168, 198), (196, 208, 226)), 56 + side, 24)), (0, 0), mask(e + o)); outline(im, e, 4)
+    return im
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-    for n, im in {"K_wall": wall(True), "K_shut": wall(False), "K_prints": prints(), "K_hedge": hedge()}.items():
+    for n, im in {"K_wall": wall(True), "K_shut": wall(False), "K_prints": prints(), "K_hedge": hedge(), "K_even": even()}.items():
         im.save(out / f"{n}.jpg", quality=88)

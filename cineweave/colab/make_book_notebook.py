@@ -1,6 +1,6 @@
 """Trial pictures for the picture book, on Colab.
 
-  python3 colab/make_book_notebook.py make   -> colab/book_wall.ipynb
+  python3 colab/make_book_notebook.py make   -> colab/book_ep12.ipynb
   python3 colab/make_book_notebook.py unpack <saved notebook> <folder>
 How limbs are kept in order: a strong editing model; one person added at a time to an approved place; one gesture to a
 picture, and hands that have nothing to do are out of sight; several drawings of each page, counted over by a second model.
@@ -20,21 +20,34 @@ PAINT = "Keep the hand-painted gouache and watercolour look of image 1 exactly: 
 MAUD = "a grown woman of twenty-five: adult face with a defined jaw and cheekbones, adult height and proportions with a smaller head, warm tired merry brown eyes, brown hair pinned up under a white linen kerchief tied behind, a plain medieval brown wool gown with a round neck and no collar, sleeves rolled above the elbow, floury bare forearms"
 CORIN = "a grown young man of twenty-five: adult face, tall and slight, longish fair hair over the ears, grey eyes, grave and gentle, a plain medieval knee-length grey wool coat with horn buttons, long grey wool trousers tucked into worn leather boots, a woven willow pack-basket on his back"
 SHEET = "A full-length character picture of one person alone on plain pale paper, standing, facing three-quarters."
-SKETCH = "Image 1 is a rough colour sketch that fixes the layout. Paint it as a finished picture-book page: keep every shape, place and size of image 1, but in the painting style of image 2: soft hand-painted gouache and watercolour, paper grain, fine dark outlines, muted night blues. Take only the style from image 2, not its stall, houses or lantern."
-EMPTY = "No people, no animals, no buildings."
-KEEP = "Keep the place, the light and the painting style of image 1 exactly."
+ONE = ("Image 1 is a page of a picture book on which the figures have only been set in place roughly. Repaint it as one finished picture in the same soft hand-painted gouache and watercolour with fine dark outlines and muted night colours. "
+       "Keep the place, and keep each person's position, size, face, hair and clothes. Let the light and the shadows of the place fall on the people. Change only what they do:")
+KEEP = "Keep the stall, the snow, the village, the light, the painting style and both people with their faces, hair and clothes exactly."
+LOAF = "one small round brown loaf, smaller than his head"
+
+
+def on(place, *people, crop=None):
+    """A place with cut-out people in it: (name, middle x, foot y, height, turned round?)."""
+    return {"on": place, "people": [list(p) for p in people], "crop": crop}
+
+
 # name: (people wanted, loaves wanted, width, height, how many, [(references, what to do)]); "@x" is this seed's own picture x
 PAGES = {
-    "wall": (0, 0, 1280, 704, 4, [(["K_wall", "D_stall"], f"{SKETCH} It shows a huge long drift of old hard snow, higher than a house, like a pale cliff, at clear dusk. One narrow upright gap stands open in it from top to bottom, with dim grey light inside. {EMPTY}")]),
-    "shut": (0, 0, 1280, 704, 4, [(["K_shut", "D_stall"], f"{SKETCH} It shows a huge long drift of old hard snow, higher than a house, like a pale cliff, whole and closed, at clear dusk. {EMPTY}")]),
-    "prints": (0, 0, 1280, 704, 4, [(["K_prints", "D_stall"], f"{SKETCH} It shows, close by, the upright face of an old hard snow drift, with two hollow handprints pressed into the snow long ago and worn smooth: a man's large open hand, and low down a very small child's hand. At the right is the dark edge of a gap in the snow. {EMPTY}")]),
-    "hedge": (0, 0, 1280, 704, 4, [(["K_hedge", "D_stall"], f"{SKETCH} It shows a low bare black thorn hedge with snow on it in front at the left, a long white field going down behind it, and far away a long pale wall of snow with one thin dark gap, under a starry night sky. {EMPTY}")]),
-    "p01": (1, 0, 1280, 704, 4, [(["@wall", "C_corin_1"], f"{KEEP} The man from image 2 has just stepped out of the gap and stands small on the snow before it, facing us, looking about in wonder, his arms at his sides. Only one person.")]),
-    "p05": (2, 0, 1280, 704, 4, [(["@hedge", "D_tibb"], f"{KEEP} The old man from image 2 stands in the snow at the right end of the thorn hedge, turned to the right, large in the picture, seen from the knees up. He holds one lit tall white candle upright in his mittened right hand; his other arm hangs down. Only one person."),
-                                         (["prev", "C_sunnifa_2"], "Keep image 1 exactly as it is, with the old man and his candle unchanged. Add the woman from image 2 standing at the right, well apart from him, seen from the knees up, turned to him, stern and calm, her hands hidden under her cloak. Exactly two people.")]),
-    "p09": (1, 1, 1280, 704, 5, [(["D_street", "C_corin_1"], f"{KEEP} The man from image 2 stands small in the picture, close before the plank door at the left, seen from the side with his face turned to the door. He knocks on it with one closed fist; his other arm holds a small round brown loaf, smaller than his head, to his chest. Only one person.")]),
-    "p17": (2, 0, 1280, 704, 4, [(["D_bake", "C_maud_3"], f"{KEEP} The woman from image 2 stands behind the table, seen from the waist up, laughing with her eyes shut, both hands on the table. Only one person."),
-                                         (["prev", "C_corin_1"], "Keep image 1 exactly as it is, with the woman unchanged. Add the man from image 2, without his basket, standing at the left before the plank door, seen from the knees up, turned to the woman and laughing. He carries three logs of wood in both arms. Exactly two people, well apart.")]),
+    "even": (0, 0, 1280, 704, 4, [(["K_even"], "Image 1 is a rough colour sketch that fixes the layout. Paint it as a finished picture-book page in soft hand-painted gouache and watercolour with fine dark outlines, keeping every shape, place and size. It shows a quiet grey land before sunrise, seen from inside a gap between two edges of old snow at the left and right: a grey field without snow, a small old stone house with one plank door, a low bare thorn tree beside it, a strip of still pale water, low hills, a soft grey-lilac sky. Muted greys, no bright colour. No people, no animals.")]),
+    "p01": (1, 0, 1280, 704, 4, [([on("D_wall", ("corin", 648, 612, 215, 0))], f"{ONE} the man has just stepped out through the gap and stands before it, looking about him in wonder. The gap behind him is empty. Only one person.")]),
+    "p02": (1, 0, 1280, 704, 4, [([on("D_prints", ("corin", 150, 1130, 1060, 1))], f"{ONE} the man at the left lifts one bare arm and lays his open palm flat into the big hollow handprint in the snow; his other arm hangs down. He looks at his hand, startled. The very small handprint low down stays empty. Only one person.")]),
+    "p03": (2, 0, 1280, 704, 4, [([on("D_wall", ("corin", 420, 1010, 870, 1), ("sunnifa", 890, 1020, 920, 0), crop=[330, 250, 620, 341])], f"{ONE} the tall woman speaks gravely to the man, and he listens, troubled. Their arms hang down, her hands are hidden under her cloak. Exactly two people, well apart.")]),
+    "p04": (1, 0, 1280, 704, 4, [([on("D_prints", ("sunnifa", 960, 1120, 1080, 0))], f"{ONE} the woman looks down at a long thin grey cord which she holds stretched before her between her two hands; there are small knots in the cord. The handprints in the snow stay as they are. Only one person.")]),
+    "p05": (2, 0, 1280, 704, 4, [([on("D_hedge", ("tibb", 690, 760, 600, 1), ("sunnifa", 1060, 770, 650, 0))], f"{ONE} the old man holds up one tall white candle, lit, in one mittened hand and grins slyly at the woman; his other arm hangs down. She looks at him, stern and calm, her hands hidden under her cloak. The candle lights both faces. Exactly two people.")]),
+    "p05b": (2, 0, 1280, 704, 4, [([on("D_hedge", ("tibb", 480, 900, 800, 1), ("corin", 960, 930, 850, 0))], f"{ONE} the old man holds one tall white candle, lit, with one drop of wax running down it, and winks with one eye at the young man. The young man looks closely at the candle, puzzled, his arms hanging down. Exactly two people.")]),
+    "p09": (1, 1, 1280, 704, 4, [([on("D_street", ("corin", 262, 640, 390, 0))], f"{ONE} the man stands before the plank door at the left, turned to it, and knocks on it with one raised fist; with his other arm he holds {LOAF}, to his chest. All doors are shut and all windows are dark. Only one person.")]),
+    "p10": (1, 1, 1280, 704, 4, [([on("D_prints", ("corin", 905, 1130, 1060, 1))], f"{ONE} the man stands at the edge of the dark gap at the right, his eyes shut, and stretches one bare hand out into the empty dark air of the gap; under his other arm he holds {LOAF}. The two handprints in the snow stay as they are. Only one person.")]),
+    "p11": (2, 1, 1280, 704, 4, [([on("@even", ("corin", 560, 690, 520, 1), ("sunnifa", 850, 695, 560, 0))], f"{ONE} the man holds {LOAF}, in both hands before him and looks at the woman; she looks at him, grave, her hands hidden under her cloak. Exactly two people, well apart.")]),
+    "p11b": (2, 1, 1280, 704, 4, [([on("@even", ("corin", 400, 1010, 880, 1), ("sunnifa", 900, 1030, 950, 0))], f"{ONE} the woman forbids him something: her face is severe and she lifts one hand, palm towards him. The man bows his head over {LOAF}, which he holds in both hands. Exactly two people, well apart.")]),
+    "p12": (2, 1, 1280, 704, 4, [([on("@even", ("sunnifa", 470, 700, 580, 1), ("corin", 830, 700, 550, 0))], f"{ONE} the woman has lent her cloak to the man: she now stands in her plain long dark-blue gown without a cloak and holds a pair of grey gloves; he now wears her long grey cloak over his coat and holds {LOAF}, in both hands. They look at each other. Exactly two people, well apart.")]),
+    "p13": (2, 0, 1280, 704, 4, [(["D_p07"], f"{KEEP} Change only this: there is no loaf any more. The man leans forward and with one hand lays a shining collar made of thin silver leaves on the board of the stall. The woman looks at it, surprised. A small painted wooden sign with a picture of a loaf, without letters, hangs from the edge of the roof. Thin snow falls.")]),
+    "p14": (5, 1, 1280, 704, 4, [(["D_p07"], f"{KEEP} Change only this: the loaf lies on the board beside a collar of thin silver leaves, and the man stands with his arms hanging down, bewildered. The woman looks at the loaf, hurt, her cheeks red. In the background at the far left three small villagers in brown and green medieval clothes stand together and laugh. A small painted wooden sign with a picture of a loaf, without letters, hangs from the edge of the roof.")]),
+    "p15": (2, 1, 1280, 704, 4, [(["D_p07"], f"{KEEP} Change only this: the woman is angry, her face red, and holds in both hands a small painted wooden sign with a picture of a loaf on it, without letters, which she has just taken down. The man holds the round loaf with a collar of thin silver leaves lying on it in his two hands and looks at her sadly.")]),
 }
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
@@ -42,10 +55,13 @@ ASK = ("Look at this picture-book illustration very carefully, limb by limb. Ans
        '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head}')
 
 CELLS = [
-    ("md", "# Sách tranh: Bức Tường, hàng rào và bốn trang thử\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 35 phút."),
+    ("md", "# Sách tranh: tập 1 và tập 2\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 50 phút."),
     ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nT0 = time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 35, 'Can GPU A100: Runtime > Change runtime type'"),
     ("code", """# 2. The good pictures of the first trial, the ground for these
-ref = {n: Image.open(io.BytesIO(base64.b64decode(b))).convert('RGB') for n, b in JOB['look'].items()}
+exec(JOB['tools'])
+ref = {n: Image.open(io.BytesIO(base64.b64decode(b))) for n, b in JOB['look'].items()}
+cuts = {n[2:]: im.convert('RGBA') for n, im in ref.items() if n[:2] == 'P_'}
+ref = {n: im.convert('RGB') for n, im in ref.items()}
 print(list(ref))"""),
     ("code", """# 3. The strong editing model, made small enough for the card
 from diffusers import BitsAndBytesConfig as DQ, FlowMatchEulerDiscreteScheduler, PipelineQuantizationConfig, QwenImageEditPlusPipeline
@@ -57,16 +73,19 @@ big.load_lora_weights(JOB['fast'], weight_name=JOB['fast_file'])
 big.to('cuda'); big.set_progress_bar_config(disable=True)
 def draw(prompt, refs, seed, w, h):
     return big(image=refs, prompt=prompt, true_cfg_scale=1.0, num_inference_steps=8, width=w, height=h, generator=torch.Generator('cuda').manual_seed(seed)).images[0]
-def soft(im):  # each new pass makes colours harsher, so the picture is calmed a little before it goes in again
-    from PIL import ImageEnhance as E
-    return E.Contrast(E.Color(im.convert('RGB')).enhance(.85)).enhance(.92)
+def pic(n, seed):
+    if isinstance(n, dict):
+        im = pic(n['on'], seed)
+        if n['crop']: x, y, cw, ch = n['crop']; im = im.crop((x, y, x + cw, y + ch)).resize((1280, 704), 3)
+        return compose(im, n['people'], cuts)
+    return grade(Image.open(f'out/{n[1:]}_{seed}.png'), ref['K_' + n[1:]], .7) if n[0] == '@' else ref[n]
 print('ready', round(time.time() - T0), 's')"""),
     ("code", """# 4. The pages, one person added at a time
 for pg, (people, loaves, w, h, n_, steps) in JOB['pages'].items():
     for seed in range(1, n_ + 1):
         t = time.time(); prev = None
         for refs, todo in steps:
-            prev = draw(f"{todo} {JOB['end']}", [soft(Image.open(f'out/{n[1:]}_{seed}.png')) if n[0] == '@' else soft(prev) if n == 'prev' else ref[n] for n in refs], seed, w, h)
+            prev = draw(f"{todo} {JOB['end']}", [pic(n, seed) for n in refs], seed, w, h)
         prev.save(f'out/{pg}_{seed}.png'); print(pg, seed, round(time.time() - t), 's')
 big = None; gc.collect(); torch.cuda.empty_cache()"""),
     ("code", """# 5. A second model counts people, hands and legs; the best come first
@@ -106,9 +125,11 @@ print('DONE. Now: File > Save a copy in GitHub')"""),
 
 
 def make():
+    text = json.dumps(PAGES)
+    used = {p.stem for p in LOOK.iterdir() if f'"{p.stem}"' in text or p.stem[:2] == "P_" and f'["{p.stem[2:]}",' in text or p.stem[:2] == "K_" and f'"@{p.stem[2:]}"' in text}
     job = {"qwen": "Qwen/Qwen-Image-Edit-2511", "fast": "lightx2v/Qwen-Image-Edit-2511-Lightning", "fast_file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
            "eye": "Qwen/Qwen3-VL-8B-Instruct", "end": END, "pages": PAGES, "ask": ASK,
-           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("[CDK]_*.jpg")) if any(p.stem in str(v) for v in PAGES.values())}}
+           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("[CDKP]_*.*")) if p.stem in used}, "tools": (ROOT / "colab/collage.py").read_text(encoding="utf-8")}
     text = json.dumps(job, ensure_ascii=False)
     assert "'''" not in text
     cells = []
@@ -118,7 +139,7 @@ def make():
             c.update(execution_count=None, outputs=[])
         cells.append(c)
     nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "A100", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
-    out = ROOT / "colab/book_wall.ipynb"
+    out = ROOT / "colab/book_ep12.ipynb"
     out.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out.relative_to(ROOT))
 
