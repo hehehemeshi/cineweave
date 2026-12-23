@@ -1,11 +1,14 @@
 """Runs on Kaggle (GPU T4 x2), started by colab/kaggle.py, or on one T4 of Colab (pictures only): python kaggle_job.py voice | draw '<json list of pictures>'
-A picture is {page, seed, steps: 4|8, area: pixels of each reference, half: compute in fp16}."""
+A picture is {page, seed, steps: 4|8, area: pixels of each reference}.
+The painter must be in 8 bits: in 4 bits (nf4, whole) it came out speckled, with strange faces, and in plain fp16 black (trial of 2026-12-23).
+So it lies across both cards; a single T4 is too small for it."""
 import json, math, os, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("CW_OUT", "/kaggle/working/out"))  # on Colab: CW_OUT=/content/out
-REPO, REV = "seochan99/Qwen-Image-Edit-2511-bnb-nf4", "13ad7a9d0890fc08014b7765e0be274093cbe7b9"  # Apache 2.0, 4 bits
+BIG = "Qwen/Qwen-Image-Edit-2511"
+REPO, REV = "seochan99/Qwen-Image-Edit-2511-bnb-nf4", "13ad7a9d0890fc08014b7765e0be274093cbe7b9"  # Apache 2.0; its reader in 4 bits, small parts and vae
 FAST = "lightx2v/Qwen-Image-Edit-2511-Lightning"
 T0 = time.time()
 
@@ -54,9 +57,8 @@ def read(jobs):
 def paint(jobs):
     import torch
     import torch.nn.functional as F
-    from diffusers import FlowMatchEulerDiscreteScheduler, QwenImageEditPlusPipeline, QwenImageTransformer2DModel
+    from diffusers import BitsAndBytesConfig, FlowMatchEulerDiscreteScheduler, QwenImageEditPlusPipeline, QwenImageTransformer2DModel
     import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as P
-    card = os.environ["CUDA_VISIBLE_DEVICES"]
     real = F.scaled_dot_product_attention
 
     def attention(query, key, value, attn_mask=None, **kw):
@@ -67,7 +69,9 @@ def paint(jobs):
         m = attn_mask if attn_mask is None or attn_mask.dtype == torch.bool else attn_mask.to(d)
         return real(query.to(d), key.to(d), value.to(d), attn_mask=m, **kw).to(torch.bfloat16)
     F.scaled_dot_product_attention = attention
-    net = QwenImageTransformer2DModel.from_pretrained(REPO, revision=REV, subfolder="transformer", torch_dtype=torch.bfloat16)
+    where = {k: 0 for k in ("pos_embed", "time_text_embed", "txt_norm", "img_in", "txt_in")} | {f"transformer_blocks.{i}": int(i > 28) for i in range(60)} | {"norm_out": 1, "proj_out": 1}
+    net = QwenImageTransformer2DModel.from_pretrained(BIG, subfolder="transformer", torch_dtype=torch.bfloat16, quantization_config=BitsAndBytesConfig(load_in_8bit=True), device_map=where)
+    say("painter loaded", [round(torch.cuda.memory_allocated(c) / 2**30, 1) for c in range(2)], "GB on the cards")
     s = math.log(3)
     sch = FlowMatchEulerDiscreteScheduler.from_config({"base_image_seq_len": 256, "base_shift": s, "max_image_seq_len": 8192, "max_shift": s, "num_train_timesteps": 1000, "shift": 1.0,
                                                        "shift_terminal": None, "time_shift_type": "exponential", "use_dynamic_shifting": True})
@@ -75,31 +79,25 @@ def paint(jobs):
     pipe.vae.to("cuda"); pipe.vae.enable_tiling(); pipe.set_progress_bar_config(disable=True)
     encode = pipe.vae.encode
     pipe.vae.encode = lambda x, *a, **k: encode(x.to(pipe.vae.dtype), *a, **k)
-    now = {"d": torch.bfloat16, "steps": 0}; failed = 0
-    net.register_forward_pre_hook(lambda m, a, k: (a, {n: v.to(now["d"]) if torch.is_tensor(v) and v.is_floating_point() else v for n, v in k.items()}), with_kwargs=True)
+    have, failed = 0, 0
     for j in jobs:
-        name = "{page}_{seed}_{steps}_{area}{x}".format(x="_half" if j.get("half") else "", **j); t = time.time()
+        name = "{page}_{seed}_{steps}_{area}".format(**j); t = time.time()
         try:
-            if now["steps"] != j["steps"]:
-                if now["steps"]:
-                    pipe.unload_lora_weights()
-                pipe.load_lora_weights(FAST, weight_name=f"Qwen-Image-Edit-2511-Lightning-{j['steps']}steps-V1.0-bf16.safetensors"); now["steps"] = j["steps"]
-            d = now["d"] = torch.half if j.get("half") else torch.bfloat16
-            for m in net.modules():
-                if hasattr(m, "compute_dtype"):
-                    m.compute_dtype = d
-            for p in [*net.parameters(), *net.buffers()]:
-                if p.dtype in (torch.half, torch.bfloat16):
-                    p.data = p.data.to(d)
+            if have != j["steps"]:
+                if have:
+                    net.delete_adapters("fast")
+                # by hand and not through the pipeline, which would undo the spread over two cards
+                sd = pipe.lora_state_dict(FAST, weight_name=f"Qwen-Image-Edit-2511-Lightning-{j['steps']}steps-V1.0-bf16.safetensors")
+                net.load_lora_adapter(sd, prefix="transformer", adapter_name="fast"); have = j["steps"]
             ims, _, w, h = refs(j["page"]); P.VAE_IMAGE_SIZE = j["area"]
             torch.cuda.reset_peak_memory_stats()
             with torch.no_grad():
-                im = pipe(image=ims, prompt_embeds=torch.load(f"/tmp/{j['page']}.pt").to("cuda", d), true_cfg_scale=1.0, num_inference_steps=j["steps"], width=w, height=h,
+                im = pipe(image=ims, prompt_embeds=torch.load(f"/tmp/{j['page']}.pt").to("cuda", torch.bfloat16), true_cfg_scale=1.0, num_inference_steps=j["steps"], width=w, height=h,
                           generator=torch.Generator("cuda").manual_seed(j["seed"])).images[0]
-            im.save(OUT / f"{name}.png"); say("card", card, name, round(time.time() - t), "s", round(torch.cuda.max_memory_allocated() / 2**30, 1), "GB, darkest and lightest", im.convert("L").getextrema())
+            im.save(OUT / f"{name}.png"); say(name, round(time.time() - t), "s", [round(torch.cuda.max_memory_allocated(c) / 2**30, 1) for c in range(2)], "GB, darkest and lightest", im.convert("L").getextrema())
         except Exception as e:
             import traceback
-            failed += 1; say("card", card, name, "FAILED", repr(e)[:600]); traceback.print_exc(); torch.cuda.empty_cache()
+            failed += 1; say(name, "FAILED", repr(e)[:600]); traceback.print_exc(); torch.cuda.empty_cache()
     sys.exit(bool(failed))
 
 
@@ -109,11 +107,8 @@ def draw(jobs):
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HOME": "/tmp/hf"}
     me = [sys.executable, __file__]
     subprocess.run([*me, "read", json.dumps(jobs)], check=True, env={**env, "CUDA_VISIBLE_DEVICES": "0"}); say("requests read")
-    subprocess.run([sys.executable, "-c", f"from huggingface_hub import snapshot_download as d; d({REPO!r}, revision={REV!r}, allow_patterns=['transformer/*'])"], check=True, env=env); say("painter downloaded")
-    cards = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout.count("GPU ")
-    ps = [subprocess.Popen([*me, "paint", json.dumps(jobs[c::2])], env={**env, "CUDA_VISIBLE_DEVICES": str(c)}) for c in range(cards) if jobs[c::cards]]
-    codes = [p.wait() for p in ps]; say("DONE", codes, len(list(OUT.glob("*.png"))), "pictures")
-    assert not any(codes)
+    code = subprocess.run([*me, "paint", json.dumps(jobs)], env=env).returncode; say("DONE", code, len(list(OUT.glob("*.png"))), "pictures")
+    sys.exit(code)
 
 
 def voice():
