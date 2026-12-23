@@ -15,6 +15,7 @@ CAST = {  # speaker number: (who, what the sample says)
     "maud": "Bánh vừa ra lò đấy, còn nóng hổi! Anh ăn đi, kẻo nguội mất, rồi hãy kể chuyện cho tôi nghe.",
     "sunnifa": "Mỗi thứ cho đi đều phải có một thứ trả lại. Chị giữ sợi dây này, và chị đếm từng cái nút một.",
     "tibb": "Lão già này đứng ở hàng rào năm mươi năm rồi, cô ạ. Chưa ai mặc cả được với lão đâu!"}
+TELLERS = {'tuchon': None, 'nu1': 'n1', 'nam': 'n2', 'nu2': 'n3'}  # the storyteller's sample in each reading; None: no samples at all, the model finds its own voices
 PARTS = [["p05b", "p06"], ["p07", "p08"]]
 TAGS = {  # words of the scene -> the same words with a cue inside
     "Lão lại được hời hơn họ rồi.": "Lão lại được hời [chuckling] hơn họ rồi.", "Và giọt sáp đầu tiên lăn": "Và giọt sáp đầu tiên [whisper] lăn",
@@ -48,14 +49,14 @@ if not up and os.path.exists('server.log'): print(open('server.log').read()[-900
     ("code", """# 3. The scene, each half in one breath
 R = {}
 if up:
-    refs = []
-    for i, (who, text) in enumerate(JOB['cast'].items()):
-        open(f'{who}.wav', 'wb').write(base64.b64decode(JOB['voices'][who])); refs.append({'audio_path': os.path.abspath(f'{who}.wav'), 'text': f'<|speaker:{i}|> {text}'})
-    for kind, halves in JOB['scenes'].items():
+    for n, b in JOB['voices'].items(): open(n + '.wav', 'wb').write(base64.b64decode(b))
+    for kind, teller in JOB['tellers'].items():
+        refs = [{'audio_path': os.path.abspath((teller if who == 'narrator' else who) + '.wav'), 'text': f'<|speaker:{i}|> {text}'} for i, (who, text) in enumerate(JOB['cast'].items())] if teller else []
+        halves = JOB['scene']
         for take in (1, 2):
             fs = []
             for h, text in enumerate(halves):
-                b = json.dumps({'input': text, 'references': refs, 'max_new_tokens': 1500}).encode(); t = time.time()
+                b = json.dumps({'input': text, 'max_new_tokens': 1500, **({'references': refs} if refs else {})}).encode(); t = time.time()
                 try:
                     a = urllib.request.urlopen(urllib.request.Request('http://localhost:8000/v1/audio/speech', b, {'Content-Type': 'application/json'}), timeout=600).read(); open(f'{kind}{take}_{h}.wav', 'wb').write(a); fs.append(f'{kind}{take}_{h}.wav'); print(kind, take, h, len(a), round(time.time() - t), 's')
                 except urllib.error.HTTPError as e: print('LOI', e.code, e.read()[:800])
@@ -65,7 +66,7 @@ if up:
     if not R: print(open('server.log').read()[-6000:])"""),
     ("code", """# 4. Listen here
 from IPython.display import Audio, display
-for n in R: print({'thuong': 'Khong chi dan', 'dien': 'Co chi dan cuoi, thi tham'}[n.split('_')[0]], '- ban', n.split('_')[1][0]); display(Audio(n))
+for n in R: print({'tuchon': 'May tu chon giong', 'nu1': 'Nguoi ke: nu, giong Nam', 'nam': 'Nguoi ke: nam, giong Nam', 'nu2': 'Nguoi ke: nu, giong Bac'}[n.split('_')[0]], '- ban', n.split('_')[1][0]); display(Audio(n))
 print('BOOK<' + json.dumps(R) + '>END')
 print('DONE' if R else 'CHUA DUOC, nhung van luu', round((time.time() - T0) / 60), 'phut. Now: File > Save a copy in GitHub')"""),
 ]
@@ -77,8 +78,8 @@ def make(folder):
     for a, b in TAGS.items():
         assert sum(t.count(a) for t in acted) == 1, a
         acted = [t.replace(a, b) for t in acted]
-    voices = {w: base64.b64encode(Path(folder, w + ".wav").read_bytes()).decode() for w in who}
-    text = json.dumps({"commit": COMMIT, "cast": CAST, "voices": voices, "scenes": {"thuong": plain, "dien": acted}}, ensure_ascii=False); assert "'''" not in text
+    voices = {w: base64.b64encode(Path(folder, w + ".wav").read_bytes()).decode() for w in who[1:] + [t for t in TELLERS.values() if t]}
+    text = json.dumps({"commit": COMMIT, "cast": CAST, "voices": voices, "tellers": TELLERS, "scene": acted}, ensure_ascii=False); assert "'''" not in text
     cells = [{"cell_type": "markdown" if k == "md" else "code", "metadata": {}, "source": s.replace("__JOB__", text).splitlines(True), **({} if k == "md" else {"execution_count": None, "outputs": []})} for k, s in CELLS]
     nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "A100", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
     (ROOT / "colab/drama_try.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8"); print("colab/drama_try.ipynb", round(len(text) / 1e6, 1), "MB"); print("\n".join(acted))

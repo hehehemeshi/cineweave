@@ -224,4 +224,4 @@ Người dùng nghe dàn giọng VoxCPM2 và loại hẳn ("tệ, không dùng �
 Tìm trên GitHub (2026-12-23):
 - `debpalash/VoiceStudio`, bản thay ElevenLabs nhiều sao nhất: là vỏ bọc nhiều mô hình; mô hình mặc định OmniVoice có trọng số CC-BY-NC, không dùng để bán được.
 - `fishaudio/drama-3`: làm cho cảnh nhiều vai và nội dung dài, có tiếng Việt, một văn bản tối đa 16 vai. Giấy phép cộng đồng: miễn phí cả khi bán, nếu doanh thu năm dưới 500.000 USD; phải ghi "Built with Fish Audio". Bản int4 cần 20,8 GB cho trọng số.
-- Nghe thử một cảnh trước khi làm cả truyện: `colab/drama_try.ipynb`, giọng mẫu lấy từ giọng có sẵn của VieNeu.
+- Nghe thử một cảnh trước khi làm cả truyện: `colab/drama_try.ipynb`, giọng mẫu lấy từ giọng có sẵn của VieNeu. Người dùng chê cả Thiện Minh nên bản thử có bốn người kể khác: máy tự chọn, Mỹ Duyên, Đức Trí, Ngọc Huyền.
