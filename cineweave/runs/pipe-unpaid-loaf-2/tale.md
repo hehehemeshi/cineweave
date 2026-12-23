@@ -279,7 +279,7 @@ She turned then to look at the people in grey, and she looked at the old man. "D
 
 Tibb turned right round to look at her.
 
-"Given?" he said. "I read your sign, and I thought you had sold it. Did he send you to me?"
+"Given?" he said. "I have stood at this hedge since dusk, and nobody told me. I read your sign, and I thought you had sold it. Did he send you to me?"
 
 "No," said Maud. "He only said over what I had said."
 
@@ -440,7 +440,7 @@ And the loop slipped out of the cord in Sunnifa's fingers.
 
 "Thank you," said Corin to Maud. And the bread grew cold in their hands.
 
-Corin put the rest of his half back into his coat, and stretched forth his right hand beside the two old hand prints. The gap was open, and his hand stopped flat as if upon snow.
+Corin put the rest of his half back into his coat, and stretched forth his right hand beside the two old hand prints. Maud could still see the gap open, and the grey field; but Corin's hand stopped flat as if upon snow.
 
 Maud tucked her half of the loaf under her arm, and pointed Sunnifa to the small print low down in the snow.
 

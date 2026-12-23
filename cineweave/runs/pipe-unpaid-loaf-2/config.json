@@ -2,7 +2,7 @@
  "writer": "qwen-beats",
  "scope": "video",
  "chapters": 3,
- "budget_tokens": 4100000,
+ "budget_tokens": 4900000,
  "length": 900,
  "beats_per_unit": 3,
  "n1": 8,
@@ -14,13 +14,13 @@
  "lora": "dunsany",
  "script_read": false,
  "min_score": 7,
- "compare_with": "runs/pipe-unpaid-loaf/tale.md",
- "budget_note": "3.6M by user 2026-12-22, raised to 3.85M by user 2026-12-23 for the readers; counted together with run unpaid-loaf; raised to 4.1M by user 2026-12-23 to mend Corin's choice first, then two new readers",
+ "budget_note": "3.6M by user 2026-12-22, raised to 3.85M by user 2026-12-23 for the readers; counted together with run unpaid-loaf; raised to 4.1M by user 2026-12-23 to mend Corin's choice first, then two new readers; raised to 4.9M by user 2026-12-23 for the whole package",
  "scene_length": {
   "s1-1": 1000,
   "s2-2": 1000,
   "s3-2": 1150,
   "s3-3": 1150
  },
- "script_read_note": "read twice before the prose (script_read/); the mend after the prose readers was reviewed by the Creative Director (mend/review.json)"
+ "script_read_note": "read twice before the prose (script_read/); the mend after the prose readers was reviewed by the Creative Director (mend/review.json)",
+ "compare_note": "A/B against the first telling dropped to save tokens; told to the user"
 }

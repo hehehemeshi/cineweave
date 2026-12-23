@@ -1,0 +1,320 @@
+{
+ "project_id": "unpaid-loaf-2",
+ "task_id": "sa-script",
+ "role": "story_architect",
+ "artifact_type": "scene_script",
+ "schema_version": "1.0",
+ "base_version": 3,
+ "content": {
+  "ops": [
+   {
+    "op": "set",
+    "file": "journey/stage-02.json",
+    "path": [
+     "scenes",
+     "id=s2-3",
+     "events",
+     "id=e3",
+     "text"
+    ],
+    "value": "Then what becomes of a man, says Maud, who is given a loaf, and does not eat it? Tibb turns round. 'Given? I have stood at this hedge since dusk, and nobody told me. I read your sign, and I thought you had sold it. Did he send you to me?' 'No. He only said over what I had said.' 'Then it will count, if you name a price. Twice he may take it home, and this is the second. Run, my girl.'"
+   },
+   {
+    "op": "set",
+    "file": "journey/stage-02.json",
+    "path": [
+     "scenes",
+     "id=s2-3",
+     "script"
+    ],
+    "value": [
+     {
+      "beat": "b1",
+      "kind": "transition",
+      "text": "It is Yule morning, a low grey dawn without colour, and the snow has just stopped. Maud comes down the lane to the last field with the white cup in her hand. There is one man in Marlhope old enough to ask.",
+      "events": [
+       "e1"
+      ]
+     },
+     {
+      "beat": "b2",
+      "kind": "action",
+      "text": "Old Tibb is standing at the thorn hedge at the top of the field, in his sheepskin coat and thick mittens, where he always stands on this night. Far below him the people in grey are going in at the gap, two by two.",
+      "events": [
+       "e1"
+      ]
+     },
+     {
+      "beat": "b3",
+      "kind": "dialogue",
+      "text": "Neighbour, who gave my mother this?",
+      "events": [
+       "e1"
+      ],
+      "speaker": "c_maud"
+     },
+     {
+      "beat": "b4",
+      "kind": "action",
+      "text": "'That will cost you a bun,' says Tibb, and begins to wink. Then he sees what Maud is holding. Tibb pulls off his right mitten, and takes the cup from her, and finds the chip in the rim with his bare thumb.",
+      "events": [
+       "e1"
+      ]
+     },
+     {
+      "beat": "b5",
+      "kind": "action",
+      "text": "'I did,' says Tibb. 'It is the only bargain I ever lost.' Maud laughs, and then sees that he is not laughing. Tibb nods down the field towards the gap.",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b6",
+      "kind": "dialogue",
+      "text": "You see a gap there. I see snow. I named no price for the cup, and that was that.",
+      "events": [
+       "e2"
+      ],
+      "speaker": "c_tibb"
+     },
+     {
+      "beat": "b7",
+      "kind": "action",
+      "text": "Maud looks at the people in grey, and at the old man. 'Do they know you?' she says. 'They sell me a candle still,' says Tibb. 'There is no one left among them who would know my face.'",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b8",
+      "kind": "action",
+      "text": "'And my mother?' says Maud. Tibb turns the white cup round in his fingers. 'She was no trouble,' says Tibb.",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b9",
+      "kind": "dialogue",
+      "text": "Then what becomes of a man who is given a loaf, and does not eat it?",
+      "events": [
+       "e3"
+      ],
+      "speaker": "c_maud"
+     },
+     {
+      "beat": "b10",
+      "kind": "action",
+      "text": "Tibb turns right round to look at Maud. 'Given?' he says. 'I have stood at this hedge since dusk, and nobody told me. I read your sign, and I thought you had sold it. Did he send you to me?' 'No,' says Maud. 'He only said over what I had said.'",
+      "events": [
+       "e3"
+      ]
+     },
+     {
+      "beat": "b11",
+      "kind": "dialogue",
+      "text": "Then it will count, if you name a price. Twice he may take it home, and this is the second. Run, my girl.",
+      "events": [
+       "e3"
+      ],
+      "speaker": "c_tibb"
+     },
+     {
+      "beat": "b12",
+      "kind": "action",
+      "text": "At the bottom of the field Corin is standing alone before the gap, with his face to the village. The light is grey, and he cannot see two people behind a hedge. The last bell calls. Corin turns round, and goes in.",
+      "events": [
+       "e4"
+      ]
+     },
+     {
+      "beat": "b13",
+      "kind": "action",
+      "text": "Maud runs down the field through the new snow, holding up her brown skirts. 'I'll take a button for it!' she calls. 'Corin! I'll take anything!'",
+      "events": [
+       "e5"
+      ]
+     },
+     {
+      "beat": "b14",
+      "kind": "action",
+      "text": "Corin is some steps inside the gap when he hears Maud call. He turns, and comes running back with his hand held out to her. With a sound like a long breath let go, the gap closes between them.",
+      "events": [
+       "e5"
+      ]
+     },
+     {
+      "beat": "b15",
+      "kind": "action",
+      "text": "Corin's footprints go up to the Wall and stop. Maud puts her palm flat on the snow. Close beside it are two old prints, a man's hand and a little one, that she has seen all her life.",
+      "events": [
+       "e6"
+      ]
+     },
+     {
+      "beat": "b16",
+      "kind": "action",
+      "text": "Tibb has not come down the field after Maud. When she has climbed back to the hedge he is waiting there. 'One night more,' says Tibb; and he puts the white cup back into her cold hands.",
+      "events": [
+       "e6"
+      ]
+     }
+    ]
+   },
+   {
+    "op": "set",
+    "file": "journey/stage-03.json",
+    "path": [
+     "scenes",
+     "id=s3-3",
+     "events",
+     "id=e3",
+     "text"
+    ],
+    "value": "He puts out his hand by the old prints, and it stops flat, as if on snow, though Maud can still see the gap open. 'The small one was yours too,' says Maud to Sunnifa. 'She was given a bun. She was my mother.' Tibb, who in fifty years has come no nearer than the hedge, has come down the field. He pulls off his mitten, and lays his hand in the large print. 'He had a price,' says Maud, 'and would not name it. He stayed with her.'"
+   },
+   {
+    "op": "set",
+    "file": "journey/stage-03.json",
+    "path": [
+     "scenes",
+     "id=s3-3",
+     "script"
+    ],
+    "value": [
+     {
+      "beat": "b1",
+      "kind": "transition",
+      "text": "It is Yule morning, before sunrise, and the stars are growing pale. Sunnifa stands in the open gap in her long grey cloak. Old Tibb has stopped at the hedge, far up the field. Before the gap Maud holds out the iron pot to Corin, with the red coal in it, and Corin puts both his hands behind his back.",
+      "events": [
+       "e1"
+      ]
+     },
+     {
+      "beat": "b2",
+      "kind": "action",
+      "text": "Sunnifa has the cord in her hands. Beside the one knot for the loaf she makes a loop for the coal, and holds it open. 'I may not beg,' says Sunnifa. 'I may count. A loaf for a fire.' She says no more than that; but the loop is shaking in her fingers.",
+      "events": [
+       "e1"
+      ]
+     },
+     {
+      "beat": "b3",
+      "kind": "action",
+      "text": "Maud sets the pot down on the snow. With her other hand she is holding Corin fast by the sleeve. 'It is even,' says Maud; and she takes her hand from his sleeve.",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b4",
+      "kind": "action",
+      "text": "Corin looks past Sunnifa through the open gap. There are the grey field, and the thorn tree, and his own door. He looks at them for as long as it takes one star to go out. Sunnifa sees him look, and begins to smile.",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b5",
+      "kind": "action",
+      "text": "Corin unbuttons his grey coat and takes out the loaf. He looks at the loaf, and at the coal. 'They were never for each other,' says Corin. He breaks the loaf in two, and gives half to Maud, and eats.",
+      "events": [
+       "e2"
+      ]
+     },
+     {
+      "beat": "b6",
+      "kind": "action",
+      "text": "The loop slips out of the cord in Sunnifa's fingers. 'Thank you,' says Corin to Maud; and the bread grows cold in their hands. Corin puts what is left of his half inside his coat, and holds out his right hand beside the old prints. Maud can still see the gap open, and the grey field; but Corin's hand stops flat, as if on snow.",
+      "events": [
+       "e3"
+      ]
+     },
+     {
+      "beat": "b7",
+      "kind": "action",
+      "text": "Maud tucks her half of the loaf under her arm, and points Sunnifa to the small print low down in the snow. 'That one was yours too,' says Maud. 'She was given a bun. She was my mother.'",
+      "events": [
+       "e3"
+      ]
+     },
+     {
+      "beat": "b8",
+      "kind": "action",
+      "text": "Old Tibb, who in fifty years has come no nearer than the hedge, has come down the field. He pulls off his right mitten and lays his bare hand in the large print. 'He had a price, and would not name it,' says Maud. 'He stayed with her.'",
+      "events": [
+       "e3"
+      ]
+     },
+     {
+      "beat": "b9",
+      "kind": "action",
+      "text": "Sunnifa looks from the small print to the large one. Far up the cord she finds the half-tied knot, and ties it, and draws it close to Tibb's lone knot. Lower down on the cord Corin's one knot stands alone.",
+      "events": [
+       "e4"
+      ]
+     },
+     {
+      "beat": "b10",
+      "kind": "action",
+      "text": "Sunnifa comes out of the gap on to the snow, with the cord wound round her wrist. She takes off her long grey cloak, and puts it round Corin's shoulders, and does up the clasp under his chin.",
+      "events": [
+       "e4"
+      ]
+     },
+     {
+      "beat": "b11",
+      "kind": "action",
+      "text": "'What does it cost?' says Corin. 'Nothing,' says Sunnifa. She has never said that word before. Behind her the first light is coming down the Wall.",
+      "events": [
+       "e4"
+      ]
+     },
+     {
+      "beat": "b12",
+      "kind": "action",
+      "text": "Corin looks past Sunnifa at the light on the Wall, and it is lower than it was. 'How much is that?' says Corin. He pulls the top button from his grey coat, and lays it in Sunnifa's hand, and shuts her fingers on it.",
+      "events": [
+       "e5"
+      ]
+     },
+     {
+      "beat": "b13",
+      "kind": "dialogue",
+      "text": "A button for a cloak. It is even. Say it, Sunnifa. I am not by myself here.",
+      "events": [
+       "e5"
+      ],
+      "speaker": "c_corin"
+     },
+     {
+      "beat": "b14",
+      "kind": "action",
+      "text": "Sunnifa looks at old Tibb, and then at Maud. The light is a hand's breadth from the ground. 'It is even,' says Sunnifa. 'Next year, baker, I will buy a loaf of you.' And Sunnifa goes in through the gap, with the button in her hand.",
+      "events": [
+       "e5"
+      ]
+     },
+     {
+      "beat": "b15",
+      "kind": "action",
+      "text": "The brown bird sings two notes beyond the gap, and the gap closes before the answer. Corin lays his palm on the snow beside the two old hands. He whistles the two notes, and waits; and it is Maud who answers, with three.",
+      "events": [
+       "e6"
+      ]
+     },
+     {
+      "beat": "b16",
+      "kind": "action",
+      "text": "Corin laughs, though his face is wet, and takes up the iron pot. He and Maud go up the white field together to the hedge, where old Tibb has gone ahead of them and is holding the gate. There is grey ash on the red coal, the first that it has ever had; and Maud breaks a dry twig from the thorn, and lays it on.",
+      "events": [
+       "e6"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "rationale": "Two one-line mends after readers 7 and 8: why Tibb did not know that the loaf was given; the gap is open to Maud, not to Corin."
+}
