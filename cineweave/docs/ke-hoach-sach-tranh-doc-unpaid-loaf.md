@@ -170,3 +170,9 @@ Thứ tự: giọng, rồi tranh tĩnh, rồi mới động. Độ dài cảnh l
 6. Chỉ cho cử động những tranh đã đạt.
 
 Theo luật 1, trang 8 đổi thành: cửa chớp đã đóng, Corin đứng một mình, vệt đèn lọt qua khe (đúng khung hình s1-2-sh7-kf2).
+
+### Vẽ thử lần 3 (2026-12-23): tay chân đạt, nét vẽ không đạt
+
+- 24 tranh: máy đếm không thấy tay chân thừa hay thân nhập; Claude xem bảng tranh cũng không thấy. Cách thêm từng người một dùng được.
+- Mất nét vẽ: tranh thành hoạt hình bóng, nền xanh gắt, người như dán lên nền; Maud mập và già, Corin tóc nâu và áo khoác hiện đại, Tibb mặc quần bò, mỗi trang một kiểu nét. Nguyên nhân: ảnh chuẩn và nơi chốn vẽ bằng FLUX.2-klein-base, đã sai nét từ đầu.
+- Lần 4 (`colab/book_pilot4.ipynb`): lấy tranh đẹp của lần 1 (`runs/pipe-unpaid-loaf-2/book/look/`) làm gốc, chỉ sửa người; bỏ FLUX.
