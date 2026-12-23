@@ -25,10 +25,11 @@ def main():
         return
     srt = out / "sub.srt"
     subtitles(mod.NAME, srt)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"),
+    wav = HERE / "audio" / f"{mod.NAME}.wav"
+    audio = ["-i", str(wav)] if wav.exists() else []
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
                     "-vf", f"subtitles={srt}:force_style='FontName=serif,FontSize=15,Outline=1,MarginV=18'",
-                    "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", str(out / f"{mod.NAME}-flat.mp4")], check=True)
-
-
+                    "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
+                    "-t", str(sc.frame_end / mod.FPS), str(out / f"{mod.NAME}-flat.mp4")], check=True)
 if __name__ == "__main__":
     main()

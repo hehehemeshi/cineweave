@@ -18,6 +18,7 @@ chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu 
 | Bám đúng mô tả nhân vật và bố cục nhiều người | **Chưa đạt**: xem cột "lệch" trong `art/SOURCE.md` |
 | Cử động khớp (đầu, tay, chân) | Có: hình cắt rời thành rối gập khớp (`flat.Puppet`), dùng lại chính khung xương đã vẽ ra nó; chỉ hợp với góc xoay nhỏ |
 | Miệng nói, chớp mắt | Có cho mặt nhìn chính diện: vẽ lại một lần vùng miệng/mắt (`tools/face_variants.py`) rồi đổi hình theo khung; mặt nghiêng cúi chưa làm được |
+| Giọng đọc | Có: Kokoro 82M chạy tại chỗ (`tools/tts.py`), giọng Anh cho người dẫn chuyện và từng nhân vật; miệng mở theo độ to của giọng (`Puppet.lipsync`), không theo từng âm |
 | Tiếng | **Chưa làm**: clip chỉ có phụ đề |
 
 Các thử nghiệm trước, giữ lại để tham khảo:
@@ -40,6 +41,7 @@ python pose_guides.py                                     # khung xương từng
 python tools/gen_art.py tools/jobs_s1-1_2-poses.json      # các dáng theo tấm chuẩn + khung xương -> art/raw/pose/
 python tools/cutout.py art/raw/x.png art/ch/x.png         # tách nền một tấm đã chọn
 python tools/rig_cutouts.py art/ch/x.png art/raw/x.png art/pose/<dáng>.json   # gắn khung xương -> art/ch/x.rig.json
+python tools/tts.py s1-1 --shots 4                         # giọng đọc -> audio/s1-1.wav + .json (render_flat tự ghép vào video)
 python tools/face_variants.py tools/jobs_s1-1_3-faces.json  # miệng mở, mắt nhắm -> art/raw/face/ (chọn, lưu art/ch/x__open.png ...)
 python render_flat.py s1_1_flat                           # ghép và render -> out/s1-1-flat/
 ```

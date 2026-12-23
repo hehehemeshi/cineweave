@@ -274,6 +274,35 @@ class Puppet(Cutout):
             i, on = i + 1, not on
         return self.face(f1, None)
 
+    def lipsync(self, voice, line, f0=None, f1=None, half=0.10, full=0.34):
+        """Miệng theo độ to của giọng. voice: nội dung audio/<cảnh>.json; line: câu thoại trong đó.
+
+        Chỉ đặt khoá trong [f0, f1] (mặc định cả câu), để hai hình của cùng nhân vật chia nhau một câu."""
+        fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
+        a, b = int(line["start"] * fps) + 1, int(line["end"] * fps) + 2
+        last = "?"
+        for f in range(max(a, f0 or a), min(b, f1 or b) + 1):
+            i0, i1 = int((f - 1) / fps * hz), max(int(f / fps * hz), int((f - 1) / fps * hz) + 1)
+            v = max(env[i0:i1] or [0]) if f < b else 0
+            key = "open" if v > full else "half" if v > half else None
+            if key not in self.variants:
+                key = "open" if key and "open" in self.variants else None
+            if key != last:
+                self.face(f, key)
+                last = key
+        return self.face(min(b, f1 or b) + 1, None)
+
+    def nod(self, voice, line, amount=4.0, bone="head"):
+        """Đầu gật nhẹ theo nhịp giọng nói (cho hình không có biến thể miệng)."""
+        fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
+        a, b = int(line["start"] * fps) + 1, int(line["end"] * fps) + 2
+        self.pose(a - 2, **{bone: 0})
+        for f in range(a, b, 3):
+            i0 = int((f - 1) / fps * hz)
+            v = sum(env[i0:i0 + 6]) / 6
+            self.pose(f, **{bone: amount * (v * 2.2 - 0.45)})
+        return self.pose(b + 3, **{bone: 0})
+
     def blink(self, *frames, key="blink", hold=2):
         for f in frames:
             self.face(f, key).face(f + hold, None)

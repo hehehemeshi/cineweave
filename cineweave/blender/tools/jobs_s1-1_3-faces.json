@@ -90,5 +90,45 @@
   "prompt": "close-up face of a young woman with black hair, mouth open wide calling out loudly, shouting, visible dark open mouth, fairy tale book illustration, pen and ink with muted watercolour",
   "seed": 3,
   "strength": 0.9
+ },
+ {
+  "src": "art/ch/ermyn-1_walk.png",
+  "out": "art/raw/face/ermyn-1_walk__open.png",
+  "center": [
+   267,
+   110
+  ],
+  "size": 192,
+  "masks": [
+   [
+    268,
+    145,
+    24,
+    15
+   ]
+  ],
+  "prompt": "close-up face of a young woman with black hair, mouth open wide calling out loudly, shouting, visible dark open mouth, fairy tale book illustration, pen and ink with muted watercolour",
+  "seed": 1,
+  "strength": 0.9
+ },
+ {
+  "src": "art/ch/ermyn-1_walk.png",
+  "out": "art/raw/face/ermyn-1_walk__half.png",
+  "center": [
+   267,
+   110
+  ],
+  "size": 192,
+  "masks": [
+   [
+    268,
+    145,
+    24,
+    15
+   ]
+  ],
+  "prompt": "close-up face of a young woman with black hair, mouth open wide calling out loudly, shouting, visible dark open mouth, fairy tale book illustration, pen and ink with muted watercolour",
+  "seed": 2,
+  "strength": 0.9
  }
 ]

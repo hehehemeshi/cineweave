@@ -42,3 +42,9 @@ Cách giữ nhân vật nhất quán và đúng dáng:
 - `ch/ermyn-1_beckon__open.png`, `__half.png`, `__blink.png`, `ch/ermyn-1_walk__blink.png`: cùng hình gốc, chỉ vùng miệng hoặc mắt
   được vẽ lại (SDXL inpaint, `tools/jobs_s1-1_3-faces.json`; chọn 1 trong 3 seed).
 - `ermyn-1_kneel` (mặt cúi nghiêng): thử vẽ miệng mở nhưng gần như không đổi, nên shot 4 chỉ có gật đầu, không có cử động miệng.
+
+## Giọng đọc (`../audio/`)
+
+Sinh bằng Kokoro-82M (bản ONNX, giấy phép Apache 2.0) chạy tại chỗ, `tools/tts.py`. Người dẫn chuyện: giọng `bm_george`;
+Ermyn: `bf_emma`; Gerwin: `bm_lewis`. Lời lấy nguyên văn từ `dung-phim.csv`.
+`ch/ermyn-1_walk__open.png`, `__half.png`: miệng mở cho dáng đang đi (inpaint seed 1 và 2).

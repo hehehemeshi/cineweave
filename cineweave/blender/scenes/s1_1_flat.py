@@ -2,6 +2,7 @@
 
 Khung hình 12 fps. sh1 1-84 | sh2 85-216 | sh3 217-324 | sh4 325-468.
 """
+import json
 from pathlib import Path
 
 from cwb import flat
@@ -12,6 +13,8 @@ ART = Path(__file__).resolve().parents[1] / "art"
 
 
 def build():
+    voice = json.loads((ART.parent / "audio" / f"{NAME}.json").read_text())
+    said = {ln["shot"]: ln for ln in voice["lines"] if ln["who"] == "Ermyn"}
     sc = flat.new_scene(fps=FPS)
     bg = flat.Plate("meadow", ART / "bg" / "farmhouse-behind-trees_nathe-1790.jpg")
     well = flat.Cutout("elder-well", ART / "ch" / "elder-well.png", bg, 0.060)
@@ -20,10 +23,10 @@ def build():
     gerwin = P("gerwin-1_stand", 0.158)
     look = P("gerwin-1_look", 0.158)
     wife = P("dale-wife_carry", 0.150)
-    walk = P("ermyn-1_walk", 0.165).variant("blink", ART / "ch" / "ermyn-1_walk__blink.png")
-    beckon = P("ermyn-1_beckon", 0.165)
-    for k in ("blink", "half", "open"):
-        beckon.variant(k, ART / "ch" / f"ermyn-1_beckon__{k}.png")
+    walk, beckon = P("ermyn-1_walk", 0.165), P("ermyn-1_beckon", 0.165)
+    for pup in (walk, beckon):
+        for k in ("blink", "half", "open"):
+            pup.variant(k, ART / "ch" / f"{pup.mesh.name}__{k}.png")
     kneel = P("dale-wife_kneel", 0.098, only=("spine", "head"))
     tend = P("ermyn-1_kneel", 0.090)
     well.show(1).at(1, 0.475, 0.895, squash=0.6)
@@ -53,22 +56,20 @@ def build():
         c.show(217, False)
     flat.camera(sc, 217, bg, 0.30, 0.705, 0.36)
     flat.camera(sc, 324, bg, 0.31, 0.715, 0.33)
-    a, b, n = (0.285, 0.800), (0.320, 0.905), 262
+    a, b, n = (0.285, 0.800), (0.320, 0.905), 244
     t = (n - 217) / (324 - 217)
     mid = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
     smid = 0.62 + (1.25 - 0.62) * t
     walk.show(217).walk(217, n, a, mid, scale=(0.62, smid), stride=4, swing=4, rock=1.2)
-    walk.blink(238)
+    walk.blink(218)
     walk.show(n, False)
     beckon.show(n).walk(n, 324, mid, b, scale=(smid, 1.25), stride=3, rock=1.0)
     for i, f in enumerate(range(n, 325, 4)):                             # vẫy tay gọi
         d = (-1) ** i
         beckon.pose(f, forearm_R=13 * d, arm_R=4 * d, forearm_L=-3 * d)
-    beckon.talk(n + 2, 318, beat=(2, 1, 2, 2, 1, 3, 2, 1, 2, 4))          # "Give him here, goodwife..."
-    for i, f in enumerate(range(n + 2, 318, 5)):                         # xen mức mở hé để miệng không chỉ có hai nấc
-        if i % 3 == 1:
-            beckon.face(f, "half")
-    beckon.blink(320)
+    walk.lipsync(voice, said["s1-1-sh3"], f1=n - 1)                       # "Give him here, goodwife..." theo giọng đọc
+    beckon.lipsync(voice, said["s1-1-sh3"], f0=n)
+    beckon.blink(288, 312)
 
     # sh4 (12s): cận cảnh trên bãi cỏ. Người mẹ quỳ ôm con; Ermyn quỳ bên cạnh, vươn tay tới đứa bé.
     beckon.show(325, False)
@@ -79,9 +80,7 @@ def build():
     # Ermyn: tay co lại rồi vươn ra đặt lên đứa bé; đầu gật theo nhịp câu nói
     for f, arm, fore, sp in ((325, -12, -24, -3), (346, 0, 0, 0), (372, 3, 4, 1), (396, 0, -3, 0), (430, 4, 5, 1.5), (468, 2, 2, 1)):
         tend.pose(f, arm_R=arm, forearm_R=fore, spine=sp)
-    for i, f in enumerate(range(332, 462, 7)):
-        tend.pose(f, head=(3.5, -1.5, 2, -3, 0)[i % 5])
-    tend.pose(466, head=0)
+    tend.nod(voice, said["s1-1-sh4"])                                    # mặt cúi nghiêng, không có miệng: gật theo giọng
     # người mẹ: cúi nhìn con, ngẩng lên nhìn Ermyn rồi lại cúi
     for f, hd, sp in ((325, 0, 0), (350, -3, -0.5), (380, 7, 1), (420, 8, 1.2), (446, 0, 0), (468, -2, 0)):
         kneel.pose(f, head=hd, spine=sp)
