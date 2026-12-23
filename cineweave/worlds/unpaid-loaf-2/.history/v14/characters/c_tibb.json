@@ -1,0 +1,53 @@
+{
+  "id": "c_tibb",
+  "name": "Tibb",
+  "age_at_start": 70,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_marlhope",
+  "house": "none",
+  "role": "an old cheese-maker of Marlhope",
+  "want": "to be thought the sharpest bargainer in Marlhope",
+  "wound": "there is one bargain that he does not talk about",
+  "voice": {
+    "register": "dry, sly and cheerful, and short when it matters",
+    "catchphrase": "I had the better of them",
+    "address": {
+      "c_maud": "my girl",
+      "c_corin": "young man",
+      "c_sunnifa": "mistress"
+    }
+  },
+  "can_be_pov": false,
+  "initial": {
+    "place": "p_marlhope",
+    "knows": {
+      "s_gift": "knows",
+      "s_trust": "knows",
+      "s_silence": "knows",
+      "s_cup": "knows",
+      "s_purpose": "knows"
+    },
+    "relations": {
+      "c_maud": {
+        "type": "neighbour",
+        "feeling": "fatherly pride"
+      }
+    }
+  },
+  "look": {
+    "build": "round and short",
+    "face": "red cheeks and white whiskers",
+    "marks": "",
+    "dress": "a sheepskin coat and thick mittens",
+    "habit": "winks after every bargain"
+  },
+  "arc": {
+    "start": "some things are best not mentioned",
+    "end": "what he did fifty years ago may be told, and he would do it again"
+  },
+  "standing": {
+    "reputation": "the sharpest bargainer in Marlhope",
+    "truth": "he pays three times over every year, and is delighted"
+  }
+}

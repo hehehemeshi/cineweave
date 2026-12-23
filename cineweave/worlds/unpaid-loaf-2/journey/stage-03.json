@@ -818,7 +818,7 @@
         },
         {
           "id": "e6",
-          "text": "The brown bird sings two notes; and the gap closes before the answer. Corin lays his palm on the snow beside the two old hands, and whistles, and waits. It is Maud who answers, with three. He laughs, though his face is wet, and takes up the pot. They go up the field together to the hedge, where Tibb is holding the gate. There is grey ash on the coal, the first that it has ever had; and Maud breaks a dry twig from the hedge, and lays it on.",
+          "text": "The brown bird sings two notes; and the gap closes before the answer. Corin lays his palm on the snow beside the two old hands, and whistles, and waits. It is Maud who answers, with three. He laughs, though his face is wet, and takes up the pot. They go up the field together to the hedge, where Tibb is holding the gate. There is grey ash on the coal, the first that it has ever had. 'It never did that before,' says Corin. 'It is a coal like any other now,' says Maud. 'Somebody will have to feed it.' She breaks a dry twig from the hedge, and lays it on.",
           "changes": [
             {
               "type": "payoff",
@@ -993,9 +993,289 @@
         {
           "beat": "b16",
           "kind": "action",
-          "text": "Corin laughs, though his face is wet, and takes up the iron pot. He and Maud go up the white field together to the hedge, where old Tibb has gone ahead of them and is holding the gate. There is grey ash on the red coal, the first that it has ever had; and Maud breaks a dry twig from the thorn, and lays it on.",
+          "text": "Corin laughs, though his face is wet, and takes up the iron pot. He and Maud go up the white field together to the hedge, where old Tibb has gone ahead of them and is holding the gate. There is grey ash on the red coal, the first that it has ever had. 'It never did that before,' says Corin. 'It is a coal like any other now,' says Maud. 'Somebody will have to feed it.' She breaks a dry twig from the thorn, and lays it on.",
           "events": [
             "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-4",
+      "place": "p_marlhope",
+      "spot": "sp_green",
+      "present": [
+        "c_maud",
+        "c_corin",
+        "c_sunnifa"
+      ],
+      "pov": "c_maud",
+      "thread": "th_loaf",
+      "mood": {
+        "c_maud": {
+          "in": "merry and busy",
+          "out": "shaken, and glad"
+        },
+        "c_corin": {
+          "in": "happy",
+          "out": "white, and then laughing"
+        },
+        "c_sunnifa": {
+          "in": "stern, and longing to see him",
+          "out": "content"
+        }
+      },
+      "summary": "A year later Sunnifa buys her loaf with Corin's own button. Then a lost child of the Evenland looks at a bun, as Maud's mother did; and Maud, who once said Nothing at this board, stops, and names a price that a child can pay.",
+      "theme_note": "kindness is to ask what a gift will cost the one who takes it",
+      "time": "night",
+      "days_before": 364,
+      "light": {
+        "sources": [
+          {
+            "what": "lanterns on poles about the green",
+            "lit": true,
+            "placed_at": "sp_green"
+          },
+          {
+            "what": "the lantern on Maud's board",
+            "lit": true,
+            "placed_at": "sp_green"
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "a clear frosty night, the green busy and warm with lanterns"
+      },
+      "value": {
+        "name": "the child's way home",
+        "in": "-",
+        "out": "+"
+      },
+      "extras": [
+        {
+          "label": "people of the Evenland, trading about the green",
+          "count": 20,
+          "fate": "go home at dawn"
+        },
+        {
+          "label": "a small girl of the Evenland in a grey hood",
+          "count": 1,
+          "fate": "goes home at dawn with a bun"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "text": "A year has gone by, and it is the Longest Night. Two stand behind the board now, and Corin has flour to his elbows. Sunnifa comes first of the people in grey, and lays his own horn button on the board, and buys a loaf. 'It is even,' they say, the brother and the sister together; and for a while neither lets go of the loaf.",
+          "changes": [
+            {
+              "type": "item",
+              "item": "i_button",
+              "to": "c_corin"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "key": true,
+          "text": "A small girl in a grey hood has been left behind by the rest, and is looking at a bun. Maud puts it into both her hands. 'What does it cost?' says the child. Maud has the word in her mouth, that she said once before at this board; and Corin has gone white, and may not beg. 'A song,' says Maud. The child whistles two notes, and Maud answers with three. 'It is even.'",
+          "changes": []
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "action",
+          "text": "A year has gone by. It is the Longest Night again, and the lanterns are lit about the green of Marlhope. Two stand behind the board of the stall now. Corin has flour to his elbows, and there is no button at the top of his grey coat.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "The people in grey come up the lane two by two, and Sunnifa comes first. She lays a horn button on the board. 'A loaf, baker,' says Sunnifa. Corin puts the warm loaf into her hands.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "'It is even,' say the brother and the sister together; and for a while neither of them lets go of the loaf.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "The people in grey go on about the green. One has been left behind, a small girl in a grey hood, and nobody has hold of her hand. She is looking at a bun.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "Maud sees her look. She takes up the bun, and puts it into both the child's hands. 'What does it cost?' says the child.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud has the word ready in her mouth. She said it once before, at this board, on this night. She looks at Corin. He has gone white, and he says nothing.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b7",
+          "kind": "action",
+          "text": "'A song,' says Maud. The child thinks. Then she whistles two notes, and waits; and Maud answers her with three. The child laughs, because it is wrong.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b8",
+          "kind": "action",
+          "text": "'It is even,' says Maud. 'It is even,' says the child, and bites the bun. Corin takes hold of the edge of the board with both his floury hands.",
+          "events": [
+            "e2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-5",
+      "place": "p_marlhope",
+      "spot": "sp_lastfield",
+      "present": [
+        "c_maud",
+        "c_corin",
+        "c_sunnifa",
+        "c_tibb"
+      ],
+      "pov": "c_maud",
+      "thread": "th_loaf",
+      "mood": {
+        "c_maud": {
+          "in": "afraid for the child",
+          "out": "at peace"
+        },
+        "c_corin": {
+          "in": "afraid for the child",
+          "out": "at peace"
+        },
+        "c_sunnifa": {
+          "in": "counting",
+          "out": "content"
+        },
+        "c_tibb": {
+          "in": "watching, as he has watched for fifty years",
+          "out": "hungry, and free to go in"
+        }
+      },
+      "summary": "At dawn the child lays her hand in the small old print, and then in the gap; and it is air. She goes home. Tibb, who has stood at the hedge for fifty years lest there should be another, goes in to his breakfast.",
+      "theme_note": "what was lost once by kindness is not lost again",
+      "time": "dawn",
+      "days_before": 1,
+      "light": {
+        "sources": [
+          {
+            "what": "a dim even light through the gap",
+            "lit": true,
+            "placed_at": "sp_lastfield"
+          },
+          {
+            "what": "the first light of morning",
+            "lit": true
+          }
+        ],
+        "sky": "clear",
+        "moon": "none",
+        "note": "grey light before sunrise, and the first gold on the hedge at the end"
+      },
+      "value": {
+        "name": "the watch at the hedge",
+        "in": "-",
+        "out": "+"
+      },
+      "extras": [
+        {
+          "label": "people of the Evenland",
+          "count": 20,
+          "fate": "go home two by two"
+        },
+        {
+          "label": "a small girl of the Evenland in a grey hood",
+          "count": 1,
+          "fate": "goes home last"
+        }
+      ],
+      "events": [
+        {
+          "id": "e1",
+          "key": true,
+          "text": "It is Yule morning. Sunnifa counts her people in at the gap. Last comes the child, alone, with half a bun. She stops at the old prints, and lays her hand in the small one, and it fits. At the hedge nobody breathes. Then she puts out her hand to the gap, and it is air, and she runs in. Sunnifa ties two knots close together.",
+          "changes": []
+        },
+        {
+          "id": "e2",
+          "text": "'Fifty years I have stood here,' says Tibb, 'in case there should be another.' He draws on his mitten. 'I am hungry,' he says, and goes up the lane; and Maud and Corin go after him. The hedge stands alone in the first light, for the first time in fifty years; for there is nobody lost.",
+          "changes": []
+        }
+      ],
+      "script": [
+        {
+          "beat": "b1",
+          "kind": "action",
+          "text": "It is Yule morning, and the grey light before sunrise. Maud and Corin stand at the thorn hedge beside old Tibb. Far down the last field the people in grey go in two by two, and Sunnifa counts them at the gap with the cord in her hands.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b2",
+          "kind": "action",
+          "text": "Last of all comes the child in the grey hood, alone, with half of a bun. She stops at the edge of the gap by the two old prints, and lays her hand in the small one. It fits.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b3",
+          "kind": "action",
+          "text": "At the hedge nobody breathes. Old Tibb has pulled off his mitten, and is holding his bare hand before him, flat. The child puts out her hand to the gap; and her hand goes into the air.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b4",
+          "kind": "action",
+          "text": "The child runs in. Sunnifa ties two knots in the cord, and draws them close together; and the gap closes.",
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "beat": "b5",
+          "kind": "action",
+          "text": "'Fifty years I have stood here,' says Tibb, 'in case there should be another.' He looks at his bare hand, and draws the mitten on. 'I am hungry,' says Tibb; and he turns his back on the Wall and goes up the lane.",
+          "events": [
+            "e2"
+          ]
+        },
+        {
+          "beat": "b6",
+          "kind": "action",
+          "text": "Maud and Corin go up after him to breakfast. And the hedge stands alone in the first light, for the first time in fifty years; for there is nobody lost.",
+          "events": [
+            "e2"
           ]
         }
       ]
