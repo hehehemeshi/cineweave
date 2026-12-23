@@ -9,15 +9,17 @@ Truyện đủ dài khoảng 5.650 từ, đọc hết mất gần 40 phút. Khô
 
 | Giữ ấm (giọng) | Giữ nhanh (chuyện) |
 |---|---|
-| Một người kể, nói gần, như kể cho một người nghe | Còn khoảng 2.100 từ Anh, chia ba tập, mỗi tập 4 đến 5 phút |
-| Anh 150–160 từ/phút; Việt khoảng 195 tiếng/phút (số thử, chỉnh bằng tai) | 36 trang, mỗi trang có một việc xảy ra làm đổi tình thế |
+| Một người kể, nói gần, như kể cho một người nghe | Còn khoảng 4.290 từ Anh, chia năm tập ngắn |
+| Anh 150–160 từ/phút; Việt khoảng 195 tiếng/phút (số thử, chỉnh bằng tai) | 50 trang, mỗi trang có một việc xảy ra làm đổi tình thế |
 | Nghỉ 0,45 giây giữa câu, 1 giây khi lật trang | Không hình nào đứng yên quá 15 giây: trang dài thì đổi khung hoặc máy lia |
-| Chỉ bốn chỗ lặng 2 giây: trang 7, 21, 32, 35 | Không có hai trang trên 25 giây liền nhau; lời thoại chiếm từ 40% số từ |
+| Một chỗ lặng 2 giây: trang 7, sau "Không gì cả" | Không có hai trang trên 25 giây liền nhau; lời thoại chiếm từ 40% số từ |
 | Đổi giọng nhẹ theo nhân vật, không đóng kịch | Mỗi trang dừng ở một câu hỏi hoặc một việc dở dang |
 
 Luật lời: chỉ được **bỏ** câu hoặc mệnh đề, không viết lại. Bản Anh và bản Việt bỏ cùng một chỗ, nên dùng chung tranh. Không bỏ các câu gieo mầm: "How much is that?", nút thắt dở, bàn tay nhỏ, áo choàng đổi găng, "Nobody ever asked".
 
-## 2. Ba mươi sáu trang
+## 2. Năm tập, năm mươi trang
+
+Sửa ngày 2026-12-23, sau khi có kết mới. Bản cắt đầu (36 trang, 2.100 từ) bỏ mất nhiều câu gieo mầm; bản này giữ khoảng 4.290 từ và chia năm tập ngắn, để mỗi lần nghe vẫn gọn. Lời từng trang: `runs/pipe-unpaid-loaf-2/book/pages.json`, cắt bằng `cut_pages.py`. Tranh `new-*` là cảnh "một năm sau", chưa có trong storyboard.
 
 **Tập 1: Hai bàn tay trên tuyết**
 
@@ -26,58 +28,80 @@ Luật lời: chỉ được **bỏ** câu hoặc mệnh đề, không viết l�
 | 1 | Bức Tường tuyết mở ra, Corin bước qua lần đầu | s1-1-sh1 |
 | 2 | Tay chàng vừa khít dấu tay lạ; chị kéo ra | s1-1-sh3 |
 | 3 | "Với người ấy, khe cửa chỉ còn là tuyết" | s1-1-sh5 |
-| 4 | Còn một bàn tay nhỏ, và một nút thắt dở | s1-1-sh7 |
-| 5 | Tibb mặc cả với chính mình; nến chịu chảy | s1-1-sh9 |
-| 6 | "Thứ bụi trắng ấy đáng giá bao nhiêu?" | s1-2-sh3 |
-| 7 | "Phải trả gì?" "Không gì cả." "Thế là bao nhiêu?" | s1-2-sh5 |
-| 8 | Gùi, ủng, áo đều không nhận; cửa sập | s1-2-sh6, sh7 |
+| 4 | Một bàn tay nhỏ, và một nút thắt dở | s1-1-sh7 |
+| 5 | Tibb mặc cả với chính mình | s1-1-sh9 |
+| 5b | Nến chịu chảy khi đã sòng phẳng | s1-1-sh9 |
+| 6 | Maud cười nghiêng ngả vì bột mì | s1-2-sh3 |
+| 7 | Ổ bánh nằm trong tay Corin | s1-2-sh5 |
+| 8 | Gùi, ủng, áo đều không nhận; cửa sập | s1-2-sh6 |
 | 9 | Gõ khắp làng, không ai thức | s1-2-sh8 |
-| 10 | Tay còn đi qua được; sợi dây thêm một nút lẻ | s1-3-sh2, sh3 |
-| 11 | Ba rạng đông, và không được nói cho nàng biết | s1-3-sh4, sh5 |
-| 12 | Chị cho mượn áo, lấy đôi găng; khe cửa khép | s1-3-sh7 |
 
-**Tập 2: Lần mặc cả thua duy nhất**
+**Tập 2: Một nút thắt lẻ**
 
 | Trang | Việc xảy ra | Tranh lấy từ |
 |---|---|---|
+| 10 | Tay còn đi qua được; sợi dây thêm một nút lẻ | s1-3-sh2 |
+| 11 | Ba rạng đông | s1-3-sh4 |
+| 11b | Và không được nói cho nàng biết | s1-3-sh5 |
+| 12 | Chị cho mượn áo, lấy đôi găng; khe cửa khép | s1-3-sh7 |
 | 13 | Corin mang vòng bạc trả cho ổ bánh | s2-1-sh4 |
-| 14 | Bánh chưa ai cắn; cả chợ cười | s2-1-sh5, sh6 |
+| 14 | Bánh chưa ai cắn; cả chợ cười | s2-1-sh5 |
 | 15 | Maud gỡ biển, trả bánh, sập cửa | s2-1-sh8 |
+
+**Tập 3: Lần mặc cả thua duy nhất**
+
+| Trang | Việc xảy ra | Tranh lấy từ |
+|---|---|---|
 | 16 | Tấm biển cháy trong lò; "khuân củi đi" | s2-2-sh2 |
 | 17 | Hai nốt, ba nốt; cả hai cười | s2-2-sh4 |
 | 18 | Sữa đổi củi thì được; ổ bánh thì không | s2-2-sh5 |
-| 19 | "Chẳng ai hỏi bao giờ"; Corin bịt miệng mình | s2-2-sh6, sh7 |
+| 19 | "Chẳng ai hỏi bao giờ" | s2-2-sh6 |
+| 19b | Corin bịt miệng mình, rồi chạy | s2-2-sh7 |
 | 20 | Maud đem cốc hỏi Tibb; cái nháy mắt dừng lại | s2-3-sh2 |
 | 21 | "Ông cho đấy." | s2-3-sh3 |
 | 22 | "Thế thì vẫn tính. Chạy đi, cháu." | s2-3-sh5 |
 | 23 | "Tôi lấy một cái cúc áo!" | s2-3-sh7 |
-| 24 | Hai bàn tay, khe cửa khép; "còn một đêm nữa" | s2-3-sh8, sh10 |
+| 24 | Hai bàn tay, khe cửa khép; "còn một đêm nữa" | s2-3-sh8 |
 
-**Tập 3: Ổ bánh đổi lấy lửa**
+**Tập 4: Hòn than**
 
 | Trang | Việc xảy ra | Tranh lấy từ |
 |---|---|---|
 | 25 | Lò nứt, làng đói; Maud chờ trước Tường | s3-1-sh1 |
-| 26 | Chỉ còn bốn chữ nữa; chàng buông chiếc cúc | s3-1-sh4, sh5 |
+| 26 | Chỉ còn ba chữ nữa | s3-1-sh4 |
+| 26b | Chàng buông chiếc cúc | s3-1-sh5 |
 | 27 | Hòn than để sưởi tay | s3-1-sh7 |
-| 28 | Maud chắn cửa lò; Tibb: "Ra giá đi" | s3-2-sh2, sh3 |
+| 28 | Maud chắn cửa lò | s3-2-sh2 |
+| 28b | Tibb: "Ra giá đi" | s3-2-sh3 |
 | 29 | Bàn tay trần của Tibb kể chuyện đứa bé | s3-2-sh5 |
+| 29b | "Nó có phiền gì đâu, mẹ cháu ấy" | s3-2-sh5 |
 | 30 | Than rơi vào lò | s3-2-sh7 |
 | 31 | Cả làng chạy ùa đến ăn bánh | s3-2-sh8 |
-| 32 | Corin nhìn về nhà, rồi bẻ ổ bánh | s3-3-sh2, sh3 |
-| 33 | Tay dừng như chạm tuyết; "Đó là mẹ tôi" | s3-3-sh4, sh5 |
-| 34 | Sunnifa khoác áo cho em | s3-3-sh6 |
-| 35 | "Thế là bao nhiêu?" Chiếc cúc cứu chị | s3-3-sh7, sh8 |
-| 36 | Hai nốt, ba nốt; cành gai đặt lên tro | s3-3-sh9, sh10 |
+| 31b | Than về lại trong nồi: "thế thì chẳng có gì được cho" | s3-2-sh9 |
 
-Ba tập đều dừng ở chỗ muốn nghe tiếp: tập 1 ở khe cửa khép với món quà chưa trả, tập 2 ở "còn một đêm nữa".
+**Tập 5: Ổ bánh đổi lấy lửa, và một năm sau**
+
+| Trang | Việc xảy ra | Tranh lấy từ |
+|---|---|---|
+| 32 | "Một ổ bánh đổi lấy lửa" | s3-3-sh1 |
+| 32b | Corin nhìn về nhà, rồi bẻ ổ bánh | s3-3-sh3 |
+| 33 | Tay dừng như chạm tuyết; "Đó là mẹ tôi" | s3-3-sh4 |
+| 34 | Sunnifa khoác áo cho em | s3-3-sh6 |
+| 35 | "Thế là bao nhiêu?" Chiếc cúc cứu chị | s3-3-sh7 |
+| 36 | Hai nốt, ba nốt; hòn than phải có người nuôi | s3-3-sh9 |
+| 37 | Một năm sau: Sunnifa mua bánh bằng chiếc cúc | new-1 |
+| 38 | Một cô bé bị bỏ lại nhìn cái bánh ngọt | new-2 |
+| 39 | Maud suýt nói "Không gì cả"; "Một bài hát" | new-3 |
+| 40 | Bàn tay nhỏ vừa khít dấu tay cũ | new-4 |
+| 41 | "Lão đói rồi" | new-5 |
+| 42 | Hàng rào đứng một mình trong nắng sớm | new-6 |
 
 ## 3. Dòng chạy
 
 | Bước | Việc | Ai làm | Ra gì | Bạn làm gì |
 |---|---|---|---|---|
-| 1. Cắt trang | Chọn câu giữ lại cho 36 trang, hai thứ tiếng | Claude; code kiểm từng câu có thật trong truyện | `pages.json` | – |
-| 2. Nghe thử nhịp | Sinh cả 36 trang bằng giọng nháp, nghe trước khi vẽ | Colab | 3 tệp nghe mỗi tiếng | Nghe; trang nào chán thì cắt |
+| 1. Cắt trang | Chọn câu giữ lại cho 50 trang, hai thứ tiếng | Claude; code kiểm từng câu có thật trong truyện | `pages.json` | – |
+| 2. Nghe thử nhịp | Sinh cả 50 trang bằng Thiện Minh và Lewis, nghe trước khi vẽ | máy cloud (CPU) | 5 tệp nghe mỗi tiếng | Nghe; trang nào chán thì cắt |
 | 3. Nhân vật và nét vẽ | 3 kiểu nét, rồi ảnh chuẩn 4 nhân vật và 4 nơi | Colab | bảng nhân vật | Chọn |
 | 4. Vẽ trang | 3 bản mỗi trang, có ảnh chuẩn làm mẫu; tranh không có chữ | Colab | khoảng 48 khung × 3 | Duyệt bản Claude đề xuất |
 | 5. Giọng thật | Sinh từng câu, 3 bản, chọn bản tốt; đo tốc độ từng câu | Colab | tiếng từng trang | Nghe lại chỗ bị đánh dấu |
@@ -109,4 +133,21 @@ Thử 3 giọng Việt × 2 giọng Anh và 2 kiểu nét. Đạt khi:
 2. Nhận ra Corin và Maud là cùng một người ở cả bốn trang.
 3. Ba câu ở trang 7 nghe vừa buồn cười vừa thật thà.
 
-Không đạt thì đổi giọng hoặc nét, chưa đụng đến 32 trang còn lại.
+Không đạt thì đổi giọng hoặc nét, chưa đụng đến các trang còn lại.
+
+## 6. Tranh chuyển động
+
+Đích là sách tranh động: tranh vẽ giữ nguyên nét, chỉ vài thứ trong tranh cử động. Không làm phim hoạt hình đầy đủ: nhân vật không mấp máy môi, vì người kể nói thay mọi người.
+
+| Mức | Cái gì động | Làm bằng | Dùng cho |
+|---|---|---|---|
+| 1 | Máy lia và phóng chậm, tuyết rơi, đèn lung linh, hơi thở, lớp trước lớp sau trượt lệch nhau | code (ffmpeg, canvas), CPU | mọi trang |
+| 2 | Một cử động ngắn 4 đến 5 giây trong tranh, rồi đứng lại ở khung cuối | mô hình ảnh ra video trên Colab | khoảng 12 trang đinh |
+
+Trang đinh ở mức 2: 1 (Tường mở), 2 (tay đặt vào dấu tay), 7 (đưa bánh), 8 (cửa sập), 17 (cười), 23 (Maud chạy), 30 (than rơi), 32b (bẻ bánh), 34 (khoác áo), 39 (đứa bé huýt sáo), 40 (tay chạm khoảng không), 42 (nắng lên hàng rào).
+
+Mô hình: thử Wan2.2 TI2V-5B trước (Apache 2.0; 720p, 24 hình/giây; hợp máy L4). LTX-2.x là dự phòng (giấy phép riêng: tổ chức có doanh thu từ 10 triệu đô một năm phải mua). Chưa có nguồn nào cho biết hai mô hình này giữ nét tranh vẽ tốt đến đâu: phải thử ở bản mẫu.
+
+Đạt khi: mặt và áo không đổi trong lúc động; bàn tay không thừa ngón; nét vẽ không hóa ảnh chụp. Trang nào không đạt sau 3 lần thì lùi về mức 1.
+
+Thứ tự: giọng, rồi tranh tĩnh, rồi mới động. Độ dài cảnh lấy từ giọng, khung đầu lấy từ tranh đã duyệt.
