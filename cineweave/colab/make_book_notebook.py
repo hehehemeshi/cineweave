@@ -1,6 +1,6 @@
 """Trial pictures for the picture book, on Colab.
 
-  python3 colab/make_book_notebook.py make   -> colab/book_pilot4.ipynb
+  python3 colab/make_book_notebook.py make   -> colab/book_places.ipynb
   python3 colab/make_book_notebook.py unpack <saved notebook> <folder>
 How limbs are kept in order: a strong editing model; one person added at a time to an approved place; one gesture to a
 picture, and hands that have nothing to do are out of sight; several drawings of each page, counted over by a second model.
@@ -20,16 +20,23 @@ PAINT = "Keep the hand-painted gouache and watercolour look of image 1 exactly: 
 MAUD = "a grown woman of twenty-five: adult face with a defined jaw and cheekbones, adult height and proportions with a smaller head, warm tired merry brown eyes, brown hair pinned up under a white linen kerchief tied behind, a plain medieval brown wool gown with a round neck and no collar, sleeves rolled above the elbow, floury bare forearms"
 CORIN = "a grown young man of twenty-five: adult face, tall and slight, longish fair hair over the ears, grey eyes, grave and gentle, a plain medieval knee-length grey wool coat with horn buttons, long grey wool trousers tucked into worn leather boots, a woven willow pack-basket on his back"
 SHEET = "A full-length character picture of one person alone on plain pale paper, standing, facing three-quarters."
-# name: (people wanted, loaves wanted, width, height, how many, [(references, what to do)])
+NEW = "Image 1 shows the painting style and the village. Paint a new picture in exactly that style: the same soft hand-painted gouache and watercolour, paper grain, fine dark outlines, night blues and warm lamplight."
+EMPTY = "No people, no animals."
+# name: (people wanted, loaves wanted, width, height, how many, [(references, what to do)]); "@x" is this seed's own picture x
 PAGES = {
-    "maud": (1, 0, 768, 1024, 5, [(["A_maud"], f"{PAINT} Redraw this girl as {MAUD}. The gown reaches her ankles; simple leather shoes. {SHEET} Arms hanging easily, a small ready smile, pretty and strong, not sad.")]),
-    "corin": (1, 0, 768, 1024, 5, [(["A_corin"], f"{PAINT} Redraw this boy as {CORIN}. {SHEET} Arms hanging easily.")]),
-    "sunnifa": (1, 0, 768, 1024, 4, [(["A_corin"], f"{PAINT} Instead of this boy draw his elder sister Sunnifa: a grown woman of thirty-five, tall and upright, fine stern adult face, black hair in one long thick plait over her shoulder, a long grey wool cloak to the ankles closed with a round clasp at the throat, her hands hidden under the cloak. No basket. {SHEET}")]),
-    "tibb": (1, 0, 768, 1024, 4, [(["A_corin"], f"{PAINT} Instead of this boy draw old Tibb: a man of seventy, short and round, red cheeks, white side-whiskers, sly kind eyes, a felt cap, a shaggy cream-white sheepskin coat to the knees with a rope belt, brown wool trousers, leather boots, big grey wool mittens. Medieval clothes, no jeans, no zip. No basket. {SHEET}")]),
-    "p06": (2, 1, 1280, 704, 4, [(["A_p06_2"], f"{PAINT} Keep the stall, the lantern, the loaf, the snow and the village exactly. Change only the two people, in the same places: on the right the woman is {MAUD}; she laughs with her eyes shut, both hands on the board. On the left the man is {CORIN}; he looks at her, puzzled, his arms at his sides.")]),
-    "p07": (2, 1, 1280, 704, 6, [(["A_p07_1"], f"{PAINT} Keep the stall, the lantern, the loaf in his two hands, the snow and the village exactly. Change only the two people, in the same places and postures: on the right the woman is {MAUD}; she smiles at him kindly. On the left the man is {CORIN}; he looks at her, astonished.")]),
-    "p08": (1, 1, 1280, 704, 4, [(["A_p07_2"], f"{PAINT} The next moment: the woman is gone. The opening of the stall is shut from the roof to the board by a wooden plank shutter, and the lantern is behind it, so that only a thin warm line of light shows under the shutter and falls on the snow. The man stands alone in the same place on the left, looking at the shut planks, stricken; he is {CORIN}; he holds the small round loaf against his chest with both arms. Only one person.")]),
-    "p09": (1, 1, 1280, 704, 4, [(["A_p09_2"], f"{PAINT} Keep the street, the snow, the footprints and the night sky. Change only the person: he is {CORIN}. He stands at the door and knocks with his raised right fist; under his left arm he holds one small round brown loaf, smaller than his head. The windows are dark. Only one person.")]),
+    "stall": (0, 0, 1280, 704, 3, [(["C_p06_3"], f"{PAINT} Take away the man, the woman and the loaf. The empty stall with its board and its lit lantern, the snow and the village stay exactly the same. {EMPTY}")]),
+    "wall": (0, 0, 1280, 704, 4, [(["C_p06_3"], f"{NEW} The place: the end of the last field, at clear frosty dusk. Across the whole picture stands the Wall, one huge long drift of old hard snow, higher than a house, smooth and blue-white, like a cliff. In the middle of it one narrow upright gap has opened from the ground to the top, just wide enough for one person, and a soft dim grey light lies inside it. Level untouched snow in front. No houses, no stall, no lantern. {EMPTY}")]),
+    "wall_shut": (0, 0, 1280, 704, 4, [(["@wall"], f"{PAINT} The gap in the Wall has closed: the snow is whole and smooth there, with no opening at all. Everything else stays exactly the same. {EMPTY}")]),
+    "prints": (0, 0, 1280, 704, 4, [(["@wall"], f"{PAINT} Go very close to the left edge of the gap. The upright face of old snow fills most of the picture, and the dim gap is a dark strip at the right side. In the snow are pressed two old handprints, smooth and worn: a man's large open hand at chest height, and well below it a very small child's hand. Just the hollow prints in snow. {EMPTY}")]),
+    "hedge": (0, 0, 1280, 704, 4, [(["C_p06_3"], f"{NEW} The place: the top of the last field, on a clear night. In front at the left a low old thorn hedge, bare and black, with snow on it. Beyond it one long white field runs gently down, and at the far bottom stands the Wall, a long pale drift of snow like a cliff. No houses, no stall, no lantern. {EMPTY}")]),
+    "bake": (0, 0, 1280, 704, 4, [(["C_p06_3"], f"{NEW} The place: inside a small medieval village bakehouse at night. At the right a big round-topped oven of rough stone with its mouth open and a wood fire glowing in it, the chief light. In the middle a long worn wooden table with trays of round dough and flour. At the left a plank door and a stack of cut wood, and between them one small window with dark blue night. Low beams, stone floor. {EMPTY}")]),
+    "street": (0, 0, 1280, 704, 5, [(["C_p06_3"], f"{NEW} The place: the lane of the same village late at night when all are asleep. The same dark grey stone cottages with snowy roofs stand close on both sides, each with a plain medieval door of rough planks, without glass, letter slot or number, and small dark windows. Deep blue shadow, only the pallor of the snow, no lamp, no stall. {EMPTY}")]),
+    "tibb": (1, 0, 768, 1024, 4, [(["C_tibb_2"], f"{PAINT} Keep this old man, his sheepskin coat, rope belt, mittens and boots. Take off his hat and give him a soft old brown felt hood that covers his ears. Change his face: merry sly kind eyes with laughing wrinkles, a small knowing smile under the white moustache and side-whiskers. {SHEET}")]),
+    "child": (1, 0, 768, 1024, 4, [(["C_sunnifa_2"], f"{PAINT} Instead of this woman draw a little girl of six from the same people: a round grave wondering face, dark hair, a grey wool hood with a short cape, a plain grey wool dress to the ankles, small leather boots, arms hanging down. {SHEET}")]),
+    "folk": (3, 0, 1280, 704, 3, [(["C_sunnifa_2"], f"{PAINT} Instead of this woman draw three other grown people of the same people, standing side by side and well apart on plain pale paper, full length: a tall old man, a young woman, a broad middle-aged man. All wear long hooded cloaks of grey wool to the ankles, their hands hidden under the cloaks. Calm grave faces. Exactly three people.")]),
+    "p07": (2, 1, 1280, 704, 5, [(["C_p06_3"], f"{PAINT} Keep the stall, the lantern, the snow, the village and both people with their faces, hair and clothes. Change only this: the man now holds the round loaf before him in his two hands and looks at it, astonished; there is no loaf on the board. The woman's eyes are open and she smiles at him kindly, both hands resting on the board.")]),
+    "p08": (1, 1, 1280, 704, 5, [(["C_p06_3"], f"{PAINT} Keep the village, the snow and the man with his face, hair and clothes. The woman is gone. The stall is shut: a wooden plank shutter closes its whole opening from the roof down to the board. No lantern outside and nothing on the board; the light is behind the shutter and shows only as one thin warm line along its lower edge. The scene is darker and bluer. The man holds the round loaf against his chest with both arms and stares at the shut planks, stricken. Only one person.")]),
+    "p09": (1, 1, 1280, 704, 5, [(["@street", "C_corin_1"], "Keep the lane, the cottages, the snow, the night light and the painting style of image 1 exactly. Put the man from image 2 into it, small in the picture, standing close before the nearest plank door at the left with his face turned to the door, seen from the side. He knocks on it with one closed fist. His other arm holds a small round brown loaf, smaller than his head, to his chest. His footprints in the snow lead from door to door. Only one person.")]),
 }
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
@@ -37,7 +44,7 @@ ASK = ("Look at this picture-book illustration very carefully, limb by limb. Ans
        '"child": true if any person looks like a child, "loaves": number of loaves, "loaf_too_big": true if a loaf is bigger than a head}')
 
 CELLS = [
-    ("md", "# Sách tranh: vẽ thử lần 4, giữ nét đẹp lần 1, sửa người\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 30 phút."),
+    ("md", "# Sách tranh: nơi chốn, hai nhân vật còn lại và ba trang thử\n\nChọn GPU **A100** (Runtime > Change runtime type), bấm **Run all**, chờ chữ **DONE**, rồi **File > Save a copy in GitHub**, nhánh `claude/dunsany-dataset`, một lần thôi. Không cần khóa hay token nào. Khoảng 45 phút."),
     ("code", "# 1. Libraries and the job\n!pip install -q diffusers==0.43.0 'bitsandbytes>=0.48' peft accelerate\nimport json, os, gc, time, io, math, re, base64, torch\nfrom PIL import Image\nJOB = json.loads(r'''__JOB__''')\nos.makedirs('out', exist_ok=True)\nassert torch.cuda.is_available(), 'Chua chon GPU: Runtime > Change runtime type'\nT0 = time.time()\nGB = torch.cuda.get_device_properties(0).total_memory / 1e9\nprint(torch.cuda.get_device_name(0), round(GB), 'GB')\nassert GB > 35, 'Can GPU A100: Runtime > Change runtime type'"),
     ("code", """# 2. The good pictures of the first trial, the ground for these
 ref = {n: Image.open(io.BytesIO(base64.b64decode(b))).convert('RGB') for n, b in JOB['look'].items()}
@@ -58,7 +65,7 @@ for pg, (people, loaves, w, h, n_, steps) in JOB['pages'].items():
     for seed in range(1, n_ + 1):
         t = time.time(); prev = None
         for refs, todo in steps:
-            prev = draw(f"{todo} {JOB['end']}", [prev if n == 'prev' else ref[n] for n in refs], seed, w, h)
+            prev = draw(f"{todo} {JOB['end']}", [Image.open(f'out/{n[1:]}_{seed}.png') if n[0] == '@' else prev if n == 'prev' else ref[n] for n in refs], seed, w, h)
         prev.save(f'out/{pg}_{seed}.png'); print(pg, seed, round(time.time() - t), 's')
 big = None; gc.collect(); torch.cuda.empty_cache()"""),
     ("code", """# 5. A second model counts people, hands and legs; the best come first
@@ -74,7 +81,7 @@ try:
                 x = pr.apply_chat_template(m, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors='pt').to('cuda')
                 a = pr.batch_decode(eye.generate(**x, max_new_tokens=200, do_sample=False)[:, x['input_ids'].shape[1]:], skip_special_tokens=True)[0]
                 d = json.loads(re.search(r'[{].*[}]', a, re.S)[0])
-                bad = 3 * (d['people'] != people) + 3 * bool(d['stray_limb']) + 3 * bool(d['merged']) + 3 * any(h > 2 for h in d['hands'] + d['legs']) + 2 * bool(d['child']) + (d['loaves'] != loaves) + bool(d['loaf_too_big'])
+                bad = 3 * (d['people'] != people) + 3 * bool(d['stray_limb']) + 3 * bool(d['merged']) + 3 * any(h > 2 for h in d['hands'] + d['legs']) + 2 * (bool(d['child']) and pg != 'child') + (d['loaves'] != loaves) + bool(d['loaf_too_big'])
                 S[n] = {'bad': bad, **d}
             except Exception as e: S[n] = {'bad': 99, 'error': repr(e)[:200]}
             print(n, S[n])
@@ -100,7 +107,7 @@ print('DONE. Now: File > Save a copy in GitHub')"""),
 def make():
     job = {"qwen": "Qwen/Qwen-Image-Edit-2511", "fast": "lightx2v/Qwen-Image-Edit-2511-Lightning", "fast_file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
            "eye": "Qwen/Qwen3-VL-8B-Instruct", "end": END, "pages": PAGES, "ask": ASK,
-           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("A_*.jpg"))}}
+           "look": {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(LOOK.glob("C_*.jpg")) if any(p.stem in str(v) for v in PAGES.values())}}
     text = json.dumps(job, ensure_ascii=False)
     assert "'''" not in text
     cells = []
@@ -110,7 +117,7 @@ def make():
             c.update(execution_count=None, outputs=[])
         cells.append(c)
     nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "A100", "provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 0}
-    out = ROOT / "colab/book_pilot4.ipynb"
+    out = ROOT / "colab/book_places.ipynb"
     out.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out.relative_to(ROOT))
 

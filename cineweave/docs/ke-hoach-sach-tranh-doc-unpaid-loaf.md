@@ -186,3 +186,8 @@ Theo luật 1, trang 8 đổi thành: cửa chớp đã đóng, Corin đứng m�
   3. Trang 9: cửa có khe thư là hiện đại, tường sáng quá, Corin quay lưng với cửa. Vẽ lại từ ngôi làng của `C_p06_3`.
   4. Tibb: mũ nỉ vành kiểu hiện đại và mặt cau có. Cần mũ trùm nỉ, mắt hiền tinh quái.
   5. Tóc Corin lúc ngắn lúc dài: chốt dài chấm hàm như `C_corin_1`; giày Maud bỏ dây buộc.
+
+### Chốt nơi chốn (`colab/book_places.ipynb`)
+
+- Người dùng đã duyệt mặt Maud (`C_maud_3`), Corin (`C_corin_1`), Sunnifa (`C_sunnifa_2`) ngày 2026-12-23.
+- Lượt này vẽ bảy nơi (quầy, Tường mở, Tường khép, dấu tay, hàng rào, lò bánh, ngõ làng), Tibb, đứa bé, người Evenland, và trang 7, 8, 9 để thử nơi chốn có giữ nguyên không. Chọn xong mới vẽ cả 50 trang.
