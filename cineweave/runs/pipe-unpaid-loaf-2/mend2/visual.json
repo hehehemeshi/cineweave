@@ -1,0 +1,84 @@
+{
+ "project_id": "unpaid-loaf-2",
+ "task_id": "vd-mend",
+ "role": "visual_designer",
+ "artifact_type": "shots_keyframes",
+ "schema_version": "1.0",
+ "content": {
+  "ops": [
+   {
+    "op": "set",
+    "file": "visual/shots-02.json",
+    "path": [
+     "shots",
+     "id=s2-1-sh10",
+     "action"
+    ],
+    "value": "Corin sees a lantern going up a lane to screen right with the sign under its bearer's arm, and goes straight after it, not round the stall, holding loaf and collar to his chest; misery turns to resolve. Wide lens, deep focus on the small swinging light. Sound: the green falling away, his boots, a low fiddle phrase."
+   },
+   {
+    "op": "set",
+    "file": "visual/keyframes-03.json",
+    "path": [
+     "keyframes",
+     "id=s3-2-sh4-kf1",
+     "composition"
+    ],
+    "value": [
+     {
+      "entity": "c_tibb",
+      "region": "centre",
+      "depth": "foreground",
+      "share": 0.75,
+      "facing": "three-quarter left",
+      "doing": "eyes far off, a small fond crease at the bun, then nothing, voice held plain"
+     },
+     {
+      "entity": "c_maud",
+      "region": "right",
+      "depth": "background",
+      "share": 0.08,
+      "facing": "left",
+      "doing": "a blurred white kerchief, motionless"
+     },
+     {
+      "entity": "sp_bakehouse",
+      "region": "full",
+      "depth": "background",
+      "share": 0.15,
+      "facing": "-",
+      "doing": "dark wall"
+     }
+    ]
+   },
+   {
+    "op": "set",
+    "file": "visual/keyframes-03.json",
+    "path": [
+     "keyframes",
+     "id=s3-2-sh5-kf1",
+     "composition"
+    ],
+    "value": [
+     {
+      "entity": "c_tibb",
+      "region": "centre",
+      "depth": "foreground",
+      "share": 0.7,
+      "facing": "front-left",
+      "doing": "eyes steady behind the flat hand, face kept still"
+     },
+     {
+      "entity": "sp_bakehouse",
+      "region": "full",
+      "depth": "background",
+      "share": 0.3,
+      "facing": "-",
+      "doing": "dim wall and a child's shawl"
+     }
+    ]
+   }
+  ]
+ },
+ "rationale": "Faults the cinematic designers found: Corin does not run the wrong way this year; Tibb tells it almost without expression."
+}

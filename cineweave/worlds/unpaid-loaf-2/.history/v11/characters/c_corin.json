@@ -1,0 +1,47 @@
+{
+  "id": "c_corin",
+  "name": "Corin",
+  "age_at_start": 24,
+  "gender": "male",
+  "pronoun": "he",
+  "faction": "f_even",
+  "house": "none",
+  "role": "a young man of the Evenland",
+  "want": "to be even with Maud and go safe home; and then, to keep what he was given",
+  "wound": "nobody has ever given him anything",
+  "voice": {
+    "register": "gentle and exact, asking small grave questions",
+    "catchphrase": "What does that pay?",
+    "address": {
+      "c_maud": "baker, later Maud",
+      "c_sunnifa": "sister",
+      "c_tibb": "sir"
+    }
+  },
+  "can_be_pov": true,
+  "initial": {
+    "place": "p_evenland",
+    "knows": {},
+    "relations": {
+      "c_sunnifa": {
+        "type": "brother",
+        "feeling": "love and trust"
+      }
+    }
+  },
+  "look": {
+    "build": "tall and slight",
+    "face": "fair hair, grey eyes",
+    "marks": "",
+    "dress": "a grey coat",
+    "habit": "holds whatever he is given in both hands"
+  },
+  "arc": {
+    "start": "a thing that is not matched is a danger to be got rid of",
+    "end": "the one thing he was ever given is worth more to him than the way home"
+  },
+  "standing": {
+    "reputation": "Sunnifa's young brother, on his first market night",
+    "truth": "he is more curious than is quite even"
+  }
+}

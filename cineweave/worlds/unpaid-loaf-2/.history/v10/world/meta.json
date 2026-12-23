@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "name": "The Unpaid Loaf",
+    "genre": "faery",
+    "lang": "en",
+    "calendar": {
+      "days_per_year": 360,
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "named_days": [
+        {
+          "id": "d_longest",
+          "name": "the Longest Night",
+          "day": 300,
+          "kind": "feast"
+        },
+        {
+          "id": "d_yule",
+          "name": "Yule morning",
+          "day": 301,
+          "kind": "feast"
+        }
+      ]
+    }
+  }
+}
