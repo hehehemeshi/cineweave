@@ -66,6 +66,22 @@ PAGES = {
 }
 NOW = "p02 p04 p06 p07 p08 p10 p11 p11b p12 p13 p14 p15".split()  # what this run draws: the rest of episodes 1 and 2; episode 3 waits for the next one
 PAGES = {k: (*PAGES[k][:4], 3, PAGES[k][5]) for k in NOW}
+# Second try, 2026-12-24. The pages above set people far too big for the place: by its doors a grown person with the feet at height y of D_stall is about 1.035 * (y - 333)
+# points tall, so about 400 (a little more, for the big lantern) and not 640 at the stall; and everybody only stood there. Now the right size, a nearer camera, and people who do something.
+def near(place, maud, corin, x0=200, y0=215, w=860):
+    """The stall from nearer by, people in true size; maud and corin: (middle x, foot y) on the whole place."""
+    k = 1280 / w; tall = lambda y: 1.2 * (y - 333) * k; at = lambda x, y: (round((x - x0) * k), round((y - y0) * k))
+    return on(place, ("maud", *at(*maud), round(tall(maud[1]) * .95), 0), ("corin", *at(*corin), round(tall(corin[1])), 1), crop=(x0, y0, w, round(w * 704 / 1280)), front=[at(*p) for p in BOARD])
+
+
+ALIVE = ("Image 1 is a page of a picture book on which the figures are only stiff paper cut-outs that mark where each person stands and how tall they are. Redraw the page as one finished ink and watercolour picture, muted night colours, lantern light. "
+         "Keep the place, and each person's place, true size, face, hair and clothes, but draw them as living people in natural, easy poses with weight, bent joints and folds that follow the body, looking at each other. What happens:")
+FREE = ("Paint a new page of a picture book in ink and watercolour, muted night colours, lantern light. The place is the market stall of image 1, seen from nearer by at the height of the eyes. The man is the man of image 2, the woman is the woman of image 3: "
+        "the same faces, hair and clothes. True proportions: both are grown people of ordinary height, the board of the stall reaches to their waists, the roof of the stall is well above their heads, and the houses behind are far off and taller than people. Natural, easy poses. What happens:")
+LAUGH = f"the woman behind the board laughs so hard that she bends forward and holds on to the edge of the board. The man stands close before the board, leans a little towards her and looks at her floury forearms, earnest and puzzled. {LOAF[0].upper() + LOAF[1:]}, lies on the board. {BOTH}"
+GIVE = f"the woman leans over the board and lays {LOAF}, into the man's two open hands, and smiles at him. He stands close before the board, his hands held out under the loaf, and looks from the loaf up to her, startled. There is only this one loaf. {BOTH}"
+TRIAL = {f"{p}{v}": (2, 1, 1280, 704, 2, [(refs, f"{how} {what}")]) for p, what in (("p06", LAUGH), ("p07", GIVE))
+         for v, refs, how in (("a", [near("D_stall", (760, 640), (400, 685))], ALIVE), ("b", ["D_stall", "C_corin_1", "C_maud_3"], FREE))}
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '

@@ -233,3 +233,5 @@ Người dùng không có A100, có L4 (24 GB), ngày 2026-12-23:
 Chuyển sang Kaggle (hai T4, miễn phí), 2026-12-23: `colab/kaggle.py` gửi bài và lấy kết quả, `colab/kaggle_job.py` chạy bên đó.
 - Tranh: 4 bit trên một T4 ra lấm tấm và méo mặt, bỏ. 8 bit chia hai card giữ đúng nhân vật; 4 bước tốt ngang 8 bước, khoảng 5 phút một tranh.
 - Vì vậy Colab miễn phí (một T4) không vẽ được, notebook `book_l4.ipynb` (4 bit) cũng không nên dùng.
+
+Người dùng chê tranh trang 6 và 8 (2026-12-24): tỷ lệ người sai, vẽ cho có. Đúng: người dán to gần gấp đôi so với nhà và quầy, và trang nào cũng đứng một kiểu. Các trang trong `PAGES` đều mắc lỗi này, không vẽ tiếp theo bố cục đó. Đang thử `TRIAL` (đúng tỷ lệ, máy quay gần hơn, có cử chỉ): cách a giữ bản ghép, cách b để mô hình tự dựng từ nơi chốn và hai hình nhân vật.
