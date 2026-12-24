@@ -244,3 +244,5 @@ Bài book-2 (2026-12-24, 12 trang x 3 bản, cách tự dựng cảnh, 4 tiếng
 Bài book-3 (vẽ lại sáu trang, lời tả chặt hơn): chỉ p15 bản 6 đạt, p12 bản 6 tạm được (thiếu áo choàng trên vai Corin); p02, p04, p10 vẫn mọc tay lạ, p06 vẫn đưa Corin vào trong quầy. Vẽ lại từ đầu lặp đúng lỗi cũ. Đổi cách (`EDIT` trong `make_book_notebook.py`): lấy bản gần đúng nhất làm ảnh gốc (`look/E_*.jpg`) và chỉ sửa một chỗ sai; trang 6 sửa từ trang 7 đã đạt.
 
 Bài book-4 (sửa một chỗ trên bản gần đúng): p04 và p12 đạt cả ba bản, p10 hết bàn tay lạ (nhưng Corin chạm tường chứ không thò tay vào khe: tạm được). p02 xoá luôn dấu tay hoặc để tay cạnh dấu tay; p06 hỏng nặng vì lệnh sửa đổi quá nhiều thứ một lúc (đổi vai, thêm người). Bài học: mỗi lần sửa chỉ một thứ, càng nhỏ càng chắc. `p02f`, `p06f` là lượt sửa nhỏ hơn.
+
+Bài book-5 (sửa rất nhỏ): p06f bản 1 đạt (trang 7 với Maud cười to), p02f bản 1 tạm đạt (tay đè một phần lên dấu tay, mất đôi găng và dấu tay nhỏ). Tổng 12 trang: 10 đạt, p02 và p10 tạm.
