@@ -1,6 +1,7 @@
 # CineWeave: ve nhan vat net truyen tranh tren GPU cua Colab, luu ket qua ve Google Drive.
 # Runtime > Change runtime type > T4 GPU, roi Runtime > Run all. Khi duoc hoi, cho phep truy cap Drive.
 import subprocess, sys, os, io, json, base64, time, traceback, gc, math
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 if not os.path.isdir("/content/drive/MyDrive"):
     try:                                   # trong notebook: gan Drive; qua SSH thi buoc nay khong lam duoc, bo qua
         from google.colab import drive
@@ -28,7 +29,9 @@ try:
     from PIL import Image
     from huggingface_hub import hf_hub_download
     from diffusers import QwenImageEditPlusPipeline, QwenImageTransformer2DModel, GGUFQuantizationConfig, FlowMatchEulerDiscreteScheduler
+    from diffusers.pipelines.qwenimage import pipeline_qwenimage_edit_plus as _mod
     from diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus import calculate_dimensions
+    _mod.VAE_IMAGE_SIZE = CFG.get("ref_area", 704 * 704)          # anh tham chieu nho hon -> it token hon, vua bo nho T4
     from transformers import Qwen2_5_VLForConditionalGeneration, BitsAndBytesConfig
     import diffusers, transformers
     log("torch", torch.__version__, "diffusers", diffusers.__version__, "transformers", transformers.__version__)
@@ -52,6 +55,8 @@ try:
                                                               quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16))
         pipe = QwenImageEditPlusPipeline.from_pretrained(BASE, text_encoder=te, transformer=None, vae=None, torch_dtype=torch.bfloat16)
         for j in jobs:
+            if any(n not in made and n not in IN for n in j["images"]):
+                log("  bo qua", j["out"], "(thieu anh dau vao)"); continue
             cond = []
             for n in j["images"]:
                 im = pic(n); w, h = calculate_dimensions(384 * 384, im.width / im.height)
@@ -71,17 +76,49 @@ try:
                                                                  use_beta_sigmas=False, use_dynamic_shifting=True, use_exponential_sigmas=False, use_karras_sigmas=False))
         pipe = QwenImageEditPlusPipeline.from_pretrained(BASE, transformer=tr, text_encoder=None, scheduler=sched, torch_dtype=torch.bfloat16)
         pipe.load_lora_weights("lightx2v/Qwen-Image-Lightning", weight_name=f"Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-{CFG['steps']}steps-V1.0-bf16.safetensors")
-        pipe.to("cuda"); pipe.vae.enable_tiling()
-        log("vram sau khi nap", round(torch.cuda.memory_allocated() / 2**30, 1), "GB")
+        if torch.cuda.device_count() > 1:                           # Kaggle co 2 card T4: chia cac khoi cua model ra hai card
+            def mv(x, d):
+                if torch.is_tensor(x):
+                    return x.to(d)
+                if isinstance(x, (list, tuple)):
+                    return type(x)(mv(v, d) for v in x)
+                if isinstance(x, dict):
+                    return {k: mv(v, d) for k, v in x.items()}
+                return x
+
+            def on(dev):
+                return lambda m, args, kwargs: (mv(args, dev), mv(kwargs, dev))
+
+            tr.to("cuda:0")
+            blocks = tr.transformer_blocks
+            cut = int(len(blocks) * CFG.get("split", 0.5))
+            for i, blk in enumerate(blocks):
+                dev = "cuda:0" if i < cut else "cuda:1"
+                blk.to(dev); blk.register_forward_pre_hook(on(dev), with_kwargs=True)
+            for m in (tr.norm_out, tr.proj_out):
+                m.register_forward_pre_hook(on("cuda:0"), with_kwargs=True)
+            log("chia model:", cut, "khoi tren card 0,", len(blocks) - cut, "khoi tren card 1")
+            pipe.vae.to("cuda:0")
+        else:
+            pipe.to("cuda")
+        pipe.vae.enable_tiling()
+        log("vram sau khi nap", [round(torch.cuda.memory_allocated(d) / 2**30, 1) for d in range(torch.cuda.device_count())], "GB")
         for j in jobs:
+            if "emb" not in j:
+                continue
             t = time.time()
             imgs = [pic(n) for n in j["images"]]
-            with torch.no_grad():
+            _mod.VAE_IMAGE_SIZE = j.get("ref_area", CFG.get("ref_area", 704 * 704))     # hai anh tham chieu thi moi anh phai nho hon
+            torch.cuda.reset_peak_memory_stats()
+            try:
+              with torch.no_grad():
                 im = pipe(image=imgs, prompt_embeds=j["emb"].to("cuda", torch.bfloat16), prompt_embeds_mask=None if j["mask"] is None else j["mask"].to("cuda"),
-                          width=j["w"], height=j["h"], num_inference_steps=CFG["steps"], true_cfg_scale=1.0, generator=torch.Generator("cuda").manual_seed(j.get("seed", 1))).images[0]
+                          width=j["w"], height=j["h"], num_inference_steps=CFG["steps"], true_cfg_scale=1.0, generator=torch.Generator("cuda:0").manual_seed(j.get("seed", 1))).images[0]
+            except Exception:
+                log("  LOI khi ve", j["out"], traceback.format_exc()[-900:]); free(); continue
             made[j["out"]] = im
             im.save(f"{OUT}/{j['out']}.png")
-            log("  ve xong", j["out"], f"{time.time() - t:.0f}s", "vram dinh", round(torch.cuda.max_memory_allocated() / 2**30, 1), "GB")
+            log("  ve xong", j["out"], f"{time.time() - t:.0f}s", "vram dinh", [round(torch.cuda.max_memory_allocated(d) / 2**30, 1) for d in range(torch.cuda.device_count())], "GB")
         del pipe, tr; free()
 
     for i, rnd in enumerate(ROUNDS):
