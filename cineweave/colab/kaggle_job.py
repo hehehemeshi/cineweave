@@ -209,21 +209,23 @@ def own(jobs):
 
 
 def lines(job):
-    """the book read aloud, every part in its own voice: {"lang", "pages", "seed", "only": [[page, line], ...] or nothing}. A voice reads all its lines in one go, so the model is loaded once for it."""
+    """the book read aloud, every part in its own voice: {"lang", "pages", "seed" or "seeds", "only": [[page, line], ...] or nothing, "nocue": the same for lines read without their cue}.
+    A voice reads all its lines in one go, so the model is loaded once for it. With several seeds every line is read once for each, to choose from: the files end in _s<seed>."""
     import glob, re
     book = HERE.parent / "runs/pipe-unpaid-loaf-2/book"; heard = json.loads((book / "heard.json").read_text("utf-8")); cast = json.loads((book / "voice/cast.json").read_text("utf-8"))["cast"]
     cli = drama(); lang = job["lang"]; only = job.get("only")
     todo = [(p, n, x) for p in job["pages"] for n, x in enumerate(heard[p]) if not only or [p, n] in only]
-    for who in dict.fromkeys(x["who"] for *_, x in todo):
+    seeds = job.get("seeds") or [job.get("seed", 7)]; plain = job.get("nocue") or []
+    for who, seed in [(w, s) for w in dict.fromkeys(x["who"] for *_, x in todo) for s in seeds]:
         mine = [(p, n, x) for p, n, x in todo if x["who"] == who]; t = time.time()
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(book / "voice" / cast[who]["file"]), "-ac", "1", who + ".wav"], check=True)
         ref = json.dumps([{"audio_path": os.path.abspath(who + ".wav"), "text": "<|speaker:0|> " + cast[who]["text"]}], ensure_ascii=False)
         def cue(x):  # the first word or two of how the line is meant, as the model takes it; nothing that slows the teller down, and no whispering
             c = " ".join(x.get("how", "").split(",")[0].split()[:3]); c = {"hushed": "quiet"}.get(c, c)
-            return f"[{c}] " if job.get("cue", True) and c and c.split()[0] not in ("slow", "slower", "simple", "even", "light", "offhand") else ""
-        text = ["<|speaker:0|> " + cue(x) + " ".join(x[lang].split()) for *_, x in mine]
-        base = [*cli, "--max-tokens", "1200", "--seed", str(job.get("seed", 7)), "--request-option", "multi_reference_cond=" + ref]
-        d = f"all_{who}"; os.makedirs(d, exist_ok=True); Path(d + ".txt").write_text("\n".join(text) + "\n", encoding="utf-8")
+            return f"[{c}] " if job.get("cue", True) and [x["p"], x["n"]] not in plain and c and c.split()[0] not in ("slow", "slower", "simple", "even", "light", "offhand") else ""
+        text = ["<|speaker:0|> " + cue({**x, "p": p, "n": n}) + " ".join(x[lang].split()) for p, n, x in mine]
+        base = [*cli, "--max-tokens", "1200", "--seed", str(seed), "--request-option", "multi_reference_cond=" + ref]
+        d = f"all_{who}_{seed}"; os.makedirs(d, exist_ok=True); Path(d + ".txt").write_text("\n".join(text) + "\n", encoding="utf-8")
         r = subprocess.run([*base, "--batch-text-file", d + ".txt", "--out-dir", d, "--batch-manifest-out", d + ".json"], capture_output=True, text=True)
         wavs = sorted(glob.glob(d + "/**/*.wav", recursive=True), key=lambda f: [int(q) if q.isdigit() else q for q in re.split(r"(\d+)", f)])
         say(who, len(mine), "lines in one go:", r.returncode, round(time.time() - t), "s,", len(wavs), "files", wavs[:3], (r.stdout + r.stderr)[-700:] if r.returncode or len(wavs) != len(mine) else "",
@@ -235,8 +237,8 @@ def lines(job):
                 say(who, k, r.returncode, round(time.time() - t), "s", "" if r.returncode == 0 else (r.stdout + r.stderr)[-300:]); wavs.append(f if r.returncode == 0 else None)
         for (p, n, x), w in zip(mine, wavs):
             if w:
-                o = OUT / f"{lang}_{p}_{n:02d}.ogg"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(o)]); hand_over(o)
-    got = len(list(OUT.glob("*.ogg"))); say("DONE", got, "of", len(todo), "lines"); assert got == len(todo)
+                o = OUT / (f"{lang}_{p}_{n:02d}" + (f"_s{seed}" if len(seeds) > 1 else "") + ".ogg"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(o)]); hand_over(o)
+    got = len(list(OUT.glob("*.ogg"))); say("DONE", got, "of", len(todo) * len(seeds), "lines"); assert got == len(todo) * len(seeds)
 
 
 if __name__ == "__main__":
