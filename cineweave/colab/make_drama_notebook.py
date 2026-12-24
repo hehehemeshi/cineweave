@@ -60,7 +60,7 @@ def watch(jobs, limit, size=None):
 def got(): return f"| da tai {sum(os.path.getsize(f) for f in glob.glob('model/**/*', recursive=True) + glob.glob('model/.cache/**/*', recursive=True) if os.path.isfile(f)) / 2**30:.1f}/18.9 GB"
 if OK:
     sh('pip install -q huggingface_hub')
-    OK = watch({'bien dich': 'cd audio.cpp && export CC=gcc-13 CXX=g++-13 PATH=/usr/local/cuda/bin:$PATH && scripts/build_linux.sh --deployment-build --backend cuda --cuda-arch native --model-set custom --models fish_drama3 --target audiocpp_cli --jobs 2'  # with four at once the machine of Kaggle died twice in the middle, most likely for want of memory,
+    OK = watch({'bien dich': 'cd audio.cpp && export CC=gcc-13 CXX=g++-13 PATH=/usr/local/cuda/bin:$PATH && scripts/build_linux.sh --deployment-build --backend cuda --cuda-arch native --model-set custom --models fish_drama3 --target audiocpp_cli --jobs 2',
                 'tai mo hinh': f"HF_HUB_DISABLE_PROGRESS_BARS=1 hf download Jmica/Drama-3-GGUF {JOB['file']} --revision {JOB['revision']} --local-dir model"}, 3000, got)
 CLI = (glob.glob('audio.cpp/build/**/audiocpp_cli', recursive=True) or [''])[0]; print('chuong trinh:', CLI)"""),
     ("code", """# 2. The scene, each half in one breath, by four storytellers
