@@ -42,7 +42,7 @@ def voice_subtitles(voice, out):
 def main():
     mod = importlib.import_module(f"scenes.{sys.argv[1]}")
     sc = mod.build()
-    out = HERE / "out" / f"{mod.NAME}-flat"
+    out = HERE / "out" / getattr(mod, "OUT", f"{mod.NAME}-flat")
     (out / "frames").mkdir(parents=True, exist_ok=True)
     stills = [int(a) for a in sys.argv[sys.argv.index("--still") + 1:]] if "--still" in sys.argv else None
     first = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
@@ -68,7 +68,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
                     "-vf", f"subtitles={srt}:force_style='FontName=serif,FontSize=13,Outline=1,MarginV=14'",
                     "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
-                    "-t", str(sc.frame_end / mod.FPS), str(out / f"{mod.NAME}-flat.mp4")], check=True)
+                    "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
 
 
 if __name__ == "__main__":

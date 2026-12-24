@@ -318,6 +318,20 @@ class Puppet(Cutout):
         return self
 
 
+def tint(cutout, rgb):
+    """Nhân màu một hình cắt (ánh hoàng hôn, ánh lửa) mà không đụng tới tranh nền."""
+    ob = getattr(cutout, "mesh", None) or cutout.ob
+    nt = ob.data.materials[0].node_tree
+    tex = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+    em = next(n for n in nt.nodes if n.type == "EMISSION")
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = rgb
+    nt.links.new(tex.outputs["Color"], mul.inputs[0])
+    nt.links.new(mul.outputs[0], em.inputs["Color"])
+    return cutout
+
+
 def mark(plate, u, v, w, h, color, f_on, name="mark"):
     """Một vệt màu nhỏ trên tranh nền (vết khắc, giọt nước...), hiện ra từ khung f_on."""
     x, z = plate.xz(u, v)
