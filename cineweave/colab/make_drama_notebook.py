@@ -36,7 +36,7 @@ def sh(c):
 print(out('nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv'), out('lsb_release -ds; nvcc --version | tail -2; g++ --version | head -1; cmake --version | head -1; free -g | head -2'), sep='\\n')
 gb = int(out('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits').split()[0]) / 1024; os.environ['CUDA_VISIBLE_DEVICES'] = '0'
 assert gb > 14, 'Can GPU T4 hoac L4'
-CPU_LAYERS = int(os.environ.get('CW_CPU_LAYERS') or (4 if gb > 20 else 16))  # a small card leaves more of the model in the computer's memory; with 12 a T4 ran out by 750 MB
+CPU_LAYERS = int(os.environ.get('CW_CPU_LAYERS') or (4 if gb > 20 else 24))  # a small card leaves more of the model in the computer's memory; with 12 a T4 ran out by 750 MB
 # the build looks for the driver under its plain name, which some machines do not have
 if not os.path.exists('/usr/lib/x86_64-linux-gnu/libcuda.so'): sh('L=$( (ldconfig -p | grep -o "/[^ ]*libcuda[.]so.*"; find /usr/local/cuda/ /usr/local/nvidia /usr/lib64-nvidia /opt -name "libcuda.so*") 2>/dev/null | head -1); echo $L; test -n "$L" && ln -s $L /usr/lib/x86_64-linux-gnu/libcuda.so')
 OK = sh('g++-13 --version') or sh('apt-get install -y -qq g++-13') or sh('add-apt-repository -y ppa:ubuntu-toolchain-r/test && apt-get update -qq && apt-get install -y -qq g++-13')
@@ -74,7 +74,7 @@ if OK and CLI:
             if bad > 1: break
             f = f'{kind}_{h}.wav'; t = time.time()
             c = [CLI, '--task', 'tts', '--family', 'fish_drama3', '--backend', 'cuda', '--model', 'model/' + JOB['file'], '--text', text, '--max-tokens', '1500', '--seed', '7', '--threads', str(os.cpu_count()), '--out', f,
-                 '--session-option', f'moe_cpu_expert_layers={CPU_LAYERS}', '--session-option', 'fish_drama3.context_length=4096', '--session-option', 'fish_drama3.codec_window_frames=256', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
+                 '--session-option', f'moe_cpu_expert_layers={CPU_LAYERS}', '--session-option', 'fish_drama3.context_length=4096', '--session-option', 'fish_drama3.codec_window_frames=64', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
             if refs: c += ['--request-option', 'multi_reference_cond=' + json.dumps(refs, ensure_ascii=False)]
             good = watch({f'{kind}_{h}': c}, 1500); print(kind, h, 'xong' if good else 'LOI', round(time.time() - t), 's')
             if good and os.path.exists(f): fs.append(f)
