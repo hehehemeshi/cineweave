@@ -47,7 +47,8 @@ def refs(page):
         if n["crop"]:
             x, y, cw, ch = n["crop"]; im = im.crop((x, y, x + cw, y + ch)).resize((1280, 704), 3)
         ims.append(collage.compose(im, n["people"], cuts, front=n["front"]))
-    return ims, f"{steps[0][1]} {book.END}", w, h
+    said = steps[0][1]  # a page that has its own red light (the coal, the red window) is not told "no magic glow"
+    return ims, f"{said} {book.END.replace(' no magic glow,', '') if 'red light' in said or 'red glow' in said else book.END}", w, h
 
 
 def read(jobs):
