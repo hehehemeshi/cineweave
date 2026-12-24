@@ -54,11 +54,9 @@ def read(jobs):
         torch.save(e.cpu(), f"/tmp/{page}.pt"); ims[0].save(OUT / f"{page}_layout.jpg"); say("read", page, tuple(e.shape))
 
 
-def paint(jobs):
+def lean_attention():
     import torch
     import torch.nn.functional as F
-    from diffusers import BitsAndBytesConfig, FlowMatchEulerDiscreteScheduler, QwenImageEditPlusPipeline, QwenImageTransformer2DModel
-    import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as P
     real = F.scaled_dot_product_attention
 
     def attention(query, key, value, attn_mask=None, **kw):
@@ -69,6 +67,44 @@ def paint(jobs):
         m = attn_mask if attn_mask is None or attn_mask.dtype == torch.bool else attn_mask.to(d)
         return real(query.to(d), key.to(d), value.to(d), attn_mask=m, **kw).to(torch.bfloat16)
     F.scaled_dot_product_attention = attention
+
+
+def klein(jobs, part=None):
+    """FLUX.2 klein 4B, Apache 2.0, small enough for one T4: first the reader alone, then the painter alone"""
+    name, rev = "black-forest-labs/FLUX.2-klein-4B", "main"
+    if part is None:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers==0.43.0", "accelerate"], check=True); OUT.mkdir(parents=True, exist_ok=True)
+        for p in ("klein-read", "klein-paint"):
+            subprocess.run([sys.executable, "-u", __file__, p, json.dumps(jobs)], check=True, env={**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HUB_DISABLE_PROGRESS_BARS": "1"})
+        return say("DONE", len(list(OUT.glob("klein_*.png"))), "pictures")
+    import torch
+    from diffusers import Flux2KleinPipeline
+    if part == "read":
+        from transformers import AutoModelForCausalLM
+        lm = AutoModelForCausalLM.from_pretrained(name, revision=rev, subfolder="text_encoder", dtype=torch.bfloat16, device_map={"": 0})
+        pipe = Flux2KleinPipeline.from_pretrained(name, revision=rev, transformer=None, vae=None, text_encoder=lm, torch_dtype=torch.bfloat16)
+        for page in sorted({j["page"] for j in jobs}):
+            with torch.no_grad():
+                torch.save(pipe.encode_prompt(refs(page)[1], device="cuda")[0].cpu(), f"/tmp/k_{page}.pt")
+            say("read", page)
+        return
+    lean_attention()
+    from diffusers import Flux2Transformer2DModel
+    net = Flux2Transformer2DModel.from_pretrained(name, revision=rev, subfolder="transformer", torch_dtype=torch.bfloat16, device_map={"": 0})
+    pipe = Flux2KleinPipeline.from_pretrained(name, revision=rev, text_encoder=None, transformer=net, torch_dtype=torch.bfloat16)
+    pipe.vae.to("cuda"); pipe.vae.enable_tiling(); pipe.set_progress_bar_config(disable=True); say("painter loaded")
+    for j in jobs:
+        t = time.time(); ims, _, w, h = refs(j["page"])
+        with torch.no_grad():
+            im = pipe(image=ims, prompt_embeds=torch.load(f"/tmp/k_{j['page']}.pt").to("cuda"), width=w, height=h, guidance_scale=1.0, num_inference_steps=4, generator=torch.Generator("cuda").manual_seed(j["seed"])).images[0]
+        n = f"klein_{j['page']}_{j['seed']}.png"; im.save(OUT / n); say(n, round(time.time() - t), "s", round(torch.cuda.max_memory_allocated() / 2**30, 1), "GB")
+
+
+def paint(jobs):
+    import torch
+    from diffusers import BitsAndBytesConfig, FlowMatchEulerDiscreteScheduler, QwenImageEditPlusPipeline, QwenImageTransformer2DModel
+    import diffusers.pipelines.qwenimage.pipeline_qwenimage_edit_plus as P
+    lean_attention()
     where = {k: 0 for k in ("pos_embed", "time_text_embed", "txt_norm", "img_in", "txt_in")} | {f"transformer_blocks.{i}": int(i > 28) for i in range(60)} | {"norm_out": 1, "proj_out": 1}
     net = QwenImageTransformer2DModel.from_pretrained(BIG, subfolder="transformer", torch_dtype=torch.bfloat16, quantization_config=BitsAndBytesConfig(load_in_8bit=True), device_map=where)
     say("painter loaded", [round(torch.cuda.memory_allocated(c) / 2**30, 1) for c in range(2)], "GB on the cards")
@@ -135,4 +171,4 @@ if __name__ == "__main__":
         codes = [subprocess.run([sys.executable, "-u", __file__, *a]).returncode for a in (["voice"], ["draw", sys.argv[2]])]
         say("BOTH DONE, voice and pictures:", codes)
     else:
-        {"draw": draw, "read": read, "paint": paint}[what](json.loads(sys.argv[2]))
+        {"draw": draw, "read": read, "paint": paint, "klein": klein, "klein-read": lambda j: klein(j, "read"), "klein-paint": lambda j: klein(j, "paint")}[what](json.loads(sys.argv[2]))
