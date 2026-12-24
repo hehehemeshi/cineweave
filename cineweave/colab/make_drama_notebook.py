@@ -40,7 +40,7 @@ CPU_LAYERS = 4 if gb > 20 else 12  # a small card leaves more of the model in th
 # the build looks for the driver under its plain name, which some machines do not have
 if not os.path.exists('/usr/lib/x86_64-linux-gnu/libcuda.so'): sh('L=$( (ldconfig -p | grep -o "/[^ ]*libcuda[.]so.*"; find /usr/local/cuda/ /usr/local/nvidia /usr/lib64-nvidia /opt -name "libcuda.so*") 2>/dev/null | head -1); echo $L; test -n "$L" && ln -s $L /usr/lib/x86_64-linux-gnu/libcuda.so')
 OK = sh('g++-13 --version') or sh('apt-get install -y -qq g++-13') or sh('add-apt-repository -y ppa:ubuntu-toolchain-r/test && apt-get update -qq && apt-get install -y -qq g++-13')
-OK = OK and (sh('git config --global url."https://github.com/".insteadOf "git@github.com:"') and sh(f"git clone -q https://github.com/0xShug0/audio.cpp.git && cd audio.cpp && git checkout -q {JOB['commit']} && git submodule update --init --recursive -q"))
+OK = OK and (sh('git config --global url."https://github.com/".insteadOf "git@github.com:"') and sh(f"(test -d audio.cpp || git clone -q https://github.com/0xShug0/audio.cpp.git) && cd audio.cpp && git checkout -q {JOB['commit']} && git submodule update --init --recursive -q"))
 def last(f):
     t = open(f, errors='replace').read().replace('\\r', '\\n').strip().split('\\n'); return t[-1][-110:]
 def watch(jobs, limit, size=None):
@@ -61,7 +61,7 @@ def got(): return f"| da tai {sum(os.path.getsize(f) for f in glob.glob('model/*
 if OK:
     sh('pip install -q huggingface_hub')
     OK = watch({'bien dich': 'cd audio.cpp && export CC=gcc-13 CXX=g++-13 PATH=/usr/local/cuda/bin:$PATH && scripts/build_linux.sh --deployment-build --backend cuda --cuda-arch native --model-set custom --models fish_drama3 --target audiocpp_cli --jobs 2',
-                'tai mo hinh': f"HF_HUB_DISABLE_PROGRESS_BARS=1 hf download Jmica/Drama-3-GGUF {JOB['file']} --revision {JOB['revision']} --local-dir model"}, 3000, got)
+                'tai mo hinh': f"HF_HUB_DISABLE_PROGRESS_BARS=1 hf download Jmica/Drama-3-GGUF {JOB['file']} --revision {JOB['revision']} --local-dir model"}, 7000, got)  # a machine with two cores needs well over an hour; a second run goes on where the first stopped
 CLI = (glob.glob('audio.cpp/build/**/audiocpp_cli', recursive=True) or [''])[0]; print('chuong trinh:', CLI)"""),
     ("code", """# 2. The scene, each half in one breath, by four storytellers
 R = {}; bad = 0
