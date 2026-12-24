@@ -13,3 +13,6 @@ slides_work/node_modules/
 # local scratch / editor locks
 demo/.work/
 .~lock.*
+
+# upscaler cache (weights and enlarged sources; rebuilt by tools/upscale4x.py)
+cineweave/blender/art/comic/.up4/

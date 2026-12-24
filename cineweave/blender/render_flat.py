@@ -39,11 +39,95 @@ def voice_subtitles(voice, out):
             f.write(f"{i}\n{ts(ln['start'])} --> {ts(ln['end'] + 0.4)}\n{who}{ln['text']}\n\n")
 
 
+def pieces(text, limit=66):
+    """Chia một câu dài thành các đoạn phụ đề ngắn (tối đa limit ký tự): ngắt ở dấu câu, gộp các vế ngắn liền nhau,
+    không gộp qua chỗ hết câu trừ khi cả hai đều rất ngắn."""
+    clauses, cur = [], ""
+    for word in text.split():
+        cur = f"{cur} {word}".strip()
+        if cur[-1] in ",;:.?!":
+            clauses.append(cur)
+            cur = ""
+    if cur:
+        clauses.append(cur)
+    out = []
+    for c in clauses:
+        while len(c) > limit:                         # vế dài quá: cắt ở khoảng trắng gần giữa
+            cuts = [i for i, ch in enumerate(c) if ch == " "]
+            i = min(cuts, key=lambda i: abs(i - len(c) / 2))
+            out.append(c[:i])
+            c = c[i + 1:]
+        ended = out and out[-1][-1] in ".?!"
+        if out and len(out[-1]) + 1 + len(c) <= (limit * 0.55 if ended else limit):
+            out[-1] = f"{out[-1]} {c}"
+        else:
+            out.append(c)
+    return out
+
+
+def two_lines(text, wide=31):
+    """Đoạn dài hơn wide ký tự thì ngắt làm hai dòng gần bằng nhau."""
+    if len(text) <= wide:
+        return text
+    cuts = [i for i, ch in enumerate(text) if ch == " "]
+    i = min(cuts, key=lambda i: abs(i - len(text) / 2))
+    return text[:i] + r"\N" + text[i + 1:]
+
+
+def portrait_subtitles(voice, out, size, style=None):
+    """Phụ đề cho khung dọc (file .ass, toạ độ đúng bằng điểm ảnh): mỗi lần hiện tối đa hai dòng ngắn, chạy theo giọng đọc.
+    Mốc đổi đoạn chia theo số chữ rồi dời tới chỗ giọng lặng nhất gần đó. Lời dẫn in nghiêng; lời thoại có tên người nói."""
+    W, H = size
+    st = dict(font="Liberation Serif", size=round(H * 0.031), margin=round(H * 0.175), outline=round(H * 0.0021, 1))
+    st.update(style or {})
+    hz, env = voice["env_hz"], voice["env"]
+
+    def ts(s):
+        return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
+
+    def quiet(t, lo, hi):
+        a, b = max(int((t - 0.35) * hz), int((lo + 0.25) * hz)), min(int((t + 0.35) * hz), int((hi - 0.25) * hz))
+        return t if b <= a else min(range(a, b + 1), key=lambda i: (env[i], abs(i / hz - t))) / hz
+
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: say,{st['font']},{st['size']},&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,{st['outline']},1.5,2,{round(W * 0.06)},{round(W * 0.06)},{st['margin']},1
+Style: tell,{st['font']},{st['size']},&H00F2F7FA,&H00FFFFFF,&H00101010,&H80000000,1,1,0,0,100,100,0,0,1,{st['outline']},1.5,2,{round(W * 0.06)},{round(W * 0.06)},{st['margin']},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    with out.open("w", encoding="utf-8") as f:
+        f.write(head)
+        for ln in voice["lines"]:
+            tell = ln["who"] == "narrator"
+            parts = pieces(ln["text"])
+            total = sum(len(p) for p in parts)
+            marks, done = [ln["start"]], 0
+            for p in parts[:-1]:
+                done += len(p)
+                marks.append(quiet(ln["start"] + (ln["end"] - ln["start"]) * done / total, marks[-1], ln["end"]))
+            marks.append(ln["end"] + 0.4)
+            for i, p in enumerate(parts):
+                name = "" if tell or i else r"{\c&H9BD8FF&}" + ln["who"] + r":{\c} "
+                f.write(f"Dialogue: 0,{ts(marks[i])},{ts(marks[i + 1])},{'tell' if tell else 'say'},,0,0,0,,{name}{two_lines(p)}\n")
+
+
 def main():
     mod = importlib.import_module(f"scenes.{sys.argv[1]}")
     sc = mod.build()
     out = HERE / "out" / getattr(mod, "OUT", f"{mod.NAME}-flat")
     (out / "frames").mkdir(parents=True, exist_ok=True)
+    if "--half" in sys.argv:                      # bản xem thử cỡ một nửa (nhanh gấp 4)
+        sc.render.resolution_percentage = 50
+        sys.argv.remove("--half")
     stills = [int(a) for a in sys.argv[sys.argv.index("--still") + 1:]] if "--still" in sys.argv else None
     first = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
     todo = range(first, sc.frame_end + 1)
@@ -60,15 +144,21 @@ def main():
         return
     srt = out / "sub.srt"
     wav = HERE / "audio" / f"{mod.NAME}.wav"
-    if wav.exists():
-        voice_subtitles(json.loads(wav.with_suffix(".json").read_text()), srt)
+    size = (sc.render.resolution_x, sc.render.resolution_y)
+    if wav.exists() and size[1] > size[0]:        # khung dọc: phụ đề ngắn, chữ to, nằm trên vùng nút bấm của ứng dụng xem
+        portrait_subtitles(json.loads(wav.with_suffix(".json").read_text()), out / "sub.ass", size, getattr(mod, "SUB", None))
+        burn = f"ass={out / 'sub.ass'}"
     else:
-        subtitles(mod.NAME, srt)
+        if wav.exists():
+            voice_subtitles(json.loads(wav.with_suffix(".json").read_text()), srt)
+        else:
+            subtitles(mod.NAME, srt)
+        burn = f"subtitles={srt}:force_style='FontName=serif,FontSize=13,Outline=1,MarginV=14'"
     audio = ["-i", str(wav)] if wav.exists() else []
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
-                    "-vf", f"subtitles={srt}:force_style='FontName=serif,FontSize=13,Outline=1,MarginV=14'",
-                    "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(getattr(mod, "CRF", 20)), *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
-                    "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
+                    "-vf", burn, "-r", "24", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p",
+                    "-crf", str(getattr(mod, "CRF", 20)), *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
+                    "-movflags", "+faststart", "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
 
 
 if __name__ == "__main__":

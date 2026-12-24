@@ -1,0 +1,246 @@
+"""Phông nền truyện tranh cho khung dọc 9:16 (art/comic/bg): nối thêm trời phía trên và nền đất phía dưới tranh gốc 16:9,
+rồi phóng nét 4 lần.
+
+    python tools/comic_plates.py [tên ...] [--sheet file.jpg]
+
+Phần nối thêm dùng lại chính nét vẽ của tranh: màu nền lấy từ mép tranh, bụi cỏ là các bụi cỏ cắt ra từ tranh rồi rải lại.
+Các bụi cỏ cao bị mép dưới tranh gốc cắt ngang thì xoá đi (nối xuống sẽ lộ vết cắt). Trong nhà thì nền chìm dần vào bóng tối.
+Ghi art/comic/bg/<tên>.jpg và plates.json: base = cao/rộng của tranh gốc, top = phần nối phía trên (theo bề ngang tranh).
+"""
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from upscale4x import enlarge_cached  # noqa: E402
+
+HERE = Path(__file__).resolve().parents[1]
+SRC = HERE / "samples" / "thiet-ke"
+OUT = HERE / "art" / "comic" / "bg"
+
+# top, bottom: phần nối thêm, tính theo bề ngang tranh. clean: dải sát mép dưới (px) trong đó xoá các bụi cỏ bị cắt ngang.
+# tones: hai sắc nền đất (RGB: mảng sáng, mảng sẫm). ink: nét mực là các điểm tối hơn mức này.
+# donors: các ô (u0, v0, u1, v1) chỉ có cỏ, để lấy mẫu bụi cỏ. keep: khoảng u không xoá gì (bóng cây đổ dài ở mép phải).
+P = {
+    "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
+                 tones=((157, 174, 103), (140, 155, 92)),
+                 donors=[(0.0, 0.76, 0.22, 0.86), (0.34, 0.75, 0.45, 0.97), (0.74, 0.74, 1.0, 0.93), (0.45, 0.91, 0.75, 0.97)]),
+    "yard_dusk": dict(src="comic-v5/bg_yard_dusk.jpg", top=0.12, bottom=0.22, ground="grass", clean=110, seed=5, ink=48,
+                      tones=((178, 92, 44), (163, 84, 42)), keep=(0.80, 1.0),
+                      donors=[(0.36, 0.72, 0.46, 0.97), (0.46, 0.88, 0.80, 0.97), (0.0, 0.84, 0.24, 0.90)]),
+    "door": dict(src="comic-v6/bg_door.png", top=0.0, bottom=0.20, ground="grass", clean=30, seed=7, ink=92,
+                 tones=((164, 184, 107), (145, 161, 97)),
+                 donors=[(0.0, 0.905, 0.38, 0.975), (0.64, 0.905, 1.0, 0.975)]),
+    "room": dict(src="comic-v4/bg_room.png", top=0.0, bottom=0.20, ground="dark"),
+}
+
+
+def luma(im):
+    return cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+
+
+def lowpass(im, hide, sigma):
+    """Làm mờ mà bỏ qua các điểm bị che (hide = 1): cho ra màu nền đất bên dưới nét vẽ."""
+    w = (1.0 - hide.astype(np.float32))[..., None]
+    num = cv2.GaussianBlur(im.astype(np.float32) * w, (0, 0), sigma)
+    den = cv2.GaussianBlur(w, (0, 0), sigma)
+    den = den[..., None] if den.ndim == 2 else den
+    return num / np.maximum(den, 1e-3)
+
+
+def not_ground(im, tones, far=24):
+    """Các điểm không phải nền đất: màu cách xa cả hai sắc nền (nét mực, lá cỏ, đá...)."""
+    f = im.astype(np.float32)
+    d = np.min([np.linalg.norm(f - np.array(t[::-1], np.float32), axis=2) for t in tones], axis=0)
+    return cv2.morphologyEx((d > far).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+
+
+def ground_tone(im, tones, sigma=16, hide=None):
+    """Màu nền đất bên dưới nét vẽ. Chỗ bị che kín thì lấy màu từ xa hơn."""
+    m = cv2.dilate(not_ground(im, tones), np.ones((7, 7), np.uint8))
+    m = m if hide is None else np.maximum(m, hide)
+    out, need = None, None
+    for sg in (sigma, sigma * 3, sigma * 9, sigma * 30):
+        seen = cv2.GaussianBlur(1.0 - m.astype(np.float32), (0, 0), sg)
+        t = lowpass(im, m, sg)
+        if out is None:
+            out, need = t, seen < 0.3
+        else:
+            out[need] = t[need]
+            need = need & (seen < 0.3)
+    return out
+
+
+def clean_bottom(im, p):
+    """Xoá các bụi cỏ chạm mép dưới (bị mép tranh cắt ngang) trong dải clean px sát mép: cả nét mực lẫn phần lá tô màu."""
+    h, w = im.shape[:2]
+    ink = (luma(im) < p["ink"]).astype(np.uint8)
+    solid = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))   # lá nằm giữa hai nét
+    part = np.zeros((h, w), np.uint8)
+    part[h - p["clean"]:] = np.maximum(solid, cv2.morphologyEx(not_ground(im, p["tones"]), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)))[h - p["clean"]:]
+    if p.get("keep"):
+        part[:, int(p["keep"][0] * w):int(p["keep"][1] * w)] = 0
+    n, lab = cv2.connectedComponents(part, connectivity=8)
+    touch = np.unique(lab[h - 2:][part[h - 2:] > 0])
+    gone = np.isin(lab, touch[touch > 0]).astype(np.uint8)
+    gone = cv2.morphologyEx(gone, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))   # cả bụi, kể cả kẽ lá
+    gone = cv2.dilate(gone, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    gone[:h - p["clean"] - 8] = 0
+    a = cv2.GaussianBlur(gone.astype(np.float32), (0, 0), 1.5)[..., None]
+    return (im * (1 - a) + ground_tone(im, p["tones"], hide=cv2.dilate(gone, np.ones((5, 5), np.uint8))) * a).astype(np.uint8)
+
+
+def tufts(im, p):
+    """Cắt các bụi cỏ nhỏ (nét mực) trong các ô donors: danh sách (màu BGR, alpha)."""
+    h, w = im.shape[:2]
+    ink = (luma(im) < p["ink"]).astype(np.uint8)
+    tone = luma(ground_tone(im, p["tones"], 10).astype(np.uint8))
+    alpha = np.clip((tone - luma(im)) / np.maximum(tone - p["ink"] * 0.5, 1), 0, 1)
+    grp = cv2.dilate(ink, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 7)))       # gom các nét của cùng một bụi
+    out = []
+    for u0, v0, u1, v1 in p["donors"]:
+        x0, y0, x1, y1 = int(u0 * w), int(v0 * h), int(u1 * w), int(v1 * h)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(grp[y0:y1, x0:x1], connectivity=8)
+        for i in range(1, n):
+            x, y, bw, bh, area = st[i]
+            if not (20 <= bw <= 90 and 9 <= bh <= 44 and bw >= 1.4 * bh) or x == 0 or y == 0 or x + bw >= x1 - x0 or y + bh >= y1 - y0:
+                continue
+            sl = np.s_[y0 + y:y0 + y + bh, x0 + x:x0 + x + bw]
+            a = alpha[sl] * (lab[y:y + bh, x:x + bw] == i)
+            if a.sum() < 40 or a.sum() > 0.3 * bw * bh:                                    # bỏ mảng mực đặc (không phải bụi cỏ)
+                continue
+            out.append((im[sl].copy(), a.astype(np.float32)))
+    return out
+
+
+def stamp(dst, sprite, x, y):
+    bgr, a = sprite
+    h, w = a.shape
+    H, W = dst.shape[:2]
+    if x < 0 or y < 0 or x + w > W or y + h > H:
+        return
+    roi = dst[y:y + h, x:x + w].astype(np.float32)
+    dst[y:y + h, x:x + w] = (roi * (1 - a[..., None]) + bgr * a[..., None]).astype(np.uint8)
+
+
+def grass_below(im, px, p, rng):
+    """Nối px dòng nền cỏ phía dưới ảnh (đã xoá bụi cỏ bị cắt): hai sắc sáng/sẫm thành mảng dài, nối tiếp các mảng ở mép tranh."""
+    h, w = im.shape[:2]
+    light, dark = (np.array(t[::-1], np.float32) for t in p["tones"])
+    tone = ground_tone(im, p["tones"])
+    edge = cv2.GaussianBlur(tone[h - 8:h - 1].mean(0)[None], (0, 0), 6)[0]              # màu nền ở mép dưới, theo từng cột
+    at_edge = np.clip(((edge - light) * (dark - light)).sum(1) / ((dark - light) ** 2).sum(), -0.3, 1.3)   # 0 = sáng, 1 = sẫm
+    def field(cy, cx):
+        return cv2.resize(rng.standard_normal((px // cy + 3, w // cx + 3)).astype(np.float32), (w, px), interpolation=cv2.INTER_CUBIC)
+    n = field(64, 360) + 0.45 * field(34, 170)
+    ramp = np.clip(np.arange(px) / 60.0, 0, 1)[:, None]
+    m = 1 / (1 + np.exp(-(n * ramp + (at_edge[None] * 2 - 1) * (1 - ramp) * 1.2) / 0.035))    # bờ mảng mềm cỡ vài px
+    keep = (1 - np.clip(np.arange(px) / 14.0, 0, 1))[:, None, None]                    # sát mép: giữ đúng màu của tranh
+    ext = (light * (1 - m[..., None]) + dark * m[..., None]) * (1 - keep) + edge[None] * keep
+    out = np.vstack([im, np.clip(ext, 0, 255).astype(np.uint8)])
+    sprites = tufts(im, p)
+    if sprites:
+        for gy in range(h - 4, h + px - 30, 54):                                         # rải bụi cỏ: gần máy thì to hơn
+            for gx in range(-40, w, 118):
+                if rng.random() < 0.36:
+                    continue
+                bgr, a = sprites[rng.integers(len(sprites))]
+                k = 1.05 + 0.9 * (gy - h + 4) / px + rng.uniform(-0.1, 0.15)
+                bgr = cv2.resize(bgr, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+                a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+                if rng.random() < 0.5:
+                    bgr, a = bgr[:, ::-1], a[:, ::-1]
+                stamp(out, (bgr, np.clip(a, 0, 1)), gx + int(rng.uniform(0, 90)), gy + int(rng.uniform(0, 36)))
+    return out
+
+
+def dark_below(im, px, strip=44):
+    """Trong nhà: dải strip px sát mép (toàn gạch nền) soi gương xuống, phần còn lại là bóng tối. Phần chìm dần vào tối do
+    lớp shade() phủ lên trên cả nền lẫn nhân vật."""
+    h, w = im.shape[:2]
+    out = np.vstack([im, im[::-1][:strip], np.zeros((px - strip, w, 3), np.uint8)])
+    out[h + strip:] = NIGHT
+    return out
+
+
+SOFT = 0.0013                                                                            # độ mờ hậu cảnh, theo bề ngang tranh
+NIGHT = (20, 13, 12)                                                                     # BGR: bóng tối hơi xanh như trần nhà
+
+
+def shade(h, w, px, start=0.925, reach=40):
+    """Lớp phủ trong suốt -> tối dần xuống dưới (BGRA, cỡ nhỏ): từ v = start tới reach px dưới mép tranh gốc."""
+    y = np.arange(h + px, dtype=np.float32)
+    t = np.clip((y - start * h) / ((1 - start) * h + reach), 0, 1)
+    t = t * t * (3 - 2 * t)
+    out = np.zeros((h + px, w, 4), np.uint8)
+    out[..., :3] = NIGHT
+    out[..., 3] = (t * 255)[:, None]
+    return cv2.resize(out, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+
+
+def sky_above(im, px, rng):
+    """Nối px dòng trời phía trên: màu trời ở mép trên kéo lên, đậm dần theo đà sẵn có, thêm vài vệt mây mềm."""
+    h, w = im.shape[:2]
+    f = im.astype(np.float32)
+    edge = cv2.GaussianBlur(f[1:9].mean(0)[None], (0, 0), 60)[0]
+    far = np.full_like(edge, edge.mean(0))
+    slope = (f[0:16].mean((0, 1)) - f[90:130].mean((0, 1))) / 102.0                      # đổi màu mỗi px khi lên cao
+    d = np.arange(px, 0, -1, dtype=np.float32)[:, None, None]                           # khoảng cách tới mép tranh gốc
+    t = np.clip(d / 90.0, 0, 1)
+    sky = edge[None] * (1 - t) + far[None] * t + np.clip(slope * d * 0.55, -26, 26)
+    lum = luma(im[:int(h * 0.3)])
+    cloud = f[:int(h * 0.3)][lum >= np.percentile(lum, 96)].mean(0)                      # màu mây sáng nhất trong tranh
+    veil = np.zeros((px, w), np.float32)
+    for _ in range(3):
+        cx, cy = int(rng.uniform(0.1, 0.9) * w), int(rng.uniform(0.15, 0.7) * px)
+        cv2.ellipse(veil, (cx, cy), (int(rng.uniform(150, 330)), int(rng.uniform(7, 15))), rng.uniform(-2, 2), 0, 360, 1.0, -1)
+    veil = cv2.GaussianBlur(veil, (0, 0), 26, sigmaY=7)[..., None] * 0.55
+    sky = sky * (1 - veil) + cloud * veil
+    return np.vstack([np.clip(sky, 0, 255).astype(np.uint8), im])
+
+
+def build(name):
+    p = P[name]
+    im = cv2.imread(str(SRC / p["src"]))
+    h, w = im.shape[:2]
+    rng = np.random.default_rng(p.get("seed", 1))
+    top, bottom = round(p["top"] * w), round(p["bottom"] * w)
+    if p["ground"] == "grass":
+        ext = grass_below(clean_bottom(im, p), bottom, p, rng)
+    else:
+        ext = dark_below(im, bottom)
+        cv2.imwrite(str(OUT / f"{name}_shade.png"), shade(h, w, bottom))
+    if top:
+        ext = sky_above(ext, top, rng)
+    return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
+
+
+def main():
+    args = sys.argv[1:]
+    sheet = args[args.index("--sheet") + 1] if "--sheet" in args else None
+    names = [a for a in args if a in P] or list(P)
+    OUT.mkdir(parents=True, exist_ok=True)
+    meta = json.loads((OUT / "plates.json").read_text()) if (OUT / "plates.json").exists() else {}
+    small = []
+    for name in names:
+        ext, meta[name] = build(name)
+        small.append(ext)
+        if not sheet:
+            big = enlarge_cached(ext)
+            cv2.imwrite(str(OUT / f"{name}.jpg"), big, [cv2.IMWRITE_JPEG_QUALITY, 90])
+            # bản mờ (cỡ một nửa): hậu cảnh mất nét cho các cận cảnh, nơi nét vẽ của phông bị phóng to hơn nét nhân vật
+            soft = cv2.GaussianBlur(cv2.resize(big, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), (0, 0), SOFT * big.shape[1] / 2)
+            cv2.imwrite(str(OUT / f"{name}_soft.jpg"), soft, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            print(name, ext.shape[1] * 4, ext.shape[0] * 4, meta[name])
+    if sheet:
+        H = max(s.shape[0] for s in small)
+        cv2.imwrite(sheet, np.hstack([cv2.copyMakeBorder(s, 0, H - s.shape[0], 0, 8, cv2.BORDER_CONSTANT, value=(255, 0, 255)) for s in small]))
+    else:
+        (OUT / "plates.json").write_text(json.dumps(meta, indent=1))
+
+
+if __name__ == "__main__":
+    main()

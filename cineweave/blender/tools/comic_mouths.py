@@ -112,7 +112,10 @@ def main():
         base = cv2.imread(str(OUT / "ch" / f"{name}.png"), cv2.IMREAD_UNCHANGED)
         aS = np.zeros(S2.shape[:2], np.float32)
         aS[y0:y1, x0:x1] = base[..., 3] / 255.0
-        cand = {p: on_canvas(name, p, S2, src) for p in "ab"}
+        raw = S2                                                     # bản vẽ gốc: để so khớp vị trí ô model vẽ
+        S2 = S2.copy()
+        S2[y0:y1, x0:x1] = base[..., :3]                             # màu lấy từ hình cắt đã xử lý, để ngoài vùng miệng không đổi gì
+        cand = {p: on_canvas(name, p, raw, src) for p in "ab"}
         V2, fit = cand[cfg["pick"]]
         if V2 is None:
             print(name, "chưa có ảnh model vẽ, bỏ qua")

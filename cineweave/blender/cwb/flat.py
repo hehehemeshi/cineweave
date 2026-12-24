@@ -12,7 +12,9 @@ from mathutils import Quaternion, Vector
 from .toon import fcurves
 
 
-def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72)):
+def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False):
+    """ortho: máy quay chiếu song song - hình cắt hiện đúng toạ độ trên tranh dù nằm ở lớp nào, và cận cảnh không bị phóng lệch
+    (nên dùng cho cảnh mới). Mặc định là máy phối cảnh như các cảnh cũ."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -30,6 +32,10 @@ def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72)):
     w.node_tree.nodes["Background"].inputs["Color"].default_value = (*paper, 1)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     cam.data.lens, cam.data.sensor_width = 50, 36
+    cam.data.sensor_fit = "HORIZONTAL"            # bề rộng khung hình luôn tính theo chiều ngang, kể cả khung dọc 9:16
+    if ortho:
+        cam.data.type = "ORTHO"
+        cam.data.clip_start, cam.data.clip_end = 0.01, 20
     cam.rotation_euler = (math.radians(90), 0, 0)
     sc.collection.objects.link(cam)
     sc.camera = cam
@@ -67,17 +73,60 @@ def _plane(name, img_path, w, h, origin_bottom=False):
 
 
 class Plate:
-    """Tranh nền. Nhiều tranh thì đặt cách nhau theo trục X (x0)."""
+    """Tranh nền. Nhiều tranh thì đặt cách nhau theo trục X (x0).
 
-    def __init__(self, name, img_path, x0=0.0):
+    Tranh nối dài cho khung dọc (tools/comic_plates.py): base = cao/rộng của phần tranh gốc, top = phần trời nối phía trên
+    (theo bề ngang tranh). v vẫn tính theo phần gốc: v = 0 là mép trên của tranh gốc, v = 1 là mép dưới; phần nối thêm là
+    v < 0 và v > 1 (tới v0, v1)."""
+
+    def __init__(self, name, img_path, x0=0.0, base=None, top=0.0, **_):
         img = bpy.data.images.load(str(img_path))
-        self.H = img.size[1] / img.size[0]
+        full = img.size[1] / img.size[0]
+        self.H = base or full
+        self.v0, self.v1 = -top / self.H, (full - top) / self.H
         self.x0 = x0
-        self.ob, _ = _plane(name, img_path, 1.0, self.H)
+        self.ob, _ = _plane(name, img_path, 1.0, full)
         self.ob.location.x = x0
+        self.ob.location.z = self.H / 2 + top - full / 2
+        self.soft = None
 
     def xz(self, u, v):
         return self.x0 + u - 0.5, (0.5 - v) * self.H
+
+    def veil(self, png_path, depth=-0.9):
+        """Lớp phủ trong suốt cùng cỡ với tranh (bóng tối dâng lên ở mép dưới...), nằm trước cả nhân vật."""
+        ob, _ = _plane(self.ob.name + "_veil", png_path, 1.0, self.ob.dimensions.z)
+        ob.location = (self.x0, depth, self.ob.location.z)
+        return ob
+
+    def blur(self, img_path):
+        """Thêm bản mờ của tranh (cùng khổ) để làm hậu cảnh mất nét ở các cận cảnh: focus(f, 0..1)."""
+        nt = self.ob.data.materials[0].node_tree
+        col = next(n for n in nt.nodes if n.type == "EMISSION").inputs["Color"]
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image, tex.extension = bpy.data.images.load(str(img_path)), "CLIP"
+        self.soft = nt.nodes.new("ShaderNodeValue")
+        self.soft.outputs[0].default_value = 0
+        mix = nt.nodes.new("ShaderNodeMixRGB")
+        nt.links.new(self.soft.outputs[0], mix.inputs["Fac"])
+        nt.links.new(col.links[0].from_socket, mix.inputs[1])
+        nt.links.new(tex.outputs["Color"], mix.inputs[2])
+        nt.links.new(mix.outputs[0], col)
+        self.soft.outputs[0].keyframe_insert("default_value", frame=1)
+        self.pulls = set()
+        return self
+
+    def focus(self, f, amount, pull=False):
+        """Ở khung f: hậu cảnh mờ tới mức amount (0 = nét, 1 = mờ hẳn). Đổi tức thì (dùng ở chỗ cắt cảnh);
+        pull = từ khung này chuyển dần sang mức của mốc kế tiếp (máy lùi ra, hậu cảnh rõ dần)."""
+        if self.soft:
+            self.soft.outputs[0].default_value = amount
+            self.soft.outputs[0].keyframe_insert("default_value", frame=f)
+            (self.pulls.add if pull else self.pulls.discard)(int(f))
+            for fc in fcurves(self.ob.data.materials[0].node_tree):
+                for k in fc.keyframe_points:
+                    k.interpolation = "LINEAR" if int(k.co[0]) in self.pulls else "CONSTANT"
+        return self
 
 
 class Cutout:
@@ -390,9 +439,20 @@ def camera(sc, f, plate, u, v, w, linear=True):
     """Máy nhìn vào điểm (u, v) của tranh, khung hình rộng w lần bề ngang tranh."""
     cam = sc.camera
     x, z = plate.xz(u, v)
-    cam.location = (x, -w / 0.72, z)
+    r = sc.render
+    hv = w * r.resolution_y / r.resolution_x / 2 / plate.H                 # nửa chiều cao khung, tính theo v
+    v0, v1 = getattr(plate, "v0", 0.0), getattr(plate, "v1", 1.0)
+    if u - w / 2 < -1e-4 or u + w / 2 > 1 + 1e-4 or v - hv < v0 - 1e-4 or v + hv > v1 + 1e-4:
+        print(f"!! khung {f}: máy nhìn ra ngoài tranh {plate.ob.name}: u {u - w / 2:.3f}..{u + w / 2:.3f}, v {v - hv:.3f}..{v + hv:.3f} "
+              f"(tranh: v {v0:.3f}..{v1:.3f})")
+    if cam.data.type == "ORTHO":
+        cam.location = (x, -3.0, z)
+        cam.data.ortho_scale = w
+        cam.data.keyframe_insert("ortho_scale", frame=f)
+    else:
+        cam.location = (x, -w / 0.72, z)
     cam.keyframe_insert("location", frame=f)
     if linear:
-        for fc in fcurves(cam):
+        for fc in fcurves(cam) + fcurves(cam.data):
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR"

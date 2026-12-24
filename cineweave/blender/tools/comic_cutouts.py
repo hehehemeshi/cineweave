@@ -1,12 +1,16 @@
-"""Tách nền giấy kem của các bản vẽ truyện tranh thành hình cắt rời trong suốt (art/comic/ch) và phóng nét phông nền (art/comic/bg).
+"""Tách nền giấy kem của các bản vẽ truyện tranh thành hình cắt rời trong suốt (art/comic/ch).
 
-python tools/comic_cutouts.py
+python tools/comic_cutouts.py          (phông nền: tools/comic_plates.py)
 """
 import json
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from upscale4x import up4  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 SRC = HERE / "samples" / "thiet-ke"
@@ -16,7 +20,7 @@ CH = {
     "ermyn_stand": ("comic-v4/ermyn.png", []), "ermyn_walk_cup": ("comic-v5/ermyn_walk_cup.jpg", []),
     "ermyn_beckon": ("comic-v5/ermyn_beckon.jpg", []), "ermyn_kneel": ("comic-v5/ermyn_kneel_well.jpg", []),
     "ermyn_sit_look": ("comic-v5/ermyn_sit_look.jpg", []), "ermyn_sit_cup": ("comic-v6/ermyn_sit_cup.png", []),
-    "ermyn_weak": ("comic-v6/ermyn_weak.png", []), "ermyn_bed": ("comic-v6/ermyn_bed.png", []),
+    "ermyn_weak": ("comic-v6/ermyn_weak.png", []), "ermyn_bed": ("comic-v6/ermyn_bed.png", []),   # gầm giường: xem SHADE
     "gerwin_stand": ("comic-v2/gerwin.png", []), "gerwin_carve": ("comic-v2/gerwin_carve.png", []),
     "gerwin_look": ("comic-v5/gerwin_look.jpg", []), "gerwin_walk": ("comic-v5/gerwin_walk.jpg", []),
     "gerwin_talk": ("comic-v5/gerwin_talk.jpg", []), "gerwin_gifts": ("comic-v5/gerwin_gifts.jpg", []),
@@ -27,15 +31,35 @@ CH = {
     "child_stand": ("comic-v6/child.png", []), "child_reach": ("comic-v6/child_reach.png", []),
     "fell_sit": ("comic-v3/fell.png", []), "fell_stand": ("comic-v5/fell_stand.jpg", []), "fell_lie": ("comic-v5/fell_lie.jpg", []),
 }
-BG = {"yard": "comic-v4/bg_yard.png", "yard_dusk": "comic-v5/bg_yard_dusk.jpg", "room": "comic-v4/bg_room.png", "door": "comic-v6/bg_door.png"}
 
 
-def matte(im, erase=()):
-    """Độ trong suốt (0..1) của một bản vẽ đã phóng 2 lần: nền giấy kem nối với mép ảnh thì trong suốt."""
+# tên hình -> các vùng (x0, y0, x1, y1) tô kín thành bóng tối: nét gạch chéo dưới gầm giường nhìn như mã vạch khi vào phim
+SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)]}
+DARK = (26, 20, 24)
+
+
+def shade(im, rects):
+    h, w = im.shape[:2]
+    paper = np.median(np.concatenate([im[:8].reshape(-1, 3), im[-8:].reshape(-1, 3)]), axis=0)
+    for x0, y0, x1, y1 in rects:
+        roi = im[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+        lum = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+        blank = (np.abs(roi.astype(np.float32) - paper).max(axis=2) < 46) | (lum < 105)     # giấy trắng và nét gạch
+        blank = cv2.morphologyEx(blank.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) > 0
+        roi[blank] = DARK
+    return im
+
+
+FOOT = 0.14                                                    # phần dưới cùng của hình (theo chiều cao) có thể có bóng gạch dưới chân
+PLAIN = {"fell_sit", "fell_stand", "fell_lie"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
+
+
+def flood(im, erase=()):
+    """Nền giấy kem nối với mép ảnh. Trả về (giống giấy, nền, độ trong suốt 0..1) của một bản vẽ đã phóng 2 lần."""
     h, w = im.shape[:2]
     paper = np.median(np.concatenate([im[:8].reshape(-1, 3), im[-8:].reshape(-1, 3), im[:, :8].reshape(-1, 3)]), axis=0)
-    dist = np.abs(im.astype(np.float32) - paper).max(axis=2)
-    like = (dist < 26).astype(np.uint8)
+    # giấy, và cả phần sáng hơn giấy: máy làm nét đẩy giấy sát nét mực lên thành trắng tinh
+    like = (im.astype(np.float32) >= paper - 26).all(axis=2).astype(np.uint8)
     for x0, y0, x1, y1 in erase:
         like[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 1
     inner = cv2.erode(like, np.ones((5, 5), np.uint8))             # khe hở nhỏ giữa các nét mực không cho nền tràn vào trong hình
@@ -47,18 +71,63 @@ def matte(im, erase=()):
     alpha = np.clip((alpha - 0.35) / 0.4, 0, 1)
     n, lab, st, _ = cv2.connectedComponentsWithStats((alpha > 0.5).astype(np.uint8))
     keep = np.isin(lab, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 0.0004 * h * w])   # bỏ các đốm lẻ
-    return alpha * cv2.dilate(keep.astype(np.uint8), np.ones((5, 5), np.uint8))
+    return like, bg, alpha * cv2.dilate(keep.astype(np.uint8), np.ones((5, 5), np.uint8))
+
+
+def hatch(im, like, bg, alpha, foot=FOOT):
+    """Bóng gạch chéo dưới chân: giấy kẹt giữa các nét gạch sát nhau thành vệt trắng khi hình đặt lên phông.
+
+    Trong dải sát chân, vệt giấy mảnh mà nền không tràn vào được thì cho trong suốt, trừ khi quanh nó có da, vải (móng
+    chân, móng tay) hoặc nó dính vào một mảng trắng thật (áo, lông). Trả về (độ trong suốt, các điểm mép nét gạch cần tô
+    lại bằng màu mực: chúng là mực pha giấy, để nguyên sẽ thành viền xám quanh từng nét)."""
+    h, w = im.shape[:2]
+    ys = np.where(alpha.max(axis=1) > 0.5)[0]
+    top = int(ys.max() - foot * (ys.max() - ys.min()))
+    lum = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    f = im.astype(np.float32)
+    grey = (f.max(axis=2) - f.min(axis=2)) < 40                    # giấy, mực và phần pha giữa hai thứ; da, vải thì có màu
+    hue = cv2.medianBlur(((like == 0) & ~grey).astype(np.uint8), 3)
+    inside = like & (1 - bg)                                         # giấy mà nền không tràn tới
+    wide = cv2.morphologyEx(inside, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))   # mảng trắng thật
+    cand = (inside > 0) & (wide == 0)
+    cand[:top] = False
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cand.astype(np.uint8), connectivity=8)
+    gap = np.zeros((h, w), bool)
+    r = 9
+    for i in range(1, n):
+        x, y, bw, bh, _ = st[i]
+        x0, y0, x1, y1 = max(x - r, 0), max(y - r, 0), min(x + bw + r, w), min(y + bh + r, h)
+        m = (lab[y0:y1, x0:x1] == i).astype(np.uint8)
+        ring = (cv2.dilate(m, np.ones((2 * r + 1, 2 * r + 1), np.uint8)) > 0) & (m == 0)
+        # vệt giữa các nét gạch: quanh nó gần như không có màu (đo được 0..0,05); móng chân, vệt sáng trên da: từ 0,2 trở lên
+        if hue[y0:y1, x0:x1][ring].mean() < 0.15 and wide[y0:y1, x0:x1][ring].mean() < 0.08:
+            gap[y0:y1, x0:x1] |= m > 0
+    near = cv2.dilate(gap.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    soft = np.clip((cv2.GaussianBlur(1 - gap.astype(np.float32), (0, 0), 0.8) - 0.3) / 0.4, 0, 1)
+    cover = np.clip((245 - lum) / 215, 0, 1)                       # phần mực trong một điểm ảnh
+    alpha = np.where(near, np.minimum(alpha, np.where(grey, cover, soft)), alpha)
+    return alpha, near & grey
+
+
+def matte(im, erase=()):
+    """Độ trong suốt (0..1) của một bản vẽ đã phóng 2 lần: nền giấy kem nối với mép ảnh thì trong suốt."""
+    like, bg, alpha = flood(im, erase)
+    return hatch(im, like, bg, alpha)[0]
 
 
 def load2x(src):
-    return cv2.resize(cv2.imread(str(src)), None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+    """Bản vẽ phóng 2 lần: làm nét 4 lần bằng Real-ESRGAN rồi thu còn một nửa, nét mực sắc hơn phóng thường."""
+    return cv2.resize(up4(src), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
 
 
-def cutout(src, erase):
+def cutout(src, erase, dark=(), feet=True):
     """Trả về (hình cắt BGRA, khung cắt [x0, y0, x1, y1] trong ảnh đã phóng 2 lần)."""
-    im = load2x(src)
+    im = shade(load2x(src), dark)
     h, w = im.shape[:2]
-    alpha = matte(im, erase)
+    like, bg, alpha = flood(im, erase)
+    if feet:
+        alpha, inked = hatch(im, like, bg, alpha)
+        im[inked] = np.median(im[cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) < 30], axis=0)
     ys, xs = np.where(alpha > 0.5)
     x0, x1, y0, y1 = max(xs.min() - 6, 0), min(xs.max() + 6, w), max(ys.min() - 6, 0), min(ys.max() + 2, h)
     return np.dstack([im, (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1], [int(x0), int(y0), int(x1), int(y1)]
@@ -66,17 +135,11 @@ def cutout(src, erase):
 
 def main():
     (OUT / "ch").mkdir(parents=True, exist_ok=True)
-    (OUT / "bg").mkdir(parents=True, exist_ok=True)
     boxes = {}
     for name, (src, erase) in CH.items():
-        im, boxes[name] = cutout(SRC / src, erase)
+        im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN)
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
     (OUT / "ch" / "boxes.json").write_text(json.dumps(boxes, indent=0))     # tools/comic_mouths.py cần khung cắt để ghép miệng
-    for name, src in BG.items():
-        im = cv2.imread(str(SRC / src))
-        big = cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
-        blur = cv2.GaussianBlur(big, (0, 0), 2.0)
-        cv2.imwrite(str(OUT / "bg" / f"{name}.jpg"), cv2.addWeighted(big, 1.7, blur, -0.7, 0), [cv2.IMWRITE_JPEG_QUALITY, 93])
 
 
 if __name__ == "__main__":
