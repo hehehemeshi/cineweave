@@ -17,10 +17,10 @@ def say(*a):
     print(f"[{round(time.time() - T0)} s]", *a, flush=True)
 
 
-def hand_over():
+def hand_over(only=None):
     """every result also goes into the log, in pieces: Kaggle lets the log be read far more often than the output files"""
     import base64, io
-    for f in sorted(OUT.glob("*.png")) + sorted(OUT.glob("*.ogg")):
+    for f in [only] if only else sorted(OUT.glob("*.ogg")):
         if f.suffix == ".png":
             from PIL import Image
             b = io.BytesIO(); Image.open(f).convert("RGB").save(b, "JPEG", quality=88); name, data = f.stem + ".jpg", b.getvalue()
@@ -37,7 +37,7 @@ def refs(page):
     import make_book_notebook as book
     look = lambda n: Image.open(next(book.LOOK.glob(n + ".*")))
     cuts = {p.stem[2:]: Image.open(p).convert("RGBA") for p in book.LOOK.glob("P_*.*")}
-    *_, w, h, _, steps = {**book.PAGES, **book.TRIAL}[page]
+    *_, w, h, _, steps = {**book.PAGES, **book.TRIAL, **book.NEW}[page]
     assert len(steps) == 1, "only pages painted once"
     ims = []
     for n in steps[0][0]:
@@ -144,7 +144,7 @@ def paint(jobs):
             with torch.no_grad():
                 im = pipe(image=ims, prompt_embeds=torch.load(f"/tmp/{j['page']}.pt").to("cuda", torch.bfloat16), true_cfg_scale=1.0, num_inference_steps=j["steps"], width=w, height=h,
                           generator=torch.Generator("cuda").manual_seed(j["seed"])).images[0]
-            im.save(OUT / f"{name}.png"); say(name, round(time.time() - t), "s", [round(torch.cuda.max_memory_allocated(c) / 2**30, 1) for c in range(2)], "GB, darkest and lightest", im.convert("L").getextrema())
+            im.save(OUT / f"{name}.png"); hand_over(OUT / f"{name}.png"); say(name, round(time.time() - t), "s", [round(torch.cuda.max_memory_allocated(c) / 2**30, 1) for c in range(2)], "GB, darkest and lightest", im.convert("L").getextrema())
         except Exception as e:
             import traceback
             failed += 1; say(name, "FAILED", repr(e)[:600]); traceback.print_exc(); torch.cuda.empty_cache()
@@ -157,7 +157,7 @@ def draw(jobs):
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HOME": "/tmp/hf"}
     me = [sys.executable, __file__]
     subprocess.run([*me, "read", json.dumps(jobs)], check=True, env={**env, "CUDA_VISIBLE_DEVICES": "0"}); say("requests read")
-    code = subprocess.run([*me, "paint", json.dumps(jobs)], env=env).returncode; hand_over(); say("DONE", code, len(list(OUT.glob("*.png"))), "pictures")
+    code = subprocess.run([*me, "paint", json.dumps(jobs)], env=env).returncode; say("DONE", code, len(list(OUT.glob("*.png"))), "pictures")
     sys.exit(code)
 
 
