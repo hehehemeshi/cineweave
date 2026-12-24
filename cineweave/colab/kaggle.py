@@ -51,7 +51,8 @@ sys.exit(subprocess.run([sys.executable, '-u', '/tmp/cw/cineweave/colab/kaggle_j
                     n = Path(f.file_name).name; (to / n).write_bytes(urllib.request.urlopen(f.url).read()); print(n)
             except Exception as e:  # refused when asked too often: the job also wrote its results into the log
                 print("from the log, as the files were refused:", repr(e)[:80]); got = {}
-                for n, i, t in re.findall(r"FILE<([\w.]+)\|(\d+)\|([A-Za-z0-9+/=]+)>END", api.get_kernel_session_logs_stream(ask(K.ApiGetKernelSessionLogsStreamRequest)).text):
+                text = api.get_kernel_session_logs_stream(ask(K.ApiGetKernelSessionLogsStreamRequest)).text.replace("\\u003c", "<").replace("\\u003e", ">")  # as Kaggle writes < and >
+                for n, i, t in re.findall(r"FILE<([\w.]+)\|(\d+)\|([A-Za-z0-9+/=]+)>END", text):
                     got.setdefault(n, {})[int(i)] = t
                 for n, p in got.items():
                     (to / n).write_bytes(base64.b64decode("".join(p[i] for i in sorted(p)))); print(n)
