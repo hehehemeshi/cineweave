@@ -180,8 +180,8 @@ def voice():
 OWN = {"corin": "Thưa cô, tôi là một chàng trai từ bên kia bức tường sang. Thứ bụi trắng cô đeo trên hai cánh tay ấy, nó đáng giá bao nhiêu? [pause] Cô lấy đôi ủng của tôi vậy. [anxious] Cô lấy cái áo này, áo tốt đấy."}
 
 
-def own(jobs):
-    """voices the model finds for itself, no sample: [{"who", "seed"}]. The program comes built, as a Kaggle dataset, since building it here was stopped four times."""
+def drama():
+    """the reading program (built once, kept as a Kaggle dataset, since building it here was stopped four times) and the model"""
     import glob, shutil
     OUT.mkdir(parents=True, exist_ok=True); os.makedirs("/tmp/drama", exist_ok=True); os.chdir("/tmp/drama")
     def sh(c): r = subprocess.run(c, shell=True, executable="/bin/bash", capture_output=True, text=True); say(c[:90], "->", r.returncode, (r.stdout + r.stderr)[-500:]); return r
@@ -191,16 +191,52 @@ def own(jobs):
     else: shutil.copy(got[0], "/tmp/drama/audiocpp_cli")
     sh("chmod +x audiocpp_cli; L=$( (ldconfig -p | grep -o '/[^ ]*libcuda[.]so.*'; find /usr/lib64-nvidia /usr/local/nvidia -name 'libcuda.so*') 2>/dev/null | head -1); test -e /usr/lib/x86_64-linux-gnu/libcuda.so || ln -s $L /usr/lib/x86_64-linux-gnu/libcuda.so; ldd audiocpp_cli | grep -i 'not found'")
     sh("pip install -q huggingface_hub; HF_HUB_DISABLE_PROGRESS_BARS=1 hf download Jmica/Drama-3-GGUF drama-3-backbone-8bit-experts-Q3_K_S.gguf --revision 060acc8e5d9e5d16baf647c775dfe1a1438f5f35 --local-dir model 2>&1 | tail -2")
-    model = glob.glob("model/*.gguf")[0]
+    return ["./audiocpp_cli", "--task", "tts", "--family", "fish_drama3", "--backend", "cuda", "--model", glob.glob("model/*.gguf")[0], "--threads", str(os.cpu_count()),
+            "--session-option", "moe_cpu_expert_layers=24", "--session-option", "fish_drama3.context_length=4096", "--session-option", "fish_drama3.codec_window_frames=64",
+            "--request-option", "text_chunk_size=2000", "--request-option", "postprocess_output=true"]
+
+
+def own(jobs):
+    """voices the model finds for itself, no sample: [{"who", "seed"}]"""
+    cli = drama()
     for j in jobs:
         t = time.time(); n = f"{j['who']}_{j['seed']}"
-        r = subprocess.run(["./audiocpp_cli", "--task", "tts", "--family", "fish_drama3", "--backend", "cuda", "--model", model, "--text", OWN[j["who"]], "--max-tokens", "700", "--seed", str(j["seed"]),
-                            "--threads", str(os.cpu_count()), "--out", n + ".wav", "--session-option", "moe_cpu_expert_layers=24", "--session-option", "fish_drama3.context_length=4096",
-                            "--session-option", "fish_drama3.codec_window_frames=64", "--request-option", "text_chunk_size=2000", "--request-option", "postprocess_output=true"], capture_output=True, text=True)
+        r = subprocess.run([*cli, "--text", OWN[j["who"]], "--max-tokens", "700", "--seed", str(j["seed"]), "--out", n + ".wav"], capture_output=True, text=True)
         say(n, r.returncode, round(time.time() - t), "s", "" if r.returncode == 0 else (r.stdout + r.stderr)[-400:])
         if r.returncode == 0:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", n + ".wav", "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(OUT / (n + ".ogg"))]); hand_over(OUT / (n + ".ogg"))
     say("DONE", [f.name for f in OUT.glob("*.ogg")])
+
+
+def lines(job):
+    """the book read aloud, every part in its own voice: {"lang", "pages", "seed", "only": [[page, line], ...] or nothing}. A voice reads all its lines in one go, so the model is loaded once for it."""
+    import glob, re
+    book = HERE.parent / "runs/pipe-unpaid-loaf-2/book"; heard = json.loads((book / "heard.json").read_text("utf-8")); cast = json.loads((book / "voice/cast.json").read_text("utf-8"))["cast"]
+    cli = drama(); lang = job["lang"]; only = job.get("only")
+    todo = [(p, n, x) for p in job["pages"] for n, x in enumerate(heard[p]) if not only or [p, n] in only]
+    for who in dict.fromkeys(x["who"] for *_, x in todo):
+        mine = [(p, n, x) for p, n, x in todo if x["who"] == who]; t = time.time()
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(book / "voice" / cast[who]["file"]), "-ac", "1", who + ".wav"], check=True)
+        ref = json.dumps([{"audio_path": os.path.abspath(who + ".wav"), "text": "<|speaker:0|> " + cast[who]["text"]}], ensure_ascii=False)
+        def cue(x):  # the first word or two of how the line is meant, as the model takes it; nothing that slows the teller down, and no whispering
+            c = " ".join(x.get("how", "").split(",")[0].split()[:3]); c = {"hushed": "quiet"}.get(c, c)
+            return f"[{c}] " if job.get("cue", True) and c and c.split()[0] not in ("slow", "slower", "simple", "even", "light", "offhand") else ""
+        text = ["<|speaker:0|> " + cue(x) + " ".join(x[lang].split()) for *_, x in mine]
+        base = [*cli, "--max-tokens", "1200", "--seed", str(job.get("seed", 7)), "--request-option", "multi_reference_cond=" + ref]
+        d = f"all_{who}"; os.makedirs(d, exist_ok=True); Path(d + ".txt").write_text("\n".join(text) + "\n", encoding="utf-8")
+        r = subprocess.run([*base, "--batch-text-file", d + ".txt", "--out-dir", d, "--batch-manifest-out", d + ".json"], capture_output=True, text=True)
+        wavs = sorted(glob.glob(d + "/**/*.wav", recursive=True), key=lambda f: [int(q) if q.isdigit() else q for q in re.split(r"(\d+)", f)])
+        say(who, len(mine), "lines in one go:", r.returncode, round(time.time() - t), "s,", len(wavs), "files", wavs[:3], (r.stdout + r.stderr)[-700:] if r.returncode or len(wavs) != len(mine) else "",
+            Path(d + ".json").read_text()[:500] if os.path.exists(d + ".json") else "no list")
+        if r.returncode or len(wavs) != len(mine):  # then line by line, as before
+            wavs = []
+            for k, line in enumerate(text):
+                t = time.time(); f = f"{d}/one_{k}.wav"; r = subprocess.run([*base, "--text", line, "--out", f], capture_output=True, text=True)
+                say(who, k, r.returncode, round(time.time() - t), "s", "" if r.returncode == 0 else (r.stdout + r.stderr)[-300:]); wavs.append(f if r.returncode == 0 else None)
+        for (p, n, x), w in zip(mine, wavs):
+            if w:
+                o = OUT / f"{lang}_{p}_{n:02d}.ogg"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(o)]); hand_over(o)
+    got = len(list(OUT.glob("*.ogg"))); say("DONE", got, "of", len(todo), "lines"); assert got == len(todo)
 
 
 if __name__ == "__main__":
@@ -211,4 +247,4 @@ if __name__ == "__main__":
         codes = [subprocess.run([sys.executable, "-u", __file__, *a]).returncode for a in (["voice"], ["draw", sys.argv[2]])]
         say("BOTH DONE, voice and pictures:", codes)
     else:
-        {"own": own, "draw": draw, "read": read, "paint": paint, "klein": klein, "klein-read": lambda j: klein(j, "read"), "klein-paint": lambda j: klein(j, "paint")}[what](json.loads(sys.argv[2]))
+        {"own": own, "lines": lines, "draw": draw, "read": read, "paint": paint, "klein": klein, "klein-read": lambda j: klein(j, "read"), "klein-paint": lambda j: klein(j, "paint")}[what](json.loads(sys.argv[2]))

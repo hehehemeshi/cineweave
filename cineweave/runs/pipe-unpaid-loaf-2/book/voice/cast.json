@@ -1,0 +1,54 @@
+{
+ "note": "Mỗi vai một giọng do Drama 3 tự tạo (không nhái ai); tệp là mẫu để mô hình giữ đúng giọng ấy, text là lời trong mẫu. Người dùng giao việc chọn theo tính cách nhân vật (2026-12-24); chọn bằng số đo, chưa có người nghe so từng bản.",
+ "cast": {
+  "narrator": {
+   "file": "narrator.ogg",
+   "seed": 11,
+   "hz": 121,
+   "text": "Đêm ấy đã khuya, bãi chợ Marlhope [pause] gần như tối hẳn. Nhưng còn một quầy vẫn mở; sau tấm ván là Maud, cô thợ bánh trẻ của làng. Nàng cười đến nỗi phải bám lấy tấm ván cho khỏi ngã.",
+   "why": "giọng nam trầm nhất trong ba người kể, tiếng ấm (ít sáng)"
+  },
+  "corin": {
+   "file": "corin.ogg",
+   "seed": 202,
+   "hz": 139,
+   "text": "Thưa cô, tôi là một chàng trai từ bên kia bức tường sang. Thứ bụi trắng cô đeo trên hai cánh tay ấy, nó đáng giá bao nhiêu? [pause] Cô lấy đôi ủng của tôi vậy. [anxious] Cô lấy cái áo này, áo tốt đấy.",
+   "why": "giọng nam trẻ, cao hơn người kể rõ nhất, lên xuống nhiều (6 nửa cung), lời đúng từng chữ"
+  },
+  "maud": {
+   "file": "maud.ogg",
+   "seed": 11,
+   "hz": 180,
+   "text": "Bột mì [laughing] đấy. [pause] Áo anh thì anh cứ mặc lấy. Anh đói, [laughs] chỉ có thế thôi. Ăn đi. [pause] Mà của đã cho thì tôi không lấy lại.",
+   "why": "giọng nữ sáng và lên xuống nhiều nhất trong ba bản, hợp cô thợ bánh hay cười"
+  },
+  "sunnifa": {
+   "file": "sunnifa.ogg",
+   "seed": 23,
+   "hz": 162,
+   "text": "Cái đó không phải để ướm thử đâu. Người ấy là người xứ mình. [pause] Người cho thì biết việc mình làm, nên chỉ có đến rạng đông.",
+   "why": "giọng nữ thấp và tối nhất, khác hẳn Maud, hợp người chị nghiêm"
+  },
+  "tibb": {
+   "file": "tibb.ogg",
+   "seed": 37,
+   "hz": 86,
+   "text": "Một bánh pho mát đổi cây nến. Không à? Thế thì hai. Cô rắn thật đấy, cô chủ ạ. [chuckling] Lão lại được hời hơn họ rồi.",
+   "why": "giọng nam trầm nhất, tách khỏi người kể và Corin, hợp ông lão"
+  },
+  "girl": {
+   "file": "girl.ogg",
+   "seed": 37,
+   "hz": 260,
+   "text": "Bột mì [laughing] đấy. [pause] Áo anh thì anh cứ mặc lấy. Anh đói, [laughs] chỉ có thế thôi. Ăn đi. [pause] Mà của đã cho thì tôi không lấy lại.",
+   "why": "bản Maud cao nhất, nghe như trẻ con; cô bé chỉ có hai câu"
+  },
+  "boy": {
+   "file": "boy.ogg",
+   "seed": 606,
+   "hz": 285,
+   "text": "Thưa cô, tôi là một chàng trai từ bên kia bức tường sang. Thứ bụi trắng cô đeo trên hai cánh tay ấy, nó đáng giá bao nhiêu? [pause] Cô lấy đôi ủng của tôi vậy. [anxious] Cô lấy cái áo này, áo tốt đấy.",
+   "why": "bản Corin cao nhất, không ra giọng đàn ông; cậu bé chỉ có một câu"
+  }
+ }
+}
