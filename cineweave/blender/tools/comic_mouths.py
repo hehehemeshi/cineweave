@@ -2,12 +2,21 @@
 
 Mỗi bản vẽ có lời thoại cần ba khẩu hình: khép, hé, mở. Một trong ba là chính bản vẽ gốc. Khẩu hình ngược lại do model
 vẽ lại trên một ô cắt quanh đầu (samples/thiet-ke/comic-mouths/<hình>__open_a.jpg, ...__shut_b.jpg; việc vẽ khai trong
-design/colab/run.py). Ở đây chỉ vùng miệng-cằm của bản model vẽ được ghép vào bản gốc, nên phần còn lại của hình không
-xê dịch khi đổi khẩu hình. Khẩu hình hé = miệng mở ép dẹt lại.
+design/colab/run.py). Model không giữ nguyên tỉ lệ khuôn mặt, nên ở đây chỉ lấy đúng cái miệng của bản model vẽ:
+
+  1. so khớp vùng mắt-mũi để biết bản model vẽ to/nhỏ và lệch bao nhiêu so với bản gốc;
+  2. tách cái miệng ở cả hai bản: mọi nét không phải màu da nằm trọn trong vùng miệng;
+  3. xoá miệng cũ trên bản gốc bằng màu da rồi đặt miệng mới vào, neo ở mép trên của môi trên.
+
+Hàm, cằm và đường viền mặt giữ nguyên, nên khi đổi khẩu hình chỉ có cái miệng động. Khẩu hình hé = miệng mở ép dẹt lại.
+Mặt nghiêng thì miệng dính vào đường viền mặt, bước 2 không tách tự động được: khoanh tay hai đa giác (xem bảng M).
 
     python tools/comic_mouths.py [--sheet bảng_kiểm_tra.png] [--src thư_mục_ảnh_model]
+    python tools/comic_mouths.py --grid <hình> lưới.png     # vùng miệng phóng to kèm lưới toạ độ, để khoanh đa giác
 
 Ghi art/comic/ch/<hình>__open.png + __half.png (bản gốc khép miệng) hoặc __shut.png + __half.png (bản gốc mở miệng).
+Bản vẽ có thoại mà không khai trong M (ermyn_kneel: mặt nghiêng hẳn, model vẽ miệng mở gần như không khác miệng khép) thì
+không có biến thể; lúc nói hình đó chỉ gật nhẹ theo giọng.
 """
 import json
 import sys
@@ -17,29 +26,39 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comic_cutouts import CH, OUT, SRC, load2x, matte  # noqa: E402
+from comic_cutouts import CH, OUT, SRC, load2x  # noqa: E402
+from upscale4x import up4  # noqa: E402
 
 MOUTHS = SRC / "comic-mouths"
 # Toạ độ tính theo ảnh gốc (chưa phóng). kind: khẩu hình model vẽ (bản gốc là khẩu hình ngược lại).
 # head: góc trên-trái ô cắt 256 px đã đưa cho model (bản a; bản b là ô 384 px cùng tâm). pick: dùng bản a hay b.
-# anchor: vùng mắt-mũi để so khớp vị trí. patch: elip (tâm x, tâm y, bán kính x, bán kính y) lấy từ bản model vẽ.
-# band: khung (x0, y0, x1, y1) quanh cái miệng đang mở, để ép dẹt thành khẩu hình hé. alpha: đường viền hình đổi theo.
+# anchor: vùng mắt-mũi để so khớp. patch: elip (tâm x, tâm y, bán kính x, bán kính y) quanh cái miệng của bản gốc.
+# reach: cửa sổ tìm miệng trong bản model vẽ rộng/cao gấp mấy lần patch (miệng mở thì thấp hơn miệng khép).
+# size: thu/phóng thêm cái miệng lấy về. drop: dời xuống (phần của chiều cao patch). seek: dời cửa sổ tìm (theo patch).
+# tint: đổi môi đỏ sẫm của bản model vẽ sang màu này (BGR), cho hợp với môi ở các bản vẽ khác của nhân vật.
+#
+# Mặt nghiêng (miệng dính vào đường viền mặt nên không tách tự động được) thì khoanh tay, toạ độ theo hình đã phóng 2 lần:
+# wipe: đa giác phủ cái miệng của bản gốc, chừa đường viền mặt. take: đa giác quanh cái miệng trong bản model vẽ (sau khi
+# so khớp; xem bằng --grid). at: chỗ đặt góc trên-phải của miệng mới, sát vào đường viền mặt.
 M = {
-    "ermyn_walk_cup": dict(kind="open", head=(247, 100), pick="a", anchor=(340, 190, 422, 242), patch=(381, 259, 24, 17),
-                           band=(364, 246, 398, 268)),
-    "ermyn_beckon": dict(kind="shut", head=(264, 112), pick="a", anchor=(358, 200, 440, 252), patch=(400, 273, 24, 19),
-                         band=(383, 257, 417, 285)),
-    "ermyn_kneel": dict(kind="open", head=(147, 347), pick="a", anchor=(225, 470, 300, 518), patch=(268, 535, 20, 15),
-                        band=(252, 524, 276, 542), alpha=True),
-    "ermyn_sit_look": dict(kind="open", head=(232, 134), pick="a", anchor=(350, 235, 425, 288), patch=(398, 304, 20, 15),
-                           band=(384, 293, 413, 312), alpha=True),
-    "gerwin_talk": dict(kind="shut", head=(277, 62), pick="a", anchor=(345, 150, 420, 205), patch=(386, 233, 26, 24),
-                        band=(369, 211, 404, 247), alpha=True),
-    "gerwin_carve": dict(kind="open", head=(230, 110), pick="a", anchor=(318, 212, 392, 260), patch=(355, 277, 22, 15),
-                         band=(340, 265, 370, 286)),
-    "ermyn_bed": dict(kind="shut", head=(169, 120), pick="a", anchor=(262, 215, 345, 270), patch=(300, 294, 28, 21),
-                      band=(280, 274, 320, 306)),
+    "ermyn_walk_cup": dict(kind="open", head=(247, 100), pick="a", anchor=(340, 190, 422, 242), patch=(381, 259, 24, 17)),
+    "ermyn_beckon": dict(kind="shut", head=(264, 112), pick="a", anchor=(358, 200, 440, 252), patch=(400, 273, 24, 19), tint=(110, 125, 222)),
+    "ermyn_sit_look": dict(kind="open", head=(232, 134), pick="a", anchor=(350, 235, 425, 288), patch=(398, 304, 20, 15), size=0.75,
+                           tint=(125, 145, 215), at=(822, 586.5),
+                           wipe=[(768, 598), (780, 590), (793, 584), (806, 582), (816.5, 585.5), (818.5, 596), (817.3, 604), (815, 611),
+                                 (812.8, 620), (804, 621), (792, 617), (778, 610), (768, 606)],
+                           take=[(769, 600.5), (779.5, 586), (791.5, 576.5), (801, 572), (810, 572.3), (817, 574.5), (819.5, 580),
+                                 (818.5, 588), (817.3, 592), (815.5, 599), (814, 606), (813.5, 613), (812, 620), (807, 626.5),
+                                 (797, 629.5), (785, 627), (776, 620), (770, 609)]),
+    "gerwin_talk": dict(kind="shut", head=(277, 62), pick="a", anchor=(345, 150, 420, 205), patch=(386, 233, 26, 24)),
+    "gerwin_carve": dict(kind="open", head=(230, 110), pick="a", anchor=(318, 212, 392, 260), patch=(355, 277, 22, 15)),
+    "ermyn_bed": dict(kind="shut", head=(169, 120), pick="a", anchor=(262, 215, 345, 270), patch=(300, 294, 28, 21)),
 }
+TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
+
+
+def grey(im):
+    return cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
 
 
 def crop_of(name, pick, shape):
@@ -51,58 +70,232 @@ def crop_of(name, pick, shape):
     return min(max(x0 - 64, 0), w - 384), min(max(y0 - 64, 0), h - 384), 384
 
 
-def on_canvas(name, pick, S2, src):
-    """Đặt ảnh model vẽ (ô cắt quanh đầu) về đúng chỗ trên ảnh gốc đã phóng 2 lần, rồi dịch cho khớp vùng mắt-mũi."""
-    f = next((p for p in (src / f"{name}__{M[name]['kind']}_{pick}{e}" for e in (".png", ".jpg")) if p.exists()), None)
-    if f is None:
-        return None, None
-    x0, y0, c = crop_of(name, pick, S2.shape)
-    v = cv2.imread(str(f))
-    v = cv2.resize(v, (2 * c, 2 * c), interpolation=cv2.INTER_AREA if 2 * c < v.shape[0] else cv2.INTER_LANCZOS4)
-    V2 = S2.copy()
-    V2[2 * y0:2 * y0 + 2 * c, 2 * x0:2 * x0 + 2 * c] = v
-    ax0, ay0, ax1, ay1 = (2 * t for t in M[name]["anchor"])
-    r = 20
-    tpl = cv2.cvtColor(S2[ay0:ay1, ax0:ax1], cv2.COLOR_BGR2GRAY)
-    win = cv2.cvtColor(V2[ay0 - r:ay1 + r, ax0 - r:ax1 + r], cv2.COLOR_BGR2GRAY)
-    _, score, _, (mx, my) = cv2.minMaxLoc(cv2.matchTemplate(win, tpl, cv2.TM_CCOEFF_NORMED))
-    dx, dy = mx - r, my - r
-    V2 = cv2.warpAffine(V2, np.float32([[1, 0, -dx], [0, 1, -dy]]), (S2.shape[1], S2.shape[0]), borderMode=cv2.BORDER_REPLICATE)
-    return V2, (dx, dy, round(float(score), 3))
+def register(S2, path, crop, anchor, sharp=True):
+    """Đưa bản model vẽ về toạ độ bản gốc đã phóng 2 lần: thử nhiều độ phóng, lấy chỗ vùng mắt-mũi khớp nhất.
+    Trả về (ảnh cùng cỡ S2, (độ phóng của model so với bản gốc, điểm khớp 0..1))."""
+    x0, y0, c = crop
+    ax0, ay0, ax1, ay1 = (2 * t for t in anchor)
+    tpl = grey(S2[ay0:ay1, ax0:ax1])
+    v = cv2.imread(str(path))
+    best = (-1.0, 1.0, (0, 0))
+    for z in np.geomspace(0.6, 1.7, 43):
+        k = 2 * c / v.shape[0] / z
+        vz = cv2.resize(grey(v), None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+        if vz.shape[0] <= tpl.shape[0] or vz.shape[1] <= tpl.shape[1]:
+            continue
+        _, score, _, loc = cv2.minMaxLoc(cv2.matchTemplate(vz, tpl, cv2.TM_CCOEFF_NORMED))
+        if score > best[0]:
+            best = (score, z, loc)
+    score, z, (lx, ly) = best
+    k = 2 * c / v.shape[0] / z
+    big = up4(path) if sharp else v                                  # làm nét như bản gốc rồi mới thu về đúng cỡ
+    vz = cv2.resize(big, (round(v.shape[1] * k), round(v.shape[0] * k)), interpolation=cv2.INTER_AREA)
+    out = np.zeros_like(S2)
+    out[:] = np.median(vz.reshape(-1, 3), axis=0)
+    ox, oy = ax0 - lx, ay0 - ly
+    sx0, sy0 = max(-ox, 0), max(-oy, 0)
+    dx0, dy0 = max(ox, 0), max(oy, 0)
+    w, h = min(vz.shape[1] - sx0, S2.shape[1] - dx0), min(vz.shape[0] - sy0, S2.shape[0] - dy0)
+    out[dy0:dy0 + h, dx0:dx0 + w] = vz[sy0:sy0 + h, sx0:sx0 + w]
+    return out, (round(float(z), 2), round(float(score), 2))
 
 
-def ellipse(shape, cx, cy, rx, ry, feather=4.0):
-    m = np.zeros(shape[:2], np.float32)
-    cv2.ellipse(m, (int(2 * cx), int(2 * cy)), (int(2 * rx), int(2 * ry)), 0, 0, 360, 1.0, -1)
-    return cv2.GaussianBlur(m, (0, 0), feather)
+def oval(shape, cx, cy, rx, ry):
+    m = np.zeros(shape[:2], np.uint8)
+    cv2.ellipse(m, (int(round(cx)), int(round(cy))), (int(round(rx)), int(round(ry))), 0, 0, 360, 1, -1)
+    return m
 
 
-def graft(S, V, aS, name):
-    """Bản gốc S (BGR) + vùng miệng-cằm của bản model vẽ V -> ảnh BGRA trên cả khổ giấy."""
+def poly(shape, pts):
+    m = np.zeros(shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.int32(np.round(np.float32(pts) * 8))], 1, shift=3)
+    return m
+
+
+def skin_of(im, win, guess=None):
+    """Màu da trong vùng win: trung vị, lấy lại vài lần chỉ trên phần gần màu da."""
+    px = im[win > 0].astype(np.float32)
+    skin = np.median(px, axis=0) if guess is None else np.asarray(guess, np.float32)
+    for _ in range(2):
+        near = px[np.abs(px - skin).max(axis=1) < TOL * 1.3]
+        if len(near) > 50:
+            skin = np.median(near, axis=0)
+    return skin
+
+
+def inked(im, skin):
+    """Nét vẽ của cái miệng: mực, môi đỏ hơn da, răng trắng. Bóng xám trên da (dưới mũi, dưới môi) không tính."""
+    f = im.astype(np.float32)
+    lum = f @ np.float32([0.114, 0.587, 0.299])
+    kind = (lum < 120) | (f[..., 2] - f[..., 1] > skin[2] - skin[1] + 22) | (f.min(axis=2) > 232)
+    return (np.abs(f - skin).max(axis=2) > TOL) & kind
+
+
+def mouth(im, where, skin=None):
+    """Cái miệng trong elip where = (tâm x, tâm y, bán kính x, bán kính y): mảng nét lớn nhất nằm trọn trong elip, cùng
+    các mảng nằm trong hoặc ngay dưới nó (răng, nét môi dưới). Mảng chạm mép elip là đường viền mặt, cằm, mũi nên bỏ; mảng
+    nằm lệch hẳn sang bên hay ở phía trên (nét nhân trung) là nét khác của mặt. skin: màu da ước chừng (mặc định lấy trung vị trong elip).
+    Trả về (mặt nạ, màu da quanh đó)."""
+    cx, cy, rx, ry = where
+    win = oval(im.shape, cx, cy, rx, ry)
+    skin = skin_of(im, win, skin)
+    n, lab, st, cen = cv2.connectedComponentsWithStats((inked(im, skin) & (win > 0)).astype(np.uint8), connectivity=8)
+    rim = (win > 0) & (cv2.erode(win, np.ones((3, 3), np.uint8)) == 0)
+    cut = set(np.unique(lab[rim]).tolist())
+    ok = [i for i in range(1, n) if i not in cut and st[i, cv2.CC_STAT_AREA] >= 8]
+    if not ok:
+        return np.zeros(im.shape[:2], bool), skin
+    big = max(ok, key=lambda i: st[i, cv2.CC_STAT_AREA])
+    x0, w, top = st[big, cv2.CC_STAT_LEFT], st[big, cv2.CC_STAT_WIDTH], st[big, cv2.CC_STAT_TOP]
+    keep = [i for i in ok if x0 - 0.15 * w <= cen[i][0] <= x0 + 1.15 * w and cen[i][1] > top]
+    return np.isin(lab, keep), skin
+
+
+def sprite(im, mask, skin_from, skin_to, hang="mid"):
+    """Cắt cái miệng thành một miếng rời (BGR đã chỉnh về màu da của bản gốc, độ đậm 0..1), kèm một viền da mỏng.
+    Điểm neo: giữa mép trên của môi trên (hang="mid") hoặc góc trên-phải (hang="right")."""
+    ys, xs = np.where(mask)
+    x0, x1, y0, y1 = xs.min() - 6, xs.max() + 7, ys.min() - 6, ys.max() + 7
+    soft = cv2.GaussianBlur(cv2.dilate(mask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))).astype(np.float32), (0, 0), 1.0)
+    near = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8))[y0:y1, x0:x1, None] > 0
+    rgb = np.clip(im[y0:y1, x0:x1].astype(np.float32) + (skin_to - skin_from), 0, 255)
+    rgb = np.where(mask[y0:y1, x0:x1, None], rgb, np.minimum(rgb, np.float32(skin_to)))      # quanh nét: không sáng hơn da
+    rgb = np.where(near, rgb, np.float32(skin_to))                                           # xa nét: da phẳng
+    return rgb, soft[y0:y1, x0:x1], ((xs.max() if hang == "right" else (xs.min() + xs.max()) / 2) - x0, ys.min() - y0)
+
+
+def tint(spr, to):
+    """Đổi phần môi đỏ của miếng miệng sang màu to (BGR), giữ đậm nhạt; mực đen và răng trắng giữ nguyên."""
+    rgb, a, hook = spr
+    lum = rgb @ np.float32([0.114, 0.587, 0.299])
+    red = np.clip(((rgb[..., 2] - rgb[..., 1]) / np.maximum(rgb[..., 2], 30.0) - 0.3) / 0.15, 0, 1)
+    mid = np.median(lum[(red > 0.8) & (lum > 40)])
+    new = np.float32(to) * np.minimum(lum / mid, 1.15)[..., None]
+    return rgb * (1 - red[..., None]) + new * red[..., None], a, hook
+
+
+def scaled(spr, k):
+    rgb, a, (hx, hy) = spr
+    return (cv2.resize(rgb, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), (hx * k, hy * k))
+
+
+def wipe(im, mask, skin, grow=11, soft=1.5):
+    """Xoá cái miệng cũ: tô màu da lên nó."""
+    if grow:
+        mask = cv2.dilate(mask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (grow, grow)))
+    e = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), soft)[..., None]
+    return im.astype(np.float32) * (1 - e) + skin * e
+
+
+def place(face, spr, at, sx=1.0, sy=1.0):
+    """Đặt miếng miệng lên mặt, điểm neo của nó trùng at = (x, y); sx, sy: co giãn ngang, dọc quanh điểm neo."""
+    rgb, a, (ax, ay) = spr
+    w, h = max(int(round(rgb.shape[1] * sx)), 2), max(int(round(rgb.shape[0] * sy)), 2)
+    rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_AREA)
+    a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)[..., None]
+    x0, y0 = int(round(at[0] - ax * sx)), int(round(at[1] - ay * sy))
+    out = face.copy()
+    under = out[y0:y0 + h, x0:x0 + w]
+    lum = np.float32([0.114, 0.587, 0.299])
+    a = a * ~((under @ lum < 120) & (rgb @ lum > under @ lum))[..., None]      # không tô màu sáng đè lên nét mực của bản gốc
+    out[y0:y0 + h, x0:x0 + w] = under * (1 - a) + rgb * a
+    hit = np.zeros(face.shape[:2], bool)
+    hit[y0:y0 + h, x0:x0 + w] = a[..., 0] > 0.5
+    return out, hit
+
+
+def fit(face, spr, at, skin, sy=1.0):
+    """Đặt miệng sao cho không đè lên nét nào khác của mặt (cằm, viền má): thu nhỏ dần tới khi lọt."""
+    other = cv2.dilate((np.abs(face - skin).max(axis=2) > TOL).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    for s in (1.0, 0.92, 0.85, 0.78, 0.72, 0.66, 0.6):
+        out, hit = place(face, spr, at, s, s * sy)
+        if (hit & other).sum() < 12:
+            break
+    return out, s
+
+
+def build(name, cfg, S2, base, box, src):
+    """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
+    x0, y0, x1, y1 = box
+    alpha = np.zeros(S2.shape[:2], np.float32)
+    alpha[y0:y1, x0:x1] = base[..., 3] / 255.0
+    S = S2.copy()
+    S[y0:y1, x0:x1] = base[..., :3]                                  # màu lấy từ hình cắt đã xử lý, để ngoài miệng không đổi gì
+    drawn = {}
+    for p in "ab":
+        f = next((q for q in (src / f"{name}__{cfg['kind']}_{p}{e}" for e in (".png", ".jpg")) if q.exists()), None)
+        if f is not None:
+            drawn[p] = register(S2, f, crop_of(name, p, S2.shape), cfg["anchor"], sharp=p == cfg["pick"])
+    if cfg["pick"] not in drawn:
+        return None, "chưa có ảnh model vẽ", drawn
+    V, how = drawn[cfg["pick"]]
+    cx, cy, rx, ry = (2 * t for t in cfg["patch"])
+    if "take" in cfg:                                                # mặt nghiêng: vùng miệng khoanh tay
+        zone = poly(S.shape, cfg["wipe"])
+        skin = skin_of(S, zone)
+        clean = wipe(S, zone, skin, grow=0, soft=0.7)
+        zone = poly(S.shape, cfg["take"])
+        tone = skin_of(V, cv2.dilate(zone, np.ones((15, 15), np.uint8)), skin)
+        old, new, at = None, inked(V, tone) & (zone > 0), cfg["at"]
+    else:
+        kx, ky = cfg.get("reach", (1.5, 2.3) if cfg["kind"] == "open" else (1.3, 1.0))
+        mx, my = cfg.get("seek", (0.0, 0.0))
+        old, skin = mouth(S, (cx, cy, rx, ry))
+        new, tone = mouth(V, (cx + mx * rx, cy + my * ry + (ky - 1) * ry * (0.75 if cfg["kind"] == "open" else 0), rx * kx, ry * ky), skin)
+        if not old.any():
+            return None, "không tách được miệng của bản gốc", drawn
+        ys, xs = np.where(old)
+        at = ((xs.min() + xs.max()) / 2, ys.min() + cfg.get("drop", 0.0) * 2 * ry)
+        clean = wipe(S, old, skin)
+    if not new.any():
+        return None, "không tách được miệng của bản model vẽ", drawn
+    theirs = sprite(V, new, tone, skin, "right" if old is None else "mid")
+    if "tint" in cfg:
+        theirs = tint(theirs, cfg["tint"])
+    if cfg.get("size", 1.0) != 1.0:
+        theirs = scaled(theirs, cfg["size"])
+    if old is None:
+        s = 1.0
+        other, _ = place(clean, theirs, at)
+    else:
+        other, s = fit(clean, theirs, at, skin)
+    if cfg["kind"] == "open":
+        half, _ = place(clean, theirs, at, s, s * 0.5)
+    else:
+        half, _ = place(clean, sprite(S, old, skin, skin), at, 1.0, 0.5)
+    full = S.astype(np.float32)
+    shut, wide = (full, other) if cfg["kind"] == "open" else (other, full)
+    rgba = [np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in (shut, half, wide)]
+    return rgba, f"bản {cfg['pick']} phóng/khớp {how}, miệng thu {s}", drawn
+
+
+def grid(name, src, out, r=90, k=6):
+    """Vùng miệng phóng to kèm lưới toạ độ (theo hình đã phóng 2 lần): bản gốc | bản model vẽ đã so khớp."""
     cfg = M[name]
-    m = ellipse(S.shape, *cfg["patch"])
-    ring = (m > 0.05) & (m < 0.6)
-    V = np.clip(V.astype(np.float32) + (np.median(S[ring], axis=0) - np.median(V[ring], axis=0)), 0, 255)   # khớp màu da ở mép vùng ghép
-    aV = matte(V.astype(np.uint8)) if cfg.get("alpha") else aS
-    rgb = S * (1 - m[..., None]) + V * m[..., None]
-    return np.dstack([rgb, (aS * (1 - m) + aV * m) * 255.0])
-
-
-def squash(shut, wide, band, k=0.55):
-    """Khẩu hình hé: cái miệng đang mở (wide) ép dẹt lại theo chiều dọc, neo ở môi trên, đặt lên bản khép miệng (shut)."""
-    x0, y0, x1, y1 = (2 * t for t in band)
-    h2 = int(round((y1 - y0) * k))
-    strip = cv2.resize(wide[y0:y1, x0:x1], (x1 - x0, h2), interpolation=cv2.INTER_AREA)
-    m = np.zeros((h2, x1 - x0), np.float32)
-    cv2.ellipse(m, ((x1 - x0) // 2, h2 // 2), ((x1 - x0) // 2 - 5, h2 // 2 - 3), 0, 0, 360, 1.0, -1)
-    m = cv2.GaussianBlur(m, (0, 0), 2.5)[..., None]
-    out = shut.copy()
-    out[y0:y0 + h2, x0:x1] = out[y0:y0 + h2, x0:x1] * (1 - m) + strip * m
-    return out
+    S2 = load2x(SRC / CH[name][0])
+    f = next(q for q in (src / f"{name}__{cfg['kind']}_{cfg['pick']}{e}" for e in (".png", ".jpg")) if q.exists())
+    V, _ = register(S2, f, crop_of(name, cfg["pick"], S2.shape), cfg["anchor"])
+    cx, cy = 2 * cfg["patch"][0], 2 * cfg["patch"][1]
+    tiles = []
+    for im in (S2, V):
+        c = cv2.resize(im[cy - r:cy + r, cx - r:cx + r], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        for g in range((cx - r) // 20 * 20 + 20, cx + r, 20):
+            x = (g - cx + r) * k
+            cv2.line(c, (x, 0), (x, c.shape[0]), (255, 0, 255) if g % 100 == 0 else (255, 200, 255), 1)
+            cv2.putText(c, str(g), (x + 2, 12), 0, 0.4, (160, 0, 160), 1)
+        for g in range((cy - r) // 20 * 20 + 20, cy + r, 20):
+            y = (g - cy + r) * k
+            cv2.line(c, (0, y), (c.shape[1], y), (255, 0, 255) if g % 100 == 0 else (255, 200, 255), 1)
+            cv2.putText(c, str(g), (2, y - 2), 0, 0.4, (160, 0, 160), 1)
+        tiles.append(c)
+    cv2.imwrite(str(out), np.hstack(tiles))
 
 
 def main():
     src = Path(sys.argv[sys.argv.index("--src") + 1]) if "--src" in sys.argv else MOUTHS
+    if "--grid" in sys.argv:
+        i = sys.argv.index("--grid")
+        return grid(sys.argv[i + 1], src, sys.argv[i + 2])
     sheet = Path(sys.argv[sys.argv.index("--sheet") + 1]) if "--sheet" in sys.argv else None
     boxes = json.loads((OUT / "ch" / "boxes.json").read_text())
     rows = []
@@ -110,38 +303,28 @@ def main():
         S2 = load2x(SRC / CH[name][0])
         x0, y0, x1, y1 = boxes[name]
         base = cv2.imread(str(OUT / "ch" / f"{name}.png"), cv2.IMREAD_UNCHANGED)
-        aS = np.zeros(S2.shape[:2], np.float32)
-        aS[y0:y1, x0:x1] = base[..., 3] / 255.0
-        raw = S2                                                     # bản vẽ gốc: để so khớp vị trí ô model vẽ
-        S2 = S2.copy()
-        S2[y0:y1, x0:x1] = base[..., :3]                             # màu lấy từ hình cắt đã xử lý, để ngoài vùng miệng không đổi gì
-        cand = {p: on_canvas(name, p, raw, src) for p in "ab"}
-        V2, fit = cand[cfg["pick"]]
-        if V2 is None:
-            print(name, "chưa có ảnh model vẽ, bỏ qua")
+        rgba, note, drawn = build(name, cfg, S2, base, boxes[name], src)
+        print(name, note, {p: d[1] for p, d in drawn.items()})
+        if rgba is None:
             continue
-        full = np.dstack([S2.astype(np.float32), aS * 255.0])
-        other = graft(S2.astype(np.float32), V2, aS, name)
-        shut, wide = (full, other) if cfg["kind"] == "open" else (other, full)
-        half = squash(shut, wide, cfg["band"])
-        for key, im in ((cfg["kind"], other), ("half", half)):
-            cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), np.clip(im, 0, 255).astype(np.uint8)[y0:y1, x0:x1])
-        print(name, "ghép bản", cfg["pick"], "lệch/khớp", fit, {p: c[1] for p, c in cand.items() if p != cfg["pick"]})
-        if sheet:                                                    # bảng kiểm tra: gốc | bản a | bản b | khép | hé | mở, phóng to vùng miệng
+        shut, half, wide = rgba
+        for key, im in (("shut", shut), ("half", half), ("open", wide)):
+            if key != ("open" if cfg["kind"] == "shut" else "shut"):   # khẩu hình còn lại chính là bản gốc
+                cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), im[y0:y1, x0:x1])
+        if sheet:                                  # bảng kiểm tra: model vẽ a, b | khép, hé, mở (phóng to) | khép, hé, mở (cả đầu)
             cx, cy = 2 * cfg["patch"][0], 2 * cfg["patch"][1]
-            win = lambda im: cv2.resize(np.ascontiguousarray(im[cy - 110:cy + 110, cx - 110:cx + 110, :3]).astype(np.uint8), (330, 330),
-                                        interpolation=cv2.INTER_CUBIC)
-            tiles = [win(S2)] + [win(c[0]) if c[0] is not None else np.zeros((330, 330, 3), np.uint8) for c in cand.values()]
-            mark = win(S2).copy()
-            px, py, rx, ry = cfg["patch"]
-            cv2.ellipse(mark, (165, 165), (int(rx * 3), int(ry * 3)), 0, 0, 360, (0, 0, 255), 1)
-            bx0, by0, bx1, by1 = cfg["band"]
-            cv2.rectangle(mark, (int(165 + (bx0 - px) * 3), int(165 + (by0 - py) * 3)), (int(165 + (bx1 - px) * 3), int(165 + (by1 - py) * 3)), (255, 0, 0), 1)
-            for im in (shut, half, wide):                            # trên nền tím để thấy đường viền
-                a = im[..., 3:] / 255.0
-                tiles.append(win(im[..., :3] * a + np.array([200, 90, 160], np.float32) * (1 - a)))
+
+            def win(im, r, side):
+                im = np.ascontiguousarray(im[max(cy - r, 0):cy + r, max(cx - r, 0):cx + r])
+                if im.shape[2] == 4:
+                    a = im[..., 3:] / 255.0
+                    im = im[..., :3] * a + np.array([96, 158, 150], np.float32) * (1 - a)
+                return cv2.resize(im.astype(np.uint8), (side, side), interpolation=cv2.INTER_CUBIC)
+
+            tiles = [win(drawn[p][0], 110, 330) if p in drawn else np.zeros((330, 330, 3), np.uint8) for p in "ab"]
+            tiles += [win(im, 110, 330) for im in (shut, half, wide)] + [win(im, 230, 330) for im in (shut, half, wide)]
             cv2.putText(tiles[0], name, (4, 14), 0, 0.45, (0, 0, 200), 1)
-            rows.append(np.hstack(tiles[:1] + [mark] + tiles[1:]))
+            rows.append(np.hstack(tiles))
     if sheet and rows:
         cv2.imwrite(str(sheet), np.vstack(rows))
 

@@ -12,13 +12,15 @@ from mathutils import Quaternion, Vector
 from .toon import fcurves
 
 
-def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False):
+def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False, samples=6):
     """ortho: máy quay chiếu song song - hình cắt hiện đúng toạ độ trên tranh dù nằm ở lớp nào, và cận cảnh không bị phóng lệch
-    (nên dùng cho cảnh mới). Mặc định là máy phối cảnh như các cảnh cũ."""
+    (nên dùng cho cảnh mới). Mặc định là máy phối cảnh như các cảnh cũ.
+    samples: số tia mỗi điểm ảnh; tranh phẳng không có ánh sáng nên chỉ để khử răng cưa, thời gian render tỉ lệ với nó."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.cycles.samples, sc.cycles.use_denoising = 6, False
+    sc.cycles.samples, sc.cycles.use_denoising = samples, False
+    sc.render.use_persistent_data = True          # giữ tranh trong bộ nhớ giữa các khung, khỏi nạp lại
     sc.cycles.transparent_max_bounces = 12
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.fps = fps
