@@ -70,7 +70,8 @@ def voice(lang, ep, folder):
     for p in (p for p in heard if a0 <= p[:3] <= a1):
         start, caps = (0 if not pages else at), []
         for i, x in enumerate(heard[p]):
-            f = next(f for f in (f"{folder}/{lang}_{p}_{i:02}.ogg", f"{folder}/{lang}_{p}_{i:02}.wav") if os.path.exists(f)); a = sound(f)
+            both = [sound(f"{folder}/{lang}_{p}_{i:02}{'.' + w if '+' in x['who'] else ''}.ogg") for w in x["who"].split("+")]  # two who speak together are laid one over the other
+            a = sum(np.pad(b, (0, max(map(len, both)) - len(b))) for b in both) / len(both) ** .5
             last = i == len(heard[p]) - 1; turn = not last and heard[p][i + 1]["who"] != x["who"]
             z = np.zeros(int(PAUSE.get((p, i), 1.1 if last else .5 if turn else .36) * tempo * SR), "float32"); track += [a, z]
             cut = pieces(x[lang]); n = sum(map(len, cut)); t = at
@@ -101,7 +102,7 @@ def sheet(title):
 def words(who, text, lang):
     """The words of one caption on the lower half: where they sit (y0, y1), their ink (BGR) and its strength."""
     im = Image.new("L", (W, 640), 0); d = ImageDraw.Draw(im); y = 40
-    if who in NAME[lang]: d.text((W / 2, y), "  ".join(NAME[lang][who]), 255, ImageFont.truetype(BOLD, 30), anchor="mm"); y += 66
+    if who != "narrator": d.text((W / 2, y), "  ".join("  &  ".join(NAME[lang][w] for w in who.split("+"))), 255, ImageFont.truetype(BOLD, 30), anchor="mm"); y += 66
     size, gap = (54, 80) if len(text) < 70 else (48, 72) if len(text) < 110 else (44, 66)
     f = ImageFont.truetype(SERIF, size); lines = [""]
     for w in text.split():
@@ -109,7 +110,7 @@ def words(who, text, lang):
         if f.getlength(t) > 900 and lines[-1]: lines.append(w)
         else: lines[-1] = t
     for k, t in enumerate(lines): d.text((W / 2, y + gap * k), t, 255, f, anchor="ma")
-    return 1020, 1660, np.float32(INK[who][::-1]), np.asarray(im).astype("float32")[..., None] / 255
+    return 1020, 1660, np.float32(INK.get(who, INK["narrator"])[::-1]), np.asarray(im).astype("float32")[..., None] / 255
 
 
 def snow(seed):

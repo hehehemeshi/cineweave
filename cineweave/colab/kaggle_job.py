@@ -214,7 +214,8 @@ def lines(job):
     import glob, re
     book = HERE.parent / "runs/pipe-unpaid-loaf-2/book"; heard = json.loads((book / "heard.json").read_text("utf-8")); cast = json.loads((book / "voice/cast.json").read_text("utf-8"))["cast"]
     cli = drama(); lang = job["lang"]; only = job.get("only")
-    todo = [(p, n, x) for p in job["pages"] for n, x in enumerate(heard[p]) if not only or [p, n] in only]
+    # a line two say together ("corin+sunnifa") is read by each of them, to be laid one over the other: its files end in .<who>
+    todo = [(p, n, {**x, "who": w, "end": "." + w if "+" in x["who"] else ""}) for p in job["pages"] for n, x in enumerate(heard[p]) if not only or [p, n] in only for w in x["who"].split("+")]
     seeds = job.get("seeds") or [job.get("seed", 7)]; plain = job.get("nocue") or []
     for who, seed in [(w, s) for w in dict.fromkeys(x["who"] for *_, x in todo) for s in seeds]:
         mine = [(p, n, x) for p, n, x in todo if x["who"] == who]; t = time.time()
@@ -237,7 +238,7 @@ def lines(job):
                 say(who, k, r.returncode, round(time.time() - t), "s", "" if r.returncode == 0 else (r.stdout + r.stderr)[-300:]); wavs.append(f if r.returncode == 0 else None)
         for (p, n, x), w in zip(mine, wavs):
             if w:
-                o = OUT / (f"{lang}_{p}_{n:02d}" + (f"_s{seed}" if len(seeds) > 1 else "") + ".ogg"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(o)]); hand_over(o)
+                o = OUT / (f"{lang}_{p}_{n:02d}" + (f"_s{seed}" if len(seeds) > 1 else "") + x["end"] + ".ogg"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(o)]); hand_over(o)
     got = len(list(OUT.glob("*.ogg"))); say("DONE", got, "of", len(todo) * len(seeds), "lines"); assert got == len(todo) * len(seeds)
 
 
