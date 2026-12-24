@@ -1,5 +1,5 @@
 """Runs a job on Kaggle's free GPU T4 x2 and brings the result back. Needs `pip install kagglesdk` and a Kaggle token, which the caller's environment supplies.
-  python colab/kaggle.py push <name> <commit> voice | draw '<json>' | both '<json>'   start (a private notebook)
+  python colab/kaggle.py push <name> <commit> voice | draw '<json>' | both '<json>' | own '<json>'   start (a private notebook)
   python colab/kaggle.py state <name>
   python colab/kaggle.py log <name>
   python colab/kaggle.py pull <name> <folder>
@@ -36,6 +36,7 @@ subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', {RE
 subprocess.run(['git', '-C', '/tmp/cw', 'checkout', '-q', {commit!r}], check=True)
 sys.exit(subprocess.run([sys.executable, '-u', '/tmp/cw/cineweave/colab/kaggle_job.py', *{job!r}]).returncode)
 """
+            if job[0] == "own": r.dataset_data_sources = [f"{user}/cineweave-drama-cli"]  # the reading program, built once
             a = api.save_kernel(r); print(a.url, "version", a.version_number, a.error or "")
         elif what == "state":
             a = api.get_kernel_session_status(ask(K.ApiGetKernelSessionStatusRequest)); print(a.status, a.failure_message or "")

@@ -177,6 +177,32 @@ def voice():
     assert list(OUT.glob("*.ogg")), "no voice came out"
 
 
+OWN = {"corin": "Thưa cô, tôi là một chàng trai từ bên kia bức tường sang. Thứ bụi trắng cô đeo trên hai cánh tay ấy, nó đáng giá bao nhiêu? [pause] Cô lấy đôi ủng của tôi vậy. [anxious] Cô lấy cái áo này, áo tốt đấy."}
+
+
+def own(jobs):
+    """voices the model finds for itself, no sample: [{"who", "seed"}]. The program comes built, as a Kaggle dataset, since building it here was stopped four times."""
+    import glob, shutil
+    OUT.mkdir(parents=True, exist_ok=True); os.makedirs("/tmp/drama", exist_ok=True); os.chdir("/tmp/drama")
+    def sh(c): r = subprocess.run(c, shell=True, executable="/bin/bash", capture_output=True, text=True); say(c[:90], "->", r.returncode, (r.stdout + r.stderr)[-500:]); return r
+    sh("find /kaggle/input -maxdepth 4 | head -20")
+    got = glob.glob("/kaggle/input/**/audiocpp_cli", recursive=True) or glob.glob("/kaggle/input/**/cli.tgz", recursive=True)
+    if got[0].endswith(".tgz"): sh(f"tar xzf {got[0]} -C /tmp/drama")
+    else: shutil.copy(got[0], "/tmp/drama/audiocpp_cli")
+    sh("chmod +x audiocpp_cli; L=$( (ldconfig -p | grep -o '/[^ ]*libcuda[.]so.*'; find /usr/lib64-nvidia /usr/local/nvidia -name 'libcuda.so*') 2>/dev/null | head -1); test -e /usr/lib/x86_64-linux-gnu/libcuda.so || ln -s $L /usr/lib/x86_64-linux-gnu/libcuda.so; ldd audiocpp_cli | grep -i 'not found'")
+    sh("pip install -q huggingface_hub; HF_HUB_DISABLE_PROGRESS_BARS=1 hf download Jmica/Drama-3-GGUF drama-3-backbone-8bit-experts-Q3_K_S.gguf --revision 060acc8e5d9e5d16baf647c775dfe1a1438f5f35 --local-dir model 2>&1 | tail -2")
+    model = glob.glob("model/*.gguf")[0]
+    for j in jobs:
+        t = time.time(); n = f"{j['who']}_{j['seed']}"
+        r = subprocess.run(["./audiocpp_cli", "--task", "tts", "--family", "fish_drama3", "--backend", "cuda", "--model", model, "--text", OWN[j["who"]], "--max-tokens", "700", "--seed", str(j["seed"]),
+                            "--threads", str(os.cpu_count()), "--out", n + ".wav", "--session-option", "moe_cpu_expert_layers=24", "--session-option", "fish_drama3.context_length=4096",
+                            "--session-option", "fish_drama3.codec_window_frames=64", "--request-option", "text_chunk_size=2000", "--request-option", "postprocess_output=true"], capture_output=True, text=True)
+        say(n, r.returncode, round(time.time() - t), "s", "" if r.returncode == 0 else (r.stdout + r.stderr)[-400:])
+        if r.returncode == 0:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", n + ".wav", "-ac", "1", "-c:a", "libopus", "-b:a", "64k", str(OUT / (n + ".ogg"))]); hand_over(OUT / (n + ".ogg"))
+    say("DONE", [f.name for f in OUT.glob("*.ogg")])
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "voice":
@@ -185,4 +211,4 @@ if __name__ == "__main__":
         codes = [subprocess.run([sys.executable, "-u", __file__, *a]).returncode for a in (["voice"], ["draw", sys.argv[2]])]
         say("BOTH DONE, voice and pictures:", codes)
     else:
-        {"draw": draw, "read": read, "paint": paint, "klein": klein, "klein-read": lambda j: klein(j, "read"), "klein-paint": lambda j: klein(j, "paint")}[what](json.loads(sys.argv[2]))
+        {"own": own, "draw": draw, "read": read, "paint": paint, "klein": klein, "klein-read": lambda j: klein(j, "read"), "klein-paint": lambda j: klein(j, "paint")}[what](json.loads(sys.argv[2]))
