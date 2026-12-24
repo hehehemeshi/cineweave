@@ -74,7 +74,7 @@ if OK and CLI:
             if bad > 1: break
             f = f'{kind}_{h}.wav'; t = time.time()
             c = [CLI, '--task', 'tts', '--family', 'fish_drama3', '--backend', 'cuda', '--model', 'model/' + JOB['file'], '--text', text, '--max-tokens', '1500', '--seed', '7', '--threads', str(os.cpu_count()), '--out', f,
-                 '--session-option', f'moe_cpu_expert_layers={CPU_LAYERS}', '--session-option', 'fish_drama3.context_length=4096', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
+                 '--session-option', f'moe_cpu_expert_layers={CPU_LAYERS}', '--session-option', 'fish_drama3.context_length=4096', '--session-option', 'fish_drama3.codec_window_frames=256', '--request-option', 'text_chunk_size=2000', '--request-option', 'postprocess_output=true']
             if refs: c += ['--request-option', 'multi_reference_cond=' + json.dumps(refs, ensure_ascii=False)]
             good = watch({f'{kind}_{h}': c}, 1500); print(kind, h, 'xong' if good else 'LOI', round(time.time() - t), 's')
             if good and os.path.exists(f): fs.append(f)
