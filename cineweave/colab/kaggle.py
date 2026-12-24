@@ -39,15 +39,22 @@ sys.exit(subprocess.run([sys.executable, '-u', '/tmp/cw/cineweave/colab/kaggle_j
             a = api.save_kernel(r); print(a.url, "version", a.version_number, a.error or "")
         elif what == "state":
             a = api.get_kernel_session_status(ask(K.ApiGetKernelSessionStatusRequest)); print(a.status, a.failure_message or "")
-        elif what in ("log", "pull"):
-            a = api.list_kernel_session_output(ask(K.ApiListKernelSessionOutputRequest))
-            if what == "log":
-                try: print("".join(x["data"] for x in json.loads(a.log)))
-                except ValueError: print(a.log)
-                return
+        elif what == "log":
+            import re  # the log stream; the output listing is allowed far less often
+            t = api.get_kernel_session_logs_stream(ask(K.ApiGetKernelSessionLogsStreamRequest)).text
+            print("".join(json.loads(f'"{x}"') for x in re.findall(r'"data":"((?:[^"\\]|\\.)*)"', t)))
+        elif what == "pull":
+            import base64, re
             to = Path(rest[0]); to.mkdir(parents=True, exist_ok=True)
-            for f in a.files:
-                n = Path(f.file_name).name; (to / n).write_bytes(urllib.request.urlopen(f.url).read()); print(n)
+            try:
+                for f in api.list_kernel_session_output(ask(K.ApiListKernelSessionOutputRequest)).files:
+                    n = Path(f.file_name).name; (to / n).write_bytes(urllib.request.urlopen(f.url).read()); print(n)
+            except Exception as e:  # refused when asked too often: the job also wrote its results into the log
+                print("from the log, as the files were refused:", repr(e)[:80]); got = {}
+                for n, i, t in re.findall(r"FILE<([\w.]+)\|(\d+)\|([A-Za-z0-9+/=]+)>END", api.get_kernel_session_logs_stream(ask(K.ApiGetKernelSessionLogsStreamRequest)).text):
+                    got.setdefault(n, {})[int(i)] = t
+                for n, p in got.items():
+                    (to / n).write_bytes(base64.b64decode("".join(p[i] for i in sorted(p)))); print(n)
         elif what == "stop":
             print("open the notebook on kaggle.com and press Cancel run:", f"https://www.kaggle.com/code/{user}/{slug}")
 

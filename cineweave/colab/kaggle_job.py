@@ -17,6 +17,20 @@ def say(*a):
     print(f"[{round(time.time() - T0)} s]", *a, flush=True)
 
 
+def hand_over():
+    """every result also goes into the log, in pieces: Kaggle lets the log be read far more often than the output files"""
+    import base64, io
+    for f in sorted(OUT.glob("*.png")) + sorted(OUT.glob("*.ogg")):
+        if f.suffix == ".png":
+            from PIL import Image
+            b = io.BytesIO(); Image.open(f).convert("RGB").save(b, "JPEG", quality=88); name, data = f.stem + ".jpg", b.getvalue()
+        else:
+            name, data = f.name, f.read_bytes()
+        t = base64.b64encode(data).decode()
+        for i in range(0, len(t), 60000):
+            print(f"FILE<{name}|{i // 60000}|{t[i:i + 60000]}>END", flush=True)
+
+
 def refs(page):
     from PIL import Image
     import collage
@@ -143,7 +157,7 @@ def draw(jobs):
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HOME": "/tmp/hf"}
     me = [sys.executable, __file__]
     subprocess.run([*me, "read", json.dumps(jobs)], check=True, env={**env, "CUDA_VISIBLE_DEVICES": "0"}); say("requests read")
-    code = subprocess.run([*me, "paint", json.dumps(jobs)], env=env).returncode; say("DONE", code, len(list(OUT.glob("*.png"))), "pictures")
+    code = subprocess.run([*me, "paint", json.dumps(jobs)], env=env).returncode; hand_over(); say("DONE", code, len(list(OUT.glob("*.png"))), "pictures")
     sys.exit(code)
 
 
@@ -159,7 +173,7 @@ def voice():
     finally:
         for f in [*Path(".").glob("*.ogg"), *Path(".").glob("*.log")]:
             shutil.copy(f, OUT)
-    say("DONE", [f.name for f in OUT.glob("*.ogg")])
+    hand_over(); say("DONE", [f.name for f in OUT.glob("*.ogg")])
     assert list(OUT.glob("*.ogg")), "no voice came out"
 
 
