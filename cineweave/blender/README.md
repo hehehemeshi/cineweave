@@ -53,3 +53,12 @@ python render_flat.py s1_1_flat                           # ghép và render -> 
 - `scenes/s1_1.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
 - `layout/s1-1/<shot>/`: `bg_line` (nét), `bg_depth` (độ sâu), `blockout` (tham khảo), `figures.json` (khung bao nhân vật).
 - `ART.md`: quy cách tranh và prompt cho bước 4.
+
+## Nghiên cứu hình: thiết kế phẳng vẽ bằng mã (`design/`)
+
+Thử một hướng khác cho phần hình, chưa nối vào dựng phim: nhân vật và phông vẽ bằng SVG, không dùng model ảnh.
+Mỗi nhân vật là một hàm trong `design/draw.py`; mọi dáng là cùng các bộ phận đó với góc khớp khác nhau, nên không lệch giữa các shot.
+
+```bash
+python design/draw.py && node design/shot.js     # -> design/out/*.svg, *.png (bản xem: samples/thiet-ke/)
+```
