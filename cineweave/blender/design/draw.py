@@ -325,6 +325,8 @@ def guides():
     )
     for n, body in G.items():
         svg("guide_" + n, bg + body, 768, 1152)
+    svg("guide_child_stand", bg + f'<g transform="translate(384 1000)">{child(15, d=1, la=(-10, -5), ra=(10, 5))}</g>', 768, 1152)
+    svg("guide_bg_yard", yard("day") + FINISH)
 
 
 def cast_shot5(k):
