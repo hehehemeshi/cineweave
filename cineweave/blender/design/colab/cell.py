@@ -1,9 +1,14 @@
 # CineWeave: ve nhan vat net truyen tranh tren GPU cua Colab, luu ket qua ve Google Drive.
 # Runtime > Change runtime type > T4 GPU, roi Runtime > Run all. Khi duoc hoi, cho phep truy cap Drive.
 import subprocess, sys, os, io, json, base64, time, traceback, gc, math
-from google.colab import drive
-drive.mount("/content/drive")
-OUT = "/content/drive/MyDrive/cineweave-art/out"
+if not os.path.isdir("/content/drive/MyDrive"):
+    try:                                   # trong notebook: gan Drive; qua SSH thi buoc nay khong lam duoc, bo qua
+        from google.colab import drive
+        drive.mount("/content/drive")
+    except Exception as e:
+        print("khong gan duoc Drive:", e)
+OUT = "/content/drive/MyDrive/cineweave-art/out" if os.path.isdir("/content/drive/MyDrive") else "/content/cineweave-out"
+print("ket qua luu vao", OUT)
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 
