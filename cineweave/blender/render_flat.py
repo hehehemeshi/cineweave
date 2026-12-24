@@ -67,7 +67,7 @@ def main():
     audio = ["-i", str(wav)] if wav.exists() else []
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
                     "-vf", f"subtitles={srt}:force_style='FontName=serif,FontSize=13,Outline=1,MarginV=14'",
-                    "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
+                    "-r", "24", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(getattr(mod, "CRF", 20)), *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
                     "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
 
 

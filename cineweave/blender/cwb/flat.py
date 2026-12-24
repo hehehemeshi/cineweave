@@ -91,6 +91,7 @@ class Cutout:
         self.depth = -0.004 * Cutout._n
         self.ob, _ = _plane(name, png_path, height * img.size[0] / img.size[1], height, origin_bottom=True)
         self.ob.location.y = self.depth
+        self.mat, self.variants = self.ob.data.materials[0], {}
         self.show(1, False)
 
     def at(self, f, u, v, scale=1.0, tilt=0.0, flip=False, lift=0.0, squash=1.0):
@@ -115,6 +116,93 @@ class Cutout:
                 before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
                 if before:
                     fc.keyframe_points.insert(f - 1, max(before, key=lambda k: k.co[0]).co[1])
+        return self
+
+    def variant(self, key, png_path):
+        """Thêm một bản vẽ khác của cùng hình (miệng mở, mắt nhắm...), cùng kích thước ảnh. Đổi cả màu lẫn đường viền."""
+        nt = self.mat.node_tree
+        dye = getattr(self, "_tint", None)
+        col = dye.inputs[0] if dye else next(n for n in nt.nodes if n.type == "EMISSION").inputs["Color"]
+        alp = next(n for n in nt.nodes if n.type == "MIX_SHADER").inputs[0]
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image, tex.extension = bpy.data.images.load(str(png_path)), "CLIP"
+        val = nt.nodes.new("ShaderNodeValue")
+        val.outputs[0].default_value = 0
+        for sock, out in ((col, "Color"), (alp, "Alpha")):
+            mix = nt.nodes.new("ShaderNodeMixRGB")
+            prev = sock.links[0].from_socket
+            nt.links.new(val.outputs[0], mix.inputs["Fac"])
+            nt.links.new(prev, mix.inputs[1])
+            nt.links.new(tex.outputs[out], mix.inputs[2])
+            nt.links.new(mix.outputs[0], sock)
+        self.variants[key] = val
+        val.outputs[0].keyframe_insert("default_value", frame=1)
+        return self
+
+    def face(self, f, key=None):
+        """Ở khung f đổi sang biến thể key (None = bản gốc). Đổi tức thì, không chuyển mờ."""
+        for k, val in self.variants.items():
+            val.outputs[0].default_value = 1.0 if k == key else 0.0
+            val.outputs[0].keyframe_insert("default_value", frame=f)
+        for fc in fcurves(self.mat.node_tree):
+            for kpnt in fc.keyframe_points:
+                kpnt.interpolation = "CONSTANT"
+        return self
+
+    def talk(self, f0, f1, key="open", beat=(2, 2, 3, 2, 4, 2)):
+        """Miệng mở-khép theo nhịp trong lúc nói câu thoại."""
+        f, i, on = f0, 0, True
+        while f < f1:
+            self.face(f, key if on else None)
+            f += beat[i % len(beat)]
+            i, on = i + 1, not on
+        return self.face(f1, None)
+
+    def lipsync(self, voice, line, f0=None, f1=None, half=0.10, full=0.34, mouths=None, flap=False):
+        """Miệng theo độ to của giọng. voice: nội dung audio/<cảnh>.json; line: câu thoại trong đó.
+
+        mouths = (khép, hé, mở): tên biến thể của từng khẩu hình, None = bản vẽ gốc. Mặc định bản gốc là miệng khép;
+        với bản vẽ gốc đang mở miệng thì dùng ("shut", "half", None).
+        flap: chia khẩu hình theo từng âm tiết (đỉnh âm lượng thì mở, giữa các tiếng thì hé, quãng nghỉ thì khép), tính
+        theo mức to của chính câu đó; không flap thì theo ngưỡng cố định half/full.
+        Chỉ đặt khoá trong [f0, f1] (mặc định cả câu), để hai hình của cùng nhân vật chia nhau một câu."""
+        shut, mid, wide = mouths or getattr(self, "mouths", (None, "half", "open"))
+        have = lambda k: k is None or k in self.variants
+        fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
+        a, b = int(line["start"] * fps) + 1, int(line["end"] * fps) + 2
+        cut = lambda f: env[int((f - 1) / fps * hz):max(int(f / fps * hz), int((f - 1) / fps * hz) + 1)] or [0]
+        if flap:
+            x = [sum(cut(f)) / len(cut(f)) for f in range(a, b)]
+            ref = sorted(x)[int(len(x) * 0.9)] or 1.0
+            n = [t / ref for t in x]
+            peak = lambda i: n[i] >= (n[i - 1] if i else 0) and n[i] >= (n[i + 1] if i + 1 < len(n) else 0)
+            st = [0 if t < 0.22 else 2 if t >= 0.62 or (t >= 0.36 and peak(i)) else 1 for i, t in enumerate(n)]
+            i = 0
+            while i < len(st):                                        # không giữ một khẩu hình quá 4 khung liền
+                j = i
+                while j < len(st) and st[j] == st[i]:
+                    j += 1
+                if st[i] and j - i > 4:
+                    k = (min if st[i] == 2 else max)(range(i + 1, j - 1), key=lambda q: n[q])
+                    st[k] = 3 - st[i]
+                    j = k + 1
+                i = j
+            st.append(0)
+        else:
+            st = [0 if f == b else 2 if max(cut(f)) > full else 1 if max(cut(f)) > half else 0 for f in range(a, b + 1)]
+        last = "?"
+        for f in range(max(a, f0 or a), min(b, f1 or b) + 1):
+            key = (shut, mid, wide)[st[f - a]]
+            if not have(key):
+                key = wide if st[f - a] and have(wide) else shut
+            if key != last:
+                self.face(f, key)
+                last = key
+        return self.face(min(b, f1 or b) + 1, shut)
+
+    def blink(self, *frames, key="blink", hold=2):
+        for f in frames:
+            self.face(f, key).face(f + hold, None)
         return self
 
     def walk(self, f0, f1, a, b, scale=(1.0, 1.0), step=4, bob=0.004, rock=1.6, flip=False, stride=0.0, swing=0.0):
@@ -247,60 +335,6 @@ class Puppet(Cutout):
     def rest(self, f, *names):
         return self.pose(f, **{n: 0 for n in (names or self.axis)})
 
-    def variant(self, key, png_path):
-        nt = self.mat.node_tree
-        base = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
-        em = next(n for n in nt.nodes if n.type == "EMISSION")
-        tex = nt.nodes.new("ShaderNodeTexImage")
-        tex.image, tex.extension = bpy.data.images.load(str(png_path)), "CLIP"
-        val, mix = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeMixRGB")
-        val.outputs[0].default_value = 0
-        prev = em.inputs["Color"].links[0].from_socket
-        nt.links.new(val.outputs[0], mix.inputs["Fac"])
-        nt.links.new(prev, mix.inputs[1])
-        nt.links.new(tex.outputs["Color"], mix.inputs[2])
-        nt.links.new(mix.outputs[0], em.inputs["Color"])
-        self.variants[key] = val
-        val.outputs[0].keyframe_insert("default_value", frame=1)
-        return self
-
-    def face(self, f, key=None):
-        """Ở khung f đổi sang biến thể key (None = bản gốc). Đổi tức thì, không chuyển mờ."""
-        for k, val in self.variants.items():
-            val.outputs[0].default_value = 1.0 if k == key else 0.0
-            val.outputs[0].keyframe_insert("default_value", frame=f)
-        for fc in fcurves(self.mat.node_tree):
-            for kpnt in fc.keyframe_points:
-                kpnt.interpolation = "CONSTANT"
-        return self
-
-    def talk(self, f0, f1, key="open", beat=(2, 2, 3, 2, 4, 2)):
-        """Miệng mở-khép theo nhịp trong lúc nói câu thoại."""
-        f, i, on = f0, 0, True
-        while f < f1:
-            self.face(f, key if on else None)
-            f += beat[i % len(beat)]
-            i, on = i + 1, not on
-        return self.face(f1, None)
-
-    def lipsync(self, voice, line, f0=None, f1=None, half=0.10, full=0.34):
-        """Miệng theo độ to của giọng. voice: nội dung audio/<cảnh>.json; line: câu thoại trong đó.
-
-        Chỉ đặt khoá trong [f0, f1] (mặc định cả câu), để hai hình của cùng nhân vật chia nhau một câu."""
-        fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
-        a, b = int(line["start"] * fps) + 1, int(line["end"] * fps) + 2
-        last = "?"
-        for f in range(max(a, f0 or a), min(b, f1 or b) + 1):
-            i0, i1 = int((f - 1) / fps * hz), max(int(f / fps * hz), int((f - 1) / fps * hz) + 1)
-            v = max(env[i0:i1] or [0]) if f < b else 0
-            key = "open" if v > full else "half" if v > half else None
-            if key not in self.variants:
-                key = "open" if key and "open" in self.variants else None
-            if key != last:
-                self.face(f, key)
-                last = key
-        return self.face(min(b, f1 or b) + 1, None)
-
     def nod(self, voice, line, amount=4.0, bone="head"):
         """Đầu gật nhẹ theo nhịp giọng nói (cho hình không có biến thể miệng)."""
         fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
@@ -312,23 +346,17 @@ class Puppet(Cutout):
             self.pose(f, **{bone: amount * (v * 2.2 - 0.45)})
         return self.pose(b + 3, **{bone: 0})
 
-    def blink(self, *frames, key="blink", hold=2):
-        for f in frames:
-            self.face(f, key).face(f + hold, None)
-        return self
-
 
 def tint(cutout, rgb):
     """Nhân màu một hình cắt (ánh hoàng hôn, ánh lửa) mà không đụng tới tranh nền."""
-    ob = getattr(cutout, "mesh", None) or cutout.ob
-    nt = ob.data.materials[0].node_tree
-    tex = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+    nt = cutout.mat.node_tree
     em = next(n for n in nt.nodes if n.type == "EMISSION")
     mul = nt.nodes.new("ShaderNodeVectorMath")
     mul.operation = "MULTIPLY"
     mul.inputs[1].default_value = rgb
-    nt.links.new(tex.outputs["Color"], mul.inputs[0])
+    nt.links.new(em.inputs["Color"].links[0].from_socket, mul.inputs[0])
     nt.links.new(mul.outputs[0], em.inputs["Color"])
+    cutout._tint = mul
     return cutout
 
 

@@ -48,6 +48,13 @@ try:
     def free():
         gc.collect(); torch.cuda.empty_cache()
 
+    def prep(j):
+        """crop = [x0, y0, canh]: chi dua cho model mot vung cua anh dau vao (vi du cai dau), phong len bang kich thuoc anh ra."""
+        if "crop" in j and not j.get("_cut") and j["images"][0] in IN:
+            x0, y0, c = j["crop"]
+            IN[j["out"] + "__in"] = IN[j["images"][0]].crop((x0, y0, x0 + c, y0 + c)).resize((j["w"], j["h"]), Image.LANCZOS)
+            j["images"], j["_cut"] = [j["out"] + "__in"], True
+
     def encode(jobs):
         """Ma hoa loi nhac (kem anh) bang bo ma hoa 4-bit, roi giai phong no truoc khi nap model ve."""
         log("nap bo ma hoa van ban")
@@ -55,6 +62,7 @@ try:
                                                               quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16))
         pipe = QwenImageEditPlusPipeline.from_pretrained(BASE, text_encoder=te, transformer=None, vae=None, torch_dtype=torch.bfloat16)
         for j in jobs:
+            prep(j)
             if any(n not in made and n not in IN for n in j["images"]):
                 log("  bo qua", j["out"], "(thieu anh dau vao)"); continue
             cond = []

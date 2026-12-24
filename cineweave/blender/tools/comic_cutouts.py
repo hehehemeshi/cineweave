@@ -2,6 +2,7 @@
 
 python tools/comic_cutouts.py
 """
+import json
 from pathlib import Path
 
 import cv2
@@ -29,9 +30,8 @@ CH = {
 BG = {"yard": "comic-v4/bg_yard.png", "yard_dusk": "comic-v5/bg_yard_dusk.jpg", "room": "comic-v4/bg_room.png", "door": "comic-v6/bg_door.png"}
 
 
-def cutout(src, erase):
-    im = cv2.imread(str(src))
-    im = cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+def matte(im, erase=()):
+    """Độ trong suốt (0..1) của một bản vẽ đã phóng 2 lần: nền giấy kem nối với mép ảnh thì trong suốt."""
     h, w = im.shape[:2]
     paper = np.median(np.concatenate([im[:8].reshape(-1, 3), im[-8:].reshape(-1, 3), im[:, :8].reshape(-1, 3)]), axis=0)
     dist = np.abs(im.astype(np.float32) - paper).max(axis=2)
@@ -47,17 +47,31 @@ def cutout(src, erase):
     alpha = np.clip((alpha - 0.35) / 0.4, 0, 1)
     n, lab, st, _ = cv2.connectedComponentsWithStats((alpha > 0.5).astype(np.uint8))
     keep = np.isin(lab, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 0.0004 * h * w])   # bỏ các đốm lẻ
-    alpha = alpha * cv2.dilate(keep.astype(np.uint8), np.ones((5, 5), np.uint8))
+    return alpha * cv2.dilate(keep.astype(np.uint8), np.ones((5, 5), np.uint8))
+
+
+def load2x(src):
+    return cv2.resize(cv2.imread(str(src)), None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+
+
+def cutout(src, erase):
+    """Trả về (hình cắt BGRA, khung cắt [x0, y0, x1, y1] trong ảnh đã phóng 2 lần)."""
+    im = load2x(src)
+    h, w = im.shape[:2]
+    alpha = matte(im, erase)
     ys, xs = np.where(alpha > 0.5)
     x0, x1, y0, y1 = max(xs.min() - 6, 0), min(xs.max() + 6, w), max(ys.min() - 6, 0), min(ys.max() + 2, h)
-    return np.dstack([im, (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1]
+    return np.dstack([im, (alpha * 255).astype(np.uint8)])[y0:y1, x0:x1], [int(x0), int(y0), int(x1), int(y1)]
 
 
 def main():
     (OUT / "ch").mkdir(parents=True, exist_ok=True)
     (OUT / "bg").mkdir(parents=True, exist_ok=True)
+    boxes = {}
     for name, (src, erase) in CH.items():
-        cv2.imwrite(str(OUT / "ch" / f"{name}.png"), cutout(SRC / src, erase))
+        im, boxes[name] = cutout(SRC / src, erase)
+        cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
+    (OUT / "ch" / "boxes.json").write_text(json.dumps(boxes, indent=0))     # tools/comic_mouths.py cần khung cắt để ghép miệng
     for name, src in BG.items():
         im = cv2.imread(str(SRC / src))
         big = cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
