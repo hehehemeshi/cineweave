@@ -305,9 +305,26 @@ def room():
     return o
 
 
-def svg(name, body):
+def svg(name, body, w=W, h=H):
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", name + ".svg"), "w").write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>')
+
+
+def guides():
+    """Hình dẫn cho model ảnh: mỗi nhân vật một tấm 768x1152 trên nền giấy (dáng và màu lấy từ đây, nét do model vẽ)."""
+    bg = f'<rect width="768" height="1152" fill="{P["paper"]}"/>'
+    k = 9.0
+    G = dict(
+        ermyn_stand=ermyn(384, 1060, k, d=1),
+        ermyn_sit_cup=f'<path d="M150 760L520 760L540 800L130 800Z" fill="#aaa69a"/><rect x="160" y="800" width="60" height="250" fill="#8d897e"/><rect x="450" y="800" width="60" height="250" fill="#8d897e"/>'
+                      + ermyn(330, 1060, k, d=1, pose="sit", la=(-8, 20), ra=(55, 105), cup=True, tilt=-4),
+        gerwin_stand=gerwin(384, 1090, k * 0.92, d=1),
+        gerwin_carve=gerwin(330, 1090, k * 0.92, d=1, la=(-6, -3), ra=(115, 150), knife=True, tilt=-8),
+        wife_stand=wife(384, 1060, k, d=1, baby=False, la=(-8, -4), ra=(8, 4)),
+        fell_sit=fell(330, 900, 10.5, d=1),
+    )
+    for n, body in G.items():
+        svg("guide_" + n, bg + body, 768, 1152)
 
 
 def cast_shot5(k):
@@ -355,6 +372,7 @@ def main():
     P, FACE = dict(SIL), False
     svg("05_bong-cat-giay", yard("sil") + cast_shot5(k) + DARK)
     P, FACE = dict(COL), True
+    guides()
 
 
 main()
