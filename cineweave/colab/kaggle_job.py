@@ -37,7 +37,7 @@ def refs(page):
     import make_book_notebook as book
     look = lambda n: Image.open(next(book.LOOK.glob(n + ".*")))
     cuts = {p.stem[2:]: Image.open(p).convert("RGBA") for p in book.LOOK.glob("P_*.*")}
-    *_, w, h, _, steps = {**book.PAGES, **book.TRIAL, **book.NEW}[page]
+    *_, w, h, _, steps = {**book.PAGES, **book.TRIAL, **book.NEW, **book.EDIT}[page]
     assert len(steps) == 1, "only pages painted once"
     ims = []
     for n in steps[0][0]:
