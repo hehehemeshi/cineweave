@@ -17,7 +17,7 @@ NAME = "s1-1"
 OUT = "s1-1-comic"
 FPS = 12
 RES = (1080, 1920)
-CRF = 24
+CRF = 27
 NEARW = 0.18                                                             # khung hẹp hơn mức này là cận cảnh: hậu cảnh mất nét
 ART = Path(__file__).resolve().parents[1] / "art" / "comic"
 # ánh lửa bập bùng ở sh10
@@ -29,7 +29,7 @@ def build():
     voice = json.loads((ART.parents[1] / "audio" / f"{NAME}.json").read_text())
     said = {(ln["shot"][5:], ln["who"]): ln for ln in voice["lines"]}
     span = lambda ln: (int(ln["start"] * FPS) + 1, int(ln["end"] * FPS) + 1)
-    sc = flat.new_scene(fps=FPS, res=RES, ortho=True)
+    sc = flat.new_scene(fps=FPS, res=RES, ortho=True, samples=4)       # 4 tia: 1,3 giây/khung ở 1080x1920, nét như 6 tia
     meta = json.loads((ART / "bg" / "plates.json").read_text())
     plate = lambda name, x0: flat.Plate(name, ART / "bg" / f"{name}.jpg", x0=x0, **meta[name]).blur(ART / "bg" / f"{name}_soft.jpg")
     yard, dusk, door, room = plate("yard", 0.0), plate("yard_dusk", 2.0), plate("door", 4.0), plate("room", 6.0)
@@ -93,7 +93,7 @@ def build():
     e_cup, e_weak, e_look = C("ermyn_sit_cup", 0.131), C("ermyn_weak", 0.125), C("ermyn_sit_look", 0.139)
     w_carry, w_child, w_joy, w_thanks = C("wife_carry", 0.168), C("wife_kneel_child", 0.1235), C("wife_kneel_joy", 0.124), C("wife_thanks", 0.176)
     child = C("child_stand", 0.111)
-    SEAT, MUM, KID, KNT, DOG = (0.357, 0.967), (0.488, 0.980), (0.564, 0.994), (0.245, 0.906), (0.185, 0.935)
+    SEAT, MUM, KID, KNT, DOG = (0.357, 0.967), (0.488, 0.980), (0.564, 0.994), (0.245, 0.906), (0.204, 0.938)
 
     # sh1 (7s): từ ngọn tháp trên núi, máy lùi và hạ dần xuống sân nhà; chưa có ai
     eye(1, yard, 0.62, 0.33, 0.30)
@@ -137,12 +137,12 @@ def build():
     FEVER, JOY, WIDE = 590, 622, 664
     cam(469, yard, 0.428, 0.980, 0.275)
     cam(FEVER - 1, yard, 0.428, 0.980, 0.255)
-    cam(FEVER, yard, 0.362, 0.967, 0.165, at=0.76)                       # cận Ermyn: run, toát mồ hôi
-    cam(JOY - 1, yard, 0.362, 0.967, 0.155, at=0.76)
+    cam(FEVER, yard, 0.3595, 0.967, 0.150, at=0.76)                      # cận Ermyn: run, toát mồ hôi; khung lọt giữa áo choàng
+    cam(JOY - 1, yard, 0.3595, 0.967, 0.142, at=0.76)                    # của Gerwin (tới 0.280) và tay người mẹ (từ 0.439)
     cam(JOY, yard, 0.520, 0.992, 0.215)                                  # người mẹ mừng rỡ, đứa bé đứng dậy
     cam(WIDE - 1, yard, 0.520, 0.992, 0.205)
     cam(WIDE, yard, 0.375, 0.985, 0.45)                                  # toàn cảnh: Gerwin và Fell đứng xem từ nãy
-    cam(708, yard, 0.380, 0.985, 0.43)
+    cam(708, yard, 0.377, 0.985, 0.436)
     hold(g_stand, 469, 900, *KNT, scale=0.85)
     hold(f_lie, WIDE, 708, *DOG, scale=0.9)                              # chỉ toàn cảnh mới thấy Fell nằm sau lưng chủ
     hold(e_cup, 469, FEVER - 1, *SEAT, sway=0.15)
@@ -164,8 +164,8 @@ def build():
     ANSWER = span(said["sh7", "Ermyn"])[0] - 2
     cam(901, yard, 0.246, 0.906, 0.138, at=0.75)
     cam(ANSWER - 1, yard, 0.246, 0.906, 0.132, at=0.75)
-    cam(ANSWER, yard, 0.352, 0.967, 0.140, at=0.76)
-    cam(1056, yard, 0.352, 0.967, 0.125, at=0.76)
+    cam(ANSWER, yard, 0.360, 0.967, 0.140, at=0.76)
+    cam(1056, yard, 0.360, 0.967, 0.125, at=0.76)
     hold(g_talk, 901, ANSWER - 1, KNT[0], KNT[1], scale=0.85, flip=True, talk=[said["sh7", "Gerwin"]])
     hold(g_look, ANSWER, 1056, KNT[0], KNT[1], scale=0.85, flip=True)
     hold(e_look, 901, 1056, *SEAT, flip=True, talk=[said["sh7", "Ermyn"]], sway=0.15)

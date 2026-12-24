@@ -1,11 +1,30 @@
 # CineWeave × Blender (thử nghiệm, cảnh s1-1)
 
-Mục tiêu: hoạt hình 2D kiểu **sách tranh cổ tích châu Âu**, tranh chỉ sinh **một lần** bằng model ảnh chạy local,
-sau đó dùng lại ở mọi cảnh. Blender lo phối cảnh, bố cục, máy quay và ghép lớp.
+Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
+Blender lo bố cục, máy quay và ghép lớp.
 
-## Tình trạng
+## Hướng hiện tại: truyện tranh động, khung dọc 9:16
 
-Hướng đang đi: **phông nền là tranh có sẵn** (phạm vi công cộng), **nhân vật sinh một lần** bằng model ảnh mã nguồn mở
+Phim mẫu: `samples/s1-1_truyen-tranh.mp4` (cả cảnh s1-1: 144 giây, 10 shot, 1080×1920, có giọng đọc, phụ đề, nhép miệng).
+
+| Phần | Cách làm |
+|---|---|
+| Tranh | Phông nền và nhân vật cùng một nét truyện tranh (mực đen, màu phẳng), vẽ một lần bằng Qwen-Image-Edit-2509 trên GPU của Kaggle (`design/colab/cell.py`, `design/colab/run.py`). Bản vẽ gốc: `samples/thiet-ke/comic-v*/`. Mỗi dáng là một bản vẽ riêng, vẽ theo tấm chuẩn của nhân vật để giữ mặt, tóc, trang phục |
+| Làm nét | `tools/upscale4x.py`: Real-ESRGAN bản anime, chạy CPU |
+| Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/` |
+| Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/` |
+| Nhép miệng | `tools/comic_mouths.py` ghép ba khẩu hình khép/hé/mở vào từng bản vẽ có thoại; khẩu hình còn thiếu do model vẽ lại trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo từng âm tiết của giọng đọc |
+| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/s1-1.wav` + `.json` |
+| Dựng | `scenes/s1_1_comic.py` trên `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+
+Giới hạn hiện nay:
+- Có khẩu hình cho 6 bản vẽ; dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
+- Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng.
+- Chưa có nhạc và tiếng động.
+
+## Hướng trước: sách tranh (giữ lại để tham khảo)
+
+**Phông nền là tranh có sẵn** (phạm vi công cộng), **nhân vật sinh một lần** bằng model ảnh mã nguồn mở
 chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu sách tranh.
 
 | Bước | Tình trạng |
@@ -31,6 +50,15 @@ Các thử nghiệm trước, giữ lại để tham khảo:
 Cần Python 3.13 và `pip install bpy` (Blender 5.3 dạng module, render bằng Cycles trên CPU), `ffmpeg`.
 
 ```bash
+# hướng truyện tranh 9:16 (cần thêm: opencv-contrib-python-headless, torch; phụ đề dùng phông Liberation Serif)
+# Kết quả của ba bước đầu đã có sẵn trong art/comic/; chỉ chạy lại khi đổi bản vẽ gốc.
+python tools/comic_cutouts.py                  # hình cắt rời -> art/comic/ch/
+python tools/comic_plates.py                   # phông nền dọc -> art/comic/bg/
+python tools/comic_mouths.py --sheet m.png     # khẩu hình -> art/comic/ch/<hình>__open|half|shut.png, kèm bảng kiểm tra
+python render_flat.py s1_1_comic --still 760   # xem thử một khung -> out/s1-1-comic/still_0760.png
+python render_flat.py s1_1_comic               # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
+
+# các hướng trước
 python build_assets.py              # dựng lại thư viện khối 3D + ảnh xem trước library/preview/
 python layout.py s1_1               # xuất khung phối cảnh cho từng shot
 python render.py s1_1 --still 150   # xem thử một khung của bản dựng khối (out/, không commit)
