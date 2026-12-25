@@ -2,7 +2,7 @@
 id: jump-anticipation-to-settle
 title: Diễn hoạt một cú nhảy - lấy đà, bật, cung bay, tiếp đất, lắng
 area: animation
-uses: [sk:anim-jump-mechanics, sk:anim-anticipation-before-action, sk:anim-squash-stretch-volume, sk:anim-slow-in-slow-out-spacing, sk:anim-arcs-for-in-betweens, sk:anim-timing-ones-twos-threes, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-overlap-chain-offset, sk:anim-exaggeration-with-restraint, sk:anim-solid-drawing-avoid-twins, sk:anim-follow-through-drag-settle, sk:anim-holds-and-moving-holds, co:anticipation, co:squash-and-stretch, co:settle, co:extreme]
+uses: [sk:anim-jump-mechanics, sk:anim-anticipation-before-action, sk:anim-squash-stretch-volume, sk:anim-slow-in-slow-out-spacing, sk:anim-arcs-for-in-betweens, sk:anim-timing-ones-twos-threes, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-overlap-chain-offset, sk:anim-exaggeration-with-restraint, sk:anim-solid-drawing-avoid-twins, sk:anim-follow-through-drag-settle, sk:anim-holds-and-moving-holds, sk:anim-fall-time-sets-scale, sk:anim-fall-spacing-odd-rule, sk:light-ground-shadow-length-and-contact, sk:scene-ground-contact-shadow, co:anticipation, co:squash-and-stretch, co:settle, co:extreme]
 status: draft
 ---
 ## Khi nào dùng
@@ -24,13 +24,13 @@ lấy đà, duỗi bật, treo ở đỉnh, rơi nhanh dần, gối hấp thụ,
    (sk:anim-squash-stretch-volume, co:squash-and-stretch)
 7. Dáng 3 — bật: người duỗi hết, cao nhất khi chân còn chạm đất, tay vung về trước / lên. Giãn dọc theo hướng đi.
    (sk:anim-jump-mechanics, sk:anim-squash-stretch-volume)
-8. Trên không, gốc nhân vật đi theo parabol. (sk:anim-arcs-for-in-betweens)
+8. Trên không, gốc nhân vật đi theo parabol. (sk:anim-arcs-for-in-betweens, sk:anim-fall-time-sets-scale)
 9. Spacing lúc lên: bước lớn nhất ngay sau khi rời đất, nhỏ dần về đỉnh; người treo một thoáng ở đỉnh.
    (sk:anim-slow-in-slow-out-spacing, sk:anim-jump-mechanics)
 10. Dáng 4 — đỉnh: cổ chân co lên, tay với về trước; hình trở lại gần trung tính vì ở đây chuyển động chậm. Không để
     hai chân duỗi thõng xuống đất. (sk:anim-jump-mechanics, sk:anim-squash-stretch-volume, co:extreme)
 11. Spacing lúc rơi: bước lớn dần cho tới khi chạm đất; bước cuối trước khi chạm là bước lớn nhất, không hãm.
-    (sk:anim-slow-in-slow-out-spacing)
+    (sk:anim-slow-in-slow-out-spacing, sk:anim-fall-spacing-odd-rule)
 12. Dáng 5 — chạm đất: đặt bàn chân đúng trên vạch đất, dưới thân, **trước** rồi mới tính tới chuyện ép người.
     (sk:anim-jump-mechanics)
 13. Dáng 6 — hấp thụ: hạ hông, gập gối, tay hạ xuống; ép mạnh nhưng chỉ giữ rất ngắn.
@@ -44,7 +44,8 @@ lấy đà, duỗi bật, treo ở đỉnh, rơi nhanh dần, gối hấp thụ,
 18. Phần mềm (khăn, tóc, quả bông): bị bỏ lại khi bật, vung quá đà khi đáp, lắng trong lúc giữ dáng cuối — xem
     `follow-through-hair-cloth-staggered-stops`. (sk:anim-follow-through-drag-settle)
 19. Giữ dáng cuối đủ lâu để đọc. (sk:anim-holds-and-moving-holds)
-20. Bóng dưới chân nhỏ lại và nhạt đi theo độ cao. (suy ra)
+20. Bóng dưới chân nhỏ lại và nhạt đi theo độ cao. (suy ra) Bóng tiếp xúc sát chân chỉ có khi chân chạm đất:
+    sk:light-ground-shadow-length-and-contact, sk:scene-ground-contact-shadow.
 
 ## Tham số khi vẽ bằng mã
 Số khung của ba phiên bản (24 fps):

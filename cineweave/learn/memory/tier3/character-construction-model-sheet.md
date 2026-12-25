@@ -2,7 +2,7 @@
 id: character-construction-model-sheet
 title: Dựng hình nhân vật từ khối cơ bản và lập bảng model bằng mã
 area: sketch
-uses: [sk:char-shape-language-pick, sk:char-head-height-proportions, sk:char-construct-from-volumes, sk:anim-appeal-readable-design, sk:char-line-of-action-first, sk:char-weight-shift-contrapposto, sk:anim-solid-drawing-avoid-twins, sk:char-silhouette-test, sk:colour-limited-palette-scheme, sk:char-model-sheet-turnaround, sk:char-stay-on-model, co:model-sheet, co:head-unit, co:shape-language, co:off-model]
+uses: [sk:char-shape-language-pick, sk:char-head-height-proportions, sk:char-construct-from-volumes, sk:anim-appeal-readable-design, sk:char-line-of-action-first, sk:char-weight-shift-contrapposto, sk:anim-solid-drawing-avoid-twins, sk:char-silhouette-test, sk:colour-limited-palette-scheme, sk:char-model-sheet-turnaround, sk:char-stay-on-model, sk:age-child-versus-adult-cues, sk:head-ball-brow-and-centre-lines, sk:hand-mitten-block-then-split, sk:foot-wedge-three-blocks-then-boot, sk:torso-two-masses-tilt-lean-twist, sk:anim-balance-cog-over-feet, sk:head-three-quarter-far-side-compression, sk:head-profile-circle-muzzle-neck, co:model-sheet, co:head-unit, co:shape-language, co:off-model]
 status: draft
 ---
 ## Khi nào dùng
@@ -15,9 +15,11 @@ hoạt. Không dùng để tô màu / đánh bóng (xem `flat-colour-cel-shadow-
    nhọn = nguy hiểm, nhanh. Dựng cả đầu, thân, khối tóc, đạo cụ theo họ hình đó; chỉ thêm họ thứ hai ở một chỗ.
    (sk:char-shape-language-pick, co:shape-language)
 2. Chọn tổng chiều cao tính bằng số đầu và ghi các mốc (cằm, vai, hông, gối) theo đơn vị đầu. Muốn dễ thương hơn:
-   sọ và mắt to, mũi miệng hàm nhỏ, tay chân ngắn và mập. (sk:char-head-height-proportions, co:head-unit)
+   sọ và mắt to, mũi miệng hàm nhỏ, tay chân ngắn và mập. (sk:char-head-height-proportions, co:head-unit,
+   sk:age-child-versus-adult-cues)
 3. Dựng từ khối trước khi có viền: sọ = cầu / bầu dục, thân = trụ hoặc nón, tay chân = ống, bàn tay bàn chân = khối
-   đơn giản. Soát khối nào che khối nào. (sk:char-construct-from-volumes)
+   đơn giản. Soát khối nào che khối nào. (sk:char-construct-from-volumes, sk:head-ball-brow-and-centre-lines,
+   sk:hand-mitten-block-then-split, sk:foot-wedge-three-blocks-then-boot)
 4. Trong mã, mỗi khối là một đường kín có tham số (elip, ống qua các khớp, đường cong qua vài điểm mốc), viết theo
    thứ tự từ sau ra trước. (suy ra) — cách làm của `char.draw_girl`.
 5. Giữ khuôn mặt đủ đơn giản để đọc trong một cái liếc; bố cục từng dáng rõ, không rối. (sk:anim-appeal-readable-design)
@@ -26,14 +28,16 @@ hoạt. Không dùng để tô màu / đánh bóng (xem `flat-colour-cel-shadow-
 7. Với mỗi dáng: tìm đường hành động trước — một đường cong đơn từ đầu dọc sống lưng xuống chân trụ, cong quá tay
    một chút nếu dáng cứng — rồi mới treo thân, hông, đầu, tay chân lên nó. (sk:char-line-of-action-first)
 8. Dáng đứng: chọn chân trụ, nâng hông bên đó, nghiêng vai ngược lại; phá mọi đối xứng gương giữa hai tay, hai
-   chân (góc, độ cao hoặc nhịp khác nhau). (sk:char-weight-shift-contrapposto, sk:anim-solid-drawing-avoid-twins)
+   chân (góc, độ cao hoặc nhịp khác nhau). (sk:char-weight-shift-contrapposto, sk:anim-solid-drawing-avoid-twins,
+   sk:torso-two-masses-tilt-lean-twist, sk:anim-balance-cog-over-feet)
 9. Thử bóng đen: tô cả hình một màu, bỏ nét trong; hỏi còn nhận ra nhân vật và việc nó đang làm không. Tay hay
    đạo cụ chìm trong thân thì đưa ra ngoài viền. Thử lại ở cỡ nhỏ. (sk:char-silhouette-test)
 10. Chốt bảng màu: một hue chủ đạo, vài hue phụ, một điểm nhấn trái nhiệt độ, còn lại là trung tính; ghi **mọi** màu
     nhân vật dùng vào một chỗ duy nhất. (sk:colour-limited-palette-scheme, sk:char-model-sheet-turnaround)
 11. Lập bảng model: (a) bảng dựng hình trước + nghiêng có mốc đơn vị đầu; (b) xoay đầu trước / 3/4 / nghiêng / sau,
     nối bằng đường gióng ngang qua tâm mắt, mày, cằm, vai; (c) xoay thân; (d) bảng màu; (e) khoảng sáu biểu cảm;
-    (f) bốn–năm dáng toàn thân đặc trưng. (sk:char-model-sheet-turnaround, co:model-sheet)
+    (f) bốn–năm dáng toàn thân đặc trưng. (sk:char-model-sheet-turnaround, co:model-sheet,
+    sk:head-three-quarter-far-side-compression, sk:head-profile-circle-muzzle-neck)
 12. Soát on-model trên hình đã render: đo số đầu và độ cao các mốc, so với bảng dựng; màu chỉ lấy từ bảng màu.
     Soát cả tay, chân, trang phục chứ không chỉ mặt. (sk:char-stay-on-model, co:off-model)
 
@@ -54,8 +58,8 @@ Số đo dưới đây là của nhân vật hiện có trong `studio/char.py` (
 - Thử bóng đen bằng mã: vẽ lại đúng dáng đó với mọi `fill_color` cùng một màu và tắt nét (`line=False`).
 - Từ luyện tập (`memory/practice.jsonl`): tay vẽ bằng hai đoạn thẳng thì viền tự cắt nhau ở khuỷu; đổi sang ống cong
   (`gk.bezier` + `char.tube`) thì hết. Bước thử bóng đen bằng render một màu **chưa từng được chạy**.
-- Giới hạn hiện tại của `char.py`: chỉ có một góc nhìn (gần chính diện, `yaw` 0–0.4 dịch nét mặt); không có tham số
-  nghiêng hông / nghiêng vai riêng (chỉ `lean` cả người và `spread`); `sheet.py` mới có 4 dáng × 2 ánh sáng, chưa có
+- Giới hạn hiện tại của `char.py`: chỉ có một góc nhìn (gần chính diện, `yaw` 0–0.4 dịch nét mặt); đã có `hip_shift`
+  (hông lệch so với chân) và `shoulder_tilt` (đường vai nghiêng quanh tâm ngực), bên cạnh `lean` và `spread`; `sheet.py` mới có 4 dáng × 2 ánh sáng, chưa có
   bảng xoay, bảng biểu cảm, bảng dựng hình có mốc.
 
 ## Kiểm tra trước khi coi là xong

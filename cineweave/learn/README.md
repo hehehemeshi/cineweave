@@ -15,13 +15,17 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Tool xem video (`tools/watch.py`) | Chạy được, đã thử trên 1 video |
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
 | Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
-| Nguồn đã học (`notes/`) | 5 nguồn: 1 video, 2 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 2 bộ từ bài viết trên web (nguyên lý diễn hoạt và chia nhịp; dựng hình và tô màu nhân vật) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 466 mục, 1417 cạnh: 306 quan sát, 13 lần luyện tập, 78 kỹ năng, 54 khái niệm, 10 playbook |
-| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim) |
-| Phim thử | `samples/xmas.mp4`: 6 giây, 144 khung, 24 khung/giây, 1080x1920. Kèm `samples/xmas_storyboard.jpg` (6 khung chính) và `samples/character_sheet.jpg` |
+| Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1399 mục, 4612 cạnh: 940 quan sát, 20 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook |
+| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render) |
+| Phim thử | `samples/xmas.mp4` (bản 2, sau đợt học thứ hai): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v1.mp4` là bản đầu để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
-Hai bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
-con số bản tóm tắt báo lại. Chỗ nào nguồn không cho số thì ghi chú đánh dấu "heuristic, not from source".
+Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
+con số bản tóm tắt báo lại. Chỗ nào nguồn không cho số thì ghi chú đánh dấu "heuristic, not from source"; công thức
+người đọc tự suy ra từ hình học (ví dụ đường ranh sáng tối trên khối cầu) cũng được đánh dấu là tự suy ra. Người đọc
+là agent làm theo `briefs/reader.md`, mỗi bộ ghi chú liệt kê các trang đã đọc trong `source.pages`. Trang
+docs.blender.org chặn công cụ đọc trang, nên bộ ghi chú thứ ba về Grease Pencil đọc bản 4.3 của sách hướng dẫn và
+mã nguồn Blender; tên hàm nào dùng được ở bản 5.3 đã thử lại và ghi ở `studio/API-NOTES.md` mục 11.
 
 ## 1. Xem video: `tools/watch.py`
 
@@ -94,6 +98,8 @@ Mục đi lên tầng trên thế nào:
 
 ### Đo thử
 
+**Bảng dưới đây đo trên memory cũ (5 nguồn, 60 câu hỏi); memory hiện tại (15 nguồn, 120 câu hỏi) đang được đo lại.**
+
 Bộ câu hỏi `memory/evalset.json`: 60 câu (30 tiếng Việt, 30 tiếng Anh), đáp án là id mục tầng 2. Người viết bộ này
 chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại chữ trong tên thẻ. `python -m mem3 eval`:
 
@@ -128,6 +134,8 @@ python xmas.py --still 80            # một khung đủ nét -> out/xmas_0080.p
 python xmas.py --draft               # bản nháp nửa độ phân giải để soát chuyển động (khoảng 1 giây/khung)
 python xmas.py                       # bản đủ nét -> out/xmas.mp4 (khoảng 12 giây/khung trên CPU)
 python xmas.py --range 46 80         # chỉ render lại một đoạn
+python checks.py safebox out/xmas_frames   # đầu nhân vật có nằm trong vùng an toàn của khung dọc không
+python checks.py values out/xmas_frames/f0001.png   # sáng tối của ba băng: trời, nhân vật, tuyết tiền cảnh
 ```
 
 Không có hình vẽ tay hay ảnh AI nào: mọi nét là toạ độ do mã tính ra rồi đưa vào Grease Pencil.
@@ -151,9 +159,26 @@ Những gì học được đã đổi gì trong phim (ghi đủ ở `memory/pra
 | Nguyên lý diễn hoạt | Dáng bật nhảy duỗi hết người khi chân còn chạm đất; chớp mắt nhắm ngay rồi mở qua hình hé nửa; nhắm mắt lúc chạm đất trước dáng ngỡ ngàng; hai tay không soi gương nhau; đầu và tay tới đích trễ hơn thân; khăn bị kéo theo cú nhảy |
 | Dựng hình và tô màu | Bóng một tông theo hướng sáng; viền sáng ánh trăng ở phía đối diện đèn chính; nét viền có màu; siết khung hình dọc |
 
-Chỗ còn yếu, đã biết: nhân vật chỉ có một góc nhìn (chưa có bảng xoay), chưa nghiêng vai và hông ngược nhau, chưa
-có bóng đổ của tay lên thân, nền chưa có phối cảnh. Chuyển động mới được soát trên bảng khung hình, chưa có người
-xem bản chạy thật.
+Đợt học thứ hai (10 bộ ghi chú từ bài viết) đổi gì từ bản 1 (`samples/xmas_v1.mp4`) sang bản 2 (`samples/xmas.mp4`):
+
+| Học từ | Áp dụng ở bản 2 |
+|---|---|
+| Hiệu ứng | Lúc gắn sao: vệt sáng hút vào, đúng một khung loé, vòng sáng bung rồi đứt, tia bốn cánh bay ra, xoay và co lại. Tuyết bung khi chạm đất. Sao trời và từng bóng đèn nhấp nháy theo chu kỳ, pha riêng |
+| Máy quay và bố cục | Máy đứng yên khi nhân vật hành động, chỉ đẩy vào sau khi cô bé đứng lại; rung 7 khung lúc chạm đất; mặt tuyết giữ ở 75% chiều cao khung để chừa đáy cho chữ của nền tảng |
+| Ánh sáng và bóng | Bóng đổ trên tuyết đổi hướng và độ dài khi đèn cây lên; bóng tiếp xúc dưới chân; dải tối dưới vành mũ |
+| Biểu cảm | Mày nghiêng theo cảm xúc (quyết tâm, ngỡ ngàng); mắt, mày, miệng, đầu đổi lệch nhau 1-3 khung; cười hai dáng xen kẽ; dáng đứng dồn hông, vai nghiêng ngược |
+| Phông nền | Hai dải tuyết tiền cảnh tối hơn làm lớp gần nhất |
+
+Chưa áp dụng: chu kỳ đi và chạy (phim không có bước đi), bảng xoay nhân vật, kịch bản màu theo từng nhịp, đường ranh
+sáng tối tính theo hướng đèn 3D, bóng của bộ phận này đổ lên bộ phận kia, hướng nhìn của con ngươi.
+
+`checks.py safebox` trên 144 khung bản 2: đầu nhân vật luôn nằm trong dải dọc an toàn (v 0,156..0,561 so với
+0,15..0,65); 34 khung mép mũ lấn lề trái, nhiều nhất ở dáng nhún lấy đà (u 0,045 so với mốc 0,111).
+
+Chỗ còn yếu, đã biết: nhân vật chỉ có một góc nhìn; cụm tuyết bung trông hơi giống bong bóng trên khung tĩnh; mày
+mảnh nên khó thấy độ nghiêng ở cỡ điện thoại; một bóng đèn chồng lên quả châu; nền chưa có phối cảnh. Blender bị
+segfault một lần ở khung 140 khi render liền 144 khung, phải render nốt bằng `--range 140 144`. Chuyển động mới được
+soát trên bảng khung hình, chưa có người xem bản chạy thật.
 
 ## 4. Cài đặt
 

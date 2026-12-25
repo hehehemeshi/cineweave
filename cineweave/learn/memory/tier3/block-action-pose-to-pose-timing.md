@@ -2,7 +2,7 @@
 id: block-action-pose-to-pose-timing
 title: Dựng một hành động ngắn theo lối pose-to-pose, định nhịp on ones và on twos
 area: animation
-uses: [sk:anim-staging-one-clear-idea, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-timing-ones-twos-threes, sk:char-line-of-action-first, sk:char-silhouette-test, sk:anim-anticipation-before-action, sk:anim-exaggeration-with-restraint, sk:anim-arcs-for-in-betweens, sk:anim-slow-in-slow-out-spacing, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:gp-frame-by-frame-keys, sk:gp-keyframe-operators-and-multiframe, sk:gp-interpolate-breakdowns, sk:gp-onion-skin-setup, sk:gp-onion-skinning, co:timing-vs-spacing, co:on-twos, co:extreme, co:breakdown, co:slow-in-slow-out]
+uses: [sk:anim-staging-one-clear-idea, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-timing-ones-twos-threes, sk:char-line-of-action-first, sk:char-silhouette-test, sk:anim-anticipation-before-action, sk:anim-exaggeration-with-restraint, sk:anim-arcs-for-in-betweens, sk:anim-slow-in-slow-out-spacing, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:gp-frame-by-frame-keys, sk:gp-keyframe-operators-and-multiframe, sk:gp-interpolate-breakdowns, sk:gp-onion-skin-setup, sk:gp-onion-skinning, sk:anim-timing-first-then-spacing, sk:anim-timing-chart-read-write, sk:anim-chart-to-position-fractions, sk:anim-fall-spacing-odd-rule, sk:gp-frames-api-retime-reuse-tag, sk:anim-track-point-check-spacing, co:timing-vs-spacing, co:on-twos, co:extreme, co:breakdown, co:slow-in-slow-out]
 status: draft
 ---
 ## Khi nào dùng
@@ -14,7 +14,8 @@ Lên kế hoạch và dựng một hành động 2–8 giây của một nhân v
 1. Viết ra một ý duy nhất của cảnh (một hành động, một biểu cảm hay một không khí); bỏ thứ không phục vụ nó.
    (sk:anim-staging-one-clear-idea)
 2. Định thời lượng trước: diễn thử, đếm, đổi giây ra khung. Tách hai câu hỏi: bao nhiêu khung (timing) và mỗi khung
-   đi bao xa (spacing). (sk:anim-pose-to-pose-keys-breakdowns, co:timing-vs-spacing)
+   đi bao xa (spacing). (sk:anim-pose-to-pose-keys-breakdowns, co:timing-vs-spacing,
+   sk:anim-timing-first-then-spacing)
 3. Chọn nhịp phơi hình: mặc định on twos; chuyển on ones cho đoạn rất nhanh, va chạm, và bất cứ gì gắn với camera hay
    nền đang di chuyển; on threes cho diễn xuất chậm. Được trộn nhịp trong một cảnh. Ghi bảng phơi: hình nào, khung bắt
    đầu, giữ mấy khung. (sk:anim-timing-ones-twos-threes, co:on-twos)
@@ -34,18 +35,20 @@ Lên kế hoạch và dựng một hành động 2–8 giây của một nhân v
     (sk:anim-holds-and-moving-holds)
 11. In-between sau cùng, theo spacing: dồn hình gần hai dáng, thưa ở giữa; chuyển động chỉ tăng tốc (rơi) thì khoảng
     cách lớn dần tới cuối; **không hãm** ở phía tới của va chạm và ở nhịp nhấn. (sk:anim-slow-in-slow-out-spacing,
-    co:slow-in-slow-out)
+    co:slow-in-slow-out, sk:anim-timing-chart-read-write, sk:anim-chart-to-position-fractions,
+    sk:anim-fall-spacing-odd-rule)
 12. Không để khoảng trống dài cho nội suy tự động: cứ khoảng 4 khung phải có một dáng do mình quyết định.
     (sk:anim-pose-to-pose-keys-breakdowns)
 13. Đưa lên timeline: mỗi hình một keyframe của layer, chỉ thêm keyframe ở khung hình đổi; on twos = keyframe cách
-    khung. Layer cần biến mất thì chèn keyframe rỗng. (sk:gp-frame-by-frame-keys, sk:gp-keyframe-operators-and-multiframe)
+    khung. Layer cần biến mất thì chèn keyframe rỗng. (sk:gp-frame-by-frame-keys,
+    sk:gp-keyframe-operators-and-multiframe, sk:gp-frames-api-retime-reuse-tag)
 14. Hành động phụ (vung tay, đổi biểu cảm) chỉ thêm sau khi hành động chính đã đọc được, biên độ nhỏ hơn hẳn; đổi
     biểu cảm đặt trước hoặc sau động tác lớn, không đặt giữa. (sk:anim-secondary-action-supports-main)
 15. Phần mềm (tóc, vải) làm cuối cùng, kiểu straight-ahead, chồng lên thân đã khoá.
     (sk:anim-pose-to-pose-keys-breakdowns)
 16. Soát spacing bằng số và bằng hình: in khoảng cách giữa các khung liên tiếp của từng đầu mút; render một ảnh chồng
     các hình kề nhau (bóng ma) để xem cung và độ dồn. (sk:anim-slow-in-slow-out-spacing, sk:gp-onion-skin-setup,
-    sk:gp-onion-skinning)
+    sk:gp-onion-skinning, sk:anim-track-point-check-spacing)
 17. Nếu định dùng công cụ Interpolate của Blender thay cho tự nội suy: hai hình chính phải cùng số nét, cùng thứ tự,
     cùng chiều nét. (sk:gp-interpolate-breakdowns)
 18. Trạng thái của đạo cụ (đang cầm / đã đặt xuống) là thứ **kéo theo thời gian**: đổi một lần ở đúng khung rồi giữ,

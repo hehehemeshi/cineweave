@@ -2,7 +2,7 @@
 id: flat-colour-cel-shadow-coloured-line
 title: Tô phẳng, một tông bóng cel và nét có màu
 area: color
-uses: [sk:colour-limited-palette-scheme, sk:two-tone-analogous-palette, sk:gp-line-over-fill-layers, sk:gp-closed-stroke-flat-fill, sk:gp-layer-stack-order-2d-layers, sk:gp-material-stroke-and-fill-components, sk:gp-stroke-fill-materials, sk:gp-per-stroke-colour-override, sk:colour-cel-shadow-one-tone, sk:gp-layer-mask-clip-shading, sk:gp-layer-blend-opacity-tint, sk:colour-warm-cool-contrast, sk:colour-highlight-and-rim-light, sk:colour-coloured-line-art, sk:colour-value-contrast-focal-point, co:flats, co:cel-shading, co:layer-mask]
+uses: [sk:colour-limited-palette-scheme, sk:two-tone-analogous-palette, sk:gp-line-over-fill-layers, sk:gp-closed-stroke-flat-fill, sk:gp-layer-stack-order-2d-layers, sk:gp-material-stroke-and-fill-components, sk:gp-stroke-fill-materials, sk:gp-per-stroke-colour-override, sk:colour-cel-shadow-one-tone, sk:gp-layer-mask-clip-shading, sk:gp-layer-blend-opacity-tint, sk:colour-warm-cool-contrast, sk:colour-highlight-and-rim-light, sk:colour-coloured-line-art, sk:colour-value-contrast-focal-point, sk:gp-fill-watertight-gap-closure, sk:light-terminator-ellipse-on-round-forms, sk:light-terminator-cylinder-and-box, sk:light-cast-shadow-part-onto-part, sk:light-core-band-and-bounce-second-tone, sk:light-specular-spot-placement-by-material, sk:colour-hold-by-depth-and-effect, sk:colour-squint-and-greyscale-check, co:flats, co:cel-shading, co:layer-mask]
 status: draft
 ---
 ## Khi nào dùng
@@ -15,7 +15,8 @@ mỗi hình). Đổi giữa hai trạng thái ánh sáng thì xem `relight-moon-
    là trung tính. Bản tối giản: nét đậm + một màu tô cùng họ hue, sáng hơn hẳn. (sk:colour-limited-palette-scheme,
    sk:two-tone-analogous-palette)
 2. Tô phẳng trước mọi thứ khác: mỗi vùng là một nét kín có fill, dựng từ **chính bộ điểm của nét viền**, để màu ăn
-   tới giữa nét và không hở quầng sáng. (sk:gp-line-over-fill-layers, sk:gp-closed-stroke-flat-fill, co:flats)
+   tới giữa nét và không hở quầng sáng. (sk:gp-line-over-fill-layers, sk:gp-closed-stroke-flat-fill, co:flats,
+   sk:gp-fill-watertight-gap-closure)
 3. Tô nằm dưới nét: layer tô ở dưới layer nét; hoặc trong cùng một layer thì viết mảng tô trước, nét viền sau.
    (sk:gp-line-over-fill-layers, sk:gp-layer-stack-order-2d-layers)
 4. Dùng một vật liệu tô chung và ghi màu lên từng nét; giữ mỗi vai màu (da, áo, tóc...) tách được để đổi về sau.
@@ -23,7 +24,8 @@ mỗi hình). Đổi giữa hai trạng thái ánh sáng thì xem `relight-moon-
 5. Chọn **một** hướng sáng cho cả cảnh và giữ nó cho mọi bộ phận, mọi nhân vật. (sk:colour-cel-shadow-one-tone)
 6. Đánh dấu vùng bóng: các mặt quay lưng với nguồn sáng, cộng các chỗ gần như luôn tối — dưới mày, dưới mũi, dưới
    cằm, mặt xa của mũi và của từng chi. Bóng đi theo mặt khối, không phải một đường viền đều quanh hình.
-   (sk:colour-cel-shadow-one-tone)
+   (sk:colour-cel-shadow-one-tone, sk:light-terminator-ellipse-on-round-forms, sk:light-terminator-cylinder-and-box,
+   sk:light-cast-shadow-part-onto-part)
 7. Vẽ bóng thành hình kín mép cứng, nằm trên mảng tô và dưới nét. Cách layer: vẽ lố ra ngoài rồi mask layer bóng
    theo layer tô; độ đậm của cả lớp bóng chỉnh bằng blend mode và opacity của layer đó.
    (sk:colour-cel-shadow-one-tone, sk:gp-layer-mask-clip-shading, sk:gp-layer-blend-opacity-tint, co:layer-mask)
@@ -32,14 +34,15 @@ mỗi hình). Đổi giữa hai trạng thái ánh sáng thì xem `relight-moon-
 9. Màu bóng: một tông duy nhất cho cả hình, suy ra từ màu gốc của từng vùng bằng cùng một phép nhân, để mọi chất
    liệu trông như chung một nguồn sáng. Bóng mang nhiệt độ ngược với ánh sáng; làm tối bằng cách ngả về màu bù /
    xanh-tím, không pha đen. (sk:colour-cel-shadow-one-tone, sk:colour-warm-cool-contrast, co:cel-shading)
-10. Dừng ở một tông bóng; chỉ thêm tông thứ hai sâu hơn ở nơi thật cần. (sk:colour-cel-shadow-one-tone)
+10. Dừng ở một tông bóng; chỉ thêm tông thứ hai sâu hơn ở nơi thật cần. (sk:colour-cel-shadow-one-tone,
+    sk:light-core-band-and-bounce-second-tone)
 11. (Tuỳ chọn) điểm sáng nhỏ trên mặt hứng sáng thẳng nhất, cùng nhiệt độ với ánh sáng, nằm trên lớp bóng.
-    (sk:colour-highlight-and-rim-light)
+    (sk:colour-highlight-and-rim-light, sk:light-specular-spot-placement-by-material)
 12. Nét có màu: mỗi vùng lấy nét là bản tối hơn, kém bão hoà hơn của màu tô vùng đó; giữ nét đậm nhất (gần đen) cho
-    tiêu điểm như viền mắt. (sk:colour-coloured-line-art)
+    tiêu điểm như viền mắt. (sk:colour-coloured-line-art, sk:colour-hold-by-depth-and-effect)
 13. Nét nằm giữa hai vùng màu: gán cho một bên theo một quy tắc cố định và áp dụng nhất quán. (sk:colour-coloured-line-art)
 14. Soát giá trị: xem ảnh xám, chỗ sáng nhất gặp tối nhất phải nằm ở tiêu điểm (thường là mặt); hạ tương phản và
-    bão hoà ở chỗ khác. (sk:colour-value-contrast-focal-point)
+    bão hoà ở chỗ khác. (sk:colour-value-contrast-focal-point, sk:colour-squint-and-greyscale-check)
 15. Mỗi khi đổi ánh sáng, tính lại màu nét cùng với màu tô. (sk:colour-coloured-line-art)
 
 ## Tham số khi vẽ bằng mã

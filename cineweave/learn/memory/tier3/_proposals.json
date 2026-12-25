@@ -1,239 +1,18 @@
 [
  {
-  "cluster": 4,
+  "cluster": 10,
   "areas": [
    "blender-gp",
    "color",
-   "scene",
-   "sketch"
+   "pipeline",
+   "scene"
   ],
-  "n_sources": 3,
+  "n_sources": 4,
   "skills": [
-   {
-    "id": "sk:gp-brush-radius-strength",
-    "title": "Choose brush radius and strength for rough vs clean lines",
-    "goal": "Get opaque, even ink lines for final line art and softer, tonal marks for roughs, shading and backgrounds."
-   },
-   {
-    "id": "sk:rotoscope-simplify-silhouette",
-    "title": "Rotoscope by simplifying to confident main shapes",
-    "goal": "Turn reference footage into clean, stable animation drawings instead of jittery traces."
-   },
-   {
-    "id": "sk:two-tone-analogous-palette",
-    "title": "Two-tone analogous palette: dark line, lighter fill of the same hue family",
-    "goal": "Colour a simple animation quickly while keeping it harmonious and readable."
-   },
-   {
-    "id": "sk:gp-reference-image-plane",
-    "title": "Import reference footage as an image plane and match timing",
-    "goal": "Have stills or video visible behind the canvas for rotoscoping or reference, playing in sync with the timeline."
-   },
-   {
-    "id": "sk:gp-export-png-sequence-alpha",
-    "title": "Export line art as a transparent PNG sequence",
-    "goal": "Hand animation frames to another program (or a compositor) with transparency preserved."
-   },
-   {
-    "id": "sk:gp-line-over-fill-layers",
-    "title": "Colour under the line art on a separate Fills layer",
-    "goal": "Flat-colour a character without covering its outlines."
-   },
    {
     "id": "sk:gp-stroke-fill-materials",
     "title": "Use stroke and fill materials plus colour attributes",
     "goal": "Decide whether a drawn shape is an outline, a textured stroke or a flat filled shape, and give it a colour."
-   },
-   {
-    "id": "sk:line-weight-hierarchy-cleanup",
-    "title": "Clean-up line weight: heavier outline and undersides, thinner inside, lost at contacts",
-    "goal": "Give flat line art mass and depth without hatching, while keeping it repeatable across frames."
-   },
-   {
-    "id": "sk:gp-dots-squares-texture-strokes",
-    "title": "Textured or stippled lines with Dots/Squares and Texture stroke styles",
-    "goal": "Get snow specks, stipple shading or a dry-brush look from a stroke instead of a solid line."
-   }
-  ]
- },
- {
-  "cluster": 1,
-  "areas": [
-   "animation",
-   "sketch"
-  ],
-  "n_sources": 2,
-  "skills": [
-   {
-    "id": "sk:anim-exaggeration-with-restraint",
-    "title": "Push poses and motion beyond reality, in balance",
-    "goal": "Make actions and emotions read clearly and feel lively instead of stiffly realistic."
-   },
-   {
-    "id": "sk:anim-take-anticipation-accent-settle",
-    "title": "Time a reaction as start, anticipation, accent, settle",
-    "goal": "Make a character visibly react (surprise, realisation, a change of mood) with a snappy, readable rhythm."
-   },
-   {
-    "id": "sk:anim-holds-and-moving-holds",
-    "title": "Hold poses long enough to read, and keep them alive with a moving hold",
-    "goal": "Give key poses and expressions time to register without the character freezing into a still image."
-   },
-   {
-    "id": "sk:anim-arcs-for-in-betweens",
-    "title": "Move parts along arcs and check every in-between against the arc",
-    "goal": "Keep limbs, heads and thrown objects on natural curved paths so motion looks organic."
-   },
-   {
-    "id": "sk:anim-jump-mechanics",
-    "title": "Animate a jump: crouch, push-off, arc with a slow top, contact, absorb, recover",
-    "goal": "Produce a standing jump with weight, using a fixed set of key poses and frame positions."
-   },
-   {
-    "id": "sk:anim-squash-stretch-volume",
-    "title": "Squash and stretch while keeping volume",
-    "goal": "Show weight, speed and softness of a body or a ball at impacts and fast moves without it seeming to grow or shrink."
-   },
-   {
-    "id": "sk:char-line-of-action-first",
-    "title": "Start every pose with one line of action, then hang the masses on it",
-    "goal": "Get a pose that reads as alive before any detail exists; use it for every key pose of a character."
-   },
-   {
-    "id": "sk:anim-follow-through-drag-settle",
-    "title": "Hair and cloth: drag at the start, overshoot at the stop, settle in two or three shrinking swings",
-    "goal": "Make loosely attached parts behave as separate masses pulled by the body."
-   },
-   {
-    "id": "sk:anim-anticipation-before-action",
-    "title": "Put an opposite-direction anticipation before every main action",
-    "goal": "Make the audience see an action coming so that a fast move still reads, and give the move a source of force."
-   }
-  ]
- },
- {
-  "cluster": 6,
-  "areas": [
-   "animation",
-   "blender-gp",
-   "sketch"
-  ],
-  "n_sources": 2,
-  "skills": [
-   {
-    "id": "sk:gp-offset-modifier-variation",
-    "title": "Move, stagger or scatter strokes with the Offset modifier",
-    "goal": "Shift a set of strokes as a block, or give each stroke/layer/material a progressive or random offset (snow, confetti, exploded layers)."
-   },
-   {
-    "id": "sk:gp-noise-line-boil",
-    "title": "Automatic line boil with the Noise modifier",
-    "goal": "Make held drawings feel alive and hand-drawn without redrawing them 3-5 times."
-   },
-   {
-    "id": "sk:gp-outline-envelope-multistroke-generators",
-    "title": "Generate outlines, envelopes and sketchy parallel lines from strokes",
-    "goal": "Derive extra line work procedurally: a contour around thick strokes, a construction-line look, or doubled sketch lines."
-   },
-   {
-    "id": "sk:gp-time-offset-loops-and-pose-switching",
-    "title": "Loop, retime and switch drawings with the Time Offset modifier",
-    "goal": "Reuse a few drawings as a cycle (snow, flame, walk), offset duplicates in time, or pick a drawing by number (mouth shapes, blinks)."
-   },
-   {
-    "id": "sk:gp-modifier-stack-and-influence-filters",
-    "title": "Scope and order Grease Pencil modifiers with Influence filters",
-    "goal": "Make a modifier touch only the intended strokes (e.g. only ink lines) and keep the stack predictable."
-   },
-   {
-    "id": "sk:gp-dot-dash-pattern-lines",
-    "title": "Dashed and dotted lines with the Dot Dash modifier",
-    "goal": "Turn a continuous stroke into stitches, a dotted motion trail or a dashed guide line."
-   },
-   {
-    "id": "sk:gp-mirror-array-repetition",
-    "title": "Symmetry and repetition with Mirror and Array modifiers",
-    "goal": "Draw half a symmetric design, or one element of a repeated pattern (snowflakes, garland bulbs, fence posts), and let modifiers produce the rest."
-   },
-   {
-    "id": "sk:gp-subdivide-smooth-coded-strokes",
-    "title": "Soften sparse coded strokes with Subdivide, Smooth and Simplify",
-    "goal": "Turn polygonal point lists into fluid lines, or thin out over-dense strokes for speed."
-   },
-   {
-    "id": "sk:gp-thickness-opacity-modifiers",
-    "title": "Rescale line weight and opacity with Thickness and Opacity modifiers",
-    "goal": "Change the weight or transparency of a whole pass (or animate it) without rewriting point data."
-   }
-  ]
- },
- {
-  "cluster": 2,
-  "areas": [
-   "color"
-  ],
-  "n_sources": 2,
-  "skills": [
-   {
-    "id": "sk:colour-highlight-and-rim-light",
-    "title": "Add small highlights toward the key light and a sparse rim light opposite it",
-    "goal": "Finish a cel-shaded figure so it pops from the background and its shadow side does not go dead."
-   },
-   {
-    "id": "sk:colour-cel-shadow-one-tone",
-    "title": "Cel-shade with one hard-edged shadow tone placed from a single light direction",
-    "goal": "Turn flats into a lit, three-dimensional-looking character with the least possible number of shapes."
-   },
-   {
-    "id": "sk:colour-light-vs-local-night-lamp",
-    "title": "Relight local colours for moonlit night versus warm lamp light",
-    "goal": "Show the same character under a cool night ambience and under a warm lamp without repainting the design."
-   },
-   {
-    "id": "sk:colour-warm-cool-contrast",
-    "title": "Oppose warm light and cool shadow (or the reverse) for depth and mood",
-    "goal": "Make light feel coloured and separate planes in space using temperature as well as value."
-   },
-   {
-    "id": "sk:colour-coloured-line-art",
-    "title": "Colour the line art from its fills instead of leaving it pure black",
-    "goal": "Soften the drawing and integrate lines with the colour, while keeping black where emphasis is wanted."
-   },
-   {
-    "id": "sk:colour-limited-palette-scheme",
-    "title": "Pick a limited palette from one colour scheme and fix it on a colour sheet",
-    "goal": "Keep characters and backgrounds harmonious and the design readable with few colours."
-   },
-   {
-    "id": "sk:colour-value-contrast-focal-point",
-    "title": "Reserve the strongest value contrast and saturation for the focal point",
-    "goal": "Steer the viewer's eye to the face or the key prop in a shot."
-   },
-   {
-    "id": "sk:gp-layer-mask-clip-shading",
-    "title": "Clip cel shadows and highlights to a shape with layer masks",
-    "goal": "Draw shadow or highlight shapes loosely and have them show only inside the character's flat colour."
-   }
-  ]
- },
- {
-  "cluster": 0,
-  "areas": [
-   "animation",
-   "blender-gp",
-   "pipeline"
-  ],
-  "n_sources": 2,
-  "skills": [
-   {
-    "id": "sk:gp-2d-scene-setup",
-    "title": "Set up a 2D Grease Pencil scene (canvas, camera, layers)",
-    "goal": "Start a frame-by-frame 2D shot with a flat canvas seen through the camera and a line/fill layer stack ready to draw on."
-   },
-   {
-    "id": "sk:gp-data-model-points-strokes-layers",
-    "title": "Model a drawing as points > strokes > layers > keyframes",
-    "goal": "Decide where each piece of data goes when generating a drawing by code: per-point values, per-stroke material, per-layer order, per-keyframe drawing."
    },
    {
     "id": "sk:gp-2d-template-scene-defaults",
@@ -241,46 +20,111 @@
     "goal": "Get the same flat-canvas behaviour as File > New > 2D Animation when the scene is built headless."
    },
    {
-    "id": "sk:gp-object-transform-keyframes",
-    "title": "Move, scale and keyframe whole GP objects",
-    "goal": "Slide, scale or rotate an entire drawing (parallax layers, simple moves) without redrawing it."
+    "id": "sk:gp-material-stroke-and-fill-components",
+    "title": "Build line and flat-colour materials from the Stroke and Fill sections",
+    "goal": "Have an ink material (outline only), flat colour materials (fill only) and optionally outline+fill materials for a cel-shaded character."
    },
    {
-    "id": "sk:gp-layer-stack-order-2d-layers",
-    "title": "Control overlap with layer order and '2D Layers' depth ordering",
-    "goal": "Make line art sit over colour and colour over shadow shapes regardless of where points are in depth."
+    "id": "sk:gp-line-over-fill-layers",
+    "title": "Colour under the line art on a separate Fills layer",
+    "goal": "Flat-colour a character without covering its outlines."
    },
    {
-    "id": "sk:gp-onion-skinning",
-    "title": "Configure onion skinning for in-betweening",
-    "goal": "See neighbouring drawings as ghosts so spacing and arcs between poses can be judged while drawing."
+    "id": "sk:gp-per-stroke-colour-override",
+    "title": "Override material colour per stroke or per point (Color Attribute)",
+    "goal": "Vary colour without multiplying material slots, e.g. slightly different tones per shape or a colour change along a stroke."
    },
    {
-    "id": "sk:gp-onion-skin-setup",
-    "title": "Configure onion skinning for in-betweening and loops",
-    "goal": "See neighbouring drawings as ghosts while checking spacing (useful for preview renders of a scripted animation too)."
+    "id": "sk:gp-2d-scene-setup",
+    "title": "Set up a 2D Grease Pencil scene (canvas, camera, layers)",
+    "goal": "Start a frame-by-frame 2D shot with a flat canvas seen through the camera and a line/fill layer stack ready to draw on."
+   },
+   {
+    "id": "sk:gp-closed-stroke-flat-fill",
+    "title": "Make flat colour areas as closed (cyclic) fill strokes",
+    "goal": "Colour a region without the interactive bucket tool by writing its boundary as one closed stroke."
+   },
+   {
+    "id": "sk:gp-export-png-sequence-alpha",
+    "title": "Export line art as a transparent PNG sequence",
+    "goal": "Hand animation frames to another program (or a compositor) with transparency preserved."
+   },
+   {
+    "id": "sk:gp-fill-watertight-gap-closure",
+    "title": "Close every gap before filling: what the Fill tool's gap closure teaches coded shapes",
+    "goal": "Get colour areas that never leak, whether they are made by clicking with the Fill tool or built as closed strokes by code."
    }
   ]
  },
  {
-  "cluster": 3,
+  "cluster": 1,
+  "areas": [
+   "animation",
+   "blender-gp",
+   "sketch"
+  ],
+  "n_sources": 3,
+  "skills": [
+   {
+    "id": "sk:gp-subdivide-smooth-coded-strokes",
+    "title": "Soften sparse coded strokes with Subdivide, Smooth and Simplify",
+    "goal": "Turn polygonal point lists into fluid lines, or thin out over-dense strokes for speed."
+   },
+   {
+    "id": "sk:gp-stroke-shape-controls",
+    "title": "Choose curve type, caps and direction for coded strokes",
+    "goal": "Get smooth outlines from few points and predictable stroke ends and ordering."
+   },
+   {
+    "id": "sk:gp-outline-envelope-multistroke-generators",
+    "title": "Generate outlines, envelopes and sketchy parallel lines from strokes",
+    "goal": "Derive extra line work procedurally: a contour around thick strokes, a construction-line look, or doubled sketch lines."
+   },
+   {
+    "id": "sk:gp-dot-dash-pattern-lines",
+    "title": "Dashed and dotted lines with the Dot Dash modifier",
+    "goal": "Turn a continuous stroke into stitches, a dotted motion trail or a dashed guide line."
+   },
+   {
+    "id": "sk:gp-modifier-stack-and-influence-filters",
+    "title": "Scope and order Grease Pencil modifiers with Influence filters",
+    "goal": "Make a modifier touch only the intended strokes (e.g. only ink lines) and keep the stack predictable."
+   },
+   {
+    "id": "sk:gp-offset-modifier-variation",
+    "title": "Move, stagger or scatter strokes with the Offset modifier",
+    "goal": "Shift a set of strokes as a block, or give each stroke/layer/material a progressive or random offset (snow, confetti, exploded layers)."
+   },
+   {
+    "id": "sk:gp-build-modifier-draw-on",
+    "title": "Draw-on and wipe-off reveals with the Build modifier",
+    "goal": "Make lines appear as if being drawn (titles, sketch-in of a character, a ribbon unrolling) or get erased."
+   },
+   {
+    "id": "sk:gp-uniform-and-scaled-thickness",
+    "title": "Reset line weight or scale it with the artwork",
+    "goal": "Keep line weight intentional when artwork is resized or when a messy thickness profile must be flattened."
+   },
+   {
+    "id": "sk:gp-mirror-array-repetition",
+    "title": "Symmetry and repetition with Mirror and Array modifiers",
+    "goal": "Draw half a symmetric design, or one element of a repeated pattern (snowflakes, garland bulbs, fence posts), and let modifiers produce the rest."
+   }
+  ]
+ },
+ {
+  "cluster": 2,
   "areas": [
    "blender-gp",
    "color",
-   "pipeline",
-   "scene"
+   "pipeline"
   ],
-  "n_sources": 2,
+  "n_sources": 3,
   "skills": [
    {
-    "id": "sk:gp-glow-and-blur-effects",
-    "title": "Glow for lights and Blur for depth",
-    "goal": "Make lamps, stars or candle flames bloom and push background objects out of focus."
-   },
-   {
-    "id": "sk:gp-shadow-and-rim-effects",
-    "title": "Drop shadow and rim light on a whole character with Shadow and Rim effects",
-    "goal": "Add a cast-shadow silhouette behind a character and a light edge on one side without drawing extra shapes."
+    "id": "sk:gp-layer-to-view-layer-passes",
+    "title": "Send chosen layers to their own view layer for separate compositing",
+    "goal": "Composite one group of layers differently from the rest (for example glare on the lights layer only) while everything stays in one Grease Pencil object."
    },
    {
     "id": "sk:gp-flat-unlit-render-and-antialiasing",
@@ -288,69 +132,473 @@
     "goal": "Keep palette colours exactly as chosen and avoid jagged or over-blurred line edges in the final frames."
    },
    {
+    "id": "sk:gp-layer-mask-clip-shading",
+    "title": "Clip cel shadows and highlights to a shape with layer masks",
+    "goal": "Draw shadow or highlight shapes loosely and have them show only inside the character's flat colour."
+   },
+   {
+    "id": "sk:gp-glow-and-blur-effects",
+    "title": "Glow for lights and Blur for depth",
+    "goal": "Make lamps, stars or candle flames bloom and push background objects out of focus."
+   },
+   {
+    "id": "sk:comp-glare-node-threshold-glow",
+    "title": "Glow only the bright things with the compositor Glare node",
+    "goal": "Add a soft halo to lights, stars and sparkles in the finished frame without one effect object per light."
+   },
+   {
+    "id": "sk:gp-shadow-and-rim-effects",
+    "title": "Drop shadow and rim light on a whole character with Shadow and Rim effects",
+    "goal": "Add a cast-shadow silhouette behind a character and a light edge on one side without drawing extra shapes."
+   },
+   {
     "id": "sk:gp-visual-effects-scope",
     "title": "Know what Visual Effects can and cannot do",
     "goal": "Choose between a visual effect, a modifier, or the compositor for a given look."
    },
    {
-    "id": "sk:gp-line-art-from-3d",
-    "title": "Generate outlines from 3D objects with Line Art",
-    "goal": "Get consistent ink lines around 3D props or sets that share the shot with hand-coded 2D characters."
+    "id": "sk:gp-layer-blend-opacity-tint",
+    "title": "Grade a layer with Blend Mode, Opacity, Tint and Stroke Thickness",
+    "goal": "Turn a layer of plain shapes into a shadow or light pass, or shift a whole layer's colour and line weight, without touching strokes."
+   },
+   {
+    "id": "sk:gp-layer-groups-from-python",
+    "title": "Organise a character in layer groups from Python",
+    "goal": "Keep head, body and limb layers of one object in named groups that can be hidden, locked, masked and reordered as units."
+   }
+  ]
+ },
+ {
+  "cluster": 6,
+  "areas": [
+   "animation"
+  ],
+  "n_sources": 3,
+  "skills": [
+   {
+    "id": "sk:anim-jump-mechanics",
+    "title": "Animate a jump: crouch, push-off, arc with a slow top, contact, absorb, recover",
+    "goal": "Produce a standing jump with weight, using a fixed set of key poses and frame positions."
+   },
+   {
+    "id": "sk:anim-arcs-for-in-betweens",
+    "title": "Move parts along arcs and check every in-between against the arc",
+    "goal": "Keep limbs, heads and thrown objects on natural curved paths so motion looks organic."
+   },
+   {
+    "id": "sk:anim-walk-personality-levers",
+    "title": "Change a walk's attitude with stride, bounce, lean, arm swing and timing",
+    "goal": "Turn the neutral cycle into happy, sad, proud, angry, tired, cautious or childlike without rebuilding it."
+   },
+   {
+    "id": "sk:anim-walk-cycle-frame-layout",
+    "title": "Lay out a 24-frame walk cycle: 1, 4, 7, 10, 13 and build it in passes",
+    "goal": "Place the key poses of a two-step cycle on the timeline and build the walk in an order that avoids rework."
+   },
+   {
+    "id": "sk:anim-walk-sneak-tiptoe",
+    "title": "Build a tiptoe sneak: slow step, toes first, high knees, body rocking back and forward",
+    "goal": "Show a character creeping quietly, with comic caution."
+   },
+   {
+    "id": "sk:anim-slow-in-slow-out-spacing",
+    "title": "Control speed with spacing: crowd drawings near the poses",
+    "goal": "Make a move accelerate out of a pose and decelerate into the next instead of travelling at constant speed."
+   },
+   {
+    "id": "sk:anim-walk-arm-swing-opposition-drag",
+    "title": "Swing the arms opposite the legs as pendulums with drag down the arm",
+    "goal": "Balance the legs with the arms and loosen the walk without losing the opposition."
+   },
+   {
+    "id": "sk:anim-bounce-plan-arcs-and-frames",
+    "title": "Plan a bouncing ball as decaying arcs with a frame count per bounce",
+    "goal": "Lay out a bounce sequence before drawing: where the contacts and tops are and how many frames each bounce gets."
+   },
+   {
+    "id": "sk:anim-pose-to-pose-keys-breakdowns",
+    "title": "Block pose to pose: golden poses, keys and extremes, breakdowns, then in-betweens",
+    "goal": "Build an action in passes so that poses and timing are settled before any smoothing is done."
+   }
+  ]
+ },
+ {
+  "cluster": 3,
+  "areas": [
+   "sketch"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:char-construct-from-volumes",
+    "title": "Build the figure from simple solids before drawing contours",
+    "goal": "Keep a character's forms consistent from any angle and give them volume and weight."
+   },
+   {
+    "id": "sk:char-head-height-proportions",
+    "title": "Set proportions in head units: realistic, stylised or chibi",
+    "goal": "Choose how tall a character is in heads and where the landmarks fall, so every drawing of it uses the same measurements."
+   },
+   {
+    "id": "sk:cloth-thick-garment-offset-silhouette",
+    "title": "Draw a thick coat as an offset shell: bigger silhouette, fewer and larger folds, heavy hems",
+    "goal": "Make winter clothing read as thick and warm, and keep the body underneath believable."
+   },
+   {
+    "id": "sk:char-model-sheet-turnaround",
+    "title": "Make a model pack: construction, turnaround, colour, expressions, poses",
+    "goal": "Fix a character once so that every later drawing, by anyone or by code, matches."
+   },
+   {
+    "id": "sk:age-child-versus-adult-cues",
+    "title": "Make a character read as a child: change proportions, not scale",
+    "goal": "Draw children and adults in the same scene so that age is clear from the silhouette and face layout alone."
+   },
+   {
+    "id": "sk:head-ball-brow-and-centre-lines",
+    "title": "Construct the head as a ball with a wrapped brow line and centre line, then hang the face in thirds",
+    "goal": "Get a head that can be turned to any view because the features are located on a solid, not on a flat oval."
+   },
+   {
+    "id": "sk:hair-volume-offset-above-skull",
+    "title": "Keep the hair silhouette outside the skull, and show that thickness under a hat",
+    "goal": "Avoid the 'painted-on' look: hair and headwear must add volume to the head in every view."
+   },
+   {
+    "id": "sk:head-profile-circle-muzzle-neck",
+    "title": "Build the profile from a circle, a front muzzle block and a tilted neck cylinder",
+    "goal": "Get a side view whose ear, eye and jaw are in the right place and whose skull has a back."
+   },
+   {
+    "id": "sk:char-silhouette-test",
+    "title": "Check the design and each key pose as a solid black silhouette",
+    "goal": "Confirm the character is recognisable and the action readable from outline alone."
    }
   ]
  },
  {
   "cluster": 5,
   "areas": [
-   "blender-gp",
    "color"
   ],
   "n_sources": 2,
   "skills": [
    {
-    "id": "sk:gp-per-stroke-colour-override",
-    "title": "Override material colour per stroke or per point (Color Attribute)",
-    "goal": "Vary colour without multiplying material slots, e.g. slightly different tones per shape or a colour change along a stroke."
+    "id": "sk:colour-60-30-10-area-budget",
+    "title": "Budget colour by area: about 60% dominant, 30% secondary, 10% accent",
+    "goal": "Distribute a three-colour palette so that one colour sets the mood and the accent stays rare enough to attract."
    },
    {
-    "id": "sk:gp-material-stroke-and-fill-components",
-    "title": "Build line and flat-colour materials from the Stroke and Fill sections",
-    "goal": "Have an ink material (outline only), flat colour materials (fill only) and optionally outline+fill materials for a cel-shaded character."
+    "id": "sk:colour-script-beat-strip",
+    "title": "Plan a sequence as a colour script: one tiny flat panel per story beat",
+    "goal": "Decide how colour changes over a whole sequence before any shot is painted, so that mood shifts are planned and the peak of the story is also the peak of the colour."
    },
    {
-    "id": "sk:gp-gradient-fill-color-ramp",
-    "title": "Shade an area with a linear or radial gradient fill",
-    "goal": "Add a soft tone change (sky, cheek blush, ground falloff) inside one fill without extra strokes."
+    "id": "sk:colour-simultaneous-contrast-compensate",
+    "title": "Judge and correct every colour against its neighbours (simultaneous contrast)",
+    "goal": "Predict how a fill will actually look once it sits on its background, and use the effect for accents."
    },
    {
-    "id": "sk:gp-holdout-cut-shapes",
-    "title": "Cut holes or erase with Holdout materials",
-    "goal": "Remove colour from what lies underneath (eye whites cut-outs, highlights cut into a shadow shape, see-through gaps) without editing the lower strokes."
+    "id": "sk:colour-saturation-arc-over-sequence",
+    "title": "Spend saturation along the story arc: drain it for the low beat, return it step by step",
+    "goal": "Carry mood across a sequence with overall saturation and warmth, keeping the most intense colour for the high point."
    },
    {
-    "id": "sk:gp-tint-hue-saturation-recolour",
-    "title": "Recolour passes with Tint and Hue/Saturation modifiers",
-    "goal": "Derive shadow tones, night versions or warm light spill from the base palette without new materials."
+    "id": "sk:colour-skin-under-coloured-light",
+    "title": "Keep skin alive under coloured light: tint the shadow with the ambience, keep the terminator saturated",
+    "goal": "Relight a character's skin for a coloured scene (blue night, warm lamp, purple ambience) without it turning grey or losing its identity."
+   },
+   {
+    "id": "sk:colour-character-background-separation",
+    "title": "Separate character from background: background as one close-valued group, character a full step away",
+    "goal": "Keep the character readable against every background it crosses, without outlining everything in black."
+   },
+   {
+    "id": "sk:colour-limited-palette-scheme",
+    "title": "Pick a limited palette from one colour scheme and fix it on a colour sheet",
+    "goal": "Keep characters and backgrounds harmonious and the design readable with few colours."
+   },
+   {
+    "id": "sk:colour-squint-and-greyscale-check",
+    "title": "Check every key frame by squinting: thumbnail, greyscale by luminance, count the masses",
+    "goal": "Catch value conflicts (figure merging with background, competing highlights) that colour hides."
+   },
+   {
+    "id": "sk:colour-gamut-mask-per-sequence",
+    "title": "Restrict each sequence to a region of the colour wheel (gamut mask)",
+    "goal": "Make every colour in a sequence belong to one mood by excluding whole hue families and capping saturation."
+   }
+  ]
+ },
+ {
+  "cluster": 9,
+  "areas": [
+   "scene"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:scene-small-house-box-and-roof",
+    "title": "Draw a small background house as a box with a roof, on the scene's horizon and light",
+    "goal": "A cottage that sits in the landscape at a believable size and does not fight the character."
+   },
+   {
+    "id": "sk:scene-hills-overlapping-silhouettes",
+    "title": "Draw hills as a few overlapping silhouettes stepped in value toward the sky",
+    "goal": "A simple rolling background that gives depth and a quiet stage for the character."
+   },
+   {
+    "id": "sk:scene-three-plane-layering-overlap",
+    "title": "Build every shot from overlapping foreground, midground and background planes",
+    "goal": "Give a flat 2D shot depth before any colour or camera trick, and decide where the character lives in it."
+   },
+   {
+    "id": "sk:scene-ground-contact-shadow",
+    "title": "Anchor the character with a dark contact shadow and a soft cast shadow",
+    "goal": "Stop a character, tree or house from looking pasted on or floating above the ground."
+   },
+   {
+    "id": "sk:scene-perspective-one-or-two-point",
+    "title": "Choose one-point or two-point perspective and build objects as boxes",
+    "goal": "Draw a road, a fence, a room or a house so its edges agree with the horizon of the shot."
+   },
+   {
+    "id": "sk:scene-figure-scale-on-ground-plane",
+    "title": "Scale and place a character by its feet on the ground plane",
+    "goal": "Put a character (or a second character, a tree, a house) at any depth at the right size, so it stands in the scene rather than on it."
+   },
+   {
+    "id": "sk:scene-atmospheric-perspective-per-plane",
+    "title": "Recede a plane with atmosphere: lighter darks, less contrast, less saturation, hue toward the sky",
+    "goal": "Set the colours of each background plane so its distance is readable without any line perspective."
+   },
+   {
+    "id": "sk:scene-value-grouping-thumbnail",
+    "title": "Plan the background in three or four value groups before drawing anything",
+    "goal": "Get a background that reads at a glance and leaves a clear place for the character."
+   },
+   {
+    "id": "sk:scene-background-subordinate-to-character",
+    "title": "Keep the background below the character in contrast, saturation, detail and edge sharpness",
+    "goal": "Make the character the first thing read in every frame, whatever the setting."
+   }
+  ]
+ },
+ {
+  "cluster": 11,
+  "areas": [
+   "animation"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:lipsync-acting-layer-over-speech",
+    "title": "Layer emotion and accents over lip sync: brows, lids, head, jaw size",
+    "goal": "Make a speaking character act, instead of a neutral face with a moving mouth."
+   },
+   {
+    "id": "sk:face-acting-fault-checklist",
+    "title": "Check a finished shot against the usual facial-acting faults",
+    "goal": "Catch dead eyes, mask faces and mechanical timing before delivery."
+   },
+   {
+    "id": "sk:face-fear-surprise-awe-separation",
+    "title": "Separate the three wide-eyed emotions: surprise, fear, awe",
+    "goal": "Stop wide eyes and raised brows from reading as the wrong emotion."
+   },
+   {
+    "id": "sk:face-chibi-readable-simplification",
+    "title": "Keep a simplified or chibi face readable: symbol eyes, small mouth, big brow moves",
+    "goal": "Make expressions read on a face with almost no detail, at small size on screen."
+   },
+   {
+    "id": "sk:acting-expression-change-staggered",
+    "title": "Change expression in stages: hold, processing beat, staggered reaction, hold",
+    "goal": "Make a change of expression look like a thought happening instead of a swap of drawings."
+   },
+   {
+    "id": "sk:anim-blink-timing",
+    "title": "Animate a blink with three eye drawings: shut fast, open through a half state",
+    "goal": "Add natural blinks to a held or acting character with minimal drawings."
+   },
+   {
+    "id": "sk:face-lid-rest-follow-and-overlap",
+    "title": "Eyelids: rest below fully open, overlap the iris, follow the gaze",
+    "goal": "Make eyes look alive and leave headroom for surprise."
+   },
+   {
+    "id": "sk:acting-eyes-lead-the-head-turn",
+    "title": "Gaze shift: eyes jump first, blink on big shifts, head follows on a dipping arc",
+    "goal": "Show that a character has noticed or decided something before it turns or moves."
+   },
+   {
+    "id": "sk:face-genuine-smile-cheeks-and-lids",
+    "title": "Make a smile real by lifting cheeks and lower lids with the mouth",
+    "goal": "Keep a happy face from looking pasted on, and control polite, forced or sinister smiles deliberately."
+   }
+  ]
+ },
+ {
+  "cluster": 0,
+  "areas": [
+   "animation"
+  ],
+  "n_sources": 1,
+  "skills": [
+   {
+    "id": "sk:fx-sparkle-pop-swell-shrink",
+    "title": "Animate a sparkle or glint: pop in, swell, turn, shrink away",
+    "goal": "Draw the short four-point glint used on ornaments, snow crystals, eyes and 'ta-da' moments."
+   },
+   {
+    "id": "sk:fx-candle-flame-flicker",
+    "title": "Flicker a candle flame: fixed base, leaning tip, three or more shapes, uneven holds",
+    "goal": "Animate a small steady flame (candle, lantern, match) as a short loop."
+   },
+   {
+    "id": "sk:fx-impact-puff-landing",
+    "title": "Kick up a landing puff: sharp sideways streaks for two or three frames, then a soft low cloud",
+    "goal": "Add dust or powder snow when a character lands, skids or drops something, to sell weight."
+   },
+   {
+    "id": "sk:fx-smoke-puff-expand-breakup",
+    "title": "Animate a puff: burst out fast, billow, open holes from the centre, thin away slowly",
+    "goal": "Draw a one-shot puff of smoke, steam or dust that appears and disappears convincingly."
+   },
+   {
+    "id": "sk:fx-design-clusters-no-popcorn",
+    "title": "Design FX from a few tracked blobs, with an irregular edge and big-medium-small pieces",
+    "goal": "Make smoke, dust, vapour and magic shapes that read as a silhouette and stay coherent from drawing to drawing."
+   },
+   {
+    "id": "sk:fx-fire-cycle-bubble-guide",
+    "title": "Animate a larger fire as rising bulges that pinch off, shrink and pop",
+    "goal": "Make a looping fireplace, campfire or torch flame with upward flow."
+   },
+   {
+    "id": "sk:fx-desync-instances",
+    "title": "Desynchronise repeated FX with phase offsets, varied periods and varied size",
+    "goal": "Turn one small cycle into a believable field (stars, flakes, puffs, bulbs) without drawing more cycles."
+   },
+   {
+    "id": "sk:fx-chimney-smoke-stream",
+    "title": "Make a continuous smoke column from one puff cycle repeated with staggered starts",
+    "goal": "Animate chimney smoke or kettle steam as an endless stream without drawing a long cycle."
+   },
+   {
+    "id": "sk:fx-three-beat-timing",
+    "title": "Time a one-shot effect as anticipation, impact, dissipation with a short front and a long tail",
+    "goal": "Give any burst, puff, flash or sparkle a readable shape in time instead of an even fade."
+   }
+  ]
+ },
+ {
+  "cluster": 4,
+  "areas": [
+   "animation",
+   "pipeline",
+   "scene"
+  ],
+  "n_sources": 1,
+  "skills": [
+   {
+    "id": "sk:cam-motivated-move-or-lock-off",
+    "title": "Move the camera only for a reason; otherwise lock it off",
+    "goal": "Decide whether a shot gets a camera move at all, and which single one."
+   },
+   {
+    "id": "sk:scene-vertical-moves-along-tall-axis",
+    "title": "Move along the tall axis or in depth in 9:16; keep sideways travel short",
+    "goal": "Choose character paths and camera moves that have room to play out in a narrow frame."
+   },
+   {
+    "id": "sk:cam-cut-with-marker-bound-cameras",
+    "title": "Make cuts in one Blender scene by binding cameras to timeline markers",
+    "goal": "Render a multi-shot piece from one scene and one timeline without re-keying a single camera with jumps."
+   },
+   {
+    "id": "sk:scene-shot-size-by-purpose",
+    "title": "Pick the shot size from what the viewer must read: place, body or face",
+    "goal": "Decide how much of the character and setting a shot shows before drawing anything."
+   },
+   {
+    "id": "sk:cam-2d-move-vocabulary-ortho",
+    "title": "Translate pan, tilt, truck and zoom into two orthographic camera channels",
+    "goal": "Know exactly which keyed property produces each named camera move in a flat 2D scene."
+   },
+   {
+    "id": "sk:cam-ease-camera-keys",
+    "title": "Ease every camera move in and out with the F-Curve easing modes",
+    "goal": "Make a camera move start and stop without a jolt, or make it snap on purpose."
+   },
+   {
+    "id": "sk:scene-headroom-retilt-on-zoom",
+    "title": "Keep the eyes on the upper-third line while the frame scales",
+    "goal": "Stop a push-in or pull-back from ending with a face in the middle of the frame or a clipped head."
+   },
+   {
+    "id": "sk:scene-thumbnail-board-animatic",
+    "title": "Plan the piece as thumbnails, then a timed animatic, before drawing final frames",
+    "goal": "Fix shot choice, framing, screen direction and timing while changes are still cheap."
+   },
+   {
+    "id": "sk:scene-screen-direction-axis",
+    "title": "Hold screen direction and each character's side of frame across cuts",
+    "goal": "Keep the viewer oriented about who is where and which way the action is going."
    }
   ]
  },
  {
   "cluster": 7,
   "areas": [
-   "blender-gp",
-   "sketch"
+   "color"
   ],
   "n_sources": 1,
   "skills": [
    {
-    "id": "sk:gp-closed-stroke-flat-fill",
-    "title": "Make flat colour areas as closed (cyclic) fill strokes",
-    "goal": "Colour a region without the interactive bucket tool by writing its boundary as one closed stroke."
+    "id": "sk:light-shadow-edge-hard-or-soft",
+    "title": "Choose hard or soft shadow edges from the light's size and the shadow's distance",
+    "goal": "Make the edge quality of each shadow say what kind of light is in the scene."
    },
    {
-    "id": "sk:gp-stroke-shape-controls",
-    "title": "Choose curve type, caps and direction for coded strokes",
-    "goal": "Get smooth outlines from few points and predictable stroke ends and ordering."
+    "id": "sk:light-core-band-and-bounce-second-tone",
+    "title": "Spend a second shadow tone on a core band at the edge and bounce light on the far side",
+    "goal": "Make a rounded form turn inside its shadow without leaving the cel look."
+   },
+   {
+    "id": "sk:light-terminator-ellipse-on-round-forms",
+    "title": "Run the shadow edge on a ball-like form as a half-ellipse set by a 3D light direction",
+    "goal": "Place the light/shadow boundary on heads, bodies, mittens and ornaments where a real light would put it, instead of a fixed-width border."
+   },
+   {
+    "id": "sk:light-diffuse-overcast-mode",
+    "title": "Shade for soft or overcast light with up-facing planes lighter and no terminator",
+    "goal": "Light snowy overcast days, fog, or interiors with no single strong lamp without inventing a fake key."
+   },
+   {
+    "id": "sk:light-cast-shadow-part-onto-part",
+    "title": "Cast one body part's shadow onto another as its shifted silhouette, clipped to the receiver",
+    "goal": "Add the shadows that tie parts together - head on neck, hair on forehead, nose on lip, arm on torso, hat brim or collar on what is under it."
+   },
+   {
+    "id": "sk:light-occlusion-contact-accents",
+    "title": "Add small dark occlusion accents wherever forms touch or fold",
+    "goal": "Ground objects and separate overlapping parts, under any lighting including flat overcast light."
+   },
+   {
+    "id": "sk:light-below-and-behind-directions",
+    "title": "Handle light from below and from behind as reversed versions of the normal pattern",
+    "goal": "Shade a figure standing over a glowing floor or low lamp, or in front of a bright window, tree or moon."
+   },
+   {
+    "id": "sk:light-specular-spot-placement-by-material",
+    "title": "Place specular spots between the form's centre and its brightest lit point, sized by glossiness",
+    "goal": "Make ornaments, eyes, buttons, boots and wet or polished things look glossy, and keep matte things matte."
+   },
+   {
+    "id": "sk:light-terminator-cylinder-and-box",
+    "title": "Shade limbs as cylinders (a straight edge parallel to the axis) and boxes as whole faces",
+    "goal": "Put the shadow edge correctly on arms, legs, necks, trunks, gift boxes and buildings."
    }
   ]
  }

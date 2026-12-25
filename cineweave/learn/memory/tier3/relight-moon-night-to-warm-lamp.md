@@ -2,7 +2,7 @@
 id: relight-moon-night-to-warm-lamp
 title: Đổi ánh sáng giữa đêm trăng và đèn ấm, có viền sáng và quầng sáng
 area: color
-uses: [sk:colour-light-vs-local-night-lamp, sk:colour-warm-cool-contrast, sk:colour-cel-shadow-one-tone, sk:colour-highlight-and-rim-light, sk:colour-value-contrast-focal-point, sk:colour-coloured-line-art, sk:gp-glow-and-blur-effects, sk:gp-shadow-and-rim-effects, sk:gp-visual-effects-scope, sk:gp-gradient-fill-color-ramp, sk:gp-tint-hue-saturation-recolour, sk:gp-layer-blend-opacity-tint, co:local-colour, co:rim-light, co:visual-effect]
+uses: [sk:colour-light-vs-local-night-lamp, sk:colour-warm-cool-contrast, sk:colour-cel-shadow-one-tone, sk:colour-highlight-and-rim-light, sk:colour-value-contrast-focal-point, sk:colour-coloured-line-art, sk:gp-glow-and-blur-effects, sk:gp-shadow-and-rim-effects, sk:gp-visual-effects-scope, sk:gp-gradient-fill-color-ramp, sk:gp-tint-hue-saturation-recolour, sk:gp-layer-blend-opacity-tint, sk:light-local-source-facing-and-falloff-bands, sk:fx-glow-core-halo, sk:comp-glare-node-threshold-glow, sk:colour-skin-under-coloured-light, sk:light-ground-shadow-length-and-contact, sk:scene-ground-contact-shadow, co:local-colour, co:rim-light, co:visual-effect]
 status: draft
 ---
 ## Khi nào dùng
@@ -18,7 +18,8 @@ Cần đã có tô phẳng + một tông bóng (`flat-colour-cel-shadow-coloured
 3. Trạng thái đêm: đẩy mọi màu gốc về phía xanh lam, hạ value, tăng tương phản; màu đỏ phải tối đi nhiều hơn xanh
    lam và xanh lục. Đêm không phải "ban ngày tối hơn". (sk:colour-light-vs-local-night-lamp)
 4. Trạng thái đèn: chỉ nơi ánh đèn với tới mới dùng palette ấm; phần còn lại vẫn ở palette đêm. Tầm với của đèn
-   ngắn — đừng chiếu ấm đều cả cảnh. (sk:colour-light-vs-local-night-lamp)
+   ngắn — đừng chiếu ấm đều cả cảnh. (sk:colour-light-vs-local-night-lamp,
+   sk:light-local-source-facing-and-falloff-bands)
 5. Bóng mang nhiệt độ ngược ánh sáng: dưới đèn ấm bóng ngả lam-tím; để một bên áp đảo, bên kia làm điểm nhấn.
    (sk:colour-warm-cool-contrast, sk:colour-cel-shadow-one-tone)
 6. Mỗi nguồn một hướng: bóng do đèn đổ ra xa đèn; ánh trăng lúc này lùi về phía sau làm đèn ven.
@@ -31,7 +32,8 @@ Cần đã có tô phẳng + một tông bóng (`flat-colour-cel-shadow-coloured
    (sk:colour-light-vs-local-night-lamp, sk:colour-value-contrast-focal-point)
 10. Đặt phần phát sáng (bóng đèn đã bật, ngôi sao, mặt trăng, ô cửa sổ) vào object riêng rồi gắn Glow cho object
     đó; hiệu ứng tác động cả object nên không để chung với thứ không được toả sáng.
-    (sk:gp-glow-and-blur-effects, sk:gp-visual-effects-scope, co:visual-effect)
+    (sk:gp-glow-and-blur-effects, sk:gp-visual-effects-scope, co:visual-effect, sk:fx-glow-core-halo,
+    sk:comp-glare-node-threshold-glow)
 11. Vũng sáng hắt xuống nền: một mảng gradient toả tròn, mép trong suốt dần. (sk:gp-gradient-fill-color-ramp)
 12. Chuyển trạng thái: dùng một trọng số w chạy 0 → 1 theo thời gian; ở mỗi hình vẽ, pha màu nhân và hướng sáng
     theo w rồi vẽ lại màu. (suy ra) — `char.Light(w)`, `xmas.light_w`.
@@ -40,11 +42,12 @@ Cần đã có tô phẳng + một tông bóng (`flat-colour-cel-shadow-coloured
 14. Trình tự bật đèn: nguồn sáng xuất hiện trước, quầng và vũng sáng lớn dần, màu trên nhân vật đổi theo sau.
     (suy ra)
 15. Buộc nhân vật vào cảnh: phủ màu môi trường của cảnh lên nhân vật ở mức một phần.
-    (sk:colour-light-vs-local-night-lamp)
+    (sk:colour-light-vs-local-night-lamp, sk:colour-skin-under-coloured-light)
 16. Tính lại màu nét sau khi đổi ánh sáng (nét suy ra từ tô thì tự theo; nét đặt tay thì không).
     (sk:colour-coloured-line-art)
 17. Bóng đổ dưới chân: một hình bầu dục riêng trên nền, nhỏ và nhạt đi khi nhân vật rời đất. (suy ra) — cách khác:
-    hiệu ứng Shadow lấy luôn bóng dáng của object (sk:gp-shadow-and-rim-effects).
+    hiệu ứng Shadow lấy luôn bóng dáng của object (sk:gp-shadow-and-rim-effects). Độ dài bóng theo góc đèn và bóng
+    tiếp xúc: sk:light-ground-shadow-length-and-contact, sk:scene-ground-contact-shadow.
 
 ## Tham số khi vẽ bằng mã
 - `char.LIGHTS` (nhân trên giá trị sRGB): trăng — sáng (0.88, 0.90, 1.00), bóng (0.56, 0.55, 0.86), hướng 130°;
@@ -68,7 +71,10 @@ Cần đã có tô phẳng + một tông bóng (`flat-colour-cel-shadow-coloured
 - Giá mỗi object có glow (1080x1920, 8 mẫu nét): khoảng +1.3–1.5 s/khung với 4 mẫu hiệu ứng, +2.3 s với 8, +4 s với 16.
 - Vũng sáng: `gk.radial_spot(d, x, y, 4.2, [("#ffd28a", 0.55), ("#ffc070", 0.25), ("#ffb060", 0.0)])`, object ép dẹt
   theo chiều dọc còn 0.33 để thành hình bầu dục nằm trên mặt đất.
-- Bóng dưới chân: `k = 1 / (1 + 0.9·y)` (y = độ cao khỏi đất); bầu dục 0.95k × 0.16k, `fill_opacity = 0.75k`.
+- Bóng dưới chân: `k = 1 / (1 + 0.9·y)` (y = độ cao khỏi đất); bầu dục phụ thuộc trạng thái
+  sáng `w`: tâm lệch `(0.22·(1−w) − 0.80·w)·k` (dưới trăng lệch phải, dưới đèn cây dài sang trái), bán trục
+  `(0.95 + 0.55·w)·k` × `(0.16 + 0.02·w)·k`, `fill_opacity = (0.70 + 0.15·w)·k`; thêm hai bầu dục tiếp xúc dưới chân
+  khi `y < 0.02`. Vẫn là bầu dục cách điệu, ngắn hơn độ dài hình học `h·cot(góc cao)`.
 - Ngưỡng của nguồn: đèn ven mạnh khoảng 16 lần đèn chính thì nhân vật thành bóng đen (chỉ dùng khi cố ý).
 - Đèn chính: lệch 30–45° sang bên, cao 30–45° (nguồn). 35° của đèn ấm nằm trong khoảng; trăng ở 130° thì cao 50°.
 

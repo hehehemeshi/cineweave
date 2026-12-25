@@ -2,7 +2,7 @@
 id: gp-scripted-scene-flat-render
 title: Dựng cảnh 2D Grease Pencil bằng mã và render màu phẳng
 area: pipeline
-uses: [sk:gp-2d-scene-setup, sk:gp-2d-template-scene-defaults, sk:gp-data-model-points-strokes-layers, sk:gp-layer-stack-order-2d-layers, sk:gp-material-stroke-and-fill-components, sk:gp-closed-stroke-flat-fill, sk:gp-per-stroke-colour-override, sk:gp-stroke-shape-controls, sk:gp-frame-by-frame-keys, sk:gp-object-transform-keyframes, sk:gp-visual-effects-scope, sk:gp-flat-unlit-render-and-antialiasing, sk:gp-export-png-sequence-alpha, co:stroke-depth-order, co:gp-keyframe]
+uses: [sk:gp-2d-scene-setup, sk:gp-2d-template-scene-defaults, sk:gp-data-model-points-strokes-layers, sk:gp-layer-stack-order-2d-layers, sk:gp-material-stroke-and-fill-components, sk:gp-closed-stroke-flat-fill, sk:gp-per-stroke-colour-override, sk:gp-stroke-shape-controls, sk:gp-frame-by-frame-keys, sk:gp-object-transform-keyframes, sk:gp-visual-effects-scope, sk:gp-flat-unlit-render-and-antialiasing, sk:gp-export-png-sequence-alpha, sk:gp-frames-api-retime-reuse-tag, sk:gp-fill-watertight-gap-closure, sk:gp-drawing-stroke-buffer-api, sk:gp-primitive-shape-helpers, sk:pipeline-video-colour-range-and-tags, sk:cam-lens-settings-ortho-shift-clip, co:stroke-depth-order, co:gp-keyframe]
 status: draft
 ---
 ## Khi nào dùng
@@ -17,20 +17,24 @@ Làm việc này trước mọi playbook khác. Không phủ cảnh có vật 3D
    mọi điểm nằm trên mặt phẳng Front (X-Z), nhìn qua camera. (sk:gp-2d-template-scene-defaults)
 3. Dùng camera trực giao nhìn dọc trục +Y, để 1 đơn vị thế giới luôn bằng một số pixel cố định. (suy ra) — nguồn chỉ
    nói "nhìn qua camera"; lựa chọn trực giao là của `gpkit.setup_scene`, đã kiểm trong `studio/API-NOTES.md` §1.
+   Thiết lập ống kính trực giao bằng mã: sk:cam-lens-settings-ortho-shift-clip.
 4. Tách cảnh thành nhiều GP object: mỗi thứ phải đi trước/sau thứ khác, hoặc cần hiệu ứng riêng (glow, blur), là một
    object; đặt mỗi object một độ sâu Y khác nhau. Hiệu ứng tác động cả object, không lọc được theo layer.
    (sk:gp-layer-stack-order-2d-layers, sk:gp-visual-effects-scope, sk:gp-object-transform-keyframes)
 5. Trong mỗi object: đặt thứ tự chồng theo layer (`2D Layers`), tạo layer từ dưới lên theo đúng thứ tự che nhau:
    tô → bóng → nét. Giữ object phẳng trên mặt của nó. (sk:gp-layer-stack-order-2d-layers, co:stroke-depth-order)
 6. Tạo keyframe cho layer ở khung đầu tiên nó phải hiện; nét chỉ tồn tại bên trong keyframe, và một hình hiện cho
-   tới keyframe kế tiếp của layer đó. (sk:gp-data-model-points-strokes-layers, sk:gp-frame-by-frame-keys, co:gp-keyframe)
+   tới keyframe kế tiếp của layer đó. (sk:gp-data-model-points-strokes-layers, sk:gp-frame-by-frame-keys,
+   co:gp-keyframe, sk:gp-frames-api-retime-reuse-tag)
 7. Tạo vật liệu theo vai: một vật liệu nét (ink), một vật liệu tô (fill). Đổi màu về sau bằng cách sửa vật liệu.
    (sk:gp-material-stroke-and-fill-components)
 8. Cần nhiều màu tô thì ghi màu lên từng nét (colour attribute) thay vì nhân số vật liệu.
    (sk:gp-per-stroke-colour-override)
-9. Mỗi mảng màu là một nét kín (cyclic) có fill, không dùng công cụ đổ màu tương tác. (sk:gp-closed-stroke-flat-fill)
+9. Mỗi mảng màu là một nét kín (cyclic) có fill, không dùng công cụ đổ màu tương tác. (sk:gp-closed-stroke-flat-fill,
+   sk:gp-fill-watertight-gap-closure)
 10. Viết mỗi nét là một dãy điểm có thứ tự; độ dày và độ đục ghi theo từng điểm, vật liệu theo từng nét. Chọn kiểu
-    đường cong / mật độ điểm đủ để không thấy góc gãy. (sk:gp-data-model-points-strokes-layers, sk:gp-stroke-shape-controls)
+    đường cong / mật độ điểm đủ để không thấy góc gãy. (sk:gp-data-model-points-strokes-layers,
+    sk:gp-stroke-shape-controls, sk:gp-drawing-stroke-buffer-api, sk:gp-primitive-shape-helpers)
 11. Tắt ánh sáng trên cả object lẫn layer để màu không bị đèn cảnh làm đổi. (sk:gp-flat-unlit-render-and-antialiasing)
 12. Chỉnh khử răng cưa riêng của Grease Pencil (số mẫu siêu lấy mẫu), không phải số mẫu của engine.
     (sk:gp-flat-unlit-render-and-antialiasing)
@@ -38,7 +42,7 @@ Làm việc này trước mọi playbook khác. Không phủ cảnh có vật 3D
 14. Vật chỉ trượt / phóng to cả khối (lớp nền, vũng sáng) thì đặt key biến đổi cho object hoặc layer, không vẽ lại.
     (sk:gp-object-transform-keyframes)
 15. Xuất chuỗi PNG rồi ghép mp4. Cần nền trong suốt thì bật film transparent và ghi RGBA.
-    (sk:gp-export-png-sequence-alpha)
+    (sk:gp-export-png-sequence-alpha, sk:pipeline-video-colour-range-and-tags)
 
 ## Tham số khi vẽ bằng mã
 - `gk.setup_scene(1080, 1920, fps=24, frames=(1, N), frame_width=9.0, bg=..., samples=8)`: khung nhìn x ∈ [-4.5, 4.5],

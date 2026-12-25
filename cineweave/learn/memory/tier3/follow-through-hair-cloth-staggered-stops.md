@@ -2,7 +2,7 @@
 id: follow-through-hair-cloth-staggered-stops
 title: Follow-through cho tóc và vải, các bộ phận dừng so le
 area: animation
-uses: [sk:anim-follow-through-drag-settle, sk:anim-overlap-chain-offset, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:anim-arcs-for-in-betweens, sk:gp-layer-transform-and-parent-cutout, sk:gp-cutout-rig-armature-lattice-hook, co:follow-through, co:drag, co:overlapping-action, co:settle, co:moving-hold]
+uses: [sk:anim-follow-through-drag-settle, sk:anim-overlap-chain-offset, sk:anim-pose-to-pose-keys-breakdowns, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:anim-arcs-for-in-betweens, sk:gp-layer-transform-and-parent-cutout, sk:gp-cutout-rig-armature-lattice-hook, sk:anim-tail-c-s-reversal, co:follow-through, co:drag, co:overlapping-action, co:settle, co:moving-hold, co:wave-principle]
 status: practiced
 ---
 ## Khi nào dùng
@@ -38,7 +38,7 @@ dừng rồi lắng; và (b) các bộ phận của chính cơ thể (đầu, ta
 12. Cách làm C (cut-out): bộ phận nằm trên layer riêng gắn vào pivot, hoặc bị kéo bởi hook / lattice; đặt key cho
     pivot lệch vài khung. (sk:gp-layer-transform-and-parent-cutout, sk:gp-cutout-rig-armature-lattice-hook)
 13. Vật phấp phới liên tục (cờ, khăn trong gió): giữ cố định gốc, vẽ một đường cong chữ S, mỗi khung dịch đỉnh sóng
-    về phía đầu mút. (sk:anim-overlap-chain-offset)
+    về phía đầu mút. (sk:anim-overlap-chain-offset, sk:anim-tail-c-s-reversal, co:wave-principle)
 14. Để phần mềm lắng nốt **trong** lúc thân giữ dáng: đó cũng là thứ làm hold không chết.
     (sk:anim-holds-and-moving-holds, co:moving-hold)
 15. Giữ biên độ của phần mềm dưới hành động chính; nếu mắt bị kéo về phía khăn / tóc thì giảm bớt.
@@ -52,20 +52,20 @@ dừng rồi lắng; và (b) các bộ phận của chính cơ thể (đầu, ta
 - Chuỗi khớp: mỗi khớp trễ 1–3 khung sau khớp cha (24 fps). Sóng liên tục: 8–12 khung một chu kỳ.
 - Lắng: 2–3 nhịp vung; mỗi nhịp khoảng 1/2 nhịp trước. Ví dụ của nguồn: thân dừng ở khung 10, tóc xa nhất ở 12, quay
   về ở 13, nghỉ ở 14. Bài tập của nguồn: thân dừng ở khung 48, đuôi lắng hẳn trước khung 72 (24 khung).
-- Lệch thời gian trong `xmas.py` (khung ở 24 fps): `LAG = {head_tilt: 2.0, pitch: 1.5, yaw: 1.5, arm_n: 2.0}`; tắt hẳn
+- Lệch thời gian trong `xmas.py` (khung ở 24 fps): `LAG = {brow: 1.0, brow_tilt: 1.0, mouth: 2.0, head_tilt: 3.0, pitch: 2.0, yaw: 2.0, arm_n: 2.0,
+  shoulder_tilt: 1.0}`; tắt hẳn
   trong cú nhảy (khung 40–64), mở dần trong 6 khung ở hai đầu.
-- Quả bông mũ (`xmas.simulate`): `v = 0.62·v + 0.30·(đích − vị trí)`, mỗi khung một bước; lệch tối đa 0.22 đơn vị.
-  Tính từ hai hệ số này (không phải từ nguồn): chu kỳ khoảng 11 khung, lần vung quá đầu tiên sau 5 khung, mỗi nhịp
-  còn khoảng 0.27 lần nhịp trước → thấy được chừng 2 nhịp. Muốn đúng "mỗi nhịp một nửa" thì hệ số giữ vận tốc khoảng
-  0.78 thay cho 0.62 (tính ra 0.51; chưa render thử).
+- Quả bông mũ (`xmas.simulate`): `v = 0.78·v + 0.30·(đích − vị trí)`, mỗi khung một bước; lệch tối đa 0.22 đơn vị.
+  Hệ số giữ vận tốc 0.78 cho mỗi nhịp còn khoảng một nửa nhịp trước (tính ra 0.51, không phải từ nguồn). Bản đầu dùng
+  0.62: mỗi nhịp chỉ còn 0.27, tắt quá nhanh.
 - Đuôi khăn: chuỗi 4 điểm, 3 đoạn dài 0.30; 2 bước con mỗi khung; giữ vận tốc 0.90 mỗi bước con; trọng lực −0.016
   đơn vị mỗi bước con; 8 vòng ép độ dài; gió ngang `0.004·sin(0.21·f) − 0.002`; chặn không cho xuyên qua thân
   (x ≤ x nút + 0.25).
 - Từ luyện tập (`memory/practice.jsonl`, kết quả "mixed"): gió 0.012 (gần bằng trọng lực 0.016) làm khăn bay ngang
   lúc đứng yên; hạ còn 0.004 (1/4 trọng lực) thì ổn. Việc khăn có lắng trong 2–3 nhịp hay không **chưa được kiểm bằng
   mắt** trên video.
-- Mô phỏng chạy trong toạ độ nhân vật với gốc đặt ở (0, 0): chuyển động của gốc (cú nhảy) **không** truyền vào khăn,
-  chỉ có nghiêng, nhún và ép-giãn của thân truyền vào. Muốn khăn bị bỏ lại khi nhảy thì truyền `roots` thật vào.
+- Mô phỏng nhận `roots` thật của nhân vật, nên quãng bay của cú nhảy truyền vào khăn và quả bông. Bản đầu đặt gốc ở
+  (0, 0): khăn chỉ phản ứng với nghiêng, nhún và ép-giãn của thân.
 - Cut-out: `gk.pivot(name, at=(x, y), layers=[...])` rồi `gk.key(pivot, f, rot=..., interp=...)`; quay ngược chiều kim
   đồng hồ là góc dương; chuỗi pivot qua tham số `parent`.
 

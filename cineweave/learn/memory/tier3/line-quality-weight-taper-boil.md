@@ -2,7 +2,7 @@
 id: line-quality-weight-taper-boil
 title: Chất lượng nét - độ dày, vuốt đầu nét và rung nét (line boil)
 area: sketch
-uses: [sk:line-weight-hierarchy-cleanup, sk:gp-brush-radius-strength, sk:rotoscope-simplify-silhouette, sk:gp-data-model-points-strokes-layers, sk:gp-stroke-shape-controls, sk:gp-subdivide-smooth-coded-strokes, sk:gp-closed-stroke-flat-fill, sk:colour-coloured-line-art, sk:gp-noise-line-boil, sk:gp-modifier-stack-and-influence-filters, sk:gp-pass-index-targeting, sk:gp-thickness-opacity-modifiers, sk:gp-outline-envelope-multistroke-generators, sk:anim-holds-and-moving-holds, co:line-weight, co:line-boil, co:gp-point]
+uses: [sk:line-weight-hierarchy-cleanup, sk:gp-brush-radius-strength, sk:rotoscope-simplify-silhouette, sk:gp-data-model-points-strokes-layers, sk:gp-stroke-shape-controls, sk:gp-subdivide-smooth-coded-strokes, sk:gp-closed-stroke-flat-fill, sk:colour-coloured-line-art, sk:gp-noise-line-boil, sk:gp-modifier-stack-and-influence-filters, sk:gp-pass-index-targeting, sk:gp-thickness-opacity-modifiers, sk:gp-outline-envelope-multistroke-generators, sk:anim-holds-and-moving-holds, sk:gp-uniform-and-scaled-thickness, co:line-weight, co:line-boil, co:gp-point]
 status: draft
 ---
 ## Khi nào dùng
@@ -47,7 +47,8 @@ nhẹ giữa các hình. Áp cho hàm vẽ nét dùng chung của nhân vật v�
     (sk:gp-noise-line-boil)
 17. Hình giữ lâu: tối thiểu là hai bản vẽ gần giống nhau phơi xen kẽ. (sk:anim-holds-and-moving-holds)
 18. Muốn đổi độ dày cả một lượt nét mà giữ nguyên chỗ phồng / vuốt: nhân bằng hệ số (modifier Thickness, không bật
-    Uniform), hoặc đổi tham số bề rộng gốc của hàm vẽ. (sk:gp-thickness-opacity-modifiers)
+    Uniform), hoặc đổi tham số bề rộng gốc của hàm vẽ. (sk:gp-thickness-opacity-modifiers,
+    sk:gp-uniform-and-scaled-thickness)
 19. (Tuỳ chọn) vẻ phác thảo: nhân đôi nét lệch nhẹ hoặc kéo dài đầu nét quá góc bằng modifier sinh nét, lọc theo
     layer nét. (sk:gp-outline-envelope-multistroke-generators)
 

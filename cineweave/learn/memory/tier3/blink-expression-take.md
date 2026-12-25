@@ -2,7 +2,7 @@
 id: blink-expression-take
 title: Chớp mắt, đổi biểu cảm và phản ứng (take)
 area: animation
-uses: [sk:anim-blink-timing, sk:anim-take-anticipation-accent-settle, sk:anim-anticipation-before-action, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:anim-exaggeration-with-restraint, sk:anim-overlap-chain-offset, sk:anim-appeal-readable-design, sk:char-model-sheet-turnaround, sk:colour-value-contrast-focal-point, sk:colour-coloured-line-art, sk:gp-time-offset-loops-and-pose-switching, co:moving-hold, co:anticipation, co:settle]
+uses: [sk:anim-blink-timing, sk:anim-take-anticipation-accent-settle, sk:anim-anticipation-before-action, sk:anim-holds-and-moving-holds, sk:anim-secondary-action-supports-main, sk:anim-exaggeration-with-restraint, sk:anim-overlap-chain-offset, sk:anim-appeal-readable-design, sk:char-model-sheet-turnaround, sk:colour-value-contrast-focal-point, sk:colour-coloured-line-art, sk:gp-time-offset-loops-and-pose-switching, sk:face-expression-recipes-eight-emotions, sk:acting-expression-change-staggered, sk:acting-eyes-lead-the-head-turn, co:moving-hold, co:anticipation, co:settle, co:gaze-lead]
 status: draft
 ---
 ## Khi nào dùng
@@ -13,12 +13,12 @@ mừng rỡ) theo nhịp lấy đà – nhấn – lắng. Thân đã được d
 ## Các bước
 **Biểu cảm**
 1. Lập bảng biểu cảm trước: khoảng sáu khuôn mặt (vui, buồn, giận, ngạc nhiên, nghi ngờ, chán) trên cùng một cấu
-   trúc đầu, chỉ đổi mắt, mày, miệng. (sk:char-model-sheet-turnaround)
+   trúc đầu, chỉ đổi mắt, mày, miệng. (sk:char-model-sheet-turnaround, sk:face-expression-recipes-eight-emotions)
 2. Giữ khuôn mặt đủ đơn giản để đọc trong một cái liếc. (sk:anim-appeal-readable-design)
 3. Mỗi biểu cảm cần người xem đọc được thì giữ khoảng nửa giây trở lên; giữ bằng moving hold, không đứng hình.
    (sk:anim-holds-and-moving-holds, co:moving-hold)
 4. Đặt lúc đổi biểu cảm **trước hoặc sau** một động tác lớn của thân, không đặt giữa động tác.
-   (sk:anim-secondary-action-supports-main)
+   (sk:anim-secondary-action-supports-main, sk:acting-expression-change-staggered)
 5. Giữ nét đậm nhất và tương phản mạnh nhất của cả hình ở mắt. (sk:colour-value-contrast-focal-point,
    sk:colour-coloured-line-art)
 
@@ -31,7 +31,7 @@ mừng rỡ) theo nhịp lấy đà – nhấn – lắng. Thân đã được d
 10. Rải các lần chớp không đều nhau, cách nhau vài giây. (sk:anim-blink-timing)
 11. Chớp có diễn xuất: đầu cúi nhẹ khi mi khép, ngẩng nhẹ và mắt mở to hơn bình thường một chút sau đó. Khi quay
     đầu, đặt một lần chớp ở giữa cú quay; mắt tới đích trước, rồi đầu, vai. (sk:anim-blink-timing,
-    sk:anim-overlap-chain-offset)
+    sk:anim-overlap-chain-offset, sk:acting-eyes-lead-the-head-turn, co:gaze-lead)
 12. Nếu mắt / miệng là một kho hình vẽ sẵn thay vì tham số: lưu mỗi trạng thái ở một keyframe và chọn hình theo số
     bằng Time Offset kiểu Fixed Frame. (sk:gp-time-offset-loops-and-pose-switching)
 
@@ -66,8 +66,9 @@ mừng rỡ) theo nhịp lấy đà – nhấn – lắng. Thân đã được d
   nhấn `AWE` với `sy=1.06`, đi tới bằng kiểu `over` (6 khung); khung 79 lắng về `AWE` (`sy=1.0`, 8 khung); giữ tới
   khung 94 (15 khung) với `head_tilt` 0 → 3°, `mouth` 0.55 → 0.7.
 - Hold cho biểu cảm: 12 khung là vừa đủ, 16–18 thoải mái, từ 24 là dài.
-- Giới hạn hiện tại của `char.py`: không có tham số nghiêng mày (giận / buồn), không có miệng trễ xuống, không có mi
-  trên che nửa mắt (nghi ngờ / chán) → trong sáu biểu cảm của bảng mới làm được vui, ngạc nhiên và mặt nghỉ.
+- Giới hạn hiện tại của `char.py`: đã có `brow_tilt` (−1 quyết tâm … +1 ngỡ ngàng, lo) và `eye_wide`; chưa có miệng
+  trễ xuống, chưa có mi trên che nửa mắt (nghi ngờ / chán), chưa có hướng nhìn của con ngươi, hai mày luôn đối xứng
+  → làm được vui, ngạc nhiên, ngỡ ngàng, quyết tâm và mặt nghỉ.
 
 ## Kiểm tra trước khi coi là xong
 - [ ] Ba hình mắt chồng lên nhau khít vị trí: đường mi của mắt nhắm nằm trong phạm vi con mắt mở.

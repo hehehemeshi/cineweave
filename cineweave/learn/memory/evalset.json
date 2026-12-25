@@ -602,5 +602,622 @@
   "lang": "en",
   "type": "prereq",
   "area": "scene"
+ },
+ {
+  "q": "Ngọn lửa trên cây nến của tôi lắc qua lắc lại đều đặn như con lắc đồng hồ, nhìn rất giả. Cần mấy hình vẽ, phần nào của lửa phải đứng nguyên, phần nào được đung đưa, và mỗi hình để bao nhiêu khung?",
+  "gold": [
+   "sk:fx-candle-flame-flicker"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "A small cloud should pop out when the kettle lid lifts and then be gone. Mine swells and deflates like a balloon. How does a cloud like that really grow, and what should happen to its shape as it goes away?",
+  "gold": [
+   "sk:fx-smoke-puff-expand-breakup"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "I animated one short flutter for a single piece of confetti and pasted sixty copies across the frame. They all flap in unison like a marching band. How do I make the crowd feel random without animating any more versions?",
+  "gold": [
+   "sk:fx-desync-instances"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Cảnh cây thông được bật đèn: đúng lúc bật phải có một khoảnh khắc bừng lên cho đã mắt, sau đó dây bóng đèn sáng tắt lần lượt chạy dọc thân cây, và mỗi bóng phải trông như đang toả sáng thật trên nền đêm.",
+  "gold": [
+   "sk:fx-magic-tada-burst",
+   "sk:fx-fairy-lights-patterns",
+   "sk:fx-glow-core-halo"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "A four-second night shot of a cottage has to repeat forever: an unbroken column of smoke rising from the chimney, stars that shimmer gently instead of strobing, and no visible hiccup where the end of the clip meets its start.",
+  "gold": [
+   "sk:fx-chimney-smoke-stream",
+   "sk:fx-star-twinkle",
+   "sk:fx-loop-closure"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Tôi muốn chiếc đèn lồng trông như tự phát sáng giữa nền tối chứ không phải một hình tròn màu vàng. Hiện tượng ánh sáng tràn qua mép vùng chói mà ta đang bắt chước mang tên gì? Và cần biết sẵn kiểu tô chuyển màu nào để dựng các quầng?",
+  "gold": [
+   "sk:fx-glow-core-halo",
+   "co:bloom",
+   "co:color-ramp-gradient-fill"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Ngọn cây thông phía sau mọc đúng ngay đỉnh đầu nhân vật, còn đường đồi thì chạy ngang qua cổ, làm hình bị dẹt và mắt người xem cứ dính vào mấy chỗ đó. Có cách soát nào để bắt hết những chỗ chạm nhau vô tình kiểu này không?",
+  "gold": [
+   "sk:scene-tangent-check-pass"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "Three bands of forest behind the cabin all seem to stand at the same distance. Using paint alone, with no converging lines, how should each band's colours change so the farther ones drop back?",
+  "gold": [
+   "sk:scene-atmospheric-perspective-per-plane"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "The frame follows a girl walking past a fence, a row of houses and far mountains. Each strip should slip by at its own rate so the street feels deep, but my camera has no perspective, so sending a strip farther away makes no difference to the picture. How fast should each one travel, how do I animate that, and how wide must each strip be drawn?",
+  "gold": [
+   "sk:scene-parallax-layer-speeds",
+   "sk:scene-ortho-camera-manual-parallax-overscan",
+   "sk:gp-object-transform-keyframes"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "Dựng phông nền ngôi làng nhìn từ độ cao mắt của một đứa trẻ: con đường và hàng rào chạy hút về phía xa, cuối đường có túp lều gỗ, và người bạn đứng tít đằng xa phải nhỏ đi đúng mức chứ không lơ lửng.",
+  "gold": [
+   "sk:scene-horizon-at-eye-level",
+   "sk:scene-perspective-one-or-two-point",
+   "sk:scene-small-house-box-and-roof",
+   "sk:scene-figure-scale-on-ground-plane"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "Phông nền tôi vẽ kỹ quá nên lấn át cả nhân vật. Để dìm nền xuống, tôi cần hiểu sẵn điều gì về cách dùng sáng tối để kéo mắt người xem vào một chỗ, và về cách tách cảnh thành các lớp gần, giữa, xa?",
+  "gold": [
+   "sk:scene-background-subordinate-to-character",
+   "sk:colour-value-contrast-focal-point",
+   "sk:scene-three-plane-layering-overlap"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "My night sky is a flat dark sheet sprinkled with evenly spaced specks. For one that pales toward the ground, with a softly shining moon and scattered points of light, which two Grease Pencil features must I already be comfortable with, and in what order do the parts of the sky go down?",
+  "gold": [
+   "sk:scene-night-sky-gradient-stars-moon",
+   "sk:gp-gradient-fill-color-ramp",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "Everything in my frame sits dead centre with the same gap on either side, and the heroine's elbow almost kisses the border. It feels stiff and accidental. Where should the subject, the props and the empty areas go instead?",
+  "gold": [
+   "sk:scene-balance-negative-space-margins"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "Cảnh trước cô bé chạy từ trái sang phải, cắt sang cảnh sau lại thấy chạy từ phải sang trái, người xem tưởng cô quay về. Giữa các cảnh phải giữ điều gì nhất quán để khán giả khỏi lạc hướng?",
+  "gold": [
+   "sk:scene-screen-direction-axis"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "Đoạn phim dọc dài chừng sáu giây để đăng mạng xã hội: nên quay liền một mạch hay chia vài cảnh, mỗi cảnh lấy toàn thân hay cận mặt, và làm sao để nút bấm với phụ đề của ứng dụng không đè lên mặt nhân vật?",
+  "gold": [
+   "sk:cam-one-shot-or-cut-short-piece",
+   "sk:scene-shot-size-by-purpose",
+   "sk:scene-vertical-ui-safe-box"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "The cat drops off the shelf and slams onto the floor. I want the frame to glide in toward it without a jerk at either end, jolt for a few frames at the hit and calm down again, and after the glide-in its face must not finish parked at the centre of the picture.",
+  "gold": [
+   "sk:cam-ease-camera-keys",
+   "sk:cam-impact-shake-decay",
+   "sk:scene-headroom-retilt-on-zoom"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Her reach for the star on top of the tree gets lost on a small screen: the arm disappears against her body and the branches. Before I rearrange the pose and the framing, which two earlier habits does this rest on, one about what a shot is saying and one about judging a blacked-out outline?",
+  "gold": [
+   "sk:scene-stage-action-open-silhouette",
+   "sk:anim-staging-one-clear-idea",
+   "sk:char-silhouette-test"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "Khung dọc hẹp bề ngang nên nhân vật chạy được vài bước là đã lọt ra ngoài. Nên cho nhân vật và máy quay đi theo hướng nào thì mới có chỗ diễn, khoảng trống chừa phía trước mặt nhân vật gọi là gì, và trước hết phải quyết định điều gì về chuyện có nên di máy hay không?",
+  "gold": [
+   "sk:scene-vertical-moves-along-tall-axis",
+   "sk:cam-motivated-move-or-lock-off",
+   "co:lead-room"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "Đôi mắt nhân vật nhìn đục và vô hồn như mắt cá ươn. Chấm trắng trong mắt nên nằm ở đâu, hình gì, và hai mắt có đặt cùng một bên không?",
+  "gold": [
+   "sk:light-eye-catch-light"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "It's a grey, snowy afternoon with no sun anywhere. When I paint my usual crisp dark side on the characters, it looks as if a spotlight were on them. How do I shade people when the light comes from the whole sky at once?",
+  "gold": [
+   "sk:light-diffuse-overcast-mode"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "I'm shading a boy in a brimmed cap who holds a wrapped parcel under a street lamp. Where does the dark side begin on his round head, on his arms and on the square parcel, and what shape does the cap's brim throw across his forehead?",
+  "gold": [
+   "sk:light-terminator-ellipse-on-round-forms",
+   "sk:light-terminator-cylinder-and-box",
+   "sk:light-cast-shadow-part-onto-part"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Cô bé đứng sát cây thông đang sáng đèn trong đêm: phần người quay về phía cây phải ấm lên, càng gần càng rõ; quả châu thuỷ tinh phải trông bóng loáng; và vì chùm đèn nằm thấp hơn mặt cô nên các mảng tối trên mặt phải lộn ngược so với thường lệ.",
+  "gold": [
+   "sk:light-local-source-facing-and-falloff-bands",
+   "sk:light-specular-spot-placement-by-material",
+   "sk:light-below-and-behind-directions"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Bóng cành cây in lên tường lúc thì sắc lẹm, lúc thì nhoè. Điều gì quyết định rìa bóng sắc hay nhoè, dải nửa sáng nửa tối ở rìa gọi là gì, và trước đó phải biết dựng loại bóng do vật này che vật kia như thế nào?",
+  "gold": [
+   "sk:light-shadow-edge-hard-or-soft",
+   "co:penumbra",
+   "sk:light-cast-shadow-part-onto-part"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "The dark side of my snowman is one flat patch, so the ball stops looking round once you're inside the shadow. I may add one extra darker paint. What is the boundary between the lit and unlit sides of a form called, and which simpler shading steps must be solid before I spend that extra tone?",
+  "gold": [
+   "sk:light-core-band-and-bounce-second-tone",
+   "co:terminator",
+   "sk:colour-cel-shadow-one-tone",
+   "sk:light-terminator-ellipse-on-round-forms"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "When she grins it looks like a mouth sticker slapped on a blank face, slightly creepy. What else on the face has to move for the happiness to look sincere?",
+  "gold": [
+   "sk:face-genuine-smile-cheeks-and-lids"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Tôi cho nhân vật trố mắt, nhướn mày để tỏ ra mê mẩn khi thấy cây thông, nhưng ai xem cũng bảo trông như đang hoảng. Mấy kiểu mặt trố mắt này khác nhau ở những chỗ nào?",
+  "gold": [
+   "sk:face-fear-surprise-awe-separation"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "She has one spoken line, 'Wow, it's beautiful!'. I need a small reusable set of mouth drawings, a way to place them against the recorded voice so they don't flutter, and her brows and head should carry the feeling while she talks.",
+  "gold": [
+   "sk:lipsync-mouth-chart-minimal-set",
+   "sk:lipsync-timing-hold-lead-skip",
+   "sk:lipsync-acting-layer-over-speech"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Nhân vật đang đứng yên thì nghe tiếng động bên phải. Trước khi quay đầu phải cho thấy cô đã để ý; trong lúc đứng chờ, mắt không được đơ ra; và khi cô nhìn xuống thì mí mắt phải đi cùng con ngươi.",
+  "gold": [
+   "sk:acting-eyes-lead-the-head-turn",
+   "sk:acting-eye-darts-and-look-direction",
+   "sk:face-lid-rest-follow-and-overlap"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "When her face goes from worried to delighted, it looks as if I swapped one drawing for another. I want it to read as a thought landing. What is the tiny pause between noticing and reacting called, and which broader motion skills, about resting on a pose and about parts arriving in sequence, does this build on?",
+  "gold": [
+   "sk:acting-expression-change-staggered",
+   "co:processing-beat",
+   "sk:anim-holds-and-moving-holds",
+   "sk:anim-overlap-chain-offset"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Muốn vẽ nhân vật cười rung cả người mà chỉ tốn ít hình. Kiểu rung tạo ra nhờ đan xen hai loạt hình vẽ có tên là gì? Tôi cần vững những gì về co giãn khối và về chuyện xếp các hình sát nhau hay xa nhau để ra nhanh chậm thì mới làm nổi?",
+  "gold": [
+   "sk:face-laugh-stagger-cycle",
+   "co:stagger",
+   "sk:anim-squash-stretch-volume",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Nhân vật bước đi mà bàn chân đang chịu sức nặng cứ trôi trên nền như mang giày patin. Lỗi nằm ở đâu và sửa thế nào?",
+  "gold": [
+   "sk:anim-walk-foot-plant-no-slide"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "A kid creeps downstairs at night trying not to wake anyone, played for laughs. How do the feet, knees and torso behave in a walk like that, and how long should each step take?",
+  "gold": [
+   "sk:anim-walk-sneak-tiptoe"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "I'm building a plain walk loop from nothing. Which body positions make up each step, which frame numbers do they sit on in a one-second loop, and how should the middle of the body rise, sink and move sideways?",
+  "gold": [
+   "sk:anim-walk-four-poses-per-step",
+   "sk:anim-walk-cycle-frame-layout",
+   "sk:anim-walk-hip-bounce-and-sway"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Dáng đi của tôi cứng như rô-bốt: thân trên là một khối liền, tay đưa cùng bên với chân, bàn chân đập xuống như viên gạch. Phải chỉnh phần vai với hông, phần tay và phần bàn chân ra sao?",
+  "gold": [
+   "sk:anim-walk-hip-shoulder-counter-rotation",
+   "sk:anim-walk-arm-swing-opposition-drag",
+   "sk:anim-walk-foot-roll-heel-to-toe"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Cô bé vui quá nên vừa đi vừa nhảy tưng tưng, không hẳn là đi mà cũng chưa phải chạy. Trước khi dựng kiểu di chuyển này, tôi phải làm thành thạo những bài nào đã?",
+  "gold": [
+   "sk:anim-skip-step-hop-cycle",
+   "sk:anim-jump-mechanics",
+   "sk:anim-walk-four-poses-per-step"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "I have a plain, neutral walk loop and need a proud version and a worn-out version without starting over. Which two things should I have learned first: one about how many frames a step takes for a given attitude, and one about pushing poses further without breaking them?",
+  "gold": [
+   "sk:anim-walk-personality-levers",
+   "sk:anim-walk-step-timing-by-mood",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Inside a single layer, the scarf patch ended up painted over the chin because my script created it later. Can I change which shape sits on top within that layer without deleting and recreating everything?",
+  "gold": [
+   "sk:gp-reorder-strokes-in-drawing"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Nhân vật của tôi có gần ba chục lớp: đầu, tóc, tay, chân, áo… Tôi muốn dùng script gom chúng theo từng bộ phận để ẩn, khoá hay đổi chỗ cả cụm trong một lần.",
+  "gold": [
+   "sk:gp-layer-groups-from-python"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "The drawings are finished but the pacing is off. From Python I need to slide some of them to other frame numbers, show the same drawing again later in the loop without storing a second copy, and mark which ones are the main poses.",
+  "gold": [
+   "sk:gp-frames-api-retime-reuse-tag"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Script của tôi vẽ viền chiếc áo bằng mấy đoạn rời nhau nên khi đổ màu thì màu tràn ra ngoài. Cần nối chúng lại cho ra một vòng kín, không còn kẽ nào để màu lọt, và mảng màu phải nằm bên dưới nét viền.",
+  "gold": [
+   "sk:gp-join-and-close-outlines",
+   "sk:gp-fill-watertight-gap-closure",
+   "sk:gp-line-over-fill-layers"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "A vine has to creep across the wall over time. My script should lengthen the existing line a few points per frame instead of rebuilding the drawing, add a leaf shape now and then, and at the end let the oldest part thin out and fade before it is deleted.",
+  "gold": [
+   "sk:gp-drawing-stroke-buffer-api",
+   "sk:gp-erase-dissolve-point-stroke"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Trong cảnh 2D phẳng, tôi muốn dịch khung nhìn sang một bên mà không đụng tới vị trí máy quay, và chỉnh cho hình lọt vào khung nhiều hay ít. Cách dời tâm ảnh mà không xoay máy gọi là gì, và trước đó cần hiểu các kiểu lia, đẩy vào, lùi ra ứng với thông số nào của máy quay không phối cảnh?",
+  "gold": [
+   "sk:cam-lens-settings-ortho-shift-clip",
+   "co:lens-shift",
+   "sk:cam-2d-move-vocabulary-ortho"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "Mấy bàn tay tôi vẽ cứ như chùm xúc xích, ngón dài ngón ngắn lung tung. Nên dựng bàn tay theo trình tự nào cho nhanh mà vẫn ra hình, và với nhân vật nhỏ thì dừng ở mức nào?",
+  "gold": [
+   "sk:hand-mitten-block-then-split"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "I scatter wrinkle lines over the sleeves and trousers and they look like scratches, not fabric. How do I tell where a crease belongs and where the cloth should stay smooth?",
+  "gold": [
+   "sk:cloth-folds-from-tension-points"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "Đứa bé tôi vẽ đứng cạnh mẹ trông như một người lớn tí hon. Phải thay đổi những gì để chỉ nhìn dáng và cách bố trí khuôn mặt là biết ngay đó là con nít?",
+  "gold": [
+   "sk:age-child-versus-adult-cues"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "I'm drawing the same girl's head three ways: turned partway between front and side, fully side-on, and tipped back to look at a star. What do I build first so that all three agree, and what changes in each one?",
+  "gold": [
+   "sk:head-ball-brow-and-centre-lines",
+   "sk:head-three-quarter-far-side-compression",
+   "sk:head-profile-circle-muzzle-neck",
+   "sk:head-pitch-up-down-curved-guides"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "Mặc đồ mùa đông cho nhân vật: áo phao dày phải trông phồng và ấm, cổ quấn khăn len có một đầu thả xuống, mũ có viền lông xù, và tóc dưới mũ không được bẹp dí sát sọ.",
+  "gold": [
+   "sk:cloth-thick-garment-offset-silhouette",
+   "sk:cloth-scarf-wrap-and-fur-trim",
+   "sk:hair-volume-offset-above-skull"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "Her hair changes shape every time I redraw her from a new angle, like a wig that keeps slipping. Which two landmarks on the scalp should the design start from, and what must the head underneath already be built from before any hair goes on?",
+  "gold": [
+   "sk:hair-hairline-parting-big-masses",
+   "co:hairline",
+   "co:parting",
+   "sk:head-ball-brow-and-centre-lines"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "sketch"
+ },
+ {
+  "q": "A holly-red coat against pine-green trees makes the edges buzz and hurts the eyes, and a friend who confuses those two hues can't find the coat at all. How do I keep both colours without the clash?",
+  "gold": [
+   "sk:colour-festive-red-green-separation"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Cùng một màu xám lấy từ bảng màu, đặt lên nền cam thì ngả xanh, đặt lên nền tối thì sáng bừng. Vì sao màu lại đổi theo thứ nằm cạnh nó, và chỉnh thế nào để ra đúng màu mình định?",
+  "gold": [
+   "sk:colour-simultaneous-contrast-compensate"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "My script sorts paints from dark to light using the brightness number from the colour picker, yet pure blue and pure yellow come out equally light, which is plainly wrong to the eye. What should I compute instead?",
+  "gold": [
+   "sk:colour-measure-value-by-luminance"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Lên kế hoạch màu cho cả đoạn phim Giáng sinh dài một phút trước khi tô bất cứ cảnh nào: màu đổi ra sao qua từng chặng của câu chuyện, chặng buồn thì nhạt đi rồi rực lên ở cao trào, sau đó với mỗi cảnh thì thử vài bản rồi mới chốt bộ màu và ánh sáng.",
+  "gold": [
+   "sk:colour-script-beat-strip",
+   "sk:colour-saturation-arc-over-sequence",
+   "sk:colour-key-from-grey-map"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "On a phone the girl dissolves into the snowy forest behind her, and her small mittens vanish. I want a quick way to test each key frame with the hue taken away, a rule for keeping her tones apart from the backdrop's, and a minimum figure for how different small but important shapes must be.",
+  "gold": [
+   "sk:colour-squint-and-greyscale-check",
+   "sk:colour-character-background-separation",
+   "sk:colour-contrast-ratio-for-small-screens"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Tôi muốn nét viền dãy núi xa nhạt hẳn đi, còn nét quanh ngọn đèn thì sáng rực lên thay vì đen. Lối cho nét mang màu khác đen như vậy có tên là gì, nó dựa trên hiện tượng nào của không khí với vật ở xa, và phải làm được bước nào về nét có màu trước đã?",
+  "gold": [
+   "sk:colour-hold-by-depth-and-effect",
+   "co:colour-hold",
+   "co:aerial-perspective",
+   "sk:colour-coloured-line-art"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "Quả táo rơi từ cành xuống mà trông như được thả bằng dây, trôi đều đều. Các hình giữa điểm cao nhất và lúc chạm đất nên cách nhau thế nào để thấy nó rơi mỗi lúc một nhanh?",
+  "gold": [
+   "sk:anim-fall-spacing-odd-rule"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "A sword swipe lasts only two frames, and between them the blade jumps so far that the eye can't connect the positions; it just teleports. What do I draw in the gap?",
+  "gold": [
+   "sk:anim-smear-multiples-fast-action"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Something in my rough animation pops and stutters, but I can't tell which drawing is at fault. Is there a systematic way to see the path and the gaps of, say, the nose tip across all the frames before I clean anything up?",
+  "gold": [
+   "sk:anim-track-point-check-spacing"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Hai quả bóng rơi cạnh nhau, một quả bowling và một quả bóng bay bơm căng: vạch sơ đồ các lần nảy và số khung cho mỗi lần, cho các lần nảy lịm dần một cách nhất quán, và làm sao để người xem cảm được quả nào nặng quả nào nhẹ?",
+  "gold": [
+   "sk:anim-bounce-plan-arcs-and-frames",
+   "sk:anim-bounce-decay-restitution",
+   "sk:anim-ball-material-by-bounce"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "On every main pose I want to jot a little diagram saying how many in-betweens lead up to the following pose and whether they bunch toward one end, then turn those marks into numbers my script can use to place each of them. And when a move still feels wrong, which do I change first, its length in frames or the placement?",
+  "gold": [
+   "sk:anim-timing-chart-read-write",
+   "sk:anim-chart-to-position-fractions",
+   "sk:anim-timing-first-then-spacing"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Nhân vật ôm hộp quà to đứng một chỗ mà trông như sắp đổ nhào về phía trước. Kiểm tra dáng đứng có vững hay không dựa trên hai khái niệm nào, và trước đó cần biết gì về chuyện dồn sức nặng lên một chân?",
+  "gold": [
+   "sk:anim-balance-cog-over-feet",
+   "co:centre-of-gravity",
+   "co:base-of-support",
+   "sk:char-weight-shift-contrapposto"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "sketch"
  }
 ]
