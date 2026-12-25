@@ -177,7 +177,10 @@ def terminator(pts, light, flat=0.0):
     if len(keep) < 6:
         return None
     c = np.asarray(Polygon(p).buffer(0).centroid.coords[0])
-    rho = f / np.sqrt(a[keep] ** 2 + f ** 2)
+    # khối dẹt hơn quả cầu coi như được chiếu thẳng hơn: thành phần ngang của tia sáng phải nhỏ lại cùng lúc với f lớn
+    # lên, nếu không mảng bóng trên mặt vẫn rộng hơn một phần ba bán kính dù flat lớn tới đâu
+    side = a[keep] * math.sqrt(1.0 - f * f) / max(math.sqrt(1.0 - light.front ** 2), 1e-6)
+    rho = f / np.sqrt(side ** 2 + f ** 2)
     outer = p[keep] + n[keep] * 0.01
     inner = c + (p[keep] - c) * rho[:, None]
     return np.concatenate([outer, inner[::-1]])

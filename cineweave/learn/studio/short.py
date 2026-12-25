@@ -54,7 +54,7 @@ class SceneLight(char.Light):
 
     def __init__(self, x, y=2.3):
         dx, dy = LAMP_TOP[0] - x, LAMP_TOP[1] - y
-        w = 1.0 - ramp(abs(dx), 3.0, 6.5)
+        w = 1.0 - ramp(abs(dx), 3.6, 6.5)        # tròn 1 ở chỗ Sao đứng cạnh người tuyết
         self.w = w
         self.lit_mul = np.array(MOON["lit"]) * (1 - w) + np.array(WARM["lit"]) * w
         self.shade_mul = np.array(MOON["shade"]) * (1 - w) + np.array(WARM["shade"]) * w
@@ -73,7 +73,7 @@ class SceneLight(char.Light):
 
 def shadow_on_snow(polys, y0, kind):
     """Bóng của các đường bao đổ xuống mặt tuyết ở vạch đất y0. Điểm cao h so với đất:
-    "moon": trượt sang phải 0,62·h (trăng cao 58 độ bên trái) và hơi về phía máy quay;
+    "moon": trượt sang phải 0,45·h và về phía máy quay 0,18·h (trăng ở trên trái, phía sau cảnh);
     "lamp": chiếu từ bóng đèn (nguồn điểm) ra xa cột đèn, và về phía máy quay vì cột đèn đứng lùi phía sau.
     Chân chạm đất thì bóng dính vào chân; nhảy lên thì bóng tự tách ra. Trả về một đa giác gộp."""
     out = []
@@ -81,10 +81,10 @@ def shadow_on_snow(polys, y0, kind):
         p = np.asarray(p, float)
         h = np.clip(p[:, 1] - y0, 0.0, SHADOW_H * 0.7)
         if kind == "moon":
-            q = np.stack([p[:, 0] + 0.62 * h, y0 - 0.02 - 0.10 * h], axis=1)
+            q = np.stack([p[:, 0] + 0.45 * h, y0 - 0.02 - 0.18 * h], axis=1)
         else:
             k = h / (SHADOW_H - h)
-            q = np.stack([p[:, 0] - k * (LAMP_X - p[:, 0]), y0 - 0.02 - k * (LAMP_Y - y0) - 0.03 * h], axis=1)
+            q = np.stack([p[:, 0] - k * (LAMP_X - p[:, 0]), y0 - 0.02 - k * (LAMP_Y - y0) - 0.10 * h], axis=1)
         g = Polygon(q).buffer(0)
         if not g.is_empty:
             out.append(g)

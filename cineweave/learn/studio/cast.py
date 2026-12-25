@@ -34,7 +34,7 @@ CAST = Path(__file__).resolve().parent.parent / "memory" / "cast"
 
 # Khe hở chiều sâu giữa vật chắn và vật nhận bóng. Tay áp sát thân và cằm sát ngực nên khe nhỏ: bóng đổ là một dải
 # mảnh ôm theo vật chắn, không phải một mảng lớn trùm lên áo. body_arm: thân che tay phía xa (góc nhìn 3/4).
-GAPS = dict(GAPS, head_body=0.08, arm_body=0.045, body_arm=0.14)
+GAPS = dict(GAPS, head_body=0.08, arm_body=0.045, body_arm=0.14, brim_hair=0.045)
 
 # Dáng: chỉ có góc khớp, vị trí bàn chân và khuôn mặt. Không có tham số nào kéo giãn cơ thể.
 POSE = dict(

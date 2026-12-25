@@ -228,6 +228,39 @@ class TestShortFilm(unittest.TestCase):
                 self.assertGreaterEqual(p["foot_" + key][1], -1e-9, f)       # bàn chân không lún dưới mặt tuyết
         self.assertGreater(len(self.prints), 20)
 
+    def test_light_comes_from_the_lamp(self):
+        s = self.short
+        far = s.SceneLight(-6.0)
+        self.assertEqual(far.w, 0.0)
+        self.assertLess(far.dir[0], 0)                                       # ngoài quầng đèn: trăng ở trên bên trái
+        left, right = s.SceneLight(s.SAO_X), s.SceneLight(s.LAMP_X + 2.0)
+        self.assertEqual(left.w, 1.0)
+        self.assertGreater(left.dir[0], 0)                                   # đứng bên trái cột đèn: sáng từ bên phải
+        self.assertLess(right.dir[0], 0)                                     # chạy qua cột đèn: sáng từ bên trái
+        self.assertGreater(s.SceneLight(s.SNOW_X).dir[1], left.dir[1])       # người tuyết gần cột đèn hơn: đèn rọi dốc hơn
+        for x in (-6.0, 0.0, s.SAO_X):                                       # da trong bóng vẫn là màu da, không ngả xám xanh
+            r, g, b = (int(s.SceneLight(x).shade("skin")[i:i + 2], 16) for i in (1, 3, 5))
+            self.assertGreater(r, b + 12, x)
+            self.assertGreater(r, g, x)
+
+    def test_shadows_on_snow_follow_their_source(self):
+        s = self.short
+        box = lambda x: [np.array([[x - 0.3, 0.0], [x + 0.3, 0.0], [x + 0.3, 3.0], [x - 0.3, 3.0]])]
+        moon = s.shadow_on_snow(box(1.5), 0.0, "moon")
+        self.assertGreater(moon.centroid.x, 1.5)                             # bóng trăng ngả sang phải
+        self.assertLess(s.shadow_on_snow(box(1.5), 0.0, "lamp").centroid.x, 1.5)      # bóng đèn ngả ra xa cột đèn
+        self.assertGreater(s.shadow_on_snow(box(s.LAMP_X + 2), 0.0, "lamp").centroid.x, s.LAMP_X + 2)
+        for g in (moon, s.shadow_on_snow(box(1.5), 0.0, "lamp")):            # bóng dính vào chân và nằm trên mặt đất
+            self.assertAlmostEqual(g.bounds[3], -0.02, places=6)
+            self.assertLess(g.bounds[3] - g.bounds[1], 0.9)
+        lifted = s.shadow_on_snow([box(1.5)[0] + [0.0, 0.7]], 0.0, "lamp")   # nhảy lên: bóng rời khỏi vạch chân
+        self.assertLess(lifted.bounds[3], -0.05)
+
+    def test_contact_shadows_are_thin(self):
+        import cast
+        self.assertLess(cast.GAPS["arm_body"], cast.GAPS["head_body"])
+        self.assertLessEqual(cast.GAPS["head_body"], 0.10)                   # bóng cằm, bóng tay là dải mảnh, không trùm áo
+
 
 if __name__ == "__main__":
     unittest.main()

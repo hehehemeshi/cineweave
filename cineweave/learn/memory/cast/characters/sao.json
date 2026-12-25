@@ -15,7 +15,10 @@
   "Góc nhìn 3/4 (turn = 1): tay xa luôn vẽ sau thân, chỉ ló ra ngoài mép thân; không để hai tay cùng mọc ra từ giữa ngực hay bắt chéo nhau.",
   "Tay gần vẽ trước thân nhưng sau khăn và sau đầu (near_mid = 1); chỉ vẽ trước mặt khi bàn tay cố ý chạm cổ, chạm mặt.",
   "Tay ngắn hơn bán kính đầu: giơ tay thì dang ra ngoài (khoảng 20 đến 30 độ trên đường ngang) để bàn tay nằm ngoài vành tóc, không giơ thẳng lên trước mặt.",
-  "Đặt dáng tay bằng điểm đích của bàn tay rồi giải ra góc khuỷu, khuỷu chúc xuống; soát dáng tay ở cỡ lớn (short.py review) trước khi dùng."
+  "Đặt dáng tay bằng điểm đích của bàn tay rồi giải ra góc khuỷu, khuỷu chúc xuống; soát dáng tay ở cỡ lớn (short.py review) trước khi dùng.",
+  "Đổ bóng: hướng sáng lấy từ vị trí thật của nguồn sáng trong cảnh (trăng, bóng đèn), không dùng một góc cố định cho mọi chỗ đứng; mảng bóng nằm ở phía xa nguồn sáng và đổi bên khi nhân vật đi qua nguồn sáng.",
+  "Da trong bóng vẫn là màu da (đỏ > lục > lam): ánh trăng dùng màu gần trung tính, không nhân xanh đậm vào da; mảng bóng trên mặt chỉ là một dải ở mép khuất, không phủ nửa mặt.",
+  "Bóng đổ giữa các bộ phận (tay lên áo, cằm lên ngực) là dải mảnh ôm theo vật chắn; tay nằm sau thân thì nhận bóng của thân."
  ],
  "line": 0.02,
  "proportions": {"hip_h": 1.16, "hip_half": 0.24, "hip_joint_y": 0.05, "thigh": 0.435, "shin": 0.42, "ankle_h": 0.36, "stance_half": 0.27, "leg_r": [0.19, 0.17, 0.16], "chest_y": 0.95, "shoulder_half": 0.37, "shoulder_y": 1.16, "neck_y": 1.36, "upper_arm": 0.46, "forearm": 0.42, "arm_r": [0.19, 0.17, 0.15], "hand_offset": 0.17, "hand_r": [0.19, 0.17], "head_up": 0.74, "head_rx": 0.86, "head_ry": 0.8},

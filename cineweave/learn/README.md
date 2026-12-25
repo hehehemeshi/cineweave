@@ -20,7 +20,7 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
 | Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
 | Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`, 12 khung của một vòng chạy `samples/motion_run_12_frames.jpg`. Chưa có đi về phía trái, quay người, nhảy |
-| Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`. Bản nét chưa render: chờ người dùng duyệt bảng phân cảnh và bản nháp |
+| Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`, đổ bóng trước và sau khi sửa `samples/short_shading_before_after.jpg`, `samples/short_ground_shadow_before_after.jpg`, cận mặt `samples/short_shading_closeup.jpg`. Bản nét chưa render: chờ người dùng duyệt phần đổ bóng |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -289,13 +289,29 @@ python short.py render                  # bản nét 1080x1920; tự chia đoạ
   tay gần vẽ sau khăn và sau đầu (`near_mid`), bàn tay đặt bằng điểm đích (`reach`, khuỷu chúc xuống), tay giơ cao thì
   dang ra ngoài vành tóc. Lúc tháo khăn, chiếc khăn rời cổ thành một dải mềm bị bàn tay kéo đi (các đốt giữ nguyên
   độ dài). `python short.py review a b bước` render các khung với máy bám sát nhân vật để soát tay chân ở cỡ lớn.
+- **Đổ bóng** (sửa sau khi người dùng chỉ ra lỗi shading ở bản nháp; giữ kiểu mảng bóng phẳng mép sắc):
+  - Một nguồn sáng cho mỗi chỗ đứng, tính từ vị trí thật của bóng đèn (`SceneLight(x, y)`): mức pha trăng/đèn theo
+    khoảng cách tới cột đèn, hướng đèn là hướng từ nhân vật tới bóng đèn. Đứng bên trái cột đèn thì bóng nằm bên
+    trái, chạy qua cột đèn thì bóng đổi bên; người tuyết đứng sát cột nên đèn rọi dốc hơn.
+  - Ánh trăng gần trung tính và hơi chếch từ phía trước: nhân một màu xanh đậm vào da cam sẽ ra xám, và hướng sáng
+    quá ngang làm bóng phủ gần nửa mặt. Da trong bóng trăng vẫn phải là màu da. Tuyết có màu bóng riêng (xanh trời đêm).
+  - Bóng đổ giữa các bộ phận là dải mảnh ôm theo vật chắn: khe hở chiều sâu nhỏ (`cast.GAPS`: tay–thân 0,045,
+    cằm–ngực 0,08, vành mũ–tóc mái 0,045 để tóc mái còn thấy màu tóc). Tay xa nằm sau thân thì nhận bóng của thân. Vật quấn bên ngoài (khăn) không nhận bóng của đầu.
+  - Mép bóng trên khối tròn (`char.terminator`): khối dẹt hơn quả cầu (khuôn mặt) coi như được chiếu thẳng hơn, nên
+    thành phần ngang của tia sáng phải giảm cùng lúc; trước đây chỉ tăng thành phần thẳng, mảng bóng trên má luôn
+    rộng hơn một phần ba bán kính. Nay bóng trên mặt là một dải mảnh dọc hàm phía khuất.
+  - Bóng trên tuyết (`shadow_on_snow`) chiếu theo từng nguồn: trăng (ở trên trái, phía sau cảnh) cho bóng ngả sang
+    phải và về phía máy quay, đủ sâu để còn nhận ra hình đầu và thân; đèn là nguồn điểm nên bóng ngả ra xa cột đèn
+    và về phía máy quay; ngoài quầng đèn chỉ có bóng trăng, trong quầng chỉ có bóng đèn. Thêm một
+    bóng tiếp đất nhỏ dưới chân, nhạt dần khi nhảy.
 - **Cảnh nền** theo playbook `night-snow-background-depth-planes`: trời, sao, trăng, đồi xa, làng có cửa sổ sáng,
   đồi giữa, mặt tuyết, ụ tuyết tiền cảnh; mỗi lớp trôi theo máy quay với một hệ số riêng (0 tới 1,35). Ba lớp tuyết
   rơi. Sao ấm dần khi tới gần cột đèn (`relight-moon-night-to-warm-lamp`), bóng trên tuyết đổi theo.
 - **Máy quay** theo `camera-plan-vertical-short-shot`: mỗi cảnh một cỡ khung chọn theo thứ cần đọc (nơi chốn, cả
   người, nét mặt); cắt thì đổi ít nhất một bậc cỡ cảnh; hướng màn hình giữ nguyên qua mọi chỗ cắt.
 - Test (`TestShortFilm`): các cảnh liền nhau, Sao có dáng ở mọi khung cần có, xương không đổi dài trong cả phim,
-  trang phục đổi đúng ở khung khăn rời cổ, tay xa không vẽ đè lên thân, dải khăn cầm tay không co giãn, bàn chân không lún dưới mặt tuyết.
+  trang phục đổi đúng ở khung khăn rời cổ, tay xa không vẽ đè lên thân, dải khăn cầm tay không co giãn, bàn chân không lún dưới mặt tuyết, hướng sáng theo đúng
+  vị trí cột đèn, da trong bóng không ngả xám, bóng trên tuyết ngả đúng phía và dính vào chân.
 
 ## 4. Cài đặt
 
