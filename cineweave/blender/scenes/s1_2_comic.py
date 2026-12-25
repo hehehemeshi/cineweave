@@ -169,7 +169,8 @@ def build():
     host = [Man("s1", "soldier", 1.00, (-0.150, -0.045), 0.92, (0.366, 0.752), 13),
             Man("s2", "soldier_b", 1.02, (-0.045, -0.050), 0.92, (0.404, 0.757), 9),
             Man("s3", "soldier_c", 0.98, (0.060, -0.050), 0.92, (0.440, 0.766), 12),
-            Man("s4", "soldier_c_n", 1.03, (0.185, -0.045), 0.92, (0.436, 0.812), 10),   # cầm giáo: đuốc ở đây sẽ cháy sau đầu Odric
+            # sau lưng Odric để trống: đuốc hay mũi giáo ở đó sẽ mọc ngay trên đầu ông
+            Man("s4", "soldier_c_n", 1.03, (-0.236, -0.040), 0.92, (0.436, 0.812), 10),
             Man("decoy", "decoy", 0.91, (-0.105, -0.012), 0.96, (0.418, 0.790), 10)]
     # Ragnald: đứng im (nhìn thẳng, miệng khép), lúc nói, lúc ra lệnh
     rag_still = Man("rag_still", "ragnald", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13)
@@ -177,9 +178,9 @@ def build():
     rag_order = Man("rag_order", "ragnald_order", 1.02, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_cmd])
     odric = Man("odric", "odric_mule", 1.18, (0.110, 0.004), 1.0, (0.404, 0.872), 12, talk=[l_odr])
     host += [odric,
-             Man("s5", "soldier_b_y", 0.99, (0.246, -0.004), 1.0, (0.470, 0.912), 11),
+             Man("s5", "soldier_b_y", 0.99, (0.258, -0.004), 1.0, (0.470, 0.912), 11),
              Man("s6", "soldier_g", 1.02, (-0.190, -0.002), 1.0, (0.530, 0.928), 14),
-             Man("s7", "soldier_k", 1.01, (0.330, 0.004), 1.0, (0.592, 0.940), 12)]
+             Man("s7", "soldier_k", 1.01, (0.345, 0.004), 1.0, (0.592, 0.940), 12)]
     rider = Y("rider_ermyn", H * 1.40)
     g_far, f_far = Y("gerwin_guard", H, key="g_far"), Y("fell_stand", H * 0.40, key="f_far")
     lain = Y("gerwin_down", lying("gerwin_down", H * 0.98), tint=MOON, key="lain")
@@ -207,8 +208,8 @@ def build():
     everyone(a - 2, TAB - 1, "doan", lord=rag_talk)
     cam(457, yard, A[0] + 0.004, 0.975, 0.215, at=0.74)
     cam(476, yard, A[0] + 0.004, 0.975, 0.215, at=0.74)
-    cam(532, yard, 0.622, 0.975, 0.42, at=0.74)
-    cam(552, yard, 0.622, 0.975, 0.415, at=0.74)
+    cam(532, yard, 0.640, 0.975, 0.42, at=0.74)
+    cam(552, yard, 0.640, 0.975, 0.415, at=0.74)
 
     # sh5 (21s): Gerwin hỏi; Ragnald trả lời; rồi cả hai bên đứng im nhìn nhau trước ngôi nhà
     eye(553, door, G[0] + 0.012, 0.500, 0.200)
@@ -240,8 +241,8 @@ def build():
     eye(b + 6, door, G[0] + 0.012, 0.460, 0.155)
     eye(b + 7, yard, A[0] - 0.004, 0.700, 0.140)                           # Ragnald lặng im, mặt như đá
     eye(1160, yard, A[0] - 0.004, 0.680, 0.112)
-    cam(1161, yard, 0.622, 0.975, 0.42, at=0.74)                           # cả đoàn người, đuốc bập bùng
-    cam(1200, yard, 0.622, 0.975, 0.40, at=0.74)
+    cam(1161, yard, 0.640, 0.975, 0.42, at=0.74)                           # cả đoàn người, đuốc bập bùng
+    cam(1200, yard, 0.640, 0.975, 0.40, at=0.74)
 
     # sh7 (10s): "Bắt lấy người giữ giếng và Chén." Một người lính xông vào, Gerwin chém trúng tay; Fell chồm lên, bị đánh gục
     everyone(1201, 1392, "doan", lord=rag_order)
