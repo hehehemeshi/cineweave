@@ -50,7 +50,8 @@ CH = {
     "soldier_d": ("comic-v8/soldier_d.png", []), "ermyn_bed_sleep2": ("comic-v8/ermyn_bed_sleep2.png", []),
     # cảnh s2-1 (sáng hôm sau: Gerwin tỉnh dậy trên ngưỡng cửa, đầu dính máu khô, không còn kiếm)
     "gerwin_wake": ("comic-v9/gerwin_wake.jpg", []), "gerwin_gone": ("comic-v9/gerwin_gone.jpg", []),
-    "gerwin_plan": ("comic-v9/gerwin_plan.jpg", [(0.15, 0.845, 0.275, 0.905)]),          # mấy nét toé quanh đầu que
+    "gerwin_plan": ("comic-v9/gerwin_plan.jpg", [(0.15, 0.845, 0.2055, 0.905), (0.2140, 0.845, 0.2612, 0.905),
+                                                (0.15, 0.8825, 0.2612, 0.905)]),       # mấy nét toé quanh đầu que
     # Gerwin quỳ, tay đặt lên cổ Fell: bản vẽ đôi, nhưng con chó trong đó tai dựng và to quá cỡ (Fell ở các bản khác tai cụp,
     # ngồi cao 0,37 thân người), nên chỉ lấy phần Gerwin (gerwin_pat: xoá con chó, mấy ngón tay bị cắt ngang ở chỗ chui vào
     # lông cổ chó; lúc dựng đặt hình Fell ngồi có sẵn đè lên chỗ ấy).
@@ -97,7 +98,8 @@ PLAIN = {"fell_sit", "fell_stand", "fell_lie", "fell_leap"}                 # l�
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
 # ngả cam cũng tính là nền (ngọn lửa có viền mực kín nên không bị ăn vào). Quầng sáng thật do flat.Glow thêm lúc dựng.
-GLOW = {"gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                             # giấy ngả vàng sau lọn tóc trước trán
+GLOW = {"gerwin_kneel": [(0.7252, 0.2915, 0.7333, 0.3039)],
+        "gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                             # giấy ngả vàng sau lọn tóc trước trán
         "soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 0.27)]}
 
 
@@ -105,7 +107,7 @@ GLOW = {"gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                     
 # giấy chứa điểm đó cũng là nền
 HOLES = {"rider_ermyn": [(0.48, 0.80), (0.635, 0.80)],
          "gerwin_plan": [(0.4364, 0.7543)],                                  # giấy kẹt giữa ống giày chân trước và vạt áo choàng
-         "gerwin_wake": [(0.3987, 0.6897)],                                  # giấy kẹt dưới khoeo chân co
+         "gerwin_wake": [(0.3987, 0.6897), (0.4860, 0.2947)],                # giấy kẹt dưới khoeo chân co; giữa cánh tay ôm đầu và mặt
          "gerwin_notch": [(0.3854, 0.3872), (0.4453, 0.1953)],               # giấy kẹt giữa chắn dao và ngón cái; sau lọn tóc trước trán
          "gerwin_axe_walk": [(0.638, 0.334)]}                                # giấy kẹt giữa cán rìu, vai và cánh tay
 
@@ -126,6 +128,22 @@ EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # F
 # (s2-1: Gerwin nằm trên ngưỡng cửa sau đêm bị đánh; các dáng mới của cảnh ấy thì model vẽ sẵn vết máu theo tấm mẫu)
 BLOOD = {"gerwin_down_hurt": ("gerwin_down", [(1716, 136), (1760, 130), (1796, 158), (1812, 196), (1800, 236), (1778, 226),
                                               (1772, 204), (1744, 206), (1722, 180)])}
+# tên hình -> [(màu BGR, đa giác theo điểm ảnh của hình cắt)]: tô lại một mảng nhỏ model bỏ trắng, nét mực giữ nguyên
+FILL = {"gerwin_kneel": [((8, 8, 10), [(1215, 251), (1224, 250), (1230, 262), (1222, 268)])],                    # con ngươi
+        "gerwin_wake": [((8, 8, 10), [(883, 181), (893, 181), (895, 186), (892, 191), (883, 191)]),                # con ngươi
+                        ((92, 200, 248), [(1000, 14), (1030, 20), (1050, 50), (1040, 52), (1015, 34), (1000, 26)])]}   # lọn tóc trên đỉnh đầu
+
+
+def fill(im, parts):
+    """Tô các mảng của bảng FILL: nhân màu vào chỗ sáng (mảng bỏ trắng), nét mực quanh đó vẫn đen."""
+    for colour, poly in parts:
+        big = np.zeros((im.shape[0], im.shape[1]), np.uint8)
+        cv2.fillPoly(big, [np.array(poly, np.int32)], 255, cv2.LINE_AA)
+        a = (big / 255.0 * np.clip((im[..., :3].min(axis=2).astype(np.float32) - 20) / 160, 0, 1))[..., None]
+        im[..., :3] = im[..., :3] * (1 - a) + np.array(colour, np.float32) * a
+    return im
+
+
 GORE = (22, 30, 92)                                                         # BGR: máu khô, nâu đỏ sẫm
 
 
@@ -348,6 +366,7 @@ def main():
             src, erase = CH[name]
             im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN, GLOW.get(name, ()), HOLES.get(name, ()),
                                     STRIP.get(name, ()))
+            im = fill(im, FILL.get(name, ()))
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), defringe(im, name in SPECKS))
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng

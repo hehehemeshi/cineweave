@@ -143,5 +143,6 @@ if __name__ == "__main__":
         else:
             sys.exit({"push": push, "fetch": fetch, "peek": peek, "quota": quota}[cmd](api, *sys.argv[2:4]))
     except HTTPError as e:                                 # 404: kernel hoặc số phiên bản không có; 429: Kaggle bắt chờ
-        print("Kaggle trả lỗi", e.response.status_code, "(không có kernel hay phiên bản ấy)" if e.response.status_code == 404 else "")
+        print("Kaggle trả lỗi", e.response.status_code, "chờ " + e.response.headers["Retry-After"] + " giây" if "Retry-After" in e.response.headers else "",
+              "(không có kernel hay phiên bản ấy)" if e.response.status_code == 404 else "")
         sys.exit(3)

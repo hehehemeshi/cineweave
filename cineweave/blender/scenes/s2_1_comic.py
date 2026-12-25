@@ -175,7 +175,7 @@ def build():
     stick = None
     for name, (f0, f1) in (("map_road", ROAD), ("map_way", WAY)):
         tips = scratch(name, f0, f1)
-        stick = stick or C("map_stick", props["map_stick"]["h"], mp)       # tạo sau các nét của đường vòng: nằm trên chúng
+        stick = stick or C("map_stick", props["map_stick"]["h"], mp, (0.42, 0.36, 0.34))       # tạo sau các nét của đường vòng: nằm trên chúng
         a, b = next(m for m in MAPS if m[0] <= f0 <= m[1])
         hand = (1.22, 1.10)                                               # bàn tay cầm que: ngoài khung, góc dưới bên phải
         lean = lambda u, v: math.degrees(math.atan2(hand[0] - u, (v - hand[1]) * mp.H))
