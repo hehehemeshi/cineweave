@@ -3,7 +3,7 @@ id: colour-script-short-piece-values-first
 title: Colour script cho một đoạn ngắn - nhóm sáng tối trước, đêm vẫn đọc được, tách nhân vật khỏi nền, ngân sách bão hoà
 area: color
 uses: [sk:colour-script-beat-strip, sk:colour-saturation-arc-over-sequence, sk:colour-gamut-mask-per-sequence, sk:colour-palette-ownership-per-scene, sk:colour-key-from-grey-map, sk:colour-value-groups-three-plus-accents, sk:scene-value-grouping-thumbnail, sk:colour-measure-value-by-luminance, sk:colour-squint-and-greyscale-check, sk:colour-light-vs-local-night-lamp, sk:colour-character-background-separation, sk:colour-value-contrast-focal-point, sk:colour-60-30-10-area-budget, sk:colour-simultaneous-contrast-compensate, sk:colour-festive-red-green-separation, sk:colour-skin-under-coloured-light, sk:colour-contrast-ratio-for-small-screens, sk:colour-hold-by-depth-and-effect, sk:colour-limited-palette-scheme, sk:pipeline-video-colour-range-and-tags, co:colour-script, co:colour-key, co:value-group, co:notan, co:squint-test, co:relative-luminance, co:contrast-ratio, co:simultaneous-contrast, co:helmholtz-kohlrausch-effect, co:gamut-mask, co:colour-hold, co:limited-range, co:local-colour]
-status: draft
+status: practiced
 ---
 ## Khi nào dùng
 Trước khi tô bất cứ cảnh nào của một đoạn ngắn (vài giây tới vài chục giây): quyết định màu thay đổi thế nào qua các
@@ -122,12 +122,19 @@ vẽ nền thuộc `night-snow-background-depth-planes`.
 - `studio/checks.py values <khung.png>`: độ sáng trung bình và tương phản (p95 − p5) của ba băng ngang — trời
   (0–30%), nhân vật và cây (30–75%), tuyết tiền cảnh (75–100%); đổi xám bằng chế độ "L" của PIL (luma trên giá trị
   đã mã hoá gamma, không phải độ chói tuyến tính).
-- L* tính từ mã màu của `xmas.py` / `char.py` (trạng thái trăng, phần sáng): nền — trời 6 → 43, rặng thông xa 31,
-  tường nhà 30, đồi xa 50, đồi gần 68, ụ tiền cảnh 63–72, mặt tuyết 66 → 91, mái tuyết 92, cửa sổ 86, trăng 96;
-  nhân vật — da 81, viền lông 88, áo và mũ 47, khăn 52, ủng 33, quần 28, tóc 23, mắt 15; ngôi sao 87.
-- Tỉ lệ tương phản tính được (trăng): mắt / da 9.3; miệng / da 5.1; da / đồi xa 2.7; da / rặng thông xa 5.5; áo /
-  đồi gần 2.1; áo / đồi xa 1.13; khăn / áo 1.22; quả châu đỏ / lá thông 1.10 (đèn ấm 1.20); ngôi sao / trời 11.
-- Độ rực C* (Lab): áo 62 (trăng) – 71 (gốc), ngôi sao 65, bóng đèn 59–63, cửa sổ 49, trời sát chân trời 43, đồi xa
+- `studio/checks.py palette`: tỉ lệ tương phản độ chói (tuyến tính) của 14 cặp màu kề nhau dưới cả hai kiểu ánh
+  sáng; cặp có nét viền đậm ngăn giữa cần ≥ 1.25, cặp nền không viền ≥ 1.12 (hai ngưỡng tự đặt, không từ nguồn);
+  thoát mã 1 nếu có cặp yếu. Màu nền và màu cây trong lệnh này chép tay từ `xmas.py`.
+- Bản phim 3, sau khi sửa (trăng / đèn ấm): áo / đồi xa 1.62 / 1.34 (trước 1.13 / 1.07); khăn / áo 1.60 / 1.50
+  (trước 1.22); quả châu đỏ / lá thông 1.86 / 2.04 (trước 1.10 / 1.20); mũ / trời sau đầu 2.70; áo / đồi gần 2.47;
+  rặng thông xa / trời 1.73, / đồi xa 1.91; đồi xa / đồi gần 1.52.
+- Cách sửa: không đổi màu đỏ của áo (màu nhận diện nhân vật) mà đổi thứ đứng cạnh nó — đồi xa `#5f75b8` → `#7a91cf`
+  (L* 50 → 61), đồi gần `#93a6dc` → `#a3b5e6`, rặng thông xa `#33477f` → `#4c61a4` (nay nằm giữa trời và đồi, xa thì
+  nhạt), lá thông `#2a8a68` → `#1e6f56` (L* 52 → 38), quả châu sáng lên (`#f4665c`, `#f7cf5c`, `#6fbaf0`), khăn và
+  găng `#2f9a7f` → `#3fb394`. Đỉnh đồi xa hạ xuống ngang vai và rặng thông chừa trống sau đầu: sau đầu chỉ còn trời.
+- L* (trạng thái trăng, phần sáng): trời sau đầu 24, rặng thông xa 42, đồi xa 61, đồi gần 74; da 81, áo và mũ 47,
+  khăn 60, lá thông 38, quả châu đỏ 55, vàng 77, xanh 67.
+- Độ rực C* (Lab), tính ở bản 2 và chưa tính lại sau khi đổi màu: áo 62 (trăng) – 71 (gốc), ngôi sao 65, bóng đèn 59–63, cửa sổ 49, trời sát chân trời 43, đồi xa
   39, lá thông 38, khăn 37, đồi gần 30, mặt tuyết 12.
 
 ## Kiểm tra trước khi coi là xong

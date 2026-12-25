@@ -16,9 +16,9 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
 | Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
 | Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1399 mục, 4612 cạnh: 940 quan sát, 20 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook |
-| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render) |
-| Phim thử | `samples/xmas.mp4` (bản 2, sau đợt học thứ hai): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v1.mp4` là bản đầu để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1404 mục, 4636 cạnh: 940 quan sát, 25 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook |
+| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
+| Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
 con số bản tóm tắt báo lại. Chỗ nào nguồn không cho số thì ghi chú đánh dấu "heuristic, not from source"; công thức
@@ -101,7 +101,8 @@ Mục đi lên tầng trên thế nào:
 Bộ câu hỏi `memory/evalset.json`: 120 câu (60 tiếng Việt, 60 tiếng Anh; 50 hỏi một kỹ năng bằng lời khác, 40 hỏi
 một việc cần 2–4 kỹ năng, 30 hỏi kèm kỹ năng phải biết trước), đáp án là id mục tầng 2. 60 câu sau được viết thêm khi
 có 10 nguồn mới, mỗi nguồn 6 câu. Người viết bộ này chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại chữ
-trong tên thẻ. `python -m mem3 eval` trên memory hiện tại (424 mục tầng 2–3):
+trong tên thẻ. `python -m mem3 eval` (424 mục tầng 2–3), đo trước khi ghi 5 lần luyện tập của phim bản 3 và chưa
+đo lại sau đó:
 
 | Cấu hình | recall@5 | recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
@@ -120,10 +121,10 @@ recall@10 0,688, MRR@10 0,618, nDCG@10 0,570. Số lần này thấp hơn ở m�
 kho mục lớn gấp ba và bộ đề khác. Chưa đo riêng 60 câu cũ trên memory mới, nên chưa biết phần giảm là do kho lớn hơn
 hay do 60 câu mới khó hơn.
 
-Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (461 cạnh, `memory/index/gnn_report.json`): vector chữ thuần
-MRR 0,251, hits@10 0,401; GNN MRR 0,308, hits@10 0,584; GNN khi không cho xem hàng xóm (cách
-mã hoá câu hỏi) MRR 0,231, hits@10 0,499. Con số này dao động giữa các lần học: hai lần học trước đó
-trên đồ thị gần giống (trước khi thêm 11 playbook) cho GNN MRR 0,303 và 0,358, hits@10 0,576 và 0,621.
+Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (463 cạnh, `memory/index/gnn_report.json`): vector chữ thuần
+MRR 0,237, hits@10 0,361; GNN MRR 0,292, hits@10 0,572; GNN khi không cho xem hàng xóm (cách
+mã hoá câu hỏi) MRR 0,233, hits@10 0,538. Con số này dao động giữa các lần học: ba lần học trước đó
+trên đồ thị gần giống cho GNN MRR 0,303, 0,358 và 0,308, hits@10 0,576, 0,621 và 0,584.
 
 Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
 gì chắc chắn.
@@ -139,6 +140,7 @@ python xmas.py                       # bản đủ nét -> out/xmas.mp4 (khoản
 python xmas.py --range 46 80         # chỉ render lại một đoạn
 python checks.py safebox out/xmas_frames   # đầu nhân vật có nằm trong vùng an toàn của khung dọc không
 python checks.py values out/xmas_frames/f0001.png   # sáng tối của ba băng: trời, nhân vật, tuyết tiền cảnh
+python checks.py palette             # tỉ lệ tương phản của các cặp màu kề nhau, dưới trăng và dưới đèn ấm
 ```
 
 Không có hình vẽ tay hay ảnh AI nào: mọi nét là toạ độ do mã tính ra rồi đưa vào Grease Pencil.
@@ -148,6 +150,10 @@ Không có hình vẽ tay hay ảnh AI nào: mọi nét là toạ độ do mã t
   nhạt theo hướng sáng. Hình được vẽ lại ở mỗi khung nên nét rung nhẹ như vẽ tay.
 - **Ánh sáng**: giữ màu gốc của nhân vật, nhân với màu sáng và màu bóng của hai trạng thái (đêm trăng, đèn ấm) rồi
   pha theo thời gian. Khi đèn cây lên, ánh trăng thành viền sáng mảnh ở mép mũ, tóc, áo.
+- **Bóng** (từ bản 3): hướng sáng có ba chiều. Trên khối tròn (mặt, thân áo, mũ, găng, quả châu) mép bóng tính
+  theo hình học của khối phồng. Bóng của bộ phận này đổ lên bộ phận kia (đầu lên khăn và áo, tay lên thân, vành mũ
+  lên tóc mái, tóc mái lên trán, gấu áo lên chân) là đường bao vật chắn trượt ra xa đèn rồi cắt theo vật nhận. Bóng
+  trên tuyết là hình chiếu của dáng nhân vật, cây và hộp quà theo cùng một hướng sáng.
 - **Chuyển động** (`xmas.py`): 20 dáng chính, nội suy tham số theo kiểu vào/ra riêng từng chặng, góc khớp quay theo
   đường ngắn nhất. Vẽ on twos, riêng cú nhảy và cú nhún on ones. Đuôi khăn là chuỗi 3 đoạn, quả bông là lò xo, nên
   chúng tự trễ rồi lắng.
@@ -172,22 +178,39 @@ Những gì học được đã đổi gì trong phim (ghi đủ ở `memory/pra
 | Biểu cảm | Mày nghiêng theo cảm xúc (quyết tâm, ngỡ ngàng); mắt, mày, miệng, đầu đổi lệch nhau 1-3 khung; cười hai dáng xen kẽ; dáng đứng dồn hông, vai nghiêng ngược |
 | Phông nền | Hai dải tuyết tiền cảnh tối hơn làm lớp gần nhất |
 
-Chưa áp dụng: chu kỳ đi và chạy (phim không có bước đi), bảng xoay nhân vật, kịch bản màu theo từng nhịp, đường ranh
-sáng tối tính theo hướng đèn 3D, bóng của bộ phận này đổ lên bộ phận kia, hướng nhìn của con ngươi.
+Bản 3 (sửa màu và bóng, từ hai playbook `shadows-follow-light-form-cast-ground` và
+`colour-script-short-piece-values-first`) đổi gì so với bản 2 (`samples/xmas_v2.mp4`):
 
-`checks.py safebox` trên 144 khung bản 2: đầu nhân vật luôn nằm trong dải dọc an toàn (v 0,156..0,561 so với
-0,15..0,65); 34 khung mép mũ lấn lề trái, nhiều nhất ở dáng nhún lấy đà (u 0,045 so với mốc 0,111).
+| Chỗ sai ở bản 2 | Bản 3 |
+|---|---|
+| Mảng bóng là dải rộng cố định bám theo mép, không đổi khi đèn đổi | Mép bóng trên khối tròn tính theo hướng sáng ba chiều; bề rộng đổi theo đèn |
+| Không có bóng của bộ phận đổ lên bộ phận, trừ một dải dưới vành mũ | Đầu đổ bóng lên khăn và áo, tay lên thân, gấu áo lên chân, tóc mái lên trán, vành mũ lên tóc theo hướng đèn |
+| Bóng trên tuyết là hình elip; bóng cây nằm ngay dưới gốc, không cùng hướng với bóng cô bé | Bóng là hình chiếu của dáng; cô bé, cây, hộp quà cùng hướng dưới trăng; tự tách khỏi chân khi nhảy |
+| Đốm sáng ở mắt nằm bên phải trong khi trăng ở bên trái | Đốm sáng nằm về phía đèn chính, đổi bên khi đèn cây lên |
+| Áo đỏ và đồi xa sau lưng gần bằng nhau về sáng tối (tỉ lệ 1,13) | 1,62 dưới trăng, 1,34 dưới đèn ấm: đồi sáng lên, áo giữ nguyên màu |
+| Quả châu đỏ và lá thông 1,10; khăn và áo 1,22 | 1,86 và 1,60: lá thông sẫm lại, quả châu và khăn sáng lên |
+| Đỉnh đồi xa cắt ngang giữa mắt và cằm; rặng thông xa tối hơn cả đồi lẫn trời | Sau đầu chỉ còn trời; rặng thông nhạt dần về màu trời |
 
-Chỗ còn yếu, đã biết: nhân vật chỉ có một góc nhìn; cụm tuyết bung trông hơi giống bong bóng trên khung tĩnh; mày
+Các tỉ lệ trên là tỉ lệ tương phản độ chói tính từ mã màu bằng `checks.py palette`, không phải đo trên mắt người.
+
+Chưa áp dụng: chu kỳ đi và chạy (phim không có bước đi), bảng xoay nhân vật, kịch bản màu theo từng nhịp, hướng nhìn
+của con ngươi, bóng của cô bé đổ lên cây, bóng hai tông; đèn cây là nguồn gần nhưng đang tính như nguồn xa.
+
+`checks.py safebox` trên 144 khung bản 3: đầu nhân vật luôn nằm trong dải dọc an toàn (v 0,156..0,567 so với
+0,15..0,65); 38 khung mép mũ lấn lề trái (bản 2: 34 khung; vị trí nhân vật không đổi, phần chênh là các khung đứng
+yên có mép mũ ở u 0,106, sát mốc 0,111), nhiều nhất ở dáng nhún lấy đà (u 0,043). Bản 3 không sửa bố cục.
+
+Chỗ còn yếu, đã biết: bóng trên tuyết là vệt mỏng vì mặt tuyết nhìn gần ngang, ở cỡ điện thoại khó nhận ra hình
+dáng; nhân vật chỉ có một góc nhìn; cụm tuyết bung trông hơi giống bong bóng trên khung tĩnh; mày
 mảnh nên khó thấy độ nghiêng ở cỡ điện thoại; một bóng đèn chồng lên quả châu; nền chưa có phối cảnh. Blender bị
-segfault một lần ở khung 140 khi render liền 144 khung, phải render nốt bằng `--range 140 144`. Chuyển động mới được
+segfault ở cả hai lần render liền 144 khung (khung 140 ở bản 2, khung 139 ở bản 3), phải render nốt bằng `--range`. Chuyển động mới được
 soát trên bảng khung hình, chưa có người xem bản chạy thật.
 
 ## 4. Cài đặt
 
 ```bash
 uv venv --python 3.13 .venv
-uv pip install bpy yt-dlp numpy pillow scikit-learn sentence-transformers faster-whisper
+uv pip install bpy yt-dlp numpy pillow scikit-learn sentence-transformers faster-whisper shapely
 uv pip install torch --index-url https://download.pytorch.org/whl/cpu
 apt-get install -y libegl1 libegl-mesa0 mesa-vulkan-drivers libgles2 ffmpeg   # Blender render Grease Pencil không cần GPU
 python -m unittest discover -s tests                             # chạy từ cineweave/learn

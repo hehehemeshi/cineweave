@@ -14,6 +14,8 @@ import sys
 import time
 
 import bpy
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 import numpy as np
 
 import char
@@ -180,6 +182,37 @@ def camera_at(f):
     return cx, cy, hgt
 
 
+# ------------------------------------------------------------------ bóng trên tuyết
+MOON_L, WARM_L = char.Light.state("moon"), char.Light.state("warm")
+SHADOW_FLAT = 0.16                        # mặt tuyết nhìn gần như ngang: chiều sâu của bóng bị ép còn 16%
+
+
+def ground_shadow(polys, light, y0=None):
+    """Hình chiếu của các đường bao xuống mặt tuyết theo hướng sáng: điểm cao h trượt ngang -h·Lx/Ly (ra xa nguồn)
+    và lùi ra sau s·h·Lz/Ly. Bóng dính vào chân khi đứng và tự tách ra khi nhân vật rời đất. Trả về một đa giác
+    gộp (shapely), để các bóng chồng nhau không bị đậm gấp đôi."""
+    y0 = GROUND if y0 is None else y0
+    (lx, ly), lz = light.l2, light.front
+    out = []
+    for p in polys:
+        p = np.asarray(p, float)
+        h = np.maximum(p[:, 1] - y0, 0.0)
+        q = np.stack([p[:, 0] - h * lx / ly, y0 + 0.02 + SHADOW_FLAT * h * lz / ly], axis=1)
+        g = Polygon(q).buffer(0)
+        if not g.is_empty:
+            out.append(g)
+    return unary_union(out) if out else None
+
+
+def fill_geom(d, geom, mat, color, opacity):
+    if geom is None or geom.is_empty:
+        return
+    geoms = [geom] if geom.geom_type == "Polygon" else [g for g in geom.geoms if g.geom_type == "Polygon"]
+    for g in geoms:
+        if g.area > 0.004:
+            gk.stroke(d, np.asarray(g.exterior.coords)[:-1], material=mat, cyclic=True, fill_color=color, fill_opacity=opacity)
+
+
 # ------------------------------------------------------------------ cây thông
 
 TREE_H = 4.7
@@ -224,9 +257,11 @@ BULB_COL = ["#ffd75e", "#ff7a6b", "#7fe3ff", "#b6f58a", "#ffb0e0"]
 STAR_C = (TREE_X, GROUND + TREE_H + 0.30)
 
 
-def draw_tree(d, L):
+def draw_tree(d, L, sil=None):
     pen = char.Pen(d, L, lambda q: np.asarray(q, float), boil_amp=0.0, line=0.026)
-    char.LOCAL.update(pine="#2a8a68", trunk="#7a5138", snow="#f4f7ff", orn1="#e8504a", orn2="#f2c14a", orn3="#5aa9e6")
+    pen.sil = sil
+    # lá thông sẫm, quả châu sáng: hai thứ tách nhau bằng sáng tối chứ không chỉ bằng sắc đỏ / lục
+    char.LOCAL.update(pine="#1e6f56", trunk="#7a5138", snow="#f4f7ff", orn1="#f4665c", orn2="#f7cf5c", orn3="#6fbaf0")
     tr = gk.rect(TREE_X - 0.22, GROUND - 0.05, TREE_X + 0.22, GROUND + 0.75)
     pen.shape(gk.smooth(tr, closed=True, step=0.05), "trunk", shade_w=0.1)
     for (y0, y1, hw) in TIERS:
@@ -254,12 +289,14 @@ def draw_tree(d, L):
     # quả châu
     for i, (ox, oy) in enumerate([(-0.55, 0.9), (0.62, 1.25), (-0.15, 1.85), (0.38, 2.55), (-0.30, 3.05), (0.12, 3.75)]):
         c = (TREE_X + ox, GROUND + oy)
-        pen.shape(gk.ellipse(c[0], c[1], 0.15, n=28), f"orn{i % 3 + 1}", shade_w=0.06, lw=0.8)
-        pen.fill(gk.ellipse(c[0] - 0.05, c[1] + 0.05, 0.04, n=10), "#ffffff")
+        pen.shape(gk.ellipse(c[0], c[1], 0.15, n=28), f"orn{i % 3 + 1}", shade_w=0.06, lw=0.8, round_=True)
+        hl = L.dir * 0.075                                    # đốm bóng loáng: bên trong khối, lệch về phía đèn
+        pen.fill(gk.ellipse(c[0] + hl[0], c[1] + hl[1], 0.036, n=10), "#ffffff")
 
 
-def draw_gifts(d, L):
+def draw_gifts(d, L, sil=None):
     pen = char.Pen(d, L, lambda q: np.asarray(q, float), boil_amp=0.0, line=0.024)
+    pen.sil = sil
     for x, w, h, col, rib in ((2.35, 0.62, 0.50, "#5aa9e6", "#ffd75e"), (2.95, 0.46, 0.66, "#e8504a", "#fff4e2")):
         y = GROUND - 0.12
         pen.shape(gk.resample(gk.rect(x - w / 2, y, x + w / 2, y + h), 0.05, closed=True), col, shade_w=0.10)
@@ -452,17 +489,21 @@ def build_background():
 
     hills = gk.gp_object("hills", depth=20)
     d = gk.frame(gk.layer(hills, "hills"), 1)
-    far = [(-8, -2.6), (-5, -2.2), (-3.2, -1.5), (-1.2, -2.4), (0.8, -1.9), (2.8, -1.2), (4.6, -2.0), (8, -1.6), (8, -9), (-8, -9)]
-    gk.stroke(d, gk.smooth(far[:8], step=0.1).tolist() + far[8:], material=mat, cyclic=True, fill_color="#5f75b8")
-    for x in np.linspace(-4.6, 4.8, 17):                  # rặng thông xa
+    # Đỉnh đồi xa hạ xuống ngang vai ở sau lưng nhân vật: sau đầu chỉ còn trời đêm phẳng, mũ đỏ và khuôn mặt nổi lên
+    # bằng sáng tối; đường đồi không còn cắt ngang tầm mắt.
+    far = [(-8, -2.5), (-5, -2.3), (-3.3, -2.95), (-1.2, -3.2), (0.5, -3.0), (2.0, -2.45), (3.6, -2.0), (8, -1.7), (8, -9), (-8, -9)]
+    gk.stroke(d, gk.smooth(far[:8], step=0.1).tolist() + far[8:], material=mat, cyclic=True, fill_color="#7a91cf")
+    for x in np.linspace(-4.6, 4.8, 17):                  # rặng thông xa: nhạt dần về màu trời, chừa trống sau đầu nhân vật
         base = float(np.interp(x, [p[0] for p in far[:8]], [p[1] for p in far[:8]])) - 0.05
         h = float(rng.uniform(0.5, 1.0))
         x += float(rng.uniform(-0.15, 0.15))
+        if -2.9 < x < 0.7:
+            continue
         tri = [(x, base + h), (x + h * 0.26, base + h * 0.35), (x + h * 0.16, base + h * 0.35), (x + h * 0.36, base),
                (x - h * 0.36, base), (x - h * 0.16, base + h * 0.35), (x - h * 0.26, base + h * 0.35)]
-        gk.stroke(d, tri, material=mat, cyclic=True, fill_color="#33477f")
+        gk.stroke(d, tri, material=mat, cyclic=True, fill_color="#4c61a4")
     near = [(-8, -3.4), (-4.5, -3.0), (-2.5, -3.5), (-0.5, -3.9), (2.0, -3.6), (4.5, -3.1), (8, -3.5), (8, -9), (-8, -9)]
-    gk.stroke(d, gk.smooth(near[:7], step=0.1).tolist() + near[7:], material=mat, cyclic=True, fill_color="#93a6dc")
+    gk.stroke(d, gk.smooth(near[:7], step=0.1).tolist() + near[7:], material=mat, cyclic=True, fill_color="#a3b5e6")
 
     # căn nhà nhỏ có cửa sổ sáng đèn
     hx, hy = -2.25, -3.30
@@ -643,8 +684,9 @@ def build(samples=8, only=None):
         L = char.Light(w)
         # cây
         if last_tree_w is None or abs(w - last_tree_w) > 1e-3:
-            draw_tree(gk.frame(tl, f), L)
-            draw_gifts(gk.frame(tl, f), L)
+            tree_sil = []
+            draw_tree(gk.frame(tl, f), L, tree_sil)
+            draw_gifts(gk.frame(tl, f), L, tree_sil)
             last_tree_w = w
         draw_bulbs(gk.frame(bl, f), f)
         dg = gk.frame(ll, f)
@@ -662,22 +704,22 @@ def build(samples=8, only=None):
         # nhân vật
         p = dict(poses[f], tail=tails[f], pom=poms[f])
         pen = char.Pen(gk.frame(gl, f), L, lambda q: np.asarray(q, float) + np.array([0.0, GROUND]), seed=f)
+        pen.sil = []
         char.draw_girl(pen, p)
-        # bóng dưới chân: nhỏ và nhạt đi khi nhân vật rời mặt đất
+        # Bóng trên tuyết là hình chiếu của dáng theo từng nguồn sáng. Bóng trăng (cô bé, cây, hộp quà, cùng một hướng)
+        # nhạt đi khi đèn cây lên; bóng do đèn cây đổ ra xa cây thì hiện dần. Hai bóng mờ chéo nhau chứ không xoay.
         ds = gk.frame(sl, f)
-        k = 1.0 / (1.0 + 0.9 * p["y"])
-        # bóng đổ: trăng ở trên-trái nên bóng ngắn, lệch phải; khi đèn cây lên (nguồn sáng thấp, bên phải) bóng dài
-        # ra về bên trái và đậm hơn
-        cxs = p["x"] + 0.1 + (0.22 * (1 - w) - 0.80 * w) * k
-        rxs = (0.95 + 0.55 * w) * k
-        gk.stroke(ds, gk.ellipse(cxs, GROUND + 0.02 - 0.03 * w, rxs, (0.16 + 0.02 * w) * k, n=40), material=mat,
-                  cyclic=True, fill_color="#8090cc" if w < 0.5 else "#6f7ec4", fill_opacity=(0.70 + 0.15 * w) * k)
-        if p["y"] < 0.02:                                   # bóng tiếp xúc: chỉ khi chân chạm đất
+        k = 1.0 / (1.0 + 0.5 * p["y"])                      # rời đất: bóng của nhân vật nhạt bớt
+        fill_geom(ds, ground_shadow(tree_sil, MOON_L), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w))
+        fill_geom(ds, ground_shadow(pen.sil, MOON_L), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w) * k)
+        if w > 0.02:
+            fill_geom(ds, ground_shadow(pen.sil, WARM_L), mat, "#6f7ec4", 0.70 * w * k)
+        gk.stroke(ds, gk.ellipse(TREE_X, GROUND + 0.0, 1.25, 0.17, n=48), material=mat, cyclic=True,
+                  fill_color="#6f7ec4", fill_opacity=0.75)   # dưới tán cây: vệt tiếp xúc, không theo hướng đèn
+        if p["y"] < 0.02:                                   # vệt tiếp xúc dưới chân: chỉ khi chân chạm đất
             for side in (-1, 1):
                 gk.stroke(ds, gk.ellipse(p["x"] + side * (0.27 + p["spread"]) + 0.10, GROUND + 0.015, 0.34, 0.07, n=24),
                           material=mat, cyclic=True, fill_color="#5d6bb0", fill_opacity=0.85)
-        gk.stroke(ds, gk.ellipse(TREE_X, GROUND + 0.0, 1.7, 0.24, n=48), material=mat, cyclic=True,
-                  fill_color="#8090cc", fill_opacity=0.7)
 
     if only is None:
         add_snow("snow_far", 15, 70, 0.022, 0.9, seed=1, opacity=0.8)

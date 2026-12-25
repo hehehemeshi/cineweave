@@ -3,7 +3,7 @@ id: shadows-follow-light-form-cast-ground
 title: Bóng đi theo nguồn sáng - mép bóng trên khối tròn và tay chân, bóng bộ phận đổ lên bộ phận, bóng trên đất, dải sáng của nguồn gần
 area: color
 uses: [sk:colour-cel-shadow-one-tone, sk:light-terminator-ellipse-on-round-forms, sk:light-terminator-cylinder-and-box, sk:light-cast-shadow-part-onto-part, sk:light-figure-standing-shadow-checklist, sk:light-face-shadow-pattern-by-key-angle, sk:light-ground-shadow-length-and-contact, sk:scene-ground-contact-shadow, sk:light-occlusion-contact-accents, sk:light-shadow-edge-hard-or-soft, sk:light-core-band-and-bounce-second-tone, sk:light-local-source-facing-and-falloff-bands, sk:light-below-and-behind-directions, sk:light-diffuse-overcast-mode, sk:light-specular-spot-placement-by-material, sk:light-eye-catch-light, sk:colour-warm-cool-contrast, sk:gp-layer-mask-clip-shading, co:terminator, co:form-shadow, co:cast-shadow, co:core-shadow, co:reflected-light, co:occlusion-shadow, co:contact-shadow, co:penumbra, co:hard-and-soft-light, co:lighting-ratio, co:specular-highlight, co:catch-light, co:center-light]
-status: draft
+status: practiced
 ---
 ## Khi nào dùng
 Đã có tô phẳng và một tông bóng (`flat-colour-cel-shadow-coloured-line`), giờ cần các mảng bóng nằm **đúng chỗ**
@@ -120,23 +120,36 @@ thuộc `relight-moon-night-to-warm-lamp`.
   hướng thẳng về đèn ở 0.87 r) (tự suy ra từ hình học); bán kính đốm 0.12–0.2 r cho đồ bóng (heuristic, not from
   source). Đốm sáng ở mắt: cùng phía hai mắt (heuristic, not from source); cỡ 20–30% đường kính tròng cho lối dễ
   thương (heuristic, not from source).
-- `char.py`: hướng sáng chỉ **hai chiều** (góc trong mặt phẳng hình): trăng 130°, đèn ấm 35°; `Light(w)` pha hai
-  trạng thái. `crescent(pts, light_dir, width, power)`: mảng bóng nằm dọc phần đường bao quay lưng với ánh sáng,
-  lùi vào trong `width × a`, với `a = clip(−n·L + 0.12, 0, 1)^power` (n là pháp tuyến đường bao) — trên hình gần
-  tròn, mép trong chạy sát nửa elip của bước 4 và gặp đường bao gần hai đầu đường kính vuông góc với hướng sáng;
-  trên ống tay chân nó thành dải song song với trục. Chỉ giữ dải liền dài nhất.
-- Bề rộng `shade_w` theo bộ phận: mặt 0.20 (≈ 0.24 r, ứng với a ≈ 41°), áo 0.24, mũ 0.16, tóc sau 0.14, khăn 0.10,
-  ống tay 0.09 (≈ 0.45 r), chân 0.07, găng 0.07, ủng 0.08, viền lông 0.04–0.07, ngón cái găng 0. Các số này cố
-  định, không đổi khi đèn đổi.
-- Bóng vành mũ trên tóc mái: một dải cố định, màu `shade("hair") × 0.82`, không theo hướng đèn. Đốm sáng ở mắt:
-  elip trắng cố định ở trên-phải tròng (`+0.035, +0.03`), cùng phía hai mắt; đốm phụ dưới-trái màu `#c9a79a`; không
-  vẽ khi mắt nhắm hoặc mắt cười.
-- `xmas.py`, bóng nhân vật trên tuyết (object `shadows`, độ sâu 8): `k = 1/(1 + 0.9·y)`; elip tâm
-  `x + 0.1 + (0.22·(1 − w) − 0.80·w)·k`, bán trục ngang `(0.95 + 0.55·w)·k`, bán trục dọc `(0.16 + 0.02·w)·k`, màu
-  `#8090cc` (w < 0.5) rồi `#6f7ec4`, độ đục `(0.70 + 0.15·w)·k`. Dưới trăng bóng ngắn lệch phải (vươn tới khoảng
-  1.3 đơn vị ≈ 0.3 chiều cao nhân vật); đèn lên thì vươn trái tới khoảng 2.2 đơn vị ≈ 0.5 chiều cao.
-- Vệt tiếp xúc: hai elip 0.34 × 0.07 dưới hai bàn chân, `#5d6bb0`, độ đục 0.85, chỉ vẽ khi `y < 0.02`. Bóng cây
-  thông: elip 1.7 × 0.24 ngay dưới gốc, `#8090cc`, độ đục 0.7.
+- `char.py` (bản phim 3): hướng sáng **ba chiều**. `LIGHTS`: trăng góc 122° trong mặt phẳng hình, `front` 0.48;
+  đèn ấm 35°, `front` 0.42 (`front` = thành phần của tia sáng hướng về người xem). `Light(w)` pha hai trạng thái;
+  `Light.l2` là hai thành phần đầu của vectơ sáng đơn vị; `Light.cast_offset(gap) = −gap · l2 / max(front, 0.25)`.
+- `terminator(pts, light, flat)` cho khối tròn (`pen.shape(..., round_=True)`): với mỗi điểm đường bao quay lưng với
+  đèn (`a = −n·l2 > 0`, chỉ giữ dải liền dài nhất), mép bóng nằm ở tỉ lệ `rho = f / sqrt(a² + f²)` từ trọng tâm ra
+  viền, `f = front + flat·(1 − front)`. Trên hình tròn đó là nửa elip của bước 4, rộng nhất `r·(1 − f)`. `flat` làm
+  khối dẹt hơn quả cầu (tự đặt, không từ nguồn): mặt 0.62 (bóng rộng nhất ≈ 0.20 r, không chạm mắt), áo 0.15
+  (≈ 0.44 r), mũ 0.2, găng / quả bông / quả châu 0 (≈ 0.52 r dưới trăng).
+- Ống tay chân, khăn, viền lông, tóc: vẫn dùng `crescent` (dải dọc mép khuất), bề rộng `shade_w × (1 − front) / 0.5`.
+  `shade_w`: tóc sau 0.14, khăn 0.10, ống tay 0.09, chân 0.07, ủng 0.08, viền lông 0.04–0.07.
+- Bóng bộ phận đổ lên bộ phận: `pen.cast(blocker, receiver, gap, tên_chất_liệu)` = đường bao vật chắn trượt đi
+  `cast_offset(gap)`, cắt theo vật nhận thu vào 0.022 (thư viện `shapely`), tô bằng tông bóng của vật nhận nên nhập
+  làm một với bóng khối. Khe hở `GAPS` (đơn vị nhân vật, đầu rộng ≈ 1.7; số tự chọn, thử trên bảng nhân vật):
+  đầu → khăn và áo 0.17; ống tay → áo 0.11; khăn → áo 0.06; gấu áo → chân 0.12; vành mũ → tóc mái 0.10; tóc mái →
+  trán 0.035; cổ tay áo → găng 0.05. Thử 0.06 cho tóc mái → trán thì bóng phủ tới mày: quá tay.
+- Tông bóng của da pha lại 38% màu sáng (`SOFT = {"skin": 0.38}`): tỉ lệ da sáng / da bóng 1.66 thay vì 2.3, mặt không
+  tối sầm khi mảng bóng rộng (heuristic, not from source).
+- Dưới vành mũ: bóng đổ theo hướng đèn (`× 0.82`) cộng một vệt tiếp xúc mảnh cố định (`shade("hair") × 0.74`).
+- Đốm sáng ở mắt: lệch `0.042 · clip(2.5 · Lx, −1, 1)` về phía đèn chính, cùng phía hai mắt (trăng: trên-trái; đèn
+  cây: trên-phải); đốm phụ nằm phía đối diện, dưới. Đốm bóng loáng của quả châu: `L.dir × 0.075` từ tâm (0.5 r).
+- `xmas.py`, bóng trên tuyết (object `shadows`, độ sâu 8): `ground_shadow(polys, light)` chiếu mọi đường bao đã vẽ
+  (`pen.sil`) xuống mặt tuyết: điểm cao h → `(x − h·Lx/Ly, GROUND + 0.02 + SHADOW_FLAT·h·Lz/Ly)`, `SHADOW_FLAT`
+  0.16 (mặt tuyết nhìn gần ngang; số tự chọn), gộp thành một đa giác để không đậm gấp đôi. Trăng: trượt phải
+  0.63 h, bóng cô bé, cây và hộp quà cùng hướng, `#7f8fcb`, độ đục `0.62·(1 − 0.75·w)`. Đèn cây: trượt trái 1.43 h,
+  chỉ bóng cô bé, `#6f7ec4`, độ đục `0.70·w`. Hai bóng mờ chéo nhau khi đèn lên chứ không xoay. Rời đất: bóng tự
+  tách khỏi chân (h tính từ mặt tuyết) và nhạt đi theo `k = 1/(1 + 0.5·y)`.
+- Vệt tiếp xúc: hai elip 0.34 × 0.07 dưới hai bàn chân, `#5d6bb0`, độ đục 0.85, chỉ vẽ khi `y < 0.02`; dưới tán cây
+  một elip 1.25 × 0.17, `#6f7ec4`, độ đục 0.75. Cả hai không theo hướng đèn.
+- Chưa làm: bóng của cô bé đổ lên cây và ngược lại; dải lõi và tông thứ hai; bóng mềm dần theo khoảng cách; đèn cây
+  là nguồn gần nhưng đang tính như nguồn xa (tia song song).
 - Vũng sáng của cây trên tuyết: gradient toả tròn ba điểm dừng, key độ đục 0 ở khung 55 → 1 ở khung 72 (xem
   `relight-moon-night-to-warm-lamp`).
 

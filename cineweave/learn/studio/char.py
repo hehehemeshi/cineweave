@@ -11,21 +11,25 @@ cả nhân vật nằm trong một layer. Toạ độ nhân vật: gốc ở gi�
 import math
 
 import numpy as np
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 import gpkit as gk
 
 INK = "#3a2030"          # nét: nâu tím đậm, không dùng đen thuần
 
 LOCAL = {                # màu gốc của từng chất liệu (sRGB)
-    "skin": "#ffd9c4", "hair": "#5a3327", "coat": "#e0473c", "trim": "#fff4e2", "scarf": "#2f9a7f",
-    "scarf2": "#7fd0b0", "hat": "#e0473c", "legs": "#3f4672", "boot": "#7a4a38", "mitt": "#2f9a7f",
+    "skin": "#ffd9c4", "hair": "#5a3327", "coat": "#e0473c", "trim": "#fff4e2", "scarf": "#3fb394",
+    "scarf2": "#9be0c6", "hat": "#e0473c", "legs": "#3f4672", "boot": "#7a4a38", "mitt": "#3fb394",
     "eye": "#3b2420", "mouth": "#9a3344", "tongue": "#f58f96", "star": "#ffd65a", "blush": "#ff8f8f",
 }
 
-# hai trạng thái ánh sáng: đêm trăng (lạnh, sáng từ trên-trái) và ánh đèn cây thông (ấm, sáng từ phải)
+# Hai trạng thái ánh sáng: đêm trăng (lạnh, sáng từ trên-trái) và ánh đèn cây thông (ấm, sáng từ phải).
+# Hướng sáng là ba chiều: "dir" là góc trong mặt phẳng hình, "front" là phần tia sáng đi từ phía người xem tới
+# (0 = sáng đúng từ bên cạnh, mép bóng cắt đôi khối; gần 1 = sáng gần như chính diện, bóng chỉ còn lưỡi liềm mảnh).
 LIGHTS = {
-    "moon": {"lit": (0.88, 0.90, 1.00), "shade": (0.56, 0.55, 0.86), "dir": 130.0},
-    "warm": {"lit": (1.00, 0.97, 0.90), "shade": (0.72, 0.56, 0.68), "dir": 35.0},
+    "moon": {"lit": (0.88, 0.90, 1.00), "shade": (0.56, 0.55, 0.86), "dir": 122.0, "front": 0.48},
+    "warm": {"lit": (1.00, 0.97, 0.90), "shade": (0.72, 0.56, 0.68), "dir": 35.0, "front": 0.42},
 }
 
 
@@ -39,6 +43,7 @@ def _hex(c):
     return "#%02x%02x%02x" % tuple(int(round(v * 255)) for v in c)
 
 
+SOFT = {"skin": 0.38}                             # phần màu sáng pha lại vào tông bóng, theo chất liệu
 RIM = "#c4d6ff"                                   # màu đèn ven: xanh nhạt của trăng
 MOON_DIR = np.array([math.cos(math.radians(LIGHTS["moon"]["dir"])), math.sin(math.radians(LIGHTS["moon"]["dir"]))])
 
@@ -52,13 +57,27 @@ class Light:
         self.lit_mul = np.array(a["lit"]) * (1 - w) + np.array(b["lit"]) * w
         self.shade_mul = np.array(a["shade"]) * (1 - w) + np.array(b["shade"]) * w
         ang = math.radians(a["dir"] * (1 - w) + b["dir"] * w)
-        self.dir = np.array([math.cos(ang), math.sin(ang)])      # hướng TỚI nguồn sáng
+        self.dir = np.array([math.cos(ang), math.sin(ang)])      # hướng TỚI nguồn sáng, trong mặt phẳng hình
+        self.front = a["front"] * (1 - w) + b["front"] * w       # thành phần hướng về người xem
+        self.l2 = self.dir * math.sqrt(1.0 - self.front ** 2)    # hai thành phần đầu của vectơ sáng đơn vị
+
+    @classmethod
+    def state(cls, name):
+        """Ánh sáng của đúng một trạng thái ("moon" hoặc "warm"), không pha."""
+        return cls(0.0 if name == "moon" else 1.0)
+
+    def cast_offset(self, gap):
+        """Bóng của một vật chắn nằm trước vật nhận một khe `gap` trượt đi bao nhiêu trên hình (ra xa nguồn)."""
+        return -gap * self.l2 / max(self.front, 0.25)
 
     def lit(self, name):
         return _hex(_rgb(LOCAL.get(name, name)) * self.lit_mul)
 
     def shade(self, name):
-        return _hex(_rgb(LOCAL.get(name, name)) * self.shade_mul)
+        """Tông bóng của một chất liệu. Da được giữ nhẹ hơn (SOFT): mảng bóng trên mặt rộng mà không làm mặt tối sầm."""
+        base = _rgb(LOCAL.get(name, name))
+        k = SOFT.get(name, 0.0)
+        return _hex(base * (self.shade_mul * (1 - k) + self.lit_mul * k))
 
 
 # ---------------------------------------------------------------- hình học
@@ -124,6 +143,59 @@ def crescent(pts, light_dir, width, power=0.8):
     return np.concatenate([outer, inner[::-1]])
 
 
+def _longest_run(on):
+    best, cur = (0, 0), None
+    for i, v in enumerate(list(on) + [False]):
+        if v and cur is None:
+            cur = i
+        elif not v and cur is not None:
+            if i - cur > best[1] - best[0]:
+                best = (cur, i)
+            cur = None
+    return best
+
+
+def terminator(pts, light, flat=0.0):
+    """Mảng bóng trên một khối tròn (đầu, thân, mũ, găng, quả châu) theo hướng sáng ba chiều.
+
+    Coi hình kín là một khối phồng: điểm nằm ở tỉ lệ rho từ tâm ra viền có pháp tuyến (rho·n, sqrt(1 - rho²)).
+    Mép bóng là nơi pháp tuyến vuông góc với tia sáng: rho = f / sqrt((n·l)² + f²). Trên hình tròn đó là nửa elip
+    gặp viền ở hai đầu đường kính vuông góc với hướng sáng, rộng nhất r·(1 - f). `flat` > 0 cho khối dẹt hơn quả
+    cầu (khuôn mặt): bóng lùi ra mép. Công thức suy ra từ hình học, không phải chép từ một nguồn."""
+    p = np.asarray(pts, float)
+    n = normals(p)
+    f = min(0.97, light.front + flat * (1.0 - light.front))
+    a = np.clip(-(n @ light.l2), 0, 1)
+    k = np.ones(9) / 9
+    a = np.convolve(np.concatenate([a[-4:], a, a[:4]]), k, mode="valid")
+    if a.max() < 0.08:
+        return None
+    start = int(np.argmin(a))
+    idx = (np.arange(len(p)) + start) % len(p)
+    b0, b1 = _longest_run(a[idx] > 0.03)
+    keep = idx[b0:b1]
+    if len(keep) < 6:
+        return None
+    c = np.asarray(Polygon(p).buffer(0).centroid.coords[0])
+    rho = f / np.sqrt(a[keep] ** 2 + f ** 2)
+    outer = p[keep] + n[keep] * 0.01
+    inner = c + (p[keep] - c) * rho[:, None]
+    return np.concatenate([outer, inner[::-1]])
+
+
+def clip_shadow(blocker, receiver, offset, inset=0.022):
+    """Bóng của `blocker` đổ lên `receiver`: đường bao vật chắn trượt đi `offset`, cắt theo vật nhận (thu vào
+    `inset` để không đè lên nét viền). Trả về danh sách đường kín."""
+    try:
+        a = Polygon(np.asarray(blocker, float) + np.asarray(offset, float)).buffer(0)
+        b = Polygon(np.asarray(receiver, float)).buffer(0).buffer(-inset)
+        g = a.intersection(b)
+    except Exception:
+        return []
+    geoms = [g] if g.geom_type == "Polygon" else [x for x in getattr(g, "geoms", []) if x.geom_type == "Polygon"]
+    return [np.asarray(x.exterior.coords)[:-1] for x in geoms if x.area > 0.002]
+
+
 def tube(joints, radii, step=0.04):
     """Viền kín của một ống mềm đi qua các khớp, bán kính đổi dần, hai đầu tròn (tay, chân, đuôi khăn)."""
     joints = np.asarray(joints, float)
@@ -165,16 +237,24 @@ class Pen:
         self.boil_amp, self.line = boil_amp, line
         self.fillmat = gk.material("fill", stroke=None, fill="#ffffff")
         self.inkmat = gk.material("ink", stroke=INK, fill=None)
+        self.sil = None                    # đặt thành [] để ghi lại đường bao mọi bộ phận (toạ độ khung): bóng trên đất
 
     def shape(self, pts, name, shade_w=0.16, line=True, lw=1.0, shade=True, color=None, ink=INK, cres_power=0.8,
-              rim=0.0):
+              rim=0.0, round_=False, flat=0.0):
         """Một bộ phận: tô phẳng, mảng bóng, nét viền. pts là đường kín trong toạ độ nhân vật.
+        round_: khối tròn, mép bóng tính theo hướng sáng ba chiều (terminator); không thì là dải bóng dọc mép khuất
+        (ống tay chân, viền lông), bề rộng shade_w ứng với front = 0.5 và co giãn theo hướng sáng.
         rim > 0: thêm viền sáng mảnh (bề rộng rim) ở mép quay về phía trăng, chỉ hiện khi đèn ấm đã lên."""
         pts = boil(np.asarray(pts, float), self.rng, self.boil_amp)
         w = self.xf(pts)
+        if self.sil is not None:
+            self.sil.append(np.asarray(w, float))
         gk.stroke(self.d, w, material=self.fillmat, cyclic=True, fill_color=color or self.light.lit(name))
         if shade and shade_w > 0:
-            c = crescent(pts, self.light.dir, shade_w, cres_power)
+            if round_:
+                c = terminator(pts, self.light, flat)
+            else:
+                c = crescent(pts, self.light.dir, shade_w * (1.0 - self.light.front) / 0.5, cres_power)
             if c is not None:
                 gk.stroke(self.d, self.xf(c), material=self.fillmat, cyclic=True, fill_color=self.light.shade(name))
         if rim > 0 and self.light.w > 0.05:
@@ -190,6 +270,13 @@ class Pen:
 
     def fill(self, pts, color):
         gk.stroke(self.d, self.xf(np.asarray(pts, float)), material=self.fillmat, cyclic=True, fill_color=color)
+
+    def cast(self, blocker, receiver, gap, name, mul=1.0):
+        """Bóng của bộ phận `blocker` đổ lên bộ phận `receiver` (đã vẽ), khe hở chiều sâu `gap`; tông bóng của
+        vật nhận, nên nhập làm một với bóng khối của nó."""
+        col = _hex(_rgb(self.light.shade(name)) * mul)
+        for poly in clip_shadow(blocker, receiver, self.light.cast_offset(gap)):
+            self.fill(poly, col)
 
     def line_open(self, pts, lw=1.0, taper=(0.2, 0.2), color=INK, peak=0.5):
         p = gk.resample(np.asarray(pts, float), 0.03)
@@ -286,6 +373,11 @@ def _skeleton(p):
                 hip_dx=hip_dx, knot=chest((-0.40, 1.30)), tip=head((-0.52, 1.02)))
 
 
+# Khe hở chiều sâu giữa vật chắn và vật nhận, tính bằng đơn vị nhân vật (đầu rộng khoảng 1,7). Nguồn không cho số:
+# đây là số tự chọn, thử trên bảng nhân vật cho tới khi bóng dưới cằm là một mảng thật mà không nuốt hết ngực.
+GAPS = dict(head_body=0.17, arm_body=0.11, scarf_coat=0.06, coat_legs=0.12, brim_hair=0.10, fringe_face=0.035, cuff_mitt=0.05)
+
+
 def draw_girl(pen: Pen, p: dict):
     """Vẽ nhân vật ở dáng p (xem REST). pen.xf đưa toạ độ nhân vật vào khung."""
     L = pen.light
@@ -297,45 +389,74 @@ def draw_girl(pen: Pen, p: dict):
     old_xf = pen.xf
     pen.xf = lambda q: old_xf(np.asarray(q, float) + gx)
 
+    # ---- đường bao các bộ phận lớn, tính trước: vừa để vẽ, vừa làm vật chắn / vật nhận của bóng đổ
+    coat = [(-0.40, 1.26), (-0.52, 0.72), (-0.70, 0.20), (-0.84, -0.14), (-0.45, -0.24), (0.0, -0.27), (0.45, -0.24),
+            (0.84, -0.14), (0.70, 0.20), (0.52, 0.72), (0.40, 1.26), (0.0, 1.38)]
+    cpts = gk.smooth([sk["chest"](q) if q[1] > 1.0 else body(q) for q in coat], closed=True)
+    hem = [(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04), (0.42, -0.06),
+           (0.0, -0.09), (-0.42, -0.06), (-0.80, 0.04)]
+    hem_pts = gk.smooth(body(hem), closed=True)
+    wrap = [(-0.56, 1.30), (-0.44, 1.12), (0.0, 1.04), (0.46, 1.12), (0.58, 1.32), (0.40, 1.50), (0.0, 1.56), (-0.40, 1.50)]
+    wrap_pts = gk.smooth(sk["chest"](wrap), closed=True)
+    th = np.linspace(0, 2 * math.pi, 72, endpoint=False)
+    deg = np.degrees(th)
+    r = np.ones_like(th)
+    for c, amp in ((305, 0.07), (235, 0.07), (270, -0.025)):       # hai má phính, cằm hơi phẳng
+        dd = np.minimum(np.abs(deg - c), 360 - np.abs(deg - c))
+        r += amp * np.exp(-(dd / 30) ** 2)
+    hx = 0.86 * r * np.cos(th) + 0.05 * yaw * np.clip(-np.sin(th), 0, 1)
+    hy = 0.80 * r * np.sin(th)
+    face = head(np.stack([hx, hy], axis=1))
+    bangs = [(-0.92, 0.42), (-0.95, -0.10), (-0.85, -0.50), (-0.76, -0.12), (-0.66, 0.10), (-0.42, 0.06), (-0.20, 0.12),
+             (0.04, 0.08), (0.28, 0.14), (0.50, 0.10), (0.68, 0.12), (0.78, -0.10), (0.85, -0.46), (0.93, -0.08), (0.90, 0.42),
+             (0.0, 0.62)]
+    bangs_pts = gk.smooth(head(np.array(bangs) + np.array([0.08 * yaw, 0.0])), closed=True, step=0.03)
+    brim = [(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56), (0.50, 0.50), (0.0, 0.48),
+            (-0.50, 0.50), (-0.96, 0.56)]
+    brim_pts = gk.smooth(head(brim), closed=True)
+
+    sc = np.array([sx, sy])
+
+    def arm_geom(sh, angles):
+        s = sk["chest"](sh)
+        e_ = s + d2(angles[0] + p["lean"], 0.60) * sc
+        h = e_ + d2(angles[1] + p["lean"], 0.56) * sc
+        hose = gk.bezier(s, s + (e_ - s) * 0.9, h + (e_ - h) * 0.9, h, n=20)
+        dirv = (h - e_) / (np.linalg.norm(h - e_) + 1e-9)
+        return dict(tube=tube(hose, [0.20, 0.175, 0.15]), h=h, dirv=dirv, nv=np.array([-dirv[1], dirv[0]]))
+
+    arm_f, arm_n = arm_geom((0.36, 1.16), p["arm_f"]), arm_geom((-0.38, 1.16), p["arm_n"])
+
     # ---- tóc phía sau
     back = [(-0.92, 0.25), (-0.98, -0.35), (-0.84, -0.86), (-0.40, -1.00), (0.30, -0.98), (0.80, -0.80),
             (0.93, -0.30), (0.88, 0.30), (0.0, 0.62)]
     pen.shape(gk.smooth(head(back), closed=True), "hair", shade_w=0.14, rim=0.05)
 
-    # ---- tay xa (sau thân)
-    def arm(sh, angles, near):
-        s = sk["chest"](sh)
-        e_ = s + d2(angles[0] + p["lean"], 0.60) * np.array([sx, sy])
-        h = e_ + d2(angles[1] + p["lean"], 0.56) * np.array([sx, sy])
-        hose = gk.bezier(s, s + (e_ - s) * 0.9, h + (e_ - h) * 0.9, h, n=20)
-        pen.shape(tube(hose, [0.20, 0.175, 0.15]), "coat", shade_w=0.09)
-        dirv = (h - e_) / (np.linalg.norm(h - e_) + 1e-9)
-        nv = np.array([-dirv[1], dirv[0]])
+    # ---- tay
+    def arm(g, near):
+        h, dirv, nv = g["h"], g["dirv"], g["nv"]
+        pen.shape(g["tube"], "coat", shade_w=0.09)
         c0 = h - dirv * 0.10
         cuff = np.array([c0 - nv * 0.19, c0 + nv * 0.19, c0 + nv * 0.19 + dirv * 0.16, c0 - nv * 0.19 + dirv * 0.16])
-        pen.shape(gk.smooth(cuff, closed=True, step=0.03), "trim", shade_w=0.05)
+        cuff_pts = gk.smooth(cuff, closed=True, step=0.03)
         m = h + dirv * 0.24
         ang = math.atan2(dirv[1], dirv[0])
         mit = gk.ellipse(m[0], m[1], 0.21, 0.185, n=40, rot=ang)
-        pen.shape(mit, "mitt", shade_w=0.07)
-        th = m + nv * (0.17 if near else -0.17) - dirv * 0.02       # ngón cái
-        pen.shape(gk.ellipse(th[0], th[1], 0.085, 0.07, n=20, rot=ang), "mitt", shade_w=0.0, lw=0.8)
+        pen.shape(mit, "mitt", shade_w=0.07, round_=True)
+        pen.cast(cuff_pts, mit, GAPS["cuff_mitt"], "mitt")           # cổ tay áo đổ bóng lên găng
+        tb = m + nv * (0.17 if near else -0.17) - dirv * 0.02        # ngón cái
+        pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), "mitt", shade_w=0.0, lw=0.8)
+        pen.shape(cuff_pts, "trim", shade_w=0.05)
         return m, dirv
 
-    def mitt_at(sh, angles):                 # tâm bao tay, tính trước khi vẽ
-        s_ = sk["chest"](sh)
-        e_ = s_ + d2(angles[0] + p["lean"], 0.60) * np.array([sx, sy])
-        h_ = e_ + d2(angles[1] + p["lean"], 0.56) * np.array([sx, sy])
-        return h_ + (h_ - e_) / (np.linalg.norm(h_ - e_) + 1e-9) * 0.24
-
     def far_arm():
-        hand, dirv = arm((0.36, 1.16), p["arm_f"], near=False)
+        hand, dirv = arm(arm_f, near=False)
         if p["star"] > 0.5:
             if p["front"] < 0.5:
-                sc = hand + dirv * 0.30
+                sc_ = hand + dirv * 0.30
             else:                            # hai tay ôm sao trước ngực: sao nằm giữa hai bao tay, nhô lên trên
-                sc = (hand + mitt_at((-0.38, 1.16), p["arm_n"])) / 2 + np.array([0.0, 0.20])
-            draw_star(pen, sc, 0.40, 90 + p["lean"])
+                sc_ = (hand + arm_n["h"] + arm_n["dirv"] * 0.24) / 2 + np.array([0.0, 0.20])
+            draw_star(pen, sc_, 0.40, 90 + p["lean"])
         return hand, dirv
 
     if p["front"] < 0.5:
@@ -346,7 +467,9 @@ def draw_girl(pen: Pen, p: dict):
         hip = np.array([side * 0.24 * sx + sk["hip_dx"], hip_y * sy + 0.05])
         foot = np.array([side * (0.27 + p["spread"]), 0.36])
         knee = (hip + foot) / 2 + np.array([side * 0.10 + 0.22 * p["crouch"] / 0.4, 0.0])
-        pen.shape(tube([hip, knee, foot], [0.19, 0.17, 0.16]), "legs", shade_w=0.07)
+        leg = tube([hip, knee, foot], [0.19, 0.17, 0.16])
+        pen.shape(leg, "legs", shade_w=0.07)
+        pen.cast(hem_pts, leg, GAPS["coat_legs"], "legs")            # gấu áo đổ bóng lên chân
         boot = np.array([(-0.20, 0.34), (-0.25, 0.06), (-0.10, -0.02), (0.34, -0.02), (0.47, 0.08), (0.40, 0.22),
                          (0.20, 0.27), (0.17, 0.36)])
         boot = rot(boot - (0.0, 0.34), -p["toe"]) + (0.0, 0.34) + np.array([foot[0] - 0.0, 0.0])
@@ -355,23 +478,23 @@ def draw_girl(pen: Pen, p: dict):
         cf = rot(cf - (0.0, 0.34), -p["toe"]) + (0.0, 0.34) + np.array([foot[0], 0.0])
         pen.shape(gk.smooth(cf, closed=True, step=0.03), "trim", shade_w=0.04, lw=0.9)
 
-    # ---- áo khoác hình chuông
-    coat = [(-0.40, 1.26), (-0.52, 0.72), (-0.70, 0.20), (-0.84, -0.14), (-0.45, -0.24), (0.0, -0.27), (0.45, -0.24),
-            (0.84, -0.14), (0.70, 0.20), (0.52, 0.72), (0.40, 1.26), (0.0, 1.38)]
-    cpts = gk.smooth([sk["chest"](q) if q[1] > 1.0 else body(q) for q in coat], closed=True)
-    pen.shape(cpts, "coat", shade_w=0.24, rim=0.06)
-    hem = [(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04), (0.42, -0.06),
-           (0.0, -0.09), (-0.42, -0.06), (-0.80, 0.04)]
-    pen.shape(gk.smooth(body(hem), closed=True), "trim", shade_w=0.07)
+    # ---- áo khoác hình chuông; bóng của đầu, khăn và tay (nếu tay ở trước thân) đổ lên áo
+    pen.shape(cpts, "coat", shade_w=0.24, rim=0.06, round_=True, flat=0.15)
+    pen.cast(face, cpts, GAPS["head_body"], "coat")
+    pen.cast(wrap_pts, cpts, GAPS["scarf_coat"], "coat")
+    pen.cast(arm_n["tube"], cpts, GAPS["arm_body"], "coat")
+    if p["front"] >= 0.5:
+        pen.cast(arm_f["tube"], cpts, GAPS["arm_body"], "coat")
+    pen.shape(hem_pts, "trim", shade_w=0.07)
     bx = 0.16 * yaw
     pen.line_open(body([(bx, 1.05), (bx + 0.02, 0.5), (bx + 0.03, -0.05)]), lw=0.7, taper=(0.4, 0.3), color=L.shade("coat"))
     for by in (0.78, 0.38):
         b = body((bx + 0.11, by))
         pen.shape(gk.ellipse(b[0], b[1], 0.065, n=20), "trim", shade_w=0.0, lw=0.7)
 
-    # ---- khăn quấn cổ
-    wrap = [(-0.56, 1.30), (-0.44, 1.12), (0.0, 1.04), (0.46, 1.12), (0.58, 1.32), (0.40, 1.50), (0.0, 1.56), (-0.40, 1.50)]
-    pen.shape(gk.smooth(sk["chest"](wrap), closed=True), "scarf", shade_w=0.10)
+    # ---- khăn quấn cổ; bóng của đầu đổ lên khăn
+    pen.shape(wrap_pts, "scarf", shade_w=0.10)
+    pen.cast(face, wrap_pts, GAPS["head_body"], "scarf")
     for sxp in (-0.22, 0.06, 0.32):                      # sọc
         pen.line_open(sk["chest"]([(sxp, 1.10), (sxp + 0.03, 1.50)]), lw=2.0, taper=(0.9, 0.9), color=L.lit("scarf2"))
     # ---- đuôi khăn (thả trước áo, bên trái)
@@ -393,17 +516,9 @@ def draw_girl(pen: Pen, p: dict):
     kn = sk["chest"]([(-0.52, 1.36), (-0.50, 1.16), (-0.30, 1.12), (-0.26, 1.34), (-0.38, 1.44)])
     pen.shape(gk.smooth(kn, closed=True, step=0.03), "scarf", shade_w=0.05)
 
-    # ---- đầu
-    th = np.linspace(0, 2 * math.pi, 72, endpoint=False)
-    deg = np.degrees(th)
-    r = np.ones_like(th)
-    for c, amp in ((305, 0.07), (235, 0.07), (270, -0.025)):       # hai má phính, cằm hơi phẳng
-        dd = np.minimum(np.abs(deg - c), 360 - np.abs(deg - c))
-        r += amp * np.exp(-(dd / 30) ** 2)
-    hx = 0.86 * r * np.cos(th) + 0.05 * yaw * np.clip(-np.sin(th), 0, 1)
-    hy = 0.80 * r * np.sin(th)
-    face = head(np.stack([hx, hy], axis=1))
-    pen.shape(face, "skin", shade_w=0.20, cres_power=1.0)
+    # ---- đầu: khuôn mặt dẹt hơn quả cầu nên mép bóng lùi ra má, không cắt qua mắt
+    pen.shape(face, "skin", shade_w=0.20, round_=True, flat=0.62)
+    pen.cast(bangs_pts, face, GAPS["fringe_face"], "skin")           # tóc mái đổ bóng lên trán
 
     # má hồng (đốm mềm)
     fx = 0.22 * yaw
@@ -412,7 +527,8 @@ def draw_girl(pen: Pen, p: dict):
         bl = gk.ellipse(side * 0.53 + fx * 0.8, -0.42 + fy, 0.155 * (1 - 0.25 * yaw * side), 0.085, n=28)
         gk.stroke(pen.d, pen.xf(head(bl)), material=pen.fillmat, cyclic=True, fill_color=L.lit("blush"), fill_opacity=0.55)
 
-    # mắt
+    # mắt; đốm sáng nằm về phía đèn chính, cùng một phía ở hai mắt
+    key_side = float(np.clip(L.dir[0] * 2.5, -1, 1))
     for side in (-1, 1):
         ex = side * 0.335 + fx
         ey = -0.20 + fy
@@ -425,10 +541,10 @@ def draw_girl(pen: Pen, p: dict):
             pen.line_open(gk.smooth(head(arc), step=0.02), lw=1.7, taper=(0.35, 0.35))
         else:
             ry2 = ry * (0.35 + 0.65 * p["eyes"])
-            pen.fill(head(gk.ellipse(ex, ey, rx, ry2, n=28)), "#ffffff" if False else L.lit("eye"))
-            px_, py_ = 0.03 * yaw + 0.01, 0.05 * pitch + 0.045
-            pen.fill(head(gk.ellipse(ex + px_ + 0.035, ey + py_ + 0.03, rx * 0.36, ry2 * 0.30, n=14)), "#ffffff")
-            pen.fill(head(gk.ellipse(ex - 0.04, ey - ry2 * 0.42, rx * 0.22, ry2 * 0.16, n=12)), L.lit("#c9a79a"))
+            pen.fill(head(gk.ellipse(ex, ey, rx, ry2, n=28)), L.lit("eye"))
+            px_, py_ = 0.03 * yaw, 0.05 * pitch + 0.045
+            pen.fill(head(gk.ellipse(ex + px_ + 0.042 * key_side, ey + py_ + 0.03, rx * 0.36, ry2 * 0.30, n=14)), "#ffffff")
+            pen.fill(head(gk.ellipse(ex - 0.04 * key_side, ey - ry2 * 0.42, rx * 0.22, ry2 * 0.16, n=12)), L.lit("#c9a79a"))
             o = side                           # mi trên: từ khoé trong ra khoé ngoài, đuôi mi hơi hất
             lash = [(ex - o * rx * 1.0, ey + ry2 * 0.66), (ex - o * rx * 0.4, ey + ry2 * 1.04), (ex + o * rx * 0.5, ey + ry2 * 1.02),
                     (ex + o * rx * 1.28, ey + ry2 * 0.60)]
@@ -453,16 +569,13 @@ def draw_girl(pen: Pen, p: dict):
         pen.fill(head(tg), L.lit("tongue"))
         gk.stroke(pen.d, pen.xf(head(mp)), radius=pen.line * 1.0 * pen.scale, material=pen.inkmat, cyclic=True)
 
-    # ---- tóc mái
-    bangs = [(-0.92, 0.42), (-0.95, -0.10), (-0.85, -0.50), (-0.76, -0.12), (-0.66, 0.10), (-0.42, 0.06), (-0.20, 0.12),
-             (0.04, 0.08), (0.28, 0.14), (0.50, 0.10), (0.68, 0.12), (0.78, -0.10), (0.85, -0.46), (0.93, -0.08), (0.90, 0.42),
-             (0.0, 0.62)]
-    bangs = np.array(bangs) + np.array([0.08 * yaw, 0.0])
-    pen.shape(gk.smooth(head(bangs), closed=True, step=0.03), "hair", shade_w=0.05)
-    # bóng vành mũ đổ lên tóc mái: dải tối sát dưới vành, không phụ thuộc hướng sáng
-    under = [(-0.90, 0.33), (-0.50, 0.27), (0.0, 0.25), (0.50, 0.27), (0.90, 0.33), (0.88, 0.20), (0.50, 0.15), (0.0, 0.13),
-             (-0.50, 0.15), (-0.88, 0.20)]
-    pen.fill(gk.smooth(head(under), closed=True, step=0.03), _hex(_rgb(L.shade("hair")) * 0.82))
+    # ---- tóc mái; vành mũ đổ bóng lên tóc theo hướng đèn, cộng một vệt tối mảnh sát vành (chỗ tiếp xúc, không
+    # phụ thuộc hướng đèn)
+    pen.shape(bangs_pts, "hair", shade_w=0.05)
+    pen.cast(brim_pts, bangs_pts, GAPS["brim_hair"], "hair", mul=0.82)
+    under = [(-0.90, 0.33), (-0.50, 0.27), (0.0, 0.25), (0.50, 0.27), (0.90, 0.33), (0.89, 0.25), (0.50, 0.20), (0.0, 0.18),
+             (-0.50, 0.20), (-0.89, 0.25)]
+    pen.fill(gk.smooth(head(under), closed=True, step=0.03), _hex(_rgb(L.shade("hair")) * 0.74))
     for side in (-1, 1):                                     # mày vẽ sau tóc mái, nét mảnh
         ex = side * 0.335 + fx
         by = 0.155 + fy + 0.05 * p["brow"]
@@ -474,10 +587,8 @@ def draw_girl(pen: Pen, p: dict):
 
     # ---- mũ len
     dome = [(-0.90, 0.44), (-0.88, 0.80), (-0.62, 1.06), (-0.20, 1.12), (0.30, 1.06), (0.70, 0.88), (0.90, 0.50), (0.0, 0.40)]
-    pen.shape(gk.smooth(head(dome), closed=True), "hat", shade_w=0.16, rim=0.06)
-    brim = [(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56), (0.50, 0.50), (0.0, 0.48),
-            (-0.50, 0.50), (-0.96, 0.56)]
-    pen.shape(gk.smooth(head(brim), closed=True), "trim", shade_w=0.07)
+    pen.shape(gk.smooth(head(dome), closed=True), "hat", shade_w=0.16, rim=0.06, round_=True, flat=0.2)
+    pen.shape(brim_pts, "trim", shade_w=0.07)
     for bxp in np.linspace(-0.72, 0.72, 7):                  # gân len trên vành mũ
         pen.line_open(head([(bxp, 0.27), (bxp * 0.98, 0.48)]), lw=0.6, taper=(0.5, 0.5), color=L.shade("trim"))
     pom = p["pom"]
@@ -487,12 +598,12 @@ def draw_girl(pen: Pen, p: dict):
     a = np.linspace(0, 2 * math.pi, 64, endpoint=False)
     rr = 0.25 * (1 + 0.05 * np.cos(9 * a))                                    # viền gợn của quả bông
     pp = np.stack([pom[0] + rr * np.cos(a), pom[1] + rr * np.sin(a)], axis=1)
-    pen.shape(pp, "trim", shade_w=0.09)
+    pen.shape(pp, "trim", shade_w=0.09, round_=True)
 
     # ---- tay (trước thân)
     if p["front"] >= 0.5:
         hand_f, dir_f = far_arm()
-    arm((-0.38, 1.16), p["arm_n"], near=True)
+    arm(arm_n, near=True)
 
     pen.xf = old_xf
     return {"hand_f": hand_f + gx, "dir_f": dir_f, "head_c": sk["head_c"] + gx}
