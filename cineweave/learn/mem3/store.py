@@ -187,9 +187,17 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
         members.setdefault(g, []).append(i)
     order: list[int] = []
     for g, mem in members.items():
-        lead = next((i for i in mem if "sk:" + slug(raw_skills[i][1].get("name") or "") in pinned), mem[0])
-        for i in [lead] + [i for i in mem if i != lead]:
+        is_pinned = lambda i: "sk:" + slug(raw_skills[i][1].get("name") or "") in pinned
+        lead = next((i for i in mem if is_pinned(i)), mem[0])
+        # Hai kỹ năng cũ có thể cùng giống một kỹ năng của nguồn mới và bị kéo vào chung một nhóm. Thành viên nào đã
+        # được gọi tên ở nơi khác (ngoài đại diện), hoặc cùng nguồn với đại diện, thì tách ra đứng riêng: id của nó
+        # không được biến mất, và một nguồn đã cố ý tách hai kỹ năng thì không gộp chúng lại.
+        apart = [i for i in mem if i != lead and (is_pinned(i) or raw_skills[i][0] == raw_skills[lead][0])]
+        for i in [lead] + [i for i in mem if i != lead and i not in apart]:
             group[i] = lead
+            order.append(i)
+        for i in apart:
+            group[i] = i
             order.append(i)
     skills: dict[str, dict] = {}
     rep_of: dict[int, str] = {}

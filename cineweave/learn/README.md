@@ -14,13 +14,14 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 |---|---|
 | Tool xem video (`tools/watch.py`) | Chạy được, đã thử trên 1 video |
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
-| Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
-| Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1412 mục, 4664 cạnh: 940 quan sát, 28 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook, 5 hồ sơ diễn viên |
+| Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được. Thêm 10 video về thiết kế nhân vật anime tìm ngày 2026-12-25 nằm ở mục `queued` của `sources.json`, cũng chưa tải được vì cùng lý do; chủ đề đó đã học từ bài viết |
+| Nguồn đã học (`notes/`) | 19 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 15 bộ từ bài viết trên web (thiết kế nhân vật anime và tỉ lệ 6 đầu, mặt–mắt–tóc anime, phối cảnh cho nhân vật và phông nền, quy trình anime từ phác tới tô màu, nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1708 mục, 5700 cạnh: 1132 quan sát, 32 lần luyện tập, 276 kỹ năng, 218 khái niệm, 22 playbook, 9 hồ sơ diễn viên |
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
 | Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
 | Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`, 12 khung của một vòng chạy `samples/motion_run_12_frames.jpg`. Chưa có đi về phía trái, quay người, nhảy |
 | Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`, đổ bóng trước và sau khi sửa `samples/short_shading_before_after.jpg`, `samples/short_ground_shadow_before_after.jpg`, cận mặt `samples/short_shading_closeup.jpg`. Bản nét chưa render: chờ người dùng duyệt phần đổ bóng |
+| Nhân vật anime dựng khối (`studio/anime.py`, `studio/solid.py`, `studio/turn.py`) | Sao tỉ lệ 6 đầu, hồ sơ `memory/cast/characters/sao_anime.json` + trang phục `outfits/winter_anime.json`. Đầu, tóc, thân, khăn là khối chiếu lại mỗi khung nên quay góc nào cũng là một người. Cảnh mẫu 10 giây "ngoái lại mỉm cười" có hai bản từ cùng một danh sách hình: phác chì `samples/anime_turn_sketch.mp4` và tô màu phẳng `samples/anime_turn_colour.mp4`; khung chính `samples/anime_turn_frames.jpg`. Chưa làm sạch nét; chưa có chân, bàn chân, tai, ngón tay. Chờ người dùng duyệt |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -313,11 +314,43 @@ python short.py render                  # bản nét 1080x1920; tự chia đoạ
   trang phục đổi đúng ở khung khăn rời cổ, tay xa không vẽ đè lên thân, dải khăn cầm tay không co giãn, bàn chân không lún dưới mặt tuyết, hướng sáng theo đúng
   vị trí cột đèn, da trong bóng không ngả xám, bóng trên tuyết ngả đúng phía và dính vào chân.
 
+### Nhân vật anime dựng khối và cảnh quay đầu (`studio/anime.py`, `studio/turn.py`)
+
+Nhân vật chibi ở trên là hình 2D có xương: đẹp ở chính diện và một góc 3/4 vẽ riêng, không quay được. Để lên tỉ lệ
+anime (6 đầu) và quay đầu thật, phần này dựng nhân vật bằng **khối** rồi chiếu thẳng góc ra khung hình:
+
+```bash
+cd cineweave/learn/studio
+python turn.py sheet                      # bốn góc nhìn cả người -> out/turn_sheet.png (PIL, không cần Blender)
+python turn.py prev 60 96 3 --close       # cận đầu qua đoạn quay nhanh -> out/turn_prev.png
+python turn.py still 100 --pass colour    # một khung qua Blender
+python turn.py render --pass sketch --jobs 4 --force
+python turn.py render --pass colour --jobs 4 --force
+```
+
+- **Hồ sơ** `memory/cast/characters/sao_anime.json`: bảng tiết diện sọ, mặt nạ khuôn mặt, mắt mày miệng, chân tóc,
+  10 lọn mái, 2 lọn bên, 11 lọn sau, độ dài xương, màu da tóc mắt. Trang phục tách riêng ở
+  `outfits/winter_anime.json` (khối áo, vòng khăn, đuôi khăn, màu); `anime.Character("sao_anime", outfit=...)` trộn
+  hai file lại. Cả hai nạp vào memory như mọi hồ sơ diễn viên khác.
+- **`solid.py`**: khối xếp từ tiết diện (`Loft`), đường bao, phần quay về máy quay, phần khuất sáng, ống thuôn, IK
+  hai xương. **`anime.py`**: đầu, mặt, tóc, thân; sinh ra một danh sách hình có thứ tự (`Art`). **`preview.py`**: vẽ
+  danh sách đó bằng PIL để soát nhanh, 0,4 giây một khung.
+- **Hai bản từ một danh sách**: `turn.py` phát cùng danh sách hình thành bản phác (giấy, nét chì run, nét dựng
+  xanh, ranh bóng gạch xanh, ranh mảng sáng đỏ) hoặc bản tô (mảng phẳng, một tông bóng, nét mảnh có màu). Hai bản
+  không thể lệch dáng hay lệch nhịp.
+- **Cảnh mẫu** (240 khung, 1080x1920): Sao đứng quay lưng trong gió, ngoái lại qua vai, chớp mắt trong lúc quay,
+  nhìn máy quay rồi cười nhắm mắt. On twos, riêng khung 60–96 on ones: 139 hình vẽ. Tóc sau và đuôi khăn là chuỗi
+  đốt dài cố định đuổi theo đầu bằng lò xo tắt dần.
+- **Quy trình và bài học** nằm ở playbook `memory/tier3/anime-25d-rig-sketch-to-colour.md` và skill
+  `cineweave/skills/anime-shot/SKILL.md`.
+- **Chưa có**: chân và bàn chân (cảnh cắt từ đùi lên), tai, ngón tay (đang là găng), nếp áo, bước làm sạch nét.
+  Tay trong hồ sơ dài hơn thang 6 đầu khoảng 0,3 đầu (ghi ở playbook), chưa sửa.
+
 ## 4. Cài đặt
 
 ```bash
 uv venv --python 3.13 .venv
-uv pip install bpy yt-dlp numpy pillow scikit-learn sentence-transformers faster-whisper shapely
+uv pip install bpy yt-dlp numpy pillow scikit-learn sentence-transformers faster-whisper shapely scipy
 uv pip install torch --index-url https://download.pytorch.org/whl/cpu
 apt-get install -y libegl1 libegl-mesa0 mesa-vulkan-drivers libgles2 ffmpeg   # Blender render Grease Pencil không cần GPU
 python -m unittest discover -s tests                             # chạy từ cineweave/learn

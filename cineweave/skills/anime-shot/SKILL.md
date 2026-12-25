@@ -1,0 +1,126 @@
+---
+name: anime-shot
+description: Draw an anime-style character shot in code with Blender Grease Pencil, using the persisted character profiles in cineweave/learn/memory/cast and the 2.5D rig in cineweave/learn/studio (anime.py, solid.py, turn.py). Produces a pencil sketch pass and a flat-colour pass of the same animation. Use when asked to draw or animate a character at "anime quality", to make a rough/sketch pass then colour it, to reuse the Sao character at teen proportions, to add an outfit or a new shot for an existing character, or when the user says "anime", "phác thảo", "sketch", "tô màu", "quay đầu", "model sheet", "bảng xoay", "nhân vật 6 đầu".
+---
+
+# Anime shot: profile → sketch pass → colour pass
+
+The character is not a drawing. It is a **profile** (JSON in `learn/memory/cast/`) plus a **rig** that projects
+solids. Every frame is projected again from the same solids, so the head can turn to any angle and still be the
+same person. A shot is a short script of keyed tracks. Both passes are emitted from one display list, so the sketch
+and the colour always agree.
+
+All paths below are relative to `cineweave/learn/`. Run Python from `studio/` with `../.venv/bin/python`.
+
+## 1. Recall before drawing
+
+```bash
+python -m mem3 query "head turn three-quarter far eye hair follow-through" --full
+```
+
+Open the playbooks it returns (`memory/tier3/*.md`). The ones this workflow was built from:
+`anime-25d-rig-sketch-to-colour`, `character-turnaround-head-hands-clothing`,
+`follow-through-hair-cloth-staggered-stops`, `flat-colour-cel-shadow-coloured-line`,
+`shadows-follow-light-form-cast-ground`, `blink-expression-take`.
+
+## 2. The assets
+
+| File | Holds | Change it when |
+|---|---|---|
+| `memory/cast/characters/sao_anime.json` | skull tables, face layout, hairline, bangs, locks, bone lengths, skin/hair/eye colours | the person changes |
+| `memory/cast/outfits/winter_anime.json` | coat and scarf solids, scarf tails, outfit colours | the clothes change |
+| `studio/solid.py` | lofts, silhouettes, facing/dark regions, capsules, 2-bone IK | never per shot |
+| `studio/anime.py` | head, face, hair, body drawing; display list `Art` | a drawing rule changes |
+| `studio/turn.py` | one shot: tracks, hair/scarf simulation, sketch and colour emission, render | per shot (copy it) |
+| `studio/preview.py` | PIL renderer for fast design checks, no Blender | never |
+
+Units and signs (they are easy to get wrong):
+
+- 1 unit = head height. Ground at y = 0, chin at 5.0, crown at 6.0.
+- `head_yaw`, `body_yaw` positive = turns to screen right. `body_yaw` 0 faces the camera, 180 shows the back.
+- Light is a direction **towards** the light in (x right, y up, z to camera). Wind likewise.
+- Head coordinates: y from chin (0) to crown (1), longitude 0 = face front, +90 = the character's left side.
+
+A new outfit is a new file in `outfits/` with a `body` block (solids) and a `palette` block; load it with
+`anime.Character("sao_anime", outfit="<id>")`. A new character is a new file in `characters/` with the same keys.
+
+## 3. Design in the fast preview first
+
+```bash
+python turn.py sheet                 # four views of the figure -> out/turn_sheet.png
+python turn.py prev 1 240 30         # contact strip of the whole shot
+python turn.py prev 60 96 3 --close  # head close-ups through the fast part
+```
+
+A preview frame costs about 0.4 s; a Blender frame 2–8 s. Fix shapes in the preview, then check a few stills in
+Blender (`python turn.py still 100 --pass colour`), then render.
+
+## 4. Write the shot
+
+A shot is a set of `track([(frame, value, ease), ...])` entries in `T` (see `turn.py`): head yaw/pitch/roll, body
+yaw, lean, shrug, eye openness, smile, mouth, brow, gaze, camera. Rules that held up in the head-turn shot:
+
+- Eyes lead: the gaze shifts and a blink happens **during** the turn, before the head arrives.
+- Overshoot the head by 5–8° then settle. The body follows later and turns less.
+- Draw on twos; switch to ones only for the fast part (`ONES`). `held(f)` gives the drawing used for frame f.
+- Hair locks and scarf tails are fixed-length chains that chase a target with a damped spring (softer towards the
+  tip). Run the simulation once for the whole shot (`sim()`); a frame's state depends on every frame before it.
+- Hold the camera still while the character moves; push in only after the look lands.
+
+## 5. Render both passes
+
+```bash
+python turn.py render --pass sketch --jobs 4 --force
+python turn.py render --pass colour --jobs 4 --force
+```
+
+Frames go to `out/turn_<pass>_frames/`, the mp4 to `out/`. Sketch pass: paper, graphite lines with wobble, blue
+construction lines, blue hatching where the shadow will be, red marks for highlights. Colour pass: flat fills, one
+shadow tone per colour, thin coloured lines, no clean-up beyond that.
+
+## 6. Drawing rules learned the hard way
+
+- **Hair cap and free locks must read as one mass.** Fill the gap between the cap silhouette and the lock roots
+  (morphological closing), taper lock roots to almost nothing over their first quarter, and do not outline the cap
+  where a lock continues it. Otherwise a step appears on the silhouette.
+- **Never let a gap-fill cross the face.** Subtract the skull outline from any fill that joins locks behind the head.
+- **Shadow edges from a quad mesh are stair-stepped.** Smooth every dark region (close, then open) and drop
+  fragments below a minimum area before drawing it.
+- **Features sit on a flatter mask than the skull**, and the mask's curvature grows towards profile. With the true
+  skull curvature the far eye collapses at three-quarter view; with a fixed flat mask the face slides off in profile.
+- **Skip what is seen edge-on.** A bang patch whose normal is under about 0.45 towards the camera gets no edge lines
+  and no shade strip; it would draw as two coincident strokes.
+- **A limb the same colour as the body needs a cast shadow** on the body (shift the limb shape along the light,
+  clip to the torso), or it reads as a seam. Split the limb's own shade at the elbow along the bisector, never with
+  the round cap of a capsule.
+- **Profile needs a nose and a dip at the eyes** in the skull's front table; a flat front reads as a mask.
+- **Leave room on the side the character faces** and check the widest frame (hair and scarf blown out) against the
+  frame edge, not only the first frame.
+
+## 7. Self-review before anyone sees it
+
+Look at full-size frames, not thumbnails, and at dense frames through the fastest part.
+
+- [ ] Same person at every angle: eye size, hairline, bang count, head/body ratio.
+- [ ] Far eye narrower than the near eye, both on the same height line; mouth off-centre towards the far side.
+- [ ] No step, hole or stray stroke on the hair silhouette in any frame.
+- [ ] Every shadow is on the side away from the light, in one tone, with a clean edge.
+- [ ] Arms: bone lengths constant, elbow bends the right way, hands not swallowed by the body.
+- [ ] Hair and scarf lag the head, overshoot once, settle; they do not stretch.
+- [ ] Nothing important touches the frame edge; no frame where the face is blank.
+- [ ] Sketch and colour passes show the same drawing at the same frame.
+
+Then record the run, so the memory learns from it:
+
+```bash
+python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:character:sao_anime \
+    --outcome win|mixed|fail --note "<what worked, what did not>"
+```
+
+## Limits today
+
+- No legs or feet in the anime rig (shots are framed from the thigh up). No ears. Hands are mittens only.
+- One light, one shadow tone. No rim light, no gradient.
+- The result is generated Grease Pencil, not a hand-posable `.blend` rig.
+- Video lessons cannot be downloaded from a cloud session (YouTube asks for a sign-in). Learn from written sources
+  through the reader brief (`briefs/reader.md`), or have the user supply transcripts.

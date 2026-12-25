@@ -1,0 +1,628 @@
+"""turn: cảnh thử 10 giây "quay lại mỉm cười" của Sao tỉ lệ anime, hai bản: phác chì (sketch) và tô màu (colour).
+
+    python turn.py sheet                      bảng xoay nhân vật (xem nhanh bằng PIL)          -> out/turn_sheet.png
+    python turn.py still 150 [--pass sketch]  một khung render bằng Grease Pencil               -> out/turn_<pass>_0150.png
+    python turn.py prev 60 96 3 [--close]     dải khung xem nhanh bằng PIL (cận đầu với --close)   -> out/turn_prev.png
+    python turn.py render --pass colour       cả cảnh 240 khung, 1080x1920                      -> out/turn_colour.mp4
+    python turn.py render --pass sketch [--draft]
+
+Cùng một danh sách hình (anime.Art) cho cả hai bản: bản phác vẽ lại mọi nét bằng chì rung, có nét dựng hình xanh
+và vùng bóng đánh dấu bằng chì màu; bản tô màu là mảng phẳng, một tông bóng mép sắc, nét mảnh có màu.
+Nhân vật vẽ on twos (đoạn quay đầu on ones); máy quay và tuyết chạy từng khung.
+"""
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+import anime as an
+import solid as so
+
+FPS, END = 24, 240
+RES = (1080, 1920)
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+LIGHT = np.array([0.52, 0.58, 0.63])
+LIGHT = LIGHT / np.linalg.norm(LIGHT)
+WIND = np.array([-1.0, 0.06, 0.16])
+WIND = WIND / np.linalg.norm(WIND)
+ONES = (60, 96)                                   # đoạn vẽ từng khung: lấy đà, quay đầu, lắng
+
+
+# ====================================================================== nhịp diễn
+
+def _ease(u, kind):
+    u = min(max(u, 0.0), 1.0)
+    if kind == "lin":
+        return u
+    if kind == "in":
+        return u * u
+    if kind == "out":
+        return 1 - (1 - u) ** 2
+    return u * u * (3 - 2 * u)
+
+
+def track(keys):
+    """keys: [(khung, giá trị, kiểu vào đoạn kế)]. Giá trị là số hoặc bộ số."""
+    fs = [k[0] for k in keys]
+
+    def at(f):
+        if f <= fs[0]:
+            return keys[0][1]
+        if f >= fs[-1]:
+            return keys[-1][1]
+        i = max(j for j in range(len(fs)) if fs[j] <= f)
+        (f0, v0, kind), (f1, v1, _) = keys[i], keys[i + 1]
+        u = _ease((f - f0) / (f1 - f0), kind)
+        return tuple(a + (b - a) * u for a, b in zip(v0, v1)) if isinstance(v0, tuple) else v0 + (v1 - v0) * u
+    return at
+
+
+T = dict(
+    head_yaw=track([(1, 150, "io"), (58, 150, "io"), (65, 158, "io"), (79, 35, "io"), (90, 43, "io"), (128, 43, "io"),
+                    (150, 39, "io"), (240, 39, "io")]),
+    head_pitch=track([(1, 7, "io"), (40, 9, "io"), (58, 7, "io"), (65, 2, "io"), (72, -7, "io"), (80, 1, "io"),
+                      (90, 0, "io"), (128, 0, "io"), (150, -2, "io"), (156, 3, "io"), (164, 1, "io"), (240, 1, "io")]),
+    head_roll=track([(1, 0, "io"), (58, 0, "io"), (65, -3, "io"), (79, 4, "io"), (90, 2, "io"), (128, 2, "io"),
+                     (150, 8, "io"), (158, 12, "io"), (166, 10, "io"), (214, 10, "io"), (228, 7, "io"), (240, 7, "io")]),
+    body_yaw=track([(1, 150, "io"), (64, 150, "io"), (68, 152, "io"), (86, 108, "io"), (96, 113, "io"), (128, 113, "io"),
+                    (152, 109, "io"), (240, 109, "io")]),
+    lean=track([(1, 0, "io"), (128, 0, "io"), (152, 5, "io"), (158, 7, "io"), (168, 5.5, "io"), (240, 5.5, "io")]),
+    shrug=track([(1, 0, "io"), (128, 0, "io"), (150, 0.03, "io"), (157, 0.07, "io"), (166, 0.045, "io"),
+                 (214, 0.045, "io"), (228, 0.03, "io"), (240, 0.03, "io")]),
+    bounce=track([(1, 0, "io"), (150, 0, "io"), (156, 0.035, "io"), (163, 0, "io"), (240, 0, "io")]),
+    # mặt
+    eye=track([(1, 1, "io"), (66, 1, "lin"), (69, 0, "lin"), (77, 0, "lin"), (81, 1, "io"), (110, 1, "lin"), (112, 0, "lin"),
+               (114, 0, "lin"), (117, 1, "io"), (150, 1, "lin"), (154, 0, "lin"), (212, 0, "lin"), (218, 1, "io"),
+               (240, 1, "io")]),
+    joy=track([(1, 0, "io"), (148, 0, "lin"), (152, 1, "io"), (214, 1, "lin"), (218, 0.0, "io"), (240, 0, "io")]),
+    wide=track([(1, 0, "io"), (79, 0, "out"), (83, 0.9, "io"), (104, 0.5, "io"), (126, 0, "io"), (240, 0, "io")]),
+    squint=track([(1, 0, "io"), (126, 0, "io"), (148, 0.55, "io"), (214, 0.55, "io"), (222, 0.45, "io"), (240, 0.45, "io")]),
+    smile=track([(1, 0.1, "io"), (118, 0.1, "io"), (146, 0.9, "io"), (240, 0.9, "io")]),
+    mouth=track([(1, 0, "io"), (82, 0, "out"), (86, 0.30, "io"), (104, 0.22, "io"), (122, 0, "io"), (149, 0, "io"),
+                 (155, 0.75, "io"), (212, 0.7, "io"), (220, 0.25, "io"), (240, 0.25, "io")]),
+    brow=track([(1, 0, "io"), (79, 0, "out"), (84, 0.8, "io"), (122, 0.3, "io"), (150, 0.5, "io"), (240, 0.4, "io")]),
+    gaze=track([(1, (0.0, 0.0), "io"), (79, (-0.3, 0.0), "out"), (84, (-0.62, 0.0), "io"), (240, (-0.62, 0.0), "io")]),
+    # máy quay: đứng yên khi quay đầu, đẩy chậm vào sau khi cô bé đã nhìn về máy
+    cam=track([(1, (-0.20, 4.56, 2.42), "io"), (96, (-0.20, 4.56, 2.42), "io"), (240, (0.02, 4.74, 2.02), "io")]),
+)
+
+
+def pose_at(f):
+    breath = 0.008 * math.sin(2 * math.pi * f / 76.0)
+    sway = 0.5 * math.sin(2 * math.pi * f / 130.0 + 0.6)
+    p = dict(an.POSE, pos=(0.28, T["bounce"](f)), body_yaw=T["body_yaw"](f), lean=T["lean"](f), body_roll=sway,
+             shrug=T["shrug"](f) + breath, head_yaw=T["head_yaw"](f), head_pitch=T["head_pitch"](f),
+             head_roll=T["head_roll"](f) + sway * 0.6)
+    e = dict(an.EXPR, open=T["eye"](f), joy=T["joy"](f), wide=T["wide"](f), squint=T["squint"](f), smile=T["smile"](f),
+             mouth=T["mouth"](f), brow=T["brow"](f), gaze=T["gaze"](f))
+    return p, e
+
+
+def held(f):
+    """Khung hình vẽ thật sự dùng cho khung f: on twos, riêng đoạn ONES thì từng khung."""
+    if ONES[0] <= f <= ONES[1]:
+        return f
+    return f - ((f - 1) % 2)
+
+
+def gust(f):
+    t = f / FPS
+    g = 0.50 + 0.22 * math.sin(2 * math.pi * t / 3.3 + 0.8) + 0.12 * math.sin(2 * math.pi * t / 1.27 + 2.0)
+    g += 0.30 * math.exp(-((f - 40) / 16.0) ** 2) + 0.28 * math.exp(-((f - 176) / 24.0) ** 2)
+    return min(max(g, 0.15), 1.1)
+
+
+# ====================================================================== tóc và khăn: trễ, vượt, lắng
+
+class Sim:
+    """Mỗi lọn là một chuỗi đốt dài cố định. Đích của từng đốt = hình nghỉ theo đầu/thân + gió; đốt bám theo đích
+    bằng lò xo tắt dần, càng xa gốc càng mềm, nên khi đầu quay ngọn tóc bị bỏ lại, vượt quá rồi lắng."""
+
+    def __init__(self, C):
+        self.C = C
+        self.chains = [dict(l, on="head", amp=0.95 if l["kind"] == "back" else 0.30, flut=0.07) for l in C.locks] + \
+                      [dict(t, on="body", amp=0.95, flut=0.10) for t in C.tails]
+        self.x = self.v = None
+        self.frames = {}
+
+    def targets(self, f, Xb, Xh):
+        g, t = gust(f), f / FPS
+        out = []
+        for i, c in enumerate(self.chains):
+            X = Xh if c["on"] == "head" else Xb
+            p = X(c["rest"])
+            n = len(p)
+            s = np.linspace(0, 1, n)[:, None]
+            free = np.clip((s - (0.30 if c["kind"] == "back" else 0.12)) / 0.7, 0, 1)
+            d = WIND[None, :] * c["amp"] * g * free ** 1.4
+            wave = c["flut"] * (0.5 + g) * free * np.sin(2 * math.pi * (t * 1.55 - 1.3 * s + 0.37 * i))
+            d = d + np.array([0.0, 1.0, 0.0])[None, :] * wave + np.array([0.0, 0.0, 1.0])[None, :] * wave * 0.5
+            p = p + d
+            for k in range(1, n):                         # giữ nguyên độ dài đốt: lọn bị thổi nghiêng chứ không dài ra
+                u = p[k] - p[k - 1]
+                p[k] = p[k - 1] + u / max(np.linalg.norm(u), 1e-9) * c["seg"][k - 1]
+            out.append(p)
+        return out
+
+    def run(self, upto):
+        C = self.C
+        p0, _ = pose_at(1)
+        Xb, Xh = C.frames(p0)
+        self.x = self.targets(1, Xb, Xh)
+        self.v = [np.zeros_like(a) for a in self.x]
+        sub, dt = 4, 1.0 / FPS / 4
+        for f in list(range(-47, 1)) + list(range(1, upto + 1)):
+            ff = max(f, 1)
+            p, _ = pose_at(ff)
+            Xb, Xh = C.frames(p)
+            tg = self.targets(f if f > 0 else f + 480, Xb, Xh)
+            for _ in range(sub):
+                for i, c in enumerate(self.chains):
+                    n = len(tg[i])
+                    s = np.linspace(0, 1, n)[:, None]
+                    if c["kind"] == "tail":
+                        w, z = 22 - 13 * s, 0.42
+                    elif c["kind"] == "back":
+                        w, z = 30 - 20 * np.clip((s - 0.25) / 0.75, 0, 1), 0.50
+                    else:
+                        w, z = 30 - 16 * s, 0.55
+                    acc = w * w * (tg[i] - self.x[i]) - 2 * z * w * self.v[i]
+                    xn = self.x[i] + self.v[i] * dt + acc * dt * dt
+                    k0 = 3 if c["kind"] == "back" else 1
+                    xn[:k0] = tg[i][:k0]                              # gốc lọn gắn chặt vào đầu / nút khăn
+                    xn[k0:] = C.collide(xn[k0:], Xb, Xh)
+                    for k in range(1, n):
+                        u = xn[k] - xn[k - 1]
+                        xn[k] = xn[k - 1] + u / max(np.linalg.norm(u), 1e-9) * c["seg"][k - 1]
+                    self.v[i] = (xn - self.x[i]) / dt
+                    self.x[i] = xn
+            if f >= 1:
+                nl = len(C.locks)
+                self.frames[f] = dict(locks=[a.copy() for a in self.x[:nl]], tails=[a.copy() for a in self.x[nl:]],
+                                      bang=self.bangs(f, Xh))
+        return self
+
+    def bangs(self, f, Xh):
+        g, t = gust(f), f / FPS
+        wl = WIND @ Xh.R                                              # gió trong toạ độ đầu
+        out = []
+        for i, b in enumerate(self.C.H.hair["bangs"]):
+            lon = math.radians(b["tip"][0])
+            tang = np.array([math.cos(lon), 0.0, -math.sin(lon)])
+            nrm = np.array([math.sin(lon), 0.0, math.cos(lon)])
+            fl = math.sin(2 * math.pi * (t * 1.7 + 0.21 * i))
+            dlon = 7.0 * g * float(wl @ tang) + 1.6 * fl * g
+            dy = 0.030 * g * max(0.0, -float(wl @ nrm)) + 0.008 * fl * g
+            out.append((dlon, dy))
+        return out
+
+
+# ====================================================================== dựng danh sách hình cho một khung
+
+_C = None
+_SIM = None
+
+
+def character():
+    global _C
+    if _C is None:
+        _C = an.Character()
+    return _C
+
+
+def sim(upto=END):
+    """Mô phỏng tóc và khăn cho cả cảnh, tính MỘT lần (trạng thái khung f phụ thuộc mọi khung trước nó)."""
+    global _SIM
+    if _SIM is None:
+        _SIM = Sim(character()).run(END)
+    return _SIM
+
+
+def art_at(f):
+    C = character()
+    h = held(f)
+    p, e = pose_at(h)
+    art = an.Art()
+    info = C.draw(art, p, e, LIGHT, sim(max(h, 1)).frames[h])
+    return art, info
+
+
+def palette():
+    C = character()
+    pal = dict(C.pal)
+    pal.update(scarf_stripe=C.pal["scarf"][2], glint="#ffffff", brow="#5a3426")
+    return pal
+
+
+def _col(pal, key, tone=0):
+    v = pal.get(key, "#ff00ff")
+    return v if isinstance(v, str) else v[min(tone, len(v) - 1)]
+
+
+# ====================================================================== xuất sang Grease Pencil
+
+def gp_batch(drawing, strokes):
+    """Ghi nhiều nét một lần vào một drawing. Mỗi nét: dict(pts (n,2), radius (số hoặc mảng), color hex hoặc None,
+    opacity, cyclic, fill hex hoặc None, fill_opacity, line bool, mat)."""
+    import bpy
+    import gpkit as gk
+    if not strokes:
+        return
+    sizes = [len(s["pts"]) for s in strokes]
+    gp, at = drawing.id_data, drawing.attributes
+    base_pts = len(at["position"].data) if at.get("position") else 0
+    base_cv = len(drawing.curve_offsets) - 1 if base_pts else 0
+    drawing.add_strokes(sizes)
+    n = sum(sizes)
+    pos = np.zeros((n, 3), np.float32)
+    rad = np.zeros(n, np.float32)
+    opa = np.zeros(n, np.float32)
+    vcol = np.zeros((n, 4), np.float32)
+    k = 0
+    for s, m in zip(strokes, sizes):
+        p = np.asarray(s["pts"], np.float32)
+        pos[k:k + m, 0], pos[k:k + m, 2] = p[:, 0], p[:, 1]
+        rad[k:k + m] = s.get("radius", 0.01)
+        opa[k:k + m] = s.get("opacity", 1.0)
+        if s.get("color"):
+            vcol[k:k + m] = gk.hex_rgba(s["color"])
+        k += m
+
+    def put(name, dtype, field, vals, dim, domain, base):
+        a = at.get(name) or at.new(name, dtype, domain)
+        buf = np.zeros(len(a.data) * dim, np.float32 if dtype.startswith("FLOAT") else (np.bool_ if dtype == "BOOLEAN" else np.int32))
+        a.data.foreach_get(field, buf)
+        buf[base * dim:] = np.asarray(vals).ravel()
+        a.data.foreach_set(field, buf)
+
+    put("position", "FLOAT_VECTOR", "vector", pos, 3, "POINT", base_pts)
+    put("radius", "FLOAT", "value", rad, 1, "POINT", base_pts)
+    put("opacity", "FLOAT", "value", opa, 1, "POINT", base_pts)
+    put("vertex_color", "FLOAT_COLOR", "color", vcol, 4, "POINT", base_pts)
+    nc = len(strokes)
+    mats = [gk._slot(gp, s["mat"]) for s in strokes]
+    fills = [(base_cv + i + 1) if s.get("fill") else 0 for i, s in enumerate(strokes)]
+    fcol = np.zeros((nc, 4), np.float32)
+    for i, s in enumerate(strokes):
+        if s.get("fill"):
+            fcol[i] = gk.hex_rgba(s["fill"])
+    put("cyclic", "BOOLEAN", "value", [bool(s.get("cyclic")) for s in strokes], 1, "CURVE", base_cv)
+    put("material_index", "INT", "value", mats, 1, "CURVE", base_cv)
+    put("fill_id", "INT", "value", fills, 1, "CURVE", base_cv)
+    put("hide_stroke", "BOOLEAN", "value", [not s.get("line", True) for s in strokes], 1, "CURVE", base_cv)
+    put("softness", "FLOAT", "value", [s.get("softness", 0.0) for s in strokes], 1, "CURVE", base_cv)
+    put("start_cap", "INT8", "value", [0] * nc, 1, "CURVE", base_cv)
+    put("end_cap", "INT8", "value", [0] * nc, 1, "CURVE", base_cv)
+    put("fill_opacity", "FLOAT", "value", [s.get("fill_opacity", 1.0) for s in strokes], 1, "CURVE", base_cv)
+    put("fill_color", "FLOAT_COLOR", "color", fcol, 4, "CURVE", base_cv)
+    drawing.tag_positions_changed()
+
+
+def _taper(n, a, b):
+    t = np.linspace(0, 1, n)
+    return np.minimum(1.0, np.minimum(a + (1 - a) * np.sin(np.clip(t / 0.3, 0, 1) * math.pi / 2),
+                                      b + (1 - b) * np.sin(np.clip((1 - t) / 0.3, 0, 1) * math.pi / 2)))
+
+
+def _resample(p, step, closed=False):
+    p = np.asarray(p, float)
+    if closed:
+        p = np.vstack([p, p[:1]])
+    d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+    if d[-1] < 1e-6:
+        return p[:1]
+    m = max(3, int(round(d[-1] / step)) + 1)
+    s = np.linspace(0, d[-1], m)
+    out = np.stack([np.interp(s, d, p[:, 0]), np.interp(s, d, p[:, 1])], axis=1)
+    return out[:-1] if closed else out
+
+
+def strokes_colour(art, pal, mats, u):
+    """Bản tô màu. u = bề rộng một điểm ảnh theo đơn vị nhân vật (ở cỡ khung gốc)."""
+    out = []
+    base = 1.25 * u                                      # bán kính nét chuẩn: nét rộng 2,5 px
+    for it in art.items:
+        k = it["k"]
+        if k == "fill":
+            out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"]), line=False, mat=mats["fill"]))
+            if it["line"]:
+                out.append(dict(pts=it["pts"], cyclic=True, radius=base * it["lw"], color=_col(pal, it["lcol"]),
+                                mat=mats["ink"]))
+        elif k == "shade":
+            out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"], 1 if it["tone"] == "sh" else 2),
+                            line=False, mat=mats["fill"]))
+        elif k == "line":
+            p = _resample(it["pts"], 4 * u, it.get("closed", False))
+            if len(p) < 2:
+                continue
+            out.append(dict(pts=p, cyclic=it.get("closed", False), radius=base * it["lw"] * _taper(len(p), *it["taper"]),
+                            color=_col(pal, it["col"]), mat=mats["ink"]))
+    return out
+
+
+PAPER, GRAPHITE, BLUE, RED = "#f3eee2", "#35353f", "#6f9fe0", "#e07a66"
+DARK_FILL = {"lash", "pupil"}
+
+
+def _wobble(p, rng, amp, closed=False):
+    """Nét chì: lệch tần số thấp, mỗi hình vẽ một kiểu, nên nét 'sống' khi chiếu liên tiếp."""
+    n = len(p)
+    t = np.linspace(0, 2 * math.pi * (1.0 if closed else 0.8), n)
+    out = np.array(p, float)
+    L = max(np.linalg.norm(np.diff(p, axis=0), axis=1).sum(), 1e-6)
+    a = amp * min(1.0, L / (amp * 40))
+    for ax in (0, 1):
+        ph = rng.uniform(0, 2 * math.pi, 3)
+        k = max(1.0, L / (amp * 55))
+        out[:, ax] += a * (np.sin(k * t + ph[0]) + 0.6 * np.sin(2.3 * k * t + ph[1]) + 0.35 * np.sin(5.1 * k * t + ph[2])) / 1.6
+    return out
+
+
+def strokes_sketch(art, mats, u, seed):
+    from shapely.geometry import LineString
+    rng = np.random.default_rng(seed)
+    out, guides = [], []
+    r = 0.95 * u
+
+    def pencil(p, lw=1.0, closed=False, col=GRAPHITE, op=0.86, twice=True, amp=1.1):
+        p = _resample(p, 5 * u, closed)
+        if len(p) < 2:
+            return
+        for j in range(2 if twice else 1):
+            q = _wobble(p, rng, amp * u * (1.0 if j == 0 else 1.7), closed)
+            pr = 0.75 + 0.35 * np.sin(np.linspace(0, math.pi, len(q)) * rng.uniform(0.8, 1.6) + rng.uniform(0, 1.5)) ** 2
+            if not closed:
+                pr = pr * _taper(len(q), 0.35, 0.35)
+            out.append(dict(pts=q, cyclic=closed, radius=r * lw * pr * (1.0 if j == 0 else 0.7), color=col,
+                            opacity=op * (1.0 if j == 0 else 0.45), mat=mats["ink"]))
+
+    for it in art.items:
+        k = it["k"]
+        if k == "fill":
+            dark = it["col"] in DARK_FILL
+            out.append(dict(pts=it["pts"], cyclic=True, fill=GRAPHITE if dark else PAPER, line=False, mat=mats["fill"],
+                            fill_opacity=0.88 if dark else 1.0))
+            if it["line"]:
+                pencil(it["pts"], it["lw"], closed=True)
+            elif it["col"] in ("iris", "glint", "mouth"):
+                pencil(it["pts"], 0.7, closed=True, twice=False, amp=0.5)
+            elif it["col"] == "blush":                     # má hồng: ba vạch chì đỏ
+                c = it["pts"].mean(axis=0)
+                w = np.ptp(it["pts"][:, 0])
+                for dx in (-0.25, 0.0, 0.25):
+                    a = c + (dx * w - 0.012, -0.018)
+                    pencil(np.array([a, a + (0.024, 0.036)]), 0.8, col=RED, op=0.7, twice=False, amp=0.3)
+        elif k == "shade":
+            hi = it["tone"] == "hi"
+            col = RED if hi else BLUE
+            pencil(it["pts"], 0.7, closed=True, col=col, op=0.75, twice=False, amp=0.8)
+            if not hi:                                      # vùng bóng: gạch chéo thưa bằng chì xanh
+                pg = so.poly(it["pts"])
+                if pg.area > 0.004:
+                    x0, y0, x1, y1 = pg.bounds
+                    step = 9 * u
+                    for c0 in np.arange(x0 - (y1 - y0), x1, step):
+                        ln = LineString([(c0, y0), (c0 + (y1 - y0), y1)]).intersection(pg.buffer(-1.5 * u))
+                        for g in so.lines(ln, 6 * u):
+                            pencil(np.asarray(g.coords), 0.55, col=col, op=0.42, twice=False, amp=0.4)
+        elif k == "line":
+            pencil(it["pts"], it["lw"], closed=it.get("closed", False))
+        elif k == "guide":
+            guides.append(it)
+    for it in guides:                                       # nét dựng hình: chì xanh nhạt, như lớp phác lót
+        p = _resample(it["pts"], 6 * u, it["closed"])
+        if len(p) >= 2:
+            out.append(dict(pts=_wobble(p, rng, 1.2 * u, it["closed"]), cyclic=it["closed"], radius=0.8 * u, color=BLUE,
+                            opacity=0.40, mat=mats["ink"]))
+    return out
+
+
+# ====================================================================== nền
+
+def build_background(pass_, frames):
+    import gpkit as gk
+    fillm = gk.material("bg_fill", stroke=None, fill="#ffffff")
+    if pass_ == "sketch":
+        bg = gk.gp_object("bg", depth=30.0)
+        d = gk.frame(gk.layer(bg, "bg"), 1)
+        ink = gk.material("bg_ink", stroke=BLUE, fill=None)
+        u = 2.42 / RES[0]
+        rng = np.random.default_rng(5)
+        st = []
+        # đường chân trời (tầm mắt máy quay) và hai dải đồi phác bằng chì xanh
+        for y0, amp, op in ((3.55, 0.10, 0.45), (3.25, 0.16, 0.35)):
+            x = np.linspace(-2.2, 2.2, 60)
+            y = y0 + amp * np.sin(x * 1.3 + y0) + 0.05 * np.sin(x * 3.1)
+            st.append(dict(pts=_wobble(np.stack([x, y], axis=1), rng, 2 * u), radius=1.0 * u, color=BLUE, opacity=op, mat=ink))
+        gp_batch(d, st)
+        return
+    sky = gk.gp_object("sky", depth=40.0)
+    d = gk.frame(gk.layer(sky, "sky"), 1)
+    gk.gradient_rect(d, -4, 1.0, 4, 8.5, ["#f4f8fc", "#dbe9f6", "#b9d3ee", "#9cc0e6"], name="sky_grad")
+    far = gk.gp_object("far", depth=30.0)
+    d = gk.frame(gk.layer(far, "far"), 1)
+    x = np.linspace(-4, 4, 80)
+    for y0, amp, col in ((3.95, 0.16, "#cfdff0"), (3.55, 0.12, "#e3edf7"), (3.10, 0.10, "#f3f7fb")):
+        y = y0 + amp * np.sin(x * 1.1 + y0 * 2) + 0.05 * np.sin(x * 2.9 + y0)
+        gk.stroke(d, np.vstack([np.stack([x, y], axis=1), [[4, 0], [-4, 0]]]), material=fillm, cyclic=True, fill_color=col)
+    # rặng thông xa, nhoè như ngoài vùng nét
+    rng = np.random.default_rng(11)
+    for cx in (-1.75, -1.25, -0.9, 0.55, 1.05, 1.45, 1.8, -0.45):
+        h = rng.uniform(0.45, 0.85)
+        b = 3.80 + 0.12 * math.sin(cx * 1.1 + 7.9) - 0.06
+        w = h * 0.30
+        pts = []
+        for i in range(4):
+            yy, ww = b + h * i / 4, w * (1 - i / 4.6)
+            pts += [(cx - ww, yy), (cx - ww * 0.45, yy + h / 4)]
+        pts.append((cx, b + h * 1.05))
+        left = np.array(pts)
+        right = left[::-1] * (-1, 1) + (2 * cx, 0)
+        gk.stroke(d, np.vstack([left, right]), material=fillm, cyclic=True, fill_color="#b4c9e2")
+    gk.blur(far, size=0.035, samples=4)
+
+
+def snow_strokes(f, layer_i, n, size, speed, seed, mat, bounds):
+    """Một lớp bông tuyết ở khung f: rơi chéo theo gió, lặp vòng trong vùng bounds."""
+    rng = np.random.default_rng(seed)
+    x0, y0, x1, y1 = bounds
+    W, Hh = x1 - x0, y1 - y0
+    bx, by = rng.uniform(0, W, n), rng.uniform(0, Hh, n)
+    sp = rng.uniform(0.75, 1.25, n) * speed
+    ph = rng.uniform(0, 2 * math.pi, n)
+    sz = rng.uniform(0.6, 1.3, n) * size
+    t = f / FPS
+    x = x0 + (bx - sp * 0.55 * t + 0.05 * np.sin(1.7 * t + ph)) % W
+    y = y0 + (by - sp * t) % Hh
+    out = []
+    for i in range(n):
+        out.append(dict(pts=so.ellipse2((x[i], y[i]), sz[i], n=10), cyclic=True, fill="#ffffff", line=False, mat=mat))
+    return out
+
+
+# ====================================================================== dựng cảnh và render
+
+def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
+    import bpy
+    import gpkit as gk
+    cam0 = T["cam"](1)
+    sc = gk.setup_scene(res[0], res[1], FPS, (min(frames), max(frames)), frame_width=cam0[2],
+                        bg=PAPER if pass_ == "sketch" else "#dbe9f6", samples=samples)
+    sc.render.dither_intensity = 0.4 if pass_ == "colour" else 0.0
+    mats = dict(fill=gk.material("fill", stroke=None, fill="#ffffff"), ink=gk.material("ink", stroke="#000000", fill=None))
+    u = cam0[2] / RES[0]
+    pal = palette()
+    build_background(pass_, frames)
+    ch = gk.gp_object("sao", depth=0.0)
+    lay = gk.layer(ch, "art")
+    done = set()
+    sim(max(frames))
+    for f in sorted(frames):
+        h = held(f)
+        if h in done:
+            continue
+        done.add(h)
+        art, _ = art_at(h)
+        d = gk.frame(lay, h if h >= min(frames) else min(frames))
+        gp_batch(d, strokes_colour(art, pal, mats, u) if pass_ == "colour" else strokes_sketch(art, mats, u, seed=h))
+    if pass_ == "colour":
+        b = (-2.2, 1.6, 2.2, 8.0)
+        for i, (n, size, speed, depth, blur) in enumerate(((70, 0.011, 0.55, 20.0, 0.0), (34, 0.020, 0.85, -5.0, 0.012),
+                                                           (9, 0.050, 1.35, -10.0, 0.05))):
+            ob = gk.gp_object(f"snow{i}", depth=depth)
+            sl = gk.layer(ob, "snow", opacity=(0.75, 0.9, 0.8)[i])
+            for f in sorted(frames):
+                gp_batch(gk.frame(sl, f), snow_strokes(f, i, n, size, speed, 40 + i, mats["fill"], b))
+            if blur:
+                gk.blur(ob, size=blur, samples=4)
+    # máy quay
+    cam = sc.camera
+    for f in sorted(frames):
+        cx, cy, w = cam_fixed or T["cam"](f)
+        cam.location = (cx, -50.0, cy)
+        cam.data.ortho_scale = w * max(res) / res[0]
+        cam.keyframe_insert("location", frame=f)
+        cam.data.keyframe_insert("ortho_scale", frame=f)
+    for idb in (cam, cam.data):
+        for fc in gk._fcurves(idb):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+    return sc
+
+
+def frames_dir(pass_, draft):
+    return os.path.join(OUT, f"turn_{pass_}{'_draft' if draft else ''}_frames")
+
+
+def render_range(a, b, pass_, draft):
+    import gpkit as gk
+    res = (540, 960) if draft else RES
+    sc = build(list(range(a, b + 1)), pass_, res, samples=4 if draft else 8)
+    fd = frames_dir(pass_, draft)
+    os.makedirs(fd, exist_ok=True)
+    for f in range(a, b + 1):
+        gk.render_still(os.path.join(fd, f"f{f:04d}.png"), f, sc)
+        print("frame", f, flush=True)
+
+
+def encode(pass_, draft):
+    import gpkit as gk
+    path = os.path.join(OUT, f"turn_{pass_}{'_draft' if draft else ''}.mp4")
+    return gk.encode_frames(frames_dir(pass_, draft), path, FPS, 1, END, crf=17)
+
+
+def main():
+    argv = sys.argv[1:]
+    cmd = argv[0] if argv else "sheet"
+    pass_ = argv[argv.index("--pass") + 1] if "--pass" in argv else "colour"
+    draft = "--draft" in argv
+    os.makedirs(OUT, exist_ok=True)
+    if cmd == "sheet":
+        import preview
+        from PIL import Image
+        C = character()
+        tiles = []
+        for by, hy in ((0, 0), (40, 25), (109, 39), (150, 150)):
+            art = an.Art()
+            C.draw(art, dict(an.POSE, body_yaw=by, head_yaw=hy), dict(an.EXPR, smile=0.4), LIGHT)
+            tiles.append(preview.render(art, palette(), (0, 4.3, 2.6), size=(640, 1138)))
+        W = Image.new("RGB", (640 * 4, 1138), "white")
+        for i, t in enumerate(tiles):
+            W.paste(t, (i * 640, 0))
+        W.save(os.path.join(OUT, "turn_sheet.png"))
+    elif cmd == "prev":                                   # xem nhanh bằng PIL: prev a b step [w]
+        import preview
+        from PIL import Image
+        a, b, step = int(argv[1]), int(argv[2]), int(argv[3])
+        close = "--close" in argv
+        fs = list(range(a, b + 1, step))
+        tiles = []
+        for f in fs:
+            art, info = art_at(f)
+            cam = T["cam"](f)
+            if close:
+                c = info["Xh"]((0, 0.25, 0))
+                cam = (c[0], c[1] - 0.05, 1.5)
+            tiles.append(preview.render(art, palette(), cam, size=(540, 960) if not close else (720, 720), bg="#dbe9f6"))
+        cols = min(len(tiles), 6 if not close else 4)
+        rows = (len(tiles) + cols - 1) // cols
+        tw, th = tiles[0].size
+        W = Image.new("RGB", (tw * cols, th * rows), "white")
+        for i, t in enumerate(tiles):
+            W.paste(t, ((i % cols) * tw, (i // cols) * th))
+        W.save(os.path.join(OUT, "turn_prev.png"))
+        print(fs)
+    elif cmd == "still":
+        import gpkit as gk
+        f = int(argv[1])
+        sc = build([f], pass_, (540, 960) if draft else RES, samples=4 if draft else 8)
+        path = argv[argv.index("--to") + 1] if "--to" in argv else os.path.join(OUT, f"turn_{pass_}_{f:04d}.png")
+        print(gk.render_still(path, f, sc), path)
+    elif cmd == "range":
+        render_range(int(argv[1]), int(argv[2]), pass_, draft)
+    elif cmd == "render":
+        fd = frames_dir(pass_, draft)
+        chunk, procs = 40, []
+        todo = [f for f in range(1, END + 1) if "--force" in argv or not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
+        starts = sorted({(f - 1) // chunk * chunk + 1 for f in todo})
+        jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else 3
+        while starts or procs:
+            while starts and len(procs) < jobs:
+                a = starts.pop(0)
+                cmdl = [sys.executable, __file__, "range", str(a), str(min(a + chunk - 1, END)), "--pass", pass_] + \
+                       (["--draft"] if draft else [])
+                procs.append(subprocess.Popen(cmdl, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+            procs[0].wait()
+            procs = [p for p in procs if p.poll() is None]
+        missing = [f for f in range(1, END + 1) if not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
+        print("missing", missing)
+        if not missing:
+            print(encode(pass_, draft))
+    elif cmd == "encode":
+        print(encode(pass_, draft))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1212 @@
+{
+ "source": {
+  "id": "doc:anime-character-design-proportions",
+  "kind": "doc",
+  "title": "Anime character design for a teen or young-adult figure: head-count canons, landmark heights and widths in head units, anime stylisation of torso, limbs and hands, detail and shape principles, and costume basics (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials (Clip Studio Tips, MediBang Paint, Adobe, Creative Bloq and artist blogs)",
+  "url": "https://tips.clip-studio.com/en-us/articles/1722",
+  "area": "sketch",
+  "software_seen": "none (written articles read 2026-12-25; some examples refer to Clip Studio Paint and MediBang Paint tools)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Anime",
+   "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html",
+   "https://www.justcolor.net/?p=9953",
+   "https://medibangpaint.com/en/use/2023/04/body_charm",
+   "https://tips.clip-studio.com/en-us/articles/1722",
+   "https://www.painterartist.com/en/tips/draw-anime/body/",
+   "https://medibangpaint.com/en/use/2019/10/try-using-the-split-brush-to-draw-characters-of-different-head-lengths",
+   "https://artincontext.org/anime-anatomy-drawing/",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-heads-for-basic-fashion-figures-171531/",
+   "https://en.wikipedia.org/wiki/Body_proportions",
+   "https://animeworld.com/howtodraw/bodies1.html",
+   "https://tips.clip-studio.com/en-us/articles/1252",
+   "https://tips.clip-studio.com/en-us/articles/4708",
+   "https://easydrawingguides.com/how-to-draw-anime-body-proportions/",
+   "https://easydrawingguides.com/how-to-draw-an-anime-girl-body/",
+   "https://www.creativebloq.com/how-to/draw-neck-and-shoulders",
+   "https://tips.clip-studio.com/en-us/articles/8196",
+   "https://www.painterartist.com/en/tips/draw-anime/hands/",
+   "https://www.adobe.com/uk/products/firefly/discover/character-design.html",
+   "https://mayabeginner.readthedocs.io/en/latest/Design/L3_DesignPrinicplesPrimer.html",
+   "https://worldofartandmagic.blogspot.com/2021/08/character-design-analysis5-robot-pencil.html",
+   "https://80.lv/articles/character-design-shape-language-and-readability/",
+   "https://www.creativebloq.com/how-to/simplfy-figures-for-animation",
+   "https://www.creativebloq.com/art/character-design/how-to-design-instantly-recognisable-characters-using-strong-silhouettes",
+   "https://www.creativebloq.com/art/digital-art/how-shape-can-make-or-break-your-character-art",
+   "https://www.creativebloq.com/animation/top-40-character-design-tips-part-2-human-based-characters-1132742",
+   "https://tips.clip-studio.com/en-us/articles/4383",
+   "https://www.clipstudio.net/how-to-draw/archives/168546",
+   "https://medibangpaint.com/en/use/2021/02/how-to-draw-a-suit-or-jacket-collar",
+   "https://easydrawingguides.com/how-to-draw-an-anime-coat/",
+   "https://tips.clip-studio.com/en-us/articles/1870",
+   "https://tips.clip-studio.com/en-us/articles/7022"
+  ]
+ },
+ "summary": "Notes from written tutorials on turning a chibi into a TV-anime teenager. The pages agree that anime keeps human landmarks and changes the head count and the distribution of length: a teenage girl is about 6 heads (5 to 6.5), with the crotch at half height, the waist and elbows on one level midway between shoulders and crotch, wrists at the crotch and knees halfway down the leg; the torso is shortened, the legs lengthened, the neck and limbs slimmed. Widths are less well documented (shoulders about 1.5 head widths, hips equal or slightly wider for a girl). The design half collects the rules that decide where lines go: three clearly different shape sizes, about 30 per cent busy against 70 per cent calm with the busy part at the face and one signature item, straight against curve, at most five outfit colours budgeted about 60/30/10, and a small-size check. The most useful part for coded drawing is that the proportion rules are relations (half, midway, level with), so one table in head units drives every view.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The encyclopedia article on anime says artists take the height of the head as the unit of proportion and that head counts vary a lot between styles, with most characters somewhere from 5 to 8 heads tall and chibi figures 2 to 4. Apart from the head count the body usually keeps believable human proportions; the stylisation is concentrated in the face (exaggerated eye size is named as a common convention).",
+   "page": "https://en.wikipedia.org/wiki/Anime"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A design guide puts typical anime characters at about seven to eight heads and comedic chibi versions at two or three, and starts its body sketch from a stick figure about seven heads tall. It states the split directly: bodies keep believable proportions while faces are the stylised part.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A manga proportion tutorial gives a ladder by apparent age: chibi 3 heads, small child 4, pre-teen (it says ages 12-16) 5, teenager and young adult (16-30) 6, adult 7. Real people are about 7 to 8, and the page says a manga figure taller than 7 heads starts to belong to a realistic style. For the 6-head female it notes bust, hips and legs are clearly formed.",
+   "page": "https://www.justcolor.net/?p=9953"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A MediBang article says female characters are generally drawn at a head-to-body ratio of 1:5 to 1:6, at 1:7 to 1:8 for a fashion-model look, at 1:4 for a childish look and 1:2 for an infant. Its method: stack head-sized units to the chosen count, then halve the span from head to waist and the span from waist to feet to find the intermediate landmarks.",
+   "page": "https://medibangpaint.com/en/use/2023/04/body_charm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Clip Studio proportion course uses 7 to 8 heads as the balanced figure: about 7.5 for its adult man, about 7 for the adult woman, about 6 for an elderly man, 3 for a baby (second head from neck to lower back, third from there to the feet). Fingertip-to-fingertip arm span equals standing height.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1722"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A step-by-step anime body guide builds its girl 6.5 heads tall on a vertical line with tick marks one head apart. The torso is an hourglass made from circles: a chest circle about 1.5 head widths across and a hip circle slightly larger. Elbows sit level with the narrowest point of the hourglass, knees one and a half head heights below the torso, and the lower leg is as long as the upper leg. Limbs are tubes with circles at the joints, hands start as mittens, feet as trapezoids; face, hair and clothes come only after the guidelines are erased.",
+   "page": "https://www.painterartist.com/en/tips/draw-anime/body/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A MediBang article lays out a 6-head figure in stacked frames: head plus torso and the legs divide at roughly the midpoint, so the crotch is at the bottom of the third head. Shoulder-to-waist and waist-to-crotch are about equal. The knees are exactly halfway between crotch and ankles (a little under the third guide line from the bottom). The wrists come down to the level of the crotch and the elbows are midway between shoulders and wrists.",
+   "page": "https://medibangpaint.com/en/use/2019/10/try-using-the-split-brush-to-draw-characters-of-different-head-lengths"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Clip Studio course gives the same skeleton rules in general form: the crotch is at half the total height; the knee is halfway between crotch and feet; the wrist is level with the crotch or hip joint, with the hand hanging below it. On a man the elbow is level with the navel, which is at the waist; on a woman the elbow is level with the waist and the navel is below the waist. The woman's waist is set higher than the man's, and her rib cage and hips are about the same size.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1722"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For shoulder width the same course quotes a guideline of about one and a half head widths, then says the present fashion is for narrower shoulders and draws its own adult man with shoulders only about one head across. (The page mixes 'head width' and 'head length' in this passage, so the unit is not certain.)",
+   "page": "https://tips.clip-studio.com/en-us/articles/1722"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An anime anatomy page uses an eight-segment grid instead of a head count: head in segment 1, shoulders on the line between 1 and 2, chest in 2-3, hips in 4, pubic bone on the line between 4 and 5 (the halfway mark), hands beside the thighs in segment 5, knees near the bottom of 6, ankles at the bottom of 8. It adds that anime exaggerates the female figure toward curvier hips and bust and the male toward larger muscle groups.",
+   "page": "https://artincontext.org/anime-anatomy-drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A fashion-figure guide (an eight-head figure) supplies segment lengths the anime pages leave out: neck a short cylinder about one third of a head high that starts at the sides of the chin; shoulders about as wide as two heads laid on their sides; waistline three heads down with the elbows level with it; crotch at the bottom of the fourth head; knees inside the sixth head; upper arm about 1.5 heads and forearm about 1 head (wrist and hand not included); hand about three quarters of a head long with the palm a little under half a head; foot as long as the forearm.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-heads-for-basic-fashion-figures-171531/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reference figures for a realistic adult: 7.5 heads average, 8 idealised, 8.5 heroic; half the height falls at the hip joints; legs from floor to crotch 3.5 to 4 heads; arms about 3 heads; hand as long as the face. Hip width to shoulder width is given as about 1:1.03 for women and 1:1.18 for men, and female waist-to-hip ratios in art stay between about 0.67 and 0.80.",
+   "page": "https://en.wikipedia.org/wiki/Body_proportions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An older anime drawing lesson describes what the style changes on a roughly seven-head body: the torso is shortened and the legs lengthened, the bottom of the torso stays about halfway up, and the head is kept fairly large - the smaller the body relative to the head, the younger the girl reads. Idealised features are long thin arms and legs, a small torso with a slim waist, usually slim hips and a long thin neck. Women get longer legs and smaller torsos than men.",
+   "page": "https://animeworld.com/howtodraw/bodies1.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same lesson places the navel level with the point where the waist stops tapering and the hips start to curve outward, asks for a centre line to check left-right symmetry, and warns against detailing the head or anything else before the proportions work - arms that come out too short are its example.",
+   "page": "https://animeworld.com/howtodraw/bodies1.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Clip Studio course on drawing men and women gives the male rib cage as 1.5 heads tall and 1.2 heads wide; a child's rib cage is about the size of the head and the child's pelvis is as wide as the rib cage and half a skull high. The woman's rib cage is egg-shaped, her pelvis is wider so the hips are larger than the upper body, and the waist pinches above the belly. Shoulders widen as the rib cage grows; a common fault is a thin female torso given broad male shoulders, which leaves a gap under the armpit and a waist that looks too thin.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1252"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On where clothing waists sit: women's garments usually break between the bust and the navel, men's between the navel and just above the seat, so the belt height is a strong gender cue. In side view a woman's lower abdomen comes slightly forward and the seat flows into the thigh in one curve; a man's line from abdomen to seat is flatter.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1252"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article on female bodies by age says a 15-18 year old is drawn almost fully developed and differs from an adult mainly in torso length: the younger the character, the shorter the distance between chest and hips, and the adult simply has a longer torso. Ages 13-14 are drawn part-way developed.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4708"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A proportion overview says a teenage girl is drawn much like an adult woman, whose hips are wider than her chest, while a teenage boy is closer to the child base made taller; adult men get a V-shaped torso with shoulders wider than hips.",
+   "page": "https://easydrawingguides.com/how-to-draw-anime-body-proportions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A girl body-base tutorial ranks the widths: hips are the widest point of the base, the chest second, the waist narrow. It builds the figure on a grid of equal squares with small circles for shoulders and rounded shapes for hips, and marks wrists beside the hips and ankles in the bottom row with short lines before drawing the limbs.",
+   "page": "https://easydrawingguides.com/how-to-draw-an-anime-girl-body/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On limb outlines the MediBang article says a body is made almost entirely of curves. The thigh is slim at its root, fills out, then thins toward the knee; the lower leg is thickest at the calf and tapers to the ankle; the arm tapers from shoulder to elbow, is thickest just below the elbow, then tapers to the wrist. A bent arm bulges at the bend and the forearm side takes a gentle S-curve. It advises starting with modest curves, since over-full curves read as heavy. Male and female figures differ in neck width, shoulder width, bust, waist narrowness and hip size.",
+   "page": "https://medibangpaint.com/en/use/2023/04/body_charm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A figure-drawing article treats the neck as a flexible cylinder that passes through the middle of the shoulder mass and is drawn through where it enters the rib cage and the skull, so it does not look pasted on. The shoulders are simplified to a diamond fitted round neck and rib cage, whose tilt is checked against a horizontal; the collarbones are shallow S-curves that pivot at the pit of the neck.",
+   "page": "https://www.creativebloq.com/how-to/draw-neck-and-shoulders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand guide gives ratios that survive stylisation: fingers and palm are about the same length; the thumb reaches no further than the first segment of the index finger; the middle finger is longest and the little finger shortest; the roots of the fingers lie on a curve; the palm is a rectangle that narrows toward the wrist. Feminine hands are slender with understated knuckles and slightly longer nails. For manga it says to drop detail at small sizes and to omit joint creases on an open hand but draw them on a fist.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8196"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An anime hand walkthrough says the hand keeps real structure and proportion. The palm is a rounded rectangle kept small and slim for a female character; knuckle circles sit close together along its top with the little finger's slightly lower; the thumb's knuckle is about halfway down the side of the palm; the middle finger is drawn first as the length reference. Male hands start from a larger rectangle.",
+   "page": "https://www.painterartist.com/en/tips/draw-anime/hands/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "What the design guide lists as the shared look of anime and manga: large expressive eyes, a simplified nose and mouth, hair grouped into sharp locks, and clean lines of even weight. Because an animation design is redrawn for thousands of frames it uses fewer hair locks, few clothing folds and flat colour with one or two shadow tones; folds, buttons and accessories are limited to a number the artist would be willing to draw a hundred times.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same guide ties shape choices to genre: action series favour angular features and spiky hair, romance-oriented series larger and more detailed eyes with flowing hair and softer lines. The hair outline is to be treated like a logo so that the character is recognisable from behind, the lead gets a hair colour no one else has, and if the main shapes merge into one grey mass at small size more solid dark has to be added.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On costume the guide says memorable outfits are simple and carry one detail that never changes (its examples are a scarf, a badge, an oversized coat), and that an outfit should show where the character belongs, such as a school uniform.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A general character-design guide states two area budgets: colour at about 60 per cent main, 30 secondary, 10 accent, the accent placed on the detail to be noticed first; and detail at about 70 per cent calm against 30 per cent busy, the busy part usually being the face plus one signature detail. It also asks for one or two measurements pushed beyond life on purpose, at least a dozen stamp-sized thumbnails, no two cast members with the same outline, and designs that still read when the figure is only a few millimetres tall on a phone - a clear outline and one bold colour do that job.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A design primer treats big-medium-small, primary-secondary-tertiary and first-second-third read as one principle: divide a form into shapes of three clearly different sizes, because the eye takes the big shapes first, then the smaller ones, then the details. Its 70-30 rule (also called 80-20) leaves about 70 per cent of an area low in detail and packs small detail into the other 30; the exact numbers do not matter, the contrast does. The strongest contrast belongs at the focal point.",
+   "page": "https://mayabeginner.readthedocs.io/en/latest/Design/L3_DesignPrinicplesPrimer.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An analysis of a professional design shows how the rule is applied: every large shape is immediately answered by small or medium shapes beside it, small shapes are clustered into one package instead of being scattered, medium connecting shapes come in a set of three, and wide open areas are left next to the detailed ones - the contrast between open and busy areas is the stated aim.",
+   "page": "https://worldofartandmagic.blogspot.com/2021/08/character-design-analysis5-robot-pencil.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A game-character breakdown says detail spread everywhere is as good as no detail and turns into noise once the figure moves. Big shapes are locked while zoomed out before any small form is added, small details must support the silhouette, the busiest area sits on the bulk of the design and calm areas such as arms and calves are left as resting places. On faces: raising the eyes relative to nose and mouth reads older, larger eyes read younger.",
+   "page": "https://80.lv/articles/character-design-shape-language-and-readability/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animator's article on simplifying figures: remove any accessory that adds nothing; set a straight line against a curve on opposite sides of a form (straight back, curved front) and push or soften that contrast to taste; avoid parallel lines by tilting one of them; vary the shapes of small elements; keep the line count low so the design can be redrawn; a lineless figure needs enough colour contrast to hold its edges. A hand reads better if one finger is separated from the group.",
+   "page": "https://www.creativebloq.com/how-to/simplfy-figures-for-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A silhouette article starts designs from simple geometric shapes, opens negative-space gaps inside the outline (cut-outs in clothing, a gap between arm and body) to make it more legible, and mixes large, medium and small shapes to avoid monotony.",
+   "page": "https://www.creativebloq.com/art/character-design/how-to-design-instantly-recognisable-characters-using-strong-silhouettes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shape-design article builds one character mostly from triangles but keeps the shapes round near the face, so the contrast in shape leads the eye there; the big silhouette, spacing and flow lines are fixed as a blueprint before details, and similar shapes are repeated in the gaps around the figure for rhythm.",
+   "page": "https://www.creativebloq.com/art/digital-art/how-shape-can-make-or-break-your-character-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From a collection of designers' tips: shoulders, chest, waist and hips should form a pleasing rhythm of widths; a character should be as concise as a logo and can be built round one defining feature such as very long arms or a distinctive hairstyle; large shapes set against small ones give appeal; lines should be simplified as far as possible.",
+   "page": "https://www.creativebloq.com/animation/top-40-character-design-tips-part-2-human-based-characters-1132742"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A costume-design guide caps an outfit at five colours, with each colour used only once or twice, and builds outfits as top, bottom and shoes plus hair and accessories. A statement accessory must not compete with a prominent outer layer such as a coat, and variations are made by changing one element at a time (colour, cut or fabric).",
+   "page": "https://tips.clip-studio.com/en-us/articles/4383"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article on limited palettes says to start with fewer colours than seem necessary (two-, three- or four-colour palettes, counting white), choose the dominant colour first, and balance the rest by lightness: the lightest colour plays the role of white and the darkest the role of black. The darkest tone draws the eye and is reserved for the focal element; colours are repeated across the picture instead of adding new ones.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/168546"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tutorial on jacket collars constructs them from the neck outward: a dot on the lower chest marks where the two fronts overlap; two curved lines run from the back of the neck down to that dot, following the body, and both pass behind the neck; three guide lines are ruled, one of them round the base of the collarbones in line with the shoulders. The collar edge nearer the viewer is drawn on top to show the overlap, the notch is cut where the outer edge meets a guide line, and a woman's neckline is given more curve.",
+   "page": "https://medibangpaint.com/en/use/2021/02/how-to-draw-a-suit-or-jacket-collar"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A simple anime coat tutorial begins with two curved vertical lines that nearly meet at the top - the neck and the front opening - and makes the collar from four connected triangles; body sides and sleeves are curved-sided rectangles, with cuffs, pocket flaps and a row of buttons as the only details. It notes the legs take just over half of the figure's height, a blazer-length coat stops at the hips and a trench-length coat can pass the knees.",
+   "page": "https://easydrawingguides.com/how-to-draw-an-anime-coat/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character-design tutorial says a design is often recognisable from its overall shape alone, and that eye shape, eyebrows and hairstyle carry most of the personality: the same face base reads differently when only those are changed (a ponytail suggests an energetic type, a fringe over the eyes a quiet one). A model sheet pairs the turnaround with one or more poses that show attitude.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1870"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article on ages says viewers judge mainly from shoulder width, height and posture; hairstyle, accessories and clothing colour then support the read, with lighter colours commonly used for younger characters.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7022"
+  }
+ ],
+ "skills": [
+  {
+   "name": "anime-head-count-pick-teen-six",
+   "title": "Pick the head count from the age and tone: 6 for a TV-anime teen, 6.5-7 for a young adult",
+   "vi": "Chọn số đầu theo tuổi và sắc thái: 6 đầu cho thiếu nữ anime truyền hình, 6,5-7 cho người trẻ trưởng thành",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Fix total height in head units before anything else, so that a teenage lead does not read as a child (too few heads) or as a realistic adult (too many).",
+   "steps": [
+    "Decide apparent age and tone first: comic/cute, everyday teen, cool young adult.",
+    "Use the ladder: chibi 2-3 heads, child 4, pre-teen 5, teenager 6, young adult 6.5-7, mature or fashion-model look 7-8.",
+    "For a teenage girl in an everyday TV-anime look take 6 (the range the pages give for female characters is 5 to 6.5).",
+    "Keep the head as the fixed unit and change the body: never rescale the head to reach a new count.",
+    "Line the cast up on one head ruler so age differences show as head counts, not as overall scale."
+   ],
+   "why": "Head size relative to body is the first age cue a viewer reads; the same body with a larger head looks younger. Above about 7 heads a manga figure starts to look realistic, below 5 it looks like a child.",
+   "pitfalls": [
+    "Using 7.5-8 heads for a teenager: the face then looks too small and the figure reads as an adult.",
+    "Using 4-5 heads with a detailed adult face.",
+    "Scaling a chibi up instead of rebuilding its proportions."
+   ],
+   "tools": [
+    "head-unit ruler",
+    "cast line-up"
+   ],
+   "params": {
+    "teen_girl": "6 heads (one source: 6 for ages 16-30; another: women generally 1:5 to 1:6; a third builds its girl at 6.5)",
+    "pre_teen": "5 heads",
+    "adult": "7 heads; more than 7 reads as realistic style",
+    "model_look": "7-8 heads",
+    "anime_overall_range": "5-8 heads; chibi 2-4"
+   },
+   "requires": [
+    "char-head-height-proportions",
+    "age-child-versus-adult-cues"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "ladder by age"
+    },
+    {
+     "obs": 3,
+     "what": "female 1:5-1:6, model 1:7-1:8"
+    },
+    {
+     "obs": 5,
+     "what": "girl built at 6.5 heads"
+    },
+    {
+     "obs": 0,
+     "what": "5-8 overall, chibi 2-4"
+    },
+    {
+     "obs": 4,
+     "what": "adult woman about 7"
+    },
+    {
+     "obs": 12,
+     "what": "bigger head reads younger"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "body-six-head-landmark-ladder",
+   "title": "Place the landmarks of a 6-head girl: crotch at 3, waist and elbows together, wrists at the crotch, knees halfway down the leg",
+   "vi": "Đặt mốc cho dáng thiếu nữ 6 đầu: đáy thân ở 3 đầu, eo ngang khuỷu tay, cổ tay ngang đáy thân, gối ở giữa chân",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Turn '6 heads tall' into a list of heights that every pose and every view reuses.",
+   "steps": [
+    "Rule seven lines one head apart: 0 = top of skull, 1 = chin, 6 = soles.",
+    "Crotch on line 3: head plus torso take the upper half, legs the lower half.",
+    "Shoulder line a third of a head below the chin (about 1.33).",
+    "Waist halfway between shoulder line and crotch (about 2.15); for a female figure the elbows sit on this same level.",
+    "Navel a little below the waist, where the hips begin to curve out.",
+    "Wrists level with the crotch (3.0); the hand hangs below, fingertips reaching about mid-thigh (about 3.75).",
+    "Ankles just above the ground; knees halfway between crotch and ankles (about 4.4).",
+    "Check: arm span equals height; upper leg and lower leg are equal; elbow is midway between shoulder and wrist."
+   ],
+   "why": "Three of the sources give the same relations (crotch at half height, knee at the middle of the leg, wrist at the crotch), so they hold at any head count; only the neck length and hand length come from a realistic fashion figure and are carried over.",
+   "pitfalls": [
+    "Crotch above the midpoint with a long torso: reads as an adult or a male build.",
+    "Elbows at the navel line on a girl (that is the male placement).",
+    "Arms too short - wrists must reach the crotch line.",
+    "Knees too low, which shortens the shin."
+   ],
+   "tools": [
+    "stacked head frames",
+    "vertical centre line"
+   ],
+   "params": {
+    "crotch": "3.0 heads from the top = half of total height (three sources)",
+    "shoulder_line": "about 1.33 from the top: chin + neck of 1/3 head (neck length from a fashion-figure page; applying it to anime is a heuristic, not from source)",
+    "waist": "about 2.15: midway between shoulder line and crotch, because shoulder-to-waist equals waist-to-crotch (one source)",
+    "elbow": "level with the waist on a female; midway between shoulder and wrist",
+    "wrist": "3.0, level with the crotch",
+    "fingertips": "about 3.75 (wrist + hand of 0.75 head; hand length from the fashion-figure page)",
+    "knee": "about 4.4 = halfway from crotch to ankle (two sources for 'halfway')",
+    "ankle": "about 5.8 (heuristic, not from source)",
+    "bust_line": "about 1.85-1.9 (heuristic, not from source)"
+   },
+   "requires": [
+    "anime-head-count-pick-teen-six",
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "6-head frames: midpoint, equal torso halves, knee, wrist, elbow"
+    },
+    {
+     "obs": 7,
+     "what": "crotch half, knee half, wrist, elbow by gender"
+    },
+    {
+     "obs": 9,
+     "what": "pubic bone at the halfway line, hands beside thighs"
+    },
+    {
+     "obs": 10,
+     "what": "neck, arm segments, hand length"
+    },
+    {
+     "obs": 5,
+     "what": "elbows at the narrowest point, equal leg halves"
+    },
+    {
+     "obs": 4,
+     "what": "arm span equals height"
+    },
+    {
+     "obs": 13,
+     "what": "navel where hips begin"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "body-teen-girl-width-set",
+   "title": "Set the widths of a teenage girl: shoulders about 1.5 head widths, hips equal or slightly wider, narrow waist, slim neck",
+   "vi": "Đặt bề ngang cho thiếu nữ: vai khoảng 1,5 bề ngang đầu, hông bằng hoặc hơi rộng hơn, eo hẹp, cổ mảnh",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Give the front view its rhythm of widths (shoulder, chest, waist, hip) so the figure reads as a girl and not as a boy or a child.",
+   "steps": [
+    "Measure in head widths, not head heights.",
+    "Shoulders: start at about 1.5 head widths across the outer shoulder points.",
+    "Chest mass: about 1.5 head widths at its widest; hip mass the same or slightly wider - the hips are the widest part of a female base.",
+    "Waist: clearly narrower than both, placed high (see the ladder) so the torso looks short and the legs long.",
+    "Neck: a slim cylinder that enters the head behind the chin; keep it obviously narrower than the jaw.",
+    "For a boy of the same age widen the shoulders past the hips and drop the waist; for a child bring shoulders in toward the head width."
+   ],
+   "why": "Viewers read gender and age from shoulder width, the shoulder-hip relation and posture before they read the face. Female canon keeps hips about equal to shoulders (about 1:1.03) where the male ratio is about 1:1.18.",
+   "pitfalls": [
+    "Broad shoulders on a thin female torso: a gap opens under the armpit and the waist looks too thin.",
+    "Equal widths all the way down (a tube).",
+    "Neck as wide as the jaw.",
+    "Mixing 'head width' and 'head height' units - a head is narrower than it is tall."
+   ],
+   "tools": [
+    "front-view width guides",
+    "hourglass of two circles"
+   ],
+   "params": {
+    "shoulder_width": "about 1.5 head widths (a Clip Studio course's guideline; the fashion-figure page gives about two heads laid sideways)",
+    "chest_circle": "1.5 x head width; hip circle slightly larger (one source)",
+    "hip_vs_shoulder": "women about 1:1.03, men about 1:1.18 (hip:shoulder)",
+    "waist_width": "about 0.67-0.8 of the hip width if the waist-to-hip range for female figures in art is applied to widths (heuristic, not from source)",
+    "neck_width": "no number in the pages read; 0.40-0.45 head width for a slim anime neck (heuristic, not from source)",
+    "neck_length": "about 1/3 head (fashion-figure page)"
+   },
+   "requires": [
+    "body-six-head-landmark-ladder"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "1.5 head widths, narrow-shoulder trend"
+    },
+    {
+     "obs": 5,
+     "what": "chest circle 1.5 head widths, hips slightly larger"
+    },
+    {
+     "obs": 18,
+     "what": "hips widest, chest second"
+    },
+    {
+     "obs": 11,
+     "what": "hip:shoulder ratios"
+    },
+    {
+     "obs": 14,
+     "what": "shoulders follow rib cage; common fault"
+    },
+    {
+     "obs": 10,
+     "what": "neck one third of a head"
+    },
+    {
+     "obs": 12,
+     "what": "long thin neck, slim waist"
+    },
+    {
+     "obs": 39,
+     "what": "shoulder width, height, posture"
+    },
+    {
+     "obs": 33,
+     "what": "rhythm of widths"
+    },
+    {
+     "obs": 17,
+     "what": "teen girl like adult woman; hips wider than chest"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "body-anime-short-torso-long-legs",
+   "title": "Stylise the trunk the anime way: shorten the torso, lengthen the legs, keep the head fairly large",
+   "vi": "Cách điệu thân kiểu anime: rút ngắn thân, kéo dài chân, giữ đầu khá to",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make a 6-head figure read as anime instead of as a short realistic person.",
+   "steps": [
+    "Keep the bottom of the torso at or slightly above half height.",
+    "Take the shortening out of the span between chest and hips; the younger the girl, the shorter this span.",
+    "Raise the waist so it sits well above the navel.",
+    "Give the legs at least half of the height and keep upper and lower leg equal.",
+    "Slim the limbs and the neck, keep hips modest, and leave the head a little large for the body."
+   ],
+   "why": "Anime keeps human landmarks but redistributes length: a short trunk over long legs looks youthful and elegant, and torso length is the main difference between an older teenager and an adult woman.",
+   "pitfalls": [
+    "Adding length to the torso when the figure looks short - add it to the legs.",
+    "Long legs with knees left low.",
+    "Adult-length chest-to-hip span on a teenager."
+   ],
+   "tools": [
+    "half-height line"
+   ],
+   "params": {
+    "legs": "half of total height or a little more",
+    "torso_span": "chest-to-hips shorter for younger characters",
+    "teen_vs_adult": "same landmarks; adult has the longer torso"
+   },
+   "requires": [
+    "body-six-head-landmark-ladder"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "shorter torso, longer legs, thin limbs and neck"
+    },
+    {
+     "obs": 16,
+     "what": "torso length separates teen from adult"
+    },
+    {
+     "obs": 7,
+     "what": "woman's waist set higher"
+    },
+    {
+     "obs": 37,
+     "what": "legs just over half"
+    },
+    {
+     "obs": 6,
+     "what": "midpoint split"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "limb-anime-female-taper-profile",
+   "title": "Draw arms and legs as tapered curves: thigh swells then thins, calf high, forearm thickest just below the elbow",
+   "vi": "Vẽ tay chân bằng đường cong thuôn: đùi phình rồi thon, bắp chân cao, cẳng tay to nhất ngay dưới khuỷu",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Replace tube limbs with a simple width profile that looks feminine and still costs only two curves per segment.",
+   "steps": [
+    "Start each segment as a tube between joint circles.",
+    "Thigh: narrow at the root, widest a short way down, then thinning to the knee.",
+    "Lower leg: widest at the calf in the upper part, tapering steadily to a slim ankle.",
+    "Upper arm: tapers from shoulder to elbow. Forearm: widest just below the elbow, tapering to the wrist.",
+    "Set a straighter line against a more curved one on opposite sides of each segment.",
+    "On a bent arm let the flesh bulge slightly at the inside of the bend and give the forearm a soft S.",
+    "Keep the curves modest; increase only if the limb still looks like a stick."
+   ],
+   "why": "A body outline is curves almost everywhere; where the widest point sits along each segment is what distinguishes a thigh from a calf. Opposing a straight with a curve keeps a slim limb from looking like a pipe.",
+   "pitfalls": [
+    "Parallel-sided limbs.",
+    "Widest point in the middle of every segment (sausages).",
+    "Too much curve - the character looks heavy.",
+    "Identical curves on both sides."
+   ],
+   "tools": [
+    "joint circles + tubes",
+    "straight-against-curve"
+   ],
+   "params": {
+    "thigh": "thin at root, fuller, thin at knee",
+    "calf": "widest in the upper part of the lower leg",
+    "forearm": "widest just below the elbow",
+    "widths": "no numbers in the pages read; see apply_to_code for starting values (heuristic)"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "taper description for thigh, calf, arm"
+    },
+    {
+     "obs": 30,
+     "what": "straight against curve, no parallels"
+    },
+    {
+     "obs": 5,
+     "what": "tubes and joint circles"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "hand-anime-slender-low-detail",
+   "title": "Keep an anime girl's hand small, slender and almost free of interior lines",
+   "vi": "Giữ bàn tay thiếu nữ anime nhỏ, thon và gần như không có nét bên trong",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Upgrade from a chibi mitten to a five-finger hand that still redraws cheaply.",
+   "steps": [
+    "Palm: a small rounded rectangle, narrower at the wrist, top edge curved.",
+    "Fingers about as long as the palm; middle longest, little finger shortest, roots on a curve.",
+    "Thumb rooted about halfway down the side of the palm, reaching no further than the first segment of the index finger.",
+    "Taper each finger slightly and leave the knuckles understated.",
+    "Open hand: no joint creases. Fist: draw the creases.",
+    "Small or distant hand: fall back to the mitten shape with one finger separated."
+   ],
+   "why": "The ratios are real ones, so the hand stays believable; femininity and youth come from slenderness and from leaving lines out.",
+   "pitfalls": [
+    "Hand tiny as on a chibi: on a 6-head figure it is about three quarters of a head long.",
+    "Thumb as long as the fingers.",
+    "Knuckle and crease lines on an open hand."
+   ],
+   "tools": [
+    "rounded-rectangle palm",
+    "knuckle circles"
+   ],
+   "params": {
+    "hand_length": "about 0.75 head; palm a little under 0.5 head (fashion-figure page) - another reference says hand = face length",
+    "finger_vs_palm": "about equal",
+    "thumb_tip": "at most the first segment of the index finger"
+   },
+   "requires": [
+    "hand-mitten-block-then-split"
+   ],
+   "evidence": [
+    {
+     "obs": 21,
+     "what": "ratios, feminine hand, manga simplification"
+    },
+    {
+     "obs": 22,
+     "what": "small slim palm, thumb knuckle halfway"
+    },
+    {
+     "obs": 10,
+     "what": "hand three quarters of a head"
+    },
+    {
+     "obs": 11,
+     "what": "hand as long as the face"
+    },
+    {
+     "obs": 30,
+     "what": "separate one finger"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "design-anime-read-vs-chibi-vs-western",
+   "title": "Make it read as anime: believable body, stylised face, sharp hair locks, even clean line, flat colour",
+   "vi": "Cho ra chất anime: thân tin được, mặt cách điệu, tóc chia lọn nhọn, nét sạch đều, màu phẳng",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Know which dials to move when a chibi design is upgraded, and which to leave alone.",
+   "steps": [
+    "Body: keep human landmarks at 5-8 heads; put the stylisation in length distribution, not in rubber limbs.",
+    "Face: large detailed eyes, nose reduced to a tick or a small shadow, mouth to a short line.",
+    "Hair: a handful of large pointed locks with a clear outline that works like a logo.",
+    "Line: clean and fairly even; colour: flat fills with one or two hard shadow tones.",
+    "Against chibi: add the neck, shoulders with width, a waist, real hands, and raise the head count; shrink the eyes relative to the head.",
+    "Against western cartoon: do not caricature the body or squash the head; keep the face delicate and let eyes and hair carry character."
+   ],
+   "why": "The pages agree that anime bodies stay close to human proportion while the face is abstracted; a chibi abstracts the body as well, and caricature styles ignore the proportion system altogether.",
+   "pitfalls": [
+    "Keeping chibi face proportions on a 6-head body.",
+    "Realistic nose and lips with anime eyes.",
+    "Too many hair strands and folds for something redrawn every frame."
+   ],
+   "tools": [
+    "model sheet"
+   ],
+   "params": {
+    "shadow_tones": "one or two",
+    "body_range": "5-8 heads",
+    "chibi_range": "2-4 heads"
+   },
+   "requires": [
+    "anime-head-count-pick-teen-six",
+    "char-shape-language-pick"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "shared look and production economy"
+    },
+    {
+     "obs": 1,
+     "what": "believable body, stylised face"
+    },
+    {
+     "obs": 0,
+     "what": "head unit; caricature styles ignore it"
+    },
+    {
+     "obs": 24,
+     "what": "genre shape choices, hair as logo"
+    },
+    {
+     "obs": 12,
+     "what": "idealised slim features"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "design-detail-budget-seventy-thirty",
+   "title": "Spend detail on about 30 per cent of the figure - face plus one signature item - and leave the rest calm",
+   "vi": "Dồn chi tiết vào khoảng 30% hình - mặt và một món đặc trưng - phần còn lại để yên",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Decide where lines and small shapes go so the eye lands on the face and the design survives at small size.",
+   "steps": [
+    "Block the figure as large flat areas first, zoomed out.",
+    "Choose the busy zones: the face and hair fringe, plus one signature detail (scarf, badge, hair ornament).",
+    "Cluster small shapes inside those zones as one package; do not sprinkle them.",
+    "Leave arms, legs, coat body and skirt as open areas with at most one or two fold lines.",
+    "Put the strongest value contrast at the face.",
+    "Shrink the design to thumbnail size: anything that vanishes or turns to noise is removed."
+   ],
+   "why": "Contrast between busy and quiet areas is what makes detail visible; detail everywhere equals none and becomes noise in motion. The numbers are a guideline - the pages say 70/30 or 80/20.",
+   "pitfalls": [
+    "Even detail over the whole figure.",
+    "Detail that breaks the silhouette instead of supporting it.",
+    "Signature detail far from the face competing with it."
+   ],
+   "tools": [
+    "thumbnail check",
+    "zoomed-out block-in"
+   ],
+   "params": {
+    "calm_area": "about 70% (some say 80%)",
+    "busy_area": "about 30% (or 20%)",
+    "busy_zones": "face + one signature detail"
+   },
+   "requires": [
+    "char-silhouette-test"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "70/30 for detail, face plus signature detail"
+    },
+    {
+     "obs": 27,
+     "what": "70-30 / 80-20 definition"
+    },
+    {
+     "obs": 28,
+     "what": "clusters and open areas"
+    },
+    {
+     "obs": 29,
+     "what": "detail everywhere is no detail; resting areas"
+    },
+    {
+     "obs": 30,
+     "what": "remove what adds nothing"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "design-three-reads-big-medium-small",
+   "title": "Build every part from three clearly different shape sizes and answer each big shape with small ones",
+   "vi": "Dựng mỗi phần từ ba cỡ hình khác hẳn nhau và đặt hình nhỏ đáp lại mỗi hình lớn",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Give the whole figure, the hair and the costume a reading order: first, second, third.",
+   "steps": [
+    "Name the first read: the two or three biggest masses (hair mass, coat, legs).",
+    "Add second-read shapes that connect or interrupt them (collar, scarf, sleeves, bangs block); sets of three work well.",
+    "Add third-read shapes only inside the busy zones (eyes' inner shapes, buttons, lock tips).",
+    "Make each tier obviously smaller than the one above - no two tiers close in size.",
+    "Next to every big plain shape place a small cluster, and next to every cluster leave space.",
+    "Apply the same split inside a single element, e.g. bangs as one big, two medium and a few small locks."
+   ],
+   "why": "The eye takes big shapes first, then medium, then detail; when sizes are similar there is no order and the design looks monotonous.",
+   "pitfalls": [
+    "All shapes medium.",
+    "Many equal small shapes in a row (comb effect).",
+    "Third-read detail added before the first read works."
+   ],
+   "tools": [
+    "value block-in",
+    "silhouette with interior shapes"
+   ],
+   "params": {
+    "tiers": "3 (big / medium / small)",
+    "medium_connectors": "often grouped in 3",
+    "size_step": "each tier roughly half the one above or less (heuristic, not from source)"
+   },
+   "requires": [
+    "design-detail-budget-seventy-thirty"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "one principle, three names"
+    },
+    {
+     "obs": 28,
+     "what": "big answered by small, sets of three"
+    },
+    {
+     "obs": 31,
+     "what": "mix large, medium, small"
+    },
+    {
+     "obs": 33,
+     "what": "large against small"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "design-straight-against-curve-shape-contrast",
+   "title": "Contrast shapes on purpose: straight against curve, angular body with round shapes at the face, no parallels",
+   "vi": "Chủ động tạo tương phản hình: thẳng đối cong, thân góc cạnh với hình tròn quanh mặt, tránh song song",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Keep a simple design lively and steer the eye to the face without adding detail.",
+   "steps": [
+    "Choose the dominant shape family for the costume and silhouette.",
+    "Use the opposite family in a small dose around the face (round shapes near the face in an angular design, or the reverse).",
+    "On each form put a straighter line on one side and a curve on the other.",
+    "Tilt any pair of parallel edges so they converge.",
+    "Open negative-space gaps: between arm and torso, between hair and shoulder, in collar and hem.",
+    "Repeat one small shape motif two or three times for rhythm."
+   ],
+   "why": "The eye goes to where shape character changes; straights read as structure and curves as flesh or softness, so pairing them gives both solidity and life.",
+   "pitfalls": [
+    "Curves everywhere (mushy) or straights everywhere (stiff).",
+    "Parallel sleeves, legs or hair locks.",
+    "A silhouette with no gaps."
+   ],
+   "tools": [
+    "silhouette fill",
+    "shape families"
+   ],
+   "params": {
+    "contrast_dose": "roughly 70% dominant family to 30% opposite (heuristic, not from source)"
+   },
+   "requires": [
+    "char-shape-language-pick",
+    "char-silhouette-test"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "straight vs curve, no parallels"
+    },
+    {
+     "obs": 32,
+     "what": "triangles with rounded face shapes"
+    },
+    {
+     "obs": 31,
+     "what": "negative space"
+    },
+    {
+     "obs": 38,
+     "what": "overall shape recognisable"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "costume-outfit-palette-and-signature-item",
+   "title": "Design the outfit as top, bottom, shoes and one never-changing signature item, within five colours",
+   "vi": "Thiết kế trang phục gồm áo, quần/váy, giày và một món đặc trưng không đổi, trong tối đa năm màu",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Get a costume that says who the character is, is cheap to redraw and holds its identity at small size.",
+   "steps": [
+    "Write what the outfit must say: where she belongs, weather, activity.",
+    "Lay out top, bottom, shoes; add hair and accessories as part of the ensemble.",
+    "Pick one signature item that never changes and place it near the face (scarf, ribbon, badge).",
+    "Choose the dominant colour first, then at most four more; use each colour once or twice only.",
+    "Budget area about 60/30/10 and put the accent on the signature item.",
+    "Order the colours by lightness: the lightest acts as white, the darkest as black; reserve the darkest for the focal area.",
+    "Count folds, buttons and trims: keep only what you would accept drawing a hundred times.",
+    "Make variations by changing one element at a time."
+   ],
+   "why": "A limited palette is easier to recognise and to reproduce, and one constant item gives the audience an anchor across shots; every extra item is drawn on every frame.",
+   "pitfalls": [
+    "More than five colours.",
+    "A statement accessory fighting a prominent coat.",
+    "Accent colour scattered over many small items.",
+    "Items that say nothing about the character."
+   ],
+   "tools": [
+    "colour sheet",
+    "outfit variations"
+   ],
+   "params": {
+    "max_colours": "5 per outfit",
+    "colour_uses": "once or twice each",
+    "area_budget": "about 60/30/10",
+    "palette_start": "2-4 colours counting white, add only if needed"
+   },
+   "requires": [
+    "colour-60-30-10-area-budget",
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "five colours, once or twice, outfit parts"
+    },
+    {
+     "obs": 25,
+     "what": "one unchanging detail, belonging"
+    },
+    {
+     "obs": 26,
+     "what": "60-30-10, accent on the key detail"
+    },
+    {
+     "obs": 35,
+     "what": "few colours, lightness roles, darkest for focus"
+    },
+    {
+     "obs": 23,
+     "what": "limit folds and buttons"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "costume-collar-from-neck-cylinder",
+   "title": "Construct a coat collar from the back of the neck to an overlap point on the chest",
+   "vi": "Dựng cổ áo khoác từ sau gáy tới điểm chồng vạt trên ngực",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Draw a collar that wraps the neck and sits on the shoulders in any view, instead of two flat triangles.",
+   "steps": [
+    "Draw the neck cylinder and the shoulder line first.",
+    "Mark the overlap point on the centre front (lower chest for a deep V, higher for a closed coat).",
+    "From behind the neck run two curves down to that point, following the chest; both pass round the back of the neck.",
+    "Rule a guide round the base of the collarbones, level with the shoulders; the collar's fold sits on it.",
+    "Offset a second line outside the first for the collar's width; cut the notch where it meets the guide.",
+    "Draw the near-side edge over the far-side edge to show which front lies on top.",
+    "For a girl give the neckline more curve; keep the garment's body line fuller than the body."
+   ],
+   "why": "A collar is a band that starts behind the neck; anchoring both sides there and at one overlap point makes it turn correctly with the torso.",
+   "pitfalls": [
+    "Collar starting at the sides of the neck with nothing behind it.",
+    "Both fronts meeting edge to edge with no overlap.",
+    "Collar lying flat on the chest without following the shoulder slope."
+   ],
+   "tools": [
+    "three guide lines",
+    "overlap dot"
+   ],
+   "params": {
+    "guides": "3, one round the collarbone base in line with the shoulders",
+    "simple_coat_collar": "four connected triangles (simplest version)",
+    "coat_lengths": "blazer to the hips; trench past the knees"
+   },
+   "requires": [
+    "cloth-thick-garment-offset-silhouette",
+    "body-teen-girl-width-set"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "overlap dot, curves from back of neck, guide lines"
+    },
+    {
+     "obs": 37,
+     "what": "front opening, triangle collar, lengths"
+    },
+    {
+     "obs": 20,
+     "what": "neck as cylinder through the shoulders"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "costume-waistline-and-hem-proportion",
+   "title": "Place belt, hem and coat length against the body landmarks to steer how long the legs look",
+   "vi": "Đặt thắt lưng, gấu và độ dài áo khoác theo mốc cơ thể để điều khiển cảm giác chân dài",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Use clothing break lines as proportion tools on the 6-head figure.",
+   "steps": [
+    "Set the garment waist for a girl between bust and navel (higher than a boy's).",
+    "Choose the coat length from the landmark ladder: hip length ends near the crotch line, long coats pass the knee line.",
+    "Avoid ending a hem exactly on a joint line (crotch, knee); end it a little above or below.",
+    "Keep legs showing for at least the lower leg unless the long coat is the signature item.",
+    "Let the hem edge carry thickness and one or two wide folds only."
+   ],
+   "why": "A higher clothing waist lengthens the legs visually and is itself a female cue; where a hem cuts the leg decides whether the figure looks tall or stumpy.",
+   "pitfalls": [
+    "Belt at the navel or lower on a girl (male placement).",
+    "Hem tangent to the knee line.",
+    "Coat so long and wide that the 6-head proportion is hidden."
+   ],
+   "tools": [
+    "landmark ladder"
+   ],
+   "params": {
+    "female_waistline": "between bust and navel",
+    "male_waistline": "between navel and just above the seat",
+    "hem_offset_from_joint": "0.1-0.2 head above or below (heuristic, not from source)"
+   },
+   "requires": [
+    "body-six-head-landmark-ladder",
+    "cloth-thick-garment-offset-silhouette"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "where garment waists sit"
+    },
+    {
+     "obs": 37,
+     "what": "coat lengths, legs over half"
+    },
+    {
+     "obs": 7,
+     "what": "woman's waist higher"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "design-small-size-readability-pass",
+   "title": "Run a small-size pass: outline, one bold colour, hair as a logo, dark accents where shapes merge",
+   "vi": "Kiểm ở cỡ nhỏ: đường bao, một màu đậm, tóc như logo, thêm mảng tối ở chỗ các hình dính nhau",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Check that the upgraded design still identifies the character on a phone screen and from behind.",
+   "steps": [
+    "Reduce the figure until it is a few millimetres tall.",
+    "Outline only: can the hair shape and the signature item still be made out?",
+    "Flat colour only: is there one bold colour that says who this is?",
+    "Squint: if hair, face and coat merge into one grey, darken one of them or add a solid dark accent.",
+    "Turn the figure round: the back view must be identifiable from the hair outline alone.",
+    "Compare with the rest of the cast: no two outlines alike."
+   ],
+   "why": "Viewers of a vertical short see the character small; identity is carried by outline and one or two colour masses, not by interior drawing.",
+   "pitfalls": [
+    "Relying on face detail for recognition.",
+    "Hair and coat of similar value.",
+    "Two characters sharing a hair outline."
+   ],
+   "tools": [
+    "thumbnail",
+    "greyscale check"
+   ],
+   "params": {
+    "test_size": "a few millimetres tall on a phone screen",
+    "thumbnails": "at least a dozen stamp-sized options when exploring"
+   },
+   "requires": [
+    "char-silhouette-test",
+    "colour-squint-and-greyscale-check"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "readable at a few millimetres, dozen thumbnails, distinct outlines"
+    },
+    {
+     "obs": 24,
+     "what": "hair as logo, add dark when shapes merge"
+    },
+    {
+     "obs": 33,
+     "what": "concise as a logo, one defining feature"
+    },
+    {
+     "obs": 38,
+     "what": "recognisable from overall shape"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "head-count",
+   "def": "Total standing height divided by the height of the character's own head; the main dial for apparent age and style."
+  },
+  {
+   "name": "landmark-ladder",
+   "def": "The list of heights (chin, shoulder line, waist, crotch, knee, ankle, elbow, wrist, fingertip) expressed in head units and reused in every pose."
+  },
+  {
+   "name": "half-height-line",
+   "def": "The horizontal through the crotch or hip joints that splits head-plus-torso from legs at about half the figure's height."
+  },
+  {
+   "name": "head-width-unit",
+   "def": "The width of the head used as the unit for horizontal measures such as shoulders and hips; smaller than the head-height unit."
+  },
+  {
+   "name": "first-second-third-read",
+   "def": "The order in which the eye takes big, medium and small shapes; also called primary, secondary and tertiary."
+  },
+  {
+   "name": "detail-budget",
+   "def": "The share of a design's area given to busy detail against calm space, commonly about 30 to 70."
+  },
+  {
+   "name": "rest-area",
+   "def": "A deliberately plain part of a design that gives the eye a pause and makes neighbouring detail visible."
+  },
+  {
+   "name": "signature-item",
+   "def": "One costume or hair element that never changes and identifies the character at a glance."
+  },
+  {
+   "name": "straight-against-curve",
+   "def": "Pairing a straight edge on one side of a form with a curved edge on the other to combine structure with softness."
+  },
+  {
+   "name": "negative-space-gap",
+   "def": "An opening inside or beside the silhouette (between arm and body, hair and shoulder) that makes the outline easier to read."
+  },
+  {
+   "name": "overlap-point",
+   "def": "The spot on the centre front where the two sides of a collar or coat cross; both collar lines are aimed at it."
+  }
+ ],
+ "apply_to_code": [
+  "Spec table for a 6-head girl in head-height units (1 = head height, origin on the ground, y up): crown 6.0, chin 5.0, shoulder line about 4.67, waist about 3.85, crotch 3.0, knee about 1.6, ankle about 0.2, sole 0. Arm chain: shoulder 4.67 -> elbow about 3.85 (same level as the waist) -> wrist 3.0 -> fingertips about 2.25. The relations are from the sources (crotch at half height, shoulder-to-waist = waist-to-crotch, knee halfway from crotch to ankle, wrist at crotch level, elbow midway); the shoulder height uses a neck of 1/3 head taken from a fashion figure and the ankle height is a heuristic, not from source. Assert in code that upper arm + forearm = shoulder-to-wrist and that thigh = shin, so rotations never change lengths.",
+  "Widths as constants in head-height units: if the head is about 0.78 of its height wide (heuristic, not from source), shoulders = 1.5 head widths = about 1.17 across the outer shoulder points, chest mass the same, hip mass 1.17-1.25, waist about 0.80-0.90 (0.67-0.8 of the hips; heuristic, not from source), neck about 0.32-0.35 wide (heuristic, not from source). Build the torso loft from three rings - chest, waist, hip - with the waist ring at y = 3.85 and the hip ring widest at about y = 3.2; keep a boy variant by setting shoulders 1.15-1.2 x hips and dropping the waist ring.",
+  "Limb lofts with a width profile instead of constant radius, as fractions of segment length from the upper joint (all values heuristic, not from source; the sources only give where the widest point lies): thigh widths 0.26 -> 0.29 at 25% -> 0.17 at the knee; shin 0.17 -> 0.20 at 30% (calf) -> 0.10 at the ankle; upper arm 0.15 -> 0.12 at the elbow; forearm 0.12 -> 0.13 at 20% -> 0.085 at the wrist (head units, full width). Offset the profile so one side of each segment is nearly straight and the other carries the bulge; never emit two parallel edges.",
+  "Hand as a small loft or flat shape: length 0.75 head, palm 0.35-0.4 long and narrower at the wrist, fingers as one tapered block the same length as the palm with the middle finger longest, thumb rooted halfway down the palm side and ending before the first joint of the index finger. Draw no interior lines on an open hand; switch to the mitten shape plus one separated finger when the hand is drawn small in frame (under roughly 25 px long; threshold heuristic, not from source).",
+  "Detail budget as a lint rule on the Art list: tag every stroke and small fill with a zone (face, hair fringe, signature item, other). Require that 'other' zones (coat body, sleeves, legs) carry at most 1-2 interior lines each and that the face plus signature item hold the large majority of small shapes; target roughly 30% of the figure's bounding area as busy and 70% calm. Also enforce three size tiers per element (for example bangs: 1 big, 2 medium, 3-4 small locks) with each tier about half the width of the one above (tier ratio heuristic, not from source).",
+  "Palette as data: at most 5 fill colours for the outfit plus skin and hair; compute each colour's projected area and warn when the split strays far from about 60/30/10 or when the accent appears on more than two items. Sort colours by relative luminance and check that the darkest sits at the head (hair or eyes) and that hair, skin and coat differ by a clear luminance step so they do not merge at thumbnail size.",
+  "Collar and coat as geometry on the neck cylinder: generate the collar from a ring round the neck base (at shoulder-line height, tilted with the chest) whose two front ends run to one overlap point on the centre front; draw the near-side lapel after the far-side one so it overlaps. Coat length is a parameter in landmark units: hem at y about 2.8 (hip length) or about 1.3-1.4 (below the knee), never exactly at 3.0 or 1.6; garment waist for a girl between bust (about 4.1) and navel (about 3.65).",
+  "Small-size check in the preview tool: render the frame, downscale so the figure is about 40-60 px tall, and save both the downscaled colour image and its silhouette; the hair outline and the signature item should still be separable in the silhouette, front and back (pixel height is a heuristic, not from source)."
+ ],
+ "open_questions": [
+  "No page that could be read gives a female shoulder width for anime in head units with a clear unit; the 1.5 head-width figure comes from one course whose passage mixes head width and head length, and a fashion figure gives about two heads laid sideways. Three anime-specific tutorials that likely contain such numbers could not be fetched (animeoutline.com returned HTTP 403, a Tuts+ anime proportion tutorial returned 403, an ArtStation head-ratio article returned 403).",
+  "Neck width for a female anime character: every page says 'slim' or 'narrow' and none gives a ratio to head or jaw width.",
+  "Waist width and bust-line height in head units for a 6-head teenager: a figure of 'waist about 1.5 head widths, shoulders about 2' appeared only in a search snippet for a page that returned HTTP 404, so it is not recorded as a source value.",
+  "Ankle height and foot length for anime figures: only the realistic 'foot = forearm length' was found.",
+  "Numeric width profiles for thigh, calf and arm: the sources describe where the widest point lies but give no ratios.",
+  "How the 6-head landmarks shift for a 6.5 or 7-head young adult beyond 'longer torso': no page gave a second ladder for comparison at those counts (the 8-head fashion and eight-segment ladders are the only complete ones).",
+  "How thick clothing changes the silhouette is already covered by earlier notes (offset shell, scarf ring); this round found nothing new with numbers on collar height or scarf thickness relative to the neck.",
+  "Two Creative Bloq articles (16 character-design tips; silhouettes) were only partly readable because the page text was cut off; their later tips, which may include colour ratios, are not recorded."
+ ]
+}

@@ -118,6 +118,14 @@ class TestMemoryFiles(unittest.TestCase):
                     for k, v in (outfits[o].get(part) or {}).items():
                         if k in ("colour", "trim", "cuff", "stripe", "rib", "skirt", "collar", "ribbon", "sock") and v:
                             self.assertIn(v, known, f"{o}.{part}.{k}")
+            if c.get("rig") == "anime25d":                # nhân vật dựng khối, tỉ lệ thiếu niên: đo bằng đầu
+                self.assertEqual(outfits[c["default_outfit"]].get("rig"), "anime25d")
+                b = c["body"]
+                tip = b["shoulder"][1] - b["upper_arm"] - b["forearm"] - b["hand"]["len"]
+                self.assertTrue(2.0 <= tip <= 3.0, "đầu ngón tay buông thẳng phải tới khoảng giữa đùi")
+                self.assertAlmostEqual(b["upper_arm"] / b["forearm"], 1.15, delta=0.12)
+                self.assertLess(c["face"]["eye"]["v"], 0.5, "mắt nằm dưới nửa chiều cao đầu")
+                continue
             p = c["proportions"]
             arm = p["upper_arm"] + p["forearm"] + p["hand_offset"] + p["hand_r"][0]
             self.assertLess(arm, p["neck_y"], "tay (vai -> đầu ngón) phải ngắn hơn thân (hông -> cổ)")
@@ -260,6 +268,101 @@ class TestShortFilm(unittest.TestCase):
         import cast
         self.assertLess(cast.GAPS["arm_body"], cast.GAPS["head_body"])
         self.assertLessEqual(cast.GAPS["head_body"], 0.10)                   # bóng cằm, bóng tay là dải mảnh, không trùm áo
+
+
+class TestAnimeRig(unittest.TestCase):
+    """Nhân vật dựng khối 2,5D (studio/anime.py) và cảnh quay đầu (studio/turn.py). Không cần Blender."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import anime
+        import solid
+        import turn
+        cls.an, cls.so, cls.turn = anime, solid, turn
+        cls.C = turn.character()
+
+    def test_ik_keeps_bone_lengths(self):
+        b = self.C.B
+        rng = np.random.default_rng(3)
+        for _ in range(50):
+            root = np.array([0.5, 4.5, 0.0])
+            tgt = root + rng.normal(size=3) * 0.8
+            el, wr = self.so.ik2(root, tgt, b["upper_arm"], b["forearm"], (1.0, -0.2, -0.5))
+            self.assertAlmostEqual(np.linalg.norm(el - root), b["upper_arm"], places=6)
+            self.assertAlmostEqual(np.linalg.norm(wr - el), b["forearm"], places=6)
+
+    def test_far_eye_is_narrower_in_three_quarter_view(self):
+        H, e = self.C.H, self.C.H.face["eye"]
+        for yaw in (25, 35, 45):
+            Xh = self.an.Xf(self.an.rot_y(yaw), (0, 0, 0))
+            H.fcurve = H.face["curve"] + H.face.get("curve_side", 2.2) * (1 - np.cos(np.radians(yaw))) ** 2
+            w = {}
+            for side in (-1, 1):
+                u = side * np.array([e["u"] - e["hw"], e["u"] + e["hw"]])
+                p = Xh(H.feat(u, np.full(2, e["v"])))
+                w[side] = abs(p[1, 0] - p[0, 0])
+            near, far = w[-1], w[1]                       # quay sang phải khung: nửa mặt bên +x là nửa xa
+            self.assertLess(far, near, yaw)
+            self.assertGreater(far / near, 0.35, f"mắt xa bị ép quá ở {yaw} độ")
+        H.fcurve = H.face["curve"]
+
+    def test_shot_is_ten_seconds_and_ends_looking_back(self):
+        t = self.turn
+        self.assertEqual(t.END / t.FPS, 10)
+        self.assertEqual(t.RES, (1080, 1920))
+        p0, _ = t.pose_at(1)
+        p1, e1 = t.pose_at(t.END)
+        self.assertGreater(abs(p0["head_yaw"]), 120, "mở đầu nhìn từ sau lưng")
+        self.assertTrue(20 <= p1["head_yaw"] <= 60, "kết thúc ở góc ba phần tư về phía máy quay")
+        self.assertGreater(abs(p1["body_yaw"]) - abs(p1["head_yaw"]), 40, "thân quay ít hơn đầu: ngoái lại qua vai")
+        self.assertGreater(e1["smile"], 0.6)
+
+    def test_drawn_on_twos_except_the_fast_turn(self):
+        t = self.turn
+        for f in range(1, t.END + 1):
+            h = t.held(f)
+            self.assertIn(f - h, (0, 1))
+            if t.ONES[0] <= f <= t.ONES[1]:
+                self.assertEqual(h, f)
+        self.assertEqual(t.held(2), 1)
+
+    def test_hair_and_scarf_never_stretch(self):
+        t = self.turn
+        S = t.sim()
+        chains = self.C.locks + self.C.tails
+        for f in (1, 40, 70, 82, 100, 176, 240):
+            st = S.frames[f]
+            for c, pts in zip(chains, st["locks"] + st["tails"]):
+                seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+                np.testing.assert_allclose(seg, c["seg"], rtol=1e-6, err_msg=f"khung {f}")
+
+    def test_hair_lags_the_head_then_settles(self):
+        """Ngọn tóc sau bị bỏ lại khi đầu quay nhanh (lệch xa hình nghỉ) rồi lắng lại ở cuối cảnh."""
+        t, C = self.turn, self.C
+        S = t.sim()
+        back = [i for i, l in enumerate(C.locks) if l["kind"] == "back"]
+
+        def lag(f):
+            p, _ = t.pose_at(f)
+            Xb, Xh = C.frames(p)
+            tg = S.targets(f, Xb, Xh)
+            return float(np.mean([np.linalg.norm(S.frames[f]["locks"][i][-1] - tg[i][-1]) for i in back]))
+
+        self.assertGreater(max(lag(f) for f in range(64, 84)), 1.5 * max(lag(50), lag(236)))
+
+    def test_every_frame_builds_a_complete_drawing(self):
+        t = self.turn
+        for f in (1, 60, 73, 82, 100, 180, 240):
+            art, info = t.art_at(f)
+            cols = {i["col"] for i in art.items if i["k"] == "fill"}
+            self.assertTrue({"hair", "coat", "scarf"} <= cols, f)
+            self.assertTrue(any(i["k"] == "shade" for i in art.items), f)
+            self.assertTrue(any(i["k"] == "guide" for i in art.items), f"khung {f}: bản phác cần nét dựng")
+            if info["facing"] > 0.2:                      # mặt quay về máy quay thì phải có mắt
+                self.assertIn("iris" if t.pose_at(t.held(f))[1]["open"] > 0.5 else "skin", cols | {"skin"}, f)
+            for i in art.items:
+                self.assertTrue(np.isfinite(np.asarray(i["pts"], float)).all(), f)
 
 
 if __name__ == "__main__":

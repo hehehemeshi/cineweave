@@ -1,0 +1,600 @@
+{
+ "id": "sao_anime",
+ "kind": "character",
+ "name": "Sao (tỉ lệ anime)",
+ "version": 2,
+ "summary": "Sao lớn hơn, vẽ theo tỉ lệ thiếu nữ anime truyền hình: cao khoảng 6 đầu, tóc nâu dài ngang lưng có mái thưa, mắt nâu hổ phách to, áo khoác đỏ, khăn và găng xanh ngọc. Dựng bằng khối 2,5D (studio/anime.py) nên quay đầu, xoay vai ở góc nào cũng đúng một người.",
+ "keywords": "Sao, anime, thiếu nữ, 6 đầu, tóc dài, quay đầu, turnaround, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, head turn, long hair, scarf",
+ "units": "1 đơn vị = chiều cao đầu (cằm tới đỉnh sọ). Gốc toạ độ ở mặt đất giữa hai bàn chân; cằm ở y = 5,0, đỉnh sọ 6,0. Trong toạ độ đầu, y đo từ cằm (0) tới đỉnh sọ (1), z ra phía trước mặt.",
+ "rules": [
+  "Đầu, tóc, thân là khối: mỗi khung chiếu lại từ khối, không vẽ tay từng góc. Chỉ có phép quay, không co giãn.",
+  "Mắt, mày, miệng nằm trên một mặt nạ phẳng hơn bề mặt sọ (face.curve) để mắt xa ở góc 3/4 còn khoảng hai phần ba bề ngang mắt gần.",
+  "Mắt nằm dưới nửa chiều cao đầu (v = 0,425); mũi là một vạch nhỏ ở mặt chính diện và là chỗ nhô của đường bao ở mặt nghiêng.",
+  "Tóc mái mọc từ chân tóc trên vỏ tóc, chia lọn lớn nhỏ không đều; mày vẽ đè lên tóc mái.",
+  "Tóc sau và đuôi khăn là chuỗi đốt có độ dài cố định, trễ theo chuyển động của đầu rồi lắng.",
+  "Một nguồn sáng chính cho cả hình; mảng bóng là phần bề mặt khối quay khỏi nguồn sáng, một tông, mép sắc."
+ ],
+ "head": {
+  "flat": 3.0,
+  "half_width": [
+   [
+    0.0,
+    0.026
+   ],
+   [
+    0.015,
+    0.066
+   ],
+   [
+    0.04,
+    0.106
+   ],
+   [
+    0.08,
+    0.162
+   ],
+   [
+    0.14,
+    0.232
+   ],
+   [
+    0.2,
+    0.286
+   ],
+   [
+    0.27,
+    0.33
+   ],
+   [
+    0.35,
+    0.36
+   ],
+   [
+    0.42,
+    0.38
+   ],
+   [
+    0.5,
+    0.394
+   ],
+   [
+    0.58,
+    0.4
+   ],
+   [
+    0.7,
+    0.386
+   ],
+   [
+    0.8,
+    0.348
+   ],
+   [
+    0.88,
+    0.288
+   ],
+   [
+    0.94,
+    0.21
+   ],
+   [
+    0.98,
+    0.125
+   ],
+   [
+    1.0,
+    0.0
+   ]
+  ],
+  "front": [
+   [
+    0.0,
+    0.25
+   ],
+   [
+    0.02,
+    0.3
+   ],
+   [
+    0.06,
+    0.338
+   ],
+   [
+    0.1,
+    0.354
+   ],
+   [
+    0.15,
+    0.362
+   ],
+   [
+    0.21,
+    0.368
+   ],
+   [
+    0.27,
+    0.378
+   ],
+   [
+    0.36,
+    0.374
+   ],
+   [
+    0.44,
+    0.37
+   ],
+   [
+    0.52,
+    0.388
+   ],
+   [
+    0.62,
+    0.41
+   ],
+   [
+    0.7,
+    0.405
+   ],
+   [
+    0.8,
+    0.37
+   ],
+   [
+    0.88,
+    0.3
+   ],
+   [
+    0.94,
+    0.21
+   ],
+   [
+    0.98,
+    0.11
+   ],
+   [
+    1.0,
+    -0.03
+   ]
+  ],
+  "back": [
+   [
+    0.0,
+    0.2
+   ],
+   [
+    0.03,
+    0.15
+   ],
+   [
+    0.08,
+    0.085
+   ],
+   [
+    0.13,
+    0.03
+   ],
+   [
+    0.18,
+    -0.02
+   ],
+   [
+    0.22,
+    -0.08
+   ],
+   [
+    0.26,
+    -0.22
+   ],
+   [
+    0.32,
+    -0.36
+   ],
+   [
+    0.42,
+    -0.445
+   ],
+   [
+    0.55,
+    -0.475
+   ],
+   [
+    0.68,
+    -0.455
+   ],
+   [
+    0.8,
+    -0.39
+   ],
+   [
+    0.88,
+    -0.31
+   ],
+   [
+    0.94,
+    -0.215
+   ],
+   [
+    0.98,
+    -0.13
+   ],
+   [
+    1.0,
+    -0.03
+   ]
+  ],
+  "nose": {
+   "y": 0.285,
+   "h": 0.078,
+   "up": 0.085,
+   "down": 0.024,
+   "w": 0.042,
+   "lips": [
+    [
+     0.19,
+     0.006
+    ],
+    [
+     0.125,
+     0.005
+    ]
+   ]
+  }
+ },
+ "face": {
+  "curve": 0.55,
+  "eye": {
+   "u": 0.185,
+   "v": 0.425,
+   "hw": 0.102,
+   "hh": 0.112,
+   "iris_rx": 0.076,
+   "iris_ry": 0.104,
+   "lash": 0.03
+  },
+  "brow": {
+   "u0": 0.075,
+   "u1": 0.3,
+   "v": 0.612,
+   "arch": 0.026
+  },
+  "mouth": {
+   "v": 0.15,
+   "hw": 0.052,
+   "rise": 0.03,
+   "open": 0.065
+  },
+  "nose_v": 0.285,
+  "blush": {
+   "u": 0.24,
+   "v": 0.3,
+   "rx": 0.07,
+   "ry": 0.034
+  }
+ },
+ "hair": {
+  "off": 0.07,
+  "back_extra": 0.05,
+  "shell_from": 0.14,
+  "hairline": [
+   [
+    0,
+    0.8
+   ],
+   [
+    28,
+    0.8
+   ],
+   [
+    45,
+    0.72
+   ],
+   [
+    60,
+    0.56
+   ],
+   [
+    72,
+    0.38
+   ],
+   [
+    85,
+    0.3
+   ],
+   [
+    110,
+    0.22
+   ],
+   [
+    180,
+    0.18
+   ]
+  ],
+  "root_y": 0.87,
+  "bangs": [
+   {
+    "lon": [
+     -70,
+     -50
+    ],
+    "tip": [
+     -66,
+     0.36
+    ],
+    "bend": 2.0
+   },
+   {
+    "lon": [
+     -54,
+     -30
+    ],
+    "tip": [
+     -46,
+     0.545
+    ],
+    "bend": 1.5
+   },
+   {
+    "lon": [
+     -34,
+     -20
+    ],
+    "tip": [
+     -30,
+     0.6
+    ],
+    "bend": 1.4
+   },
+   {
+    "lon": [
+     -24,
+     -4
+    ],
+    "tip": [
+     -17,
+     0.515
+    ],
+    "bend": 1.6
+   },
+   {
+    "lon": [
+     -8,
+     3
+    ],
+    "tip": [
+     -4,
+     0.585
+    ],
+    "bend": 1.4
+   },
+   {
+    "lon": [
+     0,
+     16
+    ],
+    "tip": [
+     6,
+     0.5
+    ],
+    "bend": 1.7
+   },
+   {
+    "lon": [
+     12,
+     24
+    ],
+    "tip": [
+     20,
+     0.59
+    ],
+    "bend": 1.4
+   },
+   {
+    "lon": [
+     20,
+     42
+    ],
+    "tip": [
+     32,
+     0.53
+    ],
+    "bend": 1.6
+   },
+   {
+    "lon": [
+     38,
+     54
+    ],
+    "tip": [
+     48,
+     0.58
+    ],
+    "bend": 1.5
+   },
+   {
+    "lon": [
+     50,
+     70
+    ],
+    "tip": [
+     66,
+     0.36
+    ],
+    "bend": 2.0
+   }
+  ],
+  "side": [
+   {
+    "lon": -72,
+    "y": 0.5,
+    "len": 0.72,
+    "w": 0.115
+   },
+   {
+    "lon": 72,
+    "y": 0.5,
+    "len": 0.72,
+    "w": 0.115
+   }
+  ],
+  "back": [
+   {
+    "lon": 180,
+    "y": 0.44,
+    "len": 1.42,
+    "w": 0.315
+   },
+   {
+    "lon": 152,
+    "y": 0.42,
+    "len": 1.36,
+    "w": 0.294
+   },
+   {
+    "lon": -152,
+    "y": 0.42,
+    "len": 1.38,
+    "w": 0.294
+   },
+   {
+    "lon": 126,
+    "y": 0.4,
+    "len": 1.3,
+    "w": 0.284
+   },
+   {
+    "lon": -126,
+    "y": 0.4,
+    "len": 1.26,
+    "w": 0.284
+   },
+   {
+    "lon": 102,
+    "y": 0.38,
+    "len": 1.16,
+    "w": 0.252
+   },
+   {
+    "lon": -102,
+    "y": 0.38,
+    "len": 1.2,
+    "w": 0.252
+   },
+   {
+    "lon": 166,
+    "y": 0.3,
+    "len": 1.22,
+    "w": 0.231
+   },
+   {
+    "lon": -166,
+    "y": 0.3,
+    "len": 1.18,
+    "w": 0.231
+   },
+   {
+    "lon": 138,
+    "y": 0.28,
+    "len": 1.1,
+    "w": 0.21
+   },
+   {
+    "lon": -138,
+    "y": 0.28,
+    "len": 1.14,
+    "w": 0.21
+   }
+  ],
+  "shine": {
+   "y": 0.8,
+   "h": 0.045,
+   "zig": 0.03,
+   "min_dot": 0.35
+  }
+ },
+ "body": {
+  "chin_y": 5.0,
+  "neck_base": [
+   0.0,
+   4.7,
+   -0.02
+  ],
+  "neck_r": 0.125,
+  "shoulder": [
+   0.5,
+   4.52,
+   -0.02
+  ],
+  "upper_arm": 0.98,
+  "forearm": 0.84,
+  "arm_r": [
+   0.148,
+   0.128,
+   0.112
+  ],
+  "hand": {
+   "len": 0.42,
+   "r": [
+    0.135,
+    0.205,
+    0.1
+   ]
+  }
+ },
+ "palette": {
+  "skin": [
+   "#ffe6d6",
+   "#f3bfae"
+  ],
+  "blush": [
+   "#ffc3b6",
+   "#f0a79b"
+  ],
+  "hair": [
+   "#70442f",
+   "#462a22",
+   "#a8775a"
+  ],
+  "white": [
+   "#ffffff",
+   "#dcd8ea"
+  ],
+  "iris": [
+   "#a0582e",
+   "#5a2a1b",
+   "#e59a52"
+  ],
+  "pupil": [
+   "#2c1410",
+   "#2c1410"
+  ],
+  "lash": [
+   "#3a2020",
+   "#3a2020"
+  ],
+  "mouth": [
+   "#a8424a",
+   "#8c3440"
+  ],
+  "tongue": [
+   "#f28a8f",
+   "#e0767f"
+  ],
+  "line": "#3a2327",
+  "line_skin": "#8a4a3f",
+  "line_hair": "#2e1a17"
+ },
+ "built_with": [
+  "sk:head-ball-brow-and-centre-lines",
+  "sk:head-three-quarter-far-side-compression",
+  "sk:head-profile-circle-muzzle-neck",
+  "sk:hair-hairline-parting-big-masses",
+  "sk:hair-volume-offset-above-skull",
+  "sk:colour-cel-shadow-one-tone",
+  "sk:anim-follow-through-drag-settle"
+ ],
+ "default_outfit": "winter_anime",
+ "outfits": [
+  "winter_anime"
+ ],
+ "rig": "anime25d"
+}

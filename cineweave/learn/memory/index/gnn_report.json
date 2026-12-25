@@ -1,17 +1,17 @@
 {
- "nodes": 1417,
- "edges": 4679,
- "val_edges": 467,
+ "nodes": 1708,
+ "edges": 5700,
+ "val_edges": 570,
  "text_only": {
-  "mrr": 0.229,
-  "hits@10": 0.36
+  "mrr": 0.232,
+  "hits@10": 0.375
  },
  "gnn": {
-  "mrr": 0.272,
-  "hits@10": 0.542
+  "mrr": 0.299,
+  "hits@10": 0.551
  },
  "gnn_query_view": {
-  "mrr": 0.217,
-  "hits@10": 0.469
+  "mrr": 0.247,
+  "hits@10": 0.496
  }
 }

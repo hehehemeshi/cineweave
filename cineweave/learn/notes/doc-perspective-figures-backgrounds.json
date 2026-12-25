@@ -1,0 +1,1136 @@
+{
+ "source": {
+  "id": "doc:perspective-figures-backgrounds",
+  "kind": "doc",
+  "title": "Perspective for animation layouts: eye level, figures in depth, vanishing points, lens feel, foreshortening and the anime layout sheet (written web sources)",
+  "channel": "James Gurney's Gurney Journey; Wikipedia (English and Japanese); Clip Studio tips and how-to pages; BYU-Idaho Art 110 pages; Proko lesson notes; artist tutorials (Creative Bloq, Dessindigo, Art in Context, ArtWod); a KDE/Krita forum thread; Sakuga Blog",
+  "url": "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-3.html",
+  "area": "scene",
+  "software_seen": "none required; Clip Studio Paint perspective rulers and Photoshop skew are mentioned on tutorial pages (read 2026-12-25)",
+  "pages": [
+   "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-1.html",
+   "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-2.html",
+   "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-3.html",
+   "https://gurneyjourney.blogspot.com/2015/03/eye-level-in-complex-street-scenes.html?m=0",
+   "https://www.creativebloq.com/how-to/draw-perspective",
+   "https://forum.kde.org/viewtopic.php%3Ff=276&t=111244.html",
+   "https://www.clipstudio.net/how-to-draw/archives/156960",
+   "https://tips.clip-studio.com/en-us/articles/1491",
+   "https://tips.clip-studio.com/en-us/articles/10013",
+   "https://tips.clip-studio.com/en-us/articles/7379",
+   "https://courses.byui.edu/art110_new/art110/week02/cone_of_vision.html",
+   "https://courses.byui.edu/art110_new/art110/week01/cylinder.html",
+   "https://en.wikipedia.org/wiki/Perspective_(graphical)",
+   "https://en.wikipedia.org/wiki/Vanishing_point",
+   "https://en.wikipedia.org/wiki/Perspective_distortion",
+   "https://en.wikipedia.org/wiki/Angle_of_view_(photography)",
+   "https://en.wikipedia.org/wiki/Aerial_perspective",
+   "https://en.wikipedia.org/wiki/Low-angle_shot",
+   "https://en.wikipedia.org/wiki/High-angle_shot",
+   "https://dessindigo.com/en/blog/drawing-tutorial/draw-low-angle-how-to",
+   "https://proko.com/course-lesson/structure-basics-making-things-look-3d/notes",
+   "https://artincontext.org/foreshortening/",
+   "https://creativebloq.com/how-to/foreshortening-in-art",
+   "https://artwod.com/blog/how-pro-artists-actually-learn-perspective-using-camera-lenses-in-your-art",
+   "https://studiochalkboard.evansville.edu/lp-grids.html",
+   "https://brianlemay.com/Pages/animationschool/layout/perspective/perspective02.html",
+   "https://ja.wikipedia.org/wiki/レイアウトシステム",
+   "https://blog.sakugabooru.com/2022/08/05/the-layout-crisis-the-collapse-of-animes-traditional-immersion-and-the-attemps-to-build-it-anew/"
+  ]
+ },
+ "summary": "Notes from written pages on perspective as a layout artist uses it. The core result is that the horizon is the camera height drawn as a line: every figure standing on the same ground is cut by it at the same real height, so one number (camera height as a fraction of body height) sizes and places every character at any depth, and steps or platforms only add a vertical offset. Vanishing points follow from the camera too: they sit on the horizon, belong far apart (usually off-frame), and a third one appears only when the camera tilts; forms outside a 60-degree cone of vision stretch and are normally drawn round anyway. 'Lens' in a drawing is really camera distance: close gives big near parts and a deep, small background, far gives flat figures and a crowded background. For figures, foreshortening is built from tapered cylinders, ellipses whose openness shows direction (the coil method), overlap, and a box with perspective-divided shelves for steep angles; a 45-degree high or low view moves ears, brows, nostrils and chin in known ways. The anime layout sheet fixes all of this per cut (frame, safe frame at 90 percent, scan frame at 110 percent, camera data, guide lines). The apply_to_code section turns it into a pinhole model with explicit formulas; anything derived there and not stated on a page is marked.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eye level (EL) is the height of the viewer's eyes above the ground, drawn as one horizontal line across the picture. Over an ocean or open plain it coincides with the visible horizon; in a forest, a room or a street the horizon is hidden, and the line goes where the horizon would be if nothing blocked the view. The author puts this line down first, before any figure, and labels it EL.",
+   "page": "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-1.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawing guide treats eye level as the camera-height line: setting it at a character's own eye height makes the camera look straight at that character, and raising or lowering it raises or lowers the horizon with it. When the camera looks straight ahead, eye level and horizon are the same line.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/156960"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In an upshot the EL sits near the bottom of the composition and everything drawn above it is something the viewer looks up at; in a downshot the EL sits high because nearly everything is below the viewer's gaze. To place it on a posed figure: block in head top and feet, sight a level line across, and mark where it crosses the body.",
+   "page": "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-1.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation-layout course states the same rule from the layout artist's side: the horizon line is the viewer's point of view. Looking down on the subject means a horizon high above the drawing; looking up means a horizon below it; steep angles may need a third vanishing point. The horizon is placed in relation to the character and to the character's attitude and the mood of the scene.",
+   "page": "https://brianlemay.com/Pages/animationschool/layout/perspective/perspective02.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On flat ground the EL usually crosses everything about 5 feet above the ground, the height from which an average standing adult (and most photographs) see the world; a lower EL suggests a seated viewer or a child. Because the EL cuts every standing figure at the same relative point, a whole crowd can be 'hung' on that line. In a throne-room example the EL was set at the top of the dais and crosses each standing figure just below the shoulder; set at ankle height it would cross every figure at the ankle.",
+   "page": "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From the discussion under the same series: the EL crosses every object at the height of the observer's eyes wherever the object stands. For a 5 ft 8 in observer on a flat pavement, people of similar height have their eyes on the line and buildings are cut a little under 6 feet up; crouching, the line passes through people at the pelvis and meets buildings at roughly 3 feet; from a 20th floor it crosses other buildings at their 20th floor. Rising straight up with a level gaze does not move the line in the frame; only tilting the gaze does.",
+   "page": "https://gurneyjourney.blogspot.com/2008/10/eye-level-part-2.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "If the viewer stands on the same surface as the figures, standing figures have their heads on the horizon whatever their distance, except notably tall or short characters. A horizon above the characters reads as a viewer looking down from higher up; a low horizon with figures rising well above it reads as a viewer lying down or on a lower platform. One example sets the horizon low, level with the figures, so that buildings dwarf them.",
+   "page": "https://www.creativebloq.com/how-to/draw-perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The EL is constant across the whole picture. In a crowded street layout the line crosses every human (and dinosaur) figure at about 5.5 feet. Any horizontal plane sits a fixed distance above or below the EL, so raising a floor by some amount shifts everything standing on it by that amount: one stair step is about 9 inches, four steps about 3 feet, so figures on a platform four steps up are placed as if 3 feet were added under them.",
+   "page": "https://gurneyjourney.blogspot.com/2015/03/eye-level-in-complex-street-scenes.html?m=0"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Height transfer between figures on one ground plane: draw figure A (ground point and head). Pick B's ground point. Draw a line from A's ground point through B's ground point to the horizon and mark where it hits; draw a second line from that mark back through A's head. Where the second line crosses the vertical through B's ground point is B's head, so B has A's real height. Repeat from B for a third figure; trees work the same way.",
+   "page": "https://forum.kde.org/viewtopic.php%3Ff=276&t=111244.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Scaling from the eye level alone: with the horizon set at 90 cm above the ground, the distance from any ground point up to the horizon is 90 cm at that depth. Divide it in three for 30 cm units; six units give a 180 cm man. Caveats: the scale only holds on that ground plane; anything staying below the horizon is shorter than 90 cm; a nearer figure is not automatically taller on the page (a near woman's head can sit below a farther man's); a figure can slide sideways or onto a hill at the same depth without rescaling, but not toward or away from the viewer; the marks are aids, and a hero may stand a little taller than his marker.",
+   "page": "https://forum.kde.org/viewtopic.php%3Ff=276&t=111244.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The vanishing point of a direction is where a sight line from the eye, parallel to that direction, pierces the picture plane; every line with that direction shares it. Lines parallel to the picture plane have no vanishing point. The horizon is the vanishing line of the ground plane: the vanishing points of all lines lying in (or parallel to) the ground fall on it. Lines below the horizon rise toward it and lines above slope down.",
+   "page": "https://en.wikipedia.org/wiki/Vanishing_point"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-point: the picture plane is parallel to two of the scene's three axes, so only lines along the third axis converge. Two-point: the picture plane cuts two axes. Three-point: it cuts all three. For three mutually perpendicular directions the three vanishing points form a triangle whose orthocentre is the principal point (where the optical axis meets the image). Pinhole formulas from the same article: a point (x, y, z) projects to x' = f*x/z, y' = f*y/z with f the focal length, and a ground line a*x + b*z = d vanishes at (-f*b/a, 0), a point on the horizon.",
+   "page": "https://en.wikipedia.org/wiki/Vanishing_point"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-point perspective (one vanishing point on the horizon) gives a calm, ordered mood and suits rooms, hallways and corridors or a single central focus. Two-point (both points on the horizon) suits angled views: building corners, wider rooms, outdoor scenes, and feels more dynamic. Three-point adds a point above or below the horizon for extreme angles (looking up a tower, bird's-eye) and conveys height, scale or danger. A curved fish-eye setup gives a wide, distorted look for fantasy or action.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10013"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The beginner guide gives the same uses (one point for rooms and corridors, two for building exteriors with all verticals kept perpendicular to the horizon, three for looking up or down) and two warnings: keep a reasonable distance between vanishing points because close ones distort the drawing, and in one- and two-point drawings do not push the eye level very high or low, since the missing vertical convergence then looks unnatural.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/156960"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A working comic artist usually avoids centring the single vanishing point because the result is symmetrical and static, though that stillness can be used for an eerie calm. In two-point she places one or both points outside the frame: with both inside, angles become dramatic and objects look stretched. Her calm example has both points off-frame and the horizon centred.",
+   "page": "https://www.creativebloq.com/how-to/draw-perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Vanishing points closer together make a scene dramatic or distorted; farther apart they look natural. Objects above the horizon show their undersides and objects below it show their tops.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10013"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An illustrator's note: two-point is the usual choice when the horizon is at eye level; three-point is for wider compositions, looking up or down and bird's-eye views and takes far longer to draw well (the author says about six times). Vanishing points that are too obvious make a drawing look like a beginner's, and not every structure in a real street shares the same vanishing points.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1491"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same note treats field of view as a design choice: it gives about 45 degrees for the human eye; a wide field (110 degrees in the example) fits more in and widens the drawing; a tight angle narrows it and emphasises one object; a full fish-eye covers 180 degrees.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1491"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cone of vision: people have roughly a 60-degree cone of undistorted vision, drawn in perspective setups as 30 degrees either side of the line of sight from the station point. Objects constructed outside the cone come out with distorted proportions. Putting both vanishing points on the drawing sheet limits how much of the picture is inside the cone.",
+   "page": "https://courses.byui.edu/art110_new/art110/week02/cone_of_vision.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An object N times farther away looks N times smaller. A perspective image is computed for one centre of projection; distortion grows toward the edges, where sight lines meet the picture plane obliquely, so a sphere away from the centre projects as an ellipse. Artists commonly correct this by drawing spheres as circles anyway or by keeping figures near the viewing direction. Lines running along the line of sight look shorter than lines across it (foreshortening).",
+   "page": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Perspective 'distortion' comes from camera distance, not from the lens: shots from the same spot have the same geometry at any focal length. Wide lenses are used close, so near things look abnormally large, far things small and distances stretched; long lenses are used from far away, so distant objects look similar in size and depth between them collapses. Filling the frame with a face from close up enlarges the nose; from far away it flattens the face.",
+   "page": "https://en.wikipedia.org/wiki/Perspective_distortion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On 35 mm format roughly 85 to 135 mm is considered good for portraits and 50 mm for people in landscape framing; much longer lenses flatten features too much. Keeping the subject the same size with a wider lens means moving closer, which makes the background look farther and the space bigger; a long lens makes buildings or cars behind the subject look crowded together. Extreme wide angles look grotesque and unsettling.",
+   "page": "https://en.wikipedia.org/wiki/Perspective_distortion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Angle of view = 2*arctan(d / 2f) for sensor dimension d and focal length f. For a 36 mm frame side: 14 mm gives 102.7 degrees, 20 mm 82.4, 24 mm 73.7, 35 mm 54.4, 50 mm 39.6, 85 mm 23.9, 105 mm 19.5, 200 mm 10.3. Classes: ultra-wide below 24 mm, wide 24 to 35, normal 36 to 60, medium telephoto 85 to 250.",
+   "page": "https://en.wikipedia.org/wiki/Angle_of_view_(photography)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An illustration blog maps lens thinking onto drawing systems: a wide-angle picture has large near objects, a background stretching far away and strong bending lines (it pairs this with five-point perspective) and suits scenes with a lot going on; a standard lens looks like normal sight (two- or three-point); a long lens flattens the picture, brings foreground and background together (it pairs this with one-point and compressed lines) and suits one person, an emotion or a detail.",
+   "page": "https://artwod.com/blog/how-pro-artists-actually-learn-perspective-using-camera-lenses-in-your-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A cylinder is drawn as two ellipses joined by sides that converge. The ellipse nearer eye level is the flatter one; the farther an ellipse is above or below eye level (or to the side of the line of sight for a lying cylinder) the rounder it gets. The commonest mistake is reversing the two.",
+   "page": "https://courses.byui.edu/art110_new/art110/week01/cylinder.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a foreshortened cylinder, taper the sides slightly toward the far end (pushed to the extreme it becomes a cone). The ellipse's axis must be perpendicular to the cylinder's sides, not forced vertical or horizontal. Cross-contour lines are drawn fully curved and wrap round the edge instead of meeting the outline in a corner. A box whose edges are all drawn parallel reads as impossible; if one face is a true rectangle you are facing it and should see no other face.",
+   "page": "https://proko.com/course-lesson/structure-basics-making-things-look-3d/notes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Foreshortening is the apparent compression of one form whose long axis points toward or away from the viewer; it differs from diminution (the whole object smaller with distance) and from convergence of parallel edges. Signs: the receding axis is shorter than its measured length, nearer parts overlap farther ones, cross-sections change shape (a circle becomes an ellipse), and near and far parts differ in size, most strongly from a close viewpoint. A figure lying with feet toward the viewer needs feet much larger than the head.",
+   "page": "https://artincontext.org/foreshortening/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A four-step figure method: (1) mark the apparent head-to-foot extent with one directional line; (2) add cross-axis lines for shoulders, rib cage, pelvis and knees, whose spacing compresses differently as the body turns into depth; (3) add a stick line per limb and a simple solid for the torso, hands and feet; (4) flesh out, clothing last. A geometry variant models limbs as tapering cylinders and the torso as box shapes.",
+   "page": "https://artincontext.org/foreshortening/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Coil (spiral) technique: build volume from repeated light curves that wrap the body. The coils look nearly flat on parts lying across the view and become near circles where a limb points toward or away from the viewer.",
+   "page": "https://artincontext.org/foreshortening/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a reclining figure seen feet-first, draw how the masses overlap in order: feet in front of calves, calves in front of thighs, thighs in front of the buttocks. The biggest stumbling block is drawing a part at its known length instead of the measured, compressed one; halfway and quarter marks on a plumb line often fall on unexpected body parts.",
+   "page": "https://creativebloq.com/how-to/foreshortening-in-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Low-angle figure method: enclose a simple mannequin in a box touching head and feet; split the box in two and each half in two again, giving four 'shelves' near landmarks such as shoulders, waist or hips and knees. Draw the box with a low horizon and three vanishing points, find each shelf in perspective by crossing diagonals, and give each body part the same share of its shelf as in the flat diagram. Hips and waist become ellipses; seen from below the torso hides part of the head. The same construction serves a high angle.",
+   "page": "https://dessindigo.com/en/blog/drawing-tutorial/draw-low-angle-how-to"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A low-angle shot puts the camera below the subject's eye line looking up, sometimes at foot level; the subject reads as larger, dominant, powerful or menacing.",
+   "page": "https://en.wikipedia.org/wiki/Low-angle_shot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A high-angle shot looks down on the subject, which appears smaller, lost, vulnerable or powerless. A camera held above head height at arm's length enlarges the face and foreshortens the body.",
+   "page": "https://en.wikipedia.org/wiki/High-angle_shot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Head at about 45 degrees from above: features follow the curve of a cylinder (a neutral mouth can read as a smile), the brow-to-eye gap shrinks, nostrils are not visible, the ears sit above eyebrow level and the forehead looks larger than the chin. From about 45 degrees below: the brow-to-eye gap grows, nostrils always show, the ears drop to about mouth level, the chin looks larger than the forehead, and in three-quarter view the nose can partly or wholly cover the far eye.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7379"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-point floor grid: mark equal steps along the base of the rear wall; draw lines from the vanishing point through each mark toward the front (they spread apart as they come forward); draw one horizontal for the first row of tiles; run a diagonal through the corners of that first square and draw a horizontal wherever the diagonal crosses a radiating line. The same grid can be carried onto walls and ceiling so anything can be placed by counting squares.",
+   "page": "https://studiochalkboard.evansville.edu/lp-grids.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Dividing a receding rectangle: its perspective centre is where the two diagonals cross; a vertical through that point halves it (in three-point, a line to the height vanishing point), and repeating gives quarters. The guide also notes colour depth cues: nearer objects can be drawn darker, distant ones blurrier, paler and less saturated, and warm colours appear to advance over cool ones.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/156960"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Aerial perspective: with distance an object's contrast against its background falls, its colours lose saturation, its hue shifts toward the background colour (usually bluish by day) and fine detail fades. Near sunrise or sunset the shift can be toward red or orange, and in fog distant things desaturate without a tint. It is not the same as blur: blur removes only fine-detail contrast, while haze lowers contrast at every scale.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the Japanese layout system each cut gets a layout: a drawing of the finished picture that fixes the background composition and where characters stand and move, and specifies the width of view, the perspective, the implied lens and the camera move by means of frames and scales. Guide lines mark character position so key animators and background painters can work apart yet match. The key animator of the cut usually draws it; the director and the animation director check and correct it, and a copy becomes the background painters' base drawing.",
+   "page": "https://ja.wikipedia.org/wiki/レイアウトシステム"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The recommended layout sheet is A4 landscape with a main frame of 10 x 5.625 inches (254 x 142.875 mm, 16:9), an optional safe frame at 90 percent of the main frame and an optional scan frame at 110 percent. 3D layouts (simple models shot with a virtual camera) give correct projection and consistent character size against the set; one 2023-24 TV series used them for about 200 of roughly 250 cuts per episode.",
+   "page": "https://ja.wikipedia.org/wiki/レイアウトシステム"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A production blog describes the layout as the drawing where a storyboard panel becomes the skeleton of the shot: it fixes the composition of the whole cut, carries notes for later departments and guides the painted background, and its soundness (framing, spatial coherence, non-character elements) is what makes a sequence feel like one continuous space. 3D layouts raise the floor for difficult interiors but can look clinical.",
+   "page": "https://blog.sakugabooru.com/2022/08/05/the-layout-crisis-the-collapse-of-animes-traditional-immersion-and-the-attemps-to-build-it-anew/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "scene-eye-level-hang-figures-ratio",
+   "title": "Hang every standing figure on the eye-level line at the same body fraction",
+   "vi": "Treo mọi nhân vật đứng lên đường tầm mắt ở cùng một tỉ lệ thân người",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Keep figures at different depths the right size and standing on one ground, using only the horizon line.",
+   "steps": [
+    "Draw the eye-level line first and decide how high the camera is above the ground.",
+    "Express that height as a fraction of a standing adult (eyes, shoulder, pelvis, ankle...).",
+    "Every standing figure of that height on the same ground is crossed by the line at that same body point, near or far.",
+    "To size a figure, choose where its feet touch the ground; the gap from feet up to the line is always the camera height, so the full figure is that gap divided by the fraction.",
+    "Shorter or taller characters are cut at the same real height, so the line lands higher on a child's body and lower on a giant's.",
+    "Check a second figure by transferring height through a point on the horizon (feet line out to the horizon, back through the head)."
+   ],
+   "why": "Sight lines at eye height are level, so the horizon marks the camera's own height on everything standing on the ground; the ratio of 'below the line' to 'whole figure' therefore cannot change with distance.",
+   "pitfalls": [
+    "Sizing far figures by feel so that the line cuts one at the chest and another at the knees: they stop sharing a ground.",
+    "Assuming a nearer figure must have a higher head: with a camera below head height it does, with a camera above head height it is lower.",
+    "Applying the rule to a figure on a step or slope without adding the height of the step."
+   ],
+   "tools": [
+    "horizon/eye-level guide line",
+    "one reference figure"
+   ],
+   "params": {
+    "standing_adult_camera": "eye level crosses figures at about 5 to 5.5 ft (roughly eye to shoulder height)",
+    "crouching_camera": "line through the pelvis, about 3 ft",
+    "example_ratio": "horizon at 90 cm: feet-to-horizon = 90 cm at any depth; 180 cm figure = twice that gap"
+   },
+   "requires": [
+    "scene-horizon-at-eye-level",
+    "scene-figure-scale-on-ground-plane"
+   ],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "crowd hung on the line; shoulder and ankle examples"
+    },
+    {
+     "obs": 5,
+     "what": "5 ft 8 observer, crouch, 20th floor"
+    },
+    {
+     "obs": 6,
+     "what": "heads on the horizon for a standing viewer"
+    },
+    {
+     "obs": 9,
+     "what": "90 cm horizon divided into 30 cm units"
+    },
+    {
+     "obs": 8,
+     "what": "height transfer through a horizon point"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-camera-height-by-intent",
+   "title": "Choose the camera height for what the shot should feel like",
+   "vi": "Chọn độ cao camera theo cảm giác cần có của cảnh",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Decide where the horizon goes in the frame, and where it cuts the character, before drawing a layout.",
+   "steps": [
+    "Neutral, with the character: camera at the character's own eye height, horizon through the eyes.",
+    "Seated viewer or child's view: lower the line to chest or pelvis height of standing adults.",
+    "Upshot: horizon near or below the bottom of the frame; everything above it is seen from underneath; the subject reads as bigger and more dominant.",
+    "Downshot: horizon near or above the top of the frame; tops of things show; the subject reads as smaller or vulnerable.",
+    "If the tilt is strong enough that verticals should converge, switch to a three-point setup instead of pushing the horizon far out in two-point."
+   ],
+   "why": "The horizon is the camera height made visible, and viewers read looking up as power and looking down as weakness.",
+   "pitfalls": [
+    "A very high or very low horizon in a one- or two-point drawing with dead-parallel verticals looks wrong.",
+    "Changing camera height between two shots of the same conversation without a reason."
+   ],
+   "tools": [
+    "layout thumbnail"
+   ],
+   "params": {
+    "neutral": "horizon at the character's eye height",
+    "average_standing_view": "about 5 ft above the ground",
+    "low_view": "pelvis (about 3 ft) or ankle height"
+   },
+   "requires": [
+    "scene-horizon-at-eye-level",
+    "scene-shot-size-by-purpose"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "eye level as the camera-height line"
+    },
+    {
+     "obs": 2,
+     "what": "upshot and downshot placement"
+    },
+    {
+     "obs": 3,
+     "what": "layout rule: horizon high to look down, low to look up"
+    },
+    {
+     "obs": 4,
+     "what": "5 ft default; lower for seated or child"
+    },
+    {
+     "obs": 31,
+     "what": "low angle reads as powerful"
+    },
+    {
+     "obs": 32,
+     "what": "high angle reads as vulnerable"
+    },
+    {
+     "obs": 13,
+     "what": "limit of high or low eye level in two-point"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-raised-ground-offset-figures",
+   "title": "Offset figures on steps and platforms by the height of the step",
+   "vi": "Dịch nhân vật đứng trên bậc, bục lên đúng bằng độ cao của bậc",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Place characters on stairs, a stage or a kerb without breaking the shared eye level.",
+   "steps": [
+    "Keep one eye-level line for the whole picture.",
+    "Find the size the figure would have standing on the main ground at that depth.",
+    "Lift the figure by the real height of the platform, scaled at that depth (count stair steps to estimate it).",
+    "Draw the platform edge so its top also obeys the same horizon."
+   ],
+   "why": "Every horizontal plane lies a fixed real distance above or below the eye level; changing the floor only shifts things vertically by that distance.",
+   "pitfalls": [
+    "Rescaling a figure because it stands higher; only its vertical position changes."
+   ],
+   "tools": [
+    "eye-level line"
+   ],
+   "params": {
+    "stair_step": "about 9 in each; four steps about 3 ft"
+   },
+   "requires": [
+    "scene-eye-level-hang-figures-ratio"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "planes at fixed distance from eye level; four steps = 3 ft"
+    },
+    {
+     "obs": 9,
+     "what": "slide sideways or onto a hill without rescaling"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-vanishing-points-wide-apart",
+   "title": "Keep vanishing points far apart, with at least one outside the frame",
+   "vi": "Đặt các điểm tụ xa nhau, ít nhất một điểm nằm ngoài khung hình",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Avoid the stretched, fish-eye look of a box drawn with both vanishing points inside the picture.",
+   "steps": [
+    "Put both two-point vanishing points on the horizon.",
+    "Place one or both outside the frame; move them farther apart for a calmer, more natural view.",
+    "Bring them closer only when a dramatic or distorted look is wanted.",
+    "Do not centre a single vanishing point unless symmetry and stillness are the aim.",
+    "Let individual buildings or props have their own vanishing points on the same horizon when they are rotated differently."
+   ],
+   "why": "The spacing of the vanishing points encodes the field of view; a short spacing means a very wide lens close to the subject.",
+   "pitfalls": [
+    "Both points inside the frame for an ordinary shot.",
+    "Vanishing points so obvious that every object lines up on the same two."
+   ],
+   "tools": [
+    "perspective ruler or computed guide lines"
+   ],
+   "params": {
+    "default": "one or both points off-frame",
+    "close_points": "dramatic, stretched"
+   },
+   "requires": [
+    "scene-perspective-one-or-two-point"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "off-frame points; centred point is static"
+    },
+    {
+     "obs": 15,
+     "what": "close = dramatic, far = natural"
+    },
+    {
+     "obs": 13,
+     "what": "close points distort"
+    },
+    {
+     "obs": 16,
+     "what": "obvious points look amateur; not all structures share them"
+    },
+    {
+     "obs": 18,
+     "what": "both points on the sheet limit the cone"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-cone-of-vision-60-check",
+   "title": "Keep important forms inside a 60-degree cone of vision",
+   "vi": "Giữ các hình quan trọng trong hình nón nhìn 60 độ",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Stop faces, heads and round props from stretching near the edges of a wide view.",
+   "steps": [
+    "Mark the centre of vision on the horizon.",
+    "The undistorted zone is a circle around it whose radius is the viewing distance times tan 30 degrees.",
+    "Keep heads, wheels and other recognisable forms inside it, or narrow the field of view until the frame fits.",
+    "For anything round outside the circle, draw it as a plain circle or sphere instead of the stretched projection."
+   ],
+   "why": "Strict projection is only correct from one viewpoint; toward the edges sight lines hit the picture plane obliquely and forms stretch.",
+   "pitfalls": [
+    "Projecting a head near the frame edge of a wide shot literally."
+   ],
+   "tools": [
+    "field-of-view value"
+   ],
+   "params": {
+    "cone": "60 degrees total, 30 each side of the line of sight",
+    "human_eye_fov_quoted": "about 45 degrees (one illustrator's figure)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "60-degree cone"
+    },
+    {
+     "obs": 19,
+     "what": "spheres become ellipses off-centre; artists draw circles"
+    },
+    {
+     "obs": 17,
+     "what": "field of view as a choice"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-lens-feel-wide-or-long",
+   "title": "Pick a wide or a long lens feel by choosing camera distance",
+   "vi": "Chọn cảm giác ống kính góc rộng hay tele bằng khoảng cách camera",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Decide how much near things swell and how deep the space feels before building a shot.",
+   "steps": [
+    "Decide the framing (how big the character is in frame) first.",
+    "Wide feel: camera close. Near parts are much bigger than far parts, the background shrinks and recedes, the space feels large; use for action, scale, unease.",
+    "Normal feel: middle distance; natural proportions; use for most acting shots.",
+    "Long feel: camera far. Near and far parts are almost the same size, background objects stay large and crowd behind the subject, faces look flatter; use for portraits, emotion, isolating one person.",
+    "Keep one lens feel for the character and the background of the same shot."
+   ],
+   "why": "Relative size depends only on the ratio of distances from the camera; the lens merely crops.",
+   "pitfalls": [
+    "Mixing a close-camera character (big near hand) with a far-camera background (flat, compressed).",
+    "A wide close view for a quiet face: the nose and near features swell."
+   ],
+   "tools": [
+    "camera distance",
+    "focal length"
+   ],
+   "params": {
+    "portrait": "85 to 135 mm equivalent",
+    "normal": "36 to 60 mm",
+    "wide": "24 to 35 mm",
+    "ultra_wide": "below 24 mm",
+    "angles_on_36mm_side": "24 mm 73.7, 35 mm 54.4, 50 mm 39.6, 85 mm 23.9, 200 mm 10.3 degrees"
+   },
+   "requires": [
+    "scene-shot-size-by-purpose"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "distance, not lens, sets perspective"
+    },
+    {
+     "obs": 21,
+     "what": "portrait focal lengths; background size"
+    },
+    {
+     "obs": 22,
+     "what": "angle-of-view table"
+    },
+    {
+     "obs": 23,
+     "what": "wide, standard, long in drawing"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-three-point-for-tilted-camera",
+   "title": "Add a third vanishing point when the camera tilts up or down",
+   "vi": "Thêm điểm tụ thứ ba khi camera ngước lên hoặc chúc xuống",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Draw convincing upshots and downshots of figures and buildings.",
+   "steps": [
+    "Keep the two horizon vanishing points.",
+    "Looking up: the horizon drops low or out of frame and verticals converge to a point far above.",
+    "Looking down: the horizon rises and verticals converge to a point far below.",
+    "The steeper the tilt, the nearer the third point comes to the frame.",
+    "Use it for extreme angles only; a level camera keeps verticals parallel."
+   ],
+   "why": "Tilting the camera makes the picture plane cut the vertical axis too, so vertical edges gain a vanishing point.",
+   "pitfalls": [
+    "Parallel verticals with a very low or high horizon.",
+    "A third point too close to the frame, which reads as a fish-eye."
+   ],
+   "tools": [
+    "three guide points"
+   ],
+   "params": {
+    "cost": "one illustrator estimates about six times the drawing time of two-point"
+   },
+   "requires": [
+    "scene-perspective-one-or-two-point"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "picture plane cuts all three axes"
+    },
+    {
+     "obs": 12,
+     "what": "three-point for extreme angles"
+    },
+    {
+     "obs": 13,
+     "what": "third point above or below"
+    },
+    {
+     "obs": 16,
+     "what": "when and how costly"
+    },
+    {
+     "obs": 3,
+     "what": "steep angles may need a third point"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-limb-foreshorten-tapered-cylinder",
+   "title": "Foreshorten a limb as a tapered cylinder with overlapping ends",
+   "vi": "Vẽ tay chân hướng về camera bằng trụ thuôn và các phần đè lên nhau",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Draw an arm or leg that points toward or away from the camera so it reads as depth, not as a short limb.",
+   "steps": [
+    "Decide the limb's axis in space and which end is nearer.",
+    "Draw the visible (compressed) length, not the known length.",
+    "Give each joint an ellipse: nearly a circle when the limb points at the viewer, nearly a line when it lies across the view; its short axis lies along the limb.",
+    "Make the near end larger and taper the sides toward the far end.",
+    "Let the nearer segment overlap the farther one (hand over forearm over upper arm; feet over calves over thighs) and keep the centre line continuous through the overlaps.",
+    "Exaggerate or understate the size difference consistently across the whole figure."
+   ],
+   "why": "Compression along the depth axis, overlap, changing cross-sections and near/far size difference are the four cues that say 'this points at you'.",
+   "pitfalls": [
+    "Stretching the limb back to its remembered length.",
+    "Ellipses whose axes are forced vertical or horizontal.",
+    "Flat, straight cross-contours that meet the outline in corners.",
+    "Overlapping shapes that no longer line up as one limb."
+   ],
+   "tools": [
+    "cylinder and ellipse construction"
+   ],
+   "params": {
+    "near_far_rule": "N times farther looks N times smaller"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "four cues of foreshortening"
+    },
+    {
+     "obs": 25,
+     "what": "taper, ellipse axis, cross-contours"
+    },
+    {
+     "obs": 24,
+     "what": "ellipse roundness by position"
+    },
+    {
+     "obs": 29,
+     "what": "overlap order feet to thighs"
+    },
+    {
+     "obs": 27,
+     "what": "tapering cylinders for limbs"
+    },
+    {
+     "obs": 19,
+     "what": "N times farther, N times smaller"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-coil-rings-show-direction",
+   "title": "Wrap coil rings round a form to show which way it points",
+   "vi": "Quấn các vòng xoắn quanh khối để chỉ hướng của khối trong không gian",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Sketch-stage check that every body part has a clear direction in depth.",
+   "steps": [
+    "After the stick figure, wrap light repeated curves round each limb and the torso.",
+    "Rings nearly straight: the part lies across the view.",
+    "Rings opening toward circles: the part points toward or away from the viewer.",
+    "The side on which the rings bulge shows which end is nearer.",
+    "Draw each ring as a full, round curve that wraps past the outline."
+   ],
+   "why": "A circular section seen at an angle becomes an ellipse whose openness tracks how far the form is turned into depth.",
+   "pitfalls": [
+    "Rings of the same openness on every limb whatever its direction.",
+    "Keeping the coil lines in the clean drawing; they belong to the sketch pass."
+   ],
+   "tools": [
+    "rough pencil pass"
+   ],
+   "params": {},
+   "requires": [
+    "char-construct-from-volumes",
+    "char-limb-foreshorten-tapered-cylinder"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "coils flat across the view, near circles toward the viewer"
+    },
+    {
+     "obs": 25,
+     "what": "curved wrapping cross-contours"
+    },
+    {
+     "obs": 24,
+     "what": "ellipse pitch"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "char-figure-in-perspective-box-shelves",
+   "title": "Build a low- or high-angle figure inside a box with four shelves",
+   "vi": "Dựng nhân vật góc thấp hoặc góc cao trong một hộp chia bốn tầng",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Keep body proportions right when the whole figure is seen from well below or above.",
+   "steps": [
+    "On a flat front view, box the mannequin from head top to soles and split it into four equal shelves; note which landmarks sit on each line (about shoulders, hips or waist, knees).",
+    "Draw the same box in the scene with the chosen horizon and three vanishing points.",
+    "Find the middle shelf where the box face's diagonals cross, then halve each half the same way.",
+    "Put each landmark on its shelf line; give each body part the same share of its shelf as in the flat view.",
+    "Draw shoulders, waist and hips as ellipses round the body.",
+    "Decide what hides what: from below the chest and chin cover part of the head, from above the head and shoulders cover the torso."
+   ],
+   "why": "Equal heights in space become unequal on the page; diagonals find true midpoints in perspective, so the shelves carry the proportions for you.",
+   "pitfalls": [
+    "Dividing the box by measuring equal steps on the page.",
+    "Detailing the mannequin before it sits correctly."
+   ],
+   "tools": [
+    "three-point guide",
+    "diagonal midpoint construction"
+   ],
+   "params": {
+    "shelves": "4 (halve, then halve again)",
+    "low_angle": "low horizon, 3 vanishing points"
+   },
+   "requires": [
+    "char-head-height-proportions",
+    "scene-three-point-for-tilted-camera"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "box, shelves, diagonals, landmarks"
+    },
+    {
+     "obs": 35,
+     "what": "diagonal crossing is the perspective centre"
+    },
+    {
+     "obs": 27,
+     "what": "cross-axis lines compress in depth"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "head-steep-angle-feature-checklist",
+   "title": "Check the face against the 45-degree high and low angle changes",
+   "vi": "Soát khuôn mặt theo các thay đổi khi nhìn từ trên xuống và từ dưới lên 45 độ",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Draw a head seen from clearly above or below without the features sliding.",
+   "steps": [
+    "Treat the face as wrapped on a cylinder so brow, eye and mouth lines curve with the tilt.",
+    "From above: curves sag downward at the middle; brow-to-eye gap closes; no nostrils; ears above the brow line; big forehead and crown, small chin.",
+    "From below: curves arch upward; brow-to-eye gap opens; nostrils and the underside of jaw and nose show; ears near mouth level; big chin and jaw, small forehead.",
+    "In three-quarter view from below let the nose overlap the far eye as the angle steepens.",
+    "Re-check the expression: the curvature alone can make a neutral face look pleased or sad."
+   ],
+   "why": "Tilting the head tilts every horizontal ring of the face, so feature lines become arcs and the vertical spacing between landmarks compresses unevenly.",
+   "pitfalls": [
+    "Moving only the features up or down on an unchanged front-view head.",
+    "Leaving the ears at eye level."
+   ],
+   "tools": [
+    "head construction guides"
+   ],
+   "params": {
+    "angle": "about 45 degrees above or below"
+   },
+   "requires": [
+    "head-pitch-up-down-curved-guides"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "feature changes at 45 degrees above and below"
+    },
+    {
+     "obs": 32,
+     "what": "above-head camera enlarges the face, foreshortens the body"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-floor-grid-by-diagonal",
+   "title": "Lay a one-point floor grid with the diagonal method",
+   "vi": "Dựng lưới sàn một điểm tụ bằng đường chéo",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Get evenly receding floor tiles, planks or paving for an interior or street, and a ruler for placing objects in depth.",
+   "steps": [
+    "Set horizon and vanishing point.",
+    "Mark equal steps along one horizontal edge of the floor.",
+    "Draw lines from the vanishing point through every mark.",
+    "Draw one horizontal to close the first row of squares.",
+    "Draw a diagonal through that row's corner squares and extend it across the fan of lines.",
+    "Draw a horizontal wherever the diagonal crosses a line: these are the receding rows.",
+    "Repeat the grid on walls and ceiling if objects must be placed there; count squares to place and size things."
+   ],
+   "why": "A diagonal of a square tile crosses every row of tiles at a corner, so it transfers equal widths into equal depths.",
+   "pitfalls": [
+    "Spacing the receding rows evenly on the page.",
+    "Rows that do not get closer together toward the horizon."
+   ],
+   "tools": [
+    "perspective guide"
+   ],
+   "params": {},
+   "requires": [
+    "scene-perspective-one-or-two-point"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "construction steps; grid on walls and ceiling for placing objects"
+    },
+    {
+     "obs": 35,
+     "what": "diagonals find the perspective middle"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-aerial-shift-toward-sky-colour",
+   "title": "Shift far layers toward the colour of the air, not just toward blue",
+   "vi": "Đẩy các lớp xa về phía màu của không khí chứ không chỉ về xanh lam",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Pick the haze colour for distant layers from the time of day and weather.",
+   "steps": [
+    "Lower the contrast of a distant layer against the sky or background behind it.",
+    "Lower its saturation and remove fine detail.",
+    "Shift its hue toward the background colour: bluish in daylight, red or orange near sunrise and sunset, no tint (only greying) in fog.",
+    "Keep near objects darker and warmer; cool, pale colours sit back.",
+    "Do not replace this with blur: haze lowers large-scale contrast as well as fine detail."
+   ],
+   "why": "Light scattered by the air between viewer and object is added to everything seen through it, veiling the object with the sky's colour.",
+   "pitfalls": [
+    "Blue haze in a sunset scene.",
+    "Blurring far layers while leaving their contrast at full strength."
+   ],
+   "tools": [
+    "per-layer tint and contrast"
+   ],
+   "params": {
+    "day": "toward blue",
+    "sunrise_sunset": "toward red or orange",
+    "fog": "desaturate, no tint"
+   },
+   "requires": [
+    "scene-atmospheric-perspective-per-plane"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "contrast, saturation, hue, detail; sunset and fog cases"
+    },
+    {
+     "obs": 35,
+     "what": "near darker, far paler; warm advances"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-layout-sheet-frame-safe-scan",
+   "title": "Draw a layout with main, safe and scan frames and written camera data",
+   "vi": "Vẽ layout có khung chính, khung an toàn, khung quét và ghi thông số camera",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Fix the camera, the space and the character positions of a cut before any animation drawing.",
+   "steps": [
+    "Draw the main frame at the delivery aspect.",
+    "Add a safe frame at 90 percent for acting and faces and a scan frame at 110 percent that all artwork must fill.",
+    "Draw the horizon, the rough background and the characters at their real size and position in that space, with guide lines where feet touch the ground.",
+    "Write the camera data on the sheet: height, implied lens (wide, normal, long), and any move with start and end frames.",
+    "Have it checked for composition and for drawing before key animation starts; send a copy to the background artist.",
+    "For a hard interior or a moving camera, build a simple 3D set, shoot it with a virtual camera and draw over it."
+   ],
+   "why": "One checked drawing per cut lets background and character work proceed separately and still fit, and catches spatial errors before they are multiplied by every frame.",
+   "pitfalls": [
+    "Character and background drawn with different horizons.",
+    "Art that stops exactly at the frame edge, leaving gaps when the camera moves or shakes."
+   ],
+   "tools": [
+    "layout paper or a layout layer",
+    "3D blocking"
+   ],
+   "params": {
+    "main_frame": "10 x 5.625 in (254 x 142.875 mm) for 16:9 on A4",
+    "safe_frame": "90 percent",
+    "scan_frame": "110 percent"
+   },
+   "requires": [
+    "scene-thumbnail-board-animatic",
+    "scene-camera-height-by-intent"
+   ],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "what the layout specifies and who checks it"
+    },
+    {
+     "obs": 38,
+     "what": "frame sizes; 3D layouts"
+    },
+    {
+     "obs": 39,
+     "what": "layout as the skeleton of the shot"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-perspective-fault-checklist",
+   "title": "Check a layout for the standard perspective faults",
+   "vi": "Soát layout theo các lỗi phối cảnh thường gặp",
+   "area": "scene",
+   "kind": "pitfall",
+   "goal": "A last pass over a layout or a finished frame.",
+   "steps": [
+    "One horizon for everything standing on the ground, characters included.",
+    "Every standing figure cut by the horizon at the same real height; nobody floating or sunk.",
+    "Vanishing points far apart; at most one inside the frame in an ordinary shot.",
+    "Verticals parallel when the camera is level, converging when it tilts.",
+    "Receding intervals (tiles, windows, posts, fence) get shorter toward the horizon.",
+    "Tops visible below the horizon, undersides above it.",
+    "Cylinders: the ellipse nearer eye level is flatter.",
+    "Foreshortened limbs: near end bigger, overlaps present, not stretched to full length.",
+    "Round forms near the frame edge drawn round.",
+    "Far layers lower in contrast and shifted toward the air colour."
+   ],
+   "why": "Each item is a place where remembered shape overrides seen shape.",
+   "pitfalls": [
+    "Fixing one figure's size by eye instead of from the horizon."
+   ],
+   "tools": [
+    "checklist"
+   ],
+   "params": {},
+   "requires": [
+    "scene-eye-level-hang-figures-ratio",
+    "scene-vanishing-points-wide-apart"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "close points and extreme eye level"
+    },
+    {
+     "obs": 24,
+     "what": "reversed ellipse pitch"
+    },
+    {
+     "obs": 25,
+     "what": "impossible parallel box"
+    },
+    {
+     "obs": 16,
+     "what": "obvious vanishing points"
+    },
+    {
+     "obs": 29,
+     "what": "known length instead of seen length"
+    },
+    {
+     "obs": 15,
+     "what": "tops below, undersides above the horizon"
+    },
+    {
+     "obs": 34,
+     "what": "rows close up with depth"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "eye-level-line",
+   "def": "The horizontal line at the height of the camera or viewer's eyes; it coincides with the horizon when the view is level and carries the vanishing points of all ground-parallel lines."
+  },
+  {
+   "name": "horizon-ratio",
+   "def": "The fraction of a standing figure that lies below the horizon; it equals camera height divided by figure height and is the same at every distance on one ground plane."
+  },
+  {
+   "name": "vanishing-point",
+   "def": "The picture-plane point where a sight line parallel to a given direction lands; all lines of that direction appear to converge on it."
+  },
+  {
+   "name": "station-point",
+   "def": "The single eye or camera position from which a perspective construction is correct."
+  },
+  {
+   "name": "cone-of-vision",
+   "def": "The roughly 60-degree cone around the line of sight inside which a perspective drawing looks undistorted."
+  },
+  {
+   "name": "three-point-perspective",
+   "def": "A setup in which verticals also converge, used when the camera is tilted up or down."
+  },
+  {
+   "name": "foreshortening",
+   "def": "The apparent shortening of a form whose long axis points toward or away from the viewer, shown by compression, overlap, changed cross-sections and near/far size difference."
+  },
+  {
+   "name": "diminution",
+   "def": "The shrinking of a whole object in proportion to its distance: N times farther, N times smaller."
+  },
+  {
+   "name": "perspective-compression",
+   "def": "The flat, crowded look of a distant viewpoint (long lens), where near and far objects are almost the same size; its opposite is wide-angle extension."
+  },
+  {
+   "name": "coil-method",
+   "def": "Wrapping repeated rings round a body part in the sketch so their openness shows how far the part turns into depth."
+  },
+  {
+   "name": "aerial-perspective",
+   "def": "Loss of contrast, saturation and detail with distance, with hue drifting toward the colour of the air or sky."
+  },
+  {
+   "name": "layout-safe-and-scan-frame",
+   "def": "On an anime layout sheet, the 90 percent frame that must contain the acting and the 110 percent frame that artwork must fill beyond the camera frame."
+  }
+ ],
+ "apply_to_code": [
+  "Derivation from the pinhole formulas in the sources (not stated in this form on any page): give every shot a perspective record {f, y_h, h_cam}: focal length f in units of the frame's long side, horizon height y_h in frame coordinates, camera height h_cam in world units, camera level. A world point (X, Y up, Z depth) lands at x = f*X/Z, y = y_h + f*(Y - h_cam)/Z, and the local scale is s = f/Z. A character of height Hc with feet on the ground at depth Z has feet at y_h - f*h_cam/Z and head at y_h + f*(Hc - h_cam)/Z, so the part below the horizon is always h_cam/Hc of the figure. In code, place a character by the screen y of its feet and compute scale = (y_h - y_feet)/h_cam; never set a size by hand.",
+  "Camera-height presets as h_cam/Hc for a standing adult: about 0.90 to 0.93 puts the horizon through the eyes of a 6-head figure (neutral, 'with' the character); 0.5 is a crouching or seated camera with the horizon through the pelvis; 0.05 is ankle height for a strong upshot; above 1.0 every head is below the horizon. The pages give 5 to 5.5 ft, pelvis and ankle examples; the fractions are my conversion (heuristic, not from source). A character on a step of height k is drawn at the scale of its depth and shifted up by s*k.",
+  "Lens table, derived from angle = 2*arctan(d/2f): with the frame's long side standing in for the 36 mm film side, f/long_side = focal_mm/36, so 24 mm = 0.67, 35 mm = 0.97, 50 mm = 1.39, 85 mm = 2.36, 200 mm = 5.56 (angles along the long side 73.7, 54.4, 39.6, 23.9, 10.3 degrees). Derived check for a 9:16 frame: the whole frame fits inside the 60-degree cone only when f >= 0.99 long sides (about 36 mm or longer); for any wider lens, draw heads and other round forms that fall outside the circle of radius 0.577*f around the centre of vision as true circles instead of projecting them.",
+  "Vanishing points, derived from the article's formula: a horizontal direction turned by angle a from the view axis vanishes at x = f*tan(a) from the centre of vision; the perpendicular direction vanishes at -f/tan(a). Their separation is at least 2f (at 45 degrees). In a 9:16 frame of width 0.5625 that means both points can only be inside the frame for f < 0.28 (a field of view over about 120 degrees), so for normal shots generate guide lines to off-frame points and treat 'both points visible' as a deliberate fish-eye effect. For a camera pitched by angle p, the horizon moves f*tan(p) from the frame centre and verticals converge to a point f/tan(p) on the other side: 10 degrees gives 5.7f, 20 degrees 2.7f, 30 degrees 1.7f, 45 degrees 1.0f.",
+  "Lens feel for characters built from 3D solids: project every joint with the same pinhole instead of the orthographic camera, and choose the camera distance D to the torso in body heights: about 1 for a wide, dramatic look; 2.5 to 3 for normal acting; 6 or more for a long-lens look that is nearly orthographic (the current flat look is the limit D = infinity). These three bands are my choice (heuristic, not from source). A part reaching d toward the camera is enlarged by D/(D - d): for a hand 0.6 m forward that is 2.0 at D = 1.2 m, 1.43 at 2 m, 1.18 at 4 m and 1.08 at 8 m. Use the same D for the background layers of that shot: layer scale = f/Z_layer.",
+  "Foreshortened limb as a truncated cone between joints A and B: project both centres, set screen radius = f*r/Z at each end, and draw each end as an ellipse whose long axis is perpendicular to the projected limb axis and whose short/long ratio is |cos(angle between limb axis and the line of sight)|: 1 (a circle) when the limb points at the camera, 0 (a line) when it lies across the view. This ratio is the geometry behind the coil rule and is my formula (heuristic, not from source). Outline = the two tangents joining the ellipses; fill and draw the farther segment first so the nearer one overlaps it; in the sketch pass add 3 to 5 intermediate rings per segment in a light stroke and drop them in the clean pass.",
+  "Steep-angle head from solids: pitch the head ball by the camera angle and let the brow, eye and mouth guide rings be circles on the ball, so they project as arcs automatically. Then apply the 45-degree checklist as assertions: from above the ear top is above the brow line, the nostril shapes are hidden and the forehead area is larger than the chin area; from below the ear sits near the mouth line, the nostrils and the under-jaw plane are drawn, and the far eye may be occluded by the nose in three-quarter view.",
+  "Backgrounds stay flat layers, but their contents obey the shot record: floor lines for a one-point interior are x = f*X/Z fans to the centre of vision plus horizontals at y = y_h - f*h_cam/Z for Z in equal world steps (rows crowd toward the horizon; never space them evenly on screen); box-like props get edges aimed at the computed vanishing points; each layer at depth Z gets scale f/Z and an aerial mix toward the shot's air colour (blue by day, orange at sunset, grey in fog) with contrast and saturation reduced, for example 15, 35 and 60 percent for near-mid, mid and far layers (heuristic, not from source). Render with a 110 percent overscan of the frame and keep faces and hands inside the 90 percent safe frame."
+ ],
+ "open_questions": [
+  "No page read gives numeric rules for how anime layout artists choose camera height or lens per shot type; the Japanese layout-system article says a layout specifies view width, perspective and implied lens but not typical values. A studio drawing handbook that covers this surfaced only as a search-result snippet and was not read.",
+  "Sources say only qualitatively that vanishing points should be far apart; the 2f minimum separation and the 36 mm cone check in apply_to_code are derivations, not quoted rules.",
+  "The Tuts+ article on the coil technique and the Drawabox lesson on vanishing-point spacing returned HTTP 403 and were not read; the coil rule here rests on one page (Art in Context) plus the ellipse rules from two others.",
+  "No source gives a figure for how much manga and anime artists exaggerate foreshortening beyond true projection ('manga perspective'); how far to overshoot the D/(D - d) factor is open.",
+  "Nothing read covers lens choice for a vertical 9:16 frame, or how the 90 percent safe frame should combine with platform interface safe zones.",
+  "Feet and shoulders at high and low angles: the box-and-shelves method places them, but no page read lists specific shape changes for feet and shoulders the way the head page does for facial features."
+ ]
+}

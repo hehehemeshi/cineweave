@@ -1,0 +1,1132 @@
+{
+ "source": {
+  "id": "doc:anime-production-sketch-to-colour",
+  "kind": "doc",
+  "title": "How TV anime is drawn step by step: storyboard, layout, rough and clean keys, in-betweens, timesheet, finishing and photography (written web sources)",
+  "channel": "Wikipedia (Japanese and English); Washi's Blog; Kanzenshuu production guide; Sakuga Blog; Full Frontal; Krita manual; Clip Studio tips; Animation Obsessive; CGTrader tutorial; Slynyrd Pixelblog; course pages (WKU, Brian Lemay); MyAnimeList, ABEMA Times and other overviews",
+  "url": "https://ja.wikipedia.org/wiki/原画_(アニメ制作)",
+  "area": "pipeline",
+  "software_seen": "RETAS (as described on the pages), Krita Japanese animation template, Clip Studio Paint animation tools, Blender compositor nodes in one tutorial (read 2026-12-25)",
+  "pages": [
+   "https://somon.neocities.org/anime_guide/general_process",
+   "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/",
+   "https://kanzenshuu.com/animation-production/process",
+   "https://ja.wikipedia.org/wiki/レイアウトシステム",
+   "https://ja.wikipedia.org/wiki/原画_(アニメ制作)",
+   "https://ja.wikipedia.org/wiki/動画_(アニメーション)",
+   "https://ja.wikipedia.org/wiki/リミテッド・アニメーション",
+   "https://ja.wikipedia.org/wiki/色彩設計",
+   "https://docs.krita.org/en/user_manual/japanese_animation_template.html",
+   "https://tips.clip-studio.com/en-us/articles/3832",
+   "https://tips.clip-studio.com/en-us/articles/957",
+   "https://tips.clip-studio.com/en-us/articles/2669",
+   "https://tips.clip-studio.com/en-us/articles/1371",
+   "https://en.wikipedia.org/wiki/Traditional_animation",
+   "https://en.wikipedia.org/wiki/Inbetweening",
+   "https://en.wikipedia.org/wiki/Limited_animation",
+   "https://en.wikipedia.org/wiki/Exposure_sheet",
+   "https://en.wikipedia.org/wiki/Anime",
+   "https://blog.sakugabooru.com/glossary/",
+   "https://blog.sakugabooru.com/2019/08/31/the-fragmentation-of-anime-production-too-many-cooks-spoil-the-broth/",
+   "https://fullfrontal.moe/?p=1301",
+   "https://animationobsessive.substack.com/p/dangerous-light",
+   "https://cgtrader.com/tutorials/6301-for-anime-common-compositing",
+   "https://slynyrd.com/blog/2021/7/16/pixelblog-33-wind-effects",
+   "https://people.wku.edu/joon.sung/edu/anim/3d/theory/fundamentals.html",
+   "https://myanimelist.net/featured/2202",
+   "https://brianlemay.com/Pages/animationschool/animation/lipsyncbook/timingcharts.html",
+   "https://www.diy.org/challenges/animate-a-head-turn---part-2"
+  ]
+ },
+ "summary": "Notes from written pages on how a TV anime cut goes from sketch to finished colour. The order is storyboard (with a duration per cut), layout (the finished picture as a drawing, with frame and camera data), rough keys plus timesheet (first key: timing is fixed here), clean keys (second key: on model, corrections applied, line unified), in-betweens (douga: the clean, uniform, closed lines the audience sees), finishing (flat fills from a colour model, with shadow and highlight shapes bounded by blue and red lines that never print) and photography (levels stacked by the timesheet, camera move, gradients, glow, filters, grain). The timesheet is the backbone: one row per frame at 24 a second, one column per lettered cel level, so body, mouth, eyes and hair can each hold or move at their own rate; Japanese TV work defaults to threes, and an episode averages only about 3,000 to 5,000 drawings over some 300 cuts because most levels are held. Limited animation is treated as deliberate style: held poses, lip flaps, blinks, loops and slides, with full animation kept for key action. For the look, the most transferable findings are the coloured separation-line convention, binarised uniform lines, and glow built from several stacked blurs with a colour shift instead of one Gaussian. Line thickness in pixels, the exact head-turn breakdown and standard photography effect names were not found in readable sources; numbers offered for them in apply_to_code are marked as heuristics.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Order of work on a TV anime cut as one production guide lists it: storyboard; layout (the animator's first draft of the cut, holding all the information about its action); layout supervision and correction; background painting from the corrected layout; key animation (genga) polished to the corrections; genga supervision; in-betweens (douga), which become every frame of the final animation; in the cel era a trace step onto celluloid; finishing (shiage), where colour is applied; and photography (satsuei), where animation, background and effects are assembled.",
+   "page": "https://somon.neocities.org/anime_guide/general_process"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The storyboard (e-conte) is drawn on A4 sheets with five columns: cut number, a sketch of the frame, the action, the dialogue, and the running time in seconds and frames. A standard episode has about 300 cuts and its storyboard takes roughly three weeks. Because drawing budgets are often fixed, frame counts are planned ahead.",
+   "page": "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The episode director times each cut on the storyboard so the episode fits its broadcast length; cut numbers assigned there stay with the cut through the whole production. Board sketches may be rough: they are notes on positioning, movement, sound and camera, not the final look.",
+   "page": "https://kanzenshuu.com/animation-production/process"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A layout is a drawing of the finished picture for one cut: background composition, where characters stand and how they move, plus the width of view, perspective, implied lens and camera move, given by frames and scales. It also carries instructions for other departments (animation notes, 'BOOK' designations for the art department, brightness notes for colour). Guide lines mark where characters and background meet. After checks by the director and the animation director a copy becomes the background painters' base drawing. Recommended sheet: A4 landscape, main frame 10 x 5.625 inches (254 x 142.875 mm, 16:9), optional safe frame at 90 percent and optional scan frame at 110 percent of it. Where layout and rough keys are drawn together, that package can be used to split the job between a first and a second key animator.",
+   "page": "https://ja.wikipedia.org/wiki/レイアウトシステム"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layouts are drawn at animation-paper size by senior animators with the director and define character and cel placement, camera movement and rough background structure. On the layout the cel (character) parts are shaded in a warm colour and the background parts in a cool colour so the two are easy to tell apart; copies go to the background department and to the key animators.",
+   "page": "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Key animators draw the poses that define a movement (for a kick, the start and the landing) and add guide lines for shading. An animation director then corrects the keys to match the approved character models, sometimes redrawing whole frames or changing timing; a series-level animation director concentrates mostly on faces.",
+   "page": "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "At one long-running studio the key drawings are detailed enough to guide the finished cel: they show colour areas, shadows, highlights and movement. Elements that move separately are split into layers lettered A, B and so on, and drawings in a layer are numbered (A1, A2...). The key animator also writes the timing sheet and any spacing chart for uneven motion; one example has eight in-betweens between keys A1 and A2.",
+   "page": "https://kanzenshuu.com/animation-production/process"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "First key animation is the layout plus rough key drawings and the timesheet; together they fix the cut's timing and movement. Rough keys are loosely drawn poses, equal in number to the final keys, checked early by the episode director and the animation director. Second key animation turns the roughs into finished keys with timing already locked: add props missing from the rough, apply the corrections to every drawing, and unify the line quality. The lines the audience finally sees come from the cleaned-up in-between drawings, not from the keys.",
+   "page": "https://ja.wikipedia.org/wiki/原画_(アニメ制作)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Traditionally one key animator took a storyboard shot through layout, key drawings, compositing notes and clean-up. The split into a rough first key and a clean-up second key was formally introduced on a 2002 series so that top animators could cover more cuts, and by 2019 every new TV series surveyed (35) credited second key animation. The second-key job has drifted from polishing toward fleshing out very rough layouts. The article adds that photography now often determines a scene's final feel through filtering and compositing, sometimes drifting from what the key animator intended.",
+   "page": "https://blog.sakugabooru.com/2019/08/31/the-fragmentation-of-anime-production-too-many-cooks-spoil-the-broth/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A history of the layout system notes that when key animation was split, first key animation began as rough, uncorrected drawings with second key animators doing the clean-up, and that first keys have since come to resemble detailed layouts. It describes the layout as the animator's tool for planning a cut's movement before animating it.",
+   "page": "https://fullfrontal.moe/?p=1301"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Corrections from the episode director and the animation directors are drawn on coloured, translucent, punched correction sheets laid over the layout, rough key or key. Colours differ by role and by studio (for example yellow for an animation director and pink for a chief animation director; another studio used light blue for the director and green and pink for two animation directors); there is no industry standard.",
+   "page": "https://ja.wikipedia.org/wiki/原画_(アニメ制作)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spacing ('tsume') instructions are gauge marks the key animator draws to say how in-betweens are distributed: even spacing for constant speed; bunched toward the first key so the motion starts slowly and accelerates; bunched toward the second key so it decelerates; bunched at both ends for ease-in and ease-out. A preview shot from the keys and the timesheet (a key-drawing line test) is used to check the motion.",
+   "page": "https://ja.wikipedia.org/wiki/原画_(アニメ制作)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing charts written on a key say how many in-betweens follow and where: a single half-way in-between; three in-betweens (draw the middle one first, then the halves); thirds (two in-betweens, the first at one third, for a pace between those two); slow-in and slow-out with extra drawings near a key; and a 'favour' or cushion, one in-between placed off-centre so the action softens into a key without slowing as much.",
+   "page": "https://brianlemay.com/Pages/animationschool/animation/lipsyncbook/timingcharts.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "How many keys a cut gets depends on the cut and the production: with trusted in-betweeners fewer keys are enough; for quality control more are drawn, up to 'full genga', where the in-betweeners only clean up the keys and add no drawings.",
+   "page": "https://ja.wikipedia.org/wiki/原画_(アニメ制作)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Douga has two parts: clean-up (tracing the keys into neat final lines, also called genga trace) and in-betweening. The audience sees these lines directly, so clean, accurate linework matters. Douga drawings are numbered from 1 within each cel level independently of key numbers; a drawing traced from a key is circled, the number sits at the upper right (for example A3 or B with a circled 5) and the last drawing of a level is marked END. A douga check looks for broken or missing lines and unnatural motion before finishing.",
+   "page": "https://ja.wikipedia.org/wiki/動画_(アニメーション)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Before painting, most workflows convert the lines to pure black and white (binarisation) and remove anti-aliasing so that fills leave no stray near-white pixels; the jagged edges are smoothed later at the photography stage. A typical 23-minute TV episode needs roughly 3,000 to over 10,000 douga drawings (a cited source says 4,500 to 7,000 for 24 minutes), shared by dozens of people.",
+   "page": "https://ja.wikipedia.org/wiki/動画_(アニメーション)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tutorial on line art for animation: line width and strength must stay consistent from cel to cel, which is hard at first. Use a pen tool with uniform density, not a pencil. Trace a long line in several strokes (four in the example), rotating the canvas, tapering each stroke's start and end (irinuki) and matching the previous stroke's thickness; on a vector layer the width can be corrected afterwards and separate lines joined.",
+   "page": "https://tips.clip-studio.com/en-us/articles/957"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese-animation template assigns line layers by colour: black for the main line art; red for auxiliary lines that mark highlights; blue for auxiliary lines that mark shadows; and a light green 'shadow' layer for darker shadows. Its folders run layout, key drafts, keys, in-betweens, then colouring underneath, with a time sheet alongside. It lists 24 drawings per second for full animation and 12 or 8 for limited animation, and 300 dpi for sheets that will be printed (120 to 150 dpi is enough for digital-only work).",
+   "page": "https://docs.krita.org/en/user_manual/japanese_animation_template.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation walkthrough uses the same convention and gives the reason: blue lines mark shade and red lines mark highlight because the person who paints needs to know what to colour. These lines go in their own folder, drawn as clean curves so they do not interfere with fills. Its plan for a 3-second loop: four main frames, a first in-between between each pair, a second in-between where still not smooth, at 24 fps with a drawing on every second frame; line art on vector layers, roughs and colour on raster; use a canvas larger than 1920 x 1080 if the camera will move. The 3 seconds took about 9 hours over 3 days.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3832"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the digital workflow described for one studio, pencil keys are scanned into the studio software, which vector-traces the lines and separates the shadow markup into its own layer; in-betweeners then draw on a digital light table; colouring follows directly (about 150 drawings coloured in the time 50 cels took by hand). A modern episode is put at roughly 3,000 to 4,000 drawings including keys and about 300 backgrounds; the cel-era figure was 3,000 to 5,000.",
+   "page": "https://kanzenshuu.com/animation-production/process"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The colour designer sets the show's overall palette; each episode has a colour coordinator (iro shitei) who supervises the painters and supplies that episode's colour model sheets, sometimes adding colours the designer had not defined. The art director's approved art boards are the reference for all backgrounds and must be coordinated with the colour design. The same glossary defines second key animation as a clean-up role used when key drawings are too rough or unfinished, ranging from tidying lines to drawing secondary elements the key animator had no time for, and calls layouts the drawings where the animation is actually born.",
+   "page": "https://blog.sakugabooru.com/glossary/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colour design fixes colours in advance as rules, per character and per scene, for everything drawn: clothes, shoes, props. Colour designation staff apply them cut by cut, usually by writing instructions on a few selected key drawings, and often also inspect the painted frames. The inspection looks for colour flicker: a region filled with the wrong colour on some drawings, which blinks in motion and forces a retake. Brushwork, gradients and transparency effects once done in finishing have partly moved to the photography department.",
+   "page": "https://ja.wikipedia.org/wiki/色彩設計"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "After checking, drawings are digitised and painters fill them from a set palette, following the shading lines the key animators drew. Digital colouring permits gradients and textures that were hard by hand. Compositing (still called filming) then combines cels with backgrounds and CG and adds lighting, glow, blur and glints, using digital masks to confine each effect.",
+   "page": "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colourists scan approved drawings and fill them using a colour sheet supplied by the character design side; scenes arrive out of order, which is one reason shows avoid frequent costume changes. A 23-minute episode at 24 frames per second is 33,120 frames, excluding opening and ending. The article describes key animators' drawings on yellow paper and directors' corrections on pink.",
+   "page": "https://myanimelist.net/featured/2202"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Typical proportions run from 5 to 8 heads tall for most characters and 2 to 4 for chibi figures. Eyes are commonly shaded in layers (a light tone, a base tone and a dark shade). Anime favours drawing quality over fluid movement and treats limited-animation devices as style; voices are normally recorded after the animation.",
+   "page": "https://en.wikipedia.org/wiki/Anime"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second of film has 24 frames. Ones (24 drawings a second) are kept for very fast movement; twos (12 a second) are the standard for most movement; threes and fours are used for slow movement; around four drawings a second the illusion of motion can break. Rates can be mixed in one shot: a character on twos while a panning background moves every frame.",
+   "page": "https://en.wikipedia.org/wiki/Inbetweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Japanese limited animation commonly works on threes (8 drawings a second), overseas limited animation more often on twos (12). Holding each drawing longer can make motion feel punchier, and with fewer drawings every inaccuracy shows, so it is not the easier option. Partial animation puts only the moving parts on separate cels layered over a held drawing: the face outline stays still while the lips open and close (lip flaps), or only the eyes blink. A 'bank' reuses cels or cycles in similar scenes.",
+   "page": "https://ja.wikipedia.org/wiki/リミテッド・アニメーション"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Limited animation redraws only what moves: a seated, talking character keeps the same body while the head or mouth changes. Static things live on the background or on a held cel. Repeating motions (a walk, wind in trees) are drawn as a short loop that repeats seamlessly; one example is 8 drawings looped on twos. Threes are common in budget TV and in anime dialogue. Pans are made by sliding the artwork, not the camera. Rough drawings are checked in motion (a pencil test) before clean-up artists retrace them on model, and Japanese animation is normally post-synced.",
+   "page": "https://en.wikipedia.org/wiki/Traditional_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anime's version of limited animation is summarised as mouth movement with occasional blinks, long shots of detailed backgrounds, reused drawings, and fluid motion saved for action scenes. Other devices listed: looped cycles, cels over still backgrounds, characters that either hold still or move so fast they smear, and reliance on close-ups.",
+   "page": "https://en.wikipedia.org/wiki/Limited_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Animating every second of an episode on twos would take about 15,000 drawings; held cels and still scenes bring the usual average to roughly 3,000. Counts vary widely (one famous first episode reportedly used about 700, another about 11,000) and do not by themselves indicate quality.",
+   "page": "https://washiblog.wordpress.com/2011/01/18/anime-production-detailed-guide-to-how-anime-is-made-and-the-talent-behind-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On an exposure sheet each horizontal line is one frame (24 lines a second, a heavier line every eighth frame). Columns from the left: notes on the action, the dialogue broken into sounds on the frames where they fall, several narrow columns for the animation levels with drawing numbers in shooting order, a background column and a camera column for pans, trucks and field size. More than about five cel levels were avoided because the lower layers darken.",
+   "page": "https://en.wikipedia.org/wiki/Exposure_sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The timing sheet drives photography: each line is one frame, and the example sheet covers one second with three keys and four in-betweens. Levels are stacked alphabetically, A directly on the background, B over A, and so on. Digital photography is really rendering: it composites drawings over backgrounds by the sheet and adds pans, zooms, motion paths with acceleration and simulated depth; effects artists add shadows, sun glare, fire and smoke.",
+   "page": "https://kanzenshuu.com/animation-production/process"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A studio-derived digital time sheet has an action column for key-drawing numbers and a cell column for in-between numbers, special symbols for in-between marks and for an empty cell, a camera column where a frame range is selected and a move type chosen with start and end markers, and a sound column holding character name and line.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1371"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cel-era light effects were shot as extra exposures: the painted cel first; then a black matte with a hole where the light should be, lit from under the table through a coloured gel, giving a hard-edged light; optionally a frosted gel for softness; then another pass with the same matte out of focus or through diffusion for a soft bloom. The glow's colour changes as it spreads outward instead of simply fading.",
+   "page": "https://animationobsessive.substack.com/p/dangerous-light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A digital recreation found that a single Gaussian glow looks flat and sits on top of the picture because it fades evenly, whereas real light stays dense near the source and then drops steeply. Stacking several Gaussian blurs of different radii, each with its own gain and colour, reproduced the look. Three film artifacts were added: halation (a red-orange halo round very bright areas), bloom (a cool, cyan-leaning haze from scattering, stronger with diffusion filters) and grain over the whole frame.",
+   "page": "https://animationobsessive.substack.com/p/dangerous-light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Compositing recipes for an anime look: multiply a soft gradient over the picture to subdue everything but the focus character; overlay a copy of the ramp with its black point at mid-grey (0.5) so it only brightens the focal area; add a smaller, dimmer copy in Add mode for off-screen glare. For glow, blur a mask of the bright objects and add it back, then soften by mixing in a lightly blurred duplicate; a blurred duplicate at about 0.3 to 0.5 opacity gives a diffusion glow. Start with less effect and keep characters readable.",
+   "page": "https://cgtrader.com/tutorials/6301-for-anime-common-compositing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wind on cloth, flags and hair as a loop: place flow points along the edge most exposed to the wind and build waves on them that start small at the attached end and grow toward the free end; space the waves equally so the pattern repeats. With flow points 12 pixels apart moving 2 pixels a frame the loop is 6 frames. For hair, split it into locks, animate the main mass first and add bangs and smaller parts after. For rustling leaves each leaf follows its neighbour one frame later; 4 frames are enough for a moderate breeze and each leaf needs only 2 to 4 positions.",
+   "page": "https://slynyrd.com/blog/2021/7/16/pixelblog-33-wind-effects"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A wind-loop tutorial sets 24 loop frames played at 12 frames per second, plans the timing on a guide line by repeated halving (midpoint, then midpoints of the halves) for slow starts and stops, and animates the cloth edge as a curve whose ripple travels from the attached end outward by shifting where the curve's bends sit; a small tip on the free end helps show the direction of travel. A background layer of leaves is moved along the same timing as secondary motion.",
+   "page": "https://tips.clip-studio.com/en-us/articles/2669"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation-fundamentals page: a breakdown is the main drawing between two keys and should sit on an arc; a straight in-between makes the features slide across a turning head and looks mechanical, and pupils crossing the eye also travel on an arc. In overlapping action a flag keeps moving after the hand changes direction until it is fully extended, a coat drags behind and settles after a stop, and hair and scarves behave the same way.",
+   "page": "https://people.wku.edu/joon.sung/edu/anim/3d/theory/fundamentals.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A flip-book exercise plans a head turn with three key poses (front, three-quarter, profile) and fills between them so each drawing turns slightly further; 8 to 12 drawings can already look convincing and 10 to 15 give a smooth turn; adding drawings at the start or end changes the feel; head size and landmarks are held consistent with a guide grid.",
+   "page": "https://www.diy.org/challenges/animate-a-head-turn---part-2"
+  }
+ ],
+ "skills": [
+  {
+   "name": "pipeline-anime-stage-order-per-cut",
+   "title": "Take a cut through the anime stages in order: board, layout, rough key, clean key, in-between, paint, photography",
+   "vi": "Đưa một cut đi đúng thứ tự công đoạn anime: conte, layout, key phác, key sạch, in-between, tô màu, quay dựng",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Structure the work on one shot so each stage is checked before the next multiplies its mistakes.",
+   "steps": [
+    "Storyboard: one small frame per beat with action, dialogue and duration in seconds and frames.",
+    "Layout: the finished picture as a drawing, with frame, camera data and character positions; check it.",
+    "Rough keys plus timesheet: loose poses that already carry all the timing; test them in motion.",
+    "Clean keys: on-model lines, props, shadow and highlight boundaries marked.",
+    "In-betweens: clean lines for every drawing the sheet calls for.",
+    "Finishing: flat fills from the colour model.",
+    "Photography: stack levels over the background by the sheet, add camera move, light and filters."
+   ],
+   "why": "Timing and space are cheapest to change in the layout and rough-key stages; clean lines and colour are expensive to redo.",
+   "pitfalls": [
+    "Cleaning or colouring before the rough motion has been watched.",
+    "Changing timing after second key."
+   ],
+   "tools": [
+    "storyboard sheet",
+    "layout sheet",
+    "timesheet"
+   ],
+   "params": {
+    "cuts_per_episode": "about 300",
+    "cut_duration_notation": "seconds + frames"
+   },
+   "requires": [
+    "scene-thumbnail-board-animatic"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "the stage list"
+    },
+    {
+     "obs": 1,
+     "what": "board columns, 300 cuts"
+    },
+    {
+     "obs": 2,
+     "what": "cut numbers and timing on the board"
+    },
+    {
+     "obs": 7,
+     "what": "rough then finished keys"
+    },
+    {
+     "obs": 27,
+     "what": "pencil test before clean-up"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "pipeline-layout-carries-camera-and-guides",
+   "title": "Make the layout carry frame, camera move, guide lines and notes for every department",
+   "vi": "Để layout mang khung hình, chuyển động camera, đường ghép và ghi chú cho mọi bộ phận",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Produce one drawing per cut from which background and character work can proceed separately.",
+   "steps": [
+    "Draw the frame (and the start and end frames of any camera move, with their scale).",
+    "Draw background and characters together; tint character parts warm and background parts cool.",
+    "Mark guide lines where a character touches or passes behind background elements.",
+    "Note the 'BOOK' designations for the art department (background pieces handled as their own layer; my reading of the term, which the page does not explain).",
+    "Note brightness or time of day for colour.",
+    "Get composition and drawing checked, then copy: one copy is the background base drawing, one goes to key animation."
+   ],
+   "why": "The layout is the shared specification; without it character and background are drawn to different spaces.",
+   "pitfalls": [
+    "Characters animated across a guide line the background artist never saw.",
+    "No overscan beyond the frame."
+   ],
+   "tools": [
+    "layout sheet with printed frames"
+   ],
+   "params": {
+    "main_frame": "254 x 142.875 mm on A4 (16:9)",
+    "safe": "90 percent",
+    "scan": "110 percent"
+   },
+   "requires": [
+    "scene-layout-sheet-frame-safe-scan"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "contents, checks and frame sizes"
+    },
+    {
+     "obs": 4,
+     "what": "warm cels, cool backgrounds"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "pipeline-rough-key-then-clean-key",
+   "title": "Draw keys twice: a rough pass that fixes timing, then a clean pass that fixes the drawing",
+   "vi": "Vẽ key hai lượt: lượt phác chốt nhịp, lượt sạch chốt nét",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Separate 'does it move right' from 'is it on model', the way first and second key animation do.",
+   "steps": [
+    "Rough pass: loose pose drawings, one per key, with the timesheet filled in.",
+    "Shoot the roughs by the sheet and judge only motion and staging.",
+    "Collect corrections as overlays on the roughs, not as edits to them.",
+    "Clean pass, timing locked: redraw each key on model, add props and details the rough skipped, apply every correction to every key, make line quality uniform.",
+    "Mark spacing for the in-betweens on the clean keys."
+   ],
+   "why": "Loose drawings are fast to change, so timing errors are found while they are cheap; the clean pass can then concentrate on drawing.",
+   "pitfalls": [
+    "Polishing a rough key whose timing is still open.",
+    "A clean pass that silently changes the pose or the timing.",
+    "Rough and clean key counts that differ."
+   ],
+   "tools": [
+    "two drawing layers or passes",
+    "correction overlay"
+   ],
+   "params": {
+    "rough_key_count": "same as the final key count"
+   },
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "what each pass contains"
+    },
+    {
+     "obs": 20,
+     "what": "glossary definition of second key as clean-up"
+    },
+    {
+     "obs": 8,
+     "what": "why the split exists"
+    },
+    {
+     "obs": 9,
+     "what": "first keys as detailed layouts"
+    },
+    {
+     "obs": 10,
+     "what": "corrections on overlay sheets"
+    },
+    {
+     "obs": 11,
+     "what": "spacing marks and line test"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "pipeline-timesheet-rows-and-cel-levels",
+   "title": "Write a timesheet: one row per frame, one column per cel level",
+   "vi": "Lập timesheet: mỗi hàng một khung hình, mỗi cột một lớp cel",
+   "area": "pipeline",
+   "kind": "tool",
+   "goal": "Record which drawing of which level is on screen at every frame, plus camera and sound, in one table.",
+   "steps": [
+    "One row per frame, 24 rows per second.",
+    "One column per level, lettered from the bottom: A sits directly on the background, B above A, and so on; keep to about five levels.",
+    "Enter a drawing number on the row where it first appears; it holds until the next entry; mark an empty level explicitly.",
+    "Number drawings per level from 1 (A1, A2...); circle keys; end each level with END.",
+    "Add an action column for key numbers and spacing marks, a camera column with the start and end rows of each move, and a sound column with speaker and line.",
+    "Photography reads this table and nothing else."
+   ],
+   "why": "The sheet separates drawing from exposure: timing can change by editing rows without touching a drawing, and each level can run at its own rate.",
+   "pitfalls": [
+    "One global frame step for everything in the shot.",
+    "Levels in the wrong stacking order.",
+    "Holds left implicit so a level vanishes."
+   ],
+   "tools": [
+    "exposure sheet / digital time sheet"
+   ],
+   "params": {
+    "rows_per_second": "24",
+    "levels": "A (bottom) upward; about 5 at most in cel practice"
+   },
+   "requires": [
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "rows, columns, five levels"
+    },
+    {
+     "obs": 31,
+     "what": "A on the background, B over A; one-second example"
+    },
+    {
+     "obs": 32,
+     "what": "action, cell, camera and sound columns"
+    },
+    {
+     "obs": 14,
+     "what": "numbering, circled keys, END"
+    },
+    {
+     "obs": 6,
+     "what": "A1, A2 numbering by layer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "pipeline-drawing-budget-for-a-cut",
+   "title": "Budget the drawings of a cut from its length and its rates",
+   "vi": "Tính số hình vẽ của một cut từ độ dài và nhịp phơi hình",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Know before drawing how many drawings a shot needs and where they are spent.",
+   "steps": [
+    "Frames = seconds x 24.",
+    "Upper bound if a level moves the whole time: frames / 3 on threes, frames / 2 on twos, frames on ones.",
+    "Subtract every hold; count a loop once however often it repeats.",
+    "Budget each level separately (body, head, hair, mouth, eyes).",
+    "Compare with the TV average and decide where to spend the surplus."
+   ],
+   "why": "TV anime averages only a few thousand drawings an episode because most levels are held most of the time; the drawings go to the moments that matter.",
+   "pitfalls": [
+    "Equating drawing count with quality.",
+    "Dropping to about four drawings a second on a move, where motion breaks up."
+   ],
+   "tools": [
+    "timesheet"
+   ],
+   "params": {
+    "all_on_twos_episode": "about 15,000 drawings",
+    "typical_episode": "about 3,000 to 5,000 (range 3,000 to 10,000+)",
+    "threes": "8 drawings per second",
+    "twos": "12 per second"
+   },
+   "requires": [
+    "pipeline-timesheet-rows-and-cel-levels"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "15,000 on twos against 3,000 typical"
+    },
+    {
+     "obs": 15,
+     "what": "3,000 to 10,000+ douga per episode"
+    },
+    {
+     "obs": 19,
+     "what": "3,000 to 5,000 per episode, 300 backgrounds"
+    },
+    {
+     "obs": 25,
+     "what": "ones, twos, threes, fours"
+    },
+    {
+     "obs": 26,
+     "what": "threes as the Japanese default"
+    },
+    {
+     "obs": 23,
+     "what": "33,120 frames in 23 minutes"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "line-douga-uniform-closed-binary",
+   "title": "Clean lines the douga way: uniform, closed and hard-edged before paint",
+   "vi": "Đi nét sạch kiểu douga: đều nét, kín và sắc cạnh trước khi tô",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Produce final line drawings that can be flood-filled without leaks or flicker.",
+   "steps": [
+    "Trace the key or rough with a pen of uniform density.",
+    "Hold one line width and pressure for the whole cut; match each stroke to the last where long lines are built from several strokes.",
+    "Taper only the free ends of strokes.",
+    "Close every region that will take a colour.",
+    "Keep the line hard-edged (no soft edge) for filling; smooth at the photography stage.",
+    "Check each drawing for gaps and missing lines and the run for wobble."
+   ],
+   "why": "These lines are what the audience sees; width changes from drawing to drawing boil, and soft edges leave unfilled fringe pixels.",
+   "pitfalls": [
+    "Line weight that differs between drawings of one cut.",
+    "Open shapes found only at the paint stage.",
+    "Anti-aliased lines painted with a hard fill."
+   ],
+   "tools": [
+    "pen tool / vector layer",
+    "line-width correction"
+   ],
+   "params": {
+    "line_state_for_paint": "pure black and white, no anti-aliasing"
+   },
+   "requires": [
+    "line-weight-hierarchy-cleanup",
+    "gp-fill-watertight-gap-closure"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "clean-up, numbering, check"
+    },
+    {
+     "obs": 15,
+     "what": "binarise, smooth later"
+    },
+    {
+     "obs": 16,
+     "what": "uniform width, strokes, irinuki"
+    },
+    {
+     "obs": 18,
+     "what": "vector layers for line art"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-shadow-highlight-boundary-lines",
+   "title": "Mark shadow and highlight shapes with coloured boundary lines that are never rendered",
+   "vi": "Đánh dấu vùng bóng và vùng sáng bằng nét màu phân vùng không bao giờ xuất hiện trên hình",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Tell the paint stage exactly where each tone goes while keeping the visible line art clean.",
+   "steps": [
+    "Draw the visible outline in black.",
+    "On a separate layer draw the edge of each shadow shape in blue, closing it against the outline.",
+    "Draw each highlight edge in red the same way.",
+    "Use a third colour (light green) for a second, darker shadow if the design has one.",
+    "Fill: regions bounded by a blue line take the shadow colour, by a red line the highlight colour.",
+    "Remove or hide the coloured lines; the tone edge itself is the only thing left."
+   ],
+   "why": "A shadow edge in cel shading is a border between two flat fills, not a drawn line; a non-printing line can define it without adding ink to the picture.",
+   "pitfalls": [
+    "Separation lines that do not close, so the tone leaks.",
+    "Leaving the coloured lines visible.",
+    "Shadow shapes that jitter because the boundary was redrawn freehand on every drawing."
+   ],
+   "tools": [
+    "separate line layers by colour"
+   ],
+   "params": {
+    "black": "visible line",
+    "red": "highlight boundary",
+    "blue": "shadow boundary",
+    "light_green": "darker shadow boundary"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "layer colours"
+    },
+    {
+     "obs": 18,
+     "what": "blue shade, red highlight, why"
+    },
+    {
+     "obs": 19,
+     "what": "shadow markup separated as its own layer"
+    },
+    {
+     "obs": 5,
+     "what": "keys carry shading guide lines"
+    },
+    {
+     "obs": 22,
+     "what": "painters follow the shading lines"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-model-chart-per-character",
+   "title": "Fix a colour model chart per character before any frame is painted",
+   "vi": "Chốt bảng màu mẫu cho từng nhân vật trước khi tô bất kỳ khung nào",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Give every painted drawing the same colours, and catch wrong fills.",
+   "steps": [
+    "List every part of the character and its props: skin, hair, eyes, each garment, shoes.",
+    "Give each part a fixed set of flat colours (the normal colour plus the tones the shading lines call for).",
+    "Shade eyes with their own small set: light tone, base tone, dark shade.",
+    "Write per-scene variants only when lighting changes, and note which cut uses which.",
+    "Check the set against the background boards.",
+    "After painting, play each cut and look for a region that blinks to a wrong colour."
+   ],
+   "why": "Painting is spread over many drawings (and hands); only a written palette keeps them identical, and motion exposes a single wrong fill immediately.",
+   "pitfalls": [
+    "Choosing colours drawing by drawing.",
+    "Costume or palette changes mid-sequence without a new chart."
+   ],
+   "tools": [
+    "colour model sheet"
+   ],
+   "params": {
+    "eye_tones": "light, base, dark"
+   },
+   "requires": [
+    "colour-limited-palette-scheme",
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "designer and per-episode coordinator, model sheets"
+    },
+    {
+     "obs": 21,
+     "what": "rules per character and scene; colour flicker check"
+    },
+    {
+     "obs": 23,
+     "what": "colour sheet used by painters"
+    },
+    {
+     "obs": 22,
+     "what": "set palette"
+    },
+    {
+     "obs": 24,
+     "what": "three-tone eyes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-limited-hold-and-partial-levels",
+   "title": "Limit animation on purpose: hold the body and move only mouth, eyes or hair on their own levels",
+   "vi": "Chủ động hạn chế chuyển động: giữ thân, chỉ cho miệng, mắt hoặc tóc chuyển động trên lớp riêng",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Spend drawings only where the viewer looks, as TV anime does.",
+   "steps": [
+    "Decide per beat what actually has to move.",
+    "Hold everything else as one drawing on its level.",
+    "Put the moving part on its own level: mouth for speech (open and closed flaps), eyelids for blinks, hair or cloth for wind as a loop.",
+    "Run moving levels on threes by default, twos or ones for fast or important action.",
+    "Use pans or slides of held artwork instead of redrawing.",
+    "Reuse cycles and drawings where the staging allows.",
+    "Save full animation, where the whole figure changes on every drawing, for the key action."
+   ],
+   "why": "A held, well-drawn pose with a few living parts reads as intentional style and keeps the drawing on model.",
+   "pitfalls": [
+    "Everything frozen with only the mouth moving for long stretches.",
+    "Holds that are slightly misdrawn: with few drawings every error shows.",
+    "Loops that are obviously too short."
+   ],
+   "tools": [
+    "cel levels",
+    "timesheet"
+   ],
+   "params": {
+    "japanese_default": "threes (8 drawings per second)",
+    "overseas_limited": "twos (12 per second)",
+    "loop_example": "8 drawings on twos"
+   },
+   "requires": [
+    "anim-holds-and-moving-holds",
+    "anim-timing-ones-twos-threes",
+    "pipeline-timesheet-rows-and-cel-levels"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "threes, partial animation, bank"
+    },
+    {
+     "obs": 27,
+     "what": "redraw only what moves; loops; slides"
+    },
+    {
+     "obs": 28,
+     "what": "mouth, blinks, backgrounds, action"
+    },
+    {
+     "obs": 24,
+     "what": "quality over fluidity"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-wind-travelling-wave-loop",
+   "title": "Animate hair and cloth in wind as a wave that travels from root to tip and loops",
+   "vi": "Diễn hoạt tóc và vải trong gió bằng một sóng chạy từ gốc tới ngọn và lặp lại",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a repeating wind cycle for hair locks, a scarf, a cape or a flag.",
+   "steps": [
+    "Fix the attached end; it barely moves.",
+    "Put evenly spaced flow points along the free edge.",
+    "Shape a wave over them that is small near the root and larger toward the tip.",
+    "Advance the wave by the same distance on every drawing, away from the root.",
+    "Choose spacing and step so the wave has moved exactly one spacing after N drawings: that N is the loop.",
+    "Animate the main mass first, then offset smaller locks and bangs by a drawing or two.",
+    "Add a tip shape whose flick shows the direction."
+   ],
+   "why": "Wind pushes a bend down the length of a flexible thing; equal spacing and equal steps make the last drawing lead back into the first.",
+   "pitfalls": [
+    "Whole lock swinging rigidly from the root.",
+    "Wave travelling toward the root.",
+    "All locks in phase."
+   ],
+   "tools": [
+    "loop / cycle",
+    "onion skin"
+   ],
+   "params": {
+    "example": "spacing 12 px, step 2 px per frame: 6-frame loop",
+    "breeze_rustle": "4 frames, each element 2 to 4 positions",
+    "tutorial_loop": "24 frames at 12 fps"
+   },
+   "requires": [
+    "anim-follow-through-drag-settle",
+    "fx-loop-closure",
+    "fx-desync-instances"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "flow points, growing waves, 6-frame loop, hair locks"
+    },
+    {
+     "obs": 37,
+     "what": "24 loop frames at 12 fps; ripple from the attached end"
+    },
+    {
+     "obs": 27,
+     "what": "loops repeat seamlessly"
+    },
+    {
+     "obs": 38,
+     "what": "flag, coat and hair as overlapping action"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-head-turn-three-poses-arc",
+   "title": "Break a head turn into three poses with the middle one on an arc",
+   "vi": "Chia động tác quay đầu thành ba dáng, dáng giữa nằm trên một cung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Plan the keys and in-betweens of a simple head turn.",
+   "steps": [
+    "Keys: start view, end view.",
+    "Breakdown: the in-between view (for a front-to-profile turn, the three-quarter), placed on an arc instead of straight between the keys.",
+    "Move the pupils on an arc too.",
+    "Fill in so each drawing turns a little further; put more drawings near the start and the end to ease.",
+    "Keep head size and feature landmarks constant with construction guides.",
+    "Let hair follow late and settle after the head stops."
+   ],
+   "why": "Straight-line in-betweens make features slide over the skull; an arced breakdown keeps the head a solid turning form.",
+   "pitfalls": [
+    "Features sliding across an unchanged head shape.",
+    "Even spacing throughout.",
+    "Hair stopping on the same drawing as the head."
+   ],
+   "tools": [
+    "breakdown drawing",
+    "timing chart"
+   ],
+   "params": {
+    "drawings": "8 to 12 can read; 10 to 15 for a smooth turn"
+   },
+   "requires": [
+    "acting-eyes-lead-the-head-turn",
+    "anim-arcs-for-in-betweens",
+    "anim-blink-timing",
+    "head-three-quarter-far-side-compression"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "three poses; drawing counts"
+    },
+    {
+     "obs": 38,
+     "what": "breakdown and pupils on an arc; hair overlaps"
+    },
+    {
+     "obs": 12,
+     "what": "chart types for easing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-photography-pass-order",
+   "title": "Finish a shot in a photography pass: stack, camera, light, filter",
+   "vi": "Hoàn thiện cảnh ở công đoạn quay dựng: xếp lớp, camera, ánh sáng, bộ lọc",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Turn flat painted levels plus a background into a finished frame.",
+   "steps": [
+    "Stack levels over the background in sheet order.",
+    "Apply the camera move from the sheet's camera column, with acceleration.",
+    "Smooth the hard line edges.",
+    "Add scene gradients and shadow or light overlays, confined by masks.",
+    "Add glow to light sources and bright areas.",
+    "Add an overall diffusion or filter so characters and background sit in the same air.",
+    "Add grain last.",
+    "Start weak; check the character still reads."
+   ],
+   "why": "Characters and backgrounds are made by different hands in different techniques; shared light, filtering and grain are what make them one image.",
+   "pitfalls": [
+    "Effects strong enough to bury the drawing.",
+    "Filtering that contradicts the lighting marked in the keys."
+   ],
+   "tools": [
+    "compositor"
+   ],
+   "params": {},
+   "requires": [
+    "gp-layer-to-view-layer-passes"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "lighting, glow, blur, glints; masks"
+    },
+    {
+     "obs": 31,
+     "what": "rendering by the sheet; pans, zooms, motion paths"
+    },
+    {
+     "obs": 8,
+     "what": "photography sets the final feel"
+    },
+    {
+     "obs": 15,
+     "what": "edges smoothed at photography"
+    },
+    {
+     "obs": 21,
+     "what": "gradients and transparency moved to photography"
+    },
+    {
+     "obs": 34,
+     "what": "grain over the whole frame"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-stacked-blur-glow-colour-falloff",
+   "title": "Build glow from several stacked blurs whose colour shifts outward",
+   "vi": "Dựng quầng sáng từ nhiều lớp mờ chồng nhau, màu đổi dần ra ngoài",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make lights, sky and bright highlights glow like cel-era photography instead of a flat digital halo.",
+   "steps": [
+    "Isolate the bright source with a mask.",
+    "Keep a hard-edged core at full brightness.",
+    "Add several blurred copies at increasing radii with decreasing gain, so the light stays dense near the core and then falls off quickly.",
+    "Tint the copies differently: warm (red-orange) close in for very hot lights, cooler toward the outer haze.",
+    "Optionally add a faint wide diffusion over the whole frame.",
+    "Finish with grain."
+   ],
+   "why": "Optical glow is the sum of a sharp exposure and several diffused ones; one Gaussian blur fades too evenly and looks pasted on.",
+   "pitfalls": [
+    "A single wide blur.",
+    "Glow the same colour from core to edge.",
+    "Glow on everything."
+   ],
+   "tools": [
+    "compositor blur and mix nodes"
+   ],
+   "params": {
+    "diffusion_copy_opacity": "about 0.3 to 0.5"
+   },
+   "requires": [
+    "comp-glare-node-threshold-glow",
+    "fx-glow-core-halo"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "stacked blurs, halation, bloom, grain"
+    },
+    {
+     "obs": 33,
+     "what": "hard matte pass plus soft passes"
+    },
+    {
+     "obs": 35,
+     "what": "blurred mask added back; 0.3 to 0.5 opacity"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comp-focus-gradient-multiply-overlay",
+   "title": "Steer the eye with a multiplied gradient and an overlay ramp",
+   "vi": "Dẫn mắt bằng dải chuyển sắc nhân và một dải overlay",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Subdue the surroundings and lift the focal character in compositing.",
+   "steps": [
+    "Lay a large soft gradient over the frame and multiply it so areas away from the focus darken.",
+    "Overlay a copy whose dark end is mid-grey, so it only brightens around the focus.",
+    "Add a smaller, dimmer copy in Add mode at a frame edge for off-screen glare.",
+    "Balance sizes and strengths so nothing clips to white or sinks to black."
+   ],
+   "why": "Value contrast pulls attention; doing it in compositing leaves the flat paint untouched and adjustable per shot.",
+   "pitfalls": [
+    "Gradient crossing the focus character.",
+    "Too strong: start with less."
+   ],
+   "tools": [
+    "compositor gradient, Multiply, Overlay, Add"
+   ],
+   "params": {
+    "overlay_black_point": "0.5 grey"
+   },
+   "requires": [
+    "colour-value-contrast-focal-point",
+    "gp-gradient-fill-color-ramp"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "multiply, overlay at 0.5, add"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "e-conte",
+   "def": "The storyboard: per cut a small frame drawing, action, dialogue and duration in seconds and frames."
+  },
+  {
+   "name": "layout-anime",
+   "def": "The checked drawing of a cut's finished picture, with frame, camera data, character positions and background guide, from which key animation and background painting both start."
+  },
+  {
+   "name": "genga-first-and-second-key",
+   "def": "Key drawings; first key is the rough pass with the timesheet that fixes timing, second key is the clean pass that fixes the drawing."
+  },
+  {
+   "name": "douga",
+   "def": "The clean-up and in-between drawings whose lines appear on screen."
+  },
+  {
+   "name": "tsume",
+   "def": "A key animator's spacing instruction saying whether in-betweens are even or bunched toward one or both keys."
+  },
+  {
+   "name": "timesheet",
+   "def": "The exposure sheet: one row per frame, one column per cel level, plus camera and sound columns; photography follows it exactly."
+  },
+  {
+   "name": "cel-level",
+   "def": "One stacked layer of animation (A at the bottom, then B, C...) that can hold or change independently of the others."
+  },
+  {
+   "name": "shiage",
+   "def": "Finishing: turning line drawings into flat-coloured frames according to the colour designation, then inspecting them."
+  },
+  {
+   "name": "colour-separation-line",
+   "def": "A non-printing coloured line (blue for shadow, red for highlight) that bounds a tone region for the painter."
+  },
+  {
+   "name": "colour-flicker",
+   "def": "A region painted the wrong colour on some drawings, visible as blinking in motion."
+  },
+  {
+   "name": "satsuei",
+   "def": "Photography or compositing: stacking levels and background, applying the camera move and adding light, filters and grain."
+  },
+  {
+   "name": "limited-animation",
+   "def": "Animation that holds most of the picture and moves only chosen parts, usually on twos or threes, as opposed to full animation where the whole figure changes."
+  }
+ ],
+ "apply_to_code": [
+  "Mirror the stages as passes over the same shot data, each producing a watchable render before the next starts: (1) a layout dict (frame, camera height, lens, horizon, character ground points, camera move rows); (2) a rough-key pose table with one row per key and a timesheet; (3) a rough render of keys only, held by the sheet (the pencil test); (4) clean keys; (5) in-betweens generated from the pose table using the spacing marks; (6) fills; (7) the compositor pass. A 'sketch' deliverable is pass 3 or 5 drawn with a thin single-weight grey stroke, construction rings visible and no fills; 'colour, not refined' is pass 6 with flat base and one shadow tone and without pass 7.",
+  "Timesheet as data: sheet[level] = list of (start_frame, drawing_id) at 24 fps, levels named A, B, C... from the bottom; a drawing holds until the next entry; an explicit empty marker hides a level. A 10-second shot is 240 rows. Give each level its own step: body and head on threes (new drawing every 3 frames = 8 a second), a fast accent on twos or ones, camera moves on ones. Suggested levels for a half-figure acting shot, from the bottom: A body, B head and face outline, C mouth, D eyes and lids, E hair (wind loop), F foreground overlay; six levels is one more than cel practice allowed and is fine digitally (heuristic, not from source).",
+  "Drawing budget for a 10-second cut, by arithmetic from the page figures: 240 frames would be 80 drawings if one level moved throughout on threes and 120 on twos. At the TV average (about 3,000 to 5,000 drawings over roughly 23 minutes) ten seconds gets only about 22 to 36 drawings in total. A plan in that range for 'turn back and smile with hair in the wind' (heuristic, not from source): hair loop 6 to 8 drawings cycled for the whole shot; head turn 8 to 12 drawings on twos or threes (about 1 second); a blink of 3 drawings placed inside the turn; smile 3 to 4 mouth-and-cheek drawings on threes; one or two small settle drawings; everything else held. Count the loop once.",
+  "In-between generation from spacing marks: for two keys with n in-betweens, position fractions are even (i/(n+1)), bunched to the first key (slow out, e.g. squared fractions), bunched to the second key (slow in), or bunched at both ends (smoothstep). Store the mark per key pair and per level; do not apply one global easing. The four types are from the sources; the squared and smoothstep curves are my choice (heuristic, not from source).",
+  "Lines: in the clean pass use one stroke radius for the whole cut and keep it identical on every drawing; allow taper only at free stroke ends; every fill shape must be a closed stroke. No page read gives a pixel width; a starting value of about 3 to 4 px at 1080 px frame width, with the sketch pass at about half that, is my assumption (heuristic, not from source). The 'binarise then smooth at photography' rule maps to: build fills from closed geometry (no anti-aliased flood fill) and let render anti-aliasing or a very slight compositor blur soften edges at the end.",
+  "Shadow and highlight shapes: store, per body part, a 'blue' polyline (shadow boundary) and optionally a 'red' one (highlight boundary) in the part's local coordinates, generated from the light direction on the underlying 3D solid. The fill builder closes each boundary against the part outline and emits a shadow or highlight fill above the base fill and below the line layer; the boundary itself is never drawn. Because the boundary comes from the solid and not from freehand per-frame input, it cannot jitter between drawings. Colour model = dict per character: part -> {base, shadow, optional shadow2, optional highlight}; eyes get {light, base, dark}. Add per-scene variants as separate dicts and assert that every fill colour used in a frame belongs to the active dict (the colour-flicker check).",
+  "Wind loop for hair or cloth: model each lock as a polyline from root (s = 0) to tip (s = 1); lateral offset = A_tip * s^p * sin(2*pi*(s*len/L - k/N)) for drawing k of N, so the wave travels root to tip and drawing N equals drawing 0. The loop condition from the source is N = wavelength / step per drawing (12 px / 2 px = 6). Choices of mine (heuristic, not from source): N = 6 or 8 drawings on threes (0.75 to 1.0 second per cycle), p about 1.5 so the root stays nearly still, phase offsets of 1 to 2 drawings between neighbouring locks, bangs at about half the amplitude of the long locks.",
+  "Photography pass in the Blender compositor, in this order: background; character levels; a multiplied soft gradient away from the focus; an overlay ramp with black point 0.5 around the focus; glow on masked bright areas as 3 or 4 blurred copies whose radii roughly double each time and whose gains fall (for example 1.0, 0.6, 0.35, 0.2, (heuristic, not from source)), inner copies tinted warm and outer copies cooler; a whole-frame diffusion (blurred copy mixed at 0.3 to 0.5 opacity); faint grain. Keep this pass off for sketch and flat-colour deliveries and compare with and without it before accepting a shot."
+ ],
+ "open_questions": [
+  "Typical line thickness for anime clean-up in pixels at HD resolution was not found on any readable page; tutorials say only that the width must be uniform across drawings.",
+  "The colour model chart: sources confirm per-character charts, a set palette and painters following shading lines, but no page read spells out the normal / shadow / second shadow / highlight columns or the night and evening variants; the dict structure in apply_to_code is an assumption.",
+  "Coloured visible outlines ('iro trace' in the sense of tinted line art) were not explained by any page read; the Japanese colour-design article only uses the term loosely, with a citation-needed tag.",
+  "Head turn: no written (non-video) source read gives the dip of the head in the middle, where the blink falls or how many frames the eyes lead; Tuts+ and Toon Boom pages returned HTTP 403. Only the arc rule, the three-pose plan and rough drawing counts are sourced.",
+  "Photography: readable sources list lighting, glow, blur, glints, gradients and filters in general terms; the studio vocabulary for specific effects and their typical strengths were not found. Anime News Network's credit guides and a colour-design interview returned HTTP 403.",
+  "Exact timesheet notation for holds, mouth flaps and camera moves on Japanese sheets (symbols, how a key versus an in-between cell is written) was only partly covered by the digital time sheet page.",
+  "No source gives the number of key drawings a typical cut has; only episode totals and the statement that it depends on the cut and on how far in-betweeners are trusted."
+ ]
+}
