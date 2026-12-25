@@ -282,6 +282,44 @@ EDIT.update({k: (2, 0, 1280, 704, 2, [(refs, f"{lead} {what}")]) for k, refs, le
     ("p28bk", ["E_p28b", "C_tibb_2"], KEEP + " Change only this:", "the two men have turned to face each other: the old man, at the left, has pulled off his right mitten and holds up his bare open right hand between them as he speaks gravely; the young man looks steadily at the old man's face. Nobody looks at us. " + FACE),
 )})
 
+# book-14, part 4 checked line by line against the tale (the owner found it full of faults). In the pictures themselves: stacks of firewood in the bakehouse
+# on the very night the village has none; on page 28 the woman smiles at us instead of barring the oven, and neither dough nor children are there; nobody
+# drew the small girl of page 30 or the eating of page 31, where people carry loaves INTO the bakehouse; on 31b the woman poses with a garden rake;
+# on page 25 the young man stands outside from the first line; on page 26 his hair is twice as long as on the pages around it.
+ONE = "Image 1 is a finished page of a picture book. Keep the place, the light and the painting style exactly."
+EDIT.update({k: (people, loaves, 1280, 704, 2, [(refs, f"{lead} {what}")]) for k, people, loaves, refs, lead, what in (
+    ("p25e", 1, 0, ["F_p25"], MEND, "the young man by the dark gap is gone, with his basket, his loaf and his hanging pot: where he stood there is only the wall of snow and the snowy ground, "
+     "and there is no red glow on the snow. The dark gap in the wall stays open and empty. The woman in the foreground is not changed. There is exactly one person in the picture."),
+    ("p25g", 4, 0, ["F_p25", "D_folk"], MEND, "the young man by the dark gap is gone, with his basket, his loaf and his hanging pot, and there is no red glow on the snow. Instead, in the mouth of the dark gap "
+     "stand three far-off people in long grey hooded cloaks, like the three of image 2, side by side, looking out; each is as small as the young man was. The woman in the foreground is not changed."),
+    ("p26h", 2, 0, ["F_p26"], MEND, "the young man's blond hair is shorter: it ends at his collar and does not fall over his shoulders or his chest. Nothing else about him changes."),
+    ("p28m", 2, 0, ["F_p28"], MEND, "all the firewood is gone: there are no logs by the door at the left and no logs in the arch under the oven, only bare stone floor and an empty dark arch. "
+     "The woman is not smiling: her face is stern, her mouth shut, and she looks at the young man, not at us. On the table lie six round lumps of pale raw bread dough on a floured board."),
+    ("p28k", 5, 0, ["F_p28"], KEEP + " Change only this:", "the woman now stands directly in front of the mouth of the oven, at the right, with her back to the oven and both arms stretched out wide to bar it; "
+     "her face is stern, not smiling, and she looks at the young man. The young man, at the left, holds the black iron pot by its wire handle in his right hand, down at his side; there is no pot on the table. "
+     "On the table lie six round lumps of pale raw bread dough on a floured board. All the firewood is gone: no logs by the door and none under the oven. "
+     "Three small children in brown clothes sit on the floor along the wall under the window, watching. Nobody looks at us."),
+    ("p28bl", 2, 0, ["F_p28b", "C_tibb_2"], MEND, "the stack of logs behind the table is gone: where it stood there is only the bare blue stone wall and the stone floor. There is no firewood anywhere in the picture. " + FACE),
+    ("p30l", 2, 0, ["F_p30"], MEND, "all the firewood is gone: the stack of logs behind the young man is gone, with bare stone wall in its place, and the arch under the oven is empty and dark, with no logs in it. "
+     "The young man's long coat is plain grey wool, not blue."),
+    ("p30g", 3, 0, ["F_p28"], KEEP + " Change only this:", "the young man holds the black iron pot by its wire handle low in front of him in his right hand; there is no pot on the table. "
+     "A small girl of five in a brown dress, with brown hair in two short plaits, stands close in front of him, her head no higher than his belt, and holds the round belly of the pot between both her small hands "
+     "to warm them, looking at the pot. The woman has let both her arms fall to her sides; she is not smiling; she looks down at the little girl's hands. "
+     "All the firewood is gone: no logs by the door and none under the oven. Nobody looks at us."),
+    ("p31l", 6, 0, ["F_p31"], MEND, "the three people far off in the lane have turned round and walk towards us, towards the house with the round red window at the left, their faces lit red. "
+     "The people at the open red door at the right carry nothing: there are no loaves and no steam in their hands; they are only going in at the door."),
+    ("p31t", 2, 1, ["F_p28b", "C_maud_3"], ONE, "Keep the old man at the left exactly, with his face, his big white moustache, his clean-shaven chin, his brown hat and his white fur coat. Change only this: "
+     "the young man is gone; in his place, at the right, stands the woman of image 2, in her brown dress and white kerchief, turned to the old man. She holds out one round brown loaf of bread in both hands, "
+     "and the old man takes it in his two grey-mittened hands. Both look at the loaf. The stack of logs is gone: behind the table is bare stone wall. The mouth of the oven behind them glows red with heat. "
+     "There are exactly two people in the picture. Nobody looks at us."),
+    ("p31c", 2, 1, ["F_p28b"], ONE, "Keep the young man at the right exactly, with his face, his blond hair to the collar and his grey coat. Change only this: the old man is gone; in his place, at the left "
+     "and lower down, stands a small boy of seven with short brown hair and a brown coat, his head no higher than the young man's chest. "
+     "The boy holds a torn piece of warm bread in both hands and looks up at the young man's face. The young man looks down at the boy; his own hands are empty. "
+     "The stack of logs is gone: behind the table is bare stone wall. The mouth of the oven behind them glows red with heat. There are exactly two people in the picture. Nobody looks at us."),
+    ("p31bl", 2, 0, ["F_p31b"], MEND, "the woman has turned her head to the young man beside her and looks at his face, serious, not smiling; she no longer looks at us. Instead of the big rake she holds a short iron fire shovel, "
+     "pointing down. All the firewood is gone: where the stack of logs stood there is bare stone wall and floor, and the arch under the oven is empty."),
+)})
+
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
