@@ -130,6 +130,23 @@ MRR 0,241, hits@10 0,406; GNN MRR 0,281, hits@10 0,609; GNN khi không cho xem h
 mã hoá câu hỏi) MRR 0,236, hits@10 0,494. Con số này dao động giữa các lần học: sáu lần học trước đó trên đồ thị
 gần giống cho GNN MRR từ 0,292 tới 0,358 và hits@10 từ 0,572 tới 0,624.
 
+**Đo lại ngày 2026-12-25, sau khi thêm 4 nguồn về anime và phối cảnh** (525 mục tầng 2–3, vẫn 120 câu cũ):
+
+| Cấu hình | recall@5 | recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|---|
+| embedder | 0,293 | 0,396 | 0,282 | 0,269 |
+| BM25 | 0,323 | 0,356 | 0,362 | 0,316 |
+| embedder + BM25 | 0,305 | 0,401 | 0,347 | 0,317 |
+| embedder + BM25 + GNN | 0,329 | 0,469 | 0,340 | 0,335 |
+| embedder + BM25 + reranker | 0,460 | 0,575 | 0,515 | 0,464 |
+| embedder + BM25 + GNN + reranker | **0,465** | **0,594** | **0,534** | **0,485** |
+
+Mọi cấu hình thấp hơn bảng trên một chút (đủ bốn chặng: recall@5 0,507 → 0,465, recall@10 0,605 → 0,594). Bộ đề chưa
+có câu nào hỏi về 47 kỹ năng mới, nên chúng chỉ đóng vai mục gây nhiễu; cần viết thêm câu hỏi cho 4 nguồn này mới
+biết memory trả lời phần anime tốt tới đâu. Thứ tự các cấu hình không đổi: reranker giúp nhiều nhất, GNN nâng
+recall@10 ở cả hai trường hợp. Dự đoán cạnh bị giấu trên đồ thị mới (1708 mục, 5700 cạnh): vector chữ thuần MRR 0,232,
+hits@10 0,375; GNN MRR 0,299, hits@10 0,551; GNN không xem hàng xóm MRR 0,247, hits@10 0,496.
+
 Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
 gì chắc chắn.
 
