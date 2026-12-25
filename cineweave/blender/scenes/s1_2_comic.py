@@ -10,6 +10,7 @@ Greyhallow đứng trước giếng, nhìn sang trái, máy nhìn từ phía c�
 bên). Khung hình 12 fps. sh1 1-96 | sh2 97-240 | sh3 241-408 | sh4 409-552 | sh5 553-804 | sh6 805-1200 | sh7 1201-1320 |
 sh8 1321-1392 | sh9 1393-1500 | sh10 1501-1632 | sh11 1633-1776.
 """
+import json
 import math
 import random
 
@@ -68,8 +69,14 @@ def build():
     eye(14, yard, 0.600, 0.150, 0.36)
     eye(84, yard, 0.400, 0.620, 0.44)
     eye(96, yard, 0.400, 0.625, 0.44)
-    hearth = flat.Glow(yard, 0.302, 0.668, 0.026, color=(1.0, 0.40, 0.12), strength=0.6, name="hearth").show(1).flicker(1, 96, seed=3)
-    hearth.show(97, False)
+    shut = json.loads((ART / "ch" / "props.json").read_text())["door_shut"]         # cánh cửa còn đóng, ánh bếp hắt qua khe cửa
+    DOORWAY = (shut["u"], 0.738)                                              # ngưỡng cửa ngôi nhà trên phông toàn cảnh
+    hold(C("door_shut", shut["h"], yard), 1, 96, shut["u"], shut["v"], sway=0.0, nod=0, breathe=0.0)
+    chink = flat.Glow(yard, shut["u"] + 0.004, shut["v"] - 0.006, 0.022, color=(1.0, 0.42, 0.12), strength=0.30, depth=-0.02, name="chink")
+    chink.show(1).flicker(1, 96, seed=3).show(97, False)
+    # cửa mở (từ sh4): ánh bếp trong ô cửa đã có sẵn trên phông, thêm vệt sáng bập bùng hắt ra ngưỡng cửa
+    doorglow = flat.Glow(yard, shut["u"], shut["v"] + 0.004, 0.050, color=(1.0, 0.45, 0.14), strength=0.22, name="doorglow")
+    doorglow.flicker(409, END, seed=1, step=4, depth=0.2)
 
     # ================= trong nhà (sh2, sh3, sh9): bếp bên trái, giường bên phải, cửa ở ngoài mép trái
     BED, SIT, DOG = (0.665, 0.905), (0.375, 0.955), (0.140, 0.965)
@@ -127,7 +134,6 @@ def build():
     # ================= ĐOÀN và TOÀN (phông yard_night)
     A, H = (0.600, 0.965), 0.187                                          # chân Ragnald ở chỗ ĐOÀN; chiều cao một người đứng ở đó
     k1 = lambda v: (0.090 + (v - 0.748) * 0.4455) / H                     # cỡ người ở chỗ TOÀN, theo độ xa (v)
-    DOORWAY = (0.303, 0.738)                                              # ngưỡng cửa trên phông toàn cảnh
     torches = []
 
     class Man:
@@ -192,8 +198,6 @@ def build():
         hold(g_far, f0, f1, *DOORWAY, scale=kd, sway=0.1)
         hold(f_far, f0, f1, DOORWAY[0] - 0.016, DOORWAY[1] + 0.006, scale=kd, sway=0.2, beat=7)
 
-    doorglow = flat.Glow(yard, 0.302, 0.668, 0.045, color=(1.0, 0.45, 0.14), strength=0.5, name="doorglow")
-    doorglow.flicker(409, END, seed=1, step=4, depth=0.2)
 
     # sh4 (12s): Gerwin mở cửa, gươm trong tay; trước mặt anh: Ragnald, Odric cưỡi la, những người lính cầm đuốc đứng thành
     # nửa vòng, người đàn bà vừa kêu cứu đứng lẫn trong đó
@@ -312,7 +316,7 @@ def build():
     kd = k1(DOORWAY[1])
     hold(lain, 1633, END, DOORWAY[0] + 0.018, DOORWAY[1] + 0.010, scale=kd, sway=0.0, breathe=0.0)
     hold(dog, 1633, END, DOORWAY[0] + 0.052, DOORWAY[1] + 0.018, scale=kd, sway=0.0, breathe=0.0)
-    hearth.show(1633).flicker(1633, END, seed=5)
+    doorglow.show(1633)
     path = [(0.385, 0.775), (0.470, 0.728), (0.600, 0.706), (0.760, 0.692), (0.920, 0.682), (1.100, 0.676)]
 
     def along(s):

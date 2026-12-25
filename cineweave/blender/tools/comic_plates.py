@@ -25,7 +25,8 @@ OUT = HERE / "art" / "comic" / "bg"
 # tones: hai sắc nền đất (RGB: mảng sáng, mảng sẫm). ink: nét mực là các điểm tối hơn mức này.
 # donors: các ô (u0, v0, u1, v1) chỉ có cỏ, để lấy mẫu bụi cỏ. keep: khoảng u không xoá gì (bóng cây đổ dài ở mép phải).
 # like: dùng lại mọi thông số của một phông khác. night: nhuộm ánh trăng, trời thành trời sao. moon: trăng bán nguyệt
-# (u, v của tâm, bán kính; theo bề ngang tranh, v âm = phía trên mép tranh gốc). warm: ô cửa (u0, v0, u1, v1) hắt ánh bếp.
+# (u, v của tâm, bán kính; theo bề ngang tranh, v âm = phía trên mép tranh gốc). warm: ô cửa (u0, v0, u1, v1) hắt ánh bếp
+# (warm_open: cỡ ô lọc bỏ nét mực mảnh khỏi mảng tối của ô cửa, cho ô cửa nhỏ).
 P = {
     "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
                  tones=((157, 174, 103), (140, 155, 92)),
@@ -38,7 +39,7 @@ P = {
                  donors=[(0.0, 0.905, 0.38, 0.975), (0.64, 0.905, 1.0, 0.975)]),
     "room": dict(src="comic-v4/bg_room.png", top=0.0, bottom=0.20, ground="dark"),
     # phông đêm: chính tranh ban ngày, nhuộm ánh trăng (night_grade) rồi nối trời sao; nét vẽ giữ nguyên nên cùng một nét với s1-1
-    "yard_night": dict(like="yard", night=True, top=0.62, moon=(0.570, 0.065, 0.021)),
+    "yard_night": dict(like="yard", night=True, top=0.62, moon=(0.570, 0.065, 0.021), warm=(0.270, 0.585, 0.330, 0.725), warm_open=7),
     "door_night": dict(like="door", night=True, warm=(0.385, 0.24, 0.62, 0.80)),
 }
 
@@ -247,6 +248,9 @@ def night_grade(im, p, h0):
         x0, y0, x1, y1 = int(u0 * w), int(v0 * h0), int(u1 * w), int(v1 * h0)
         hole = np.zeros((h, w), np.float32)
         hole[y0:y1, x0:x1] = (luma(im)[y0:y1, x0:x1] < 14)
+        if p.get("warm_open"):                                                           # ô cửa nhỏ: bỏ nét mực của khung cửa ra khỏi mặt nạ
+            k = np.ones((p["warm_open"],) * 2, np.uint8)
+            hole = cv2.dilate(cv2.morphologyEx(hole, cv2.MORPH_OPEN, k), np.ones((3, 3), np.uint8))
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         d = np.hypot((xx - (x0 + x1) / 2) / (x1 - x0), (yy - (y0 * 0.25 + y1 * 0.75)) / (y1 - y0))
         t = np.clip(1 - d / 0.75, 0, 1)[..., None]

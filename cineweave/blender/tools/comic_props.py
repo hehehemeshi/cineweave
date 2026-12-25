@@ -1,0 +1,129 @@
+"""Đạo cụ nhỏ vẽ bằng mã, đặt lên phông như một hình cắt (art/comic/ch/<tên>.png, chỗ đặt ghi trong props.json).
+
+    python tools/comic_props.py [--sheet file.png]
+
+door_shut: cánh cửa gỗ đóng kín của ngôi nhà trên phông yard_night, ánh bếp hắt qua khe cửa (đầu cảnh s1-2: nửa đêm, cửa
+còn đóng). Hình cắt phủ đúng ô cửa tối của tranh: mặt nạ lấy từ chính phông ban ngày (các điểm đen trong ô cửa), nên nét
+mực của khung cửa và phiến đá ngưỡng cửa giữ nguyên.
+"""
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+HERE = Path(__file__).resolve().parents[1]
+BG = HERE / "art" / "comic" / "bg"
+OUT = HERE / "art" / "comic" / "ch"
+
+INK = (12, 8, 8)                                                                         # BGR
+WOOD = ((66, 46, 40), (56, 38, 33))                                                      # ván cửa dưới trăng: hai sắc
+BAND = (78, 56, 48)                                                                      # thanh nẹp ngang
+LIGHT = (96, 182, 255)                                                                   # khe sáng
+HALO = (40, 118, 255)                                                                    # quầng quanh khe
+
+
+def wobble(n, rng, amp, step=40):
+    """Độ lệch mềm dọc một nét dài n điểm ảnh (nét vẽ tay không thẳng tuyệt đối)."""
+    k = max(2, n // step + 2)
+    return np.interp(np.arange(n), np.linspace(0, n - 1, k), rng.uniform(-amp, amp, k))
+
+
+def door_shut(plate="yard", rect=(0.270, 0.585, 0.330, 0.725), seed=4):
+    """rect = (u0, v0, u1, v1) bao quanh ô cửa trên phông (v theo chiều cao tranh gốc)."""
+    meta = json.loads((BG / "plates.json").read_text())[plate]
+    day = cv2.imread(str(BG / f"{plate}.jpg"))
+    W = day.shape[1]
+    top, H = meta["top"] * W, meta["base"] * W
+    x0, x1 = int(rect[0] * W), int(rect[2] * W)
+    y0, y1 = int(top + rect[1] * H), int(top + rect[3] * H)
+    crop = day[y0:y1, x0:x1]
+    dark = (crop.max(2) < 26).astype(np.uint8)
+    dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((31, 31), np.uint8))           # bỏ nét mực (mảnh), giữ mảng tối của ô cửa
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(dark)
+    hole = (lab == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)       # mảng đen lớn nhất = ô cửa
+    hole = cv2.morphologyEx(hole, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    ys, xs = np.nonzero(hole)
+    bx0, bx1, by0, by1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    hole = hole[by0:by1, bx0:bx1]
+    h, w = hole.shape
+    rng = np.random.default_rng(seed)
+
+    # ván dọc: bốn tấm, mỗi tấm một sắc, vài vệt thớ gỗ
+    im = np.zeros((h, w, 3), np.float32)
+    seams = [round(w * t) for t in (0.0, 0.26, 0.50, 0.76, 1.0)]
+    yy = np.arange(h)
+    for i in range(4):
+        a, b = seams[i], seams[i + 1]
+        im[:, a:b] = WOOD[i % 2]
+        for _ in range(3):                                                               # thớ gỗ: nét mảnh, ngắn
+            gx = rng.integers(a + 8, b - 8)
+            g0 = rng.integers(10, h - 90)
+            g1 = g0 + rng.integers(40, 80)
+            xs_ = (gx + wobble(g1 - g0, rng, 1.5, 20)).astype(int)
+            for y, x in zip(range(g0, g1), xs_):
+                im[y, x:x + 2] = im[y, x:x + 2] * 0.55
+    ink = np.zeros((h, w), np.float32)
+    for s in seams[1:-1]:                                                                # khe giữa các tấm ván
+        xs_ = (s + wobble(h, rng, 1.6)).astype(int)
+        for y, x in zip(yy, xs_):
+            ink[y, max(x - 3, 0):x + 3] = 1
+    for t in (0.20, 0.72):                                                               # hai thanh nẹp ngang
+        c0, c1 = round(h * t), round(h * (t + 0.085))
+        im[c0:c1] = BAND
+        for c in (c0, c1):
+            ys_ = (c + wobble(w, rng, 1.2, 30)).astype(int)
+            for x, y in zip(range(w), ys_):
+                ink[max(y - 3, 0):y + 3, x] = 1
+        for s in seams[:-1]:                                                             # đầu đinh
+            cv2.circle(ink, (s + (seams[1] - seams[0]) // 2, (c0 + c1) // 2), 4, 1, -1)
+    ink = cv2.GaussianBlur(ink, (0, 0), 0.9)[..., None]
+    im = im * (1 - ink) + np.array(INK, np.float32) * ink
+
+    # khe sáng: dưới chân cửa, dọc mép phải (bên then cài), một đoạn giữa hai tấm ván
+    chink = np.zeros((h, w), np.float32)
+    foot = np.array([np.nonzero(hole[:, x])[0].max() if hole[:, x].any() else h - 1 for x in range(w)])
+    for x in range(int(w * 0.06), int(w * 0.95)):
+        t = (x - w * 0.06) / (w * 0.89)
+        thick = 2 + 4 * max(np.sin(np.pi * min(max(t, 0.0), 1.0)), 0.0) ** 0.6
+        chink[int(foot[x] - 3 - thick):foot[x] - 3, x] = 1
+    edge = np.array([np.nonzero(hole[y])[0].max() if hole[y].any() else w - 1 for y in range(h)])
+    for a, b in ((0.09, 0.17), (0.31, 0.68), (0.82, 0.93)):
+        for y in range(int(h * a), int(h * b)):
+            chink[y, edge[y] - 7:edge[y] - 3] = 1
+    xs_ = (seams[2] + wobble(h, rng, 1.6)).astype(int)
+    for y in range(int(h * 0.82), int(h * 0.95)):
+        chink[y, xs_[y] - 1:xs_[y] + 2] = 0.85
+    chink = cv2.GaussianBlur(chink, (0, 0), 0.8)
+    halo = np.clip(cv2.GaussianBlur(chink, (0, 0), 9) * 2.2 + cv2.GaussianBlur(chink, (0, 0), 26) * 1.6, 0, 1)[..., None]
+    im = im + np.array(HALO, np.float32) * halo * 0.55
+    c = np.clip(chink * 1.25, 0, 1)[..., None]
+    im = im * (1 - c) + np.array(LIGHT, np.float32) * c
+
+    alpha = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 0.8)
+    rgba = np.dstack([np.clip(im, 0, 255), alpha * 255]).astype(np.uint8)
+    place = dict(plate=plate, u=round(float(x0 + bx0 + w / 2) / W, 5), v=round(float(y0 + by1 - top) / H, 5), h=round(h / W, 5))
+    return rgba, place
+
+
+PROPS = {"door_shut": door_shut}
+
+
+def main():
+    args = sys.argv[1:]
+    sheet = args[args.index("--sheet") + 1] if "--sheet" in args else None
+    meta = json.loads((OUT / "props.json").read_text()) if (OUT / "props.json").exists() else {}
+    for name, make in PROPS.items():
+        rgba, meta[name] = make()
+        print(name, rgba.shape[1], rgba.shape[0], meta[name])
+        if sheet:
+            cv2.imwrite(sheet, rgba)
+        else:
+            cv2.imwrite(str(OUT / f"{name}.png"), rgba)
+    if not sheet:
+        (OUT / "props.json").write_text(json.dumps(meta, indent=1))
+
+
+if __name__ == "__main__":
+    main()
