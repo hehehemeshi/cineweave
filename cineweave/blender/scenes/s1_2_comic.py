@@ -140,8 +140,9 @@ def build():
             self.glows = []
             if self.flame:
                 n = len(torches)
+                # quầng rộng hắt lên cỏ (sát phông, sau mọi người) và quầng nhỏ ngay trước ngọn lửa (trước người cầm, sau người đứng trước)
                 self.glows = [flat.Glow(yard, 0, 0, 0.11, strength=0.26, name="pool").flicker(409, END, seed=n),
-                              flat.Glow(yard, 0, 0, 0.024, color=(1.0, 0.78, 0.38), strength=1.0, depth=-0.9, name="halo")
+                              flat.Glow(yard, 0, 0, 0.024, color=(1.0, 0.78, 0.38), strength=1.0, depth=self.c.depth - 0.002, name="halo")
                               .flicker(409, END, seed=20 + n, step=2, depth=0.35)]
                 torches.append(self)
 
@@ -324,13 +325,13 @@ def build():
     line.insert(4, None)                                                  # chỗ của người lính chở Ermyn
     for i, m in enumerate(line):
         c = m.c if m else rider
-        lead = 1.75 - i * 0.15                                            # người đi đầu ở xa nhất
+        lead = 2.5 - i * 0.25                                             # đi hàng một; người đi đầu ở xa nhất
         c.show(1633).cut(1633)
         for g in (m.glows if m else []):
             g.show(1633)
         n = 0
         for f in list(range(1633, END, 6)) + [END]:
-            s = lead + (f - 1633) / (END - 1633) * 2.4
+            s = lead + (f - 1633) / (END - 1633) * 3.4
             u, v = along(s)
             k = k1(v) * (m.k2 if m else 1.0)
             up = (n + i) % 2
