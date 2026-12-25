@@ -5,6 +5,10 @@
 door_shut: cánh cửa gỗ đóng kín của ngôi nhà trên phông yard_night, ánh bếp hắt qua khe cửa (đầu cảnh s1-2: nửa đêm, cửa
 còn đóng). Hình cắt phủ đúng ô cửa tối của tranh: mặt nạ lấy từ chính phông ban ngày (các điểm đen trong ô cửa), nên nét
 mực của khung cửa và phiến đá ngưỡng cửa giữ nguyên.
+
+bed_shade: bóng tối dưới gầm giường loang ra nền nhà phía trước cái giường của Ermyn (s1-2). Gầm giường trong hình cắt là
+một dải tối mép thẳng; ở cận cảnh, dải ấy trông như một thanh đen cắt ngang khung hình. Đặt dải bóng này ngay dưới hình cắt
+cái giường thì mép dưới của gầm giường tan dần vào nền nhà.
 """
 import json
 import sys
@@ -107,7 +111,26 @@ def door_shut(plate="yard", rect=(0.270, 0.585, 0.330, 0.725), seed=4):
     return rgba, place
 
 
-PROPS = {"door_shut": door_shut}
+GLOOM = (26, 20, 24)                                                                     # màu gầm giường (DARK của tools/comic_cutouts.py)
+
+
+def bed_shade(bed="ermyn_bed_plead", drop=0.30, lap=0.02, side=0.04):
+    """Dải bóng rộng bằng hình cắt cái giường (thêm mỗi bên một đoạn side cho bóng tan dần ở hai đầu giường), cao drop lần
+    chiều cao hình cắt ấy: đặc ở mép trên (chồng lên đáy hình cắt một đoạn lap), tan dần xuống dưới."""
+    src = cv2.imread(str(OUT / f"{bed}.png"), cv2.IMREAD_UNCHANGED)
+    hb, wb = src.shape[:2]
+    m = round(wb * side)
+    foot = src[hb - 14:hb - 6, :, 3].astype(np.float32).mean(0) / 255                     # chỗ nào dưới đáy hình có giường
+    foot = cv2.GaussianBlur(np.pad(foot, m)[None], (0, 0), m / 2.5)[0]
+    h = round(hb * drop)
+    t = np.clip((np.arange(h) - hb * lap) / (h - hb * lap), 0, 1)
+    fall = (np.cos(np.pi * t) + 1) / 2                                                    # đặc -> tan, hai đầu đều êm
+    alpha = fall[:, None] * foot[None]
+    rgba = np.dstack([np.full((h, wb + 2 * m, 3), GLOOM, np.float32), alpha * 255]).astype(np.uint8)
+    return rgba, dict(of=bed, h=drop, lap=lap)
+
+
+PROPS = {"door_shut": door_shut, "bed_shade": bed_shade}
 
 
 def main():

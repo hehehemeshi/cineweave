@@ -74,7 +74,8 @@ def build():
     eye(14, yard, 0.600, 0.150, 0.36)
     eye(84, yard, 0.400, 0.620, 0.44)
     eye(96, yard, 0.400, 0.625, 0.44)
-    shut = json.loads((ART / "ch" / "props.json").read_text())["door_shut"]         # cánh cửa còn đóng, ánh bếp hắt qua khe cửa
+    props = json.loads((ART / "ch" / "props.json").read_text())          # đạo cụ vẽ bằng mã (tools/comic_props.py)
+    shut = props["door_shut"]                                            # cánh cửa còn đóng, ánh bếp hắt qua khe cửa
     DOORWAY = (shut["u"], 0.728)                                              # ngưỡng cửa ngôi nhà trên phông sân
     hold(C("door_shut", shut["h"], yard), 1, 96, shut["u"], shut["v"], sway=0.0, nod=0, breathe=0.0)
     chink = flat.Glow(yard, shut["u"] + 0.004, shut["v"] - 0.006, 0.022, color=(1.0, 0.42, 0.12), strength=0.30, depth=-0.02, name="chink")
@@ -87,6 +88,11 @@ def build():
     # Một người đứng cao RH: Gerwin đứng cao gần tới xà nhà, cái giường dài hơn người một chút, ghế cao ngang đầu gối.
     # Khung hình không rộng quá 0.41 và mép phải không quá u = 0.86 (xem floor_below trong tools/comic_plates.py).
     BED, SIT, DOG = (0.665, 0.905), (0.335, 0.955), (0.200, 0.972)
+    # bóng gầm giường loang ra nền nhà trước giường (tạo trước hai hình cắt cái giường nên nằm sau chúng): không có nó thì
+    # gầm giường là một thanh đen mép thẳng cắt ngang khung cận cảnh của Ermyn
+    under, bed_h = props["bed_shade"], RH * TALL["ermyn_bed_plead"]
+    gloom = C("bed_shade", bed_h * under["h"], room, FIRE)
+    hold(gloom, 97, 408, BED[0], BED[1] + bed_h * (under["h"] - under["lap"]) / room.H, sway=0.0, nod=0, breathe=0.0)
     asleep, plead = R("ermyn_bed_sleep2"), R("ermyn_bed_plead")
     f_lie, f_sit = R("fell_lie"), R("fell_sit")
     g_sit, g_up = R("gerwin_sit"), R("gerwin_guard")

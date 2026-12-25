@@ -170,8 +170,10 @@ def main():
             subtitles(mod.NAME, srt)
         burn = f"subtitles={srt}:force_style='FontName=serif,FontSize=13,Outline=1,MarginV=14'"
     audio = ["-i", str(wav)] if wav.exists() else []
+    # setsar=1: ghi rõ điểm ảnh vuông. Khung hình đã qua POST được ghi lại bằng OpenCV nên mất thông tin này; thiếu nó, file
+    # phim không ghi tỷ lệ hiển thị 9:16 (trình xem phải tự đoán).
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
-                    "-vf", burn, "-r", "24", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p",
+                    "-vf", burn + ",setsar=1", "-r", "24", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p",
                     "-crf", str(getattr(mod, "CRF", 20)), *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
                     "-movflags", "+faststart", "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
 
