@@ -205,6 +205,17 @@ NEW.update({k: (people, loaves, 1280, 704, 3, [(refs, f"{head} {what}")]) for k,
      "nobody is there: no people anywhere. The thorn hedge stands alone in the first light of the morning, with a little gold on its top twigs and long blue shadows on the snow. Three lines of footprints lead away from the hedge, up and out of the picture. The sky is clear and pale."),
 )})
 
+# Pages 30 and 31b drawn again from nearer by (book-7 kept the whole room and let the two stand about idle): the place is the oven alone.
+AT_OVEN = ("Paint a new page of a picture book in ink and watercolour, muted night colours. The place is image 1: the great stone oven of the bakehouse seen from near by, with its arched mouth, the stack of logs beside it and the end of the wooden table at the lower left. "
+           "Keep the oven where it is and as large as it is. {} The man is the man of image 2, the woman is the woman of image 3: the same faces, hair and clothes. They stand close before the oven, near to us, seen from the knees up, "
+           "and their heads are about as high as the top of the arch of the oven mouth. Exactly two people. " + RULES + " No trays and no bread anywhere. What happens:")
+NEW.update({k: (people, loaves, 1280, 704, 3, [(refs, f"{head} {what}")]) for k, people, loaves, refs, head, what in (
+    ("p30", 2, 0, ["D_oven", "C_corin_1", "C_maud_3"], AT_OVEN.format("But the oven is cold and dark, with no fire, no flames and no logs inside it, and a long black crack runs up its stone dome; the room is dim and blue."),
+     "the man stands at the left of the oven mouth and tips a small round black iron pot with both hands towards the dark mouth of the oven, so that one single red coal falls from the pot into the oven; the coal glows bright red and throws red light on his hands and face and on the stones of the oven mouth. The woman stands at the right of the oven mouth, her sleeves rolled up, her hands empty, and watches the coal, wondering."),
+    ("p31b", 2, 0, ["D_oven", "C_corin_1", "C_maud_3"], AT_OVEN.format("Inside the oven there are no logs and no flames, only a deep red glow, which lights the room warm and red."),
+     "the woman stands at the right of the oven mouth and holds a long iron rake in both hands, with which she draws one single glowing red coal out of the mouth of the oven to its stone edge. The man stands at the left of the oven mouth and holds a small round black iron pot open in both hands just under the edge, to catch the coal; he looks at the coal."),
+)})
+
 
 # Mending: a drawn picture that is nearly right is image 1, and only the one wrong thing is changed (drawing anew kept making the same mistake).
 MEND = ("Image 1 is a finished page of a picture book. Keep the whole picture exactly as it is: the place, the light, the painting style, and every person with face, hair, clothes, position and size. Change only this:")
@@ -227,6 +238,15 @@ EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{MEND} {what}")]) for
     ("p19be", 2, 0, "E_p19b", "the man presses his open right hand flat over his own mouth, so that his mouth is hidden behind his hand; his eyes are wide and unhappy."),
     ("p20e", 2, 0, "E_p20", "the old man does not drink: he holds the small white cup lower, in front of his chest, in his bare right hand, which has no mitten on it, and he looks down at the cup, grave. His left hand keeps its grey mitten."),
     ("p23e", 2, 1, "E_p23", "the fair-haired man stands inside the dark gap of the wall, in the middle of its opening, small, facing the woman, with one hand held out to her; nobody stands at the right of the gap any more."),
+)})
+# Part 4, mended from the nearest of three (book-7): pages 25, 26b, 28, 29b and 31 passed as drawn. And page 20 once more: the mitten.
+EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{MEND} {what}")]) for k, people, loaves, base, what in (
+    ("p20f", 2, 0, "E_p20b", "the old man's right hand, the hand that holds the small white cup, is bare: there is no mitten on it, and we see his bare fingers round the cup. His other hand keeps its grey mitten."),
+    ("p26e", 2, 1, "E_p26", "the fair-haired man holds the loaf in the crook of his left arm only; with the finger and thumb of his right hand he holds the top button of his own grey coat, at his throat, as one about to pull it off."),
+    ("p27e", 2, 0, "E_p27", "in the black iron pot on the snow there are no flames and no smoke: one single red coal lies in the pot, with a small red glow."),
+    ("p28be", 2, 0, "E_p28b", "the old man has turned towards the young man and holds up his bare right hand, open, without a mitten, between them, as he speaks gravely; the young man has turned his head and looks at the old man."),
+    ("p29e", 2, 0, "E_p29", "the standing man wears a long grey hooded cloak that reaches to his ankles, the same grey as the child's, instead of his jacket and trousers, and he has a dark moustache; he has turned his head and looks down at the little girl."),
+    ("p29g", 1, 0, "E_p29", "the standing man is gone: there is no man in the picture, only the little girl alone before the wall of snow, with her small hand laid flat upon the snow of the wall."),
 )})
 
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
