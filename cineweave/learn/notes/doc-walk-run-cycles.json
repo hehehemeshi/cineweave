@@ -1,0 +1,1468 @@
+{
+ "source": {
+  "id": "doc:walk-run-cycles",
+  "kind": "doc",
+  "title": "Walk and run cycles for a cartoon character: the four key poses, frames per step, hip and foot mechanics, arm swing, personality walks, looping, a simple run and a skip (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://en.wikipedia.org/wiki/Walk_cycle",
+  "area": "animation",
+  "software_seen": "none (written pages read 2026-12-25; examples refer to Maya, Blender, After Effects, Adobe Animate and a 2D bone-rig editor)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Walk_cycle",
+   "https://en.wikipedia.org/wiki/Walking",
+   "https://en.wikipedia.org/wiki/Gait_(human)",
+   "https://en.wikipedia.org/wiki/Running",
+   "https://en.wikipedia.org/wiki/Skipping_(gait)",
+   "https://rustyanimator.com/walk-cycle-animation/",
+   "https://rustyanimator.com/animation-walk-cycle/",
+   "https://rustyanimator.com/run-cycle/",
+   "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes",
+   "https://anim.works/walk-cycle/",
+   "https://geturna.com/en/guides/walk-cycle-blender",
+   "https://irendering.net/creating-a-walk-cycles-animation-in-blender-with-irender/",
+   "https://www.hyperpad.com/documentation/art-studio-tutorial-create-a-walk-animation",
+   "https://pixnote.net/en/learn/animate-walk-cycle/",
+   "https://frameanim.org.in/tutorials/walk-cycle",
+   "http://animationhelper.blogspot.com/2010/02/walk-cycles-angry-animator.html",
+   "https://animation.monmouth.edu/instruct/animation/walk-cycle/",
+   "https://openlab.bmcc.cuny.edu/mmp260-1300-s2021/week-7/",
+   "https://idearocketanimation.com/27285-animate-a-walk-cycle/",
+   "https://studioliddell.com/news/animation-walk-cycles-masterclass-build-studio-quality",
+   "https://animost.com/tutorials/tips-for-animating-walk-cycles/",
+   "https://spotlightfx.com/blog/walk-cycle-animation-beginners-guide-to-creating-realistic-movement",
+   "https://cgtyphoon.com/animation/human-walk-cycle-animation-for-30-fps/",
+   "https://natashagamedesign.wordpress.com/2021/01/18/character-walk-cycles/",
+   "https://modellingyourdreams.wordpress.com/2012/02/24/five-walking-cartoon-cycles/",
+   "https://bucksanimation.blogspot.com/2024/02/animate-sneaky-walk-with-monty.html",
+   "https://www.adobe.com/uk/creativecloud/animation/discover/animation-run-cycle.html",
+   "https://uabblazermedia.com/2025/10/walking-running-animations-how-they-work-how-to-make-one/",
+   "https://toxigon.com/how-to-animate-a-running-cycle",
+   "https://blogs.ulster.ac.uk/rachaellowry/2021/03/27/assignment-2-animation-studies/",
+   "https://blog.makko.ai/animation-loop-points/"
+  ]
+ },
+ "summary": "Notes from written pages on walk and run cycles. A cycle is two steps, each built from four poses: contact (legs widest, heel strike), down (lowest, front knee bends), passing (free leg swings past the straight supporting leg) and up (push-off, highest). At 24 fps the common layout is 12 frames per step with keys on 1, 4, 7, 10 and 13, and the step length sets the mood: about 8 frames for a slow run or bouncy walk, 12 brisk, 16 a stroll, 20 tired, 24 a slow step or sneak. The pages then give the mechanics that make it convincing: the pelvis dips and rises twice per cycle and shifts over the standing foot, hips and shoulders counter-rotate, the foot rolls heel to toe and stays locked while planted, arms oppose the legs with a frame or two of drag, and the loop closes one frame before the repeated pose. A run adds a flight phase, a forward lean and bent arms; a skip is a step plus a hop on the same foot. Most useful for coded animation: every part can be written as a periodic function of one phase value, with the far limbs half a cycle out of phase and the ground speed tied to stride.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A walk cycle is a short run of drawings that is looped so that each step does not have to be animated separately. The encyclopedia entry breaks it into four key frames (forward contact, a passing pose, back contact, the second passing pose) and also names the four poses animators use to control weight and balance: contact, down, passing and up. Legs, arms, hips, torso and head all have to be coordinated for the result to read as a natural walk.",
+   "page": "https://en.wikipedia.org/wiki/Walk_cycle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One cycle is two steps: the four poses with one leg leading, then the same four with the sides swapped, joined so that no seam is visible. In a rigged 3D workflow the second step is made by copying each pose of the first step and pasting it flipped half a cycle later.",
+   "page": "https://geturna.com/en/guides/walk-cycle-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Contact pose: the leading heel is on the ground with the toes still lifted, placed on the spot where the foot is meant to land; the trailing foot touches only with its toes, heel raised; the legs are at their widest; the pelvis sits between the two feet, slightly forward; the arm opposite the leading leg is forward. This pose fixes stride length and the rhythm of the walk, so it is drawn first. Second page (idearocketanimation.com): In the contact (heel-to-toe) pose the front leg is straight and the back leg only slightly bent, and ground contact is light: just the edge of the front heel and the toe of the back foot. Listed faults for this pose are knees bent too much and too much of the feet on the ground.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Down pose (weight acceptance): the pelvis reaches its lowest point, the front knee bends to absorb the weight and the front foot becomes flat; the trailing toe is still touching but carries little weight and its heel is still up. The drop should stay small, otherwise the pose reads as a squat.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Further detail on the extremes: in the down pose the knee of the planted leg bends deeply, hips and spine curl forward and the arms are at the widest point of their swing; in the up pose the planted foot pushes the body to its highest point and the hips and spine tilt up and back, stretching the planted leg. Throughout a normal walk the torso is tipped slightly forward, because walking is a repeated fall that is caught by the next foot; a faster gait leans more.",
+   "page": "https://rustyanimator.com/walk-cycle-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Passing pose: the supporting leg is straighter than in the down pose (not locked unless the style is stiff), the swinging foot goes by close to the supporting ankle with its toes slightly raised so it does not scuff, and the pelvis is as nearly over the supporting foot as it gets. Second page (idearocketanimation.com): At the passing pose the free leg is bent with the knee leading, the planted leg is straight and the arms hang by the sides. The passing foot should only just clear the ground; lifting it high is listed as a fault for an ordinary walk.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Up pose (push-off and rise): the body rolls onto the ball of the trailing foot so its heel lifts, the pelvis reaches its highest point, and the swinging leg reaches forward toward the next heel strike.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Standard layout at 24 fps with 12 frames per step: contact on frame 1, down about frame 4, passing on 7, up about 10, opposite contact on 13, then 16, 19, 22, and frame 25 is the same pose as frame 1. The same numbers are given by at least five of the pages read (one overview page puts the first up on frame 9). For a step of another length the order is kept and the frames are spread in the same proportion. Second page (hyperpad.com): The same layout counted from zero for a one-second looping clip: contact 0, down 3, passing 6, up 9, opposite contact 12, down 15, passing 18, up 21, and frame 24 repeats frame 0. The clip is a walk in place: the root does not move and the game supplies the forward travel.",
+   "page": "https://geturna.com/en/guides/walk-cycle-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Numeric walk values from a 2D bone-rig tutorial (one clip, so read them as proportions): hip height 62.0 at contact and passing, 59.8 at down and 64.2 at up, i.e. a bounce of about plus or minus 3.5 percent of hip height (percentage is my calculation); hip rotation swings within plus or minus 1.4 degrees; each upper arm sweeps about 60 degrees in total, in opposite phase to the other arm; forearms change only about 10 degrees and the hands a few degrees, trailing the swing; the chest counter-rotates about 1.4 degrees each way, the head angle changes about 2 degrees and the spine bone stays constant.",
+   "page": "https://www.hyperpad.com/documentation/art-studio-tutorial-create-a-walk-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same tutorial interpolates the leg keys linearly: strong easing at the contact, passing and up poses makes the feet hesitate at each key. Checks on ghosted frames: a planted foot should move backward by equal amounts in a walk in place, the free foot should trace a clean arc, and the free knee must bend at passing or the straight leg appears to slide through the planted one. A planted foot that reverses direction reads as sliding.",
+   "page": "https://www.hyperpad.com/documentation/art-studio-tutorial-create-a-walk-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand-drawn layout at 12 drawings per second: the cycle is drawings 1 to 12 and repeats on 13; keys are 1 contact, 2 recoil (the low point), 5 high point, 7 opposite contact, 8 recoil, 11 high point, with the passing drawing treated as an in-between. The contact goes straight into the recoil with nothing between them, because an in-between there makes the footfall soft and mushy.",
+   "page": "http://animationhelper.blogspot.com/2010/02/walk-cycles-angry-animator.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In that cartoon-style tutorial the body drops between half a head and one head at the recoil to keep the walk bouncy, and keeping the figure at one height all the way through is named as the typical beginner error. Moving the high point one drawing earlier makes the character light and springy; one drawing later makes it heavier, with a slower rise out of the recoil.",
+   "page": "http://animationhelper.blogspot.com/2010/02/walk-cycles-angry-animator.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The smallest useful walk is four drawings per step, eight per cycle (contact, down, passing, up, then the other side); at 12 fps that cycle lasts about two thirds of a second. Other pages agree that 8 drawings loop acceptably and that 12 to 16 look smoother; a school handout builds it up as 2 keys (contact, passing), then 4 frames, then 8 with down and up added.",
+   "page": "https://frameanim.org.in/tutorials/walk-cycle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Real walking works like an inverted pendulum: the body vaults over a stiff supporting leg, so the centre of mass is highest when that leg passes vertical (mid-stance) and lowest when the legs are spread; in running it is the reverse, lowest at mid-stance because the leg bends to absorb the landing. Animation layouts shift the walk's high point later, to the push-off (up) pose, and one beginner page puts it at passing; the pages agree only that the low point follows the contact.",
+   "page": "https://en.wikipedia.org/wiki/Walking"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing table from a university handout (it follows the Richard Williams method), by total frames in a two-step cycle at 24 fps: 8 very fast run; 12 run or very fast walk; 16 slow run or 'cartoon' walk; 24 brisk, businesslike natural walk; 32 leisurely stroll; 40 elderly or tired person; 48 slow step; 64 very slow, dramatic walk. Halved, that is 4, 6, 8, 12, 16, 20, 24 and 32 frames per step. The per-step and steps-per-second columns on this page and on a student blog that reproduces the table contain arithmetic slips, so only the cycle totals are relied on here.",
+   "page": "https://animation.monmouth.edu/instruct/animation/walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three working speeds given by two tutorials: 8 frames per step (16-frame cycle) brisk or hurried, 12 per step neutral, 16 per step (32-frame cycle) heavy, relaxed or strolling. Another page gives 8 to 10 for fast walks and 14 to 18 for slow ones; two more quote cycle lengths of 12 to 20 frames for fast walks and 28 to 40 or more for slow, heavy ones. Second page (cgtyphoon.com): At 30 fps: 30 frames per cycle is the standard one-second walk, 20 to 24 a fast walk, 40 to 45 relaxed and 60 slow. A 60-frame slow walk places the keys at 1 contact, 8 down, 15 passing, 23 up, 30 opposite contact, 38, 45, 53, with frame 60 repeating frame 1 (export 1 to 59).",
+   "page": "https://anim.works/walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Weight is set by where time is spent inside the step: a heavy character stays longer in the down pose, a light one longer in the up pose. Other pages say the same in other words: lingering at the bottom reads heavy, snapping upward reads springy, and a heavy character gets a deeper down pose with more time to recover. Second page (studioliddell.com): A studio article points out that the intervals between the beats of a step do not have to be equal, and that treating every pose the same gives a floaty walk; weight comes from letting the body take time to settle over the supporting foot. The pelvis path is its main diagnostic: it must dip into the down position, travel through support and rise into the next step, never run as a flat line.",
+   "page": "https://geturna.com/en/guides/walk-cycle-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The hips trace a wave: level at the contacts, lowest on the down poses, highest on the up poses, two dips and two rises per cycle. A flat hip path looks robotic and a shallow down pose looks floaty. A motion path drawn for the head should show two evenly spaced rises and falls per cycle.",
+   "page": "https://irendering.net/creating-a-walk-cycles-animation-in-blender-with-irender/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Seen from the front, the pelvis drifts toward the supporting leg during the down and passing poses and then moves across for the next step; the centre of mass should be over the planted foot at passing. The shift stays subtle unless the walk is stylised. Forward speed of the root should be even from step to step, because uneven speed reads as a limp.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hip tilt in the front view: one step-by-step tutorial raises the hip on the side of the lifted leg at the passing pose and adds a strong weight shift over the planted foot, while another tutorial describes the pelvis dropping toward the free leg. The pages therefore disagree on the direction of the tilt; they agree that the hips rotate toward the leading foot at contact and reach their lowest and highest rotation at the down and up poses.",
+   "page": "https://rustyanimator.com/animation-walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pelvis and ribcage turn in opposite directions about the vertical axis: at contact the pelvis is turned toward the stepping leg and the shoulders toward the forward arm; through passing both return toward neutral and then reverse. Starting values: pelvis about 5 to 10 degrees each side at the contacts, chest about 3 to 8 degrees the other way. The twist is spread along the spine instead of sitting in one joint, and the head is kept steady. For a relaxed walk the shoulders are smaller or later than the hips; a confident walk gets a larger shoulder swing.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Offsets in a 24-frame cycle from the same step-by-step tutorial: the upper body turns opposite the hips at contact; its forward-back rocking peaks two frames after the down pose (frames 6 and 18) and its side tilt two frames after the passing pose (9 and 21); the head counters the chest and lags at least one more frame than the body. The first pass is deliberately exaggerated and toned down in clean-up. Second page (anim.works): The head stays roughly level and bobs only slightly; too much bob makes the character look as if it is pecking. Other pages add that the head should have the smoothest path of any part, with a small delay at the neck so it follows the body.",
+   "page": "https://rustyanimator.com/animation-walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Order of work that the tutorials share: hips and feet first with the upper body hidden (contacts, then passing, then down and up), then torso and head, then arms, then clean-up of knees, toes and arcs. Knee pops (a hitch in the knee's spacing) are fixed late, frame by frame, with hip and foot adjustments, because fixing them before the hips are final means doing it twice. The cycle is built in place and the loop verified before the character is made to travel.",
+   "page": "https://rustyanimator.com/animation-walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Arms swing opposite the legs: the arm on the side of the forward leg is back. The arm extremes are set on the contact poses and the arms hang at the sides on the passing poses; the forward elbow is slightly bent and straightens as the arm swings back. Width of swing carries energy and mood: broad for confident, small for timid, held close for nervous.",
+   "page": "https://idearocketanimation.com/27285-animate-a-walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A more detailed arm pass: the swing-back extreme of the upper arm is keyed on the down poses (frames 4 and 16), where the arms are widest, not on the contacts; the shoulder drops at the passing poses like a pendulum at the bottom of its swing; the elbow reaches its extreme two frames after the upper arm (6 and 18) and the hand two frames after the elbow (8 and 20), a four-frame offset that may be reduced later. From the front the hand follows a narrow figure of eight. Second page (anim.works): Simpler rule for overlap from three other pages: shift the arm keys one or two frames away from the leg keys, let the arm trail slightly behind the shoulder and the wrist behind the forearm. Arms that hit their poses on the same frames as the legs look stiff, and mirrored limbs landing together ('twinning') is listed as a fault.",
+   "page": "https://rustyanimator.com/animation-walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Secondary parts follow the same rule down a chain: in the rig tutorial a three-bone scarf has its base, middle and tip reaching their extremes in turn, the tip about three frames (an eighth of the cycle) after the base. A studio article adds that hair, cloth and facial detail go on only after feet, hips and spine are locked.",
+   "page": "https://www.hyperpad.com/documentation/art-studio-tutorial-create-a-walk-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Foot roll in three phases: heel strike at contact (ankle turned so the heel is down and the toes up, the foot staying where it lands), flat at the down pose, toe-off toward the up pose. For the trailing foot: already on its toes at contact, toes planted with a lighter heel at down, heel rising between passing and up while the toes tip down to stay in touch longer, toes releasing just before the next contact. The toes must be the last thing to leave the ground; a foot that lifts all at once makes the walk floaty. Second page (rustyanimator.com): Details of the swinging foot: from the front the feet land close to the centre line and move outward while in the air, so the foot arcs in more than one view. Letting the software blend heel lift and foot rotation during the pick-up gives a muddy lift, so the frames just after the foot leaves are set by hand; the run tutorial from the same author drops the heel roll one frame early for a cleaner pick-up.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Locking a foot without constraints: mark the range of frames in which each foot is planted, keep its world position constant across that range, rotate it only for the roll with the point of contact fixed, and correct any drift with tiny translations. The check is repeated after curves are smoothed, since smoothing reintroduces drift. Self-test: scrub while watching only the planted contact points and the pelvis path.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stride is the distance between the feet at contact; a starting value of about 1.0 to 1.5 foot lengths heel to heel is given (one source only). A longer stride brings more bounce and hip travel; a short stride reads as cautious or tired. The pelvis must advance per step by exactly the distance the planted foot covers.",
+   "page": "https://cursa.app/en/page/character-animation-starter-kit-building-a-walk-cycle-with-contacts-passing-and-extremes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Measured human walking: about 60 percent of the cycle is stance and 40 percent swing for each foot, with a period in every step when both feet are down; running instead has a suspended phase with neither foot down. Stance-phase knee bend averages about 15 degrees. Converted for a 24-frame cycle: each foot is down about 14 frames and in the air about 10, with roughly 2 frames of double support at each contact (conversion is mine, not from the source).",
+   "page": "https://en.wikipedia.org/wiki/Gait_(human)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Walk in place versus travelling walk: when the figure travels, the planted foot stays fixed on the ground until it lifts; in a walk in place the body stays centred and the planted foot moves steadily backward as if the ground were passing under it. The in-place version loops more easily because the figure never leaves its spot. Feet must not dip below the ground guide line.",
+   "page": "https://frameanim.org.in/tutorials/walk-cycle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Making the cycle travel: move the root forward by one step length per step, with the step length measured on the contact pose. In Blender the looping channels use a Cycles F-curve modifier set to repeat the motion, and only the root's forward channel is set to repeat with offset so each repetition starts where the last one ended. If the feet slide, root travel and step length do not match. Second page (idearocketanimation.com): A compositing route for a rig that walks in place: put a marker under the front heel and move the whole character layer frame by frame so the heel stays on the marker. The page notes that the body's forward movement is not regular within a step, so the correction is made on every frame instead of with one constant velocity.",
+   "page": "https://geturna.com/en/guides/walk-cycle-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two different errors both get called foot slide: the planted foot visibly moving across the floor because body travel and foot do not agree, and a foot that stays put while the pelvis fails to shift over it, so the body seems to slide in place. The repair is to lock the supporting foot for its contact window and then adjust root and hips around it; scaling the foot or hiding the error with blur is ruled out.",
+   "page": "https://studioliddell.com/news/animation-walk-cycles-masterclass-build-studio-quality"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand-drawn trade-off: drawing one cycle in place and repositioning it saves drawings, but arcs are harder to judge and the feet are harder to register to background elements, so that tutorial teaches the walk across the screen first. Its example spaces the two contacts about 2 inches apart and puts the repeat contact about 4 inches from the first, tracing the second half from the first with the limbs swapped. Two horizontal guide lines keep the feet from drifting up or down the page.",
+   "page": "http://animationhelper.blogspot.com/2010/02/walk-cycles-angry-animator.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "This tutorial lists linear spacing (the same distance every frame) as a mistake and asks for fast movement into the down pose and slow movement over the up pose. Other pages ask for equal distances per frame on the planted foot of a walk in place. The two fit together if the first is read as being about the body's vertical path and the second about the ground contact (that reading is mine). Zigzag instead of smooth arcs on wrists, head and hips is also listed as a fault.",
+   "page": "https://anim.works/walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Loop rule: contacts on 1, 13 and 25 share one body position and 25 is identical to 1, so the loop is previewed and rendered as frames 1 to 24; including 25 shows the same pose twice and produces a hitch. The 30 fps and 12 fps pages say the same thing for their own counts: the last displayed frame is the one just before the first pose.",
+   "page": "https://animation.monmouth.edu/instruct/animation/walk-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Diagnosing a hitch by how often it happens: a freeze once per cycle is a duplicated first and last frame (at 12 fps one frame is about 83 ms, so the doubled pose stays about 167 ms) and is cured by deleting the last frame; a snap once per cycle means the gap across the wrap is larger than the other gaps and needs one in-between there only; a catch twice per cycle means the two halves do not match, often one half having an extra frame (an odd total), unless a contact is held on purpose; the whole sprite jumping on one frame is an anchor that drifts relative to the cell.",
+   "page": "https://blog.makko.ai/animation-loop-points/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Loop inspection routine: play at quarter speed and watch one element per pass (feet, hips, head height, silhouette); cut a clip of the last three and first three frames; onion-skin frame 1 over the last frame; overlay the two contact poses with one mirrored and compare hips, trailing foot and head height. When a walk follows an idle, start it on a contact pose, the pose nearest a standing stance, and when a cycle is interrupted resume at the stored frame instead of at frame 0. Second page (studioliddell.com): The first and last poses must match in planted foot, pelvis position, torso angle, arm swing and head orientation, not only in silhouette; a small mismatch in any value pops on every repeat. The loop is tested at delivery speed and also played in reverse, which exposes broken arcs.",
+   "page": "https://blog.makko.ai/animation-loop-points/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Symmetry checks: the second recoil should closely match the first, and each contact is flipped against its partner so neither looks bigger, smaller or differently angled; a mismatch makes the walk limp. A 3D page adds: mirror poses, not curves, and after mirroring confirm the planted feet are on the ground and toe angles did not flip. In a side-view 2D rig the limbs are labelled front and back (depth), not left and right, so a mirror-pose tool gives wrong limbs and the opposite contact has to be entered directly.",
+   "page": "http://animationhelper.blogspot.com/2010/02/walk-cycles-angry-animator.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Mood changes by adjusting the same poses: happy or excited has more bounce (a higher up pose), possibly faster timing, close to a skip; sad has less bounce, slower timing, a slouch and little arm swing; angry has hard foot strikes, more forward lean and a tighter arm swing; sneaky has a lower overall height, slow timing and careful foot placement. Second page (natashagamedesign.wordpress.com): Reference notes for four attitudes: happy has larger arm and leg movement, relaxed motion and a head that sways with the body; sad has hands in pockets, slow pace, dragging feet, a slouched back and eyes down; angry is purposeful with a stiff head facing forward and stronger leg action; sneaky is slow with a wider reach of the legs, a bent back, quiet steps and very little hand movement. The same post names the poses contact, recoil (down), passing and high point (up), with the arms furthest from the body at the recoil and closest at passing.",
+   "page": "https://spotlightfx.com/blog/walk-cycle-animation-beginners-guide-to-creating-realistic-movement"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Recipe for a sad walk from a course handout: bring the up and down poses closer together in height so the bounce almost disappears, lean the body forward, let the arms hang without swinging, and make the contact and down poses last longer than the passing and up poses. A student study adds dragging feet kept close to the ground and a head that hangs forward of the body.",
+   "page": "https://openlab.bmcc.cuny.edu/mmp260-1300-s2021/week-7/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Variations suggested for the rigged walk: cautious has a shorter stride, less arm swing and feet that stay planted longer; confident has the chest lifted slightly and a clearer arm swing; heavy has a deeper down pose and more recovery time. Other pages add: a child leads with the chest, lets the arms swing freely and gets extra bounce in the up pose; a tired adult has a short stride, a delayed head and drooping, late arms; a soldier has stiff arms and square shoulders; a swagger exaggerates hip and shoulder rotation.",
+   "page": "https://www.hyperpad.com/documentation/art-studio-tutorial-create-a-walk-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hobbyist's pose notes for cartoon walks (single source, low confidence): a 'double bounce' walk for happiness and rhythm, keyed every 6 frames (1, 7, 13, 19, 25), described as the character going up and down as it walks (the name implies two bounces per step; the page does not spell that out); an angry walk keyed every 5 frames with the spine tilted forward; a proud walk with the spine arched back, the chin raised and the passing pose on frame 13; a sneak that starts with the spine tilted back and the arms raised and tips forward by the passing pose on frame 20.",
+   "page": "https://modellingyourdreams.wordpress.com/2012/02/24/five-walking-cartoon-cycles/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A class exercise turns a basic walk into a sneak: the basic walk is a 32-frame cycle (16 frames per step) on the spot; its keys are scaled out to a 48-frame cycle (24 per step); the toes touch the ground first instead of the heel; extra downward body motion is added on frames 9 and 33; the legs are lifted high on frames 21 and 45; the body leans forward at 9 and 33 and back at 21 and 45; overall vertical motion is increased. Another page describes a sneak as feet set down gently with exaggerated up and down, and a third keeps shoulder motion small and the arms tight.",
+   "page": "https://bucksanimation.blogspot.com/2024/02/animate-sneaky-walk-with-monty.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Running differs from walking by an aerial (float) phase in which no foot is on the ground; it begins after toe-off and ends at the next footstrike. At footstrike the knee is already bent and the ankle slightly ahead of the body; at mid-stance the bent supporting knee is under the trunk; at toe-off hip, knee and ankle are at full extension; in the swing the folded leg passes under the trunk and the knee starts to extend just before landing.",
+   "page": "https://en.wikipedia.org/wiki/Running"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Upper body of a real runner: each arm is paired with the opposite leg; the elbow is bent to about 90 degrees or less; the hands travel between hip height and about mid-chest; the upper arm swings from alongside the trunk to about 45 degrees behind it and does not cross in front of the trunk; the trunk stays stable with only slight rotation and a slight forward tilt. Sprinters land on the forefoot and the heel usually does not touch.",
+   "page": "https://en.wikipedia.org/wiki/Running"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 16-frame run at 24 fps (8 frames per step, a key every 2 frames): 1 contact, 3 down, 5 passing, 7 up, 9 to 15 the mirrored four, 17 a copy of 1. Contact: front leg straight for stretch, hips turned toward the front leg, chest against hips, head against chest, arms against legs, with more lean and twist than a walk. Down: lowest point, strong forward bend, leading foot flat and taking weight, back foot leaving from its toes. Passing: strong weight shift over one straight planted leg, limbs at their halfway point. Up: highest point, body bent backward, both feet off the ground. The defining difference from a walk is that both feet are in the air for at least 2 frames. Overlap in that run is built by sliding rotation keys later than the pose keys: hips about 1 to 2 frames, chest about 2 to 3, head about 3 to 4 (the forward-back rotation carries the largest delay). Polish targets named: knee pops, the foot slapping the ground like a wall, floatiness, and overlap on toes and hands. The overall motion is toned down or pushed before small details are fixed.",
+   "page": "https://rustyanimator.com/run-cycle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A beginner run of 8 drawings (no more than 10 advised): 1 contact with the heel on the floor, the other leg bent behind and the arms opposed; 2 down, limbs gathered toward the centre and body and head lower; 3 a push pose in which the supporting leg extends, the other knee drives forward and the body rises and moves forward; 4 up, both feet off the floor, elbows bent, head higher than in any other drawing; 5 to 8 the same with sides swapped. Work starts from the contact pose, over drawn floor guide lines so the footfalls stay consistent.",
+   "page": "https://www.adobe.com/uk/creativecloud/animation/discover/animation-run-cycle.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Differences from a walk listed on that page: the back foot leaves the ground before the front foot lands, and how far back it is at that moment sets the speed of the run; the body is angled forward, with the front of the head about over the toes at contact; the arms are at full stretch at the high, airborne pose instead of at the contact; the elbows stay bent, because straight swinging arms make the runner look as if marching. Repeating background elements help sell a run drawn in place.",
+   "page": "https://www.adobe.com/uk/creativecloud/animation/discover/animation-run-cycle.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another written guide uses five run poses: contact, down (lowest), passing, up (kick-off) and air, with the air or up pose the highest; the author draws them one per frame at 15 fps. The arms bend and drag as they swing, the arm opposite the contact leg is forward, the head bobs slightly, and equal foot spacing keeps the run at a constant rate without sliding. For the walk the same guide asks for more in-betweens and only slight height differences between poses. A further page gives 12 to 24 frames as the usual length of a run cycle, shorter for faster runs. Second page (hyperpad.com): A run is built as its own cycle with different contact timing and an airborne phase; speeding up the walk does not produce one. A student post also delays the forearms and hands behind the upper arms in the run and bends the toes with the landing and take-off.",
+   "page": "https://uabblazermedia.com/2025/10/walking-running-animations-how-they-work-how-to-make-one/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Skipping combines a step and a hop. Unlike walking and running its footfalls are not evenly spaced in time, and it has both a flight phase (like a run) and a double-support phase (like a walk). In the alternating (bilateral) form the skipper steps onto the lead foot, hops and lands on that same foot, swings the other foot ahead and repeats with the new lead foot; in the one-sided form the same foot always leads. Children usually take it up at about four and a half years old.",
+   "page": "https://en.wikipedia.org/wiki/Skipping_(gait)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A student's notes on animating a skip (single informal source): a 32-frame timeline for the cycle; a forward-leaning pose and a backward-leaning pose, the body leaning slightly back at the top of the hop; an anticipation before each landing and before the next hop; legs extended at take-off and landing; one leg held tight to the body during the leap; heel landings and toe take-offs. Faults found in the first pass: too little screen time at the top of the hop, knees splaying, rushed timing, and landings and holds without enough weight.",
+   "page": "https://blogs.ulster.ac.uk/rachaellowry/2021/03/27/assignment-2-animation-studies/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fault table from one page: sliding planted foot (lock it for the contact period); no down pose, so no weight (lower the body after contact); stiff torso (add hip and chest rotation); arm and leg of the same side moving forward together (oppose them); too much bounce, which looks like jumping (reduce vertical motion); perfect symmetry, which looks mechanical (add small offsets); a duplicated final frame that pauses the loop (drop it). Second page (idearocketanimation.com): Further faults named across the pages: the foot not angled enough when it lands; the pushing foot left flat or lifted too far at push-off; a rigid supporting leg at passing with no stylistic reason; the foot drifting while it flattens; the head over-rotating; even timing with every part moving in unison; and hitches in the cycle, which are found by checking each pose in turn for the kink.",
+   "page": "https://cgtyphoon.com/animation/human-walk-cycle-animation-for-30-fps/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "anim-walk-four-poses-per-step",
+   "title": "Pose a walk step as contact, down, passing, up",
+   "vi": "Dựng một bước đi bằng bốn dáng: chạm đất, nhún xuống, chân lướt qua, nhô lên",
+   "kind": "technique",
+   "goal": "Give every step the four poses that carry stride, weight and lift, with each body part in the right state in each pose.",
+   "steps": [
+    "Contact: legs widest; leading heel on the ground with toes up, trailing foot on its toes with the heel raised; front leg straight, back leg slightly bent; hips at middle height; arm opposite the leading leg forward.",
+    "Down: hips at their lowest; front knee bends and the front foot goes flat; trailing toes still touch with little weight; spine curls slightly forward; arms at or near their widest.",
+    "Passing: supporting leg straight under the body; free leg bent with the knee leading and the foot just clearing the ground beside the supporting ankle; hips over the supporting foot; arms hanging by the sides.",
+    "Up: supporting heel lifts and the body rolls onto the ball of the foot; hips at their highest; free leg reaching forward toward the next heel strike.",
+    "Repeat the four poses with the legs and arms exchanged for the second step.",
+    "Keep the torso tipped slightly forward through all four."
+   ],
+   "why": "The contact sets stride and rhythm, the down pose shows the weight arriving, passing shows balance on one leg and the up pose shows the push that launches the next step; leaving one out removes that piece of information from the walk.",
+   "pitfalls": [
+    "Knees bent too much or feet too flat in the contact pose.",
+    "No down pose, or a shallow one: the character floats.",
+    "A down pose so deep it reads as a squat.",
+    "Free leg kept straight at passing so it appears to slide through the planted leg.",
+    "Passing foot lifted high in an ordinary walk."
+   ],
+   "tools": [
+    "side view",
+    "onion skin / ghosted frames"
+   ],
+   "params": {
+    "hip_height": "contact mid, down lowest, passing about mid and rising, up highest",
+    "arms": "extremes at contact or one pose later (down); at the sides on passing",
+    "torso": "slight forward tilt at walking speed, more with speed"
+   },
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "four named poses"
+    },
+    {
+     "obs": 2,
+     "what": "contact; leg and contact detail"
+    },
+    {
+     "obs": 3,
+     "what": "down"
+    },
+    {
+     "obs": 4,
+     "what": "arms, spine, lean"
+    },
+    {
+     "obs": 5,
+     "what": "passing; knee, arms, clearance"
+    },
+    {
+     "obs": 6,
+     "what": "up"
+    },
+    {
+     "obs": 52,
+     "what": "missing down pose"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-cycle-frame-layout",
+   "title": "Lay out a 24-frame walk cycle: 1, 4, 7, 10, 13 and build it in passes",
+   "vi": "Xếp khung cho chu kỳ đi 24 khung: 1, 4, 7, 10, 13 và dựng theo từng lượt",
+   "kind": "workflow",
+   "goal": "Place the key poses of a two-step cycle on the timeline and build the walk in an order that avoids rework.",
+   "steps": [
+    "Choose frames per step S (12 for a neutral walk at 24 fps); the cycle is 2*S frames.",
+    "Put contacts on frames 1, S+1 and 2*S+1; the last one is a copy of frame 1 used only as an interpolation target.",
+    "Place down a quarter of the way through each step, passing at the half and up at three quarters: 4, 7, 10 and 16, 19, 22 when S is 12.",
+    "Pose hips and legs first: contacts, then passing, then down and up.",
+    "Create the second step from the first with sides exchanged, then compare the two contacts.",
+    "Add spine and head, then arms, then loose parts.",
+    "Push the poses a little too far in the first pass and tone them down at the end.",
+    "Fix knee hitches and toe details last, after the hip path is final."
+   ],
+   "why": "Contacts fix stride and timing, so everything else can be measured against them; working from the hips outward means later parts are built on motion that no longer changes.",
+   "pitfalls": [
+    "Treating all intervals as sacred: the beats inside a step may be unequal, and identical treatment of every pose looks floaty.",
+    "Animating arms before the spine is settled.",
+    "Easing in and out of every key so the feet hesitate at each pose.",
+    "Polishing knees before the hips are final."
+   ],
+   "tools": [
+    "stepped (constant) interpolation for blocking",
+    "pose copy with sides exchanged"
+   ],
+   "params": {
+    "24fps_S12": "contact 1, down 4, passing 7, up 10, contact 13, down 16, passing 19, up 22, (25 = 1)",
+    "zero_based": "0, 3, 6, 9, 12, 15, 18, 21, (24 = 0)",
+    "12_drawings_per_second": "1 contact, 2 recoil, 5 high point, 7 contact, 8 recoil, 11 high point; no in-between from contact to recoil",
+    "30fps_slow": "1, 8, 15, 23, 30, 38, 45, 53, (60 = 1)",
+    "minimum": "4 drawings per step, 8 per cycle"
+   },
+   "requires": [
+    "anim-walk-four-poses-per-step",
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "frame numbers, agreed by several pages; zero-based layout"
+    },
+    {
+     "obs": 1,
+     "what": "second step from the first"
+    },
+    {
+     "obs": 10,
+     "what": "12 fps layout"
+    },
+    {
+     "obs": 15,
+     "what": "30 fps layout"
+    },
+    {
+     "obs": 12,
+     "what": "8-drawing minimum"
+    },
+    {
+     "obs": 22,
+     "what": "order of work"
+    },
+    {
+     "obs": 16,
+     "what": "unequal intervals"
+    },
+    {
+     "obs": 9,
+     "what": "no easing on leg keys"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-step-timing-by-mood",
+   "title": "Choose frames per step from the mood: run, march, stroll, tired, sneak",
+   "vi": "Chọn số khung cho mỗi bước theo tâm trạng: chạy, đều bước, dạo, mệt, rón rén",
+   "kind": "technique",
+   "goal": "Set the speed and attitude of a walk or run by its step length in frames before drawing any pose.",
+   "steps": [
+    "Decide the attitude: hurried, businesslike, relaxed, tired, stealthy, running.",
+    "Read frames per step at 24 fps from the table: 4 very fast run, 6 run, 8 slow run or bouncy cartoon walk, 12 brisk natural walk, 16 stroll, 20 tired or elderly, 24 slow step or sneak, 32 very slow.",
+    "Double it for the cycle length and spread contact, down, passing and up in the usual quarter proportions.",
+    "For weight, move time inside the step: longer near the down pose for heavy, longer near the up pose for light.",
+    "For 30 fps multiply the frame counts by 1.25."
+   ],
+   "why": "Step rate is read by the viewer before any pose detail; the same four poses at 8, 12 or 24 frames per step are a scurry, a walk and a creep.",
+   "pitfalls": [
+    "Trusting the steps-per-second columns of copied tables; two of the pages read contain arithmetic slips.",
+    "Making a run by shortening the walk without adding a flight phase.",
+    "Slowing a walk without also reducing stride or bounce, which looks like slow motion."
+   ],
+   "tools": [
+    "timing table"
+   ],
+   "params": {
+    "frames_per_step_24fps": "4 very fast run | 6 run or very fast walk | 8 slow run or cartoon walk | 12 brisk natural walk | 16 stroll | 20 tired/elderly | 24 slow step, sneak | 32 very slow, dramatic",
+    "other_ranges": "fast walk 8-10, slow walk 14-18 per step",
+    "sneak_example": "24 per step (48-frame cycle), scaled up from a 16-per-step walk",
+    "30fps_cycle": "20-24 fast, 30 standard, 40-45 relaxed, 60 slow",
+    "march_and_child_skip": "not given by the pages read; start with 12 per step for a march and a 32-frame cycle for a skip (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "cycle totals by feel"
+    },
+    {
+     "obs": 15,
+     "what": "8 / 12 / 16 per step; 30 fps counts"
+    },
+    {
+     "obs": 16,
+     "what": "heavy vs light inside the step"
+    },
+    {
+     "obs": 43,
+     "what": "48-frame sneak"
+    },
+    {
+     "obs": 49,
+     "what": "run is not a fast walk"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-hip-bounce-and-sway",
+   "title": "Drive the walk from the pelvis: two dips and two rises per cycle, plus a shift over the standing foot",
+   "vi": "Dẫn bước đi từ hông: mỗi chu kỳ hai lần nhún hai lần nhô, và dồn hông sang chân trụ",
+   "kind": "technique",
+   "goal": "Give the walk weight by animating the pelvis path first, vertically and side to side.",
+   "steps": [
+    "Set hip height at the contacts as the reference.",
+    "Lower the hips at each down pose and raise them at each up pose; the path is a wave with two cycles per walk cycle.",
+    "Start with a small amplitude (a few percent of hip height) for a natural walk; enlarge it for a bouncy cartoon walk, up to half a head or more.",
+    "Move quickly into the low point and more slowly over the high point.",
+    "For a view that shows it, shift the pelvis toward the supporting leg through down and passing, and across for the next step.",
+    "Keep the forward speed of the root constant.",
+    "Check the head path: two even rises per cycle, smaller than the hip motion."
+   ],
+   "why": "The viewer reads weight from the vertical path of the body mass; a level pelvis makes the figure glide, and the sideways shift shows it balancing on one leg at a time.",
+   "pitfalls": [
+    "Flat hip path: robotic or gliding.",
+    "Too much vertical motion in a plain walk looks like jumping.",
+    "Even vertical spacing: no sense of the weight landing.",
+    "Uneven forward speed reads as a limp.",
+    "Sources disagree on which way the pelvis tilts over the free leg; test it instead of assuming."
+   ],
+   "tools": [
+    "motion path of hips and head"
+   ],
+   "params": {
+    "rig_example": "hip height 62.0 contact and passing, 59.8 down, 64.2 up (about +/-3.5 percent)",
+    "cartoon_bounce": "drop of half a head to one head at the recoil in a bouncy hand-drawn walk",
+    "weight": "earlier high point = light, later high point = heavy",
+    "real_body": "highest at mid-stance, lowest with legs spread (inverted pendulum); animation convention puts the high point at push-off"
+   },
+   "requires": [
+    "anim-walk-four-poses-per-step"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "wave with two dips"
+    },
+    {
+     "obs": 8,
+     "what": "numeric hip heights"
+    },
+    {
+     "obs": 11,
+     "what": "cartoon amount; weight by high-point timing"
+    },
+    {
+     "obs": 18,
+     "what": "side shift and even root speed"
+    },
+    {
+     "obs": 19,
+     "what": "tilt disagreement"
+    },
+    {
+     "obs": 13,
+     "what": "real versus animated high point"
+    },
+    {
+     "obs": 34,
+     "what": "fast into down, slow over up"
+    },
+    {
+     "obs": 16,
+     "what": "pelvis path as diagnostic"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-hip-shoulder-counter-rotation",
+   "title": "Twist hips and shoulders against each other in a walk",
+   "vi": "Xoay hông và vai ngược chiều nhau khi đi",
+   "kind": "technique",
+   "goal": "Stop the torso moving as one block: the pelvis follows the leading leg, the chest follows the leading arm.",
+   "steps": [
+    "At each contact turn the pelvis toward the leg that has stepped forward.",
+    "Turn the chest the other way, toward the arm that is forward, by a smaller angle.",
+    "Let both pass through neutral around the passing pose and reverse for the next step.",
+    "Spread the twist over pelvis, spine and chest.",
+    "Delay the chest a frame or two behind the hips and the head a little more; keep the head nearly steady.",
+    "Scale the shoulder amount to attitude: small and late for relaxed, large for confident or swaggering."
+   ],
+   "why": "The arms balance the legs, so the shoulder line has to oppose the hip line; without the opposition the walk looks like a rigid body carried on legs.",
+   "pitfalls": [
+    "All the twist in one joint.",
+    "Head rotating with the shoulders for no reason.",
+    "Shoulders and hips turning the same way."
+   ],
+   "tools": [],
+   "params": {
+    "pelvis_yaw": "about 5-10 degrees each side at contacts",
+    "chest_yaw": "about 3-8 degrees, opposite",
+    "lag": "chest extremes about 2 frames after the leg poses, head at least 1 more"
+   },
+   "requires": [
+    "char-weight-shift-contrapposto"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "angles and attitude"
+    },
+    {
+     "obs": 21,
+     "what": "frame offsets; head kept steady"
+    },
+    {
+     "obs": 8,
+     "what": "small chest counter-rotation in a 2D rig"
+    },
+    {
+     "obs": 52,
+     "what": "stiff torso"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-foot-roll-heel-to-toe",
+   "title": "Roll each foot heel, flat, ball, toe; the toes leave last",
+   "vi": "Lăn bàn chân: gót, cả bàn, ức bàn chân, mũi chân; mũi chân rời đất sau cùng",
+   "kind": "technique",
+   "goal": "Make the feet show the transfer of weight instead of stamping down and lifting as flat blocks.",
+   "steps": [
+    "Heel strike at contact: heel down, toes up, on the landing spot.",
+    "Rotate to flat by the down pose without letting the foot drift.",
+    "Keep it flat through passing.",
+    "From passing to up, raise the heel while the ball and toes stay down.",
+    "Tip onto the toes and release them just before the other foot's contact.",
+    "Swing through with the toes slightly up and the foot just clear of the ground, then extend to the next heel strike.",
+    "Rotate about the point that is touching the ground (heel, then ball, then toe tip)."
+   ],
+   "why": "The foot is the only part touching the ground, so its roll is where the eye checks for weight; a foot that leaves all at once has no push-off.",
+   "pitfalls": [
+    "Whole foot lifting at once: floaty.",
+    "Foot drifting while it flattens.",
+    "Toes pointing into the floor after the leg moves and the ankle is not corrected.",
+    "Pushing foot left flat, or lifted too far, at push-off."
+   ],
+   "tools": [],
+   "params": {
+    "phases": "contact = heel strike, down = flat, up = heel off, just before next contact = toe off",
+    "sneak_variant": "toes touch first instead of the heel",
+    "angles": "not given by the sources"
+   },
+   "requires": [
+    "anim-walk-four-poses-per-step"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "phases and toe-off recipe; pick-up set by hand"
+    },
+    {
+     "obs": 2,
+     "what": "light contact"
+    },
+    {
+     "obs": 5,
+     "what": "clearance"
+    },
+    {
+     "obs": 52,
+     "what": "foot angle faults"
+    },
+    {
+     "obs": 43,
+     "what": "toes first in a sneak"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-foot-plant-no-slide",
+   "title": "Keep the planted foot fixed to the ground",
+   "vi": "Giữ bàn chân trụ đứng yên trên mặt đất, không trượt",
+   "kind": "technique",
+   "goal": "Remove skating: while a foot carries weight it does not move relative to the ground.",
+   "steps": [
+    "Mark the frames in which each foot is planted: from its heel strike until its toes release.",
+    "In a travelling walk hold the foot's world position constant over that range and only rotate it for the roll.",
+    "In a walk in place move the planted foot backward by the same distance every frame.",
+    "Make the body advance, per step, exactly the distance between the two feet at contact.",
+    "Shift the pelvis over the planted foot so the body does not appear to slide either.",
+    "Re-check after any smoothing or retiming, watching only the contact points."
+   ],
+   "why": "A foot that moves while loaded tells the viewer the ground is ice; the lock is what connects the character to the set.",
+   "pitfalls": [
+    "Body travel that does not match stride: feet slide forward or backward.",
+    "Planted foot changing direction during its contact.",
+    "Smoothing reintroducing drift.",
+    "Hiding the slide with blur or by scaling the foot."
+   ],
+   "tools": [
+    "ground guide line",
+    "ghosted frames"
+   ],
+   "params": {
+    "stance_share": "about 60 percent of the cycle per foot in real walking (about 14 of 24 frames; conversion mine)",
+    "stride": "body advance per step = heel-to-heel distance at contact"
+   },
+   "requires": [
+    "anim-walk-foot-roll-heel-to-toe"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "locking method and self-test"
+    },
+    {
+     "obs": 28,
+     "what": "advance equals stride"
+    },
+    {
+     "obs": 32,
+     "what": "two kinds of slide"
+    },
+    {
+     "obs": 9,
+     "what": "equal backward steps; reversal reads as slide"
+    },
+    {
+     "obs": 29,
+     "what": "stance share"
+    },
+    {
+     "obs": 30,
+     "what": "in place versus travelling"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-in-place-vs-travelling",
+   "title": "Choose a treadmill cycle or a travelling walk and match ground speed to stride",
+   "vi": "Chọn đi tại chỗ (băng chuyền) hay đi tiến thật, và khớp tốc độ nền với sải chân",
+   "kind": "workflow",
+   "goal": "Reuse one cycle for a whole shot while keeping the feet stuck to the ground, whether the character or the background moves.",
+   "steps": [
+    "Build and loop the cycle in place first, with the root fixed and the planted foot sliding back evenly.",
+    "Measure the stride on the contact pose.",
+    "Treadmill shot: keep the character centred and move the ground and background backward by one stride per step.",
+    "Travelling shot: move the character's root forward by one stride per step, accumulating from cycle to cycle, while all other channels repeat unchanged.",
+    "Check a planted foot against a fixed mark on the ground through one full step.",
+    "If the body's forward speed inside the step is not constant, correct the offset frame by frame against the heel instead of using one velocity."
+   ],
+   "why": "A cycle drawn in place is cheap to loop and reuse, but it only reads as walking when something supplies travel at exactly the speed the feet imply.",
+   "pitfalls": [
+    "Root or background speed not equal to stride per step: sliding.",
+    "Judging arcs on an in-place cycle that will later be moved.",
+    "Feet hard to register to background features when the cycle was drawn in place."
+   ],
+   "tools": [
+    "Blender: F-curve Cycles modifier, Repeat Motion and Repeat with Offset",
+    "marker under the heel"
+   ],
+   "params": {
+    "speed": "ground speed = stride / frames_per_step",
+    "blender": "root forward channel: Repeat with Offset; every other channel: Repeat Motion"
+   },
+   "requires": [
+    "anim-walk-foot-plant-no-slide",
+    "gp-time-offset-loops-and-pose-switching"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "definitions"
+    },
+    {
+     "obs": 31,
+     "what": "root travel and Cycles modifier; per-frame heel marker"
+    },
+    {
+     "obs": 7,
+     "what": "engine supplies travel"
+    },
+    {
+     "obs": 33,
+     "what": "hand-drawn trade-off"
+    },
+    {
+     "obs": 22,
+     "what": "loop first, travel later"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-arm-swing-opposition-drag",
+   "title": "Swing the arms opposite the legs as pendulums with drag down the arm",
+   "vi": "Vung tay ngược với chân như con lắc, khuỷu và bàn tay trễ dần",
+   "kind": "technique",
+   "goal": "Balance the legs with the arms and loosen the walk without losing the opposition.",
+   "steps": [
+    "At each contact put the arm of the back leg forward and the arm of the front leg back.",
+    "Bring both arms down beside the body at passing; the shoulder is at its lowest there.",
+    "Bend the elbow a little on the forward swing and straighten it on the way back.",
+    "Shift the arm keys 1 to 2 frames later than the leg keys.",
+    "Delay the forearm about 2 frames behind the upper arm and the hand about 2 more, then reduce if it looks rubbery.",
+    "Check that the wrist path is a smooth arc with no corners.",
+    "Set the width of the swing from the attitude."
+   ],
+   "why": "Arms counter the rotation the legs create; the small delays down the chain are what make them read as relaxed limbs instead of levers.",
+   "pitfalls": [
+    "Same-side arm and leg forward together.",
+    "Arm extremes on exactly the leg frames: stiff.",
+    "Both arms mirroring each other in time ('twinning').",
+    "Straight, stiff arms in a run look like marching."
+   ],
+   "tools": [
+    "motion path of the wrist"
+   ],
+   "params": {
+    "upper_arm_sweep": "about 60 degrees total in the rig example",
+    "offsets_24fps": "arms 1-2 frames after legs; elbow +2, hand +4 after the upper arm",
+    "mood": "broad = confident, small = timid, hanging without swing = sad"
+   },
+   "requires": [
+    "anim-overlap-chain-offset"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "opposition, elbow, mood"
+    },
+    {
+     "obs": 24,
+     "what": "extreme on the down pose; elbow and hand delays; 1-2 frame offset, twinning"
+    },
+    {
+     "obs": 8,
+     "what": "sweep in degrees"
+    },
+    {
+     "obs": 52,
+     "what": "same-side fault"
+    },
+    {
+     "obs": 48,
+     "what": "straight arms look like marching"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-cycle-seamless-loop",
+   "title": "Close the loop: drop the duplicate frame and match the two halves",
+   "vi": "Khép vòng lặp: bỏ khung trùng và làm hai nửa chu kỳ khớp nhau",
+   "kind": "technique",
+   "goal": "Make a walk or run cycle repeat with no freeze, snap or limp.",
+   "steps": [
+    "Key the closing pose one frame after the last played frame and play only up to the frame before it (1 to 24 for a 24-frame cycle).",
+    "Give both steps the same number of frames.",
+    "Overlay the two contact poses with one of them mirrored and match hips, trailing foot and head height.",
+    "Compare every value at the seam, not only the silhouette: planted foot, pelvis, torso angle, arms, head.",
+    "Play slowly watching one element per pass, then at full speed, then in reverse.",
+    "Diagnose by frequency: once per cycle is the wrap, twice per cycle is a mismatch between the halves.",
+    "Enter the cycle from an idle on a contact pose."
+   ],
+   "why": "A loop has no start for the viewer; any pose shown twice, any gap larger than its neighbours and any difference between left and right steps repeats every second and becomes the most visible thing in the shot.",
+   "pitfalls": [
+    "Rendering the closing frame as well as the first: a freeze every cycle.",
+    "Adding in-betweens everywhere when only the wrap gap is too large.",
+    "Mirroring curves instead of poses.",
+    "Using a mirror tool on a side-view rig whose limbs are front and back, not left and right.",
+    "An odd frame total by accident."
+   ],
+   "tools": [
+    "onion skin of first over last frame",
+    "difference blend of two frames"
+   ],
+   "params": {
+    "24_frame_cycle": "keys on 1 and 25 identical, play 1-24",
+    "60_frame_cycle": "play 1-59",
+    "hold_cost": "one duplicated frame at 12 fps holds the pose about 167 ms"
+   },
+   "requires": [
+    "anim-walk-cycle-frame-layout",
+    "gp-time-offset-loops-and-pose-switching"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "play to the frame before the repeat"
+    },
+    {
+     "obs": 36,
+     "what": "diagnosis by frequency"
+    },
+    {
+     "obs": 37,
+     "what": "inspection routine, entry pose; match every value; reverse playback"
+    },
+    {
+     "obs": 38,
+     "what": "contact flip check; mirror poses not curves; front/back limbs"
+    },
+    {
+     "obs": 15,
+     "what": "1-59 at 30 fps"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-personality-levers",
+   "title": "Change a walk's attitude with stride, bounce, lean, arm swing and timing",
+   "vi": "Đổi thái độ của dáng đi bằng sải chân, độ nhún, độ ngả người, biên độ tay và nhịp",
+   "kind": "technique",
+   "goal": "Turn the neutral cycle into happy, sad, proud, angry, tired, cautious or childlike without rebuilding it.",
+   "steps": [
+    "Keep the four poses and change one lever at a time: frames per step, stride, vertical range, torso lean, arm swing, head attitude.",
+    "Happy: more bounce with a higher up pose, larger arm and leg swing, quicker step, head swaying with the body.",
+    "Sad or tired: up and down poses close in height, slower step, short stride, body leaning forward, arms hanging with little swing, feet low, more time in contact and down.",
+    "Confident or proud: longer stride, chest lifted or spine arched back, chin up, larger shoulder and arm swing.",
+    "Angry: forward lean, hard foot strikes, tight arms, stiff head facing forward.",
+    "Cautious: short stride, small arm swing, feet staying planted longer.",
+    "Child: chest leading, arms swinging freely, extra lift in the up pose.",
+    "Heavy: deeper down pose and a slower recovery."
+   ],
+   "why": "Viewers read character from posture and rhythm before detail; all of these attitudes are the same mechanics with the proportions changed.",
+   "pitfalls": [
+    "Changing only speed: the walk looks retimed, not re-characterised.",
+    "Exaggerating every lever at once.",
+    "Adding hair, cloth and face work before the plain stride carries the attitude."
+   ],
+   "tools": [
+    "filmed reference of the walk acted out"
+   ],
+   "params": {
+    "double_bounce": "keys every 6 frames (1, 7, 13, 19, 25) in one hobbyist layout; two bounces per step is implied by the name only (low confidence)",
+    "sad_timing": "contact and down longer than passing and up",
+    "swagger": "exaggerated hip and shoulder rotation"
+   },
+   "requires": [
+    "anim-walk-step-timing-by-mood",
+    "anim-exaggeration-with-restraint"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "four moods; reference notes per attitude"
+    },
+    {
+     "obs": 40,
+     "what": "sad recipe"
+    },
+    {
+     "obs": 41,
+     "what": "cautious, confident, heavy, child, tired, soldier"
+    },
+    {
+     "obs": 42,
+     "what": "double bounce, proud, angry"
+    },
+    {
+     "obs": 16,
+     "what": "heavy versus light"
+    },
+    {
+     "obs": 28,
+     "what": "stride and attitude"
+    },
+    {
+     "obs": 25,
+     "what": "detail after mechanics"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-sneak-tiptoe",
+   "title": "Build a tiptoe sneak: slow step, toes first, high knees, body rocking back and forward",
+   "vi": "Dựng dáng đi rón rén: bước chậm, đặt mũi chân trước, nhấc gối cao, thân ngả ra sau rồi chúi tới",
+   "kind": "technique",
+   "goal": "Show a character creeping quietly, with comic caution.",
+   "steps": [
+    "Start from a working walk and stretch it to about 24 frames per step.",
+    "Change each contact so the toes touch first.",
+    "Lean the body back while the free leg is lifted high and reaching, and forward as the weight goes onto the new foot.",
+    "Lift the free knee high and place the foot gently.",
+    "Increase the vertical range and add an extra dip after each contact.",
+    "Keep shoulder rotation small and the arms held in or raised, with little hand movement.",
+    "Keep the overall height lower than the normal walk."
+   ],
+   "why": "Slow timing, toe-first contact and a body that hesitates before committing its weight are the visible signs of someone trying not to be heard.",
+   "pitfalls": [
+    "Heel-first contacts: reads as a slow ordinary walk.",
+    "Free swinging arms.",
+    "Even, mechanical retiming with no change in lean."
+   ],
+   "tools": [],
+   "params": {
+    "example_48_frame_cycle": "contacts 1 and 25; extra down and body forward at 9 and 33; legs high and body back at 21 and 45",
+    "from": "32-frame basic walk scaled to 48",
+    "other_layout": "one hobbyist layout puts the sneak's passing pose on frame 20"
+   },
+   "requires": [
+    "anim-walk-personality-levers"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "48-frame sneak with lean frames"
+    },
+    {
+     "obs": 39,
+     "what": "bent back, minimal hands; lower, slow, careful"
+    },
+    {
+     "obs": 42,
+     "what": "spine back then forward"
+    },
+    {
+     "obs": 14,
+     "what": "24 per step as slow step"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-run-cycle-key-poses",
+   "title": "Build a run cycle: contact, down, passing or push, up in the air, 8 frames per step",
+   "vi": "Dựng chu kỳ chạy: chạm đất, nhún, đạp tới, bay lên, 8 khung mỗi bước",
+   "kind": "workflow",
+   "goal": "Produce a looping run that reads as a run, not a fast walk.",
+   "steps": [
+    "Use 8 frames per step at 24 fps (16-frame cycle); 6 or 4 for faster runs.",
+    "Frame 1 contact: leading leg reaching and fairly straight, rear leg folded behind, body leaning forward, arms opposed.",
+    "Frame 3 down: lowest point, leading foot flat and its knee bent under the weight, torso bent forward, rear foot leaving from the toes.",
+    "Frame 5 passing or push: weight over the supporting leg, which extends; the other knee drives forward; the body rises and moves ahead.",
+    "Frame 7 up: highest point, both feet off the ground, arms at full stretch front and back with bent elbows.",
+    "Frames 9 to 15: the same four with sides exchanged; the pose after 15 equals frame 1.",
+    "Keep at least 2 frames per step with no foot on the ground.",
+    "Delay hips, chest and head rotations by a growing number of frames, then tone the motion up or down as a whole."
+   ],
+   "why": "A run is a series of leaps: the body is lowest when a leg is loaded under it and highest in flight, the reverse of a walk's vault over a stiff leg.",
+   "pitfalls": [
+    "One foot always on the ground: it is a walk.",
+    "Upright torso.",
+    "Straight arms.",
+    "Feet slapping down with no bend to absorb the landing.",
+    "Floaty flight from even vertical spacing."
+   ],
+   "tools": [
+    "floor guide lines"
+   ],
+   "params": {
+    "16_frame_cycle": "1 contact, 3 down, 5 passing, 7 up, 9 contact, 11, 13, 15, (17 = 1)",
+    "8_drawing_version": "contact, down, push, up, then mirrored; no more than 10 drawings for a first attempt",
+    "rotation_offsets": "hips +1-2, chest +2-3, head +3-4 frames",
+    "cycle_range": "12-24 frames in general; shorter = faster"
+   },
+   "requires": [
+    "anim-walk-four-poses-per-step",
+    "anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "16-frame layout and pose notes; offsets and polish"
+    },
+    {
+     "obs": 47,
+     "what": "8-drawing run"
+    },
+    {
+     "obs": 49,
+     "what": "five-pose variant, heights; own cycle"
+    },
+    {
+     "obs": 44,
+     "what": "flight phase and leg phases"
+    },
+    {
+     "obs": 13,
+     "what": "run lowest at mid-stance"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-run-lean-arms-airborne",
+   "title": "Make a run read: forward lean, bent pumping arms, a visible flight phase",
+   "vi": "Làm dáng chạy đọc được: người đổ về trước, tay gập đánh mạnh, có pha bay rõ",
+   "kind": "principle",
+   "goal": "Set the three cues that separate a run from a walk at a glance.",
+   "steps": [
+    "Lean the whole body forward; at contact the front of the head is about over the toes.",
+    "Bend the elbows to about a right angle or tighter and keep them bent through the swing.",
+    "Swing the hands between hip height and mid-chest; the upper arm goes back to about 45 degrees and does not cross in front of the body.",
+    "Reach full arm extension at the airborne pose, not at the contact.",
+    "Let the rear foot leave before the front foot lands; put it further back at the moment of landing for a faster run.",
+    "Land a sprint on the ball of the foot; an easy run usually lands heel first.",
+    "Delay forearms and hands slightly behind the upper arms."
+   ],
+   "why": "Speed shifts the body's balance forward and the arms must work harder to counter the legs; the gap in ground contact is the definition of running.",
+   "pitfalls": [
+    "Arms extended at contact as in a walk.",
+    "Trunk twisting a lot: wasted, wobbly motion.",
+    "Speeding up a walk cycle and calling it a run."
+   ],
+   "tools": [],
+   "params": {
+    "elbow": "about 90 degrees or less",
+    "hand_path": "hip to mid-chest",
+    "upper_arm": "from alongside the trunk to about 45 degrees behind",
+    "flight": "at least 2 frames per step at 24 fps"
+   },
+   "requires": [
+    "anim-run-cycle-key-poses"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "three differences and bent arms"
+    },
+    {
+     "obs": 45,
+     "what": "measured arm and trunk values"
+    },
+    {
+     "obs": 46,
+     "what": "flight of at least 2 frames; lean and twist"
+    },
+    {
+     "obs": 49,
+     "what": "forearm delay"
+    },
+    {
+     "obs": 4,
+     "what": "lean grows with speed"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "anim-skip-step-hop-cycle",
+   "title": "Animate a happy skip as step, hop on the same foot, land, then change sides",
+   "vi": "Diễn hoạt bước nhảy chân sáo: bước, bật trên cùng chân, đáp, rồi đổi bên",
+   "kind": "technique",
+   "goal": "Give a child or a cheerful character an uneven, bouncing gait that is neither a walk nor a run.",
+   "steps": [
+    "Plan the footfalls first: step onto the lead foot, hop from it, land on the same foot, then swing the other foot through to become the new lead.",
+    "Keep the rhythm uneven: the step and the hop landing do not take equal time.",
+    "Dip before each hop as an anticipation, with the supporting knee bent.",
+    "Take off from the toes with the leg extended; tuck the free leg tight to the body during the hop.",
+    "Lean slightly back at the top of the hop and forward on the step.",
+    "Give the top of the hop enough frames to be seen.",
+    "Land on the heel with the leg extended, then bend to take the weight before the next step.",
+    "Use a longer cycle than a walk, about 32 frames."
+   ],
+   "why": "The skip has both a moment with two feet down and a moment with none, so it carries the lift of a run and the ease of a walk; the repeated foot is what makes the rhythm lilt.",
+   "pitfalls": [
+    "Evenly spaced footfalls: it becomes a bouncy walk.",
+    "Too few frames at the top of the hop.",
+    "No weight on the landings.",
+    "Knees splaying during the hop."
+   ],
+   "tools": [
+    "filmed reference"
+   ],
+   "params": {
+    "cycle": "about 32 frames at 24 fps (one informal source)",
+    "pattern": "lead step, hop, land same foot, swing through, new lead",
+    "age": "children skip from about 4.5 years",
+    "frame_positions": "not found in any page read"
+   },
+   "requires": [
+    "anim-jump-mechanics",
+    "anim-walk-four-poses-per-step"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "footfall pattern and phases"
+    },
+    {
+     "obs": 51,
+     "what": "poses, cycle length, faults"
+    },
+    {
+     "obs": 39,
+     "what": "happy walk approaches a skip"
+    },
+    {
+     "obs": 42,
+     "what": "double bounce as a milder variant"
+    }
+   ],
+   "confidence": "low",
+   "area": "animation"
+  },
+  {
+   "name": "anim-walk-cycle-fault-checklist",
+   "title": "Check a finished walk for the standard faults",
+   "vi": "Rà một chu kỳ đi theo danh sách lỗi thường gặp",
+   "kind": "pitfall",
+   "goal": "Find what is wrong with a cycle by symptom, in a fixed order.",
+   "steps": [
+    "Feet: does a planted foot move or reverse? Lock it and match body travel to stride.",
+    "Weight: is there a clear down pose after each contact? Lower the hips and bend the supporting knee.",
+    "Glide: is the hip path flat? Add the dip and rise.",
+    "Jumping: is the bounce too large for the mood? Reduce it.",
+    "Opposition: are arm and leg of one side forward together? Swap the arms.",
+    "Stiffness: do all parts hit their poses on the same frame? Offset arms, chest and head by a frame or two.",
+    "Symmetry: do the two steps differ enough to limp, or match so exactly the walk looks mechanical? Match the contacts, then add small offsets elsewhere.",
+    "Arcs: plot wrists, head and hips; remove zigzags and corners.",
+    "Knees: look for a hitch where the knee stops advancing; fix with hip height or foot placement.",
+    "Loop: freeze, snap or double catch at the seam."
+   ],
+   "why": "Most walk problems are one of a small set with known causes, and checking the feet and hips first prevents polishing parts that will have to move.",
+   "pitfalls": [
+    "Fixing arms or details while the feet still slide.",
+    "Curing floatiness by adding bounce everywhere instead of a proper down pose."
+   ],
+   "tools": [
+    "motion paths",
+    "ghosted frames",
+    "quarter-speed playback"
+   ],
+   "params": {
+    "order": "feet lock, pelvis path, toe-off, swing arcs, symmetry"
+   },
+   "requires": [
+    "anim-walk-foot-plant-no-slide",
+    "anim-walk-cycle-seamless-loop"
+   ],
+   "evidence": [
+    {
+     "obs": 52,
+     "what": "fault table; further faults"
+    },
+    {
+     "obs": 34,
+     "what": "linear body spacing, zigzag arcs"
+    },
+    {
+     "obs": 27,
+     "what": "self-test and order"
+    },
+    {
+     "obs": 24,
+     "what": "twinning"
+    },
+    {
+     "obs": 38,
+     "what": "limp from mismatched contacts"
+    },
+    {
+     "obs": 22,
+     "what": "knee pops fixed late"
+    },
+    {
+     "obs": 36,
+     "what": "seam symptoms"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "walk-cycle",
+   "def": "A looped set of drawings covering two steps (one per leg) that repeats without a visible seam to show continuous walking."
+  },
+  {
+   "name": "contact-pose",
+   "def": "The walk pose with the legs at their widest: leading heel just touching, trailing foot on its toes; it sets stride and rhythm."
+  },
+  {
+   "name": "down-pose",
+   "def": "The pose just after contact where the body is lowest and the front knee bends to take the weight; also called the recoil."
+  },
+  {
+   "name": "passing-pose",
+   "def": "The mid-step pose where the free leg swings past the straight supporting leg and the body is balanced over one foot."
+  },
+  {
+   "name": "up-pose",
+   "def": "The push-off pose where the supporting heel lifts and the body is highest before the next contact; also called the high point."
+  },
+  {
+   "name": "foot-roll",
+   "def": "The sequence heel strike, flat foot, heel lift, toe-off by which a foot takes and releases weight."
+  },
+  {
+   "name": "foot-slide",
+   "def": "A planted foot moving relative to the ground because body travel and stride do not match; also called skating."
+  },
+  {
+   "name": "walk-in-place",
+   "def": "A cycle animated with the root fixed, the planted foot sliding backward, so that travel is supplied separately by moving the character or the background; a treadmill cycle."
+  },
+  {
+   "name": "stride-length",
+   "def": "The distance between the two feet at the contact pose, equal to how far the body must advance in one step."
+  },
+  {
+   "name": "counter-rotation",
+   "def": "Pelvis and shoulders turning in opposite directions during each step, the pelvis toward the leading leg and the chest toward the leading arm."
+  },
+  {
+   "name": "flight-phase",
+   "def": "The part of a run or skip in which no foot touches the ground; its presence is what separates running from walking."
+  },
+  {
+   "name": "double-bounce-walk",
+   "def": "A cheerful cartoon walk named for the body bouncing twice in every step instead of once; the one page read shows only its key frames, so the definition rests on the name."
+  }
+ ],
+ "apply_to_code": [
+  "Drive the walk from one phase value instead of from stored keys: phi = ((frame - 1) mod N) / N with N = 2 * S frames, and compute every entry of the pose dict as a periodic function of phi. Frame N + 1 then equals frame 1 by construction and no closing drawing is ever emitted. The far-side leg and arm are the near-side functions evaluated at phi + 0.5; a side-view character has near and far limbs, not mirrored left and right ones, so shift by half a cycle instead of mirroring. S comes from the mood table: 8 slow run or bouncy cartoon walk, 12 brisk natural walk, 16 stroll, 20 tired, 24 slow step or sneak.",
+  "Per-step key table at u = 0, 0.25, 0.5, 0.75 (frames 1, 4, 7, 10 when S = 12) holding joint angles for contact, down, passing, up; interpolate angles (not point positions) between them with a periodic curve. Do not ease in and out of each key on the legs: the source rig uses linear leg interpolation because easing makes the feet hesitate. Raise the free knee at passing so the swinging foot clears the ground line by a small margin (about 5 to 10 percent of leg length, heuristic, not from source).",
+  "Hip height as a function of phase: contact 0, down -a, passing about 0, up +a, twice per cycle. A compact form is dy = -a * sin(4 * pi * phi) with phi = 0 at a contact (the formula is mine; the four values are from the rig tutorial). Use a = 3 to 4 percent of hip height for a natural walk (the rig example is 2.2 on 62), larger for a cartoon bounce (the hand-drawn tutorial drops half a head or more), near zero for a sad walk. In char.py terms this is the crouch parameter (or y) oscillating around its rest value. For a heavy character skew the curve so more frames sit near the low point; for a light one, near the high point.",
+  "Foot lock by construction: give each foot a ground target. Travelling shot: the target's world x is constant from that foot's heel strike until its toe-off (about 60 percent of the cycle, 14 of 24 frames), the root x advances linearly by stride L every S frames, and the leg is solved from hip to target (two-segment IK, knee bending forward) so the foot cannot slide. Treadmill shot: root x fixed, planted foot x goes from +L/2 to about -L/2 in equal steps of L/S per frame, and the ground and background objects are keyed to move -L/S per frame. Assert in a test that a planted foot's world x varies by less than a small epsilon across its stance frames.",
+  "Exposure and the lock: if the character is redrawn on twos while the background pans on ones, a locked foot will visibly slip on every held frame. Either redraw the walking character on ones for travelling and panning shots (the quarter-step keys at 1, 4, 7, 10 do not land on a twos grid anyway), or step the background on the same twos; for a 12-drawings-per-second look use the layout 1 contact, 2 recoil, 5 high point, 7 contact with the pan on twos as well (the choice between these is a heuristic, not from source).",
+  "Foot outline rotation schedule: toes up at heel strike, flat by the down pose, heel rising from passing to up, toe-off just before the other foot's contact, toes slightly up during the swing. Rotate the closed foot shape about whichever point is on the ground (heel, then ball, then toe tip) so that point stays on the ground line. Starting angles, since the pages give none: +20 degrees at heel strike, -30 to -45 at toe-off, +10 in the swing (heuristic, not from source). The existing toe parameter in char.py can carry this angle.",
+  "Arms and upper body from the same phase with delays: upper-arm angle = rest + A * cos(2 * pi * phi) for the arm opposite the leading leg and the negative for the other, evaluated 1 to 2 frames late; forearm direction evaluated about 2 frames later again and the hand 2 more. A = about 30 degrees each way for a neutral walk (the rig example sweeps about 60 in total), halved for timid, near zero with drooping arms for sad, 1.3 to 1.5 times for confident or happy (multipliers heuristic). Chest lags the hips by about 2 frames and the head by 1 more; head bob should be smaller than hip bob (use about half, heuristic). In a side view the counter-rotation shows as the shoulder mass sliding a little forward with the leading arm: 5 to 10 degrees of pelvis yaw is only a few percent of torso width on screen.",
+  "Mood presets as multipliers on one neutral cycle: (frames per step, stride, bounce, lean, arm swing). Neutral 12, 1.0, 1.0, slight forward, 1.0; happy 10 to 12, 1.1, 1.5 to 2, upright, 1.4; sad 16 to 20, 0.7, 0.3, forward and slouched, 0.2; proud 14 to 16, 1.1, 1.0, slightly back with chin up, 1.2; sneak 24, 1.0 to 1.2 with toe-first contacts and high knees, 1.5, rocking back then forward, 0.2 with arms held up. The directions of change are from the sources; the multipliers are heuristics, not from source.",
+  "Run template: N = 16 (S = 8) with poses every 2 frames: contact (leading leg long, body leaning forward), down (lowest, leading knee bent, squash allowed), push or passing (supporting leg extending, other knee driving forward), up (both feet off the ground, highest). Keep both feet off the ground for at least 2 frames per step, use the flight frames for a slight stretch and toes pointing down, bend the elbows to about 90 degrees and make the arms reach their extremes on the airborne pose. Lean of 10 to 20 degrees and a bounce two to three times the walk's are starting values (heuristic, not from source). Always redraw runs on ones.",
+  "Skip or happy hop: a 32-frame cycle, 16 frames per side, built from footfalls: step onto the lead foot, dip, hop from it with the free knee tucked, land on the same foot, swing the other foot through. Suggested split per side: about 4 frames of step and dip, 6 to 8 in the air on a parabola, 4 to 6 for landing and carrying through (frame split is a heuristic, not from source; the sources give only the footfall order and the 32-frame length). Reuse the jump skill's rule that the rise decelerates and the fall accelerates, and keep enough frames at the top for the pose to read."
+ ],
+ "open_questions": [
+  "No page that could be read gives frame positions for a skip: the encyclopedia gives the footfall order and a student post a 32-frame cycle; the split between step, flight and landing still has to be found by a test render.",
+  "A march is covered only by a step length (12 frames per step in the timing chapter already in memory) and by the remark that straight swinging arms look like marching; knee height, arm angle and how stiff the torso should be were not found.",
+  "Authoritative layouts for the double-bounce walk and other Richard Williams style personality walks were not reachable in writing; the only source read is a hobbyist's pose notes.",
+  "Pages disagree on the direction of the pelvis tilt over the free leg at passing (one raises that hip, one drops it), and none gives the sideways shift as a number.",
+  "Stride length relative to leg length for short-legged cartoon or chibi proportions: only one page gives a figure (1.0 to 1.5 foot lengths heel to heel), which looks short against real walking.",
+  "Foot-roll angles at heel strike and toe-off are not given anywhere; the values in apply_to_code are guesses to be checked on a render.",
+  "Whether a walking character on twos can keep its planted foot locked against a background panning on ones, or whether travelling shots must always be on ones in this pipeline.",
+  "How to get from a held standing pose into the cycle and out of it again (first step, last step, settle): the pages only say to enter on a contact pose.",
+  "Pages that could not be read: animationexplainers.com walk guide (403), the original Angry Animator walk tutorial (500), idleworm walk tutorial (503), Brian Lemay's walk-cycle and character-walk pages (stuck behind a verification screen), Animation Mentor's sneak tutorial (403), Marionette Studio's walk guide (503), a private WordPress post on walks and hops, and a second Ulster student post on runs (503)."
+ ]
+}

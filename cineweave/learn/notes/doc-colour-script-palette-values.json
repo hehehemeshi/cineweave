@@ -1,0 +1,1493 @@
+{
+ "source": {
+  "id": "doc:colour-script-palette-values",
+  "kind": "doc",
+  "title": "Colour design for an animated shot: colour scripts and keys, value structure checks, character/background separation, saturation and area budgets, night and festive palettes, colour holds, contrast for small screens and video colour range (written web sources)",
+  "channel": "Wikipedia, W3C WCAG, and openly readable written tutorials and blog posts",
+  "url": "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion",
+  "area": "color",
+  "software_seen": "none (written pages read 2026-12-25; examples refer to Photoshop, Clip Studio Paint and ffmpeg)",
+  "pages": [
+   "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion",
+   "https://beforesandafters.com/2020/05/29/unravelling-the-mystery-of-the-color-script-and-color-keys-in-scoob/",
+   "https://sites.google.com/sae.edu/ani314-online-guide/sydney/ani314-week-3",
+   "https://rizoron.com/blog/colour-theory-for-illustrators.html",
+   "http://gurneyjourney.blogspot.com/2015/10/the-backgrounds-for-fire-and-ice.html",
+   "https://gurneyjourney.blogspot.com/2008/01/color-wheel-masking-part-1.html",
+   "https://www.biorust.com/tutorials/values-before-color/",
+   "https://critico.art/blog/how-to-do-a-value-study",
+   "https://en.wikipedia.org/wiki/Relative_luminance",
+   "https://en.wikipedia.org/wiki/HSL_and_HSV",
+   "https://en.wikipedia.org/wiki/Helmholtz%E2%80%93Kohlrausch_effect",
+   "https://tips.clip-studio.com/en-us/articles/7104",
+   "https://en.wikipedia.org/wiki/Aerial_perspective",
+   "https://www.hyphemotion.com/color-theory-in-character-design/",
+   "https://www.freecodecamp.org/news/the-60-30-10-rule-in-design/",
+   "https://en.wikipedia.org/wiki/Color_scheme",
+   "https://en.wikipedia.org/wiki/Complementary_colors",
+   "https://en.wikipedia.org/wiki/Contrast_effect",
+   "https://en.wikipedia.org/wiki/Chromostereopsis",
+   "https://en.wikipedia.org/wiki/Blue_hour",
+   "http://gurneyjourney.blogspot.com/2020/07/seven-tips-for-painting-moonlight.html",
+   "http://gurneyjourney.blogspot.com/2015/10/strategies-for-evoking-moonlight.html",
+   "http://gurneyjourney.blogspot.com/2008/01/is-moonlight-blue.html",
+   "https://mitchalbala.com/colors-of-night-color-strategies-for-painting-landscape-nocturnes/",
+   "https://tucsonartacademyonline.com/blog/2024/9/7/painting-night-scenes",
+   "https://paletoo.com/learn/christmas-color-palette",
+   "https://en.wikipedia.org/wiki/Color_blindness",
+   "https://tips.clip-studio.com/en-us/articles/4387",
+   "https://blog.paolorivera.com/2014/05/comic-book-coloring-part-3-of-3.html",
+   "http://davidpetersen.blogspot.com/2009/12/color-tutorial-color-hold-color-hold-is.html",
+   "http://betterposters.blogspot.com/2013/05/lessons-from-samurai-jack.html",
+   "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+   "https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html",
+   "https://en.wikipedia.org/wiki/SRGB",
+   "https://en.wikipedia.org/wiki/Rec._709",
+   "https://www.mpegflow.com/topics/color/limited-vs-full-range",
+   "https://www.canva.dev/blog/engineering/a-journey-through-colour-space-with-ffmpeg/",
+   "https://en.wikipedia.org/wiki/Chroma_subsampling"
+  ]
+ },
+ "summary": "Notes from written pages on designing colour for a shot and for a sequence. Colour-script pages explain the strip of tiny detail-free panels that plans temperature and intensity over a whole film, how per-shot colour keys are painted from a grey element map and reviewed, and devices such as palette ownership and draining then restoring saturation. Value pages give a concrete structure - three groups at about 25/50/80% grey plus reserved extremes, connected masses, a squint or thumbnail test, greyscale by luminance - and Wikipedia supplies the luminance formula and the reasons HSV and HSL mislead. Further pages cover separating a character from its background, saturation tiers, the 60-30-10 area budget, simultaneous contrast, readable night scenes, red with green, colour holds, WCAG contrast ratios, and the limited-range and tagging pitfalls of exporting sRGB frames to H.264. The most useful part for coded drawing is that almost every rule becomes a measurable check on L*, saturation and area of the fills.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A colour script is a strip of small colour panels, normally one per scene or sequence, laid out left to right in screen order. The panels carry almost no drawing: they are read for temperature and intensity (warm or cold, loud or quiet, hopeful or bleak). It is made early, alongside the story, and because animation is produced out of order it is one of the few documents that shows the shape of the whole film at once.",
+   "page": "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "History as given by the page: the technique is credited to Ralph Eggleston, first on a 1992 feature and then on the first Pixar feature in 1995, drawn in chalk pastel on black paper because that medium is fast, cheap and easy to redo. Later scripts were painted digitally (a 2008 example) or in gouache. The point of the cheap medium is that the script is revised often.",
+   "page": "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Saturation is used as an arc. In the film example analysed, the opening is bright and saturated and grows warmer through the happy years, the palette is then drained to flat beige and taupe after a death (swatches given: #A69572, #B0A99A, #6B6B4D, #8B7355), and colour comes back scene by scene as the hero recovers. Reading the strip as a whole lets a director see where the film stays quiet too long or where neighbouring scenes share an emotional temperature they should not share.",
+   "page": "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Other script-level devices listed: tie one hue to one emotion or idea and keep it for the whole film; keep a single signature colour consistent across every sequence (a colourist spent a whole pass on that in one live-action film); give each big set-piece its own palette; and put cool shadow tones into firelit scenes so that a warm scene has dimension instead of a flat warm wash.",
+   "page": "https://colorsift.com/articles/pixar-color-scripts-mapping-movie-emotion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colour script versus colour keys: the script maps colour, lighting and emotional beats over the whole film; a colour key is a finished single-frame paint-over of one shot that sets the lighting target for that shot. The production designer interviewed says keys at many studios are minimal - key light on the character, the shadow colour, and a bounce or rim light - while his are more detailed. How keys are used in review: the first question is whether the lit shot hit the major notes of the key. Lighters are asked to improve on the key without leaving its intent, since a key is not the final image. Keys were tight enough for the lighting team to work without the designer present.",
+   "page": "https://beforesandafters.com/2020/05/29/unravelling-the-mystery-of-the-color-script-and-color-keys-in-scoob/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Order of work on that feature: read the script and choose palette and lighting scene by scene; group scenes into 'worlds' that each get a palette; make quick mood boards by painting over photographs; layout renders rough 3D locations; keys are painted over those renders (development art made in white light is relit in colour); lighting builds the shots from the keys; each finished sequence is dropped into the master colour script, which keeps being revised as the story changes. The film had 405 keys; a sequence of 12 keys was shown on boards over black, six per page.",
+   "page": "https://beforesandafters.com/2020/05/29/unravelling-the-mystery-of-the-color-script-and-color-keys-in-scoob/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Palette ownership: each group of characters has its own palette, and the palette that lights a scene tells the audience who has the upper hand in it. A sunny outdoor location was deliberately lit with the antagonist's palette instead of the cheerful blue-sky look that belongs to the heroes, because the antagonist controls that scene.",
+   "page": "https://beforesandafters.com/2020/05/29/unravelling-the-mystery-of-the-color-script-and-color-keys-in-scoob/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A course page defines a colour key as a small thumbnail that demonstrates the palette and lighting of a shot, and asks for at least three different keys painted over the same blocked-out still, to compare colour schemes, times of day and moods. The palette is drawn as a row of squares, either equal or sized by how much of the shot each colour will cover.",
+   "page": "https://sites.google.com/sae.edu/ani314-online-guide/sydney/ani314-week-3"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Key-painting steps on that page: select every element of the storyboard panel (including sky and background) and fill each with a different flat grey so the shot reads in greyscale first; then bucket-fill each element from the chosen scheme, using lighter or darker variants of the scheme colours where needed; last, add highlights and shadows only on the important elements and a light fog with a soft low-opacity brush. A monochromatic scheme is suggested as a start.",
+   "page": "https://sites.google.com/sae.edu/ani314-online-guide/sydney/ani314-week-3"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a series or sequence, one illustrator's guide makes colour-script thumbnails of about 200 x 120 px, each built from only three to five flat shapes (background, ground, character, accent), labels each with its emotional beat, and checks that the key moment has the strongest contrast of the set.",
+   "page": "https://rizoron.com/blog/colour-theory-for-illustrators.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "James Gurney on painting backgrounds for a hand-drawn animated feature: the team had a wide range of premixed cel paints but limited the palette for each sequence, so that each sequence had its own colour mood - for example red light from below against blue light from above. He names this as the start of his thinking about gamut mapping and colour scripting.",
+   "page": "http://gurneyjourney.blogspot.com/2015/10/the-backgrounds-for-fire-and-ice.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Gamut (colour wheel) masking: draw the wheel with full-chroma hues on the rim and neutral grey at the centre, then cover it with a mask whose opening shows only the colours allowed in the picture. A long diamond through the centre gives a complementary scheme (the blue-orange and red-green examples); a small triangle off to one side gives a muted scheme that leaves out whole hue families (his swamp scene excludes blue, purple and red). The opening need not reach the rim: many good pictures contain no full-intensity colour at all.",
+   "page": "https://gurneyjourney.blogspot.com/2008/01/color-wheel-masking-part-1.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Value block-in recipe: three groups - dark, mid, light - as flat greys at HSB brightness 25, 50 and 80 with saturation 0. Fill the canvas with the 50% grey first because most of a picture sits in the middle range, add the shadow group, add the lit planes last. Two further extremes, a near-black around 10% and a near-white around 95%, are kept out of the block-in and reserved for two or three accents at the focal point.",
+   "page": "https://www.biorust.com/tutorials/values-before-color/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Proportion rules from the same page: the light group is smaller than the mid group and should be connected, because scattered light patches read as noise; the step from mid to light is wider than the step from dark to mid; keep one highlight group only, at the focal point.",
+   "page": "https://www.biorust.com/tutorials/values-before-color/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Squint test: blur or squint and count the value masses. A sound structure resolves to three to five masses; ten means too many steps. The subject should separate from the background somewhere and may merge with it somewhere else, and the eye should land on the focal point, not on a background highlight. Digital equivalents: zoom out to 10-15%, or export a flattened greyscale proof about 300 px on the long side and compare it with the colour version.",
+   "page": "https://www.biorust.com/tutorials/values-before-color/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Greyscale check set-up: a saturation -100 adjustment or a black layer in Color blend mode, kept at the top of the stack and toggled every few minutes. When desaturating, use a luminosity/lightness method and not a plain average of the channels, because the channels do not contribute equally (green counts for more than blue).",
+   "page": "https://www.biorust.com/tutorials/values-before-color/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Saturated colours look brighter than a grey of the same value, so a colour pass tends to drift lighter than the plan; lights and shadows that sit at the same value make saturated colour look dull. Listed fixes: muddy image = too many mid values, push lights lighter and darks darker; figure merges with the background = move one of them a full value step; focal point does not pop = give it the lightest light and darkest dark; fix value on the check layer before touching hue. Listed fix for grey or dead-looking skin: paint its shadows as darker, cooler versions of the skin hue, not as grey laid over it; and correct the value before trying to correct shadows that have drifted purple or green.",
+   "page": "https://www.biorust.com/tutorials/values-before-color/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A value study is a thumbnail (about 3-5 cm, at most fifteen minutes) in two, three or five values. Two values is notan: good for testing the graphic structure, weak on form. Three is the practical default. Five adds a light mid-tone and a dark mid-tone and is only worth doing once the three-value version works. The mid-tone is usually the largest zone.",
+   "page": "https://critico.art/blog/how-to-do-a-value-study"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Method on the same page: squint until only broad masses remain and drop details that disappear; sort every area into the nearest of the three buckets; join shadows of one zone into a single connected mass (same for lights); put the sharpest light-dark jump at the focal point and make sure no other bright area competes. Typical faults: six greys (copying the reference), sky and face equally light (knock the sky down about half a value), fractured shadows, drifting away from the study while painting.",
+   "page": "https://critico.art/blog/how-to-do-a-value-study"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Value plan for a character picture: (1) the background is one mid-value group whose parts are close enough in value to read as a single shape; (2) the character contrasts with it, darker on a light background or lighter on a dark one; (3) the lightest light and darkest dark sit together at the face, hands or key prop. A first pass uses four greys only (white, light grey, dark grey, black); three to five value groups are enough for a strong image. The same guide warns that plain desaturation can misreport value and suggests a black layer in Color/Saturation mode or the lightness channel of a Lab copy. Its thumbnail test: zoom out, then ask whether the character is still easy to find, whether the silhouette separates from the background, and whether the strongest light-dark contrast is where the viewer should look.",
+   "page": "https://rizoron.com/blog/colour-theory-for-illustrators.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Relative luminance for sRGB / BT.709 primaries: Y = 0.2126 R + 0.7152 G + 0.0722 B, computed on linear (gamma-removed) channel values. Green carries most of the perceived light and blue the least. Y is linear in light while perceived lightness is not; CIELAB L* is the nonlinear function of Y built to be perceptually even.",
+   "page": "https://en.wikipedia.org/wiki/Relative_luminance"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Why HSV and HSL are poor value meters: HSV value is just the largest channel and HSL lightness is the mean of the largest and smallest channel. Pure blue has the same HSV value as white (1.0) yet roughly a tenth of its luminance; saturated yellow and saturated blue can share an HSL lightness and look very different in brightness. Luma or CIELAB L* track perceived lightness much better. HSL and HSV also define saturation differently (#FEF888 is 0.99 in HSL and 0.47 in HSV).",
+   "page": "https://en.wikipedia.org/wiki/HSL_and_HSV"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Helmholtz-Kohlrausch effect: at equal measured luminance a strongly saturated colour looks brighter than a neutral one. The effect is weakest for yellow and green, grows with saturation, and is strongest in dark surroundings. Stage lighting exploits it with saturated reds, pinks and blues; an aviation comparison needed about twice the luminance of white light to match a red LED.",
+   "page": "https://en.wikipedia.org/wiki/Helmholtz%E2%80%93Kohlrausch_effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Clip Studio tutorial lists the ways to make a character stand out, all forms of contrast: blur the background; put mist behind the figure; colour contrast (saturated against dull, or one temperature for the figure and the other for the background); light contrast (light figure on dark ground or the reverse, or light only part of the figure); texture contrast (more texture in the background, smoother character); and line (outer contour thicker than inside lines, or a white outline around the figure on a busy background). Methods reinforce each other and small touches are often enough. Mist method: paint a soft, neutral or unsaturated colour behind the character in thin gradual layers, more for things that are further away, planning foreground, middle ground and background first. For a dark figure on a dark background, put low-opacity light rays behind the figure. Many saturated colours together tire the eye, so an unsaturated character can also be the resting point of a loud picture.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7104"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Saturation hierarchy in three tiers: highest at the focal point (eyes, a glowing prop, a scarf), moderate on the rest of the character and important props, lowest on backgrounds, distant objects, skies and walls, which are pushed toward grey and toward the colour of the atmosphere. Diagnostic: sample the five most saturated pixels; if they are not near the focal point the hierarchy is wrong. Exercise: cut non-focal saturation by 20-40% and compare. Saturated areas look larger and closer, so a small intense patch balances a much bigger muted area, and a bright prop in the background can pull attention off a face. Saturation contrast is described as attracting the eye about as strongly as value contrast.",
+   "page": "https://rizoron.com/blog/colour-theory-for-illustrators.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Aerial (atmospheric) perspective: with distance the contrast between an object and what is behind it falls, the contrast of markings inside the object falls, saturation falls, and hue moves toward the colour of the atmosphere - usually bluish, reddish around sunrise and sunset. Distant objects are drawn paler and with less detail.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character-design page recommends three to five main colours (three main plus one or two neutrals), built around one dominant colour, and five tests before a palette is final: greyscale, silhouette, face prominence, blending into the background, and readability at thumbnail size (about 100-150 px). Its failure examples are a white-clad figure on snow and an all-green creature in foliage. High saturation is reserved for the focal details. 60-30-10 for a character: about 60% of the design is the dominant colour that carries identity, about 30% a secondary colour that supports it and adds contrast, about 10% an accent on details such as eyes, accessories, emblems or effects.",
+   "page": "https://www.hyphemotion.com/color-theory-in-character-design/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "General statement of the rule: the 60% colour is the foundation and sets the mood, is typically a neutral and is often the background; the 30% colour supports it; the 10% accent is usually the high-contrast colour and marks what needs emphasis. The shares are a guide, not a requirement.",
+   "page": "https://www.freecodecamp.org/news/the-60-30-10-rule-in-design/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Harmony in practice: a complementary pair gives the most punch, but equal areas at full saturation vibrate, so one hue dominates at roughly 70/30 and the other is muted. Split-complementary is that author's default for character portraits; analogous suits calm atmospheric pieces, where separation must come from value and saturation; triadic suits playful ensembles with one dominant hue; monochromatic needs a very clear value structure. A working swatch set is 8-12 colours per picture including the shadow colours.",
+   "page": "https://rizoron.com/blog/colour-theory-for-illustrators.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wheel offsets listed by Wikipedia beyond the basic schemes: near-analogous uses the base plus hues 60 degrees either side (more contrast than the 30-degree analogous set); accented analogous adds the complement of one of three neighbours, typically a warm accent on a cool palette or the reverse; tetradic schemes (rectangle 60/180/240, square every 90) are hard to balance and need one colour to dominate.",
+   "page": "https://en.wikipedia.org/wiki/Color_scheme"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Complementary pairs depend on the model: in RGB/CMY they are red-cyan, green-magenta, blue-yellow; in the painter's RYB wheel red-green, yellow-purple, blue-orange. Side by side at high chroma each makes the other look brighter; mixed they cancel toward grey. Painters put a little of an object's complement into its shadow for more luminous shadows, and a small orange sun on a blue field is the classic small-accent example.",
+   "page": "https://en.wikipedia.org/wiki/Complementary_colors"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Simultaneous contrast: the same grey looks much lighter on black than on white, and a grey strip on a coloured field takes a tint of the opposite colour - slightly reddish on green, greenish on red, bluish on orange, orange-tinted on light blue. The strength depends on the size of the surround, the gap between the patch and the surround, and their luminance difference. It probably exists to sharpen edges for shape recognition.",
+   "page": "https://en.wikipedia.org/wiki/Contrast_effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chromostereopsis: flat red-blue (and red-green) patterns produce an illusion of depth. On a dark background most viewers see red in front of blue; on a white background the direction can reverse, and some viewers see the opposite or nothing. The general tendency quoted is that warm colours advance and cool ones retreat.",
+   "page": "https://en.wikipedia.org/wiki/Chromostereopsis"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blue hour is the part of twilight when the sun is about 4-8 degrees below the horizon and the remaining light is mostly blue (planning tools use 4-6 up to 3-10 degrees). It lasts roughly 20-30 minutes at mid latitudes. Photographers use it for subjects with artificial lights - buildings, bridges, cityscapes - because of the contrast between blue sky and artificial light.",
+   "page": "https://en.wikipedia.org/wiki/Blue_hour"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Gurney's seven one-line rules for moonlight, restated: choose cool, greyed colours; lower the chroma; merge the shadows into unified shapes and paint them almost opaque; keep the picture as a whole from getting too dark; bring in warm accent lights as a contrast; rely on memory rather than on photographs.",
+   "page": "http://gurneyjourney.blogspot.com/2020/07/seven-tips-for-painting-moonlight.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Gurney's worked example adds: keep the overall key relatively high; take all detail out of the shadows and put texture and variety into the lit areas; keep the moonlight's blue-green at low saturation; set warm orange torchlight against it; give the moon a slight warm halo and edge-light the clouds next to it; step the values lighter as the scene recedes and add a slight blue tint in the far distance.",
+   "page": "http://gurneyjourney.blogspot.com/2015/10/strategies-for-evoking-moonlight.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Moonlight is not physically blue: it is sunlight off a grey surface, measured as very slightly redder than sunlight and about 400,000 times weaker. The blueness is perceptual. At that level the colour-blind rods do most of the seeing, hue judgement is coarse, reds go black while blue-greens look relatively lighter (Purkinje shift), edges are soft and detail is minimal. A moonlight picture therefore translates a rod experience into one viewed in bright light; painters keep shadows short of pure black. Warm artificial light also makes the surrounding night look bluer by induced contrast.",
+   "page": "http://gurneyjourney.blogspot.com/2008/01/is-moonlight-blue.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A landscape painter's nocturne strategy: night compresses the range between light and dark, so make three adjustments - paint values lighter than they really are at night, slightly exaggerate the value contrasts to stand in for the missing strong light, and add more colour than darkness shows, mainly blues and blue-greens. Saturation must be neither too high (only sunlight gives intense colour) nor too low (the picture goes grey and loses its blue character); too much black deadens colour. When value contrast is small, variation in saturation carries the picture, and the sky can be the most saturated area.",
+   "page": "https://mitchalbala.com/colors-of-night-color-strategies-for-painting-landscape-nocturnes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A nocturne is mostly darks and middle tones with only a few small light spots; the brightest light can occupy very little area. The darks around a window or lamp must be deep enough or the light does not feel lit. Lights are warm golds and pinks softened into their surroundings, sky and snow are middle tones in blues, lavenders and greys, and edges are softened where light meets dark. Suggested order: lights first, then middle values, then the darks around the lights.",
+   "page": "https://tucsonartacademyonline.com/blog/2024/9/7/painting-night-scenes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Red and green together: equal areas of saturated red and saturated green side by side vibrate, and the two can be nearly the same lightness - holly red #B3202A on pine green #1E5631 has a contrast ratio of only about 1.3:1. Remedies: put cream or gold between them, or make one much darker than the other. Suggested split: 60% cream or green as the field, 30% the second colour, 10% gold for a star, ribbon or one line.",
+   "page": "https://paletoo.com/learn/christmas-color-palette"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Palettes with hex codes from that page: classic #B3202A red, #1E5631 green, #C9A227 gold, #F7F1E3 cream, #0F2A1D deep green; vintage brick #9E2B25, olive #5B6B3A, ochre #B8893A on paper #EFE6D2; winter blue and silver #0B1F3A, #3E6A9E, #C0C7D1, #E8F1F8. Measured contrasts: red on cream about 5.9:1, green on cream about 7.7:1, gold on cream about 2.2:1 - so gold is for ornaments, never for words.",
+   "page": "https://paletoo.com/learn/christmas-color-palette"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colour vision deficiency: red-green types affect about 8% of males and 0.5% of females of Northern European descent (deutan about 6% of males, protan about 2%). Typical confusions are red, green, orange and brown with one another, and cyan or rose-pink with grey; protan viewers also see reds much dimmer, sometimes as black. Guidance: never rely on hue alone, add lightness contrast, make coloured elements larger or thicker, and test with a simulator (at least deutan) - a greyscale check alone is not enough because protan brightness perception differs.",
+   "page": "https://en.wikipedia.org/wiki/Color_blindness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Skin tutorial: the base colour is the average local tone. Do not build the light and shadow range by moving straight toward white or black, which looks grey; move along a curve through the colour picker. Skin picks up the ambient colour - in a purple environment a little purple goes into the skin's shadow so the figure belongs to the scene instead of floating. Near a strong close light, skin edges turn reddish and translucent; the lesson finishes with a saturated orange on Overlay along the light/shadow boundary.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4387"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lighting recipe from the illustrators' guide: choose the key light colour first; move the shadow hue toward the complement of the key, lower its value and usually lower saturation slightly, using a Multiply layer with a mid-value cool or warm colour and never black; keep the form shadow a little more saturated than the cast shadow; add reflected light in the colour of nearby surfaces. The edge between light and shadow is often where skin and cloth are most saturated.",
+   "page": "https://rizoron.com/blog/colour-theory-for-illustrators.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A colour hold replaces black line art with another colour. Paolo Rivera names three uses: lines of distant objects are coloured to push them back in space (a kind of aerial perspective); glowing things such as fire and energy beams; and evanescent things such as ghosts and smoke. He makes it by copying the line pixels to their own layer, locking transparency and painting each area's lines, and advises keeping the hold scheme simple.",
+   "page": "https://blog.paolorivera.com/2014/05/comic-book-coloring-part-3-of-3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "David Petersen's hold tutorial applies the hold to only part of the drawing: a copy of the line art has everything erased except the decorative elements to be coloured, sits on a Normal layer, and the rest of the line work stays black on its Multiply layer.",
+   "page": "http://davidpetersen.blogspot.com/2009/12/color-tutorial-color-hold-color-hold-is.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A design blog on an outline-free TV cartoon: the hold was originally a separate overlay sheet used for things like fire, explosions or invisibility; the show goes further and removes outlines, so shapes are defined by colour alone and black line survives only on a few facial features. A white garment is simply a white shape. The lesson drawn: neighbouring areas with different colours do not need a black border between them.",
+   "page": "http://betterposters.blogspot.com/2013/05/lessons-from-samurai-jack.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rivera's flat-colour style uses two tones per area with hard edges. Gradients are kept very subtle: a slight burn in the deepest shadows, and a dusting of the shadow tone along the boundary so the edge stays hard but light seems to bleed into shadow. Shadows are darker, less saturated and slightly hue-shifted for warm/cool contrast. Glow goes on a separate Screen layer and is called cheap and overused; a grain layer (50% grey with grain on Soft Light) removes the sterile digital look.",
+   "page": "https://blog.paolorivera.com/2014/05/comic-book-coloring-part-3-of-3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "WCAG text contrast: ratio = (L1 + 0.05) / (L2 + 0.05) with L the relative luminance of the lighter and darker colour, ranging 1:1 to 21:1. Normal text needs 4.5:1, large text (18 pt, or 14 pt bold; about 24 px and 18.5 px) needs 3:1. 3:1 is the standards minimum for normal vision and 4.5:1 allows for roughly 20/40 acuity. sRGB channels are linearised with c/12.92 below 0.04045 and ((c+0.055)/1.055)^2.4 above. Hue is deliberately not counted. Red on black is singled out as hard for protan viewers, and thin strokes render fainter than their nominal colour.",
+   "page": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "WCAG non-text contrast: any graphical object needed to understand the content needs at least 3:1 against the colours next to it, each part judged separately. For a gradient, test the least-contrasting part. Examples: pale yellow #FFF000 on white is 1.2:1 and fails, grey #949494 on white is exactly 3:1, white on #6E747B is 4.7:1. Anti-aliasing makes thin lines fainter than their stated colour, so thin elements should exceed the minimum.",
+   "page": "https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "sRGB and Rec. 709 share primaries and the D65 white point (luminance weights 0.2126/0.7152/0.0722) but not the transfer curve. The sRGB curve is piecewise - linear below 0.04045 (divide by 12.92), a 2.4 power above - and is close to a plain 2.2 gamma overall. Software that substitutes plain 2.2 produces small visible differences. Blending and gradients are physically correct only in linear light: convert, blend, convert back.",
+   "page": "https://en.wikipedia.org/wiki/SRGB"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rec. 709 digital coding is limited (narrow) range: in 8 bits luma and R'G'B' run 16-235 and chroma 16-240 centred on 128, so black is Y'CbCr (16,128,128) and white (235,128,128). Luma is 0.2126 R' + 0.7152 G' + 0.0722 B' on the gamma-encoded values. The recommendation does not itself fix a display gamma; a separate recommendation does.",
+   "page": "https://en.wikipedia.org/wiki/Rec._709"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Range mismatches: limited-range data shown as full range puts black at about 16/255 (6% grey) and white at about 92%, which looks washed out; full-range data treated as limited is clipped below 16 and above 235, crushing shadows and highlights. The range is signalled in the MP4 colr box and in the H.264 full-range flag; if nothing is signalled players guess. ffmpeg: '-color_range tv' tags limited, the filter 'scale=in_range=full:out_range=limited' converts, and 'ffprobe -show_entries stream=color_range' reports the tag. sRGB stills are full range; Rec. 709 video is limited.",
+   "page": "https://www.mpegflow.com/topics/color/limited-vs-full-range"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Canva's engineering write-up on turning sRGB PNGs into H.264: the output flags -colorspace, -color_primaries, -color_trc and -color_range only label the stream and change no pixels; the PNG is treated as having unspecified colour and ffmpeg silently inserts a scale step that does the RGB to YUV and full to limited conversion but no gamma correction; a commonly copied command wrongly declared the input as BT.601 and used fast=1, which skips gamma and primaries. Their fix is the filter colorspace=all=bt709:iall=bt709:itrc=srgb with -pix_fmt yuv420p and the BT.709 tags.",
+   "page": "https://www.canva.dev/blog/engineering/a-journey-through-colour-space-with-ffmpeg/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "4:2:0 chroma subsampling (H.264, most web video) stores colour at half resolution in both directions while luma stays full resolution. Artifacts appear where colour changes abruptly: a saturated colour next to its complement loses luminance at the border (magenta against green is the example), and one-pixel red lines on black come back too bright after reconstruction. Fine saturated detail is therefore the content that suffers.",
+   "page": "https://en.wikipedia.org/wiki/Chroma_subsampling"
+  }
+ ],
+ "skills": [
+  {
+   "name": "colour-script-beat-strip",
+   "title": "Plan a sequence as a colour script: one tiny flat panel per story beat",
+   "vi": "Lập colour script: mỗi nhịp truyện một ô màu phẳng nhỏ, xếp thành dải",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Decide how colour changes over a whole sequence before any shot is painted, so that mood shifts are planned and the peak of the story is also the peak of the colour.",
+   "steps": [
+    "List the beats of the sequence in screen order and name the feeling of each in a word or two.",
+    "For each beat make one small panel (about 200 x 120 px) from only 3-5 flat shapes: background, ground, character, accent.",
+    "Choose each panel's temperature and intensity from the feeling; ignore drawing detail entirely.",
+    "Lay the panels left to right as one strip and read it as a whole: look for stretches that stay at one temperature too long and for neighbours that look alike but should not.",
+    "Check that the key moment has the strongest contrast (value and saturation) of the strip.",
+    "Revise freely as the story changes; the strip is cheap on purpose. Then derive one colour key per shot from its panel."
+   ],
+   "why": "Shots are produced out of order, so without a single strip nobody sees the colour shape of the whole piece; small detail-free panels force decisions about temperature and intensity only.",
+   "pitfalls": [
+    "Painting detailed pictures instead of flat panels, which hides the colour decision and makes revision expensive.",
+    "Every beat equally saturated: nothing is left for the climax.",
+    "Treating the script as final; it is meant to be redone when the story moves."
+   ],
+   "tools": [
+    "thumbnail strip",
+    "chalk pastel on black paper (historical)",
+    "flat digital panels"
+   ],
+   "params": {
+    "panel_size": "about 200 x 120 px, 3-5 flat shapes (one source)",
+    "panels": "one per scene, sequence or beat, in screen order",
+    "check": "strongest contrast at the key moment"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "definition, read for temperature and intensity"
+    },
+    {
+     "obs": 1,
+     "what": "cheap fast medium, revised often"
+    },
+    {
+     "obs": 9,
+     "what": "200 x 120 px panels with 3-5 shapes, strongest contrast at key moment"
+    },
+    {
+     "obs": 5,
+     "what": "sequences dropped into a master script that keeps changing"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-key-from-grey-map",
+   "title": "Paint a colour key per shot from a grey element map, in at least three variants",
+   "vi": "Vẽ colour key cho từng cảnh từ bản đồ xám của các mảng, ít nhất ba phương án",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Fix the palette and lighting target of one shot quickly, and choose between alternatives before committing.",
+   "steps": [
+    "Take the blocked-out still of the shot and separate every element, including sky and background.",
+    "Fill each element with its own flat grey so the shot reads in greyscale first.",
+    "Build the palette as a row of squares, sized by how much of the frame each colour will cover.",
+    "Fill each element from the palette, allowing lighter or darker variants of palette colours.",
+    "Add the minimum lighting information: key light on the character, shadow colour, one bounce or rim light; then a light haze if depth is needed.",
+    "Make at least three keys of the same still (different scheme, time of day or mood) and pick one.",
+    "When the shot is finished, review it against the key: did it hit the key's main notes? Improve on the key but keep its intent."
+   ],
+   "why": "A key is a cheap target that carries palette and lighting together; starting from greys keeps the value design independent of the colour choice, and painting several variants over one still isolates the effect of colour.",
+   "pitfalls": [
+    "Choosing colours before the grey map reads.",
+    "Adding highlights and shadows to every element instead of only the important ones.",
+    "Treating the key as the final image rather than a target to be bettered."
+   ],
+   "tools": [
+    "flat fills",
+    "palette squares sized by coverage",
+    "soft low-opacity fog brush"
+   ],
+   "params": {
+    "variants": "at least 3 keys per establishing shot",
+    "minimal_key_content": "key light on character, shadow colour, bounce or rim",
+    "sheet_layout": "example production: 12 keys per sequence, six per page on black"
+   },
+   "requires": [
+    "colour-script-beat-strip"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "definition, three variants, palette squares by coverage"
+    },
+    {
+     "obs": 8,
+     "what": "grey fill per element, then colour, then light and fog"
+    },
+    {
+     "obs": 4,
+     "what": "key is a per-shot lighting target; minimal contents; review against the key, improve without leaving intent"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-palette-ownership-per-scene",
+   "title": "Give each character group a palette and light the scene with the palette of whoever controls it",
+   "vi": "Mỗi nhóm nhân vật một bảng màu; cảnh được chiếu sáng bằng bảng màu của bên đang nắm thế",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Let the lighting palette of a scene say who is winning it, without dialogue.",
+   "steps": [
+    "Assign a small palette to each character group or 'world' (derived from that group's own local colours).",
+    "For each scene decide who has the upper hand.",
+    "Build the scene's light, sky and background from that party's palette, even when the location would normally suggest something else.",
+    "Optionally hold one signature colour constant across all scenes as a thread.",
+    "Switch palette at the moment control changes hands."
+   ],
+   "why": "Colour is read subconsciously; a consistent link between a palette and a party turns lighting into story information.",
+   "pitfalls": [
+    "Choosing the scene palette from the location alone (sunny day = blue sky) and losing the story signal.",
+    "Too many palettes: the audience cannot learn the code."
+   ],
+   "tools": [
+    "mood boards",
+    "colour script"
+   ],
+   "params": {
+    "palettes": "one per character group or world",
+    "switch": "at the change of control"
+   },
+   "requires": [
+    "colour-script-beat-strip"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "palette of the controlling party lights the scene"
+    },
+    {
+     "obs": 5,
+     "what": "scenes grouped into worlds with their own palettes"
+    },
+    {
+     "obs": 3,
+     "what": "hue tied to an idea; signature colour held constant"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-saturation-arc-over-sequence",
+   "title": "Spend saturation along the story arc: drain it for the low beat, return it step by step",
+   "vi": "Tiêu độ bão hoà theo mạch truyện: rút màu ở nhịp trầm, trả lại dần",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Carry mood across a sequence with overall saturation and warmth, keeping the most intense colour for the high point.",
+   "steps": [
+    "Mark the low point and the high point of the sequence on the colour script.",
+    "At the low point, collapse the palette to muted neighbours (beige, taupe, grey-brown) with little hue variety.",
+    "Bring saturation and warmth back in steps over the following beats, not in one jump, unless a shock is intended.",
+    "Give the high point the most saturated and most contrasting panel.",
+    "Keep some temperature variety inside warm scenes by cooling the shadows."
+   ],
+   "why": "Saturation attracts the eye and reads as energy; if it is constant it carries no information, and if it is rationed its return is felt.",
+   "pitfalls": [
+    "Desaturating by adding grey uniformly so that the value structure also flattens.",
+    "A warm scene painted as one flat warm wash."
+   ],
+   "tools": [
+    "colour script strip"
+   ],
+   "params": {
+    "grief_palette_example": "#A69572, #B0A99A, #6B6B4D, #8B7355",
+    "restore": "scene by scene",
+    "per-beat saturation multipliers": "not given by the sources; 0.35-0.5 at the low beat rising to 1.0 at the climax is a starting range (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-script-beat-strip"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "bright opening, drained palette, colour returning scene by scene"
+    },
+    {
+     "obs": 3,
+     "what": "cool shadows inside firelit scenes"
+    },
+    {
+     "obs": 0,
+     "what": "strip read for intensity"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-gamut-mask-per-sequence",
+   "title": "Restrict each sequence to a region of the colour wheel (gamut mask)",
+   "vi": "Giới hạn mỗi phân đoạn trong một vùng của vòng màu (gamut mask)",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make every colour in a sequence belong to one mood by excluding whole hue families and capping saturation.",
+   "steps": [
+    "Picture the wheel with full chroma on the rim and grey at the centre.",
+    "Draw the allowed region: a long diamond through the centre for a complementary scheme, or a small triangle off to one side for a muted, unified scheme.",
+    "Keep the region away from the rim if no full-intensity colour is wanted.",
+    "Pick every fill, line and light colour of the sequence from inside the region; a colour outside it is pulled to the nearest point inside.",
+    "Give each sequence its own region; moving the region between sequences is the colour script."
+   ],
+   "why": "A scheme is defined as much by what it leaves out as by what it includes; a bounded region guarantees that mixtures and accents stay related.",
+   "pitfalls": [
+    "A region that touches the rim everywhere is no restriction at all.",
+    "Forgetting that the mask describes hue and chroma only; value still has to be designed separately."
+   ],
+   "tools": [
+    "colour wheel with a cut or digital mask"
+   ],
+   "params": {
+    "complementary_mask": "long diamond across the centre",
+    "muted_mask": "small triangle that excludes e.g. blue, purple and red",
+    "rim": "need not be reached"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "wheel, diamond and triangle masks, rim not required"
+    },
+    {
+     "obs": 10,
+     "what": "palette limited per sequence for a colour mood"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-value-groups-three-plus-accents",
+   "title": "Block the shot in three value groups, then add two reserved extremes",
+   "vi": "Chia cảnh thành ba nhóm sắc độ, rồi thêm hai cực trị để dành",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Give the frame a structure that reads at thumbnail size before any hue is chosen.",
+   "steps": [
+    "Start from mid grey (50%) over the whole frame.",
+    "Assign every shape to dark (about 25%), mid (about 50%) or light (about 80%); ambiguous shapes go to the nearest group.",
+    "Join shadows of one zone into a single connected mass, and do the same for lights.",
+    "Keep the light group smaller than the mid group; make the mid-to-light step wider than the dark-to-mid step.",
+    "Let one group clearly dominate the area (usually the mid).",
+    "Only at the end add a near-black (about 10%) and a near-white (about 95%) as two or three accents at the focal point.",
+    "Move to five groups (light-mid and dark-mid added) only when the three-group version already works."
+   ],
+   "why": "The eye reads light and dark before hue; a few large connected masses stay legible when the image is small or seen briefly, and reserved extremes give the focal point something nothing else has.",
+   "pitfalls": [
+    "Six or more greys: the structure dissolves.",
+    "Light patches scattered over the frame read as noise.",
+    "Two areas equally light (sky and face): lower one by about half a step.",
+    "Pure black and white used in the block-in, leaving nothing for accents."
+   ],
+   "tools": [
+    "three flat greys",
+    "notan (two-value) test"
+   ],
+   "params": {
+    "greys_HSB_brightness": "25 / 50 / 80, saturation 0",
+    "accent_extremes": "about 10% and about 95%, two or three accents only",
+    "masses_when_squinting": "3-5",
+    "study_size_time": "3-5 cm thumbnail, at most 15 minutes"
+   },
+   "requires": [
+    "colour-value-contrast-focal-point"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "25/50/80 greys and reserved extremes"
+    },
+    {
+     "obs": 13,
+     "what": "light group smaller and connected"
+    },
+    {
+     "obs": 17,
+     "what": "2, 3 and 5 value studies; mid usually largest"
+    },
+    {
+     "obs": 18,
+     "what": "connect masses; faults and fixes"
+    },
+    {
+     "obs": 19,
+     "what": "four greys first pass, three to five groups"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-squint-and-greyscale-check",
+   "title": "Check every key frame by squinting: thumbnail, greyscale by luminance, count the masses",
+   "vi": "Kiểm mỗi khung chính bằng phép nheo mắt: thu nhỏ, chuyển xám theo độ chói, đếm mảng",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Catch value conflicts (figure merging with background, competing highlights) that colour hides.",
+   "steps": [
+    "Shrink the frame to thumbnail size (zoom to 10-15%, or a proof about 300 px on the long side).",
+    "Convert to greyscale with a luminance or lightness method, not a channel average and not plain desaturation.",
+    "Count the value masses: three to five is sound.",
+    "Ask three questions: is the character easy to find; does the silhouette separate from the background somewhere; is the strongest light-dark meeting at the focal point?",
+    "If the figure merges, move figure or background by a full value step; if it is muddy, push lights lighter and darks darker.",
+    "Fix value first, then hue; repeat the check after colouring because saturated colour drifts lighter than planned."
+   ],
+   "why": "Squinting, blurring and posterising all remove hue and detail and leave only the structure the viewer gets in the first instant.",
+   "pitfalls": [
+    "Judging value from the colour picker's brightness slider.",
+    "Requiring the figure to separate along its whole contour; merging in places is fine and often better.",
+    "Relying on greyscale alone for colour-blind viewers."
+   ],
+   "tools": [
+    "saturation -100 adjustment",
+    "black layer in Color mode",
+    "Lab lightness channel",
+    "3/5-tone posterise"
+   ],
+   "params": {
+    "zoom": "10-15% of full size",
+    "proof": "about 300 px on the long side",
+    "thumbnail_for_character": "100-150 px"
+   },
+   "requires": [
+    "colour-value-groups-three-plus-accents"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "count masses, zoom 10-15%, 300 px proof"
+    },
+    {
+     "obs": 15,
+     "what": "luminosity method, not average"
+    },
+    {
+     "obs": 19,
+     "what": "plain desaturation misreports; three questions"
+    },
+    {
+     "obs": 16,
+     "what": "fixes; saturated colour drifts lighter"
+    },
+    {
+     "obs": 26,
+     "what": "100-150 px thumbnail test"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-measure-value-by-luminance",
+   "title": "Measure value with relative luminance or L*, never with HSV value or HSL lightness",
+   "vi": "Đo sắc độ bằng độ chói tương đối hoặc L*, không dùng V của HSV hay L của HSL",
+   "area": "color",
+   "kind": "pitfall",
+   "goal": "Get a number for how light a colour looks, so that value plans and contrast checks can be computed.",
+   "steps": [
+    "Convert each sRGB channel to linear: c/12.92 below 0.04045, otherwise ((c+0.055)/1.055)^2.4.",
+    "Compute Y = 0.2126 R + 0.7152 G + 0.0722 B.",
+    "For a perceptually even scale convert Y to CIELAB L*.",
+    "Compare colours by L* (value groups) or by the contrast ratio (Y1+0.05)/(Y2+0.05).",
+    "Allow for saturation: a very saturated red, pink or blue looks somewhat lighter than its number, most of all on a dark ground."
+   ],
+   "why": "The three primaries contribute very unequally to brightness; HSV value is only the largest channel and HSL lightness a midpoint of two channels, so both call pure blue as light as colours that look several times brighter.",
+   "pitfalls": [
+    "Using HSV V: pure blue scores 1.0 like white but has about a tenth of white's luminance.",
+    "Applying the weights to gamma-encoded values (that gives luma, which deviates for saturated colours).",
+    "Assuming equal luminance means equal apparent brightness for saturated colours."
+   ],
+   "tools": [
+    "relative luminance formula",
+    "CIELAB L*"
+   ],
+   "params": {
+    "weights": "0.2126 R + 0.7152 G + 0.0722 B (linear)",
+    "linearise": "c <= 0.04045: c/12.92; else ((c+0.055)/1.055)^2.4",
+    "primaries_L*": "pure red about 53, green about 88, blue about 32, yellow about 97 (computed from the formula, not quoted from a source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "luminance weights on linear values; L*"
+    },
+    {
+     "obs": 21,
+     "what": "HSV/HSL lightness do not match perception"
+    },
+    {
+     "obs": 22,
+     "what": "saturated colours look brighter than their luminance"
+    },
+    {
+     "obs": 48,
+     "what": "linearisation thresholds and contrast ratio"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-character-background-separation",
+   "title": "Separate character from background: background as one close-valued group, character a full step away",
+   "vi": "Tách nhân vật khỏi nền: nền là một nhóm sắc độ gần nhau, nhân vật lệch hẳn một bậc",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Keep the character readable against every background it crosses, without outlining everything in black.",
+   "steps": [
+    "Compress the background into one value group (usually the mid) so it reads as a single shape.",
+    "Put the character a clear step away: darker on a light background, lighter on a dark one.",
+    "Place the lightest light and darkest dark of the frame together on the face, hands or key prop.",
+    "Lower background saturation and pull background hues toward the atmosphere colour, more with distance.",
+    "Add a second kind of contrast if value alone is not enough: opposite temperature, less texture on the character, a haze or soft light directly behind the figure, a thicker outer contour or a light outline.",
+    "For dark on dark, put a low-opacity light shape or rays behind the figure, or a rim light.",
+    "Test the palette on the actual backgrounds, in greyscale and at thumbnail size; change the character's value key for a shot rather than its hues if it disappears."
+   ],
+   "why": "Separation is contrast, and value contrast is the kind that survives small size; several weak contrasts stacked (value, saturation, temperature, texture, line) do the job without any one being pushed to an ugly extreme.",
+   "pitfalls": [
+    "A character whose main colour is also the scenery's colour (white on snow, green in foliage).",
+    "A saturated prop in the background stealing attention from the face.",
+    "A background with a full value range of its own, leaving no free step for the character.",
+    "Both character and background textured: one must dominate."
+   ],
+   "tools": [
+    "haze layer behind the figure",
+    "rim light",
+    "outer contour weight",
+    "white outline"
+   ],
+   "params": {
+    "background": "one value group, parts close in value",
+    "gap": "a full value step between figure and background; 20 L* or more is a workable threshold (heuristic, not from source)",
+    "non_focal_saturation_cut": "20-40% as a trial"
+   },
+   "requires": [
+    "colour-value-groups-three-plus-accents",
+    "colour-value-contrast-focal-point"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "background one mid group, character contrasts, accents at the face"
+    },
+    {
+     "obs": 23,
+     "what": "families of contrast; haze and light rays behind the figure"
+    },
+    {
+     "obs": 25,
+     "what": "distance lowers contrast and saturation, shifts hue"
+    },
+    {
+     "obs": 26,
+     "what": "test against backgrounds; failure examples"
+    },
+    {
+     "obs": 16,
+     "what": "move one a full step when they merge"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-saturation-tiers",
+   "title": "Rank saturation in three tiers and put the most saturated pixels at the focal point",
+   "vi": "Xếp độ bão hoà thành ba tầng, điểm bão hoà nhất nằm ở tâm chú ý",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Decide where the single most saturated colour of the shot goes and keep everything else below it.",
+   "steps": [
+    "Tier 1 (highest): one small focal element - eyes, a glowing prop, a scarf.",
+    "Tier 2 (moderate): the rest of the character and props that matter.",
+    "Tier 3 (lowest): backgrounds, distant objects, sky, walls - toward grey and toward the atmosphere colour.",
+    "Sample the most saturated pixels of the frame; if they are not at the focal point, lower them or move the accent.",
+    "Size the accent small: a small intense patch balances a large muted area.",
+    "At night or in low-contrast shots, use variation of saturation to do the work value cannot."
+   ],
+   "why": "Saturation pulls the eye about as hard as value contrast and makes an area seem larger and nearer; a ranking keeps that pull in one place.",
+   "pitfalls": [
+    "Everything saturated: noisy, tiring, no hierarchy.",
+    "Everything desaturated: the picture goes grey; the aim is a hierarchy, not a general reduction.",
+    "A bright background prop outranking the face."
+   ],
+   "tools": [
+    "eyedropper on the five most saturated pixels"
+   ],
+   "params": {
+    "tiers": "focal / character and key props / background",
+    "trial": "reduce non-focal saturation 20-40% and compare",
+    "tier ceilings": "HSV S about 0.9-1.0 / 0.55-0.75 / 0.15-0.4 as starting values (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-value-contrast-focal-point"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "three tiers, five most saturated pixels, 20-40% exercise; saturated areas look larger and closer"
+    },
+    {
+     "obs": 26,
+     "what": "high saturation only for focal details"
+    },
+    {
+     "obs": 37,
+     "what": "saturation variation when value contrast is low"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-60-30-10-area-budget",
+   "title": "Budget colour by area: about 60% dominant, 30% secondary, 10% accent",
+   "vi": "Chia màu theo diện tích: khoảng 60% màu chủ, 30% màu phụ, 10% màu nhấn",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Distribute a three-colour palette so that one colour sets the mood and the accent stays rare enough to attract.",
+   "steps": [
+    "Pick the dominant colour: the one that states identity (character) or mood (scene); it is usually the calmest of the three.",
+    "Pick a secondary colour that supports it and supplies contrast.",
+    "Pick an accent with high contrast against both and confine it to focal details.",
+    "Add one or two neutrals outside the count.",
+    "Measure coverage roughly and correct if the accent has spread or two colours are near 50/50.",
+    "For a complementary pair use about 70/30 and mute the smaller or the larger of the two."
+   ],
+   "why": "Unequal shares give a clear dominant and make the accent scarce; equal shares of strong colours compete, and equal complementary areas vibrate.",
+   "pitfalls": [
+    "Treating the numbers as exact; they are a starting ratio.",
+    "Accent used on many unrelated details, which removes its meaning.",
+    "Counting only the character: on screen the background is usually the 60%."
+   ],
+   "tools": [
+    "palette squares sized by coverage"
+   ],
+   "params": {
+    "shares": "60 / 30 / 10 (variants such as 70 / 30 for a complementary pair)",
+    "palette_size": "3 main colours plus 1-2 neutrals; 3-5 main colours at most",
+    "working_swatches": "8-12 per picture including shadow colours"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "character version of the rule"
+    },
+    {
+     "obs": 27,
+     "what": "dominant often neutral and the background"
+    },
+    {
+     "obs": 28,
+     "what": "70/30 for complements; 8-12 swatches"
+    },
+    {
+     "obs": 39,
+     "what": "60 field, 30 second colour, 10 gold"
+    },
+    {
+     "obs": 7,
+     "what": "palette squares sized by coverage"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-simultaneous-contrast-compensate",
+   "title": "Judge and correct every colour against its neighbours (simultaneous contrast)",
+   "vi": "Xét và chỉnh từng màu theo màu bên cạnh (tương phản đồng thời)",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Predict how a fill will actually look once it sits on its background, and use the effect for accents.",
+   "steps": [
+    "Expect a colour to look lighter on a dark surround and darker on a light one.",
+    "Expect a neutral or weak colour to take a tint opposite to a strong surround (grey looks reddish on green, bluish on orange).",
+    "For a small accent, choose the complement of the field: both look more intense, so the accent can be smaller and less saturated than expected.",
+    "For a colour that must look the same in two shots with different backgrounds, shift it toward the surround's hue and value in the more extreme shot.",
+    "Keep neutrals (snow, white cloth, grey stone) slightly tinted toward the scene's light so they do not pick up an unwanted opposite tint.",
+    "Avoid large areas of saturated red against saturated blue or green on a dark ground unless a jumping, vibrating edge is wanted."
+   ],
+   "why": "The visual system exaggerates differences across an edge in lightness and in hue, which sharpens shapes but means no colour is seen in isolation.",
+   "pitfalls": [
+    "Picking colours on a white picker background and placing them on a dark scene.",
+    "Blaming a 'wrong' grey when it is only the surround that tints it.",
+    "Equal saturated complements side by side."
+   ],
+   "tools": [
+    "swatch-on-background test"
+   ],
+   "params": {
+    "induced_tints": "grey on green looks reddish, on red greenish, on orange bluish, on light blue orange",
+    "depth_illusion": "red tends to sit in front of blue on a dark ground"
+   },
+   "requires": [
+    "colour-warm-cool-contrast"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "lightness and hue induction; factors"
+    },
+    {
+     "obs": 30,
+     "what": "complements intensify each other; small orange accent on blue"
+    },
+    {
+     "obs": 32,
+     "what": "red in front of blue on dark"
+    },
+    {
+     "obs": 36,
+     "what": "warm light makes the surrounding night look bluer"
+    },
+    {
+     "obs": 28,
+     "what": "equal saturated complements vibrate"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-night-readable-key",
+   "title": "Keep a night scene readable: lifted key, low-chroma cool mass, empty shadows, tiny warm lights",
+   "vi": "Giữ cảnh đêm dễ đọc: nâng sắc độ chung, mảng lạnh ít bão hoà, bóng không chi tiết, đèn ấm rất nhỏ",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make a moonlit or blue-hour shot feel dark while every important shape can still be read on a small screen.",
+   "steps": [
+    "Do not copy real night values: paint the whole scene lighter than night is, and slightly exaggerate the contrasts that remain.",
+    "Build the mass of the picture from cool, greyish blues and blue-greens at moderate saturation - enough to read as blue, not enough to look like daylight colour.",
+    "Unify the shadows into a few flat, nearly opaque shapes with no interior detail; put what detail there is into the lit areas.",
+    "Keep shadows short of pure black; let saturation differences separate shapes where values are close.",
+    "Add a very small area of warm light (window, lamp, torch); surround it with the deepest darks so it reads as lit.",
+    "Step values lighter and bluer toward the distance; a slight warm halo around the moon is acceptable.",
+    "Darken reds more than blues and greens."
+   ],
+   "why": "At night the eye works with colour-blind, low-acuity receptors, so a convincing night picture translates that experience - compressed range, weak colour, soft detail - into an image that is itself seen in good light; the warm accent makes the surrounding dark read as blue by contrast.",
+   "pitfalls": [
+    "Going so dark that a phone screen shows only black.",
+    "Saturated blue everywhere: it reads as a tinted day scene.",
+    "Fully grey night with no blue character.",
+    "Heavy use of black, which deadens the colour.",
+    "Lights too large or surrounded by mid values, so they do not glow."
+   ],
+   "tools": [
+    "blue-hour reference",
+    "glow on light sources"
+   ],
+   "params": {
+    "blue_hour_sun_angle": "4-8 degrees below the horizon",
+    "moonlight_vs_sun": "about 400,000-450,000 times weaker",
+    "warm_light_area": "very small; under about 5% of the frame is a starting cap (heuristic, not from source)",
+    "character_floor": "keep the lit side of the character at or above about L* 40 and the darkest large mass at or above about L* 8 (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-light-vs-local-night-lamp",
+    "colour-value-groups-three-plus-accents"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "seven rules"
+    },
+    {
+     "obs": 35,
+     "what": "high key, empty shadows, low-chroma moonlight, warm torch, halo, recession"
+    },
+    {
+     "obs": 36,
+     "what": "why night looks blue; reds go black; shadows not black"
+    },
+    {
+     "obs": 37,
+     "what": "three adjustments; saturation neither too high nor too low"
+    },
+    {
+     "obs": 38,
+     "what": "few small lights, deep darks around them"
+    },
+    {
+     "obs": 33,
+     "what": "sun angle and use with artificial light"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-festive-red-green-separation",
+   "title": "Use red and green together by separating them in lightness and putting a neutral between",
+   "vi": "Dùng đỏ và xanh lá cùng lúc: tách nhau về độ sáng và chen một màu trung tính vào giữa",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Get a Christmas feeling without the vibrating, garish red-green clash, and keep it legible for red-green colour-blind viewers.",
+   "steps": [
+    "Choose a field colour for about 60%: cream, a dark green or a winter blue.",
+    "Give red and green unequal areas; never 50/50 at full saturation.",
+    "Make one of the pair clearly darker than the other (dark pine with a lighter warm red, or deep red with a light sage).",
+    "Put cream, white snow or gold between red and green shapes wherever they would touch.",
+    "Mute at least one of them (brick, cranberry, olive, pine) and keep the purest red for a small accent.",
+    "Limit gold to about 10% and to shapes, not lettering.",
+    "Check each red-on-green pair with the contrast ratio and with a deutan simulation."
+   ],
+   "why": "Typical Christmas red and green are close in lightness, so their edge has hue contrast only; that edge vibrates for normal viewers and vanishes for red-green colour-blind ones. Lightness difference and a neutral gap restore the edge.",
+   "pitfalls": [
+    "Saturated red ornaments directly on saturated green of the same lightness.",
+    "Gold text on cream (about 2.2:1).",
+    "Relying on red versus green to carry meaning."
+   ],
+   "tools": [
+    "contrast ratio",
+    "colour-vision-deficiency simulator"
+   ],
+   "params": {
+    "classic": "#B3202A red, #1E5631 green, #C9A227 gold, #F7F1E3 cream, #0F2A1D deep green",
+    "vintage": "#9E2B25 brick, #5B6B3A olive, #B8893A ochre on #EFE6D2",
+    "winter": "#0B1F3A, #3E6A9E, #C0C7D1, #E8F1F8",
+    "red_on_green_contrast": "about 1.3:1 for the classic pair",
+    "red_green_cvd": "about 8% of men, 0.5% of women"
+   },
+   "requires": [
+    "colour-measure-value-by-luminance",
+    "colour-60-30-10-area-budget"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "vibration, 1.3:1, remedies, 60-30-10"
+    },
+    {
+     "obs": 40,
+     "what": "palettes and measured contrasts"
+    },
+    {
+     "obs": 41,
+     "what": "prevalence, confusions, guidance"
+    },
+    {
+     "obs": 28,
+     "what": "equal saturated complements vibrate"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-skin-under-coloured-light",
+   "title": "Keep skin alive under coloured light: tint the shadow with the ambience, keep the terminator saturated",
+   "vi": "Giữ da có sức sống dưới ánh sáng màu: bóng nhuốm màu môi trường, đường ranh sáng-tối giữ bão hoà",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Relight a character's skin for a coloured scene (blue night, warm lamp, purple ambience) without it turning grey or losing its identity.",
+   "steps": [
+    "Keep the skin's local colour as the reference and choose the key light colour first.",
+    "Lit side: local colour moved toward the light's hue; do not just add white.",
+    "Shadow side: a darker version of the skin hue shifted toward the ambient colour (and away from the key), never grey or black over the base.",
+    "Do not travel straight toward black or white in the picker; shift hue as value changes.",
+    "Make the strip where light meets shadow the most saturated part, in a warm orange-red.",
+    "Where a strong light is close behind thin parts (ears, fingers), turn the edge reddish.",
+    "Check the face in greyscale against the background after relighting."
+   ],
+   "why": "Skin is seen as alive through warm, saturated transitions; neutral darkening removes them, while an ambient tint in the shadow ties the figure to the scene.",
+   "pitfalls": [
+    "Grey shadows on skin.",
+    "A cool light applied at full strength to warm skin: complements cancel toward grey (inference from the complementary-mixing rule, not stated by a skin source).",
+    "Shadows drifting green or purple because value was wrong first."
+   ],
+   "tools": [
+    "Multiply layer with a mid-value coloured tone",
+    "Overlay accent along the terminator"
+   ],
+   "params": {
+    "shadow": "darker, cooler (or ambient-tinted) version of the skin hue",
+    "terminator": "saturated orange accent",
+    "light_tint_strength": "mix 30-50% toward the light colour on the lit side and stop while the skin hue is still recognisable (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-light-vs-local-night-lamp",
+    "colour-cel-shadow-one-tone"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "ambient colour in the skin shadow, reddish edges, orange terminator accent"
+    },
+    {
+     "obs": 43,
+     "what": "shadow toward complement of key, terminator most saturated"
+    },
+    {
+     "obs": 16,
+     "what": "darker cooler version of the skin hue, not grey"
+    },
+    {
+     "obs": 30,
+     "what": "complements cancel toward grey"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-hold-by-depth-and-effect",
+   "title": "Use colour holds selectively: recede distant lines, light up glowing ones, drop lines where colour separates",
+   "vi": "Dùng colour hold có chọn lọc: nét xa lùi về sau, nét phát sáng thì sáng lên, bỏ nét ở chỗ màu đã tách hình",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Control depth and special effects through the colour of the line, beyond simply softening black.",
+   "steps": [
+    "Leave near, important forms with the darkest line; keep true near-black only for a few facial features.",
+    "Colour the lines of distant objects toward the atmosphere colour and lighter, more with distance.",
+    "For fire, beams, lamps and other emitters use a line lighter and more saturated than the fill, or no line.",
+    "For smoke, ghosts, breath and snow-mist use a pale hold close to the fill so the shape stays soft.",
+    "Apply a hold to part of a drawing only (a pattern, a decoration) when that part should sit back.",
+    "Where two neighbouring fills already differ clearly in value or hue, the line between them can be removed.",
+    "Keep the hold scheme small: a handful of line colours per shot."
+   ],
+   "why": "Black line pulls everything to the same plane and the same solidity; changing its colour applies aerial perspective to the drawing itself and lets light sources and vapours stop looking like solid objects.",
+   "pitfalls": [
+    "Removing a line between two fills of similar value: the shapes merge.",
+    "A different line colour for every object, which is hard to maintain and noisy.",
+    "Thin, saturated coloured lines that break up in compressed video."
+   ],
+   "tools": [
+    "separate hold layer",
+    "per-area line colour"
+   ],
+   "params": {
+    "uses": "depth (aerial perspective), glow (fire, energy), evanescent (ghosts, smoke)",
+    "kept_black": "a few facial features"
+   },
+   "requires": [
+    "colour-coloured-line-art"
+   ],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "definition and three uses"
+    },
+    {
+     "obs": 45,
+     "what": "hold on part of the drawing only"
+    },
+    {
+     "obs": 46,
+     "what": "outline-free shapes separated by colour; black only on facial features"
+    },
+    {
+     "obs": 25,
+     "what": "distance lowers contrast and shifts hue"
+    },
+    {
+     "obs": 54,
+     "what": "fine saturated detail suffers in 4:2:0"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-contrast-ratio-for-small-screens",
+   "title": "Give story-critical shapes a 3:1 luminance contrast and text 4.5:1, and never rely on hue alone",
+   "vi": "Hình quan trọng đạt tương phản độ chói 3:1, chữ 4.5:1, không bao giờ chỉ dựa vào sắc màu",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Make sure small or thin elements (eyes, a prop, a title) survive a phone screen, glare and colour-blind viewers.",
+   "steps": [
+    "List the shapes the viewer must see to follow the shot.",
+    "For each, compute the contrast ratio against the colour directly next to it.",
+    "Require 3:1 for shapes and large lettering and 4.5:1 for small text; go higher for thin strokes because anti-aliasing weakens them.",
+    "For a gradient background test against its least favourable part.",
+    "If two things must be told apart, give them a lightness or shape difference as well as a hue difference.",
+    "Avoid red detail on black and yellow or gold detail on white or cream."
+   ],
+   "why": "Luminance contrast is what remains when acuity is low, the screen is small or washed out, or hue discrimination is missing; hue is deliberately excluded from the ratio for that reason.",
+   "pitfalls": [
+    "Passing on the nominal colour while a one- or two-pixel stroke actually renders much fainter.",
+    "Using the ratio as an aesthetic rule for the whole picture; it is a floor for critical shapes only."
+   ],
+   "tools": [
+    "contrast ratio (L1+0.05)/(L2+0.05)"
+   ],
+   "params": {
+    "shapes_and_large_text": "3:1",
+    "small_text": "4.5:1",
+    "large_text": "18 pt or 14 pt bold (about 24 px / 18.5 px)",
+    "bad_pairs": "yellow #FFF000 on white 1.2:1; gold #C9A227 on cream about 2.2:1; red on black for protan viewers"
+   },
+   "requires": [
+    "colour-measure-value-by-luminance"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "ratios, formula, rationale, red on black"
+    },
+    {
+     "obs": 49,
+     "what": "3:1 for graphical objects, gradients, thin lines"
+    },
+    {
+     "obs": 41,
+     "what": "do not rely on hue alone"
+    },
+    {
+     "obs": 40,
+     "what": "gold on cream 2.2:1"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "pipeline-video-colour-range-and-tags",
+   "title": "Export sRGB frames to H.264 as BT.709 limited range, converted and tagged, then verify",
+   "vi": "Xuất khung sRGB sang H.264 theo BT.709 dải giới hạn, vừa chuyển đổi vừa gắn nhãn, rồi kiểm lại",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Make the colours of the mp4 match the PNG frames on phones and in browsers, with no washed-out or crushed look.",
+   "steps": [
+    "Render frames as sRGB full-range PNG with a view transform that does not alter the picked colours.",
+    "In ffmpeg convert RGB to Y'CbCr with the BT.709 matrix and full-to-limited range (pixels), and output yuv420p.",
+    "Tag the stream: colour matrix, primaries and transfer as BT.709 and range as tv/limited (labels).",
+    "Remember that the tag flags change no pixels and the conversion writes no tags: both are needed and they must agree.",
+    "Verify with ffprobe that color_range reports tv and that the colour tags are present.",
+    "Decode one frame of the mp4 back to PNG and compare a few flat patches with the source frame.",
+    "Keep thin saturated lines and tiny saturated dots out of the design, or make them thicker: chroma is stored at half resolution."
+   ],
+   "why": "Stills are full range and video is limited range with its own matrix; when the range or matrix is unsignalled or mislabelled each player guesses, giving grey blacks, crushed shadows or shifted hues.",
+   "pitfalls": [
+    "Limited data read as full: black shows as about 6% grey, white as about 92%.",
+    "Full data labelled limited: shadows and highlights clipped.",
+    "Declaring a BT.601 input for sRGB images, or using a fast mode that skips gamma and primaries.",
+    "Trusting a tag that a remux or an upload service has stripped."
+   ],
+   "tools": [
+    "ffmpeg scale / colorspace filters",
+    "ffmpeg -colorspace -color_primaries -color_trc -color_range",
+    "ffprobe"
+   ],
+   "params": {
+    "limited_8bit": "luma 16-235, chroma 16-240 (neutral 128)",
+    "full_8bit": "0-255",
+    "convert": "scale=in_range=full:out_range=limited (or colorspace=all=bt709:iall=bt709:itrc=srgb)",
+    "tag": "-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709",
+    "probe": "ffprobe -v error -select_streams v:0 -show_entries stream=color_range",
+    "pix_fmt": "yuv420p (4:2:0)"
+   },
+   "requires": [
+    "gp-flat-unlit-render-and-antialiasing"
+   ],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "16-235 / 16-240 coding"
+    },
+    {
+     "obs": 52,
+     "what": "washed out versus crushed; flags and probe"
+    },
+    {
+     "obs": 53,
+     "what": "tags only label; hidden scale step; corrected command"
+    },
+    {
+     "obs": 50,
+     "what": "shared primaries, different transfer"
+    },
+    {
+     "obs": 54,
+     "what": "4:2:0 artifacts on saturated edges and thin lines"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "colour-script",
+   "def": "A strip of small, detail-free colour panels, one per scene or beat in screen order, that plans how palette, temperature and intensity change over a whole film or sequence."
+  },
+  {
+   "name": "colour-key",
+   "def": "A small painting of a single shot that fixes its palette and lighting (key light, shadow colour, bounce or rim) as the target for final colour."
+  },
+  {
+   "name": "value-group",
+   "def": "One of the few (three to five) flat light, mid or dark masses into which every shape of a picture is sorted so that it reads at a glance."
+  },
+  {
+   "name": "notan",
+   "def": "A two-value (black and white only) study used to test the bare graphic structure of a composition."
+  },
+  {
+   "name": "squint-test",
+   "def": "Viewing a picture blurred or very small so hue and detail vanish and only the value masses and the focal contrast remain."
+  },
+  {
+   "name": "relative-luminance",
+   "def": "The light a colour gives off weighted for human vision, Y = 0.2126 R + 0.7152 G + 0.0722 B on linear sRGB values; the basis of L* and of contrast ratios."
+  },
+  {
+   "name": "contrast-ratio",
+   "def": "(L1 + 0.05) / (L2 + 0.05) for the relative luminances of two adjacent colours, from 1:1 to 21:1; 3:1 is the floor for shapes and 4.5:1 for small text."
+  },
+  {
+   "name": "simultaneous-contrast",
+   "def": "The shift in apparent lightness and hue of a colour away from those of its surround, which makes neighbouring colours exaggerate their difference."
+  },
+  {
+   "name": "helmholtz-kohlrausch-effect",
+   "def": "Saturated colours looking brighter than neutral colours of the same measured luminance, most strongly in dark surroundings."
+  },
+  {
+   "name": "gamut-mask",
+   "def": "A shape laid over the colour wheel that shows only the hues and chroma levels allowed in a picture or sequence."
+  },
+  {
+   "name": "colour-hold",
+   "def": "Line art printed or drawn in a colour other than black, for all or part of a drawing, used for depth, glow and soft or vaporous things."
+  },
+  {
+   "name": "limited-range",
+   "def": "Video coding in which 8-bit luma runs 16-235 and chroma 16-240 instead of 0-255; mixing it up with full range washes out or crushes the picture."
+  }
+ ],
+ "apply_to_code": [
+  "Colour script as data: keep a list of beats, each {name, frames, mood, bg, ground, character, accent} with hex colours, and render it with gpkit as a strip of small panels (one rect per shape, about 200 x 120 px each) before building any shot. Compute per panel the mean L*, the largest L* gap and the highest saturation; the climax beat should have the largest gap and the highest saturation, and no two neighbouring beats that differ in mood should have nearly the same mean hue and L*. Shot palettes are then derived from the panel, not chosen per shot.",
+  "Add a value function next to gpkit.hex_rgba: linearise the hex exactly as hex_rgba does, Y = 0.2126 R + 0.7152 G + 0.0722 B, L* = 116 * Y^(1/3) - 16. Use it, never HSV V or HSL L, for every value decision. Give each fill in the palette table a value group (dark about L* 25-30, mid about 50-55, light about 80; these L* bands are a heuristic mapping of the sources' 25/50/80 greys, not from source) and assert on scene build that there are 3-5 groups and that only accent shapes fall below about L* 10 or above about L* 95.",
+  "Background objects as one value group: because each background layer is its own object, check that the L* spread of all background fills behind the character's path stays inside one band (about 15 L* wide; heuristic, not from source) and that the character's large fills sit 20 L* or more away from the background colour behind them at each key pose (heuristic, not from source). If a shot fails, shift the background object's tint or the character's shot key with a layer tint (gk.layer tint / tint_factor), not the model-sheet hexes.",
+  "Automated squint test after render_still: downscale the PNG to about 135 x 240 (12.5% of 1080 x 1920, inside the 10-15% zoom the sources give), convert to luminance, posterise to 3 and to 5 levels and save both next to the frame. Assert that the brightest and darkest posterised regions touch the focal region (face or key prop bounding box from the pose table) and report the fraction of the character's silhouette edge that has a different posterised level from the pixel just outside it; some merging is allowed, zero separation is a failure.",
+  "Saturation and area budget from geometry: fills are closed polygons, so compute each fill's area with the shoelace formula and its HSV saturation and L*. Report the area share per hue family for the frame (target roughly 60/30/10 with the background counted) and check that the highest-saturation fill is small and lies in the focal region. Background fills get their colour as mix(local, atmosphere, k) with k rising with the object's depth (for example 0.15, 0.35, 0.55 for near, mid, far layers; heuristic, not from source), which lowers both saturation and contrast with distance.",
+  "Night shot rule for the existing snowy scene: keep the sky gradient and far layers as the cool low-chroma mass, flat shadow shapes with no interior lines, and warm lights as very small fills with glow, each surrounded by the darkest fills of the frame. Enforce floors so a phone does not show black: lit side of the character at or above about L* 40, no large mass below about L* 8, warm-light area under about 5% of the frame (all three numbers heuristic, not from source). Darken red local colours more than blues and greens when relighting for night.",
+  "Red on green in code: as read on 2026-12-25, studio/xmas.py has ornament red #e8504a (L* about 55.5) on pine #2a8a68 (L* about 51.5), a contrast ratio of about 1.15:1 by the WCAG formula (my computation), i.e. the pair is separated by hue only. Options that follow the sources: darken the pine toward #1E5631 (L* about 32), lighten or warm the ornaments, or draw each red ornament with a cream or gold rim or a white highlight edge so a neutral sits between red and green. The gold ornament #f2c14a already reaches about 2.5:1 and snow white #f4f7ff about 4.0:1 against that pine.",
+  "Colour holds from the layer table: compute each stroke's line colour as mix(darken(fill), atmosphere, k) with the same depth factor k as the fills, pass it per stroke (gk.stroke color=...), and keep near-black only for eye lines. Emitters (bulbs, window, moon) get a line lighter than the fill or no stroke at all (stroke=None material plus glow); snow, breath and smoke get a pale line close to the fill. Where two adjacent fills differ by 20 L* or more the shared line may be omitted (heuristic, not from source); where they differ less, keep it.",
+  "Skin relight as a function, not new hexes: lit = mix(local, local * light_colour, 0.3-0.5), shadow = one flat tone that is a darker version of the skin hue shifted toward the scene's ambient colour, and a thin terminator shape in a saturated warm orange at low opacity between them (strengths are heuristic, not from source). Compute in linear values (hex_rgba output) and convert back. After relighting, re-run the face-versus-background L* check, because a blue ambience can drop the face into the background's value group.",
+  "Export check for gpkit.encode_frames: it already converts with scale=out_color_matrix=bt709:out_range=tv, outputs yuv420p and writes the BT.709 and tv-range tags, and setup_scene uses the Standard view transform so the PNG hex equals the picked hex. Add a verification step: ffprobe must report color_range=tv; decode one frame of the mp4 to PNG and compare three flat patches (a dark, a mid, a saturated accent) with the source frame within about 3 code values per channel (tolerance is heuristic, not from source). Because chroma is stored at half resolution, keep coloured lines and dots at 3-4 px or wider at 1080 px width (heuristic, not from source), using gk.px to set radii."
+ ],
+ "open_questions": [
+  "No page read gives numeric rules for how different two neighbouring beats of a colour script should be (hue angle, L* or saturation step); the thresholds in apply_to_code are heuristics. Two how-to pages on colour scripts returned HTTP 403 and one studio article returned 503.",
+  "Gurney's colour-wheel-masking parts 2 and 3 (mask shapes in detail, the 'subjective neutral', using masks to generate schemes) could not be read (404 at the guessed addresses); only part 1 is used.",
+  "Phone-specific viewing: no page was found that quantifies readable feature size, brightness or glare for vertical video on phones; the WCAG ratios are used as a proxy. What minimum on-screen size (in px at 1080 x 1920) do an eye, a mouth or a caption need?",
+  "How short-video platforms re-encode uploads (range, matrix, tags, bitrate, chroma) and whether they honour BT.709 limited-range tags was not covered by the pages read.",
+  "The sRGB (about 2.2) versus BT.1886 (2.4) display-gamma mismatch for video made from sRGB stills is mentioned by neither Wikipedia page as a practical rule; whether to encode the sRGB curve unchanged and tag BT.709, or convert the transfer (as the Canva filter does with itrc=srgb), needs a side-by-side test on a phone.",
+  "The Blender manual page on colour management (view transforms such as Standard and AgX) could not be loaded (HTTP 403); the statement that Standard preserves picked hex values comes from this repository's own API notes, not from a page read here.",
+  "Skin under strongly coloured light (pure blue, red or green key): no page read gives a rule or numbers; the skill combines an ambient-tint tutorial with the complementary-mixing rule and is marked medium confidence.",
+  "Gradients: the pages read only say to keep gradients subtle in a flat style and to test contrast against a gradient's least favourable part; none gives rules for where a gradient helps (sky, ground, light pools) versus where it hurts readability or causes banding in 8-bit video.",
+  "The HSV saturation ceilings per tier and the L* thresholds for figure/background separation are my starting values; they should be calibrated on a few rendered frames with the automated squint test."
+ ]
+}

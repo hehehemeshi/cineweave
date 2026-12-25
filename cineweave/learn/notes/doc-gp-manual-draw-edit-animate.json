@@ -1,0 +1,1375 @@
+{
+ "source": {
+  "id": "doc:gp-manual-draw-edit-animate",
+  "kind": "doc",
+  "title": "Blender Manual (4.3 source text) and Blender source - Grease Pencil draw and edit tools, weights, camera, compositor glare, and the Grease Pencil v3 Python API",
+  "channel": "Blender Manual source (Debian blender-doc 4.3 mirror) and Blender source code (GitHub mirror, main branch)",
+  "url": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst",
+  "area": "blender-gp",
+  "software_seen": "Blender 4.3 manual text (docs.blender.org itself refused every request with HTTP 403 on 2026-12-25) and Blender main-branch source files; target is bpy 5.3, so labels and names need checking there",
+  "pages": [
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/erase.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/sculpting/tools.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/weight_paint/weights_menu.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst",
+   "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/compositing/types/filter/glare.rst",
+   "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc",
+   "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc",
+   "https://raw.githubusercontent.com/blender/blender/main/scripts/modules/_bpy_internal/grease_pencil/stroke.py"
+  ]
+ },
+ "summary": "Notes on the hands-on Grease Pencil tools and the Python API behind them, read from the manual's 4.3 source text and from Blender's own source files because docs.blender.org refused every page. The manual part covers the Fill tool (boundary source, layer source, dilate, gap closure), the Erase tool's three behaviours, the primitive tools, the Edit Mode Stroke menu (subdivide, simplify, join, close, uniform thickness, curve types), the Weights menu, camera lens settings and safe areas, and the compositor Glare node. The source part lists the real Python names of the Grease Pencil v3 data model: layer, group, frame, mask and drawing properties, the functions for strokes, frames, layers, groups, masks and vertex weights, and the Python stroke/point wrapper with its fall-back values. The most useful finds for drawing by code are the frame functions (copy with instancing, move, keyframe_type), the weight and parent-bone API for rigs, layer groups, and per-layer view-layer routing. Guides, sculpt brushes, vertex paint, render output and colour management pages could not be loaded.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Draw Mode toolbar in the 4.3 manual lists: Cursor (moves the 3D Cursor), Brush (draws with any Draw brush), Fill, Erase, Box with the sub-tools Circle, Line, Polyline, Arc and Curve, then Trim, Eyedropper and Interpolate (Ctrl-E, makes a breakdown keyframe between two normal keyframes).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The primitive tools are a small shape vocabulary: Box draws rectangles, Circle draws ovals, Line a straight line, Polyline a chain of connected straight segments, Arc a simple arc and Curve a Bezier-like curve.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Trim cuts away the part of a stroke that lies between other strokes; Eyedropper samples a colour from the 3D Viewport to create a material or a palette colour. The 4.3 tool list has no entry called 'Tint' or 'Cutter' (Trim seems to be the newer name of the old Cutter: my reading, the page does not say so).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill tool (Draw Mode toolbar, uses Fill-type brushes): a click inside an area enclosed by strokes makes Blender work out the boundary and create a new closed stroke filled with the selected material. If the area is not completely closed the fill leaks out into the neighbouring area.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill brush settings: Direction is Normal (fill inside the shape under the cursor) or Inverted (fill everything outside it), toggled with Ctrl; Precision is a multiplier for how accurately the boundary is traced, more accurate being slower.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Dilate/Contract grows or shrinks the generated fill away from the stroke boundary and is measured in pixels; Thickness is the radius in pixels of the boundary stroke the tool produces.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill > Advanced > Boundary selects what counts as a wall: All (stroke thickness together with edit lines), Strokes (stroke thickness only) or Edit Lines (the bare point-to-point lines only). Show Lines displays the helper lines used as boundary.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill > Advanced > Layers selects which layers supply the boundary strokes: Visible, Active, Layer Above, Layer Below, All Above or All Below. This is what lets the colour go on its own layer while the line art that bounds it stays on another.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Other Fill options: Simplify (number of simplify steps applied to the boundary line; more steps means a less accurate fill), Ignore Transparent (strokes below an opacity threshold are not treated as boundary) and Limit to Viewport (only fill what is visible in the view).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A large opening can be closed by hand before filling: Alt-LMB draws a temporary boundary stroke across the gap. These helper lines are auxiliary and are removed afterwards with Clean Up in the Grease Pencil menu of Edit Mode.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Automatic Gap Closure: Size (above zero to enable) is the length of the extension or the circle used to find closing lines. Mode (key S) is Radius, which joins open stroke ends whose circles reach each other, or Extend, which lengthens open ends until they cross something. Procedure: click the area, adjust the length with PageUp/PageDown or the wheel until the helper lines cross, click again to fill. Options: Visual Aids, Strokes Collision (key D, extensions stop where they hit a stroke) and Only Collide Lines (close only where extensions collide).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/fill.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Erase tool (Draw Mode, uses Erase-type brushes): Radius in pixels (F to resize interactively), Strength (Shift-F), each with an optional pen-pressure toggle.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/erase.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three eraser behaviours: Dissolve imitates a raster eraser by first lowering the strength (alpha) and thickness of the points it touches and only then deleting them (soft and hard brush variants); Point deletes single points; Stroke deletes a whole stroke at once.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/draw/tools/erase.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Edit Mode > Stroke > Subdivide inserts points between the selected points; options are Number of Cuts and Selected Points (restrict to the selected part of the stroke).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Subdivide and Smooth does the same and then smooths: Number of Cuts, Iterations, Factor (smoothing amount), Smooth Endpoints, Keep Shape, and three channel toggles that decide what is smoothed: Position, Radius (thickness) and Opacity.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Simplify removes points with the Ramer-Douglas-Peucker algorithm while keeping the line shape close to the original; in the 4.3 page its only option is Factor. Stroke > Trim shortens the selected stroke to its first loop or self-intersection.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Join merges two or more selected strokes into one: Join (Ctrl-J) connects their points, Join and Copy (Shift-Ctrl-J) writes the result as a new stroke and keeps the sources; 'Leave Gaps' joins without adding connecting geometry between the pieces.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Move to Layer (M) moves the selected strokes to another layer of the same object or to a newly named one. Assign Material re-links the selected strokes to another material slot; Set as Active Material makes the selected stroke's material the active one.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Close (F) connects the last point to the first, with Type Close All, Open All or Toggle; Toggle Cyclic offers the same three choices. A closed stroke is a cyclic one.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Set Uniform Thickness writes one thickness value to every point of the stroke, Set Uniform Opacity one opacity value. 'Scale Thickness' is a toggle: when on, scaling strokes in Edit Mode scales their thickness too.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Set Curve Type converts selected strokes between Bezier, NURBS, Poly and Catmull Rom. Going to Bezier, a Poly stroke gets vector handles while NURBS and Catmull Rom get auto handles; NURBS to Bezier needs at least six points and drops points that do not fit a multiple of three. Set Curve Resolution sets how many points are generated per curve segment (between two control points).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/edit/stroke_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 4.3 Sculpt Mode tools page names a single 'Brush' tool that runs every sculpt brush, plus the Annotate tools (free-hand, line, polygon, eraser); the individual sculpt brushes are described on a separate Brushes page that was not read.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/sculpting/tools.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Weights menu: Normalize All rescales the weights of every vertex group so that they sum to 1 at each point (locked groups are left alone; 'Lock Active' also keeps the active group fixed). Normalize works on the active group only and rescales it so its largest weight becomes 1.0.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/weight_paint/weights_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Weights menu: Invert replaces each weight w of the group by 1 - w (1.0 becomes 0.0, 0.5 stays), Smooth evens out the active group's weights, Sample Weight (Shift-X) picks the weight under the cursor for the weight-paint Draw tool.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/grease_pencil/modes/weight_paint/weights_menu.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Camera Lens Type: Perspective imitates real viewing (farther objects are drawn smaller, parallel lines converge); Orthographic draws every object at its true size whatever its distance, so parallel lines stay parallel; Panoramic exists only in Cycles.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For an orthographic camera the Orthographic Scale is the one lens setting that changes the apparent size of what is projected. A perspective camera is controlled by Focal Length (longer = narrower view = more zoom), with Lens Unit choosing millimetres or a field-of-view angle.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lens Shift X/Y moves the image centre without rotating the camera, which is equivalent to rendering a wider view and cropping it off-centre; horizontals stay level, unlike when the camera is tilted. With an orthographic lens a shift looks the same as sliding the camera sideways.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Clip Start and Clip End bound the distance range in which objects are drawn by the camera; viewport-style (rasterised) rendering needs a sensible range for depth precision.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Camera Depth of Field: focus on a Focus Object or at a manual Focal Distance; a lower F-Stop gives stronger blur; Blades (minimum 3), Rotation and Ratio shape the bokeh. Separate tip: changing focal length while moving the camera the opposite way gives a dolly zoom.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Safe Areas are guide rectangles for content that must survive cropped displays: Title Safe (keep all text and graphics inside) and Action Safe (keep important action inside), each with X/Y margins given as a percentage of the distance from frame centre to frame edge; Center-Cut Safe Areas show where a 4:3 crop of a 16:9 frame falls. Defaults follow the EBU recommendation (the page gives no numbers).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Camera > Viewport Display > Composition Guides overlay: Thirds, Center (cross) and Center Diagonal, Golden Ratio (lines at about 0.618 of the frame from each side), Golden Triangle A/B and Harmony Triangle A/B. Passepartout darkens everything outside the camera frame with adjustable opacity.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Camera Background Images show a still, image sequence or movie clip in the camera view as reference: Opacity, Depth (behind everything or in front), Frame Method Stretch / Fit / Crop, Offset (in camera view a fraction of the frame, 0.1 = 10 %), Rotation, Scale, Flip X/Y. They are a viewport aid, not part of the render.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/render/cameras.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Compositor Glare node (4.3 manual): adds glow, fog or flares around the bright parts of the image. Glare Type: Bloom (soft glow imitating light scatter in eye or lens), Fog Glow (similar look, more physically accurate, much slower), Ghosts (a haze over the image), Streaks (rays: number of Streaks, Angle Offset, Fade) and Simple Star (simpler star rays: Fade, Rotate 45).",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/compositing/types/filter/glare.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Glare > Threshold: only pixels brighter than the threshold produce glare. Mix: -1 outputs the untouched image, 0 an equal blend of image and effect, 1 the effect alone. Bloom / Fog Glow Size is a power-of-two scale relative to the image: 9 can spread over the whole frame, 8 over half, 7 over a quarter, and so on.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/compositing/types/filter/glare.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Glare > Quality below High computes the effect on a low-resolution copy (meant for previews); Iterations trades accuracy for time and does not apply to Fog Glow; Color Modulation adds colour dispersion to Streaks and Ghosts.",
+   "page": "https://sources.debian.org/data/main/b/blender-doc/4.3-1/manual/compositing/types/filter/glare.rst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender source (main branch) defines the Python data-block type GreasePencil with: materials, layers, layer_groups, root_nodes (read-only, top-level layers/groups listed bottom-most first), use_autolock_layers (lock every layer but the active one) and stroke_depth_order with items '2D' (order from layers and strokes) and '3D' (order from 3D position). The 'GreasePencilv3...' names only occur for collection types.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Onion-skin properties on GreasePencil, none of them animatable: onion_mode ('ABSOLUTE' labelled Frames, 'RELATIVE' labelled Keyframes, 'SELECTED'), ghost_before_range and ghost_after_range (0 to 120), onion_factor (0 to 1 opacity), use_onion_fade, use_onion_loop (label 'Show Start Frame'), onion_keyframe_type (filter by keyframe type), use_ghost_custom_colors with before_color and after_color.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layers and layer groups share a base type GreasePencilTreeNode: name, hide, lock, select, use_onion_skinning, use_masks, channel_color (Dope Sheet channel colour) and the read-only links next_node (the node above), prev_node (the node below) and parent_group (None at the root).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilLayer appearance properties: opacity (0 to 1), tint_color (3 floats) with tint_factor (0 to 1), radius_offset (a radius change applied to the layer's strokes), use_lights, pass_index, and blend_mode with exactly six items: REGULAR, HARDLIGHT, ADD, SUBTRACT, MULTIPLY, DIVIDE. Also frames, mask_layers and lock_frame (freeze the displayed frame).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilLayer transform and parenting: translation, rotation (Euler) and scale; parent (an Object) and parent_bone (a bone name, used only when the parent is an armature); matrix_local and matrix_parent_inverse are exposed read-only.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilLayer render routing: viewlayer_render is the name of the single view layer the layer is rendered in (empty = rendered in all), use_viewlayer_masks (label 'Use Masks in Render') includes its mask layers in that view layer's render; ignore_locked_materials allows editing strokes whose material is locked.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilLayerGroup adds is_expanded, color_tag ('NONE' or 'COLOR1' to 'COLOR8') and children (read-only, direct children bottom-most first). Because hide, lock, use_masks and use_onion_skinning sit on the shared base type, a group carries them too.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilFrame has: drawing (an assignable pointer to a GreasePencilDrawing), frame_number (read-only), select and keyframe_type with items KEYFRAME, BREAKDOWN, MOVING_HOLD, EXTREME, JITTER, GENERATED.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "GreasePencilLayerMask has name, hide and invert; the mask collection has active_mask_index. GreasePencilDrawing has type ('DRAWING' or 'REFERENCE', read-only), user_count (number of keyframes using the drawing) and curve_offsets (read-only list: index of the first point of each stroke).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Drawing functions in source: add_strokes(sizes) appends strokes with the given point counts; remove_strokes(indices) removes those strokes, or all when no indices are given; resize_strokes(sizes, indices) changes point counts (shrinking cuts the tail, growing adds default-initialised points); reorder_strokes(new_indices) takes a new index for every stroke; set_types(type, indices) sets the curve type (its declared default is Catmull Rom); tag_positions_changed() tells Blender that point positions were edited.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Drawing weight functions in source: vertex_group_assign(vgroup_name, indices_ptr, weight) puts points into a vertex group with one weight (0 to 1); vertex_group_remove(vgroup_name, indices_ptr) takes them out; set_vertex_weights(vertex_group_name, indices, weights, assign_mode) writes one weight per listed point with assign_mode 'REPLACE', 'ADD' or 'SUBTRACT'.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Frame functions in source: layer.frames.new(frame_number), remove(frame_number), copy(from_frame_number, to_frame_number, instance_drawing) where instance_drawing makes the copy share the source drawing, and move(from_frame_number, to_frame_number). On the layer: get_frame_at(frame_number) and current_frame() (the frame shown at the current scene time).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layer collection functions in source: layers.new(name, set_active=True, layer_group=None), remove(layer), move(layer, 'UP' | 'DOWN'), move_top(layer), move_bottom(layer) and move_to_layer_group(layer, layer_group) where None means the root stack. Moves act inside the layer's own group.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layer-group functions in source: layer_groups.new(name, parent_group=None), remove(layer_group, keep_children) where keep_children deletes only the group and keeps its content, move / move_top / move_bottom, and move_to_layer_group(layer_group, parent_group).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Mask functions in source: layer.mask_layers.add(layer) registers an existing layer as a mask of this layer and returns the GreasePencilLayerMask entry; mask_layers.remove(mask) takes it off again.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_grease_pencil_api.cc"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "drawing.strokes[i].points[j] is a pure-Python wrapper over attributes. Point properties and the value the wrapper falls back to when the attribute does not exist yet: position (0,0,0; setting it calls tag_positions_changed), radius 0.01, opacity 1.0, vertex_color (0,0,0,0) whose alpha is the mix with the base colour, rotation 0.0 (texture rotation), delta_time 0.0 (seconds since the stroke began), select.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/scripts/modules/_bpy_internal/grease_pencil/stroke.py"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke properties in the wrapper with their fall-back values: cyclic False, material_index 0, fill_id 0, hide_stroke False, softness 0.0, start_cap 0, end_cap 0, aspect_ratio 1.0 (texture aspect), fill_opacity 1.0, fill_color (0,0,0,0), time_start 0.0 (stored in the attribute 'init_time'), select. curve_type is readable but has no setter (0 is returned when the attribute is absent).",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/scripts/modules/_bpy_internal/grease_pencil/stroke.py"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "stroke.add_points(count) appends points to the end of one stroke and returns the new points; stroke.remove_points(count) drops points from the end but always leaves one. Strokes are located through drawing.curve_offsets (stroke i owns points offsets[i] up to offsets[i+1]); slices support negative indices but only a step of 1.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/scripts/modules/_bpy_internal/grease_pencil/stroke.py"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "point.handle_left and point.handle_right exist only when the stroke's curve_type is 2 (Bezier), otherwise they are None. A handle exposes position (attributes 'handle_left' / 'handle_right'), a read-only type (attributes 'handle_type_left' / 'handle_type_right') and select. Selection lives in attributes named '.selection', '.selection_handle_left' and '.selection_handle_right'.",
+   "page": "https://raw.githubusercontent.com/blender/blender/main/scripts/modules/_bpy_internal/grease_pencil/stroke.py"
+  }
+ ],
+ "skills": [
+  {
+   "name": "gp-fill-watertight-gap-closure",
+   "title": "Close every gap before filling: what the Fill tool's gap closure teaches coded shapes",
+   "vi": "Đóng kín mọi khe hở trước khi tô: bài học từ Gap Closure của công cụ Fill",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Get colour areas that never leak, whether they are made by clicking with the Fill tool or built as closed strokes by code.",
+   "steps": [
+    "Treat a fill region as valid only when its boundary is closed; an open boundary leaks into the neighbour.",
+    "Interactive: set Gap Closure Size above zero, click the area, grow the helper lines (PageUp/PageDown or wheel) until they cross, click again.",
+    "Pick Mode Radius when two loose ends lie near each other, Extend when one loose end should run on until it meets a line.",
+    "For a wide opening draw a temporary boundary stroke with Alt-LMB, fill, then remove the helpers with Clean Up.",
+    "In code: build every colour shape as its own cyclic stroke from the pose parameters instead of relying on line art to enclose it; where two parts must meet, share the same seam points."
+   ],
+   "why": "The tool computes a boundary from surrounding strokes, so any opening lets the region grow into the next one; gap closure is a set of temporary lines that make the outline watertight. A coded shape can be watertight by construction.",
+   "pitfalls": [
+    "Leaving helper boundary strokes in the drawing after filling.",
+    "Extension lines running through the gap and far beyond when Strokes Collision is off.",
+    "Assuming a shape drawn as several separate open strokes will fill as one area."
+   ],
+   "tools": [
+    "Draw Mode > Fill tool",
+    "Fill > Gap Closure: Size, Mode (S), Visual Aids, Strokes Collision (D), Only Collide Lines",
+    "Alt-LMB boundary stroke",
+    "Edit Mode > Grease Pencil > Clean Up"
+   ],
+   "params": {
+    "gap_closure_size": "> 0 to enable; adjusted live with PageUp/PageDown or the wheel",
+    "mode": "Radius (near ends joined) | Extend (ends lengthened)",
+    "coded_seam_tolerance": "reuse identical seam coordinates; treat ends closer than about half the line radius as one point (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-closed-stroke-flat-fill"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "click fills an enclosed area; open areas leak"
+    },
+    {
+     "obs": 10,
+     "what": "gap closure modes and procedure"
+    },
+    {
+     "obs": 9,
+     "what": "manual boundary strokes and clean-up"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-fill-dilate-under-line",
+   "title": "Tuck the colour under the line: Dilate, boundary source and layer source of a fill",
+   "vi": "Cho màu chui dưới nét viền: Dilate, nguồn biên và nguồn lớp của vùng tô",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Avoid a light sliver between a flat colour and its outline, with colour and line art kept on separate layers.",
+   "steps": [
+    "Keep line art on one layer and make the colour layer active below it.",
+    "Set Fill > Advanced > Layers to the layer(s) holding the lines (Layer Above, All Above or Visible).",
+    "Choose Boundary: Strokes to stop at the drawn line thickness, Edit Lines to run to the line's centre, All for both.",
+    "Add a few pixels of Dilate so the fill reaches under the line; use a negative value (Contract) to pull it back.",
+    "In code: generate the fill polygon on the centre line of the outline (the same points), or offset it outward by a fraction of the line radius."
+   ],
+   "why": "A fill that stops at the inner edge of an antialiased line shows background through the seam; extending the fill under the line hides the seam because the line layer is drawn on top.",
+   "pitfalls": [
+    "Dilate is in pixels, so the same value covers less at a higher zoom or resolution.",
+    "Dilating a fill next to a thin line can make colour stick out on the far side.",
+    "High Simplify on the boundary rounds off corners of the fill."
+   ],
+   "tools": [
+    "Fill > Dilate/Contract",
+    "Fill > Thickness",
+    "Fill > Advanced > Boundary",
+    "Fill > Advanced > Layers",
+    "Fill > Advanced > Simplify"
+   ],
+   "params": {
+    "dilate": "pixels, positive grows, negative shrinks",
+    "coded_overlap": "fill edge on the line's centre, or pushed out by about 0.5 x line radius (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers",
+    "gp-closed-stroke-flat-fill"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "Dilate/Contract and Thickness in pixels"
+    },
+    {
+     "obs": 6,
+     "what": "Boundary: All / Strokes / Edit Lines"
+    },
+    {
+     "obs": 7,
+     "what": "Layers option for boundary source"
+    },
+    {
+     "obs": 8,
+     "what": "Simplify lowers accuracy"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-erase-dissolve-point-stroke",
+   "title": "Remove or fade artwork three ways: dissolve, per point, per stroke",
+   "vi": "Xoá hoặc làm mờ nét theo ba cách: tan dần, từng điểm, cả nét",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Choose the right kind of removal, by hand with the Erase tool or by code on a drawing.",
+   "steps": [
+    "Whole stroke: Erase brush of type Stroke; by code drawing.remove_strokes([indices]).",
+    "Part of a stroke: Erase brush of type Point; by code shorten with resize_strokes / stroke.remove_points(count) (tail only) or rebuild the stroke from the kept points.",
+    "Soft removal: Dissolve lowers opacity and thickness before deleting; by code scale the per-point opacity and radius toward 0 along the part that should vanish.",
+    "After changing positions through attributes directly, call drawing.tag_positions_changed()."
+   ],
+   "why": "Vector strokes are point lists, so 'erasing' is either deleting points/strokes or thinning and fading them; the dissolve mode reproduces the look of a raster eraser on vector data.",
+   "pitfalls": [
+    "remove_strokes with no indices removes every stroke of the drawing.",
+    "remove_points only takes points from the end and never the last remaining one.",
+    "Deleting interior points of a filled closed stroke changes the fill shape."
+   ],
+   "tools": [
+    "Draw Mode > Erase tool: Radius (F), Strength (Shift-F), Mode Dissolve / Point / Stroke",
+    "drawing.remove_strokes",
+    "drawing.resize_strokes",
+    "stroke.remove_points"
+   ],
+   "params": {
+    "fade_out_tail": "ramp opacity 1 to 0 and radius to about 30 % over the last 3-5 points (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "three eraser behaviours"
+    },
+    {
+     "obs": 11,
+     "what": "radius and strength"
+    },
+    {
+     "obs": 44,
+     "what": "remove_strokes / resize_strokes in source"
+    },
+    {
+     "obs": 52,
+     "what": "remove_points keeps one point"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-primitive-shape-helpers",
+   "title": "Mirror the primitive tools as code helpers: box, oval, line, polyline, arc, curve",
+   "vi": "Dựng các hàm hình cơ bản giống bộ công cụ primitive: hộp, ô-van, đoạn thẳng, đường gấp khúc, cung, đường cong",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Give a drawing script the same small shape vocabulary an artist has in the Draw Mode toolbar, so props and construction shapes are one call each.",
+   "steps": [
+    "Provide one helper per primitive: rectangle, oval, straight line, polyline, arc, Bezier-like curve.",
+    "Let each helper return points only; apply radius, opacity, material and fill in one common stroke writer.",
+    "Sample curved primitives at a fixed spacing rather than a fixed count so large and small shapes are equally smooth.",
+    "Use rectangles and ovals closed (cyclic) so they can carry a fill; lines, arcs and curves stay open.",
+    "Trim overshoot where construction lines cross instead of trying to end them exactly (the Trim tool's idea)."
+   ],
+   "why": "The toolbar set is the minimal geometry needed for mechanical shapes; having the same set in code keeps props, windows, signs and guide construction out of the hand-tuned character code.",
+   "pitfalls": [
+    "Too few samples on ovals and arcs shows corners.",
+    "A polyline needs straight segments: do not let a smooth curve type round its corners."
+   ],
+   "tools": [
+    "Draw Mode toolbar: Box, Circle, Line, Polyline, Arc, Curve, Trim"
+   ],
+   "params": {
+    "point_spacing": "0.05 scene units between samples is smooth at 120 px per unit (from studio/API-NOTES.md, not from the manual)"
+   },
+   "requires": [
+    "gp-stroke-shape-controls"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "toolbar list"
+    },
+    {
+     "obs": 1,
+     "what": "what each primitive draws"
+    },
+    {
+     "obs": 2,
+     "what": "Trim cuts between strokes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-edit-subdivide-simplify-point-density",
+   "title": "Set point density in the data: Subdivide, Subdivide and Smooth, Simplify (RDP)",
+   "vi": "Chỉnh mật độ điểm ngay trong dữ liệu: Subdivide, Subdivide and Smooth, Simplify (RDP)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Add points where a stroke must bend or taper smoothly and drop points that carry no shape, as a permanent edit rather than a modifier.",
+   "steps": [
+    "To densify: Stroke > Subdivide with Number of Cuts; limit to Selected Points for a local fix.",
+    "To densify and round: Subdivide and Smooth; set Factor and Iterations, keep Keep Shape on so the silhouette does not shrink, and choose whether Position, Radius and Opacity are smoothed.",
+    "To thin out: Stroke > Simplify, raising Factor until the shape just starts to change, then back off.",
+    "In code do the same before writing the stroke: resample at even spacing, or run Ramer-Douglas-Peucker with a distance tolerance on generated point lists.",
+    "Smooth the radius channel separately from position when line weight looks stepped."
+   ],
+   "why": "Every later step (deformation, tapering, thickness smoothing) works per point; RDP keeps only the points that deviate from a straight run, so curves keep points and straight parts lose them.",
+   "pitfalls": [
+    "Smoothing position without Keep Shape pulls corners inward and shrinks closed shapes.",
+    "Simplifying a stroke that will be interpolated against another drawing changes its point count.",
+    "Subdividing after setting per-point thickness needs the Radius channel smoothed too, or weight changes stay abrupt."
+   ],
+   "tools": [
+    "Edit Mode > Stroke > Subdivide",
+    "Stroke > Subdivide and Smooth",
+    "Stroke > Simplify",
+    "Stroke > Trim"
+   ],
+   "params": {
+    "rdp_tolerance": "about 0.25 x line radius keeps the look (heuristic, not from source)",
+    "subdivide_cuts": "1 cut doubles the segments; 2-3 cuts is usually enough for a coded 5-8 point curve (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-subdivide-smooth-coded-strokes"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "Subdivide options"
+    },
+    {
+     "obs": 14,
+     "what": "Subdivide and Smooth options and channels"
+    },
+    {
+     "obs": 15,
+     "what": "RDP simplify and Trim"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-join-and-close-outlines",
+   "title": "Join pieces into one stroke and close it so it can be filled",
+   "vi": "Nối các đoạn thành một nét và khép kín để tô được",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Turn an outline made of several partial strokes into one closed stroke that carries a fill.",
+   "steps": [
+    "Select the pieces in the order and direction they should run (reverse a piece with Switch Direction if its start is at the wrong end).",
+    "Stroke > Join (Ctrl-J) to connect them; use Join and Copy (Shift-Ctrl-J) to keep the original pieces as line art and get a separate joined copy for the fill.",
+    "Stroke > Close (F), Type Close All, to connect the last point back to the first.",
+    "Move the joined copy to the colour layer with Move to Layer (M) and give it the fill material with Assign Material.",
+    "In code: concatenate the point lists head to tail, drop duplicated seam points, write one stroke with cyclic set."
+   ],
+   "why": "A fill belongs to one closed stroke (or one fill group); separate open strokes that merely touch do not enclose anything for the renderer.",
+   "pitfalls": [
+    "Joining strokes whose directions disagree produces a crossing bridge segment.",
+    "'Leave Gaps' keeps the pieces unconnected: wrong choice when the goal is a fillable outline.",
+    "Join (not Join and Copy) destroys the separate line strokes and their individual thickness profiles."
+   ],
+   "tools": [
+    "Edit Mode > Stroke > Join > Join (Ctrl-J) / Join and Copy (Shift-Ctrl-J)",
+    "Stroke > Close (F)",
+    "Stroke > Toggle Cyclic",
+    "Stroke > Move to Layer (M)",
+    "Stroke > Assign Material"
+   ],
+   "params": {
+    "close_type": "Close All | Open All | Toggle"
+   },
+   "requires": [
+    "gp-closed-stroke-flat-fill"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "Join, Join and Copy, Leave Gaps"
+    },
+    {
+     "obs": 18,
+     "what": "Close and Toggle Cyclic"
+    },
+    {
+     "obs": 17,
+     "what": "Move to Layer and material assignment"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-reorder-strokes-in-drawing",
+   "title": "Restack strokes inside one drawing with reorder_strokes",
+   "vi": "Xếp lại thứ tự nét trong một drawing bằng reorder_strokes",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Change which stroke covers which inside a layer without rebuilding the drawing, the code counterpart of Stroke > Arrange.",
+   "steps": [
+    "Decide the wanted bottom-to-top order of the strokes of the drawing.",
+    "Build a list with one new index per existing stroke and pass it to drawing.reorder_strokes(new_indices).",
+    "Prefer deciding the order when strokes are created (append back-to-front); reorder only for late changes such as an arm passing in front of the body on one frame.",
+    "Re-read strokes after reordering: old stroke wrappers point at stale indices."
+   ],
+   "why": "Within a layer in 2D depth order, later strokes paint over earlier ones, so stacking is purely an index question.",
+   "pitfalls": [
+    "The list must cover every stroke; a partial list is not a partial move.",
+    "Whether new_indices means 'stroke i goes to position new_indices[i]' or the reverse is not stated in the source read: test with three strokes first.",
+    "Per-stroke bookkeeping kept in Python (names, indices) is invalid after a reorder."
+   ],
+   "tools": [
+    "drawing.reorder_strokes(new_indices)",
+    "Edit Mode > Stroke > Arrange: Bring to Front / Bring Forward / Send Backward / Send to Back"
+   ],
+   "params": {
+    "new_indices": "one integer per stroke, each index used once"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "reorder_strokes signature in source"
+    },
+    {
+     "obs": 52,
+     "what": "strokes are located through curve_offsets"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-uniform-and-scaled-thickness",
+   "title": "Reset line weight or scale it with the artwork",
+   "vi": "Đặt lại độ dày nét đồng đều, hoặc cho độ dày co giãn theo hình",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Keep line weight intentional when artwork is resized or when a messy thickness profile must be flattened.",
+   "steps": [
+    "To flatten a stroke: Stroke > Set Uniform Thickness with one value; Set Uniform Opacity likewise for alpha.",
+    "When scaling strokes in Edit Mode, turn Scale Thickness on if the drawing should look like a zoomed copy, off if the line weight should stay constant.",
+    "For a whole layer use the layer's radius offset (property radius_offset) instead of editing points.",
+    "In code: when a pose scales a part by s, multiply point radius by s for a 'zoom' look, or leave radius untouched for a constant-weight look; decide once per film."
+   ],
+   "why": "Thickness is stored per point and is independent of position, so a geometric scale does not change it unless asked; mixing both behaviours makes line weight inconsistent between characters.",
+   "pitfalls": [
+    "A character scaled down with unscaled radius gets visibly heavier lines than its neighbours.",
+    "radius_offset shifts every stroke of the layer, fills' outlines included."
+   ],
+   "tools": [
+    "Edit Mode > Stroke > Set Uniform Thickness",
+    "Stroke > Set Uniform Opacity",
+    "Stroke > Scale Thickness",
+    "GreasePencilLayer.radius_offset"
+   ],
+   "params": {
+    "distance_rule": "radius x layer scale for depth cues; minimum about 1 px so far lines do not vanish (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-layer-blend-opacity-tint"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "Set Uniform Thickness / Opacity, Scale Thickness"
+    },
+    {
+     "obs": 38,
+     "what": "radius_offset on the layer"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-curve-type-conversion-and-bezier-handles",
+   "title": "Convert stroke curve types and reach Bezier handles from Python",
+   "vi": "Đổi kiểu đường cong của nét và truy cập tay nắm Bezier từ Python",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Use few control points for smooth shapes and know what conversion does to them.",
+   "steps": [
+    "Set the type for chosen strokes with drawing.set_types(type, indices); the UI path is Stroke > Set Curve Type.",
+    "Expect conversion rules: Poly to Bezier gives vector (sharp) handles, Catmull Rom or NURBS to Bezier gives auto (smooth) handles.",
+    "After a stroke is Bezier, read or move point.handle_left.position and point.handle_right.position.",
+    "Control smoothness of the evaluated curve with Set Curve Resolution (points generated per segment).",
+    "Stay with Catmull Rom when the curve only has to pass smoothly through pose points: no handles to manage."
+   ],
+   "why": "Curve type is a per-stroke attribute; Bezier adds two handle positions per point, which gives exact tangents at the price of three times the data to pose and interpolate.",
+   "pitfalls": [
+    "The wrapper's stroke.curve_type cannot be assigned; use set_types.",
+    "Handle type is read-only through the wrapper.",
+    "NURBS to Bezier needs six or more points and may drop some.",
+    "handle_left / handle_right return None on non-Bezier strokes."
+   ],
+   "tools": [
+    "drawing.set_types(type, indices)",
+    "point.handle_left / point.handle_right (.position, .type, .select)",
+    "Edit Mode > Stroke > Set Curve Type",
+    "Stroke > Set Curve Resolution"
+   ],
+   "params": {
+    "curve_type_values": "2 = Bezier in the wrapper's check; studio/API-NOTES.md lists 0 Catmull-Rom, 1 Poly, 2 Bezier, 3 NURBS"
+   },
+   "requires": [
+    "gp-stroke-shape-controls"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "conversion rules and resolution"
+    },
+    {
+     "obs": 53,
+     "what": "handles only for Bezier strokes"
+    },
+    {
+     "obs": 44,
+     "what": "set_types in source"
+    },
+    {
+     "obs": 51,
+     "what": "curve_type has no setter"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-drawing-stroke-buffer-api",
+   "title": "Create, grow and shrink strokes through the drawing API, writing every attribute",
+   "vi": "Tạo, nới và cắt nét qua API của drawing, luôn ghi đủ mọi thuộc tính",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Edit an existing drawing in place (add a stroke, lengthen a growing line, cut a tail) without rebuilding it.",
+   "steps": [
+    "Append strokes with drawing.add_strokes([n1, n2, ...]) (one point count per new stroke) and address them as the last entries of drawing.strokes.",
+    "Lengthen a stroke with stroke.add_points(count), which returns the new points, or resize several at once with drawing.resize_strokes(sizes, indices).",
+    "Immediately write position, radius and opacity on every new point and cyclic, material_index and fill settings on every new stroke.",
+    "Shorten with stroke.remove_points(count) or resize_strokes; delete with remove_strokes(indices).",
+    "Fetch stroke wrappers again after any add / remove / resize, because point offsets move."
+   ],
+   "why": "Strokes are spans in one shared point buffer indexed by curve_offsets; changing a count shifts every later span, and attributes of new elements are only meaningful once written.",
+   "pitfalls": [
+    "The wrapper's fall-back values (radius 0.01, opacity 1.0) are what it returns when an attribute is absent; studio/API-NOTES.md measured that points added later come out as 0, so never rely on defaults.",
+    "Wrapper objects created before a resize hold old start and end indices.",
+    "Slices of strokes or points accept only step 1."
+   ],
+   "tools": [
+    "drawing.add_strokes(sizes)",
+    "drawing.resize_strokes(sizes, indices)",
+    "drawing.remove_strokes(indices)",
+    "stroke.add_points(count)",
+    "stroke.remove_points(count)",
+    "drawing.curve_offsets",
+    "drawing.tag_positions_changed()"
+   ],
+   "params": {
+    "sizes_range": "each point count at least 1"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "function list in source"
+    },
+    {
+     "obs": 50,
+     "what": "point properties and fall-back values"
+    },
+    {
+     "obs": 51,
+     "what": "stroke properties and fall-back values"
+    },
+    {
+     "obs": 52,
+     "what": "add_points / remove_points and offsets"
+    },
+    {
+     "obs": 43,
+     "what": "curve_offsets and user_count on the drawing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-frames-api-retime-reuse-tag",
+   "title": "Retime, reuse and label drawings with frames.new / copy / move / remove and keyframe_type",
+   "vi": "Dời nhịp, dùng lại và gắn nhãn hình vẽ bằng frames.new / copy / move / remove và keyframe_type",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Change timing after the drawings exist, repeat a drawing in a cycle without duplicating data, and mark which drawings are keys, extremes or breakdowns.",
+   "steps": [
+    "Create a drawing at a frame with layer.frames.new(frame_number) and fill frame.drawing.",
+    "Retime by moving keys: layer.frames.move(from_frame_number, to_frame_number); later keys first when shifting right, so no key lands on an occupied frame.",
+    "Repeat a pose with layer.frames.copy(from, to, instance_drawing=True): both keys share one drawing (user_count goes up).",
+    "Use instance_drawing=False when the copy will be edited into a new in-between.",
+    "Label each key by setting frame.keyframe_type (KEYFRAME, EXTREME, BREAKDOWN, MOVING_HOLD, JITTER, GENERATED) so the Dope Sheet and the onion-skin type filter can tell them apart.",
+    "Query what is on screen with layer.get_frame_at(n); delete with layer.frames.remove(n)."
+   ],
+   "why": "Timing lives in the frame numbers and the picture lives in the drawing, so the two can be changed independently; instancing makes walk cycles and blinks cost one drawing per distinct pose.",
+   "pitfalls": [
+    "Editing an instanced drawing changes every key that shares it.",
+    "frame_number itself is read-only: retiming goes through move.",
+    "What copy/move do when the target frame already has a key is not stated in the source read."
+   ],
+   "tools": [
+    "layer.frames.new / remove / copy / move",
+    "layer.get_frame_at(frame_number)",
+    "layer.current_frame()",
+    "GreasePencilFrame.keyframe_type",
+    "GreasePencilDrawing.user_count"
+   ],
+   "params": {
+    "cycle_example": "4-drawing cycle on twos = keys at 1,3,5,7 then instanced copies at 9,11,13,15 (heuristic layout, not from source)"
+   },
+   "requires": [
+    "gp-frame-by-frame-keys",
+    "gp-keyframe-operators-and-multiframe"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "frames.new / remove / copy / move, get_frame_at"
+    },
+    {
+     "obs": 42,
+     "what": "keyframe_type items and assignable drawing"
+    },
+    {
+     "obs": 43,
+     "what": "user_count"
+    },
+    {
+     "obs": 36,
+     "what": "onion filter by keyframe type"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-layer-groups-from-python",
+   "title": "Organise a character in layer groups from Python",
+   "vi": "Sắp xếp nhân vật thành các nhóm lớp bằng Python",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Keep head, body and limb layers of one object in named groups that can be hidden, locked, masked and reordered as units.",
+   "steps": [
+    "Create groups with gp.layer_groups.new(name, parent_group=None); nest by passing a parent group.",
+    "Create layers directly inside a group with gp.layers.new(name, set_active=False, layer_group=group), or move existing ones with gp.layers.move_to_layer_group(layer, group).",
+    "Order within a group with move / move_top / move_bottom; remember that listings run bottom-most first.",
+    "Toggle a whole part with the group's hide or lock; walk the tree through gp.root_nodes and group.children.",
+    "Remove a group but keep its layers with layer_groups.remove(group, keep_children=True)."
+   ],
+   "why": "Groups and layers share one tree-node base type, so visibility, locking and masking flags exist at both levels and a group works as a switch for everything inside it.",
+   "pitfalls": [
+    "move, move_top and move_bottom act inside the node's own group, not across the whole stack.",
+    "layers.new makes the new layer active by default, which silently changes where later interactive tools draw.",
+    "How a group's opacity or masks propagate to its children is not covered by the source read."
+   ],
+   "tools": [
+    "gp.layer_groups.new / remove / move / move_top / move_bottom / move_to_layer_group",
+    "gp.layers.new(name, set_active, layer_group)",
+    "gp.layers.move_to_layer_group",
+    "gp.root_nodes",
+    "group.children",
+    "group.color_tag"
+   ],
+   "params": {
+    "color_tag": "NONE | COLOR1 .. COLOR8"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "layer group functions"
+    },
+    {
+     "obs": 47,
+     "what": "layers.new with layer_group, move functions"
+    },
+    {
+     "obs": 41,
+     "what": "group properties"
+    },
+    {
+     "obs": 37,
+     "what": "shared tree-node properties"
+    },
+    {
+     "obs": 35,
+     "what": "root_nodes order"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-point-weights-by-code",
+   "title": "Assign and normalise point weights for a bone rig by code",
+   "vi": "Gán và chuẩn hoá trọng số điểm cho bộ xương bằng mã",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Let an Armature modifier bend a drawn limb smoothly by giving each point a weight per bone, without painting.",
+   "steps": [
+    "Name one vertex group per deforming bone (the group name must equal the bone name for an armature bound by vertex groups).",
+    "For each drawing, compute a weight per point from its position along the limb (for example 1 at the upper arm, blending to 0 across the elbow).",
+    "Write them with drawing.set_vertex_weights(group_name, indices, weights, 'REPLACE'), or vertex_group_assign for one constant weight.",
+    "Make the weights of all bone groups sum to 1 at every point (what Weights > Normalize All does).",
+    "Repeat for every keyframe drawing of the layer, since weights live in each drawing."
+   ],
+   "why": "Deformation blends the bone transforms by weight; sums different from 1 make a point move too little or too far, and a soft blend zone around a joint avoids a kink.",
+   "pitfalls": [
+    "Weights are per drawing: a new keyframe drawn by code has none until they are written again.",
+    "Normalize (single group) scales the largest weight to 1.0, which is not the same as Normalize All.",
+    "Invert turns w into 1 - w: useful for the complementary bone only when exactly two bones share the points."
+   ],
+   "tools": [
+    "drawing.set_vertex_weights(vertex_group_name, indices, weights, assign_mode)",
+    "drawing.vertex_group_assign(vgroup_name, indices_ptr, weight)",
+    "drawing.vertex_group_remove",
+    "Weights menu: Normalize All, Normalize, Invert, Smooth, Sample Weight (Shift-X)"
+   ],
+   "params": {
+    "assign_mode": "REPLACE | ADD | SUBTRACT",
+    "joint_blend_zone": "blend over about 15-25 % of the limb length around the joint (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-cutout-rig-armature-lattice-hook"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "weight functions in source"
+    },
+    {
+     "obs": 22,
+     "what": "Normalize All and Normalize"
+    },
+    {
+     "obs": 23,
+     "what": "Invert, Smooth, Sample Weight"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-layer-parent-bone-rigid-rig",
+   "title": "Parent whole layers to armature bones for a rigid cut-out rig",
+   "vi": "Gắn cả lớp vào xương của armature để làm rig cắt giấy cứng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Drive stiff parts (head, torso, forearm, hand) from a skeleton with no weights at all, one layer per part.",
+   "steps": [
+    "Put each rigid part on its own layer.",
+    "Set layer.parent to the armature object and layer.parent_bone to the bone's name.",
+    "Update the scene before assigning the parent so the stored inverse matches the rest pose (studio/API-NOTES.md: view_layer.update() first).",
+    "Animate by keying the bones; use weights and an Armature modifier only for parts that must bend.",
+    "Keep the bone joints at the visual pivots (shoulder, elbow, neck base) so rotations look hinged."
+   ],
+   "why": "A layer parented to a bone inherits that bone's transform as a rigid body, which is the digital form of a paper cut-out puppet; it is cheaper and more predictable than weighting every point.",
+   "pitfalls": [
+    "parent_bone is ignored unless the parent object is an armature.",
+    "matrix_parent_inverse is read-only from Python, so the art's offset is fixed at the moment the parent is assigned.",
+    "A rigid part shows a gap or overlap at the joint when rotated far; cover joints with a round overlap shape."
+   ],
+   "tools": [
+    "GreasePencilLayer.parent",
+    "GreasePencilLayer.parent_bone",
+    "GreasePencilLayer.matrix_parent_inverse (read-only)",
+    "GreasePencilLayer.matrix_local (read-only)"
+   ],
+   "params": {
+    "joint_overlap": "round the ends of limb shapes with a radius of half the limb width so rotation hides the seam (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-layer-transform-and-parent-cutout",
+    "gp-cutout-rig-armature-lattice-hook"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "parent, parent_bone, read-only matrices"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-lens-settings-ortho-shift-clip",
+   "title": "Choose and set the camera lens for 2D: orthographic scale, shift, clip range, or perspective for real depth",
+   "vi": "Chọn và đặt ống kính camera cho 2D: orthographic scale, shift, khoảng clip, hoặc phối cảnh khi cần chiều sâu thật",
+   "area": "scene",
+   "kind": "tool",
+   "goal": "Know which camera properties actually change a flat 2D frame and which to leave alone.",
+   "steps": [
+    "Flat artwork: Lens Type Orthographic; zoom only through Orthographic Scale (smaller = closer).",
+    "Pan without moving the camera object by keying Lens Shift X/Y; with an orthographic lens it looks the same as sliding the camera.",
+    "Keep all art between Clip Start and Clip End; with layers spread in depth, widen the range rather than squeezing the layers.",
+    "Want automatic parallax and size change from depth? Switch to Perspective, place layers at different distances and move the camera: nearer layers then shift and grow more (inference from the lens definitions).",
+    "Leave Depth of Field off for crisp line art; if used, lower F-Stop means more blur."
+   ],
+   "why": "An orthographic projection ignores distance, so depth placement only decides stacking and every move must be keyed per layer; a perspective projection scales by distance, which yields parallax for free but also changes line thickness and framing with depth.",
+   "pitfalls": [
+    "Changing focal length on an orthographic camera does nothing visible.",
+    "Under perspective, art placed nearer the camera is enlarged, so sizes authored in scene units no longer map to fixed pixels.",
+    "Art outside the clip range silently disappears."
+   ],
+   "tools": [
+    "Camera > Lens > Type: Perspective / Orthographic",
+    "Orthographic Scale",
+    "Focal Length, Lens Unit",
+    "Shift X / Y",
+    "Clip Start / End",
+    "Depth of Field: Focus Object, Distance, F-Stop"
+   ],
+   "params": {
+    "ortho_scale_meaning": "studio/API-NOTES.md measured that it spans the larger frame side; the manual does not say this",
+    "zoom_in_amount": "scale x 0.85-0.9 for a gentle push-in over a shot (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-2d-scene-setup",
+    "cam-2d-move-vocabulary-ortho"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "perspective vs orthographic"
+    },
+    {
+     "obs": 25,
+     "what": "Orthographic Scale and Focal Length"
+    },
+    {
+     "obs": 26,
+     "what": "lens shift"
+    },
+    {
+     "obs": 27,
+     "what": "clip range"
+    },
+    {
+     "obs": 28,
+     "what": "depth of field"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-safe-areas-and-guide-lines-in-code",
+   "title": "Check layout against safe areas and composition guide lines computed in code",
+   "vi": "Kiểm bố cục theo vùng an toàn và các đường hướng dẫn bố cục tính bằng mã",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Reproduce the camera's Safe Areas and Composition Guides as numbers a headless script can test poses against.",
+   "steps": [
+    "Express positions as fractions of the half-frame: 0 at the centre, 1 at the edge.",
+    "Define an action-safe and a tighter title-safe rectangle as margins measured from the edge toward the centre.",
+    "Compute guide lines: thirds at 1/3 and 2/3 of width and height; golden-ratio lines at 0.618 of the frame from each side.",
+    "Assert that key features (eyes, hands holding props, any text) fall inside the proper rectangle on every key pose, and report which pose fails.",
+    "Optionally draw the rectangles and guides on a hidden-from-render debug layer for contact sheets."
+   ],
+   "why": "Viewport overlays do not exist in a headless render, but the same rectangles and ratios are trivial to compute; testing them per key pose catches heads cut by the frame before rendering.",
+   "pitfalls": [
+    "Margins are relative to centre-to-edge distance, not to full width.",
+    "The manual gives no default percentages; pick them for the delivery platform.",
+    "A debug guide layer left visible ends up in the film."
+   ],
+   "tools": [
+    "Camera > Safe Areas: Title Safe Margins, Action Safe Margins, Center-Cut Safe Areas",
+    "Camera > Viewport Display > Composition Guides: Thirds, Center, Diagonal, Golden Ratio, Golden Triangle A/B, Harmony Triangle A/B",
+    "Passepartout"
+   ],
+   "params": {
+    "golden_ratio_line": "0.618 of the frame from each side",
+    "action_safe_margin": "about 5 % per side",
+    "title_safe_margin": "about 10 % per side (both heuristic, not from source)"
+   },
+   "requires": [
+    "scene-vertical-ui-safe-box"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "title / action safe, centre-cut"
+    },
+    {
+     "obs": 30,
+     "what": "composition guides and passepartout"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-glare-node-threshold-glow",
+   "title": "Glow only the bright things with the compositor Glare node",
+   "vi": "Chỉ làm sáng rực những chỗ sáng bằng nút Glare của compositor",
+   "area": "color",
+   "kind": "tool",
+   "goal": "Add a soft halo to lights, stars and sparkles in the finished frame without one effect object per light.",
+   "steps": [
+    "Render the scene into the compositor and pass the image through a Glare node.",
+    "Pick Bloom for a soft halo (Fog Glow for a more accurate but much slower one); Streaks or Simple Star for rays on highlights.",
+    "Raise Threshold until only the intended light colours exceed it; paint those lights brighter than everything else.",
+    "Set the spread with Size and the amount with Mix (4.3) or the corresponding inputs of the 5.x node.",
+    "Use a lower Quality for previews and High for the final frames."
+   ],
+   "why": "Glare is selected by brightness, not by object: one node covers every light in the frame, and the threshold keeps skin, snow and paper from blooming.",
+   "pitfalls": [
+    "A bright background (white snow, pale sky) passes the threshold and blooms too.",
+    "The 4.3 Size scale (9 = whole image, each step down halves) and Mix (-1 to 1) come from the 4.3 manual; studio/API-NOTES.md shows that in 5.3 the settings are node inputs (Type, Threshold, Size, ...), so values must be re-checked there.",
+    "With a display transform that compresses highlights, brightness above 1 is needed for a clear separation from white areas."
+   ],
+   "tools": [
+    "Compositor > Filter > Glare: Glare Type, Quality, Iterations, Color Modulation, Mix, Threshold, Size, Streaks, Angle Offset, Fade, Rotate 45"
+   ],
+   "params": {
+    "mix_4_3": "-1 original only | 0 equal blend | 1 effect only",
+    "bloom_size_4_3": "9 whole image, 8 half, 7 quarter",
+    "light_value": "paint glow sources at 2-4x the value of the brightest non-glowing colour (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-glow-and-blur-effects",
+    "fx-glow-core-halo"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "glare types"
+    },
+    {
+     "obs": 33,
+     "what": "Threshold, Mix, Size"
+    },
+    {
+     "obs": 34,
+     "what": "Quality, Iterations, Color Modulation"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-layer-to-view-layer-passes",
+   "title": "Send chosen layers to their own view layer for separate compositing",
+   "vi": "Đưa các lớp được chọn sang view layer riêng để ghép hậu kỳ tách biệt",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Composite one group of layers differently from the rest (for example glare on the lights layer only) while everything stays in one Grease Pencil object.",
+   "steps": [
+    "Create an extra view layer in the scene for the pass (for example 'lights').",
+    "Set layer.viewlayer_render of each Grease Pencil layer that belongs to the pass to that view layer's name; leave it empty on layers that should render everywhere.",
+    "Turn on use_viewlayer_masks where the layer is clipped by masks that must still apply in the pass.",
+    "In the compositor take each view layer from its own Render Layers node, treat the pass (Glare, colour) and combine.",
+    "Verify the result in bpy 5.3 with a two-colour test before relying on it."
+   ],
+   "why": "Object-level effects and the Glare threshold cannot tell layers of one object apart; a per-layer view-layer assignment gives the compositor separate images to treat.",
+   "pitfalls": [
+    "The value is a name string: a typo or a renamed view layer silently changes what is rendered.",
+    "Each extra view layer is rendered separately, which multiplies render time.",
+    "Not verified in bpy 5.3 by studio/API-NOTES.md; the property names come from the main-branch source."
+   ],
+   "tools": [
+    "GreasePencilLayer.viewlayer_render",
+    "GreasePencilLayer.use_viewlayer_masks",
+    "Compositor > Render Layers node per view layer"
+   ],
+   "params": {
+    "viewlayer_render": "view layer name; empty string = included in every view layer"
+   },
+   "requires": [
+    "comp-glare-node-threshold-glow",
+    "gp-layer-mask-clip-shading"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "viewlayer_render and use_viewlayer_masks"
+    },
+    {
+     "obs": 33,
+     "what": "threshold selects by brightness only"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "gap-closure",
+   "def": "Temporary helper lines (by radius between nearby open ends, or by extending open ends) that seal openings in line art so the Fill tool finds a closed boundary."
+  },
+  {
+   "name": "fill-boundary-stroke",
+   "def": "An auxiliary stroke drawn only to bound a fill (Alt-LMB with the Fill tool), removed later with Clean Up."
+  },
+  {
+   "name": "dilate-contract",
+   "def": "Growing (positive) or shrinking (negative) a generated fill away from its boundary, in pixels, typically so colour reaches under the outline."
+  },
+  {
+   "name": "dissolve-eraser",
+   "def": "Eraser behaviour that first lowers the opacity and thickness of the points it touches and deletes them only afterwards, like a soft raster eraser."
+  },
+  {
+   "name": "ramer-douglas-peucker",
+   "def": "Point-reduction algorithm used by Simplify: keep only the points that deviate from the straight line between their neighbours by more than a tolerance."
+  },
+  {
+   "name": "curve-offsets",
+   "def": "Read-only list on a drawing giving the index of each stroke's first point in the shared point buffer; stroke i owns points offsets[i] to offsets[i+1]."
+  },
+  {
+   "name": "instanced-drawing",
+   "def": "One drawing shared by several keyframes (frames.copy with instance_drawing), counted by the drawing's user_count; editing it changes all of them."
+  },
+  {
+   "name": "keyframe-type",
+   "def": "A label on a Grease Pencil keyframe (Keyframe, Extreme, Breakdown, Moving Hold, Jitter, Generated) used for display and for filtering, with no effect on the picture."
+  },
+  {
+   "name": "layer-group",
+   "def": "A node of the layer tree that contains layers or other groups and carries its own hide, lock, mask and onion-skin flags plus a colour tag."
+  },
+  {
+   "name": "parent-bone",
+   "def": "Name of the armature bone a layer follows when the layer's parent object is an armature: the layer moves rigidly with that bone."
+  },
+  {
+   "name": "lens-shift",
+   "def": "Camera setting that moves the image centre without rotating the camera, equal to rendering wider and cropping off-centre."
+  },
+  {
+   "name": "glare-threshold",
+   "def": "Brightness level above which a pixel contributes to the compositor Glare effect; everything darker is left untouched."
+  }
+ ],
+ "apply_to_code": [
+  "Watertight by construction: emit every colour area as its own cyclic stroke built from the pose table (never depend on separate line strokes to enclose it), share exact seam coordinates between neighbouring shapes, and extend each fill to the centre line of its outline or about 0.5 x line radius beyond it (heuristic, not from source) so no background sliver shows; this is the coded form of Gap Closure plus Dilate.",
+  "Keep the Fill tool's layer split: fills in a lower layer, lines in the layer above, both generated from the same point list per shape, so a redraw of the pose regenerates both and they can never drift apart.",
+  "In-place edits use the drawing buffer API: drawing.add_strokes([n]) then write position, radius, opacity for every point and cyclic, material_index, fill settings for the stroke; stroke.add_points(k) for a line that grows frame by frame; remove_strokes([i]) to drop one. Re-fetch drawing.strokes after each call, and never trust default values for new points (studio/API-NOTES.md measured 0).",
+  "Timing as data: build drawings once per distinct pose, then lay them on the timeline with layer.frames.copy(src, dst, instance_drawing=True) for holds and cycles and layer.frames.move(a, b) to retime; set frame.keyframe_type to 'EXTREME' for contact/extreme poses, 'BREAKDOWN' for passing poses and 'MOVING_HOLD' for held drawings so a later tool (or onion filter) can find them.",
+  "Rigid cut-out first, weights second: one layer per stiff part with layer.parent = armature and layer.parent_bone = bone name (after view_layer.update()); only for bendy parts (a scarf, a soft arm) compute per-point weights from the normalised distance along the part, write them with drawing.set_vertex_weights(name, indices, weights, 'REPLACE') on every keyframe drawing, and make the groups sum to 1 per point.",
+  "Group the layers of each character with gp.layer_groups.new and gp.layers.new(name, set_active=False, layer_group=g); a prop or an alternate head becomes one group whose hide flag is switched per shot.",
+  "Camera: stay orthographic and key ortho scale for zoom and lens shift (or camera X/Z) for pans; use a perspective camera only for a shot that truly needs depth parallax, and then pre-scale line radius by distance because nearer art is magnified.",
+  "Layout test in code: with the frame half-extents (4.5, 8.0), require eye and hand positions of every key pose to stay inside an action-safe box of 95 % and text inside 90 % of the half-extents (heuristic margins, not from source), and place the focal point near a thirds or 0.618 line.",
+  "Scene-wide glow: paint lights with values above the brightest ordinary colour, add one compositor Glare node (bloom type, threshold just under the light value) instead of a glow effect object per light; if snow or sky must not bloom, route the light layers to their own view layer via layer.viewlayer_render and glare only that pass (unverified in 5.3, test first).",
+  "Point budget: resample generated curves at an even spacing, then run a Ramer-Douglas-Peucker pass with a tolerance of about a quarter of the line radius (heuristic, not from source) on long straight-ish runs; keep point counts identical between drawings that will be interpolated."
+ ],
+ "open_questions": [
+  "docs.blender.org returned HTTP 403 for every page tried on 2026-12-25 (manual 'latest', 'dev', 4.1, 5.0, the _sources text, and api/current bpy.types.GreasePencilDrawing / GreasePencilLayer), and so did projects.blender.org and developer.blender.org. The manual text used here is the 4.3 source from Debian's blender-doc package, and Python names come from Blender's main-branch source on GitHub, so every UI label and name must be checked against Blender 5.3.",
+  "Not found / not read: Guides (circular, radial, parallel, grid, isometric: guides.rst gave 404 at the guessed path), stroke placement and drawing planes beyond the earlier note set, the Tint tool, sculpt brushes (the page read only names the generic Brush tool), Vertex Paint tools, weight-paint brushes and 'Generate Weights', the Dope Sheet's Grease Pencil mode beyond the earlier note set, render output settings (film transparent, frame rate) and colour management (the Debian pages returned 503).",
+  "In drawing.reorder_strokes(new_indices), does entry i give the new position of stroke i, or the old index of the stroke that goes to position i?",
+  "Do points added by resize_strokes / add_points get attribute defaults or zeros in bpy 5.3? The source describes them as default-initialised, studio/API-NOTES.md measured 0 for radius and opacity.",
+  "Does a stroke created by add_strokes have curve_type poly (as studio/API-NOTES.md states) while the wrapper returns 0 (Catmull Rom) when the attribute is missing? Check right after add_strokes on an empty drawing.",
+  "What happens when frames.copy or frames.move targets a frame number that already has a keyframe, and does frames.remove raise when no keyframe exists there?",
+  "Does layer.viewlayer_render work headless in 5.3 with Workbench and EEVEE, and does use_viewlayer_masks behave as its label suggests?",
+  "How do the 4.3 Glare settings (Size 6-9, Mix -1..1, Quality) map to the node inputs of the 5.3 Glare node, and what threshold separates painted lights from white snow under the Standard view transform?",
+  "Do a layer group's hide / lock / use_masks flags and any group opacity or tint propagate to child layers at render time?",
+  "Is layer.parent_bone honoured by the headless renderer, and is the parent inverse computed for the bone's rest pose or its current pose when the parent is assigned?",
+  "Which unit does the Edit Mode 'Set Uniform Thickness' value use compared with the radius attribute (world-unit half width per studio/API-NOTES.md)?"
+ ]
+}

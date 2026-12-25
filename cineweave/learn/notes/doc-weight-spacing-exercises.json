@@ -1,0 +1,1531 @@
+{
+ "source": {
+  "id": "doc:weight-spacing-exercises",
+  "kind": "doc",
+  "title": "Weight, spacing and physics in the classical animation exercises: bouncing ball, pendulum and tail, flour sack, heavy lift, timing charts, settle, smears and arc tracking (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials, course pages and student critique logs",
+  "url": "https://en.wikipedia.org/wiki/Bouncing_ball",
+  "area": "animation",
+  "software_seen": "none (written articles read 2026-12-25; examples refer to Maya, Adobe Animate, Blender and paper animation)",
+  "pages": [
+   "https://islandclass.org/2026/09/26/persistence-of-vision-bouncing-ball-timing/",
+   "https://animperia.com/learn/bouncing-ball-animation",
+   "https://animationapprentice.blogspot.com/2023/08/how-to-animate-bouncing-ball.html",
+   "https://cada-edu.com/guides/animation-exercises-for-beginners-from-bouncing-ball-to-game-cycles",
+   "https://vanessakeik.blogspot.com/2024/04/animation-fundamentals-exercises.html",
+   "https://oliverkarstel.co.za/2025/07/09/2d-animators-timing-vs-spacing/",
+   "https://en.wikipedia.org/wiki/Equations_for_a_falling_body",
+   "https://en.wikipedia.org/wiki/Free_fall",
+   "https://www.animatorisland.com/physics-in-animation-how-important-is-it/",
+   "https://en.wikipedia.org/wiki/Bouncing_ball",
+   "https://en.wikipedia.org/wiki/Coefficient_of_restitution",
+   "https://en.wikipedia.org/wiki/Pendulum",
+   "https://frameanim.org.in/tutorials/arcs",
+   "http://cartooncraft.blogspot.com/2006/11/understanding-timing-in-animation-part_05.html",
+   "https://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timingcharts.html",
+   "https://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/readingtimingcharts.html",
+   "https://www.star-beast.com/guides/timing-and-spacing-explained.html",
+   "https://animatedvideos.co/blog/timing-spacing-in-animation/",
+   "https://www.thebes.international/en/guide/timing-and-easing.html",
+   "https://abarai.myblog.arts.ac.uk/2024/10/08/week-2-pendulum-swing/",
+   "https://namyastudies.wordpress.com/2018/09/04/wave-principle/",
+   "https://geturna.com/en/guides/follow-through-overlapping-action",
+   "http://twinsandtangents.blogspot.com/2012/04/class-1-week-7-tailor-tips.html",
+   "https://marianna3dcomputeranimation.myblog.arts.ac.uk/2021/10/22/week-2-ball-an-tail-lecture-and-animation/",
+   "https://www.waltdisney.org/education/workshops/studio-series-animating-sack-drop-youth-session",
+   "https://animationapprentice.blogspot.com/2023/07/animate-flour-sack-leap-with-weight.html",
+   "https://blogs.ulster.ac.uk/davidmcdaidmtblog/2024/10/29/flour-sack/",
+   "https://documents.sessions.edu/eforms/courseware/coursedocuments/intro_to_motion/exercise3.html",
+   "http://hebaelmawazini.blogspot.com/2011/09/physics-of-animation-balance-weight.html",
+   "https://en.wikipedia.org/wiki/Center_of_mass",
+   "https://escapestudiosanimation.blogspot.com/2022/02/how-to-animate-weight-box-lift.html",
+   "https://edwardboyleanimation.wordpress.com/category/walk-cycle-run-cycle-and-weight-exercise/",
+   "http://fliponline.blogspot.com/2007/02/quick-trick-moving-holds.html",
+   "https://rbossert27.wixsite.com/mysite-2/post/the-moving-hold",
+   "https://en.wikipedia.org/wiki/Smear_frame",
+   "https://rebusfarm.net/blog/smear-frames-in-animation-how-animators-create-fast-and-dynamic-motion",
+   "https://www.bloopanimation.com/the-art-of-smear-frames/",
+   "http://fliponline.blogspot.com/2007/01/track-those-arcs.html",
+   "https://blog.animschool.edu/2025/08/15/blocking-plus-workflow-arcs/"
+  ]
+ },
+ "summary": "Notes from written pages on the beginner exercises that teach weight and spacing, taken deeper than the principle definitions already in memory. Physics pages give the numbers behind a fall and a bounce: distance grows with the square of time, so drawings from an apex are spaced 1-3-5-7, a 1.2 m drop takes 12 frames at 24 fps, and each bounce keeps e squared of its height and e of its duration. Timing-chart pages explain the notation (halves, quarters, thirds, favours), the order in which in-betweens are drawn and how a chart converts to position fractions. Exercise pages cover the bouncing ball with light and heavy variants, the jointed pendulum and the tail with its C and S curves, the flour sack, and the staged lift of a heavy object with the centre of gravity kept over the feet. Polish pages add overshoot and settle, a concrete moving-hold recipe, one-frame smears and multiples, and checking spacing by tracking a point on every frame. The most useful single idea: weight is not in how fast a thing falls but in how it leaves rest, how it hits, and how long it takes to settle.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bouncing-ball exercise, planning: draw the ground line and a chain of arcs, each one lower and also shorter along the ground than the one before, because the ball loses energy at every hit. The key drawings are the contacts with the ground and the top of each arc. A first bounce takes about 12 to 16 frames from contact to contact at 24 fps and later bounces get quicker; the worked example runs frame 1 to frame 15 for the first bounce (14 frames), then 11 frames, then 8.",
+   "page": "https://islandclass.org/2026/09/26/persistence-of-vision-bouncing-ball-timing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Inside one bounce the drawings sit close together near the top of the arc and far apart near the floor: the ball barely moves on the top drawing (frame 8 of a 15-frame bounce, drawn round) and makes its biggest steps just before and just after the contact. The contact drawing is squashed flat, the fast drawings on each side of it are stretched along the path (frame 14 stretched before the squashed contact on 15), everything else is round, and the volume stays the same. Evenly spaced drawings look mechanical.",
+   "page": "https://islandclass.org/2026/09/26/persistence-of-vision-bouncing-ball-timing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Weight is shown by changing the bounce, not the fall: a bowling ball bounces once, only a few centimetres, with almost no squash, so the weight is felt at once; a beach ball is floaty and bounces many times. The exercise asks for at least three bounces with a timing chart, then a heavy and a light version with a note on how the timing was changed.",
+   "page": "https://islandclass.org/2026/09/26/persistence-of-vision-bouncing-ball-timing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-second bounce built from four keys at 24 fps: ball on the floor at frame 1, top at frame 12, a round key at frame 23 and the squash only on contact frame 24 (scale X 1.25, scale Y 0.8, which multiply to 1). The rise (frames 1-12) decelerates and the fall (12-23) accelerates, so the ball never slows into the landing. Listed faults: floaty landing from easing into the floor, squash starting early when the round key before contact is missing, ball sinking through the floor because the pivot is not at the contact point, and a hitch in the loop when the contact frame is held twice.",
+   "page": "https://animperia.com/learn/bouncing-ball-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another one-second version: key the ball high at frame 101, on the ground at 113 and high again at 125 (12 frames down, 12 up), then shape the height curve so it looks like a V with curved arms, like the wings of a gull: a sharp point at the ground and soft bends at the top. For several bounces the same curve is repeated, forward travel is added on its own channel, and each copy is made a little lower than the last until the ball rests.",
+   "page": "https://animationapprentice.blogspot.com/2023/08/how-to-animate-bouncing-ball.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A beginner exercise ladder gives 16 to 24 frames per bounce at 24 fps for a ball bouncing in place, and the check that the height curve has sharp points at the contacts and rounded tops (a rounded bottom means the ball floats). For a ball crossing the screen, forward and vertical motion are animated separately and every bounce must shrink in both height and length; covering the same distance on each bounce is the usual mistake. For three balls of different weight the bowling ball barely bounces and does not squash while the ping-pong ball bounces fast, high and often; the test is that a viewer can pick out the bowling ball without being told.",
+   "page": "https://cada-edu.com/guides/animation-exercises-for-beginners-from-bouncing-ball-to-game-cycles"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Notes from a student's graded bouncing-ball passes: keep one exposure rate (the class wanted every position held for two frames) instead of mixing ones and twos; add a short pause before the action starts; make the first fall leave its start more slowly; add drawings where the motion is rushed (one before the first floor contact, one before and one after the top of the second arc); the instructor asked to drop the stretched drawing right after the contact; keep the arc guide on its own layer and dim it instead of deleting it. For a ball with a tail, the tail drawn too small and too stiff was the main criticism, and the amount of squash tells how elastic the ball is.",
+   "page": "https://vanessakeik.blogspot.com/2024/04/animation-fundamentals-exercises.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing is the number of frames an action takes and spacing is how far the object moves from one frame to the next. Suggested practice: animate a drop with even spacing first, then bunch and spread the drawings, then vary the timing (short quick bounces for a rubber ball, slow heavy ones for a bowling ball). A heavy object leaves rest slowly; a light one is given wider spacing. Powerful hits may get a single or double 'impact frame', used sparingly, or a short hold on the ground.",
+   "page": "https://oliverkarstel.co.za/2025/07/09/2d-animators-timing-vs-spacing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Falling from rest without air resistance: distance d = 1/2 g t^2, speed v = g t, time t = sqrt(2d/g), with g about 9.8 m/s^2. A body has fallen 4.9 m after one second and 19.6 m after two.",
+   "page": "https://en.wikipedia.org/wiki/Equations_for_a_falling_body"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Galileo's description of free fall: the distance from the start grows with the square of the elapsed time, so the distances covered in successive equal time intervals grow as the odd numbers, and without air all bodies accelerate equally whatever their mass. g is about 9.81 m/s^2 on Earth and about 1.63 m/s^2 on the Moon.",
+   "page": "https://en.wikipedia.org/wiki/Free_fall"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Animator's version of the same law: under a constant force such as gravity the gaps between successive drawings, counted from the apex, are in the ratio 1, 3, 5, 7, 9 (the 'Odd Rule'). The pose-to-pose shortcut 'Fourth Down at Half Time' says the breakdown halfway in time between the apex and the end sits only one quarter of the distance down from the apex. Sideways there is no acceleration, so horizontal spacing is constant while vertical spacing follows the odd rule, which together make a parabolic arc.",
+   "page": "https://www.animatorisland.com/physics-in-animation-how-important-is-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Real fall times: a ball dropped from about 4 feet (120 cm) reaches the ground in roughly half a second, it has fallen about 1 foot (30 cm) after a quarter of a second, and in one second from the apex it covers about 16 feet (almost 5 m). Every falling object shares this timing because gravity accelerates them all alike.",
+   "page": "https://www.animatorisland.com/physics-in-animation-how-important-is-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fall timing tells the viewer the size of things: a character who drops off a roof and lands in half a second (12 frames at 24 fps) makes the roof feel only about 4 feet high, and a timing change of about 20 percent can make a 6-foot character read as about 4 feet tall. The same link between timing and scale holds for swings, walks and runs. The article adds that animators rarely calculate; the rules are a guide for judging keys.",
+   "page": "https://www.animatorisland.com/physics-in-animation-how-important-is-it/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A bounce is described by the coefficient of restitution e: speed after the hit divided by speed before it. The same number equals the square root of (new height / old height) and also (new air time / old air time), so each bounce reaches e^2 of the previous height and lasts e times as long. Listed values: tennis ball about 0.73-0.78, basketball about 0.76-0.78, table-tennis ball about 0.88. The impact behaves like a spring, energy goes into heat, sound and deformation, and e gets lower for harder impacts. In flight the path is a projectile parabola; light balls are disturbed more by air drag, and spin changes the forward speed at the bounce.",
+   "page": "https://en.wikipedia.org/wiki/Bouncing_ball"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Official bounce tests behind those values: a table-tennis ball dropped 30.5 cm onto steel must come back to 24-26 cm, and a basketball dropped from 1800 mm must rebound to 1035-1085 mm (roughly 58-60 percent of the drop height).",
+   "page": "https://en.wikipedia.org/wiki/Coefficient_of_restitution"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pendulum facts: the period is about 2*pi*sqrt(L/g), so it depends on the length and not on the mass of the bob, and hardly on how wide the swing is (at 23 degrees amplitude it is only about 1 percent longer). A pendulum about 1 m long takes one second per swing (two seconds there and back), about 25 cm gives half a second per swing, about 2.25 m gives 1.5 seconds per swing; the period grows with the square root of the length. Air drag makes the swings shrink while their duration stays practically the same.",
+   "page": "https://en.wikipedia.org/wiki/Pendulum"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A point on a segment that rotates about a joint traces an arc centred on that joint; a hand driven from the shoulder with a locked elbow sweeps a wide arc, driven from the elbow a tighter one, and most reaches combine both into a curve that flattens as the arm extends. A pendulum plotted along its circular path shows drawings bunched at the two ends and spread in the middle (the page's diagram uses nine markers). Keep the distance from the pivot to the moving part constant or the limb seems to change length.",
+   "page": "https://frameanim.org.in/tutorials/arcs"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anatomy of a timing chart: one line (drawn vertical, horizontal or curved) stands for the span between two keys; numbered tick marks on it are the drawings; the distance between ticks stands for how much the drawing changes, wide for a big change and close for a small one. A circled number is a key. A frame number left out means the previous drawing is held (this is how twos, threes and holds appear). Longer ticks are drawings made earlier, shorter ticks ones made later.",
+   "page": "http://cartooncraft.blogspot.com/2006/11/understanding-timing-in-animation-part_05.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Charts built only from halves: keys 1 and 3 with drawing 2 midway is constant speed (three frames, an eighth of a second at 24 fps). Keys 1 and 5 with breakdown 3 midway, then 2 midway between 1 and 3 and 4 midway between 3 and 5, is also constant but slower; drawing order is 1 and 5, then 3, then 2, then 4. Keys 1 and 4 with 3 midway and 2 midway between 1 and 3 starts slowly and speeds up (classical 'slow out'); with 2 midway and 3 midway between 2 and 4 it slows into the last key ('slow in'). A nine-frame chart made of nested halves slows out of 1, runs evenly through the middle and slows into 9.",
+   "page": "http://cartooncraft.blogspot.com/2006/11/understanding-timing-in-animation-part_05.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two other chart marks: thirds and favours. In a thirds chart (keys 1 and 4) drawing 2 is placed one third of the way and drawing 3 midway between 2 and 4, giving even speed that is slower than one in-between and faster than three; judging the one-third position is the hard part. A favoured in-between is deliberately not midway: it stays close to one neighbour, leaving a large gap on the other side that reads as a sudden speed-up. In classical usage 'slow in' means decelerating into a pose and 'slow out' accelerating out of one, the reverse of the ease-in/ease-out labels in Flash.",
+   "page": "http://cartooncraft.blogspot.com/2006/11/understanding-timing-in-animation-part_05.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A studio textbook lists the standard charts in one fixed format: single half in-between (fast), three in-betweens (draw the middle one first, then the two on either side; slower), thirds (even pace between those two speeds, used when one in-between is too fast and three too slow), the 'favour' or 'cushion' (one in-between marked F placed away from the halfway point to soften the arrival at a key without slowing the move as a halfway drawing would), slow-in, slow-out, and a combined chart with easing at both ends. A favour can be added at either end of any chart, and adding more in-betweens at an end makes that ease slower. Charts can be started at the thumbnail stage.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timingcharts.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reading charts for the in-betweener: drawing 34 is halfway between keys 33 and 35. In a chart from key 40 to key 46, drawing 42 is the half, 41 and 43 are 'quarters' (each found by halving the gap on one side of 42), 44 is halfway between 43 and 46 and 45 halfway between 44 and 46, so the drawings crowd toward 46; the drawing order is 42, 41, 43, 44, 45, never simply numerical. A quarter is never measured directly; it is a half of a half. Charts must be followed exactly. On twos, 3 drawings last 6 frames (a quarter second), 5 drawings 10 frames and 7 drawings 14 frames.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/readingtimingcharts.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Halving toward a key as numbers: with keys at 0 and 100, the first in-between is at 50, the next at 75 (halfway between 50 and the key), the next at 87.5. Three in-betweens that each halve the remaining distance make a slow-in to the second key; exposed on twos the move takes 8 frames. The first in-between is normally the halfway drawing and the others are worked outward from it. A single in-between placed short of halfway is the softer version called a cushion or favour, and more in-betweens crowded at one end make that end slower.",
+   "page": "https://www.star-beast.com/guides/timing-and-spacing-explained.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Worked spacing table: a ball moving 200 px in 8 frames with even spacing steps 25 px every frame (mechanical start and stop). With slow-out and slow-in the positions are 0, 6.25, 25, 56.25, 100, 143.75, 175, 193.75, 200, that is gaps of 6.25, 18.75, 31.25, 43.75 and the mirror image; the default ease strength is a squared curve on each half of the move. Same timing, different feel.",
+   "page": "https://www.star-beast.com/guides/timing-and-spacing-explained.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Order of decisions: first the timing (how many frames the action gets, e.g. 12 frames is half a second at 24 fps), then ones or twos (which fixes the number of drawings: three drawings take 6 frames on twos and 3 on ones), then a spacing choice for every pair of keys (even, slow out, slow in, or both), then watch it move. If a move feels wrong, change the spacing before changing the frame count. Name eases by the key: 'out of' the first key, 'into' the next.",
+   "page": "https://www.star-beast.com/guides/timing-and-spacing-explained.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Starting frame budgets at 24 fps: head turn 10-16 frames, quick reach 6-10, an impact usually 2-4 frames with the settle carrying the feel, a settle of 10-20 frames or more for heavy objects, and holds of 4-8 frames before and after story poses. Weight is called a timing problem first and a spacing problem second: heavy things accelerate more slowly and settle longer, light things snap to a stop with a short settle, and the size of the anticipation grows with the force. Timing is set in blocking and spacing refined in polish; preview on twos, go to ones for fast action.",
+   "page": "https://animatedvideos.co/blog/timing-spacing-in-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Easing guide: heavy objects need more frames to start and to stop; strong easing at both ends of every move makes a piece feel floaty, so one end should be shorter and more decisive. Overshoot-and-settle is controlled by three values: amplitude (how far past the target), frequency (how many bounces) and decay (how fast it calms). Suggested comparison: settle the same shape in 20 frames and in 30 and compare the weight it seems to have. On a speed graph an eased move is a hill whose area is the distance, so a taller peak has to be narrower. Easing names differ between programs, so check where the slow part actually is.",
+   "page": "https://www.thebes.international/en/guide/timing-and-easing.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pendulum-with-joints exercise: the top moves first and pulls the sections under it one after another, each lower section taking a little longer to catch up (the successive breaking of joints), so the bottom visibly lags (drag). The chain slows at the high point of each swing before coming back and comes to rest gradually; the path of each part is a C-shaped arc that can be shallow or round.",
+   "page": "https://abarai.myblog.arts.ac.uk/2024/10/08/week-2-pendulum-swing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wave principle on a pendulum: the parent part moves first and the child parts follow; when the motion returns the parent turns back first while the end is still going the old way, which bends the chain into an S. Keying only the start and end of the base gives a robotic result where the tail just follows. Fix: on the frame before the base finishes, rotate the tail back so it trails; after the base stops, swing the tail past it the other way, then back again, smaller each time, until it settles. How fast it all happens depends on the weight of the pendulum.",
+   "page": "https://namyastudies.wordpress.com/2018/09/04/wave-principle/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Further rungs of the exercise ladder: a pendulum, then a tail or chain of three or four joints where each joint lags the one before it by a frame or two and overshoots when the base stops, with the tip travelling on a clean arc (rotating every joint on the same frame is the mistake). A flour sack doing two or three actions (jump, fall over, get pushed, lift something) shows weight, balance and attitude with no face: slumping after a big lift reads as tired, springing back reads as proud. In a weight shift the hips move over the supporting foot before the other foot lifts, and in a standing jump the centre of the body travels on one clean arc while in the air.",
+   "page": "https://cada-edu.com/guides/animation-exercises-for-beginners-from-bouncing-ball-to-game-cycles"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Numbers for staggered stops: a character halting after a run might have the hips stop on frame 20, the chest on 22, the head on 23 or 24 and the hair around 30, as a starting point to judge in playback. Parts are offset from the core outward, root to tip, but not with a constant gap: giving every link exactly two frames after its parent makes a mechanical wave, so the delay should vary with each part's weight and looseness. An overshoot is three keys: an extreme past the rest pose, a smaller swing back that stops short of it, then the rest pose; the wobble should die within a few swings. The tip travels furthest per frame. Keep link lengths constant instead of stretching links to fake drag, and give overlap a cause (a tail waving on a still body looks random).",
+   "page": "https://geturna.com/en/guides/follow-through-overlapping-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ball-with-tail (a hopping body with a tail): while the body rises the tail drags behind it as a C curve; when the body reaches the top the tail catches up and becomes an S, because the base already follows the body while the tip is still travelling up; as the body drops the curve reverses into the opposite C, trailing above. The tip follows the same arc as the base but late, as if it always pointed to where it was on the previous pose. Faults: a stiff tip that just wags up and down, or a tail that rises when the body rises, which fights the driving force instead of lagging it. When the character stops, the tail curls back into its resting S.",
+   "page": "http://twinsandtangents.blogspot.com/2012/04/class-1-week-7-tailor-tips.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Workflow for the same exercise: animate the body first with the tail hidden, since the body sets the arcs and path the tail must follow. Then either go section by section from the root, copying each section's rotation to the next with a small time offset (as in the pendulum) and correcting the disjointed result, or block whole-tail poses pose to pose and watch the arcs. Both should end in the same behaviour.",
+   "page": "http://twinsandtangents.blogspot.com/2012/04/class-1-week-7-tailor-tips.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lecture notes on a body with a tail: every action has a leading part (usually the root or pelvis) and following parts that catch up; a belly or tail lags, passes the stopping point and then follows through. While offset, the tail alternates C and S shapes; it should whip before the ground contact and rotate opposite to the body with a slight delay. The squash-and-stretch axis of the body is turned to stay parallel to its arc. 'Settle and rest' means ending in a still neutral pose without a vibrating stop; the hardest part was finding the right order of C and S shapes while bringing the tail to rest. A motion trail was used to see the path.",
+   "page": "https://marianna3dcomputeranimation.myblog.arts.ac.uk/2021/10/22/week-2-ball-an-tail-lecture-and-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The sack drop is described as a popular studio exercise for learning how organic forms twist and change as they move: a sack of flour is drawn in several positions as it falls to the ground, and its weight is what makes it squash and stretch.",
+   "page": "https://www.waltdisney.org/education/workshops/studio-series-animating-sack-drop-youth-session"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Flour-sack leap blocked from thumbnails with four keys: start pose on frame 1, anticipation on frame 9, leaving the ground on frame 13, and the top of the leap on frame 17 where the sack hangs for a moment. It is treated as a bouncing ball with a more complex body: the sack has no weight of its own, so weight has to come from the timing and spacing of the leap, and making it settle believably after landing is named as the hardest part.",
+   "page": "https://animationapprentice.blogspot.com/2023/07/animate-flour-sack-leap-with-weight.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Critique history of a student flour sack that hops, loses balance, falls and gets up: the fall pose only became believable after filming a real loss of balance for reference; the over-balance pose was not pushed far enough; an added small twitch meant as a struggle read only as a twitch, and was replaced by one more pronounced overshoot; the flip needed a stronger arc and more squash and stretch, and slower pacing so the weight reads. What worked was a strong silhouette, which made the attitude clear without a face.",
+   "page": "https://blogs.ulster.ac.uk/davidmcdaidmtblog/2024/10/29/flour-sack/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A course assignment sets the flour sack as a three-to-five-second pose-to-pose pencil test with one simple action (a jump, a step to the side, a trip), concentrating on physical motion rather than character, and asks the student to show the physics, for example the sack squashing on landing as gravity pulls it down and the ground takes up its energy.",
+   "page": "https://documents.sessions.edu/eforms/courseware/coursedocuments/intro_to_motion/exercise3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Balance rule for poses with a load: the centre of gravity of the character plus the object must stay above the base of support, the feet. If it lies in front of the toes the character tips forward however strong they are. A light object can be held out away from the body, and that pose itself says 'light'; a heavy one is kept close and lifted with the legs. A heavy object in front makes the character lean back; a heavy backpack makes them lean forward, while a light pack leaves them upright.",
+   "page": "http://hebaelmawazini.blogspot.com/2011/09/physics-of-animation-balance-weight.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "More balance cases: rising slowly from a chair keeps the centre of gravity over the changing base the whole time, and using the arms widens the base; a fast rise may pass through off-balance poses and then slows into the standing pose the way a rising ball slows at its apex. Leaning on a wall is balanced by two sideways forces, the wall pushing one way and floor friction the other, which shows in the angle of the braced leg; being pushed from behind produces the same pose.",
+   "page": "http://hebaelmawazini.blogspot.com/2011/09/physics-of-animation-balance-weight.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The centre of mass is the single point at which the whole body can be treated as concentrated; near the ground it is the same as the centre of gravity. In a standing adult it lies roughly 10 cm above the hip joint (greater trochanter). A body is hard to tip while that point stays above the area enclosed by its supports.",
+   "page": "https://en.wikipedia.org/wiki/Center_of_mass"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Box-lift notes: before lifting, the feet are brought directly under the object so the weight comes down over the heels, shuffling forward if needed, and they keep shuffling during the lift to stay under the centre of gravity. A small vibration of the body at the start of the lift suggests strain. The harder the lift looks, the heavier the object feels; weight has to be manufactured, and it depends on knowing what is being lifted and why.",
+   "page": "https://escapestudiosanimation.blogspot.com/2022/02/how-to-animate-weight-box-lift.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Heavy-ball lift in stages: size the object up with a weight shift and a curved spine; go down with the hips pushed out for balance into the most compressed pose, the body wrapped round the object in the strongest C curve, knees spread, object close to the hips, hands underneath; dip slightly as an anticipation; start the rise from the hips, with the motion travelling up the spine into the arms; park the object on the knees and re-grip; move the feet to redistribute weight; drop the hips under the object again, switch the spine from a C to a U and drive up with the legs so a wave rolls up the back; finish arched backward, legs straight, up on the balls of the feet, the most stretched pose with a clear line of action.",
+   "page": "https://edwardboyleanimation.wordpress.com/category/walk-cycle-run-cycle-and-weight-exercise/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "How much of the body joins a lift tells the weight: a light object moves only the wrist, a heavier one brings in elbow and shoulder, the heaviest pulls in the spine and head. A heavy lift is anticipated by moving the body over the object rather than reaching out for it, and an arm held out is counterbalanced by the torso moving back. The place the effort starts differs by action (shoulders in a push-up, hips when rising from a chair) and that part moves first. In the student's tests a slow transition made the ball look weightless; weight appeared only when the character leaned back to haul it and a foot slammed down.",
+   "page": "https://edwardboyleanimation.wordpress.com/category/walk-cycle-run-cycle-and-weight-exercise/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Polish order for the lift: breakdowns only after timing reads, adding extra anticipation and delaying parts of the body; then check arcs from the hips outward (the whole body hangs off them), then arms, legs and the path of the object, using a motion trail. Hands must stay locked to the object, even sinking in slightly, because a floating hand reads worse; the object rotates as it rolls up the chest.",
+   "page": "https://edwardboyleanimation.wordpress.com/category/walk-cycle-run-cycle-and-weight-exercise/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two recipes for a moving hold. Quick: copy the keys of the final pose to a frame 20 to 30 frames later; curve interpolation then overshoots the pose and drifts back, and a key set at the top of that overshoot fixes it (a copy 5 frames later or 50 frames later gives a different hold). Controlled: start pose on frame 1, extreme on frame 20, insert a key a few frames before the extreme (frame 17), copy the extreme pose to frame 40 and flatten the curves there, so the parts keep drifting from 17 to 40; moving those two frames changes the feel. The second suits pose-to-pose blocking because the drift is a chosen pose.",
+   "page": "http://fliponline.blogspot.com/2007/02/quick-trick-moving-holds.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Moving-hold rules: a hold lasts from about 5 to about 20 frames; the motion inside it must be smaller than the moves before and after (too much makes the character float); it normally continues in the direction of the preceding move, and goes the other way only as the return of an overshoot. Parts settle at their own times, for example hips first, arms later, head last, one arm before the other; easing every part equally on the same frames looks robotic. Small head and spine rotations, slight weight shifts, fingers and eye darts keep longer holds alive. Do not put a hold between every pair of poses.",
+   "page": "https://rbossert27.wixsite.com/mysite-2/post/the-moving-hold"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A smear frame stands in for motion blur on very fast moves and sits between key poses. Types: the elongated in-between (the subject stretched across one or two frames to bridge two poses), multiples (undistorted copies of the subject or a limb repeated along the path), duplicated parts trailing behind the silhouette, smear trails (wedge shapes and speed lines off the trailing edge), and the blob (the subject reduced to a coloured streak along the arc). Warner Bros. directors made them standard in the 1930s-40s.",
+   "page": "https://en.wikipedia.org/wiki/Smear_frame"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Smear practice: use one when there are too few drawings to carry a fast action without it jumping (quick turns, throws, punches, snaps); put it between the two extremes, shaped along the direction and arc of the move; elongated smears suit single-path actions, multiples suit very stylised work. Watch the move without a smear first and play at full speed. Mistakes: smear placed a frame early or late, several smears in a row, distortion so strong the subject cannot be read, a smear style that does not match the scene, and a smear that leaves the motion path.",
+   "page": "https://rebusfarm.net/blog/smear-frames-in-animation-how-animators-create-fast-and-dynamic-motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A smear links point A to point B in as few frames as possible, often a single frame. Forms seen in classic shorts: repeated outlines or doubled limbs, features dragged into long streaks, dry-brush streaks showing direction and speed, arcs behind a swung fist or blade. A typical fast exit is an anticipation pose, one smear frame, then the empty scene.",
+   "page": "https://www.bloopanimation.com/the-art-of-smear-frames/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Arc tracking: a motion trail draws the curve a chosen point takes through space with one marker per frame, so the shape of the curve shows the path and the gaps between markers show the spacing. Useful targets: the tip of the nose for a head move, the feet in a walk (path and the easing of each plant), the wrist and elbow together for an arm, and the body in a jump to read gravity in the spacing. It is used to find small pops and glitches; arcs need not always be smooth.",
+   "page": "http://fliponline.blogspot.com/2007/01/track-those-arcs.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Checking arcs with onion skin: show enough previous frames that the whole sweep appears as a row of ghosts (five in the example); a drawing that has drifted off the curve is then obvious, and a pop on a single frame is usually a path error rather than a timing error. In-betweens belong on the curve, not at the midpoint of the straight chord. The exception is an impact: the corner where the incoming and outgoing arcs meet must stay sharp, and smoothing it with an in-between makes the bounce soft. A straight vertical fall is correct as a path but its spacing still accelerates.",
+   "page": "https://frameanim.org.in/tutorials/arcs"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Arc polish in a studio-school workflow: step through frame by frame watching one part, starting with the head and spine, and put markers on screen to follow it. Repair by redistributing the existing keys (nudging a control a pixel at a time) rather than adding keys. Typical faults: a head that changes direction within a few frames, one frame sitting off the path (a pop), an arc that exists but reads poorly because its spacing is uneven, and everything rising at once in a vertical action; the head should be delayed slightly behind the body.",
+   "page": "https://blog.animschool.edu/2025/08/15/blocking-plus-workflow-arcs/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "anim-bounce-plan-arcs-and-frames",
+   "title": "Plan a bouncing ball as decaying arcs with a frame count per bounce",
+   "vi": "Lên kế hoạch bóng nảy: các cung thấp dần, mỗi lần nảy một số khung",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Lay out a bounce sequence before drawing: where the contacts and tops are and how many frames each bounce gets.",
+   "steps": [
+    "Draw the ground line and a chain of arcs, each lower and shorter along the ground than the last.",
+    "Mark the keys: every ground contact and the top of every arc.",
+    "Give the first bounce a frame count at 24 fps (12-16 for a small quick ball, up to 24 for a one-second bounce) and fewer frames to each later bounce (example 14, 11, 8).",
+    "Put the top halfway in time between its two contacts (e.g. contact 1, top 12, contact 24).",
+    "Animate forward travel separately from height so the ball moves evenly sideways while the height follows the arc.",
+    "Check the height graph: sharp points at the contacts, rounded tops. Then add squash and stretch, then vary weight."
+   ],
+   "why": "Contacts and tops are the only places where the direction of travel changes, so fixing them fixes the rhythm; the rest is spacing between them.",
+   "pitfalls": [
+    "Every bounce covering the same distance or lasting the same time.",
+    "A rounded bottom on the height curve (easing into the floor) makes the ball float.",
+    "Holding the contact frame twice at a loop point causes a hitch.",
+    "Mixing ones and twos at random inside the exercise."
+   ],
+   "tools": [
+    "arc guide on its own dimmed layer",
+    "timing chart per bounce",
+    "height curve / graph view"
+   ],
+   "params": {
+    "frames_per_bounce_24fps": "12-16 (small first bounce), 16-24 (in-place loop), 24 = one second",
+    "example_series": "14, 11, 8 frames",
+    "one_second_keys": "contact f1, top f12, round f23, contact f24"
+   },
+   "requires": [
+    "anim-arcs-for-in-betweens",
+    "anim-slow-in-slow-out-spacing"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "arcs, keys, 12-16 frames, 14/11/8"
+    },
+    {
+     "obs": 3,
+     "what": "24-frame bounce keys"
+    },
+    {
+     "obs": 4,
+     "what": "12 down 12 up, V-shaped curve"
+    },
+    {
+     "obs": 5,
+     "what": "16-24 frames, sharp contacts, shrinking length"
+    },
+    {
+     "obs": 6,
+     "what": "consistent exposure, guide layer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-fall-spacing-odd-rule",
+   "title": "Space a fall or a rise with the odd rule (1-3-5-7) and 'fourth down at half time'",
+   "vi": "Chia khoảng cách khi rơi/nảy lên theo quy tắc số lẻ 1-3-5-7 và 'nửa thời gian mới rơi một phần tư'",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Place the drawings between an apex and a contact so the object accelerates like something under gravity.",
+   "steps": [
+    "Count the drawings from the apex to the contact (N steps).",
+    "Make the gaps grow as 1, 3, 5, 7 ... units from the apex; the position after k steps is (k/N)^2 of the total drop.",
+    "For pose-to-pose work put the breakdown at half the time only a quarter of the way down from the apex.",
+    "Use the same spacing reversed for the rise: biggest gap leaving the floor, smallest into the apex.",
+    "Keep sideways spacing constant; only the vertical follows the odd rule, which gives a parabola."
+   ],
+   "why": "Constant acceleration makes distance grow with the square of time, so equal time steps cover odd-number multiples of the first step; the eye recognises this pattern as falling.",
+   "pitfalls": [
+    "Even spacing on a fall looks like a lift or a slide, not gravity.",
+    "Easing into the ground: the widest gap must be the one that ends on the contact.",
+    "Halving the distance at half the time makes the top too short and the fall too soft."
+   ],
+   "tools": [
+    "timing chart",
+    "position table"
+   ],
+   "params": {
+    "gap_ratio_from_apex": "1 : 3 : 5 : 7 : 9",
+    "position_fraction": "(k/N)^2 of the drop after k of N steps",
+    "half_time": "1/4 of the distance from the apex",
+    "4_step_fall": "fractions 1/16, 4/16, 9/16, 16/16 (own arithmetic from the rule)"
+   },
+   "requires": [
+    "anim-slow-in-slow-out-spacing"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "odd rule, fourth down at half time, constant horizontal"
+    },
+    {
+     "obs": 9,
+     "what": "Galileo: odd numbers, square of time"
+    },
+    {
+     "obs": 8,
+     "what": "d = 1/2 g t^2"
+    },
+    {
+     "obs": 23,
+     "what": "eased table has gaps 6.25/18.75/31.25/43.75 = 1:3:5:7"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-bounce-decay-restitution",
+   "title": "Shrink each bounce with one restitution factor: height by e squared, air time by e",
+   "vi": "Giảm dần mỗi lần nảy bằng một hệ số e: độ cao nhân e bình phương, thời gian nhân e",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a series of bounces die away consistently and tell the ball's material with one number.",
+   "steps": [
+    "Choose e for the material (about 0.75 for a tennis ball or basketball, about 0.9 for a table-tennis ball; near 0 for a bowling ball on a floor).",
+    "Height of bounce n+1 = e^2 x height of bounce n.",
+    "Frames of bounce n+1 = e x frames of bounce n, rounded to whole frames.",
+    "Shorten the ground distance covered per bounce in step with the frames.",
+    "Stop when a bounce is shorter than about 4 frames and let the ball roll or rest (heuristic, not from source)."
+   ],
+   "why": "Rebound speed is e times impact speed; height goes with speed squared and air time with speed, so heights fall much faster than durations.",
+   "pitfalls": [
+    "Scaling height and time by the same factor: low bounces then look slow and floaty.",
+    "Equal height loss in pixels per bounce instead of a constant ratio.",
+    "A heavy ball given many bounces."
+   ],
+   "tools": [
+    "bounce table (height, frames) per bounce"
+   ],
+   "params": {
+    "relations": "e = v_after/v_before = sqrt(h2/h1) = t2/t1",
+    "typical_e": "tennis 0.73-0.78, basketball 0.76-0.78, table tennis 0.88-0.92",
+    "e_0.75_series": "heights 100, 56, 32, 18 %; frames 24, 18, 13.5, 10 (own arithmetic from the formula)",
+    "tutorial_series": "14, 11, 8 frames, i.e. ratios 0.79 and 0.73"
+   },
+   "requires": [
+    "anim-bounce-plan-arcs-and-frames"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "definitions and typical values"
+    },
+    {
+     "obs": 14,
+     "what": "drop tests"
+    },
+    {
+     "obs": 0,
+     "what": "14, 11, 8 frame example"
+    },
+    {
+     "obs": 4,
+     "what": "each copy lower"
+    },
+    {
+     "obs": 5,
+     "what": "shrink in height and length"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-ball-material-by-bounce",
+   "title": "Tell a heavy ball from a light one by bounce count, rebound height, squash and hang time",
+   "vi": "Phân biệt bóng nặng và bóng nhẹ bằng số lần nảy, độ cao nảy lại, độ nén và thời gian lơ lửng",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make the viewer feel what an object is made of without changing how fast it falls.",
+   "steps": [
+    "Keep the fall itself on gravity spacing for every ball; weight shows after the hit.",
+    "Heavy and hard (bowling ball): one rebound of a few centimetres, no squash, quick stop, maybe a short roll.",
+    "Bouncy and light (ping-pong): many bounces, high rebound, quick rhythm, little squash.",
+    "Soft rubber ball: clear squash on contact, medium rebound.",
+    "Very light and big (beach ball, balloon): floaty, many soft bounces, slowed by air drag; give it extra drawings near the top so it hangs (the extra drawings are a heuristic, not from source).",
+    "Test: show it to someone and ask which ball is the heavy one."
+   ],
+   "why": "All objects fall alike, so mass can only be read from how much energy returns at the impact, how much the shape gives, and how much air slows it.",
+   "pitfalls": [
+    "Making the heavy ball fall faster instead of bounce less.",
+    "Squashing a rigid heavy object.",
+    "Giving the heavy ball a long soft ease when it leaves rest and also a high rebound."
+   ],
+   "tools": [
+    "side-by-side heavy/light test"
+   ],
+   "params": {
+    "bowling_ball": "1 bounce, a few cm, almost no squash",
+    "ping_pong": "fast, high, many bounces",
+    "beach_ball": "floaty, many bounces",
+    "impact_frame": "optional single or double frame, or a short ground hold, on powerful hits"
+   },
+   "requires": [
+    "anim-bounce-decay-restitution",
+    "anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "bowling ball vs beach ball"
+    },
+    {
+     "obs": 5,
+     "what": "bowling vs ping-pong, viewer test"
+    },
+    {
+     "obs": 7,
+     "what": "rubber vs bowling timing, impact frame"
+    },
+    {
+     "obs": 11,
+     "what": "all objects share fall timing"
+    },
+    {
+     "obs": 13,
+     "what": "light balls and drag; e by material"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-bounce-contact-squash-placement",
+   "title": "Place squash only on the contact drawing, stretch on the fast drawings beside it, round at the top",
+   "vi": "Chỉ nén ở hình chạm đất, giãn ở các hình nhanh ngay trước và sau, tròn lại ở đỉnh",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Put the deformation of a bouncing object on the right frames so the impact reads crisp.",
+   "steps": [
+    "Draw the object round on the top drawing and on the slow drawings near it.",
+    "Stretch it along the path on the last drawing before contact and the first after it.",
+    "Squash it on the contact drawing only, with the base on the ground line.",
+    "Keep area constant (for example width x1.25 and height x0.8).",
+    "Turn the stretch axis to follow the direction of travel on an arc.",
+    "Insert a round or stretched key right before the contact so interpolation cannot start the squash early."
+   ],
+   "why": "The shape should change where the speed and the force are greatest; squash spread over the fall reads as a soft, slow object.",
+   "pitfalls": [
+    "Squash beginning before the ball touches the floor.",
+    "Scaling about the centre so the squashed ball floats or sinks into the floor.",
+    "Stretch kept on at the top of the arc."
+   ],
+   "tools": [
+    "scale about the contact point"
+   ],
+   "params": {
+    "contact_squash": "scale X 1.25, scale Y 0.8 on one frame",
+    "round_key": "one frame before contact",
+    "stretch_frames": "the fast frame before and the one after contact (one teacher drops the one after)"
+   },
+   "requires": [
+    "anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "1.25 x 0.8 on contact frame, round key before"
+    },
+    {
+     "obs": 1,
+     "what": "stretch before and after contact, round top"
+    },
+    {
+     "obs": 6,
+     "what": "instructor drops stretch after contact; squash shows elasticity"
+    },
+    {
+     "obs": 33,
+     "what": "squash axis parallel to the arc"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-timing-chart-read-write",
+   "title": "Read and write a timing chart: halves, quarters, thirds and favours",
+   "vi": "Đọc và viết biểu đồ timing: chia đôi, chia tư, chia ba và hình 'thiên về' một key",
+   "area": "animation",
+   "kind": "tool",
+   "goal": "Record on each key how many drawings come before the next key and where each one sits, so in-betweens can be made in the right order.",
+   "steps": [
+    "Draw a line between the two key numbers (circle the keys); every tick is one drawing.",
+    "Place ticks by nested halving: the halfway drawing first, then halves of the remaining gaps (quarters), crowding ticks toward a key to slow into or out of it.",
+    "Use thirds (first tick at one third, the second halfway between it and the far key) for an even pace between 'one in-between' and 'three in-betweens'.",
+    "Mark a favour (F) when a single in-between should sit close to one key to cushion it.",
+    "Leave a number out to show the previous drawing is held (twos, threes, holds).",
+    "In-between in chart order, not numerical order: e.g. keys 40 and 46 -> 42, 41, 43, 44, 45.",
+    "Convert to screen time: drawings x exposure (7 drawings on twos = 14 frames)."
+   ],
+   "why": "Halves are the only division that can be judged reliably by eye, so every spacing pattern is written as a sequence of halvings; the chart keeps timing (number of ticks) and spacing (gaps) on one small diagram.",
+   "pitfalls": [
+    "Drawing in-betweens in numerical order: quarters cannot be judged without the half.",
+    "Reading 'slow in' and 'slow out' the software way round.",
+    "Changing a chart while in-betweening shifts the acting."
+   ],
+   "tools": [
+    "timing chart on the key drawing",
+    "exposure sheet"
+   ],
+   "params": {
+    "even_3_inbetweens": "keys 1,5: draw 3, then 2 and 4",
+    "slow_out_4": "keys 1,4: 3 = half, 2 = half of 1-3",
+    "slow_in_4": "keys 1,4: 2 = half, 3 = half of 2-4",
+    "thirds": "keys 1,4: 2 at 1/3, 3 halfway 2-4",
+    "on_twos": "3 drawings = 6 f, 5 = 10 f, 7 = 14 f"
+   },
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns",
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "chart anatomy"
+    },
+    {
+     "obs": 18,
+     "what": "half-based charts and order"
+    },
+    {
+     "obs": 19,
+     "what": "thirds, favoured in-between, terminology"
+    },
+    {
+     "obs": 20,
+     "what": "standard chart types, F mark"
+    },
+    {
+     "obs": 21,
+     "what": "quarters, order 42-41-43-44-45, twos"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-chart-to-position-fractions",
+   "title": "Turn a chart into position fractions between two keys",
+   "vi": "Đổi biểu đồ timing thành các phân số vị trí giữa hai key",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Get the number for each in-between (0 = first key, 1 = second key) from a named spacing pattern.",
+   "steps": [
+    "Even: k/N for k = 1..N-1.",
+    "Slow in by halving toward the second key: 1/2, 3/4, 7/8, ...",
+    "Slow out by halving toward the first key: ..., 1/8, 1/4, 1/2.",
+    "Both ends (squared curve on each half): 2u^2 for u <= 1/2, 1 - 2(1-u)^2 after, with u = k/N.",
+    "Gravity from an apex: u^2 falling, 1 - (1-u)^2 rising.",
+    "Favour: one in-between at about 1/4-1/3 or 2/3-3/4 instead of 1/2 (heuristic, not from source; the pages give no number).",
+    "Multiply the fraction by the difference between the two key values for every animated parameter."
+   ],
+   "why": "Each classical chart is a fixed list of fractions; writing it as numbers makes the same spacing reusable for any parameter and any distance.",
+   "pitfalls": [
+    "Applying one easing fraction list to every move.",
+    "Using the eased list for a fall into the ground: that needs the gravity list, with no slow-in.",
+    "Rounding positions so the gaps stop growing or shrinking monotonically."
+   ],
+   "tools": [
+    "spacing table"
+   ],
+   "params": {
+    "halving_example": "keys 0 and 100 -> 50, 75, 87.5",
+    "ease_both_8_steps": "0, .031, .125, .281, .5, .719, .875, .969, 1 (200 px: 0, 6.25, 25, 56.25, 100, 143.75, 175, 193.75, 200)",
+    "even_8_steps": "25 px per frame for 200 px",
+    "lemay_40_to_46": "0.25, 0.5, 0.75, 0.875, 0.9375 (own reading of the chart)"
+   },
+   "requires": [
+    "anim-timing-chart-read-write"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "50, 75, 87.5"
+    },
+    {
+     "obs": 23,
+     "what": "8-frame table"
+    },
+    {
+     "obs": 21,
+     "what": "quarters and nested halves toward 46"
+    },
+    {
+     "obs": 18,
+     "what": "slow out / slow in by halves"
+    },
+    {
+     "obs": 10,
+     "what": "squared positions under gravity"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-timing-first-then-spacing",
+   "title": "Fix the frame count first, then repair the feel with spacing",
+   "vi": "Chốt số khung trước, rồi sửa cảm giác bằng khoảng cách giữa các hình",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Know which knob to turn when a move looks wrong.",
+   "steps": [
+    "Give the action a frame count from a budget (head turn 10-16, quick reach 6-10, impact 2-4, heavy settle 10-20+, hold 4-8 around a story pose).",
+    "Choose ones or twos; that fixes the number of drawings.",
+    "Choose a spacing pattern for each pair of keys: even, slow out, slow in, or both.",
+    "Watch at speed. If it feels wrong, change the spacing first; change the frame count only if the duration itself is wrong.",
+    "For weight: more frames to start and stop a heavy thing, a longer settle; a light thing snaps to a stop.",
+    "Make one end of a move more decisive than the other rather than strong easing at both ends everywhere."
+   ],
+   "why": "Two moves with identical keys and frame counts can feel opposite purely through spacing, so duration and distribution have to be judged separately.",
+   "pitfalls": [
+    "Adding frames to fix a mechanical move that only needs uneven spacing.",
+    "Identical timing for heavy and light objects.",
+    "Symmetric strong easing on every move makes everything float.",
+    "Confusing ease-in/ease-out naming between classical usage and software."
+   ],
+   "tools": [
+    "exposure sheet",
+    "spacing chart",
+    "speed graph"
+   ],
+   "params": {
+    "budgets_24fps": "head turn 10-16 f, quick reach 6-10 f, impact 2-4 f, heavy settle 10-20+ f, hold 4-8 f",
+    "three_drawings": "6 frames on twos, 3 on ones",
+    "compare": "settle in 20 vs 30 frames to feel the weight change"
+   },
+   "requires": [
+    "anim-slow-in-slow-out-spacing",
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "order of decisions, spacing before frame count"
+    },
+    {
+     "obs": 25,
+     "what": "frame budgets, weight as timing first"
+    },
+    {
+     "obs": 26,
+     "what": "heavy needs more frames, floaty double easing"
+    },
+    {
+     "obs": 7,
+     "what": "definitions"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-fall-time-sets-scale",
+   "title": "Use fall time to set the apparent size of characters and sets",
+   "vi": "Dùng thời gian rơi để định kích thước cảm nhận của nhân vật và bối cảnh",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make a drop, jump or bounce last the number of frames that matches the height the scene is supposed to have.",
+   "steps": [
+    "Decide the real height of the drop in metres.",
+    "Frames from apex to ground at 24 fps = 24 x sqrt(2 x height / 9.8).",
+    "Check against the anchors: 0.3 m = 6 frames, 1.2 m = 12 frames, about 5 m = 24 frames.",
+    "A full bounce or jump (up and down) to that height takes twice as many frames.",
+    "Lengthen the time for a giant or a miniature-looking world on purpose; shorten it and things look small and toy-like."
+   ],
+   "why": "Gravity is the one clock the audience knows by heart: a longer fall can only mean a greater height, so timing fixes scale even when the drawing does not.",
+   "pitfalls": [
+    "A long fall from a low height reads as moon gravity or slow motion.",
+    "A 20 percent timing error is already enough to change the apparent size.",
+    "Using these numbers as law: they are a guide for judging keys, and a director may want the timing stylised."
+   ],
+   "tools": [
+    "frame table for falls"
+   ],
+   "params": {
+    "anchors": "1 ft (30 cm) in 1/4 s, 4 ft (120 cm) in 1/2 s, 16 ft (~5 m) in 1 s",
+    "per_frame_unit_24fps": "about 8.5 mm x n^2 after n frames from the apex (own arithmetic from d = 1/2 g t^2)",
+    "scale_sensitivity": "20 % timing change: 6 ft reads as about 4 ft"
+   },
+   "requires": [
+    "anim-fall-spacing-odd-rule"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "1 ft, 4 ft, 16 ft anchors"
+    },
+    {
+     "obs": 12,
+     "what": "roof example, 20 percent"
+    },
+    {
+     "obs": 8,
+     "what": "formulas, 4.9 m after 1 s"
+    },
+    {
+     "obs": 9,
+     "what": "mass does not matter"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-pendulum-chain-lag",
+   "title": "Animate a jointed pendulum: lead with the top, lag each joint, let the wave run to the tip",
+   "vi": "Diễn hoạt con lắc nhiều khớp: phần trên dẫn, mỗi khớp trễ dần, sóng chạy ra ngọn",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a chain, rope, arm or tail hanging from a moving support swing as one flexible thing instead of a stiff rod.",
+   "steps": [
+    "Animate the support (the top block or the body) first.",
+    "Give the first joint the same swing a frame or two later; each further joint later again (3-4 joints is enough).",
+    "At the start of a move bend the chain away from the direction of travel (drag).",
+    "When the support reverses or stops, let the upper joints turn first while the tip still travels the old way: the chain passes through an S.",
+    "After the stop, swing the tip past the rest line, back short of it, and again, smaller each time, until it hangs straight.",
+    "Slow every swing at its ends and move fastest through the bottom.",
+    "Vary the lag by how heavy and loose each part is rather than a fixed two frames everywhere."
+   ],
+   "why": "Force enters the chain at the support and takes time to travel down it; each link has inertia, so joints break in succession. A real pendulum's swings keep almost the same duration while they shrink, and its beat depends on length, not weight (tutorials that say to time it by 'weight' mean how heavy and loose it should feel).",
+   "pitfalls": [
+    "All joints rotated on the same frame: a rigid stick.",
+    "Constant equal offsets: a mechanical wave.",
+    "Links stretched to fake drag.",
+    "A tail that waves with nothing driving it.",
+    "A stop that ends on the same frame for every joint."
+   ],
+   "tools": [
+    "copy rotation to the next joint with a time offset",
+    "motion trail on the tip"
+   ],
+   "params": {
+    "joints": "3-4",
+    "lag_per_joint": "1-2 frames, varied",
+    "stop_stagger_example": "hips f20, chest f22, head f23-24, hair about f30",
+    "physical_beat_24fps": "about 24 frames per swing for a 1 m pendulum, 12 for 25 cm, 17 for 50 cm (own arithmetic from T = 2 pi sqrt(L/g))"
+   },
+   "requires": [
+    "anim-overlap-chain-offset",
+    "anim-follow-through-drag-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "top leads, successive breaking, drag"
+    },
+    {
+     "obs": 28,
+     "what": "parent reverses first, S shape, keying fix"
+    },
+    {
+     "obs": 29,
+     "what": "3-4 joints, frame or two"
+    },
+    {
+     "obs": 30,
+     "what": "stagger numbers, no constant gap"
+    },
+    {
+     "obs": 15,
+     "what": "period by length, swings shrink not shorten"
+    },
+    {
+     "obs": 16,
+     "what": "bunched ends on the circular path"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-tail-c-s-reversal",
+   "title": "Tail on a hopping body: C dragging on the way up, S at the top, reversed C on the way down",
+   "vi": "Đuôi trên thân đang nhảy: cong chữ C kéo theo khi lên, chữ S ở đỉnh, chữ C ngược khi xuống",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Pose a tail, scarf or ponytail on each key of a bouncing body so it overlaps instead of copying the body.",
+   "steps": [
+    "Animate the body first with the tail hidden; its arcs are the tail's guide.",
+    "Body rising: tail trails below and behind as a C.",
+    "Body at the top: base already follows the body, tip still rising: the tail is an S.",
+    "Body falling: the curve flips to the opposite C, trailing above.",
+    "Before the ground contact let the tail whip; rotate it against the body's rotation with a small delay.",
+    "Make the tip retrace the path of the base a few frames late.",
+    "At rest, bring the tail back to its neutral curl through a few smaller C/S alternations (two or three is a heuristic, not from source) and stop without a vibration."
+   ],
+   "why": "The tip keeps the velocity the base had earlier, so wherever the base changes direction the two ends disagree for a moment, which is the S; between changes the tail simply trails, which is the C.",
+   "pitfalls": [
+    "A stiff tip that wags as one piece.",
+    "Tail rising when the body rises (moving with the force instead of behind it).",
+    "Wrong order of C and S shapes while settling.",
+    "Tail too small or too rigid to read."
+   ],
+   "tools": [
+    "whole-tail poses per key",
+    "section-by-section offset",
+    "motion trail"
+   ],
+   "params": {
+    "shape_cycle": "C (up) -> S (top) -> reversed C (down) -> S/whip (contact) -> settle",
+    "tip_delay": "not given by the sources; 2-4 frames behind the base for a tail as long as the body (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-pendulum-chain-lag",
+    "anim-bounce-plan-arcs-and-frames"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "C, S, reversed C; tip follows base arc late"
+    },
+    {
+     "obs": 32,
+     "what": "body first, two methods"
+    },
+    {
+     "obs": 33,
+     "what": "C and S alternate, whip before contact, settle order"
+    },
+    {
+     "obs": 6,
+     "what": "tail too small and stiff"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-flour-sack-attitude",
+   "title": "Flour-sack test: show weight and attitude with a faceless mass",
+   "vi": "Bài bao bột: thể hiện sức nặng và thái độ bằng một khối không có mặt",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Check that a character's body alone, through pose, squash, twist and timing, carries the emotion and the weight.",
+   "steps": [
+    "Reduce the character to a soft faceless sack whose mass sags (the pages read do not describe its construction; using the four corners as hands and feet is a heuristic, not from source).",
+    "Pick one simple action of 3-5 seconds: a jump, a sidestep, a trip, a fall, a lift.",
+    "Thumbnail the key poses and judge them as silhouettes.",
+    "Block a leap as: start f1, anticipation f9, off the ground f13, top of the leap f17 with a short hang, then land and settle.",
+    "Let the mass squash on landing and stretch in the air, twisting where the action turns.",
+    "End on an attitude: a slump reads tired, a spring back reads proud.",
+    "If a pose does not read, push it further or use filmed reference; replace small extra twitches by one clear overshoot."
+   ],
+   "why": "With no face or hands, only the line of the body and the timing remain, so the exercise exposes weak posing and weightless timing that details would hide.",
+   "pitfalls": [
+    "Tiny corrective twitches read as glitches, not struggle.",
+    "Rushed pacing removes the weight.",
+    "A flip or roll without a clear arc.",
+    "Treating the sack as rigid."
+   ],
+   "tools": [
+    "thumbnails",
+    "silhouette check",
+    "filmed reference"
+   ],
+   "params": {
+    "length": "3-5 seconds",
+    "leap_keys_24fps": "f1 start, f9 anticipation, f13 take-off, f17 top"
+   },
+   "requires": [
+    "anim-squash-stretch-volume",
+    "char-silhouette-test",
+    "anim-jump-mechanics"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "purpose: organic forms twist; weight causes squash"
+    },
+    {
+     "obs": 35,
+     "what": "frames 1, 9, 13, 17; settle hardest"
+    },
+    {
+     "obs": 36,
+     "what": "critique: push pose, overshoot not twitch, silhouette"
+    },
+    {
+     "obs": 37,
+     "what": "3-5 s, simple action"
+    },
+    {
+     "obs": 29,
+     "what": "tired slump vs proud spring"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-heavy-lift-sequence",
+   "title": "Animate lifting a heavy object in stages: feet under it, hips first, spine from C to U",
+   "vi": "Diễn hoạt nâng vật nặng theo chặng: chân vào dưới vật, hông đi trước, lưng từ chữ C sang chữ U",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Make an object look heavy through the way the body organises itself around it.",
+   "steps": [
+    "Size it up: weight shift, curved spine, a look at the object.",
+    "Step or shuffle the feet under the object so its weight will come down over the heels.",
+    "Go down with hips out for balance into the most compressed pose: body curled over the object in a C, knees apart, hands underneath, object close to the hips.",
+    "Dip a little further as an anticipation; add a small tremor as the strain starts.",
+    "Rise from the hips: the hips move first and the motion passes along the spine into the arms, so the arms and the object follow the hips.",
+    "Park the object on the knees or thighs, re-grip, re-place the feet.",
+    "Drive up with the legs; the spine flips from C to U and a wave rolls up the back; finish arched back on the balls of the feet (most stretched pose), then settle with the load close to the body.",
+    "Keep the hands locked to the object on every drawing and track the object's arc."
+   ],
+   "why": "A body can only hold what its centre of gravity can get under; showing the legs and spine doing the work in stages, with a rest in the middle, is what a strong person really does with a heavy load.",
+   "pitfalls": [
+    "Lifting with the arms alone: the object reads as empty.",
+    "A slow, even transition up: no effort, no weight.",
+    "Feet staying in front of or behind the load.",
+    "Hands floating off the object.",
+    "Under-exaggerated lean-back."
+   ],
+   "tools": [
+    "thumbnails of the stages",
+    "motion trail on hips and object"
+   ],
+   "params": {
+    "effort_chain": "light: wrist only; heavier: elbow and shoulder; heaviest: spine and head",
+    "frame_counts": "none given by the sources; try 12-16 f down, 6-8 f held strain, 10-14 f to the knees, 8-12 f rest, 8-10 f final push, 12-20 f settle at 24 fps (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-balance-cog-over-feet",
+    "anim-anticipation-before-action",
+    "char-line-of-action-first"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "stages, C to U spine, wave, most compressed and stretched poses"
+    },
+    {
+     "obs": 43,
+     "what": "effort chain, body over the object, failures"
+    },
+    {
+     "obs": 44,
+     "what": "arcs from hips, hands locked"
+    },
+    {
+     "obs": 41,
+     "what": "feet under the object, shuffle, tremor"
+    },
+    {
+     "obs": 38,
+     "what": "heavy object close, legs help"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-balance-cog-over-feet",
+   "title": "Keep the combined centre of gravity over the feet, and lean to cancel any load",
+   "vi": "Giữ trọng tâm chung nằm trên vùng chân đế, nghiêng người để bù tải",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Check any held pose for balance, with or without a carried object.",
+   "steps": [
+    "Find the base of support: the span between the outer edges of the feet (plus a hand, a wall or a stick if one carries weight).",
+    "Estimate the centre of gravity: a little above the hip joints for a standing figure; shift it toward any raised arm, bent torso or carried object.",
+    "Drop a vertical from it: for a held pose it must land inside the base.",
+    "With a heavy load in front, lean the torso back; with a heavy pack behind, lean forward; hold heavy things close, light things can be held out.",
+    "To lift a foot, first move the hips over the other foot.",
+    "Let the vertical fall outside the base only in motion (a step, a fast rise, a fall) and slow into the next balanced pose."
+   ],
+   "why": "Gravity acts as if all the mass sat at one point; if that point is not above the support there is a turning force and the figure must fall or move, and the audience senses this at once.",
+   "pitfalls": [
+    "A figure holding a heavy object at arm's length while standing upright.",
+    "Lifting a foot without shifting the hips first.",
+    "Leaning with nothing to counter it.",
+    "Forgetting that a wall, chair arm or stick changes the base."
+   ],
+   "tools": [
+    "plumb line from the pelvis",
+    "ground-contact span"
+   ],
+   "params": {
+    "body_cog": "about 10 cm above the hip joint in a standing adult",
+    "lean_amount": "not given by the sources; enough to bring the plumb line back between heel and toe"
+   },
+   "requires": [
+    "char-weight-shift-contrapposto"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "combined centre over the feet, leaning with loads"
+    },
+    {
+     "obs": 39,
+     "what": "chair rise, wall lean, push"
+    },
+    {
+     "obs": 40,
+     "what": "location in the body, point model"
+    },
+    {
+     "obs": 29,
+     "what": "hips over supporting foot first"
+    },
+    {
+     "obs": 41,
+     "what": "feet under the load"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-overshoot-settle-three-keys",
+   "title": "Stop a move with three keys: past the pose, back short of it, rest, staggered by body part",
+   "vi": "Dừng động tác bằng ba key: vượt quá, lùi chưa tới, rồi nghỉ, lệch pha theo từng bộ phận",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a body or object arrive with mass instead of freezing on its final pose.",
+   "steps": [
+    "Key the extreme slightly beyond the final pose in the direction of travel.",
+    "Key a smaller return that stops short of the final pose.",
+    "Key the final pose; ease into it.",
+    "Choose amplitude, number of swings and decay by material: heavy things settle longer, light things stop short and quick; as a starting map use small amplitude and one swing for heavy stiff things, larger amplitude and two or three swings for light loose ones (the map is a heuristic, not from source).",
+    "Stagger the arrival by part from the core outward (e.g. hips f20, chest f22, head f23-24, hair f30).",
+    "Give the settle its own frame budget: 10-20+ frames for something heavy."
+   ],
+   "why": "Momentum carries a mass past where the driving force stopped, and loosely attached parts arrive later; describing the stop by amplitude, frequency and decay keeps it consistent across parts.",
+   "pitfalls": [
+    "Every part stopping on the same frame.",
+    "Bouncing everything with the same amplitude.",
+    "A wobble that never dies or lasts longer than the move.",
+    "A small twitch added instead of one readable overshoot."
+   ],
+   "tools": [
+    "three-key stop",
+    "per-part frame offsets"
+   ],
+   "params": {
+    "model": "amplitude, frequency (number of swings), decay",
+    "stagger_example": "hips f20, chest f22, head f23-24, hair about f30",
+    "settle_frames": "10-20+ for heavy; compare 20 vs 30",
+    "amplitude": "not given by the sources; 5-10 % of the move for a body, each swing about half the last (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-follow-through-drag-settle",
+    "anim-take-anticipation-accent-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "three keys, stagger numbers, dies in a few swings"
+    },
+    {
+     "obs": 26,
+     "what": "amplitude, frequency, decay; 20 vs 30 frames"
+    },
+    {
+     "obs": 25,
+     "what": "settle 10-20+ frames"
+    },
+    {
+     "obs": 36,
+     "what": "one pronounced overshoot instead of a twitch"
+    },
+    {
+     "obs": 46,
+     "what": "parts settle at their own time"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-moving-hold-drift-recipe",
+   "title": "Build a moving hold by drifting into a copy of the pose 20 frames later",
+   "vi": "Tạo moving hold bằng cách trôi dần vào bản sao của dáng đặt sau khoảng 20 khung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep a held pose alive for 5-20 frames or more without a visible second action.",
+   "steps": [
+    "Reach the extreme pose on frame F.",
+    "Set a 'nearly there' key about 3 frames before F.",
+    "Copy the extreme pose to about F+20 and flatten the arrival there.",
+    "Let the parts drift between those keys in the same direction as the move that led in.",
+    "Offset the drift per part: hips settle first, arms later, head last, the two arms not together.",
+    "Keep the drift clearly smaller than the moves before and after; for long holds add tiny head or spine rotation, a weight shift, a finger or eye dart."
+   ],
+   "why": "A drawing that is perfectly still looks dead next to moving ones; a slow continuation of the previous motion reads as the body absorbing its own momentum.",
+   "pitfalls": [
+    "Too much drift: the character floats.",
+    "Drift against the previous direction with no overshoot to justify it.",
+    "All parts easing identically.",
+    "A moving hold between every two poses."
+   ],
+   "tools": [
+    "duplicate pose key",
+    "per-part offsets"
+   ],
+   "params": {
+    "hold_length": "5-20 frames",
+    "copy_offset": "20-30 frames after the pose (5 and 50 give other feels)",
+    "example": "start f1, pre-key f17, extreme f20, copy f40",
+    "drift_size": "not given by the sources; 2-4 % of the previous move (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "two recipes with frame numbers"
+    },
+    {
+     "obs": 46,
+     "what": "5-20 frames, direction, per-part settle"
+    },
+    {
+     "obs": 25,
+     "what": "holds of 4-8 frames around story poses"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-smear-multiples-fast-action",
+   "title": "Bridge a very fast move with one smear drawing or with multiples",
+   "vi": "Nối động tác rất nhanh bằng một hình smear hoặc hình nhân bản",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep a move of one to three frames readable when the gap between two drawings is too large to follow.",
+   "steps": [
+    "Watch the move without a smear; add one only if it jumps.",
+    "Put a single drawing between the two extremes, on the arc of the move.",
+    "Elongated smear: stretch the moving part so it reaches from where it was to where it will be.",
+    "Multiples: draw several undistorted copies of the limb or prop fanned along the path.",
+    "Trails: add wedge shapes or streaks off the trailing edge only.",
+    "Show it for one frame (two at most) and go straight to the clean arrival pose.",
+    "Play at full speed and check the silhouette still says what the object is."
+   ],
+   "why": "Film blurs fast things; a drawing that occupies the whole swept area gives the eye that continuity, while a clean in-between would strobe.",
+   "pitfalls": [
+    "Smear on the wrong frame, one early or late.",
+    "Several smears in a row.",
+    "Distortion so strong the subject is lost.",
+    "A smear that leaves the motion path.",
+    "Smears in a restrained, realistic style."
+   ],
+   "tools": [
+    "single stretched drawing",
+    "limb multiples",
+    "speed lines"
+   ],
+   "params": {
+    "duration": "1 frame, 2 at most",
+    "types": "elongated in-between, multiples, trailing duplicates, smear trails, blob",
+    "exit_pattern": "anticipation pose -> 1 smear frame -> empty frame",
+    "multiples_count": "not given by the pages read; 2-4 copies (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-timing-ones-twos-threes",
+    "anim-arcs-for-in-betweens"
+   ],
+   "evidence": [
+    {
+     "obs": 47,
+     "what": "types, 1-2 frames"
+    },
+    {
+     "obs": 48,
+     "what": "placement, when, mistakes"
+    },
+    {
+     "obs": 49,
+     "what": "often one frame, exit pattern"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-track-point-check-spacing",
+   "title": "Check arcs and spacing by tracking one point on every frame",
+   "vi": "Kiểm tra cung và khoảng cách bằng cách theo dõi một điểm qua từng khung",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Find pops, flat arcs and uneven speed before polishing drawings.",
+   "steps": [
+    "Choose a point that represents the action: ball centre, nose tip, hips, wrist and elbow, a foot, the tail tip, a carried object.",
+    "Mark its position on every frame (dots on an overlay, a motion trail, or onion skin showing enough frames to see the whole sweep).",
+    "Read the path: it should be one clean curve, with sharp corners only at impacts.",
+    "Read the gaps: growing, shrinking or even exactly where the chart says; no single gap out of sequence.",
+    "Fix a frame off the path by moving that drawing; fix gaps by redistributing existing drawings before adding more.",
+    "Work from the hips outward: hips, chest, head, then hands and feet."
+   ],
+   "why": "A row of dots shows path and speed together; errors invisible in a single drawing become obvious as a kink or as one odd gap.",
+   "pitfalls": [
+    "Checking arcs only at the end.",
+    "Smoothing the corner at an impact.",
+    "In-betweens on the straight chord between two keys.",
+    "Blaming timing for a pop that is a path error."
+   ],
+   "tools": [
+    "onion skin",
+    "motion trail",
+    "dot overlay"
+   ],
+   "params": {
+    "onion_frames": "enough to see the sweep (5 in the example)",
+    "targets": "nose for the head, feet in a walk, wrist+elbow for an arm, body centre in a jump"
+   },
+   "requires": [
+    "anim-arcs-for-in-betweens",
+    "gp-onion-skin-setup"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "trail with a marker per frame, targets"
+    },
+    {
+     "obs": 51,
+     "what": "onion skin check, chord error, sharp impact corner"
+    },
+    {
+     "obs": 52,
+     "what": "markers, redistribute keys, head and spine first"
+    },
+    {
+     "obs": 44,
+     "what": "arcs from the hips outward"
+    },
+    {
+     "obs": 4,
+     "what": "curve shape check"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "odd-rule",
+   "def": "Under constant acceleration the gaps between successive drawings from the apex grow as 1, 3, 5, 7, so position goes with the square of the frame count."
+  },
+  {
+   "name": "fourth-down-at-half-time",
+   "def": "The breakdown halfway in time between an apex and the ground lies only a quarter of the way down."
+  },
+  {
+   "name": "coefficient-of-restitution",
+   "def": "Rebound speed divided by impact speed (e); each bounce reaches e squared of the last height and lasts e times as long."
+  },
+  {
+   "name": "timing-chart",
+   "def": "A small ruled line on a key drawing whose ticks show how many in-betweens follow and where each sits between the two keys."
+  },
+  {
+   "name": "halves-and-quarters",
+   "def": "Chart positions found by repeatedly halving a gap; a quarter is a half of a half and is drawn after the half."
+  },
+  {
+   "name": "thirds",
+   "def": "A chart with two in-betweens at one third and two thirds, giving an even pace between one and three in-betweens."
+  },
+  {
+   "name": "favour",
+   "def": "An in-between deliberately placed closer to one key than the other (also called a cushion) to soften the move into or out of that key."
+  },
+  {
+   "name": "successive-breaking-of-joints",
+   "def": "Joints of a limb or chain bending one after another from the driven end, so a wave of motion travels to the tip."
+  },
+  {
+   "name": "wave-principle",
+   "def": "A flexible form led from one end alternates between C and S curves as each change of direction travels along it."
+  },
+  {
+   "name": "base-of-support",
+   "def": "The area on the ground enclosed by the points carrying weight; a pose is balanced while the centre of gravity is above it."
+  },
+  {
+   "name": "centre-of-gravity",
+   "def": "The single point where a body's weight can be treated as acting; in a standing adult a little above the hip joints."
+  },
+  {
+   "name": "smear-frame",
+   "def": "One or two drawings that fill the path of a very fast move with a stretched shape, repeated copies or streaks, standing in for motion blur."
+  }
+ ],
+ "apply_to_code": [
+  "Bounce generator: describe a bounce series as a list of (start_frame, frames, apex_height). Inside one bounce use u = (f - start)/frames and y = apex * (1 - (2u - 1)^2); this is the odd rule mirrored about the top, so the gaps are largest on the frames that touch the ground and the contact stays a sharp corner. Derive the next bounce with frames_next = round(e * frames) and apex_next = e^2 * apex (e about 0.75 rubber/tennis, about 0.9 ping-pong, 0.2 or less for a heavy ball) and advance x by a constant amount per frame. Stop bouncing when frames < 4 and switch to a roll (the cut-off is a heuristic, not from source).",
+  "Real-size timing at 24 fps: frames from apex to ground = 24 * sqrt(2h/9.8) with h in metres (0.3 m = 6 f, 1.2 m = 12 f, 4.9 m = 24 f). Convert scene units to metres from the character's height before choosing frame counts for jumps, drops and thrown props; if the scene is in arbitrary units, fix one anchor such as 'a character-height drop takes about 14 frames' for a 1.7 m figure (own arithmetic from d = 1/2 g t^2).",
+  "Contact deformation: on the contact frame scale the ball's fill and outline points about the ground contact point by (1.25, 0.8); on the frame before (and optionally after) scale by about (0.9, 1.11) along the velocity direction, rotating the scale axes to the path tangent (stretch amount is a heuristic, not from source); everywhere else (1, 1). Because every frame is redrawn from parameters there is no interpolation to leak the squash into the fall, but assert that only frames with y == 0 carry sx > 1.",
+  "Chart library: keep spacing patterns as functions returning fractions in [0, 1] for k = 1..N-1: even k/N; slow_in halves 1 - 2^-k; slow_out as its mirror; both 2u^2 / 1 - 2(1-u)^2; gravity_down u^2; gravity_up 1 - (1-u)^2; thirds [1/3, 2/3]; favour(first|second) one value near 0.3 or 0.7 (heuristic, not from source). Interpolate every entry of the pose-parameter dict with the same fraction for one body part, and emit one Grease Pencil keyframe per drawing with the hold length from the exposure (2 frames on twos).",
+  "Chain lag for tails, hair, scarves, ropes: store the base's angle (or position) per frame and give joint i the base value from frame f - i*lag with lag 1-2 frames, varied slightly per joint, and a gain that grows toward the tip. Build the stroke from the joint positions with constant link lengths. The C shape while moving one way and the S shape at each reversal appear by themselves; verify on the apex frame of a hop that the curvature changes sign along the tail (S) and that mid-rise it does not (C).",
+  "Stop and settle: for each part, final value v and travel direction d, emit keys v + A*d at arrival, v - (A/2)*d a few frames later, then v, with A about 5-10 % of the move (heuristic, not from source), using slow-in fractions between them. Offset arrival frames from the core outward (hips +0, chest +2, head +3 or +4, hair +10 from the page's example). Heavy props: A near 0 and a longer ease (10-20 frames); light loose parts: larger A and one extra swing.",
+  "Moving hold: when a pose is held longer than about 8 frames, do not repeat one drawing. Add a second parameter set = pose pushed 2-4 % further along the incoming move (heuristic, not from source), place it about 20 frames later with slow-in spacing, and offset its start per part. On twos this costs about 10 extra drawings generated from parameters, with line boil left to a Noise modifier if wanted.",
+  "Balance assert for held poses: compute the area-weighted centroid of the closed fill shapes of the body (plus any carried object, weighted by a chosen density), project it to the ground line, and require it to lie between the outer x of the two feet (or over the single supporting foot). If it fails, shift the pelvis or lean the torso in the pose table until it passes; skip the check on frames tagged as in motion (steps, falls, fast rises).",
+  "Smear frame: when a part moves more than about 1.5 times its own width between two consecutive drawings (threshold is a heuristic, not from source), replace the single in-between on ones with a smear: a closed fill whose outline spans from the previous position to the next along the arc, with stroke thickness tapering toward the trailing end, or 2-4 copies of the limb at even fractions along the arc. Use it for exactly one frame, then draw the clean pose.",
+  "Spacing debug layer: for every shot write a non-rendered Grease Pencil layer 'debug_track' holding one dot per frame for each tracked point (ball centre, head, hips, hands, feet, tail tip) on a single keyframe. Check in code that along each segment between two keys the gap sizes are monotonic (or symmetric for a both-ends ease) and that the path's turning angle stays small except at tagged contact frames, where a sharp corner is required."
+ ],
+ "open_questions": [
+  "The 'figure 8' path of a wrist, tail tip or flag end was not described on any page that could be read; the pages on arcs and tails only give the C/S alternation. A written source with the figure-8 construction is still needed.",
+  "Alejandro Garcia's physics-of-animation tutorials (timing and spacing, paths of action, balance and weight shift) returned HTTP 503 on both the original host and a mirror, so the odd rule, the fall anchors and the balance rules come from second-hand summaries on other pages; his frame tables and the rule for slopes and rolling were not read.",
+  "No page read gives a numeric position for a favour/cushion drawing (how far from halfway) or for overshoot amplitude; the values in apply_to_code are heuristics to tune on playback.",
+  "Frame counts for each stage of a heavy lift, and for carrying and putting down a load, were not given by the pages read.",
+  "How much a thirds chart is still used when drawings are generated by code (where any fraction is free) versus hand in-betweening, where halves are easier to judge.",
+  "Flour-sack construction (how the corners act as hands and feet, how the mass sags inside the cloth) was not explained in words on any page that loaded; the pages give exercise briefs and critiques only.",
+  "For light balls, how much to lengthen the hang at the top for air drag: sources say 'floaty' without numbers."
+ ]
+}

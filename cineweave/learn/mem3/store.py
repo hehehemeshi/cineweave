@@ -102,6 +102,20 @@ def read_practice() -> list[dict]:
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
 
 
+def _referenced_ids() -> set[str]:
+    """Id tầng 2 đã được nơi khác gọi tên: playbook (uses), nhật ký thực hành (used), bộ đề đánh giá (gold)."""
+    ids: set[str] = set()
+    for pb in read_playbooks():
+        ids.update(pb.get("uses", []))
+    for p in read_practice():
+        ids.update(p.get("used", []))
+    ev = MEM / "evalset.json"
+    if ev.exists():
+        for q in json.loads(ev.read_text()):
+            ids.update(q.get("gold", []))
+    return ids
+
+
 def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory:
     """Dựng lại toàn bộ memory từ notes/, memory/tier3/ và memory/practice.jsonl."""
     notes = load_notes()
@@ -141,9 +155,23 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
             if group[j] == j and same_area and raw_skills[i][0] != raw_skills[j][0] and float(sv[i] @ sv[j]) >= merge_at:
                 group[i] = j
                 break
+    # Id của nhóm gộp phải đứng yên khi thêm nguồn mới: nếu playbook, nhật ký thực hành hay bộ đề đã gọi tên một
+    # thành viên thì thành viên đó làm đại diện; không thì lấy thành viên đầu tiên như cũ.
+    pinned = _referenced_ids()
+    members: dict[int, list[int]] = {}
+    for i, g in enumerate(group):
+        members.setdefault(g, []).append(i)
+    order: list[int] = []
+    for g, mem in members.items():
+        lead = next((i for i in mem if "sk:" + slug(raw_skills[i][1].get("name") or "") in pinned), mem[0])
+        for i in [lead] + [i for i in mem if i != lead]:
+            group[i] = lead
+            order.append(i)
     skills: dict[str, dict] = {}
     rep_of: dict[int, str] = {}
-    for i, (sid, s) in enumerate(raw_skills):
+    alias: dict[str, str] = {}                            # tên thành viên bị gộp -> id đại diện
+    for i in order:
+        sid, s = raw_skills[i]
         g = group[i]
         if g == i:
             name = slug(s.get("name") or s.get("title", f"skill-{i}"))
@@ -160,6 +188,7 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
             for f in ("steps", "pitfalls", "tools", "requires"):
                 k[f] = list(dict.fromkeys((k.get(f) or []) + (s.get(f) or [])))
             k.setdefault("merged_from", []).append({"source": sid, "name": s.get("name"), "title": s.get("title")})
+            alias[slug(s.get("name") or "")] = kid
     practice = read_practice()
     stats: dict[str, list[int]] = {}
     for p in practice:
@@ -203,7 +232,8 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
 
     # requires / mentions: nối theo tên, tên không khớp thì nối theo nghĩa (embedder)
     t2 = [it for it in items if it.tier == 2]
-    t2_names = {it.id.split(":", 1)[1]: it.id for it in t2}
+    t2_names = dict(alias)
+    t2_names.update({it.id.split(":", 1)[1]: it.id for it in t2})
     t2_vec = models.embed_passages([it.text for it in t2], cache) if t2 else None
     for kid, s in skills.items():
         for r in s.get("requires") or []:

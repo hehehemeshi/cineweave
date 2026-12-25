@@ -226,3 +226,20 @@ that glows or blurs needs its own object. All timings are extra time per frame a
 - `FX_RIM` and `FX_PIXEL` showed nothing.
 - `taper()` is for open strokes: on a cyclic stroke both thin ends meet at the seam. Give closed
   outlines a periodic pressure instead (the demo uses `0.75 - 0.35 * sin(angle)`).
+
+## 11. Checked after the second reading round (names came from Blender's source, then run here in bpy 5.3.1)
+
+- `frame.keyframe_type`: `KEYFRAME` (default), `BREAKDOWN`, `MOVING_HOLD`, `EXTREME`, `JITTER`, `GENERATED`. Settable;
+  useful to tag key poses, breakdowns and holds in a scripted pose table.
+- `layer.frames.move(5, 9)` moves a drawing to another frame number; `layer.frames.remove(9)` deletes it. Retiming
+  does not need the drawing to be rebuilt.
+- `gp.layer_groups.new("grp")` then `gp.layers.new("b", set_active=False, layer_group=grp)` puts a layer in a group
+  (`layer.parent_group`).
+- `drawing.add_strokes([3])` gave points with radius 0.01 and opacity 1.0 here, not 0. Section 10 still stands as the
+  safe rule (write every attribute), because other creation paths were measured at 0.
+- A new stroke's `curve_type` is 1 (poly).
+- `stroke.add_points(n)` / `stroke.remove_points(n)` work on an existing stroke.
+- Present but not exercised: `layer.radius_offset`, `layer.viewlayer_render`, `layer.use_viewlayer_masks`,
+  `layer.parent_bone`, `layer.lock_frame`, `drawing.set_vertex_weights`, `drawing.vertex_group_assign`,
+  `drawing.curve_offsets`.
+- `layer.blend_mode` items: `REGULAR`, `HARDLIGHT`, `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`.

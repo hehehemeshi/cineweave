@@ -171,7 +171,7 @@ def camera_at(f):
     u = ease((f - PUSH[0]) / (PUSH[1] - PUSH[0]))
     width = 5.9 - 0.3 * u
     hgt = width * 1920 / 1080
-    cx = 0.40 + 0.10 * u
+    cx = 0.33 + 0.12 * u
     cy = GROUND + (GROUND_V - 0.5) * hgt                    # giữ mặt tuyết ở cùng độ cao trong khung khi đẩy vào
     k = f - 62                                              # 62: khung chân chạm tuyết
     if 0 <= k < len(SHAKE):
