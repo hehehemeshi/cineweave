@@ -29,6 +29,7 @@ OUT = HERE / "art" / "comic" / "bg"
 # like: dùng lại mọi thông số của một phông khác. night: nhuộm ánh trăng, trời thành trời sao. moon: trăng bán nguyệt
 # (u, v của tâm, bán kính; theo bề ngang tranh, v âm = phía trên mép tranh gốc). warm: ô cửa (u0, v0, u1, v1) hắt ánh bếp
 # (warm_open: cỡ ô lọc bỏ nét mực mảnh khỏi mảng tối của ô cửa, cho ô cửa nhỏ). frost: phủ sương giá, tên kiểu ánh sáng trong FROSTS.
+# palette: đổi bảng màu, các cặp (màu gốc, màu mới). vanish: điểm (u, v) nơi các vệt bóng cây trên đất hội tụ (ground "rays").
 P = {
     "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
                  tones=((157, 174, 103), (140, 155, 92)),
@@ -48,12 +49,20 @@ P = {
     "yard_sun": dict(like="yard", frost="sun"),
     "door_dawn": dict(like="door", frost="dawn"),
     # s2-1: căn nhà lúc rạng đông, bếp đã tàn (model vẽ lại từ bg_room, bố cục giữ nguyên nên nối nền gạch như phông room)
-    "room_cold": dict(src="comic-v8/bg_room_cold.jpg", top=0.0, bottom=0.20, ground="floor"),
-    # s2-1: các phông vẽ sẵn khổ dọc 9:16, không nối thêm gì (ground=None)
-    "tracks": dict(src="comic-v8/bg_tracks_p.jpg", top=0.0, bottom=0.0, ground=None),
-    "byre": dict(src="comic-v8/bg_byre_p.jpg", top=0.0, bottom=0.0, ground=None),
-    "wood": dict(src="comic-v8/bg_wood_p.jpg", top=0.0, bottom=0.0, ground=None),
-    "map": dict(src="comic-v8/bg_map.jpg", top=0.0, bottom=0.0, ground=None),
+    "room_cold": dict(src="comic-v9/bg_room_cold.jpg", top=0.0, bottom=0.20, ground="floor"),
+    # s2-1: chuồng bò sau nhà lúc rạng đông và bìa rừng lúc mặt trời lên: đổi bảng màu (palette) cho khớp yard_dawn, yard_sun
+    "byre": dict(src="comic-v9/bg_byre.jpg", top=0.12, bottom=0.22, ground="grass", even=True, clean=60, seed=4, ink=92,
+                 tones=((211, 230, 252), (187, 210, 242)), donors=[(0.62, 0.62, 1.0, 0.86), (0.02, 0.78, 0.55, 0.92)],
+                 palette=[((8, 8, 10), (8, 8, 10)), ((213, 232, 253), (186, 203, 213)), ((187, 210, 242), (162, 181, 196)),
+                          ((172, 186, 205), (156, 180, 204)), ((203, 196, 210), (205, 204, 206)), ((244, 200, 212), (233, 214, 196)),
+                          ((130, 143, 175), (130, 134, 144)), ((85, 98, 130), (92, 96, 106)), ((150, 163, 198), (148, 153, 163)), ((140, 170, 160), (158, 176, 188)),
+                          ((85, 115, 110), (104, 122, 134)), ((60, 68, 90), (52, 56, 66)), ((120, 118, 125), (118, 116, 122)),
+                          ((150, 130, 110), (146, 130, 114))]),
+    "wood": dict(src="comic-v9/bg_wood.jpg", top=0.0, bottom=0.25, ground="rays", seed=6, ink=92, vanish=(0.695, 0.600),
+                 tones=((253, 253, 253), (67, 108, 177)), donors=[(0.0, 0.74, 0.09, 0.97), (0.02, 0.72, 0.24, 0.84), (0.705, 0.80, 0.80, 0.97)],
+                 palette=[((8, 8, 10), (8, 8, 10)), ((253, 253, 253), (246, 228, 204)), ((67, 108, 177), (168, 180, 193)),
+                          ((255, 249, 220), (238, 232, 210)), ((245, 180, 180), (243, 202, 176)), ((250, 70, 80), (243, 128, 88)),
+                          ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (142, 145, 153))]),
 }
 
 
@@ -196,6 +205,68 @@ def floor_below(im, px, band=56, legs=0.845, k0=1.3, k1=2.6, wide=0.5, cu=0.45):
     return np.vstack([im, ext])
 
 
+def scatter(out, sprites, h, px, rng, rows=54, cols=118, odds=0.64):
+    """Rải bụi cỏ xuống px dòng nối thêm bên dưới dòng h: gần máy thì to hơn."""
+    w = out.shape[1]
+    for gy in range(h - 4, h + px - 30, rows):
+        for gx in range(-40, w, cols):
+            if rng.random() > odds:
+                continue
+            bgr, a = sprites[rng.integers(len(sprites))]
+            k = 1.05 + 0.9 * (gy - h + 4) / px + rng.uniform(-0.1, 0.15)
+            bgr = cv2.resize(bgr, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+            a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+            if rng.random() < 0.5:
+                bgr, a = bgr[:, ::-1], a[:, ::-1]
+            stamp(out, (bgr, np.clip(a, 0, 1)), gx + int(rng.uniform(0, 90)), gy + int(rng.uniform(0, 36)))
+    return out
+
+
+def rays_below(im, px, p, rng, band=96):
+    """Nối px dòng đất có các vệt bóng cây toả ra từ điểm vanish: mỗi điểm mới lấy màu (sáng hay bóng) của tia đi qua nó, theo
+    đa số các điểm không phải nét mực trên tia ấy trong 26 dòng sát mép. Bụi cỏ bị mép tranh cắt ngang (trong band dòng sát mép) thì xoá, rải bụi mới."""
+    h, w = im.shape[:2]
+    vx, vy = p["vanish"][0] * w, p["vanish"][1] * h
+    light, dark = (np.array(t[::-1], np.float32) for t in p["tones"])
+    f = im.astype(np.float32)
+    dl, dd = np.linalg.norm(f - light, axis=2), np.linalg.norm(f - dark, axis=2)
+    seen = (np.minimum(dl, dd) < 40).astype(np.float32)
+    blue = (dd < dl).astype(np.float32) * seen
+    x = np.arange(-w, 2 * w, dtype=np.float32)                                            # vị trí của tia trên dòng mép (h - 1)
+    num = den = 0
+    for y in range(h - 26, h):
+        at = (vx + (x - vx) * (y - vy) / (h - 1 - vy)).astype(np.float32)[None]
+        row = np.full_like(at, y)
+        num = num + cv2.remap(blue, at, row, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0]
+        den = den + cv2.remap(seen, at, row, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0]
+    vote = cv2.GaussianBlur((num / np.maximum(den, 1e-3))[None], (0, 0), 2)[0]
+    yy, xx = np.mgrid[h - band:h + px, 0:w].astype(np.float32)
+    at = vx + (xx - vx) * (h - 1 - vy) / (yy - vy) + w                                    # chỉ số trong x
+    m = cv2.remap(vote[None].astype(np.float32), at, np.zeros_like(at), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = np.clip((m - 0.5) / 0.12 + 0.5, 0, 1)[..., None]
+    flat = light * (1 - m) + dark * m
+    out = np.vstack([f, flat[band:]])
+    ink = (luma(im)[h - band:] < 78).astype(np.uint8)                                       # nét chạm mép dưới: xoá cả bụi
+    n, lab = cv2.connectedComponents(cv2.dilate(ink, np.ones((5, 9), np.uint8)))
+    gone = np.isin(lab, [i for i in np.unique(lab[-30:]) if i]).astype(np.float32)
+    a = cv2.GaussianBlur(cv2.dilate(gone, np.ones((5, 5), np.uint8)), (0, 0), 0.8)[..., None]
+    out[h - band:h] = out[h - band:h] * (1 - a) + flat[:band] * a
+    return scatter(np.clip(out, 0, 255).astype(np.uint8), tufts(im, p), h, px, rng, cols=100)
+
+
+def repaint(im, pairs, width=26.0):
+    """Đổi bảng màu: mỗi điểm ảnh dịch màu theo các cặp (màu gốc, màu mới) gần nó nhất, chuyển mềm giữa các cặp."""
+    f = im.astype(np.float32)
+    num, den = np.zeros_like(f), np.zeros(f.shape[:2], np.float32)
+    d2 = [((f - np.array(a[::-1], np.float32)) ** 2).sum(2) for a, _ in pairs]
+    near = np.min(d2, axis=0)
+    for q, (a, b) in zip(d2, pairs):
+        k = np.exp((near - q) / (2 * width ** 2))
+        num += k[..., None] * (np.array(b[::-1], np.float32) - np.array(a[::-1], np.float32))
+        den += k
+    return np.clip(f + num / den[..., None], 0, 255).astype(np.uint8)
+
+
 SOFT = 0.0013                                                                            # độ mờ hậu cảnh, theo bề ngang tranh
 NIGHT = (20, 13, 12)                                                                     # BGR: bóng tối hơi xanh như trần nhà
 
@@ -212,12 +283,14 @@ def shade(h, w, px, start=0.985, full=0.80):
     return cv2.resize(out, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
 
 
-def sky_above(im, px, rng):
-    """Nối px dòng trời phía trên: màu trời ở mép trên kéo lên, đậm dần theo đà sẵn có, thêm vài vệt mây mềm."""
+def sky_above(im, px, rng, even=False):
+    """Nối px dòng trời phía trên: màu trời ở mép trên kéo lên, đậm dần theo đà sẵn có, thêm vài vệt mây mềm.
+    even: mép trên có chỗ không phải trời (nóc nhà chạm mép): lấy một màu trời đều cho cả bề ngang."""
     h, w = im.shape[:2]
     f = im.astype(np.float32)
     edge = cv2.GaussianBlur(f[1:9].mean(0)[None], (0, 0), 60)[0]
-    far = np.full_like(edge, edge.mean(0))
+    far = np.full_like(edge, np.median(f[1:9].reshape(-1, 3), axis=0) if even else edge.mean(0))
+    edge = far if even else edge
     slope = (f[0:16].mean((0, 1)) - f[90:130].mean((0, 1))) / 102.0                      # đổi màu mỗi px khi lên cao
     d = np.arange(px, 0, -1, dtype=np.float32)[:, None, None]                           # khoảng cách tới mép tranh gốc
     t = np.clip(d / 90.0, 0, 1)
@@ -376,6 +449,8 @@ def build(name):
     top, bottom = round(p["top"] * w), round(p["bottom"] * w)
     if p["ground"] == "grass":
         ext = grass_below(clean_bottom(im, p), bottom, p, rng)
+    elif p["ground"] == "rays":
+        ext = rays_below(im, bottom, p, rng)
     elif p["ground"] == "floor":
         ext = floor_below(im, bottom)
         cv2.imwrite(str(OUT / f"{name}_shade.png"), shade(h, w, bottom))
@@ -391,9 +466,11 @@ def build(name):
             u, v, r = p["moon"]
             ext = moon(ext, u * w, top + v * w, r * w)
     elif top:
-        ext = sky_above(ext, top, rng)
+        ext = sky_above(ext, top, rng, p.get("even", False))
     if p.get("frost"):
         ext = frost_grade(ext, p["frost"], p)
+    if p.get("palette"):
+        ext = repaint(ext, p["palette"])
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 
 
