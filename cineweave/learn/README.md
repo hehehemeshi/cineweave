@@ -115,12 +115,10 @@ chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại
 Đọc bảng: reranker là thứ giúp nhiều nhất. GNN kéo thêm được mục đúng vào 10 kết quả đầu (recall@10 tăng) nhưng
 nếu không có reranker xếp lại thì nó làm thứ hạng mục đúng đầu tiên kém đi.
 
-Dự đoán cạnh bị giấu khi học GNN (141 cạnh, `memory/index/gnn_report.json`): vector chữ thuần MRR 0,229, hits@10
-0,447; GNN MRR 0,355, hits@10 0,582; GNN khi không cho xem hàng xóm (cách mã hoá câu hỏi) MRR 0,285, hits@10 0,560.
-Con số này dao động giữa các lần học: lần học ngay trước đó trên gần như cùng đồ thị cho GNN MRR 0,261, hits@10
-0,532.
-
-Bảng truy hồi ở trên đo khi memory có 12 lần luyện tập; sau đó thêm 1 lần nữa và học lại GNN, chưa đo lại.
+Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (461 cạnh, `memory/index/gnn_report.json`): vector chữ thuần
+MRR 0,251, hits@10 0,401; GNN MRR 0,308, hits@10 0,584; GNN khi không cho xem hàng xóm (cách
+mã hoá câu hỏi) MRR 0,231, hits@10 0,499. Con số này dao động giữa các lần học: hai lần học trước đó
+trên đồ thị gần giống (trước khi thêm 11 playbook) cho GNN MRR 0,303 và 0,358, hits@10 0,576 và 0,621.
 
 Memory còn nhỏ (5 nguồn) và bộ câu hỏi chỉ 60 câu, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được gì
 chắc chắn.
