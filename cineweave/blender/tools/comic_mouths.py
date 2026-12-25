@@ -11,6 +11,12 @@ design/colab/run.py). Model không giữ nguyên tỉ lệ khuôn mặt, nên �
 Hàm, cằm và đường viền mặt giữ nguyên, nên khi đổi khẩu hình chỉ có cái miệng động. Khẩu hình hé = miệng mở ép dẹt lại.
 Mặt nghiêng thì miệng dính vào đường viền mặt, bước 2 không tách tự động được: khoanh tay hai đa giác (xem bảng M).
 
+Hai cách không cần model vẽ lại:
+  * mượn (borrow): cái miệng lấy từ một bản vẽ khác của cùng nhân vật, cùng góc mặt (thay cho bản model vẽ);
+  * xoay hàm (turn): mặt nhìn nghiêng. Cả phần hàm dưới (môi dưới, cằm, râu) xoay quanh khoé miệng: xoay xuống thì miệng
+    mở ra, khe hở tô màu mực; xoay lên thì miệng đang mở khép lại. Chỉ là một phép nắn hình trên chính bản vẽ gốc (kể cả
+    đường viền hình cắt), nên nét vẽ không lệch đi đâu được, và làm được ngay trên máy.
+
     python tools/comic_mouths.py [tên hình ...] [--sheet bảng_kiểm_tra.png] [--src thư_mục_ảnh_model]
     python tools/comic_mouths.py --grid <hình> lưới.png     # vùng miệng phóng to kèm lưới toạ độ, để khoanh đa giác
 
@@ -40,6 +46,18 @@ MOUTHS = SRC / "comic-mouths"
 # Mặt nghiêng (miệng dính vào đường viền mặt nên không tách tự động được) thì khoanh tay, toạ độ theo hình đã phóng 2 lần:
 # wipe: đa giác phủ cái miệng của bản gốc, chừa đường viền mặt. take: đa giác quanh cái miệng trong bản model vẽ (sau khi
 # so khớp; xem bằng --grid). at: chỗ đặt góc trên-phải của miệng mới, sát vào đường viền mặt.
+#
+# Mượn miệng: borrow = (tên bản vẽ cho mượn, góc trên-trái ô cắt 256 px quanh đầu nó); ô cắt được ghi vào thư mục ảnh model
+# vẽ dưới tên <hình>__<kind>_a.png rồi dùng như bản model vẽ. half="squash" (đi với blend): khẩu hình hé = miệng mở của
+# bản gốc ép dẹt một nửa.
+#
+# Xoay hàm: pivot = khoé miệng (tâm xoay). line = đường gãy khúc từ khoé miệng ra tới quá mép mặt, chạy dọc khe miệng:
+# phía dưới nó là hàm dưới. jaw = đa giác (mép hoà dần, feather) quanh môi dưới, cằm, râu: vùng được xoay. turn = góc xoay
+# (độ) của khẩu hình xa bản gốc nhất: dương là há ra (bản gốc khép miệng, kind="open"), âm là khép lại (bản gốc há miệng,
+# kind="shut"); khẩu hình hé xoay một nửa. ink: màu khoang miệng lộ ra khi há.
+# Hạ môi dưới (miệng nằm trọn trong mặt hay trong râu, không chạy ra mép mặt): line đi từ khoé miệng này tới khoé miệng kia,
+# drop = độ hạ ở giữa miệng (px ảnh gốc; âm là nâng lên, cho bản gốc há miệng), không cần pivot. even=True: cả hàm dời
+# đều một khoảng (chỉ hợp khi quanh miệng là râu đen, chỗ nối không lộ).
 M = {
     "ermyn_walk_cup": dict(kind="open", head=(247, 100), pick="a", anchor=(340, 190, 422, 242), patch=(381, 259, 24, 17)),
     "ermyn_beckon": dict(kind="shut", head=(264, 112), pick="a", anchor=(358, 200, 440, 252), patch=(400, 273, 24, 19), tint=(110, 125, 222)),
@@ -53,6 +71,19 @@ M = {
     "gerwin_talk": dict(kind="shut", head=(277, 62), pick="a", anchor=(345, 150, 420, 205), patch=(386, 233, 26, 24)),
     "gerwin_carve": dict(kind="open", head=(230, 110), pick="a", anchor=(318, 212, 392, 260), patch=(355, 277, 22, 15)),
     "ermyn_bed": dict(kind="shut", head=(169, 120), pick="a", anchor=(262, 215, 345, 270), patch=(300, 294, 28, 21)),
+    # cảnh s1-2
+    "ermyn_bed_plead": dict(kind="shut", borrow=("ermyn_bed_sleep", (170, 110)), pick="a", anchor=(240, 296, 352, 340),
+                            blend=(301, 290, 20, 13), patch=(300, 290, 19, 12), half="squash"),
+    "gerwin_guard": dict(kind="open", pivot=(404, 212.3), line=[(403.5, 212.0), (424.5, 207.2), (440, 203.5)],
+                         jaw=[(400, 200), (436, 196), (438, 244), (394, 246), (396, 222)], turn=14),
+    "gerwin_defy": dict(kind="shut", pivot=(401, 223.3), line=[(401, 223.3), (404.6, 221.2), (406, 218.4), (420, 218.3), (424.5, 220.3), (440, 220.3)],
+                        jaw=[(397, 205), (440, 200), (440, 232), (426, 250), (398, 254), (392, 236)], turn=-16),
+    "ragnald_talk": dict(kind="shut", pivot=(339.5, 179.6), line=[(339.5, 179.6), (337, 180.4), (325, 180.6), (321, 183.3), (316, 183.8), (300, 184.5)],
+                         jaw=[(344, 170), (300, 172), (298, 214), (330, 216), (344, 196)], turn=-22),
+    "ragnald_order": dict(kind="shut", line=[(432, 207.2), (414.5, 208.3), (408, 208.3)], even=True, drop=-8,
+                          jaw=[(436, 200), (400, 200), (398, 228), (434, 232), (440, 216)], patch=(420, 204, 20, 20)),
+    "odric_mule": dict(kind="open", line=[(411.5, 296.8), (407, 300.2), (400, 301.2), (394, 300.6), (389.5, 299.4)],
+                       jaw=[(414, 294), (386, 295), (384, 322), (408, 324), (416, 306)], drop=4.5, patch=(400, 300, 20, 20)),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -63,7 +94,7 @@ def grey(im):
 
 def crop_of(name, pick, shape):
     """Ô cắt (x0, y0, cạnh) đã đưa cho model, theo ảnh gốc."""
-    x0, y0 = M[name]["head"]
+    x0, y0 = M[name].get("head", (0, 0))
     if pick == "a":
         return x0, y0, M[name].get("crop", 256)
     h, w = shape[0] // 2, shape[1] // 2
@@ -242,6 +273,62 @@ def blend(cfg, S, V):
     return shut, half, wide
 
 
+def turn(cfg, S, A, part):
+    """Nắn hàm dưới một phần part (0..1) của độ mở tối đa. S: hình (đã phóng 2 lần), A: độ đậm 0..1. Trả về (hình, độ đậm).
+
+    Hai kiểu: turn (độ) xoay cả hàm dưới quanh khoé miệng, cho mặt nhìn nghiêng có khe miệng chạy ra tới mép mặt; drop
+    (px ảnh gốc) hạ môi dưới xuống, nhiều nhất ở giữa và bằng 0 ở hai khoé miệng, cho cái miệng nằm trọn trong mặt (hoặc
+    trong râu). Mỗi điểm của hình mới lấy màu từ đúng một điểm của hình cũ (không pha hai hình vào nhau), nên nét mực vẫn
+    sắc; chỗ đứt duy nhất là dọc khe miệng, ở đó khi há ra lộ khoang miệng màu ink."""
+    jaw = np.float32([(2 * x, 2 * y) for x, y in cfg["jaw"]])
+    line = [(2 * x, 2 * y) for x, y in cfg["line"]]
+    m = 48                                                             # chỉ tính trong một ô quanh vùng hàm
+    x0, y0 = max(int(jaw[:, 0].min()) - m, 0), max(int(jaw[:, 1].min()) - m, 0)
+    x1, y1 = min(int(jaw[:, 0].max()) + m, S.shape[1]), min(int(jaw[:, 1].max()) + m, S.shape[0])
+    s_, a_ = S[y0:y1, x0:x1].astype(np.float32), A[y0:y1, x0:x1].astype(np.float32)
+    h, w = s_.shape[:2]
+    jaw -= (x0, y0)
+    line = [(x - x0, y - y0) for x, y in line]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    soft = cv2.GaussianBlur(poly(s_.shape, jaw).astype(np.float32), (0, 0), 2 * cfg.get("feather", 2.5))
+    if "turn" in cfg:
+        px, py = 2 * cfg["pivot"][0] - x0, 2 * cfg["pivot"][1] - y0
+        face = 1.0 if line[-1][0] > px else -1.0                     # mặt quay sang phải (+1) hay trái (-1)
+        th = np.radians(cfg["turn"] * part) * face
+        c, s = np.cos(th), np.sin(th)
+        dx, dy = xx - px, yy - py
+        # phía sau khoé miệng (má): độ xoay giảm dần về 0 khi tới ngang khoé miệng, để má không bị xé
+        back = np.degrees(np.arctan2(dy, -face * dx))                # 0 = ngang khoé miệng về phía sau, 90 = thẳng xuống
+        fade = np.where(face * dx >= 0, 1.0, np.clip(back / 60.0, 0, 1))
+        wt = soft * fade * fade * (3 - 2 * fade)
+        qx = xx + wt * (px + c * dx + s * dy - xx)                    # điểm nguồn: xoay ngược lại
+        qy = yy + wt * (py - s * dx + c * dy - yy)
+        ends = [(px - face * 4000, py)] + line + [(line[-1][0], line[-1][1] + 4000), (px - face * 4000, py + 4000)]
+    else:
+        (ax, ay), (bx, by) = line[0], line[-1]
+        t = np.clip((xx - ax) / (bx - ax), 0, 1)
+        wt = soft if cfg.get("even") else soft * 4 * t * (1 - t)       # 0 ở hai khoé miệng, 1 ở giữa (even: dời đều cả hàm)
+        qx, qy = xx, yy - wt * 2 * cfg["drop"] * part
+        far = 4000 if bx > ax else -4000
+        ends = [(ax - far, ay)] + line + [(bx + far, by), (bx + far, by + 4000), (ax - far, ay + 4000)]
+    qx, qy = qx.astype(np.float32), qy.astype(np.float32)
+    # hàm dưới = phía dưới khe miệng; khoảng cách có dấu tới khe miệng tính trên lưới mịn gấp 4 cho mép khe khỏi răng cưa
+    under = np.zeros((4 * h, 4 * w), np.uint8)
+    cv2.fillPoly(under, [np.int32(np.round((np.float32(ends) * 4 + 1.5) * 8))], 1, shift=3)
+    sd = cv2.distanceTransform(under, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - under, cv2.DIST_L2, 5)
+    sd = cv2.resize(sd, (w, h), interpolation=cv2.INTER_AREA) / 4
+    a = np.clip(0.5 + cv2.remap(sd, qx, qy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / 1.2, 0, 1)   # điểm nguồn thuộc hàm dưới
+    b = np.clip(0.5 + sd / 1.2, 0, 1)                                                                           # điểm đích nằm dưới khe miệng
+    moved = cv2.remap(s_, qx, qy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    moved_a = cv2.remap(a_, qx, qy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    gap = (b * np.clip(wt * 50, 0, 1))[..., None]                    # khe hở: dưới khe miệng mà điểm nguồn lại ở phía trên
+    rest = s_ * (1 - gap) + np.float32(cfg.get("ink", (22, 16, 18))) * gap
+    out, alpha = S.astype(np.float32), A.astype(np.float32).copy()
+    out[y0:y1, x0:x1] = np.clip(moved * a[..., None] + rest * (1 - a[..., None]), 0, 255)
+    alpha[y0:y1, x0:x1] = np.clip(moved_a * a + a_ * (1 - a), 0, 1)
+    return out, alpha
+
+
 def build(name, cfg, S2, base, box, src):
     """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
     x0, y0, x1, y1 = box
@@ -249,6 +336,17 @@ def build(name, cfg, S2, base, box, src):
     alpha[y0:y1, x0:x1] = base[..., 3] / 255.0
     S = S2.copy()
     S[y0:y1, x0:x1] = base[..., :3]                                  # màu lấy từ hình cắt đã xử lý, để ngoài miệng không đổi gì
+    if "turn" in cfg or "drop" in cfg:                               # nắn hàm dưới trên chính bản gốc
+        far, mid = turn(cfg, S, alpha, 1.0), turn(cfg, S, alpha, cfg.get("half", 0.5))
+        same = (S.astype(np.float32), alpha)
+        trio = (same, mid, far) if cfg["kind"] == "open" else (far, mid, same)
+        rgba = [np.dstack([im, al * 255.0]).astype(np.uint8) for im, al in trio]
+        return rgba, f"xoay hàm {cfg['turn']} độ" if "turn" in cfg else f"hạ môi dưới {cfg['drop']} px", {}
+    if "borrow" in cfg:                                              # mượn miệng của một bản vẽ khác: ô cắt quanh đầu nó
+        donor, (bx, by) = cfg["borrow"]
+        f = src / f"{name}__{cfg['kind']}_a.png"
+        if not f.exists():
+            cv2.imwrite(str(f), cv2.imread(str(SRC / CH[donor][0]))[by:by + 256, bx:bx + 256])
     drawn = {}
     for p in "ab":
         f = next((q for q in (src / f"{name}__{cfg['kind']}_{p}{e}" for e in (".png", ".jpg")) if q.exists()), None)
@@ -258,7 +356,13 @@ def build(name, cfg, S2, base, box, src):
         return None, "chưa có ảnh model vẽ", drawn
     V, how = drawn[cfg["pick"]]
     if "blend" in cfg:
-        rgba = [None if im is None else np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in blend(cfg, S, V)]
+        shut, half, wide = blend(cfg, S, V)
+        if cfg.get("half") == "squash":                              # khẩu hình hé: cái miệng mở của bản gốc ép dẹt một nửa
+            old, skin = mouth(S, tuple(2 * t for t in cfg["patch"]))
+            if old.any():
+                ys, xs = np.where(old)
+                half, _ = place(wipe(S, old, skin), sprite(S, old, skin, skin), ((xs.min() + xs.max()) / 2, ys.min()), 1.0, 0.5)
+        rgba = [None if im is None else np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in (shut, half, wide)]
         return rgba, f"bản {cfg['pick']} phóng/khớp {how}, ghép cả vùng miệng" + ("" if rgba[1] is not None else ", hai khẩu hình"), drawn
     cx, cy, rx, ry = (2 * t for t in cfg["patch"])
     if "take" in cfg:                                                # mặt nghiêng: vùng miệng khoanh tay
@@ -334,7 +438,7 @@ def main():
     for name, cfg in M.items():
         if only and name not in only:
             continue
-        cfg.setdefault("patch", cfg.get("blend"))
+        cfg.setdefault("patch", cfg.get("blend") or (*cfg.get("pivot", (0, 0)), 20, 20))
         S2 = load2x(SRC / CH[name][0])
         x0, y0, x1, y1 = boxes[name]
         base = cv2.imread(str(OUT / "ch" / f"{name}.png"), cv2.IMREAD_UNCHANGED)
@@ -352,7 +456,7 @@ def main():
         if half is None:
             half = wide
         if sheet:                                  # bảng kiểm tra: model vẽ a, b | khép, hé, mở (phóng to) | khép, hé, mở (cả đầu)
-            cx, cy = 2 * cfg["patch"][0], 2 * cfg["patch"][1]
+            cx, cy = int(2 * cfg["patch"][0]), int(2 * cfg["patch"][1])
 
             def win(im, r, side):
                 im = np.ascontiguousarray(im[max(cy - r, 0):cy + r, max(cx - r, 0):cx + r])

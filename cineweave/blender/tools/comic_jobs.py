@@ -25,6 +25,10 @@ SRC = {
     "gerwin": "comic-v2/gerwin.png", "ermyn": "comic-v4/ermyn.png", "wife": "comic-v2/wife.png",
     "ermyn_bed": "comic-v6/ermyn_bed.png", "fell_lie": "comic-v5/fell_lie.jpg", "fell_stand": "comic-v5/fell_stand.jpg",
     "bg_yard": "comic-v4/bg_yard.png", "bg_room": "comic-v4/bg_room.png", "bg_door": "comic-v6/bg_door.png",
+    # bản vẽ của đợt s1-2-poses, dùng làm mẫu cho đợt s1-2-fix
+    "soldier": "comic-v7/soldier.png", "odric_mule": "comic-v7/odric_mule.png", "ragnald_talk": "comic-v7/ragnald_talk.png",
+    "ragnald_order": "comic-v7/ragnald_order.png", "gerwin_guard": "comic-v7/gerwin_guard.png",
+    "gerwin_defy": "comic-v7/gerwin_defy.png", "ermyn_bed_plead": "comic-v7/ermyn_bed_plead.png",
 }
 
 STYLE = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, "
@@ -48,7 +52,7 @@ def job(out, images, prompt, w=768, h=1152, seed=7, **kw):
     return dict(out=out, images=images if isinstance(images, list) else [images], prompt=prompt, w=w, h=h, seed=seed, **kw)
 
 
-KEEP = (" Change only the mouth. Keep everything else exactly the same: the same head position and angle, the same eyes, "
+KEEP = (" Change only the mouth and chin. Keep everything else exactly the same: the same head position and angle, the same eyes, "
         "eyebrows, nose, hair{beard}, clothes and framing, and exactly the same drawing style, ink line work and flat colours.")
 
 
@@ -168,6 +172,36 @@ RUNS = {
                 "its four legs and both riders are visible. Keep both people exactly as they are in the pictures: the same faces, hair, "
                 "clothes and colours, and exactly the same drawing style, ink line work and hatching. Each person has exactly two "
                 "arms and two hands. Plain cream paper background, no text.", 1056, 704, ref_area=262144),
+        ],
+    ],
+    # Cảnh s1-2, đợt hai: khẩu hình miệng còn thiếu của các bản vẽ có thoại (vẽ lại ô quanh đầu), thêm hai người lính cho
+    # đoàn người đỡ lặp mặt, và vẽ lại Ermyn ngủ (bản đầu vẫn chống tay). Các bản mẫu là bản vẽ của đợt s1-2-poses.
+    "s1-2-fix": [
+        [
+            mouth("gerwin_guard", "open", (250, 40), "man", "He speaks in a low, stern voice."),
+            mouth("gerwin_defy", "shut", (245, 45), "man"),
+            mouth("ermyn_bed_plead", "shut", (170, 110), "young woman"),
+            mouth("ragnald_talk", "shut", (235, 15), "man", beard=True),
+            mouth("ragnald_order", "shut", (320, 40), "man", beard=True),
+            mouth("odric_mule", "open", (334, 194), "old man", "He speaks mildly, still smiling a little.", size=192, beard=True),
+            job("soldier_d", "soldier", "Draw a different soldier in the same uniform and the same drawing style: a stocky man of "
+                "thirty-five with a round ruddy face and a thick black beard, wearing a wide-brimmed iron kettle hat instead of the "
+                "round helmet, the same shirt of mail and grey surcoat with the black tower emblem, standing in three-quarter view "
+                "turned to the left, holding a burning pine torch up in one raised hand, his other arm hanging at his side. The "
+                "flame is bright orange and yellow, with no smoke and no glow or halo around it. Keep exactly the same drawing "
+                "style, ink line work, hatching and colouring." + TWO + PAPER),
+            job("soldier_e", "soldier", "Draw a different soldier in the same uniform and the same drawing style: a tall lanky youth "
+                "of nineteen with a clean-shaven freckled face and straw-coloured hair showing under a close-fitting brown leather "
+                "cap, the same shirt of mail and grey surcoat with the black tower emblem, standing in three-quarter view turned "
+                "to the left, holding a burning pine torch out in front of him at shoulder height in one hand, a round wooden "
+                "shield on his other arm. The flame is bright orange and yellow, with no smoke and no glow or halo around it. Keep "
+                "exactly the same drawing style, ink line work, hatching and colouring." + TWO + PAPER, seed=11),
+            job("ermyn_bed_sleep2", "ermyn_bed", "Draw this same young woman in the same wooden box-bed, but change her pose "
+                "completely: she now lies flat on her back, fully lying down, the back of her head sunk deep into the pillow and her "
+                "face turned up and a little toward the viewer, fast asleep: both eyes closed, her mouth closed, her brows slightly "
+                "drawn, her cheeks flushed with fever and drops of sweat on her forehead. Both arms lie at her sides on top of the "
+                "grey blanket, which covers her up to the chest. She is not sitting up and she is not leaning on her elbow or her "
+                "hand. No tears." + SAME_E, 1152, 768, seed=11),
         ],
     ],
 }

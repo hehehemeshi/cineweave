@@ -30,11 +30,25 @@ CH = {
     "wife_thanks": ("comic-v5/wife_thanks.jpg", []), "wife_away": ("comic-v6/wife_away.png", []),
     "child_stand": ("comic-v6/child.png", []), "child_reach": ("comic-v6/child_reach.png", []),
     "fell_sit": ("comic-v3/fell.png", []), "fell_stand": ("comic-v5/fell_stand.jpg", []), "fell_lie": ("comic-v5/fell_lie.jpg", []),
+    # cảnh s1-2 (nửa đêm, Ragnald tới bắt người giữ giếng)
+    "ragnald": ("comic-v7/ragnald.png", []), "ragnald_talk": ("comic-v7/ragnald_talk.png", []),
+    "ragnald_order": ("comic-v7/ragnald_order.png", []), "ragnald_cup": ("comic-v7/ragnald_cup.png", []),
+    "odric": ("comic-v7/odric.png", []), "odric_mule": ("comic-v7/odric_mule.png", []),
+    "soldier": ("comic-v7/soldier.png", []), "soldier_b": ("comic-v7/soldier_b.png", []), "soldier_c": ("comic-v7/soldier_c.png", []),
+    "soldier_club": ("comic-v7/soldier_club.png", []), "soldier_hit": ("comic-v7/soldier_hit.png", []),
+    "decoy": ("comic-v7/decoy.png", []),
+    "rider_ermyn": ("comic-v7/rider_ermyn.png", [(0.735, 0.835, 0.84, 0.97)]),          # cụm bụi vẽ sau vó ngựa
+    "gerwin_sit": ("comic-v7/gerwin_sit.png", []), "gerwin_guard": ("comic-v7/gerwin_guard.png", []),
+    "gerwin_defy": ("comic-v7/gerwin_defy.png", []), "gerwin_strike": ("comic-v7/gerwin_strike.png", []),
+    "gerwin_down": ("comic-v7/gerwin_down.png", []),
+    "ermyn_bed_sleep": ("comic-v7/ermyn_bed_sleep.png", []), "ermyn_bed_plead": ("comic-v7/ermyn_bed_plead.png", []),
+    "fell_alert": ("comic-v7/fell_alert.png", []), "fell_leap": ("comic-v7/fell_leap.png", []),
 }
 
 
 # tên hình -> các vùng (x0, y0, x1, y1) tô kín thành bóng tối: nét gạch chéo dưới gầm giường nhìn như mã vạch khi vào phim
-SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)]}
+SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)], "ermyn_bed_sleep": [(0.113, 0.772, 0.893, 0.868)],
+         "ermyn_bed_plead": [(0.108, 0.772, 0.893, 0.868)]}
 DARK = (26, 20, 24)
 
 
@@ -51,20 +65,33 @@ def shade(im, rects):
 
 
 FOOT = 0.14                                                    # phần dưới cùng của hình (theo chiều cao) có thể có bóng gạch dưới chân
-PLAIN = {"fell_sit", "fell_stand", "fell_lie"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
+PLAIN = {"fell_sit", "fell_stand", "fell_lie", "fell_alert", "fell_leap"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
 
 
-def flood(im, erase=()):
+# tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
+# ngả cam cũng tính là nền (ngọn lửa có viền mực kín nên không bị ăn vào). Quầng sáng thật do flat.Glow thêm lúc dựng.
+GLOW = {"soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 0.27)]}
+
+
+# tên hình -> các điểm (x, y) nằm trong mảng giấy bị nét mực vây kín (khoảng giữa bốn chân ngựa và bóng gạch dưới đất): mảng
+# giấy chứa điểm đó cũng là nền
+HOLES = {"rider_ermyn": [(0.48, 0.80), (0.635, 0.80)]}
+
+
+def flood(im, erase=(), glow=(), holes=()):
     """Nền giấy kem nối với mép ảnh. Trả về (giống giấy, nền, độ trong suốt 0..1) của một bản vẽ đã phóng 2 lần."""
     h, w = im.shape[:2]
     paper = np.median(np.concatenate([im[:8].reshape(-1, 3), im[-8:].reshape(-1, 3), im[:, :8].reshape(-1, 3)]), axis=0)
     # giấy, và cả phần sáng hơn giấy: máy làm nét đẩy giấy sát nét mực lên thành trắng tinh
     like = (im.astype(np.float32) >= paper - 26).all(axis=2).astype(np.uint8)
+    for x0, y0, x1, y1 in glow:
+        roi = im[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].astype(np.float32)
+        like[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] |= (roi >= paper - (80, 40, 14)).all(axis=2).astype(np.uint8)
     for x0, y0, x1, y1 in erase:
         like[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = 1
     inner = cv2.erode(like, np.ones((5, 5), np.uint8))             # khe hở nhỏ giữa các nét mực không cho nền tràn vào trong hình
     n, lab = cv2.connectedComponents(inner)
-    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]] + [[lab[int(y * h), int(x * w)]] for x, y in holes]))
     bg = np.isin(lab, edge[edge > 0]).astype(np.uint8)
     bg = cv2.dilate(bg, np.ones((7, 7), np.uint8)) & like
     alpha = cv2.GaussianBlur((1 - bg).astype(np.float32), (0, 0), 1.2)
@@ -120,11 +147,11 @@ def load2x(src):
     return cv2.resize(up4(src), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
 
 
-def cutout(src, erase, dark=(), feet=True):
+def cutout(src, erase, dark=(), feet=True, glow=(), holes=()):
     """Trả về (hình cắt BGRA, khung cắt [x0, y0, x1, y1] trong ảnh đã phóng 2 lần)."""
     im = shade(load2x(src), dark)
     h, w = im.shape[:2]
-    like, bg, alpha = flood(im, erase)
+    like, bg, alpha = flood(im, erase, glow, holes)
     if feet:
         alpha, inked = hatch(im, like, bg, alpha)
         im[inked] = np.median(im[cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) < 30], axis=0)
@@ -140,7 +167,7 @@ def main():
     boxes = json.loads(known.read_text()) if only and known.exists() else {}
     for name in only or CH:
         src, erase = CH[name]
-        im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN)
+        im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN, GLOW.get(name, ()), HOLES.get(name, ()))
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng
