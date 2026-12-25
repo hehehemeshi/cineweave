@@ -1,6 +1,8 @@
 """Render cảnh 2D:  python render_flat.py s1_1_flat [--from 469 | --only 85 216 ...] [--still 40 150 ...]   ->  out/<cảnh>-flat/
 
 --from N: chỉ render lại từ khung N (các khung trước giữ nguyên), rồi ghép cả phim.
+--frames: chỉ render khung hình, chưa ghép phim (để chạy song song nhiều tiến trình, mỗi tiến trình một đoạn --only);
+--encode: không render, chỉ ghép phim từ các khung đã có. --threads N: số luồng render của tiến trình này.
 Cảnh có thể khai GRADE = [(khung, (r, g, b)), ...]: nhân màu toàn khung hình, nội suy giữa các mốc (hoàng hôn, ánh lửa).
 Cảnh có thể khai POST(khung, ảnh BGR) -> ảnh: xử lý thêm từng khung sau khi render (mờ, tối viền, chớp sáng, tối dần...).
 Có audio/<cảnh>.wav thì ghép tiếng, và phụ đề chạy theo đúng lúc từng câu được đọc (audio/<cảnh>.json).
@@ -129,13 +131,18 @@ def main():
     if "--half" in sys.argv:                      # bản xem thử cỡ một nửa (nhanh gấp 4)
         sc.render.resolution_percentage = 50
         sys.argv.remove("--half")
+    flags = {k: k in sys.argv and not sys.argv.remove(k) for k in ("--frames", "--encode")}
+    if "--threads" in sys.argv:
+        i = sys.argv.index("--threads")
+        sc.render.threads_mode, sc.render.threads = "FIXED", int(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     stills = [int(a) for a in sys.argv[sys.argv.index("--still") + 1:]] if "--still" in sys.argv else None
     first = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
     todo = range(first, sc.frame_end + 1)
     if "--only" in sys.argv:                      # --only a b [c d ...]: chỉ render lại các đoạn khung này
         r = [int(x) for x in sys.argv[sys.argv.index("--only") + 1:]]
         todo = [f for a, b in zip(r[::2], r[1::2]) for f in range(a, b + 1)]
-    for f in stills or todo:
+    for f in stills or ([] if flags["--encode"] else todo):
         sc.frame_set(f)
         path = out / ("still_%04d.png" % f if stills else "frames/%04d.png" % f)
         sc.render.filepath = str(path)
@@ -145,8 +152,11 @@ def main():
             done = mod.POST(f, cv2.imread(str(path)))
             if done is not None:
                 cv2.imwrite(str(path), done)
-    if stills:
+    if stills or flags["--frames"]:
         return
+    missing = [f for f in range(1, sc.frame_end + 1) if not (out / "frames" / ("%04d.png" % f)).exists()]
+    if missing:
+        sys.exit(f"thiếu {len(missing)} khung hình (từ khung {missing[0]}): chưa ghép phim")
     srt = out / "sub.srt"
     wav = HERE / "audio" / f"{mod.NAME}.wav"
     size = (sc.render.resolution_x, sc.render.resolution_y)
