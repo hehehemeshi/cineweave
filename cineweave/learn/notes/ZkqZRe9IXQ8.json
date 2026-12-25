@@ -1,0 +1,942 @@
+{
+  "source": {
+    "id": "yt:ZkqZRe9IXQ8",
+    "kind": "youtube",
+    "title": "2D Blender Grease Pencil Basics: Start Animating In 10 Minutes",
+    "channel": "Micah Buzan ANIMATION",
+    "url": "https://www.youtube.com/watch?v=ZkqZRe9IXQ8",
+    "duration": 748,
+    "area": "blender-gp",
+    "watched": {
+      "sheets": 13,
+      "zooms": 14,
+      "clips": 2
+    }
+  },
+  "summary": "A 2D animator's bare-minimum tour of Blender Grease Pencil for frame-by-frame line animation: start from the 2D Animation template, set up a brush (radius, strength, stroke material), use the default Lines-over-Fills layer stack, transform and keyframe whole GP objects in Object Mode, then draw one keyframe per drawing on the timeline with auto-keying and onion skinning. The most reusable part is the Noise modifier recipe for an automatic line boil (Position about 0.10-0.15, small Thickness, very low Noise Scale, restricted to one layer through Influence). It closes with a rotoscoping exercise over Muybridge animal photos (simplify the silhouette, vary big/medium/small shapes, two-tone analogous blue palette) and a bonus on importing reference footage as an image plane and matching frame rate and frame range. The UI shown is an older Blender (pre-5.x: px brush radius, legacy Eevee panels), so property names must be re-checked against Blender 5.3.",
+  "observations": [
+    {
+      "t0": 4,
+      "t1": 10,
+      "mode": "shown",
+      "text": "A finished clean-line file ('YEAH!' bubble lettering) uses brush 'Ink Pen' at Radius 39 px, Strength 1.000, with scene settings 3840x2160, 30 fps, frame range 1-150, PNG RGBA output.",
+      "frame": "00:04"
+    },
+    {
+      "t0": 42,
+      "t1": 50,
+      "mode": "both",
+      "text": "A new project is started from the splash screen entry New File > 2D Animation, which opens a workspace tab called '2D Animation' already in Draw Mode with a white canvas seen through the camera.",
+      "frame": "00:46"
+    },
+    {
+      "t0": 50,
+      "t1": 78,
+      "mode": "both",
+      "text": "The template scene contains one Grease Pencil object named 'Stroke' plus a 'Camera' in a Collection; the view is 'Camera Perspective' with drawing plane 'Front (X-Z)' and stroke placement 'Origin'. Numpad 0 returns to the camera/canvas view if the viewport gets rotated away.",
+      "frame": "00:54"
+    },
+    {
+      "t0": 78,
+      "t1": 96,
+      "mode": "both",
+      "text": "Default Draw-mode brush is 'Pencil' with Radius 20 px and Strength 0.600 using material 'Solid Stroke'; the resulting mark is a thin, semi-transparent grey line.",
+      "frame": "01:23"
+    },
+    {
+      "t0": 90,
+      "t1": 110,
+      "mode": "said",
+      "text": "Radius is the brush size; Strength acts as opacity/pressure response. Strength is kept at 1.0 for clean line art so opacity never varies, and lowered for rough animation, backgrounds, texture and shading to get tonal gradation.",
+      "frame": "01:30"
+    },
+    {
+      "t0": 110,
+      "t1": 124,
+      "mode": "both",
+      "text": "The material dropdown in the tool header lists the template's four materials: Solid Stroke, Squares Stroke, Solid Fill, Dots Stroke. Solid Stroke has a black Stroke Color.",
+      "frame": "01:54"
+    },
+    {
+      "t0": 118,
+      "t1": 126,
+      "mode": "both",
+      "text": "Drawing a closed outline with the 'Solid Fill' material produces a flat filled blob with no outline (mid grey, about #7F7F7F); Squares Stroke is suggested for texturing.",
+      "frame": "02:04"
+    },
+    {
+      "t0": 126,
+      "t1": 141,
+      "mode": "both",
+      "text": "Brush colour is changed in the tool settings under Color by switching from 'Material' to 'Color Attribute' and picking from the colour wheel; this overrides the material colour per stroke.",
+      "frame": "02:49"
+    },
+    {
+      "t0": 141,
+      "t1": 160,
+      "mode": "both",
+      "text": "Layers live in the Object Data tab (green squiggle icon). The template has two layers, 'Lines' above 'Fills', each with Blend 'Regular', Opacity 1.000 and 'Use Lights' checked. Upper layers draw over lower ones, so line art sits on top and flat colour underneath.",
+      "frame": "02:21"
+    },
+    {
+      "t0": 155,
+      "t1": 178,
+      "mode": "both",
+      "text": "Colouring workflow: pick the Fill (paint bucket) tool, make the 'Fills' layer active, choose the 'Solid Fill' material in the Material tab, then click inside a closed line shape. Fill brush settings shown: direction Normal (vs Inverted), Precision 1.000, Dilate/Contract 1 px, Thickness 5 px.",
+      "frame": "02:57"
+    },
+    {
+      "t0": 172,
+      "t1": 178,
+      "mode": "said",
+      "text": "The bucket only fills a region when the surrounding line work has no gaps.",
+      "frame": "02:57"
+    },
+    {
+      "t0": 178,
+      "t1": 210,
+      "mode": "both",
+      "text": "Resizing, rotating and moving a drawing is done on the whole GP object in Object Mode: S scales (header read-out 'Scale X: 0.5286 Y: 0.5286 Z: 0.5286'), S then X scales horizontally only, S then Z vertically only, R rotates, G grabs. Because strokes are vectors, scaling up does not blur the line.",
+      "frame": "03:22"
+    },
+    {
+      "t0": 210,
+      "t1": 236,
+      "mode": "both",
+      "text": "Add > Grease Pencil (or Shift+A) in Object Mode creates additional GP objects (named Stroke.001 etc.) so that elements can be moved independently, e.g. for parallax or camera-like moves.",
+      "frame": "03:44"
+    },
+    {
+      "t0": 236,
+      "t1": 262,
+      "mode": "both",
+      "text": "Object-level motion: N opens the Transform panel (Location X/Y/Z in metres, Rotation XYZ Euler, Scale). The example moves a stroke object from X about -2.0 m to X about 2.26 m with Y fixed at 0 and Z about 0.23-0.26 m, i.e. the canvas is the X-Z plane and Y is depth. I inserts a keyframe; keyed fields turn green/yellow.",
+      "frame": "04:05"
+    },
+    {
+      "t0": 258,
+      "t1": 268,
+      "mode": "said",
+      "text": "Speed of an object move is set purely by the distance between its keyframes on the timeline: closer keys give faster motion, wider keys give slower motion.",
+      "frame": "04:18"
+    },
+    {
+      "t0": 262,
+      "t1": 276,
+      "mode": "both",
+      "text": "Tab toggles back to Draw Mode; a pie menu (Ctrl+Tab style) shows the available GP modes: Draw, Edit, Sculpt, Weight Paint, Vertex Paint, Object.",
+      "frame": "04:33"
+    },
+    {
+      "t0": 276,
+      "t1": 308,
+      "mode": "both",
+      "text": "The Dope Sheet in Grease Pencil mode is the timeline: frames run left to right and layers stack top to bottom. Start/End fields at the bottom right limit both the playback loop and what gets exported (End is typed as 12 for a short loop).",
+      "frame": "04:54"
+    },
+    {
+      "t0": 308,
+      "t1": 326,
+      "mode": "both",
+      "text": "Auto-keying (round record button in the playback bar) is switched on so that drawing on an empty frame starts a new blank drawing keyframe; with it off the new frame keeps showing and editing the previous drawing. Arrow keys step frames, Space plays.",
+      "frame": "05:10"
+    },
+    {
+      "t0": 310,
+      "t1": 326,
+      "mode": "shown",
+      "text": "A rough squash/stretch cycle of concentric ellipses is drawn with brush 'Ink Pen Rough', Radius 60 px, Strength 1.000, one drawing keyframe on each consecutive frame (keys at 1, 2, 3 ... 8), each animated element on its own layer row.",
+      "frame": "05:14"
+    },
+    {
+      "t0": 326,
+      "t1": 345,
+      "mode": "both",
+      "text": "Onion Skinning panel in Object Data: Mode 'Keyframes', Opacity raised to about 0.55, Filter by Type 'All', Keyframes Before 4 and Keyframes After 4, Custom Colors checked. Ghosts appear tinted blue on one side and green on the other at reduced opacity around the black current drawing.",
+      "frame": "05:39"
+    },
+    {
+      "t0": 345,
+      "t1": 350,
+      "mode": "shown",
+      "text": "The character demo scene is 1920x1080 at 24 fps (default range 1-250) with drawing keys on frames 1-10 consecutively.",
+      "frame": "05:45"
+    },
+    {
+      "t0": 345,
+      "t1": 362,
+      "mode": "both",
+      "text": "Line boil in TVPaint is done by hand-redrawing the same image over 3-5 frames; the timeline shown repeats those drawings in a cycle. The GP Noise modifier (wrench tab > Add Modifier > Noise) produces the same wobble automatically.",
+      "frame": "05:58"
+    },
+    {
+      "t0": 362,
+      "t1": 378,
+      "mode": "both",
+      "text": "Noise modifier defaults shown: Position 0.50, Strength 0.00, Thickness 0.00, UV 0.00, Noise Scale 0.000, Noise Offset 0.000, Noise Seed 1, Randomize checked. Position 0.50 is far too violent; it is dragged down to 0.13, and 0.10-0.15 is recommended.",
+      "frame": "06:15"
+    },
+    {
+      "t0": 377,
+      "t1": 392,
+      "mode": "both",
+      "text": "Thickness (set to 0.08) adds random line-width variation; Noise Scale controls how wiggly the lines are: at 0.269 the outlines visibly crumple, and it is brought back to 0.015 for a subtle boil.",
+      "frame": "06:22"
+    },
+    {
+      "t0": 388,
+      "t1": 402,
+      "mode": "both",
+      "text": "By default the modifier affects every layer of the object. The Influence sub-panel has a Layer field (and a material filter) to restrict it; the layer list in the example is GP_Layer.002, flats, Sonic Rough, Bg land, Sonic CLean - i.e. separate layers for rough, clean line, flats and background.",
+      "frame": "06:37"
+    },
+    {
+      "t0": 402,
+      "t1": 425,
+      "mode": "shown",
+      "text": "Rough-to-clean workflow is visible: a rough sketch layer is dimmed to a pale grey (a rough layer opacity of 0.276 is visible in another file) and clean black ink of uniform weight is drawn over it on a separate layer, starting with the face.",
+      "frame": "06:42"
+    },
+    {
+      "t0": 420,
+      "t1": 440,
+      "mode": "both",
+      "text": "The practice project is rotoscoping 22 animals from Muybridge's 'Animals in Motion'; each finished loop is a flat light-blue silhouette (about #0A84D0) with dark navy line (about #0A0A8C) on black, in side view.",
+      "frame": "07:15"
+    },
+    {
+      "t0": 435,
+      "t1": 437,
+      "mode": "shown",
+      "text": "In the finished loops every sampled frame is a new drawing (drawn on ones at the 15 fps source rate); a goat walk cycle repeats after roughly one second and a dog gallop after roughly half a second.",
+      "frame": "07:15"
+    },
+    {
+      "t0": 440,
+      "t1": 475,
+      "mode": "both",
+      "text": "Rotoscope with judgement rather than tracing every bump: copying every wiggle makes the result jittery and floaty. The tracing lines shown are long confident contour strokes at Radius 59 px, Strength 1.000 on a 4K canvas, hugging the silhouette and adding only a few interior accents (ear, eye, shoulder fold).",
+      "frame": "07:40"
+    },
+    {
+      "t0": 460,
+      "t1": 480,
+      "mode": "both",
+      "text": "Design advice while simplifying: find the main shape first, draw it quickly, then emphasise a few details; mixing big, medium and small shapes and lines gives the design variety. The bison is started as one sweeping back curve before legs are added.",
+      "frame": "07:55"
+    },
+    {
+      "t0": 502,
+      "t1": 512,
+      "mode": "both",
+      "text": "Colour scheme is deliberately limited: light blue flats chosen to be analogous with the dark blue line colour.",
+      "frame": "08:43"
+    },
+    {
+      "t0": 505,
+      "t1": 530,
+      "mode": "both",
+      "text": "The author found the Blender fill bucket fiddly, so line art was rendered as a PNG sequence with alpha and filled in TVPaint. Output settings shown: File Format PNG, Color RGBA, Color Depth 8, Compression 15%, Overwrite on; render engine Eevee with 64 samples.",
+      "frame": "11:12"
+    },
+    {
+      "t0": 565,
+      "t1": 600,
+      "mode": "both",
+      "text": "Reference import: enable the add-on 'Import-Export: Import Images as Planes' in Edit > Preferences > Add-ons, switch to Object Mode, then Add > Image > Images as Planes and pick a still or a video file.",
+      "frame": "09:43"
+    },
+    {
+      "t0": 600,
+      "t1": 628,
+      "mode": "both",
+      "text": "On a 3840x2160 scene the imported plane arrives tiny (about a fifth of the canvas width) and is scaled up with S to cover the frame.",
+      "frame": "10:14"
+    },
+    {
+      "t0": 626,
+      "t1": 668,
+      "mode": "both",
+      "text": "To loop the reference cleanly the scene End frame is set to the clip length (11 frames here) and the scene frame rate is set to the source's rate (Frame Rate 'Custom', FPS 15) in the Output tab.",
+      "frame": "11:03"
+    },
+    {
+      "t0": 676,
+      "t1": 706,
+      "mode": "both",
+      "text": "The image plane is invisible in Solid viewport shading; switch the viewport to Rendered (or material) shading and make sure the plane's eye icon is on in the Outliner. Each animal's reference plane is a separate object (Baboon, Bird, Buffalo, Camel 9 FRAMES ...) hidden when not in use, with one GP layer per animal.",
+      "frame": "11:37"
+    }
+  ],
+  "skills": [
+    {
+      "name": "gp-2d-scene-setup",
+      "title": "Set up a 2D Grease Pencil scene (canvas, camera, layers)",
+      "vi": "Thiết lập cảnh 2D Grease Pencil (khung vẽ, camera, lớp)",
+      "area": "blender-gp",
+      "kind": "workflow",
+      "goal": "Start a frame-by-frame 2D shot with a flat canvas seen through the camera and a line/fill layer stack ready to draw on.",
+      "steps": [
+        "Create the file from the '2D Animation' template (splash > New File > 2D Animation).",
+        "Confirm the scene holds one Grease Pencil object ('Stroke') and one Camera; the view is Camera Perspective and the drawing plane is Front (X-Z).",
+        "Keep the two default layers: 'Lines' on top, 'Fills' underneath.",
+        "Set resolution, frame rate and Start/End in the Output tab before drawing (examples seen: 1920x1080 @ 24 fps; 3840x2160 @ 15 or 30 fps).",
+        "If the view gets rotated, press Numpad 0 to return to the camera view."
+      ],
+      "why": "Everything is drawn on the X-Z plane facing a fixed camera, so the 3D scene behaves like a flat canvas while still allowing depth (Y) for layering objects.",
+      "pitfalls": [
+        "Orbiting the viewport leaves the canvas view; numpad 0 restores it.",
+        "Start/End also define what is exported, so a wrong End frame renders empty or missing frames."
+      ],
+      "tools": [
+        "Blender: File > New > 2D Animation",
+        "Numpad 0 (camera view)",
+        "Properties > Output tab (Format, Frame Range)",
+        "Properties > Object Data > Layers"
+      ],
+      "params": {
+        "drawing_plane": "Front (X-Z)",
+        "stroke_placement": "Origin",
+        "default_layers": "Lines (top), Fills (bottom)",
+        "example_formats": "1920x1080@24fps; 3840x2160@15fps; 3840x2160@30fps range 1-150"
+      },
+      "requires": [],
+      "evidence": [
+        {
+          "t": 46,
+          "what": "shown: splash screen with '2D Animation' highlighted"
+        },
+        {
+          "t": 54,
+          "what": "shown: template scene with Stroke + Camera, Camera Perspective, Front (X-Z)"
+        },
+        {
+          "t": 141,
+          "what": "shown: Layers list with Lines above Fills"
+        },
+        {
+          "t": 345,
+          "what": "shown: Output tab 1920x1080, 24 fps, 1-250"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-brush-radius-strength",
+      "title": "Choose brush radius and strength for rough vs clean lines",
+      "vi": "Chọn bán kính và độ đậm của cọ cho nét phác và nét sạch",
+      "area": "blender-gp",
+      "kind": "technique",
+      "goal": "Get opaque, even ink lines for final line art and softer, tonal marks for roughs, shading and backgrounds.",
+      "steps": [
+        "In Draw Mode pick a brush (Pencil, Ink Pen, Ink Pen Rough) from the brush selector.",
+        "Set Radius (line size) in the tool header.",
+        "For clean line art set Strength to 1.0 so opacity never varies.",
+        "For rough passes, shading, texture or background art lower Strength (the Pencil default is 0.6) to allow gradation."
+      ],
+      "why": "Strength maps to stroke opacity; any value below 1 lets overlapping or pressure-varied strokes show uneven tone, which reads as sketchy rather than inked.",
+      "pitfalls": [
+        "Leaving the default Pencil (Strength 0.6, Radius 20 px) for final lines gives thin grey lines instead of solid ink."
+      ],
+      "tools": [
+        "Blender: Draw Mode > brush selector",
+        "Tool header: Radius, Strength"
+      ],
+      "params": {
+        "pencil_default": "Radius 20 px, Strength 0.600",
+        "ink_pen_clean": "Radius 39 px, Strength 1.000 (on 3840x2160)",
+        "ink_pen_rough": "Radius 60 px, Strength 1.000",
+        "rotoscope_line": "Radius 59 px, Strength 1.000 (on 3840x2160)"
+      },
+      "requires": [
+        "gp-2d-scene-setup"
+      ],
+      "evidence": [
+        {
+          "t": 83,
+          "what": "shown: Pencil brush, Radius 20 px, Strength 0.600"
+        },
+        {
+          "t": 96,
+          "what": "said: full strength for clean line work, reduced for rough/shading"
+        },
+        {
+          "t": 4,
+          "what": "shown: Ink Pen, Radius 39 px, Strength 1.000"
+        },
+        {
+          "t": 460,
+          "what": "shown: Radius 59 px, Strength 1.000 while rotoscoping"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-stroke-fill-materials",
+      "title": "Use stroke and fill materials plus colour attributes",
+      "vi": "Dùng vật liệu nét, vật liệu tô và thuộc tính màu",
+      "area": "color",
+      "kind": "tool",
+      "goal": "Decide whether a drawn shape is an outline, a textured stroke or a flat filled shape, and give it a colour.",
+      "steps": [
+        "Pick the material from the header dropdown or the Material tab: Solid Stroke (outline), Squares Stroke / Dots Stroke (textured), Solid Fill (shape is filled, no outline).",
+        "To colour without making a new material, switch the brush Color mode from 'Material' to 'Color Attribute' and choose a colour on the wheel.",
+        "Draw a closed shape with Solid Fill to get a flat coloured area directly."
+      ],
+      "why": "In Grease Pencil a material defines whether a stroke renders its line, its interior, or both; the colour attribute stores a per-stroke colour on top of that material.",
+      "pitfalls": [
+        "A Solid Fill shape has no outline of its own; the outline must be a separate stroke on the line layer."
+      ],
+      "tools": [
+        "Blender: tool header material dropdown",
+        "Properties > Material tab (Surface: Stroke / Fill)",
+        "Tool settings > Color > Material | Color Attribute"
+      ],
+      "params": {
+        "template_materials": "Solid Stroke, Squares Stroke, Solid Fill, Dots Stroke",
+        "solid_stroke": "Line Type Line, Style Solid, Base Color black"
+      },
+      "requires": [
+        "gp-2d-scene-setup"
+      ],
+      "evidence": [
+        {
+          "t": 114,
+          "what": "shown: material list with four template materials"
+        },
+        {
+          "t": 124,
+          "what": "shown: grey blob drawn with Solid Fill"
+        },
+        {
+          "t": 169,
+          "what": "shown: Color panel with Material / Color Attribute toggle and Surface > Stroke settings"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-line-over-fill-layers",
+      "title": "Colour under the line art on a separate Fills layer",
+      "vi": "Tô màu phẳng trên lớp Fills nằm dưới lớp nét",
+      "area": "color",
+      "kind": "workflow",
+      "goal": "Flat-colour a character without covering its outlines.",
+      "steps": [
+        "Finish closed line art on the 'Lines' layer.",
+        "Select the Fill (paint bucket) tool.",
+        "Make 'Fills' the active layer in Object Data > Layers.",
+        "Select the 'Solid Fill' material (set the fill colour via Color Attribute).",
+        "Click inside each enclosed region of the line art.",
+        "If the bucket fails, close the gap in the line or raise the fill brush gap/dilate settings."
+      ],
+      "why": "Layer order is draw order: the fill sits behind the line so the outline keeps its full width and edge quality.",
+      "pitfalls": [
+        "Any gap in the outline stops the region from filling.",
+        "The author found the bucket unreliable enough to finish fills in TVPaint; for code-generated art build the fill shape from the same points as the outline instead of relying on the bucket."
+      ],
+      "tools": [
+        "Blender: Draw Mode > Fill tool",
+        "Object Data > Layers (Lines, Fills)",
+        "Material: Solid Fill"
+      ],
+      "params": {
+        "fill_brush": "direction Normal, Precision 1.000, Dilate/Contract 1 px, Thickness 5 px",
+        "layer_order": "Lines above Fills"
+      },
+      "requires": [
+        "gp-stroke-fill-materials"
+      ],
+      "evidence": [
+        {
+          "t": 155,
+          "what": "shown: Fills layer selected under several line layers"
+        },
+        {
+          "t": 177,
+          "what": "shown: tail region filled blue under black line; fill brush settings visible"
+        },
+        {
+          "t": 508,
+          "what": "said: bucket tool is finicky, fills done in TVPaint instead"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-object-transform-keyframes",
+      "title": "Move, scale and keyframe whole GP objects",
+      "vi": "Di chuyển, co giãn và đặt keyframe cho cả đối tượng GP",
+      "area": "animation",
+      "kind": "technique",
+      "goal": "Slide, scale or rotate an entire drawing (parallax layers, simple moves) without redrawing it.",
+      "steps": [
+        "Put each independently moving element in its own Grease Pencil object (Object Mode > Add > Grease Pencil, Shift+A).",
+        "In Object Mode select the object; G moves, S scales, R rotates (S then X = horizontal only, S then Z = vertical only).",
+        "Press N to open the Transform panel and type exact Location/Rotation/Scale values.",
+        "Go to the first frame and press I to key the transform; go to a later frame, change the transform, press I again.",
+        "Adjust speed by sliding the keys closer together (faster) or further apart (slower)."
+      ],
+      "why": "Object transforms are interpolated between keys by Blender, so mechanical motion costs two keys instead of many drawings; vector strokes stay sharp at any scale.",
+      "pitfalls": [
+        "The canvas is the X-Z plane: horizontal is X, vertical is Z, and Y is depth toward the camera - moving in Y changes apparent size/ordering instead of position.",
+        "Transforms done in Draw/Edit mode affect strokes, not the object; switch with Tab."
+      ],
+      "tools": [
+        "Blender: Object Mode",
+        "G / S / R, S+X, S+Z",
+        "N (sidebar Transform)",
+        "I (insert keyframe)",
+        "Shift+A > Grease Pencil",
+        "Tab (toggle mode)"
+      ],
+      "params": {
+        "example_move": "Location X -2.0 m -> +2.26 m, Y 0, Z about 0.23-0.26 m",
+        "axes": "X horizontal, Z vertical, Y depth"
+      },
+      "requires": [
+        "gp-2d-scene-setup"
+      ],
+      "evidence": [
+        {
+          "t": 187,
+          "what": "shown: S scaling with header read-out 0.5286"
+        },
+        {
+          "t": 202,
+          "what": "shown: S + X caption, 'Scale: 1.3636 along global X'"
+        },
+        {
+          "t": 236,
+          "what": "shown: Transform panel with Location X/Y/Z in metres"
+        },
+        {
+          "t": 258,
+          "what": "shown: 'I to insert keyframe', fields turn green"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-frame-by-frame-keys",
+      "title": "Draw frame-by-frame with one GP keyframe per drawing",
+      "vi": "Vẽ từng khung: mỗi hình vẽ là một keyframe trên lớp GP",
+      "area": "animation",
+      "kind": "workflow",
+      "goal": "Produce hand-drawn style motion where each timeline key holds a different drawing.",
+      "steps": [
+        "Set Start/End to the length of the loop being worked on (e.g. End 11 or 12) so playback cycles only that range.",
+        "Turn on auto-keying (record button) so drawing on a new frame starts a fresh blank drawing.",
+        "Draw the first pose on frame 1 of the chosen layer.",
+        "Step with the arrow keys to the next frame and draw the next pose; a diamond appears per drawing on that layer's row.",
+        "Press Space to play and judge the motion; retime by moving the diamonds."
+      ],
+      "why": "A Grease Pencil layer shows its most recent keyframe until the next one, so spacing of keys on the timeline is the timing of the drawings (consecutive frames = on ones).",
+      "pitfalls": [
+        "With auto-key off, drawing on a later frame adds to the previous drawing instead of starting a new one.",
+        "Leaving End at the default 250 makes a 10-frame loop play with a long dead hold."
+      ],
+      "tools": [
+        "Blender: Dope Sheet > Grease Pencil mode",
+        "Auto Keying toggle",
+        "Left/Right arrow (step frame)",
+        "Space (play)",
+        "Timeline Start / End fields"
+      ],
+      "params": {
+        "demo_spacing": "keys on frames 1,2,3...10 (on ones) at 24 fps",
+        "roto_loop": "11 frames at 15 fps"
+      },
+      "requires": [
+        "gp-2d-scene-setup"
+      ],
+      "evidence": [
+        {
+          "t": 294,
+          "what": "shown: End field edited to 12"
+        },
+        {
+          "t": 310,
+          "what": "shown: auto-key button highlighted, keys at frames 2-8"
+        },
+        {
+          "t": 314,
+          "what": "shown: rough ellipse drawings keyed at 1, 2, 3 and 8"
+        },
+        {
+          "t": 375,
+          "what": "shown: character keys on frames 1-10"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-onion-skinning",
+      "title": "Configure onion skinning for in-betweening",
+      "vi": "Bật onion skin để vẽ khung trung gian",
+      "area": "blender-gp",
+      "kind": "tool",
+      "goal": "See neighbouring drawings as ghosts so spacing and arcs between poses can be judged while drawing.",
+      "steps": [
+        "Open Properties > Object Data > Onion Skinning.",
+        "Set Mode to Keyframes so ghosts follow drawings rather than raw frame numbers.",
+        "Raise Opacity until ghosts are readable but clearly lighter than the current drawing (about 0.5).",
+        "Set Keyframes Before / After to how many neighbours are needed (1 for tight in-betweens, up to 4 to see a whole arc).",
+        "Enable Custom Colors so before and after ghosts have different tints."
+      ],
+      "why": "Seeing previous and next poses at once exposes spacing: evenly spaced ghosts mean constant speed, bunched ghosts mean easing.",
+      "pitfalls": [
+        "Opacity 0 hides ghosts entirely (the panel is shown at 0.000 before being raised); too many ghosts clutter the canvas."
+      ],
+      "tools": [
+        "Blender: Object Data > Onion Skinning (Mode, Opacity, Filter by Type, Keyframes Before/After, Custom Colors)"
+      ],
+      "params": {
+        "mode": "Keyframes",
+        "opacity": "about 0.55",
+        "before_after": "1 to 4 each",
+        "ghost_colors": "one side blue, the other green"
+      },
+      "requires": [
+        "gp-frame-by-frame-keys"
+      ],
+      "evidence": [
+        {
+          "t": 330,
+          "what": "shown: Onion Skinning panel with Opacity 0.000, Keyframes 1/1"
+        },
+        {
+          "t": 339,
+          "what": "shown: Opacity 0.552, Keyframes Before 4 / After 4, blue and green ghosts"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-noise-line-boil",
+      "title": "Automatic line boil with the Noise modifier",
+      "vi": "Tạo nét rung (line boil) tự động bằng modifier Noise",
+      "area": "animation",
+      "kind": "technique",
+      "goal": "Make held drawings feel alive and hand-drawn without redrawing them 3-5 times.",
+      "steps": [
+        "Select the GP object, open the Modifiers tab (wrench) and add a Noise modifier.",
+        "Lower Position from the default 0.50 to between 0.10 and 0.15.",
+        "Add a little Thickness (about 0.08) for line-weight flicker; leave Strength and UV at 0.",
+        "Keep Noise Scale very low (about 0.015); raising it toward 0.27 makes the outline crumple.",
+        "Keep Randomize enabled so the offsets change over time.",
+        "Open Influence and set Layer (or Material) so only the intended line layer boils."
+      ],
+      "why": "Traditional line boil comes from tiny differences between retraced drawings; random per-point offsets re-seeded over time imitate that, and a small amplitude keeps the shape readable.",
+      "pitfalls": [
+        "Default Position 0.50 is wildly unstable.",
+        "Without an Influence filter the fills and background layers boil too, which can open gaps between line and fill.",
+        "High Noise Scale turns smooth curves into jagged wiggles."
+      ],
+      "tools": [
+        "Blender: Properties > Modifiers > Add Modifier > Noise",
+        "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Noise Seed, Randomize, Influence > Layer / Material"
+      ],
+      "params": {
+        "position": "0.10-0.15 (0.13 shown)",
+        "thickness": "0.08",
+        "noise_scale": "0.015",
+        "strength": "0.00",
+        "uv": "0.00",
+        "seed": "1",
+        "randomize": "on",
+        "hand_drawn_equivalent": "3-5 redrawn frames cycled"
+      },
+      "requires": [
+        "gp-frame-by-frame-keys"
+      ],
+      "evidence": [
+        {
+          "t": 358,
+          "what": "shown: TVPaint timeline cycling hand-redrawn boil frames"
+        },
+        {
+          "t": 372,
+          "what": "shown: Position dragged from 0.50 down to 0.13"
+        },
+        {
+          "t": 382,
+          "what": "shown: Thickness 0.08, Noise Scale 0.269 crumpling the lines"
+        },
+        {
+          "t": 392,
+          "what": "shown: Noise Scale settled at 0.015"
+        },
+        {
+          "t": 397,
+          "what": "shown: Influence > Layer dropdown listing the object's layers"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "rotoscope-simplify-silhouette",
+      "title": "Rotoscope by simplifying to confident main shapes",
+      "vi": "Rotoscope có chọn lọc: giản lược thành hình khối chính, nét dứt khoát",
+      "area": "sketch",
+      "kind": "principle",
+      "goal": "Turn reference footage into clean, stable animation drawings instead of jittery traces.",
+      "steps": [
+        "Per frame, identify the main silhouette shape first.",
+        "Draw it with a few long, confident strokes rather than many short ones that follow every bump.",
+        "Deliberately ignore small incidental wiggles and angles.",
+        "Add a small number of emphasised details (ear, eye, a muscle fold, hooves).",
+        "Check that the drawing mixes big, medium and small shapes."
+      ],
+      "why": "Tiny traced details differ randomly from frame to frame, so they flicker and make the form look floaty; simplified consistent shapes keep volume stable, and size variety keeps the design interesting.",
+      "pitfalls": [
+        "Uncritical tracing of every contour bump causes jitter.",
+        "Over-slow, meticulous tracing kills line confidence."
+      ],
+      "tools": [
+        "Blender: Draw Mode over a reference image plane",
+        "brush Radius about 59 px, Strength 1.0 on 4K"
+      ],
+      "params": {
+        "shape_scale_mix": "big / medium / small",
+        "interior_lines": "few accents only, most of the line budget on the outer contour"
+      },
+      "requires": [
+        "gp-brush-radius-strength"
+      ],
+      "evidence": [
+        {
+          "t": 440,
+          "what": "said: tracing every wiggle makes animation jittery and floaty"
+        },
+        {
+          "t": 460,
+          "what": "shown: dog traced with long contour lines and few interior marks"
+        },
+        {
+          "t": 475,
+          "what": "shown: bison started from one sweeping back curve"
+        },
+        {
+          "t": 470,
+          "what": "said: big, medium and small lines and shapes add variation"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "two-tone-analogous-palette",
+      "title": "Two-tone analogous palette: dark line, lighter fill of the same hue family",
+      "vi": "Bảng màu hai tông tương đồng: nét đậm, mảng tô nhạt cùng họ màu",
+      "area": "color",
+      "kind": "principle",
+      "goal": "Colour a simple animation quickly while keeping it harmonious and readable.",
+      "steps": [
+        "Pick a dark, saturated line colour (dark navy here).",
+        "Pick one flat fill colour of a neighbouring hue, clearly lighter in value (light azure here).",
+        "Use a single contrasting background value (black) so the silhouette pops."
+      ],
+      "why": "Analogous hues never clash, and a strong value gap between line, fill and background keeps the silhouette legible with only two colours.",
+      "pitfalls": [
+        "If fill and line are too close in value the interior line work disappears."
+      ],
+      "tools": [
+        "Blender: Color Attribute on brush",
+        "Fills layer"
+      ],
+      "params": {
+        "line": "about #0A0A8C (dark navy)",
+        "fill": "about #0A84D0 (light azure blue)",
+        "background": "#000000"
+      },
+      "requires": [
+        "gp-line-over-fill-layers"
+      ],
+      "evidence": [
+        {
+          "t": 435,
+          "what": "shown: goat loop, azure fill with navy line on black"
+        },
+        {
+          "t": 505,
+          "what": "said: light blue flats to stay analogous with the dark blue line"
+        },
+        {
+          "t": 539,
+          "what": "shown: pig silhouette in the same two blues"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "gp-reference-image-plane",
+      "title": "Import reference footage as an image plane and match timing",
+      "vi": "Nhập ảnh/video tham chiếu dạng mặt phẳng và khớp tốc độ khung hình",
+      "area": "blender-gp",
+      "kind": "workflow",
+      "goal": "Have stills or video visible behind the canvas for rotoscoping or reference, playing in sync with the timeline.",
+      "steps": [
+        "Enable 'Import-Export: Import Images as Planes' in Edit > Preferences > Add-ons.",
+        "In Object Mode choose Add > Image > Images as Planes and select the file.",
+        "Scale the plane with S until it fills the camera frame.",
+        "Set the scene End frame to the clip's frame count.",
+        "Set Output > Frame Rate to the source frame rate (Custom, e.g. 15).",
+        "Switch viewport shading from Solid to Rendered and ensure the plane's eye icon is on.",
+        "Hide each reference plane when its drawing is done."
+      ],
+      "why": "The plane is a textured mesh, so it only shows in textured/rendered shading, and video frames advance one per scene frame - mismatched fps or range breaks the loop.",
+      "pitfalls": [
+        "Solid shading shows nothing.",
+        "End frame longer than the clip makes the loop stall on the last frame.",
+        "The plane renders unless hidden from render before export."
+      ],
+      "tools": [
+        "Blender: Preferences > Add-ons",
+        "Add > Image > Images as Planes",
+        "Viewport Shading: Rendered",
+        "Outliner eye icon",
+        "Output > Frame Rate > Custom"
+      ],
+      "params": {
+        "example_fps": "15",
+        "example_end_frame": "11",
+        "scene_resolution": "3840x2160"
+      },
+      "requires": [
+        "gp-2d-scene-setup"
+      ],
+      "evidence": [
+        {
+          "t": 583,
+          "what": "shown: Preferences add-on search 'import imag' with the add-on checked"
+        },
+        {
+          "t": 614,
+          "what": "shown: small image plane on the 4K canvas before scaling"
+        },
+        {
+          "t": 663,
+          "what": "shown: Frame Rate Custom (15 fps), End 11"
+        },
+        {
+          "t": 683,
+          "what": "shown: viewport shading buttons, Solid mode tooltip"
+        },
+        {
+          "t": 697,
+          "what": "shown: Outliner with one reference object per animal and eye icons"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "gp-export-png-sequence-alpha",
+      "title": "Export line art as a transparent PNG sequence",
+      "vi": "Xuất nét vẽ thành chuỗi PNG có nền trong suốt",
+      "area": "scene",
+      "kind": "workflow",
+      "goal": "Hand animation frames to another program (or a compositor) with transparency preserved.",
+      "steps": [
+        "Set Start/End to the exact frames to export.",
+        "In Output choose the folder, File Format PNG, Color RGBA, Color Depth 8.",
+        "Enable a transparent film/background so the alpha channel is written.",
+        "Render the animation to get one PNG per frame."
+      ],
+      "why": "Image sequences with alpha keep the line art separable from colour and background, so fills or compositing can happen elsewhere without re-rendering.",
+      "pitfalls": [
+        "RGB instead of RGBA bakes the white canvas into the frames.",
+        "Reference planes left visible to render end up in the export."
+      ],
+      "tools": [
+        "Blender: Properties > Output (File Format, Color, Color Depth, Compression)",
+        "Render > Render Animation"
+      ],
+      "params": {
+        "file_format": "PNG",
+        "color": "RGBA",
+        "color_depth": "8",
+        "compression": "15%",
+        "render_engine": "Eevee, 64 samples"
+      },
+      "requires": [
+        "gp-frame-by-frame-keys"
+      ],
+      "evidence": [
+        {
+          "t": 515,
+          "what": "said: line art exported as PNG sequences with alpha"
+        },
+        {
+          "t": 672,
+          "what": "shown: Output panel PNG / RGBA / 8 / 15%"
+        },
+        {
+          "t": 515,
+          "what": "shown: Render Engine Eevee, samples 64"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "grease-pencil-object",
+      "def": "A Blender object that stores 2D vector strokes in layers and keyframes and can be transformed and keyed like any 3D object."
+    },
+    {
+      "name": "gp-layer",
+      "def": "A stack level inside a Grease Pencil object; higher layers draw over lower ones and each has its own row of drawing keyframes."
+    },
+    {
+      "name": "gp-material",
+      "def": "Defines whether a stroke shows its line, its fill or both, and with what style (solid, squares, dots)."
+    },
+    {
+      "name": "color-attribute",
+      "def": "A per-stroke/per-point colour painted over the material colour, chosen from the brush colour wheel."
+    },
+    {
+      "name": "auto-keying",
+      "def": "Timeline toggle that makes drawing on an unkeyed frame create a new drawing keyframe there."
+    },
+    {
+      "name": "onion-skinning",
+      "def": "Semi-transparent ghosts of neighbouring keyframes shown while drawing to judge spacing."
+    },
+    {
+      "name": "line-boil",
+      "def": "Deliberate frame-to-frame wobble of an otherwise held line drawing that keeps it feeling hand-drawn."
+    },
+    {
+      "name": "rotoscoping",
+      "def": "Drawing animation frames over live-action reference frames, ideally with selective simplification."
+    },
+    {
+      "name": "analogous-colors",
+      "def": "Colours that sit next to each other on the hue wheel and therefore harmonise."
+    },
+    {
+      "name": "images-as-planes",
+      "def": "Blender add-on that imports a still or video as a textured mesh plane."
+    }
+  ],
+  "apply_to_code": [
+    "Build the scene as a flat X-Z canvas: camera looks along +Y, every stroke point has y = 0 within its object, horizontal = x, vertical = z; use small Y offsets between separate GP objects only for depth ordering/parallax.",
+    "Create one GP object per independently moving element (character, background, snow, props) and inside each at least two layers ordered fills-below-lines; write the fill polygon from the same point list as the outline instead of using the bucket tool, so there are never gaps.",
+    "Final ink strokes: opacity/strength 1.0 with a uniform radius; rough/guide strokes: strength about 0.6 or layer opacity about 0.25-0.3. Scale radius with resolution: about 20 px thin pencil, 40-60 px bold ink at 3840 px wide, i.e. roughly 1.0-1.5% of frame width for a bold cartoon line.",
+    "Timing lives in key spacing: a new drawing every frame = on ones; hold a drawing by leaving frames unkeyed. For object moves key location at two frames and halve/double the frame gap to double/halve speed. For a 5-6 s shot at 24 fps set frame_start = 1 and frame_end = 120-144 before authoring keys.",
+    "Add a Noise modifier per GP object for line boil with position factor 0.10-0.15 (0.13), thickness factor about 0.08, strength 0, UV 0, noise scale about 0.015, random enabled, and restrict it with the influence layer filter to the line layer only so fills stay stable.",
+    "Keep shapes simple and closed: describe each form by its main silhouette with a few long smooth curves, add only 3-6 interior accent strokes, and make sure the design contains clearly big, medium and small shapes.",
+    "Palette rule from the demo: line = dark saturated colour, fill = lighter neighbouring hue (e.g. line #0A0A8C on fill #0A84D0), background far from both in value; never let fill and line values sit close together.",
+    "Render stills as PNG, RGBA, 8-bit with transparent background when frames will be composited; frame range must equal the animation length exactly."
+  ],
+  "open_questions": [
+    "The UI shown is an older Blender (px brush radius, legacy Eevee panels); what are the exact Blender 5.3 bpy names for the Noise modifier fields (position/thickness factors, noise scale, random step, layer influence filter) and their unit ranges?",
+    "How fast should the boil change (Randomize step in frames)? The video never opens the Randomize sub-panel.",
+    "How are ease-in/ease-out and arcs handled for object keyframes (interpolation type, graph editor)? Only linear key distance is discussed.",
+    "How to turn on transparent film for the render and exclude reference planes from it - mentioned but not shown.",
+    "No guidance on drawing-level timing choices (ones vs twos at 24 fps, holds, anticipation) or on character construction and proportions; other sources are needed for those.",
+    "How to fix the fill bucket's leak/gap problems inside Blender (gap closure settings) rather than switching programs?",
+    "Camera animation and mixing 2D with 3D are mentioned as possible but not demonstrated."
+  ]
+}

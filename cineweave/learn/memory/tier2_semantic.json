@@ -1,0 +1,1713 @@
+{
+ "sources": [
+  {
+   "id": "yt:ZkqZRe9IXQ8",
+   "kind": "youtube",
+   "title": "2D Blender Grease Pencil Basics: Start Animating In 10 Minutes",
+   "channel": "Micah Buzan ANIMATION",
+   "url": "https://www.youtube.com/watch?v=ZkqZRe9IXQ8",
+   "duration": 748,
+   "area": "blender-gp",
+   "watched": {
+    "sheets": 13,
+    "zooms": 14,
+    "clips": 2
+   },
+   "summary": "A 2D animator's bare-minimum tour of Blender Grease Pencil for frame-by-frame line animation: start from the 2D Animation template, set up a brush (radius, strength, stroke material), use the default Lines-over-Fills layer stack, transform and keyframe whole GP objects in Object Mode, then draw one keyframe per drawing on the timeline with auto-keying and onion skinning. The most reusable part is the Noise modifier recipe for an automatic line boil (Position about 0.10-0.15, small Thickness, very low Noise Scale, restricted to one layer through Influence). It closes with a rotoscoping exercise over Muybridge animal photos (simplify the silhouette, vary big/medium/small shapes, two-tone analogous blue palette) and a bonus on importing reference footage as an image plane and matching frame rate and frame range. The UI shown is an older Blender (pre-5.x: px brush radius, legacy Eevee panels), so property names must be re-checked against Blender 5.3."
+  }
+ ],
+ "skills": [
+  {
+   "id": "sk:gp-2d-scene-setup",
+   "name": "gp-2d-scene-setup",
+   "title": "Set up a 2D Grease Pencil scene (canvas, camera, layers)",
+   "vi": "Thiết lập cảnh 2D Grease Pencil (khung vẽ, camera, lớp)",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Start a frame-by-frame 2D shot with a flat canvas seen through the camera and a line/fill layer stack ready to draw on.",
+   "steps": [
+    "Create the file from the '2D Animation' template (splash > New File > 2D Animation).",
+    "Confirm the scene holds one Grease Pencil object ('Stroke') and one Camera; the view is Camera Perspective and the drawing plane is Front (X-Z).",
+    "Keep the two default layers: 'Lines' on top, 'Fills' underneath.",
+    "Set resolution, frame rate and Start/End in the Output tab before drawing (examples seen: 1920x1080 @ 24 fps; 3840x2160 @ 15 or 30 fps).",
+    "If the view gets rotated, press Numpad 0 to return to the camera view."
+   ],
+   "why": "Everything is drawn on the X-Z plane facing a fixed camera, so the 3D scene behaves like a flat canvas while still allowing depth (Y) for layering objects.",
+   "pitfalls": [
+    "Orbiting the viewport leaves the canvas view; numpad 0 restores it.",
+    "Start/End also define what is exported, so a wrong End frame renders empty or missing frames."
+   ],
+   "tools": [
+    "Blender: File > New > 2D Animation",
+    "Numpad 0 (camera view)",
+    "Properties > Output tab (Format, Frame Range)",
+    "Properties > Object Data > Layers"
+   ],
+   "params": {
+    "drawing_plane": "Front (X-Z)",
+    "stroke_placement": "Origin",
+    "default_layers": "Lines (top), Fills (bottom)",
+    "example_formats": "1920x1080@24fps; 3840x2160@15fps; 3840x2160@30fps range 1-150"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "t": 46,
+     "what": "shown: splash screen with '2D Animation' highlighted",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 54,
+     "what": "shown: template scene with Stroke + Camera, Camera Perspective, Front (X-Z)",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 141,
+     "what": "shown: Layers list with Lines above Fills",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 345,
+     "what": "shown: Output tab 1920x1080, 24 fps, 1-250",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-brush-radius-strength",
+   "name": "gp-brush-radius-strength",
+   "title": "Choose brush radius and strength for rough vs clean lines",
+   "vi": "Chọn bán kính và độ đậm của cọ cho nét phác và nét sạch",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Get opaque, even ink lines for final line art and softer, tonal marks for roughs, shading and backgrounds.",
+   "steps": [
+    "In Draw Mode pick a brush (Pencil, Ink Pen, Ink Pen Rough) from the brush selector.",
+    "Set Radius (line size) in the tool header.",
+    "For clean line art set Strength to 1.0 so opacity never varies.",
+    "For rough passes, shading, texture or background art lower Strength (the Pencil default is 0.6) to allow gradation."
+   ],
+   "why": "Strength maps to stroke opacity; any value below 1 lets overlapping or pressure-varied strokes show uneven tone, which reads as sketchy rather than inked.",
+   "pitfalls": [
+    "Leaving the default Pencil (Strength 0.6, Radius 20 px) for final lines gives thin grey lines instead of solid ink."
+   ],
+   "tools": [
+    "Blender: Draw Mode > brush selector",
+    "Tool header: Radius, Strength"
+   ],
+   "params": {
+    "pencil_default": "Radius 20 px, Strength 0.600",
+    "ink_pen_clean": "Radius 39 px, Strength 1.000 (on 3840x2160)",
+    "ink_pen_rough": "Radius 60 px, Strength 1.000",
+    "rotoscope_line": "Radius 59 px, Strength 1.000 (on 3840x2160)"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "t": 83,
+     "what": "shown: Pencil brush, Radius 20 px, Strength 0.600",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 96,
+     "what": "said: full strength for clean line work, reduced for rough/shading",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 4,
+     "what": "shown: Ink Pen, Radius 39 px, Strength 1.000",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 460,
+     "what": "shown: Radius 59 px, Strength 1.000 while rotoscoping",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-stroke-fill-materials",
+   "name": "gp-stroke-fill-materials",
+   "title": "Use stroke and fill materials plus colour attributes",
+   "vi": "Dùng vật liệu nét, vật liệu tô và thuộc tính màu",
+   "area": "color",
+   "kind": "tool",
+   "goal": "Decide whether a drawn shape is an outline, a textured stroke or a flat filled shape, and give it a colour.",
+   "steps": [
+    "Pick the material from the header dropdown or the Material tab: Solid Stroke (outline), Squares Stroke / Dots Stroke (textured), Solid Fill (shape is filled, no outline).",
+    "To colour without making a new material, switch the brush Color mode from 'Material' to 'Color Attribute' and choose a colour on the wheel.",
+    "Draw a closed shape with Solid Fill to get a flat coloured area directly."
+   ],
+   "why": "In Grease Pencil a material defines whether a stroke renders its line, its interior, or both; the colour attribute stores a per-stroke colour on top of that material.",
+   "pitfalls": [
+    "A Solid Fill shape has no outline of its own; the outline must be a separate stroke on the line layer."
+   ],
+   "tools": [
+    "Blender: tool header material dropdown",
+    "Properties > Material tab (Surface: Stroke / Fill)",
+    "Tool settings > Color > Material | Color Attribute"
+   ],
+   "params": {
+    "template_materials": "Solid Stroke, Squares Stroke, Solid Fill, Dots Stroke",
+    "solid_stroke": "Line Type Line, Style Solid, Base Color black"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "t": 114,
+     "what": "shown: material list with four template materials",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 124,
+     "what": "shown: grey blob drawn with Solid Fill",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 169,
+     "what": "shown: Color panel with Material / Color Attribute toggle and Surface > Stroke settings",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-line-over-fill-layers",
+   "name": "gp-line-over-fill-layers",
+   "title": "Colour under the line art on a separate Fills layer",
+   "vi": "Tô màu phẳng trên lớp Fills nằm dưới lớp nét",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Flat-colour a character without covering its outlines.",
+   "steps": [
+    "Finish closed line art on the 'Lines' layer.",
+    "Select the Fill (paint bucket) tool.",
+    "Make 'Fills' the active layer in Object Data > Layers.",
+    "Select the 'Solid Fill' material (set the fill colour via Color Attribute).",
+    "Click inside each enclosed region of the line art.",
+    "If the bucket fails, close the gap in the line or raise the fill brush gap/dilate settings."
+   ],
+   "why": "Layer order is draw order: the fill sits behind the line so the outline keeps its full width and edge quality.",
+   "pitfalls": [
+    "Any gap in the outline stops the region from filling.",
+    "The author found the bucket unreliable enough to finish fills in TVPaint; for code-generated art build the fill shape from the same points as the outline instead of relying on the bucket."
+   ],
+   "tools": [
+    "Blender: Draw Mode > Fill tool",
+    "Object Data > Layers (Lines, Fills)",
+    "Material: Solid Fill"
+   ],
+   "params": {
+    "fill_brush": "direction Normal, Precision 1.000, Dilate/Contract 1 px, Thickness 5 px",
+    "layer_order": "Lines above Fills"
+   },
+   "requires": [
+    "gp-stroke-fill-materials"
+   ],
+   "evidence": [
+    {
+     "t": 155,
+     "what": "shown: Fills layer selected under several line layers",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 177,
+     "what": "shown: tail region filled blue under black line; fill brush settings visible",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 508,
+     "what": "said: bucket tool is finicky, fills done in TVPaint instead",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-object-transform-keyframes",
+   "name": "gp-object-transform-keyframes",
+   "title": "Move, scale and keyframe whole GP objects",
+   "vi": "Di chuyển, co giãn và đặt keyframe cho cả đối tượng GP",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Slide, scale or rotate an entire drawing (parallax layers, simple moves) without redrawing it.",
+   "steps": [
+    "Put each independently moving element in its own Grease Pencil object (Object Mode > Add > Grease Pencil, Shift+A).",
+    "In Object Mode select the object; G moves, S scales, R rotates (S then X = horizontal only, S then Z = vertical only).",
+    "Press N to open the Transform panel and type exact Location/Rotation/Scale values.",
+    "Go to the first frame and press I to key the transform; go to a later frame, change the transform, press I again.",
+    "Adjust speed by sliding the keys closer together (faster) or further apart (slower)."
+   ],
+   "why": "Object transforms are interpolated between keys by Blender, so mechanical motion costs two keys instead of many drawings; vector strokes stay sharp at any scale.",
+   "pitfalls": [
+    "The canvas is the X-Z plane: horizontal is X, vertical is Z, and Y is depth toward the camera - moving in Y changes apparent size/ordering instead of position.",
+    "Transforms done in Draw/Edit mode affect strokes, not the object; switch with Tab."
+   ],
+   "tools": [
+    "Blender: Object Mode",
+    "G / S / R, S+X, S+Z",
+    "N (sidebar Transform)",
+    "I (insert keyframe)",
+    "Shift+A > Grease Pencil",
+    "Tab (toggle mode)"
+   ],
+   "params": {
+    "example_move": "Location X -2.0 m -> +2.26 m, Y 0, Z about 0.23-0.26 m",
+    "axes": "X horizontal, Z vertical, Y depth"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "t": 187,
+     "what": "shown: S scaling with header read-out 0.5286",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 202,
+     "what": "shown: S + X caption, 'Scale: 1.3636 along global X'",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 236,
+     "what": "shown: Transform panel with Location X/Y/Z in metres",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 258,
+     "what": "shown: 'I to insert keyframe', fields turn green",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-frame-by-frame-keys",
+   "name": "gp-frame-by-frame-keys",
+   "title": "Draw frame-by-frame with one GP keyframe per drawing",
+   "vi": "Vẽ từng khung: mỗi hình vẽ là một keyframe trên lớp GP",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Produce hand-drawn style motion where each timeline key holds a different drawing.",
+   "steps": [
+    "Set Start/End to the length of the loop being worked on (e.g. End 11 or 12) so playback cycles only that range.",
+    "Turn on auto-keying (record button) so drawing on a new frame starts a fresh blank drawing.",
+    "Draw the first pose on frame 1 of the chosen layer.",
+    "Step with the arrow keys to the next frame and draw the next pose; a diamond appears per drawing on that layer's row.",
+    "Press Space to play and judge the motion; retime by moving the diamonds."
+   ],
+   "why": "A Grease Pencil layer shows its most recent keyframe until the next one, so spacing of keys on the timeline is the timing of the drawings (consecutive frames = on ones).",
+   "pitfalls": [
+    "With auto-key off, drawing on a later frame adds to the previous drawing instead of starting a new one.",
+    "Leaving End at the default 250 makes a 10-frame loop play with a long dead hold."
+   ],
+   "tools": [
+    "Blender: Dope Sheet > Grease Pencil mode",
+    "Auto Keying toggle",
+    "Left/Right arrow (step frame)",
+    "Space (play)",
+    "Timeline Start / End fields"
+   ],
+   "params": {
+    "demo_spacing": "keys on frames 1,2,3...10 (on ones) at 24 fps",
+    "roto_loop": "11 frames at 15 fps"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "t": 294,
+     "what": "shown: End field edited to 12",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 310,
+     "what": "shown: auto-key button highlighted, keys at frames 2-8",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 314,
+     "what": "shown: rough ellipse drawings keyed at 1, 2, 3 and 8",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 375,
+     "what": "shown: character keys on frames 1-10",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-onion-skinning",
+   "name": "gp-onion-skinning",
+   "title": "Configure onion skinning for in-betweening",
+   "vi": "Bật onion skin để vẽ khung trung gian",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "See neighbouring drawings as ghosts so spacing and arcs between poses can be judged while drawing.",
+   "steps": [
+    "Open Properties > Object Data > Onion Skinning.",
+    "Set Mode to Keyframes so ghosts follow drawings rather than raw frame numbers.",
+    "Raise Opacity until ghosts are readable but clearly lighter than the current drawing (about 0.5).",
+    "Set Keyframes Before / After to how many neighbours are needed (1 for tight in-betweens, up to 4 to see a whole arc).",
+    "Enable Custom Colors so before and after ghosts have different tints."
+   ],
+   "why": "Seeing previous and next poses at once exposes spacing: evenly spaced ghosts mean constant speed, bunched ghosts mean easing.",
+   "pitfalls": [
+    "Opacity 0 hides ghosts entirely (the panel is shown at 0.000 before being raised); too many ghosts clutter the canvas."
+   ],
+   "tools": [
+    "Blender: Object Data > Onion Skinning (Mode, Opacity, Filter by Type, Keyframes Before/After, Custom Colors)"
+   ],
+   "params": {
+    "mode": "Keyframes",
+    "opacity": "about 0.55",
+    "before_after": "1 to 4 each",
+    "ghost_colors": "one side blue, the other green"
+   },
+   "requires": [
+    "gp-frame-by-frame-keys"
+   ],
+   "evidence": [
+    {
+     "t": 330,
+     "what": "shown: Onion Skinning panel with Opacity 0.000, Keyframes 1/1",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 339,
+     "what": "shown: Opacity 0.552, Keyframes Before 4 / After 4, blue and green ghosts",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-noise-line-boil",
+   "name": "gp-noise-line-boil",
+   "title": "Automatic line boil with the Noise modifier",
+   "vi": "Tạo nét rung (line boil) tự động bằng modifier Noise",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make held drawings feel alive and hand-drawn without redrawing them 3-5 times.",
+   "steps": [
+    "Select the GP object, open the Modifiers tab (wrench) and add a Noise modifier.",
+    "Lower Position from the default 0.50 to between 0.10 and 0.15.",
+    "Add a little Thickness (about 0.08) for line-weight flicker; leave Strength and UV at 0.",
+    "Keep Noise Scale very low (about 0.015); raising it toward 0.27 makes the outline crumple.",
+    "Keep Randomize enabled so the offsets change over time.",
+    "Open Influence and set Layer (or Material) so only the intended line layer boils."
+   ],
+   "why": "Traditional line boil comes from tiny differences between retraced drawings; random per-point offsets re-seeded over time imitate that, and a small amplitude keeps the shape readable.",
+   "pitfalls": [
+    "Default Position 0.50 is wildly unstable.",
+    "Without an Influence filter the fills and background layers boil too, which can open gaps between line and fill.",
+    "High Noise Scale turns smooth curves into jagged wiggles."
+   ],
+   "tools": [
+    "Blender: Properties > Modifiers > Add Modifier > Noise",
+    "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Noise Seed, Randomize, Influence > Layer / Material"
+   ],
+   "params": {
+    "position": "0.10-0.15 (0.13 shown)",
+    "thickness": "0.08",
+    "noise_scale": "0.015",
+    "strength": "0.00",
+    "uv": "0.00",
+    "seed": "1",
+    "randomize": "on",
+    "hand_drawn_equivalent": "3-5 redrawn frames cycled"
+   },
+   "requires": [
+    "gp-frame-by-frame-keys"
+   ],
+   "evidence": [
+    {
+     "t": 358,
+     "what": "shown: TVPaint timeline cycling hand-redrawn boil frames",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 372,
+     "what": "shown: Position dragged from 0.50 down to 0.13",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 382,
+     "what": "shown: Thickness 0.08, Noise Scale 0.269 crumpling the lines",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 392,
+     "what": "shown: Noise Scale settled at 0.015",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 397,
+     "what": "shown: Influence > Layer dropdown listing the object's layers",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:rotoscope-simplify-silhouette",
+   "name": "rotoscope-simplify-silhouette",
+   "title": "Rotoscope by simplifying to confident main shapes",
+   "vi": "Rotoscope có chọn lọc: giản lược thành hình khối chính, nét dứt khoát",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Turn reference footage into clean, stable animation drawings instead of jittery traces.",
+   "steps": [
+    "Per frame, identify the main silhouette shape first.",
+    "Draw it with a few long, confident strokes rather than many short ones that follow every bump.",
+    "Deliberately ignore small incidental wiggles and angles.",
+    "Add a small number of emphasised details (ear, eye, a muscle fold, hooves).",
+    "Check that the drawing mixes big, medium and small shapes."
+   ],
+   "why": "Tiny traced details differ randomly from frame to frame, so they flicker and make the form look floaty; simplified consistent shapes keep volume stable, and size variety keeps the design interesting.",
+   "pitfalls": [
+    "Uncritical tracing of every contour bump causes jitter.",
+    "Over-slow, meticulous tracing kills line confidence."
+   ],
+   "tools": [
+    "Blender: Draw Mode over a reference image plane",
+    "brush Radius about 59 px, Strength 1.0 on 4K"
+   ],
+   "params": {
+    "shape_scale_mix": "big / medium / small",
+    "interior_lines": "few accents only, most of the line budget on the outer contour"
+   },
+   "requires": [
+    "gp-brush-radius-strength"
+   ],
+   "evidence": [
+    {
+     "t": 440,
+     "what": "said: tracing every wiggle makes animation jittery and floaty",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 460,
+     "what": "shown: dog traced with long contour lines and few interior marks",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 475,
+     "what": "shown: bison started from one sweeping back curve",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 470,
+     "what": "said: big, medium and small lines and shapes add variation",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:two-tone-analogous-palette",
+   "name": "two-tone-analogous-palette",
+   "title": "Two-tone analogous palette: dark line, lighter fill of the same hue family",
+   "vi": "Bảng màu hai tông tương đồng: nét đậm, mảng tô nhạt cùng họ màu",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Colour a simple animation quickly while keeping it harmonious and readable.",
+   "steps": [
+    "Pick a dark, saturated line colour (dark navy here).",
+    "Pick one flat fill colour of a neighbouring hue, clearly lighter in value (light azure here).",
+    "Use a single contrasting background value (black) so the silhouette pops."
+   ],
+   "why": "Analogous hues never clash, and a strong value gap between line, fill and background keeps the silhouette legible with only two colours.",
+   "pitfalls": [
+    "If fill and line are too close in value the interior line work disappears."
+   ],
+   "tools": [
+    "Blender: Color Attribute on brush",
+    "Fills layer"
+   ],
+   "params": {
+    "line": "about #0A0A8C (dark navy)",
+    "fill": "about #0A84D0 (light azure blue)",
+    "background": "#000000"
+   },
+   "requires": [
+    "gp-line-over-fill-layers"
+   ],
+   "evidence": [
+    {
+     "t": 435,
+     "what": "shown: goat loop, azure fill with navy line on black",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 505,
+     "what": "said: light blue flats to stay analogous with the dark blue line",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 539,
+     "what": "shown: pig silhouette in the same two blues",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-reference-image-plane",
+   "name": "gp-reference-image-plane",
+   "title": "Import reference footage as an image plane and match timing",
+   "vi": "Nhập ảnh/video tham chiếu dạng mặt phẳng và khớp tốc độ khung hình",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Have stills or video visible behind the canvas for rotoscoping or reference, playing in sync with the timeline.",
+   "steps": [
+    "Enable 'Import-Export: Import Images as Planes' in Edit > Preferences > Add-ons.",
+    "In Object Mode choose Add > Image > Images as Planes and select the file.",
+    "Scale the plane with S until it fills the camera frame.",
+    "Set the scene End frame to the clip's frame count.",
+    "Set Output > Frame Rate to the source frame rate (Custom, e.g. 15).",
+    "Switch viewport shading from Solid to Rendered and ensure the plane's eye icon is on.",
+    "Hide each reference plane when its drawing is done."
+   ],
+   "why": "The plane is a textured mesh, so it only shows in textured/rendered shading, and video frames advance one per scene frame - mismatched fps or range breaks the loop.",
+   "pitfalls": [
+    "Solid shading shows nothing.",
+    "End frame longer than the clip makes the loop stall on the last frame.",
+    "The plane renders unless hidden from render before export."
+   ],
+   "tools": [
+    "Blender: Preferences > Add-ons",
+    "Add > Image > Images as Planes",
+    "Viewport Shading: Rendered",
+    "Outliner eye icon",
+    "Output > Frame Rate > Custom"
+   ],
+   "params": {
+    "example_fps": "15",
+    "example_end_frame": "11",
+    "scene_resolution": "3840x2160"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "t": 583,
+     "what": "shown: Preferences add-on search 'import imag' with the add-on checked",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 614,
+     "what": "shown: small image plane on the 4K canvas before scaling",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 663,
+     "what": "shown: Frame Rate Custom (15 fps), End 11",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 683,
+     "what": "shown: viewport shading buttons, Solid mode tooltip",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 697,
+     "what": "shown: Outliner with one reference object per animal and eye icons",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-export-png-sequence-alpha",
+   "name": "gp-export-png-sequence-alpha",
+   "title": "Export line art as a transparent PNG sequence",
+   "vi": "Xuất nét vẽ thành chuỗi PNG có nền trong suốt",
+   "area": "scene",
+   "kind": "workflow",
+   "goal": "Hand animation frames to another program (or a compositor) with transparency preserved.",
+   "steps": [
+    "Set Start/End to the exact frames to export.",
+    "In Output choose the folder, File Format PNG, Color RGBA, Color Depth 8.",
+    "Enable a transparent film/background so the alpha channel is written.",
+    "Render the animation to get one PNG per frame."
+   ],
+   "why": "Image sequences with alpha keep the line art separable from colour and background, so fills or compositing can happen elsewhere without re-rendering.",
+   "pitfalls": [
+    "RGB instead of RGBA bakes the white canvas into the frames.",
+    "Reference planes left visible to render end up in the export."
+   ],
+   "tools": [
+    "Blender: Properties > Output (File Format, Color, Color Depth, Compression)",
+    "Render > Render Animation"
+   ],
+   "params": {
+    "file_format": "PNG",
+    "color": "RGBA",
+    "color_depth": "8",
+    "compression": "15%",
+    "render_engine": "Eevee, 64 samples"
+   },
+   "requires": [
+    "gp-frame-by-frame-keys"
+   ],
+   "evidence": [
+    {
+     "t": 515,
+     "what": "said: line art exported as PNG sequences with alpha",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 672,
+     "what": "shown: Output panel PNG / RGBA / 8 / 15%",
+     "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "t": 515,
+     "what": "shown: Render Engine Eevee, samples 64",
+     "source": "yt:ZkqZRe9IXQ8"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  }
+ ],
+ "concepts": [
+  {
+   "id": "co:grease-pencil-object",
+   "name": "grease-pencil-object",
+   "def": "A Blender object that stores 2D vector strokes in layers and keyframes and can be transformed and keyed like any 3D object.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:gp-layer",
+   "name": "gp-layer",
+   "def": "A stack level inside a Grease Pencil object; higher layers draw over lower ones and each has its own row of drawing keyframes.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:gp-material",
+   "name": "gp-material",
+   "def": "Defines whether a stroke shows its line, its fill or both, and with what style (solid, squares, dots).",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:color-attribute",
+   "name": "color-attribute",
+   "def": "A per-stroke/per-point colour painted over the material colour, chosen from the brush colour wheel.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:auto-keying",
+   "name": "auto-keying",
+   "def": "Timeline toggle that makes drawing on an unkeyed frame create a new drawing keyframe there.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:onion-skinning",
+   "name": "onion-skinning",
+   "def": "Semi-transparent ghosts of neighbouring keyframes shown while drawing to judge spacing.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:line-boil",
+   "name": "line-boil",
+   "def": "Deliberate frame-to-frame wobble of an otherwise held line drawing that keeps it feeling hand-drawn.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:rotoscoping",
+   "name": "rotoscoping",
+   "def": "Drawing animation frames over live-action reference frames, ideally with selective simplification.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:analogous-colors",
+   "name": "analogous-colors",
+   "def": "Colours that sit next to each other on the hue wheel and therefore harmonise.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  },
+  {
+   "id": "co:images-as-planes",
+   "name": "images-as-planes",
+   "def": "Blender add-on that imports a still or video as a textured mesh plane.",
+   "sources": [
+    "yt:ZkqZRe9IXQ8"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "ep:ZkqZRe9IXQ8:000",
+   "evidence_of",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:000",
+   "next",
+   "ep:ZkqZRe9IXQ8:001"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:001",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:001",
+   "next",
+   "ep:ZkqZRe9IXQ8:002"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:002",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:002",
+   "next",
+   "ep:ZkqZRe9IXQ8:003"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:003",
+   "evidence_of",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:003",
+   "next",
+   "ep:ZkqZRe9IXQ8:004"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:004",
+   "evidence_of",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:004",
+   "next",
+   "ep:ZkqZRe9IXQ8:005"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:005",
+   "evidence_of",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:005",
+   "next",
+   "ep:ZkqZRe9IXQ8:006"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:006",
+   "evidence_of",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:006",
+   "next",
+   "ep:ZkqZRe9IXQ8:007"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:007",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:007",
+   "next",
+   "ep:ZkqZRe9IXQ8:008"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:008",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:008",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:008",
+   "next",
+   "ep:ZkqZRe9IXQ8:009"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:009",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:009",
+   "evidence_of",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:009",
+   "next",
+   "ep:ZkqZRe9IXQ8:010"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:010",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:010",
+   "evidence_of",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:010",
+   "next",
+   "ep:ZkqZRe9IXQ8:011"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:011",
+   "evidence_of",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:011",
+   "next",
+   "ep:ZkqZRe9IXQ8:012"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:012",
+   "evidence_of",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:012",
+   "next",
+   "ep:ZkqZRe9IXQ8:013"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:013",
+   "evidence_of",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:013",
+   "next",
+   "ep:ZkqZRe9IXQ8:014"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:014",
+   "evidence_of",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:014",
+   "next",
+   "ep:ZkqZRe9IXQ8:015"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:015",
+   "next",
+   "ep:ZkqZRe9IXQ8:016"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:016",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:016",
+   "next",
+   "ep:ZkqZRe9IXQ8:017"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:017",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:017",
+   "next",
+   "ep:ZkqZRe9IXQ8:018"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:018",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:018",
+   "next",
+   "ep:ZkqZRe9IXQ8:019"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:019",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:019",
+   "evidence_of",
+   "sk:gp-onion-skinning"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:019",
+   "next",
+   "ep:ZkqZRe9IXQ8:020"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:020",
+   "evidence_of",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:020",
+   "next",
+   "ep:ZkqZRe9IXQ8:021"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:021",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:021",
+   "next",
+   "ep:ZkqZRe9IXQ8:022"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:022",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:022",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:022",
+   "next",
+   "ep:ZkqZRe9IXQ8:023"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:023",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:023",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:023",
+   "next",
+   "ep:ZkqZRe9IXQ8:024"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:024",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:024",
+   "next",
+   "ep:ZkqZRe9IXQ8:025"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:025",
+   "next",
+   "ep:ZkqZRe9IXQ8:026"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:026",
+   "evidence_of",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:026",
+   "evidence_of",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:026",
+   "next",
+   "ep:ZkqZRe9IXQ8:027"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:027",
+   "evidence_of",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:027",
+   "evidence_of",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:027",
+   "next",
+   "ep:ZkqZRe9IXQ8:028"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:028",
+   "evidence_of",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:028",
+   "evidence_of",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:028",
+   "next",
+   "ep:ZkqZRe9IXQ8:029"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:029",
+   "evidence_of",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:029",
+   "evidence_of",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:029",
+   "next",
+   "ep:ZkqZRe9IXQ8:030"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:030",
+   "evidence_of",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:030",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:030",
+   "evidence_of",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:030",
+   "next",
+   "ep:ZkqZRe9IXQ8:031"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:031",
+   "evidence_of",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:031",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:031",
+   "evidence_of",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:031",
+   "next",
+   "ep:ZkqZRe9IXQ8:032"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:032",
+   "evidence_of",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:032",
+   "evidence_of",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:032",
+   "next",
+   "ep:ZkqZRe9IXQ8:033"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:033",
+   "evidence_of",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:033",
+   "next",
+   "ep:ZkqZRe9IXQ8:034"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:034",
+   "evidence_of",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:034",
+   "next",
+   "ep:ZkqZRe9IXQ8:035"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:035",
+   "evidence_of",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  [
+   "ep:ZkqZRe9IXQ8:035",
+   "evidence_of",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "mentions",
+   "co:grease-pencil-object"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "similar",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "similar",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "similar",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "requires",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "similar",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "similar",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "requires",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "similar",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "similar",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "similar",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:auto-keying"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "requires",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-onion-skinning"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
+   "mentions",
+   "co:color-attribute"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
+   "requires",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
+   "similar",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
+   "similar",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "mentions",
+   "co:line-boil"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "requires",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "similar",
+   "sk:gp-onion-skinning"
+  ],
+  [
+   "sk:gp-object-transform-keyframes",
+   "mentions",
+   "co:grease-pencil-object"
+  ],
+  [
+   "sk:gp-object-transform-keyframes",
+   "requires",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:gp-object-transform-keyframes",
+   "similar",
+   "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-object-transform-keyframes",
+   "similar",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "sk:gp-onion-skinning",
+   "mentions",
+   "co:onion-skinning"
+  ],
+  [
+   "sk:gp-onion-skinning",
+   "requires",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:gp-reference-image-plane",
+   "mentions",
+   "co:images-as-planes"
+  ],
+  [
+   "sk:gp-reference-image-plane",
+   "mentions",
+   "co:rotoscoping"
+  ],
+  [
+   "sk:gp-reference-image-plane",
+   "requires",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:gp-reference-image-plane",
+   "similar",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "sk:gp-stroke-fill-materials",
+   "mentions",
+   "co:color-attribute"
+  ],
+  [
+   "sk:gp-stroke-fill-materials",
+   "requires",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:rotoscope-simplify-silhouette",
+   "requires",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "sk:two-tone-analogous-palette",
+   "mentions",
+   "co:color-attribute"
+  ],
+  [
+   "sk:two-tone-analogous-palette",
+   "requires",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:000"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:001"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:002"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:003"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:004"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:005"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:006"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:007"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:008"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:009"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:010"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:011"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:012"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:013"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:014"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:015"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:016"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:017"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:018"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:019"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:020"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:021"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:022"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:023"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:024"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:025"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:026"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:027"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:028"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:029"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:030"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:031"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:032"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:033"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:034"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:035"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code00"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code01"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code02"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code03"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code04"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code05"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code06"
+  ],
+  [
+   "yt:ZkqZRe9IXQ8",
+   "has_episode",
+   "ep:ZkqZRe9IXQ8:code07"
+  ]
+ ]
+}
