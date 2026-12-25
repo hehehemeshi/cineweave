@@ -246,8 +246,8 @@ class Cutout:
         last = "?"
         for f in range(max(a, f0 or a), min(b, f1 or b) + 1):
             key = (shut, mid, wide)[st[f - a]]
-            if not have(key):
-                key = wide if st[f - a] and have(wide) else shut
+            if not have(key):                                         # thiếu khẩu hình hé: chỉ mở ở đỉnh từng tiếng, còn lại khép
+                key = wide if st[f - a] == 2 and have(wide) else shut
             if key != last:
                 self.face(f, key)
                 last = key

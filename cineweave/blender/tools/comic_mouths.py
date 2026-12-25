@@ -216,22 +216,29 @@ def fit(face, spr, at, skin, sy=1.0):
 
 def blend(cfg, S, V):
     """Cách ghép thứ hai, cho mặt có râu (miệng lẫn trong râu, không tách riêng được) hoặc khi cách tách miệng không ăn:
-    lấy nguyên vùng miệng của bản model vẽ trong elip blend = (tâm x, tâm y, bán kính x, bán kính y), mép hoà dần ra ngoài
-    (feather). Khẩu hình hé: phần dưới đường môi trên (lip = y) của bản mở miệng ép dẹt lại (half = tỉ lệ), đặt lên bản khép.
-    Trả về (khép, hé, mở)."""
+    lấy nguyên vùng miệng-cằm của bản model vẽ trong elip blend = (tâm x, tâm y, bán kính x, bán kính y), mép hoà dần ra
+    ngoài (feather). Khẩu hình hé chỉ làm khi có gap, và chỉ hợp với mặt có râu (râu che đường viền hàm): bản mở miệng
+    với môi dưới kéo lên che bớt khoang miệng: mảng jaw = (tâm x, tâm y, bán kính x, bán kính y) nằm dưới mép trên môi
+    dưới (gap = y) dời lên (1 - half) lần độ mở miệng (từ lip = y mép dưới môi trên tới gap); mép trên của mảng là nét
+    môi (sắc), hai bên và phía dưới hoà dần. Không có gap thì chỉ có hai khẩu hình (khép, mở): lúc dựng, miệng khép mở
+    theo từng tiếng. Trả về (khép, hé hoặc None, mở)."""
     cx, cy, rx, ry = (2 * t for t in cfg["blend"])
     m = cv2.GaussianBlur(oval(S.shape, cx, cy, rx, ry).astype(np.float32), (0, 0), cfg.get("feather", 2.5))[..., None]
     base = S.astype(np.float32)
     other = base * (1 - m) + V.astype(np.float32) * m
     shut, wide = (base, other) if cfg["kind"] == "open" else (other, base)
-    lip, k = 2 * cfg.get("lip", cfg["blend"][1] - 0.35 * cfg["blend"][3]), cfg.get("half", 0.55)
-    x0, x1, y0, y1 = int(cx - rx - 10), int(cx + rx + 11), int(cy - ry - 10), int(cy + ry + 11)
-    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-    src_y = np.where(yy > lip, lip + (yy - lip) / k, yy)                 # hàng nguồn của từng hàng đích: phía dưới môi trên thì dồn lên
-    grab = lambda im: cv2.remap(np.ascontiguousarray(im), xx, src_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    mm = grab(m[..., 0])[..., None] * (src_y < y1 - 1)[..., None]
-    half = shut.copy()
-    half[y0:y1, x0:x1] = shut[y0:y1, x0:x1] * (1 - mm) + grab(wide) * mm
+    if "gap" not in cfg:
+        return shut, None, wide
+    lip, gap = 2 * cfg["lip"], 2 * cfg["gap"]
+    jx, jy, jrx, jry = (2 * t for t in cfg["jaw"]) if "jaw" in cfg else (cx, gap + 0.45 * (cy + ry - gap), 0.8 * rx, 0.6 * (cy + ry - gap))
+    d = int(round((gap - lip) * (1 - cfg.get("half", 0.5))))
+    jm = oval(S.shape, jx, jy, jrx, jry).astype(np.float32)
+    jm[:int(gap)] = 0
+    soft = cv2.GaussianBlur(jm, (0, 0), cfg.get("jaw_feather", 3.0))
+    soft[:int(gap)] = 0                                                  # mép trên: nét môi dưới, không hoà
+    soft = cv2.GaussianBlur(soft, (0, 0), 0.7)[..., None]
+    half = wide.copy()
+    half[:-d] = wide[:-d] * (1 - soft[d:]) + wide[d:] * soft[d:]
     return shut, half, wide
 
 
@@ -251,8 +258,8 @@ def build(name, cfg, S2, base, box, src):
         return None, "chưa có ảnh model vẽ", drawn
     V, how = drawn[cfg["pick"]]
     if "blend" in cfg:
-        rgba = [np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in blend(cfg, S, V)]
-        return rgba, f"bản {cfg['pick']} phóng/khớp {how}, ghép cả vùng miệng", drawn
+        rgba = [None if im is None else np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in blend(cfg, S, V)]
+        return rgba, f"bản {cfg['pick']} phóng/khớp {how}, ghép cả vùng miệng" + ("" if rgba[1] is not None else ", hai khẩu hình"), drawn
     cx, cy, rx, ry = (2 * t for t in cfg["patch"])
     if "take" in cfg:                                                # mặt nghiêng: vùng miệng khoanh tay
         zone = poly(S.shape, cfg["wipe"])
@@ -338,7 +345,12 @@ def main():
         shut, half, wide = rgba
         for key, im in (("shut", shut), ("half", half), ("open", wide)):
             if key != ("open" if cfg["kind"] == "shut" else "shut"):   # khẩu hình còn lại chính là bản gốc
-                cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), im[y0:y1, x0:x1])
+                if im is None:
+                    (OUT / "ch" / f"{name}__{key}.png").unlink(missing_ok=True)
+                else:
+                    cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), im[y0:y1, x0:x1])
+        if half is None:
+            half = wide
         if sheet:                                  # bảng kiểm tra: model vẽ a, b | khép, hé, mở (phóng to) | khép, hé, mở (cả đầu)
             cx, cy = 2 * cfg["patch"][0], 2 * cfg["patch"][1]
 
