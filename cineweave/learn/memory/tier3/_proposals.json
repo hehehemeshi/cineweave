@@ -1,0 +1,357 @@
+[
+ {
+  "cluster": 4,
+  "areas": [
+   "blender-gp",
+   "color",
+   "scene",
+   "sketch"
+  ],
+  "n_sources": 3,
+  "skills": [
+   {
+    "id": "sk:gp-brush-radius-strength",
+    "title": "Choose brush radius and strength for rough vs clean lines",
+    "goal": "Get opaque, even ink lines for final line art and softer, tonal marks for roughs, shading and backgrounds."
+   },
+   {
+    "id": "sk:rotoscope-simplify-silhouette",
+    "title": "Rotoscope by simplifying to confident main shapes",
+    "goal": "Turn reference footage into clean, stable animation drawings instead of jittery traces."
+   },
+   {
+    "id": "sk:two-tone-analogous-palette",
+    "title": "Two-tone analogous palette: dark line, lighter fill of the same hue family",
+    "goal": "Colour a simple animation quickly while keeping it harmonious and readable."
+   },
+   {
+    "id": "sk:gp-reference-image-plane",
+    "title": "Import reference footage as an image plane and match timing",
+    "goal": "Have stills or video visible behind the canvas for rotoscoping or reference, playing in sync with the timeline."
+   },
+   {
+    "id": "sk:gp-export-png-sequence-alpha",
+    "title": "Export line art as a transparent PNG sequence",
+    "goal": "Hand animation frames to another program (or a compositor) with transparency preserved."
+   },
+   {
+    "id": "sk:gp-line-over-fill-layers",
+    "title": "Colour under the line art on a separate Fills layer",
+    "goal": "Flat-colour a character without covering its outlines."
+   },
+   {
+    "id": "sk:gp-stroke-fill-materials",
+    "title": "Use stroke and fill materials plus colour attributes",
+    "goal": "Decide whether a drawn shape is an outline, a textured stroke or a flat filled shape, and give it a colour."
+   },
+   {
+    "id": "sk:line-weight-hierarchy-cleanup",
+    "title": "Clean-up line weight: heavier outline and undersides, thinner inside, lost at contacts",
+    "goal": "Give flat line art mass and depth without hatching, while keeping it repeatable across frames."
+   },
+   {
+    "id": "sk:gp-dots-squares-texture-strokes",
+    "title": "Textured or stippled lines with Dots/Squares and Texture stroke styles",
+    "goal": "Get snow specks, stipple shading or a dry-brush look from a stroke instead of a solid line."
+   }
+  ]
+ },
+ {
+  "cluster": 1,
+  "areas": [
+   "animation",
+   "sketch"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:anim-exaggeration-with-restraint",
+    "title": "Push poses and motion beyond reality, in balance",
+    "goal": "Make actions and emotions read clearly and feel lively instead of stiffly realistic."
+   },
+   {
+    "id": "sk:anim-take-anticipation-accent-settle",
+    "title": "Time a reaction as start, anticipation, accent, settle",
+    "goal": "Make a character visibly react (surprise, realisation, a change of mood) with a snappy, readable rhythm."
+   },
+   {
+    "id": "sk:anim-holds-and-moving-holds",
+    "title": "Hold poses long enough to read, and keep them alive with a moving hold",
+    "goal": "Give key poses and expressions time to register without the character freezing into a still image."
+   },
+   {
+    "id": "sk:anim-arcs-for-in-betweens",
+    "title": "Move parts along arcs and check every in-between against the arc",
+    "goal": "Keep limbs, heads and thrown objects on natural curved paths so motion looks organic."
+   },
+   {
+    "id": "sk:anim-jump-mechanics",
+    "title": "Animate a jump: crouch, push-off, arc with a slow top, contact, absorb, recover",
+    "goal": "Produce a standing jump with weight, using a fixed set of key poses and frame positions."
+   },
+   {
+    "id": "sk:anim-squash-stretch-volume",
+    "title": "Squash and stretch while keeping volume",
+    "goal": "Show weight, speed and softness of a body or a ball at impacts and fast moves without it seeming to grow or shrink."
+   },
+   {
+    "id": "sk:char-line-of-action-first",
+    "title": "Start every pose with one line of action, then hang the masses on it",
+    "goal": "Get a pose that reads as alive before any detail exists; use it for every key pose of a character."
+   },
+   {
+    "id": "sk:anim-follow-through-drag-settle",
+    "title": "Hair and cloth: drag at the start, overshoot at the stop, settle in two or three shrinking swings",
+    "goal": "Make loosely attached parts behave as separate masses pulled by the body."
+   },
+   {
+    "id": "sk:anim-anticipation-before-action",
+    "title": "Put an opposite-direction anticipation before every main action",
+    "goal": "Make the audience see an action coming so that a fast move still reads, and give the move a source of force."
+   }
+  ]
+ },
+ {
+  "cluster": 6,
+  "areas": [
+   "animation",
+   "blender-gp",
+   "sketch"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:gp-offset-modifier-variation",
+    "title": "Move, stagger or scatter strokes with the Offset modifier",
+    "goal": "Shift a set of strokes as a block, or give each stroke/layer/material a progressive or random offset (snow, confetti, exploded layers)."
+   },
+   {
+    "id": "sk:gp-noise-line-boil",
+    "title": "Automatic line boil with the Noise modifier",
+    "goal": "Make held drawings feel alive and hand-drawn without redrawing them 3-5 times."
+   },
+   {
+    "id": "sk:gp-outline-envelope-multistroke-generators",
+    "title": "Generate outlines, envelopes and sketchy parallel lines from strokes",
+    "goal": "Derive extra line work procedurally: a contour around thick strokes, a construction-line look, or doubled sketch lines."
+   },
+   {
+    "id": "sk:gp-time-offset-loops-and-pose-switching",
+    "title": "Loop, retime and switch drawings with the Time Offset modifier",
+    "goal": "Reuse a few drawings as a cycle (snow, flame, walk), offset duplicates in time, or pick a drawing by number (mouth shapes, blinks)."
+   },
+   {
+    "id": "sk:gp-modifier-stack-and-influence-filters",
+    "title": "Scope and order Grease Pencil modifiers with Influence filters",
+    "goal": "Make a modifier touch only the intended strokes (e.g. only ink lines) and keep the stack predictable."
+   },
+   {
+    "id": "sk:gp-dot-dash-pattern-lines",
+    "title": "Dashed and dotted lines with the Dot Dash modifier",
+    "goal": "Turn a continuous stroke into stitches, a dotted motion trail or a dashed guide line."
+   },
+   {
+    "id": "sk:gp-mirror-array-repetition",
+    "title": "Symmetry and repetition with Mirror and Array modifiers",
+    "goal": "Draw half a symmetric design, or one element of a repeated pattern (snowflakes, garland bulbs, fence posts), and let modifiers produce the rest."
+   },
+   {
+    "id": "sk:gp-subdivide-smooth-coded-strokes",
+    "title": "Soften sparse coded strokes with Subdivide, Smooth and Simplify",
+    "goal": "Turn polygonal point lists into fluid lines, or thin out over-dense strokes for speed."
+   },
+   {
+    "id": "sk:gp-thickness-opacity-modifiers",
+    "title": "Rescale line weight and opacity with Thickness and Opacity modifiers",
+    "goal": "Change the weight or transparency of a whole pass (or animate it) without rewriting point data."
+   }
+  ]
+ },
+ {
+  "cluster": 2,
+  "areas": [
+   "color"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:colour-highlight-and-rim-light",
+    "title": "Add small highlights toward the key light and a sparse rim light opposite it",
+    "goal": "Finish a cel-shaded figure so it pops from the background and its shadow side does not go dead."
+   },
+   {
+    "id": "sk:colour-cel-shadow-one-tone",
+    "title": "Cel-shade with one hard-edged shadow tone placed from a single light direction",
+    "goal": "Turn flats into a lit, three-dimensional-looking character with the least possible number of shapes."
+   },
+   {
+    "id": "sk:colour-light-vs-local-night-lamp",
+    "title": "Relight local colours for moonlit night versus warm lamp light",
+    "goal": "Show the same character under a cool night ambience and under a warm lamp without repainting the design."
+   },
+   {
+    "id": "sk:colour-warm-cool-contrast",
+    "title": "Oppose warm light and cool shadow (or the reverse) for depth and mood",
+    "goal": "Make light feel coloured and separate planes in space using temperature as well as value."
+   },
+   {
+    "id": "sk:colour-coloured-line-art",
+    "title": "Colour the line art from its fills instead of leaving it pure black",
+    "goal": "Soften the drawing and integrate lines with the colour, while keeping black where emphasis is wanted."
+   },
+   {
+    "id": "sk:colour-limited-palette-scheme",
+    "title": "Pick a limited palette from one colour scheme and fix it on a colour sheet",
+    "goal": "Keep characters and backgrounds harmonious and the design readable with few colours."
+   },
+   {
+    "id": "sk:colour-value-contrast-focal-point",
+    "title": "Reserve the strongest value contrast and saturation for the focal point",
+    "goal": "Steer the viewer's eye to the face or the key prop in a shot."
+   },
+   {
+    "id": "sk:gp-layer-mask-clip-shading",
+    "title": "Clip cel shadows and highlights to a shape with layer masks",
+    "goal": "Draw shadow or highlight shapes loosely and have them show only inside the character's flat colour."
+   }
+  ]
+ },
+ {
+  "cluster": 0,
+  "areas": [
+   "animation",
+   "blender-gp",
+   "pipeline"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:gp-2d-scene-setup",
+    "title": "Set up a 2D Grease Pencil scene (canvas, camera, layers)",
+    "goal": "Start a frame-by-frame 2D shot with a flat canvas seen through the camera and a line/fill layer stack ready to draw on."
+   },
+   {
+    "id": "sk:gp-data-model-points-strokes-layers",
+    "title": "Model a drawing as points > strokes > layers > keyframes",
+    "goal": "Decide where each piece of data goes when generating a drawing by code: per-point values, per-stroke material, per-layer order, per-keyframe drawing."
+   },
+   {
+    "id": "sk:gp-2d-template-scene-defaults",
+    "title": "Reproduce the 2D Animation template defaults in a scripted scene",
+    "goal": "Get the same flat-canvas behaviour as File > New > 2D Animation when the scene is built headless."
+   },
+   {
+    "id": "sk:gp-object-transform-keyframes",
+    "title": "Move, scale and keyframe whole GP objects",
+    "goal": "Slide, scale or rotate an entire drawing (parallax layers, simple moves) without redrawing it."
+   },
+   {
+    "id": "sk:gp-layer-stack-order-2d-layers",
+    "title": "Control overlap with layer order and '2D Layers' depth ordering",
+    "goal": "Make line art sit over colour and colour over shadow shapes regardless of where points are in depth."
+   },
+   {
+    "id": "sk:gp-onion-skinning",
+    "title": "Configure onion skinning for in-betweening",
+    "goal": "See neighbouring drawings as ghosts so spacing and arcs between poses can be judged while drawing."
+   },
+   {
+    "id": "sk:gp-onion-skin-setup",
+    "title": "Configure onion skinning for in-betweening and loops",
+    "goal": "See neighbouring drawings as ghosts while checking spacing (useful for preview renders of a scripted animation too)."
+   }
+  ]
+ },
+ {
+  "cluster": 3,
+  "areas": [
+   "blender-gp",
+   "color",
+   "pipeline",
+   "scene"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:gp-glow-and-blur-effects",
+    "title": "Glow for lights and Blur for depth",
+    "goal": "Make lamps, stars or candle flames bloom and push background objects out of focus."
+   },
+   {
+    "id": "sk:gp-shadow-and-rim-effects",
+    "title": "Drop shadow and rim light on a whole character with Shadow and Rim effects",
+    "goal": "Add a cast-shadow silhouette behind a character and a light edge on one side without drawing extra shapes."
+   },
+   {
+    "id": "sk:gp-flat-unlit-render-and-antialiasing",
+    "title": "Render flat, unlit, clean-edged Grease Pencil lines",
+    "goal": "Keep palette colours exactly as chosen and avoid jagged or over-blurred line edges in the final frames."
+   },
+   {
+    "id": "sk:gp-visual-effects-scope",
+    "title": "Know what Visual Effects can and cannot do",
+    "goal": "Choose between a visual effect, a modifier, or the compositor for a given look."
+   },
+   {
+    "id": "sk:gp-line-art-from-3d",
+    "title": "Generate outlines from 3D objects with Line Art",
+    "goal": "Get consistent ink lines around 3D props or sets that share the shot with hand-coded 2D characters."
+   }
+  ]
+ },
+ {
+  "cluster": 5,
+  "areas": [
+   "blender-gp",
+   "color"
+  ],
+  "n_sources": 2,
+  "skills": [
+   {
+    "id": "sk:gp-per-stroke-colour-override",
+    "title": "Override material colour per stroke or per point (Color Attribute)",
+    "goal": "Vary colour without multiplying material slots, e.g. slightly different tones per shape or a colour change along a stroke."
+   },
+   {
+    "id": "sk:gp-material-stroke-and-fill-components",
+    "title": "Build line and flat-colour materials from the Stroke and Fill sections",
+    "goal": "Have an ink material (outline only), flat colour materials (fill only) and optionally outline+fill materials for a cel-shaded character."
+   },
+   {
+    "id": "sk:gp-gradient-fill-color-ramp",
+    "title": "Shade an area with a linear or radial gradient fill",
+    "goal": "Add a soft tone change (sky, cheek blush, ground falloff) inside one fill without extra strokes."
+   },
+   {
+    "id": "sk:gp-holdout-cut-shapes",
+    "title": "Cut holes or erase with Holdout materials",
+    "goal": "Remove colour from what lies underneath (eye whites cut-outs, highlights cut into a shadow shape, see-through gaps) without editing the lower strokes."
+   },
+   {
+    "id": "sk:gp-tint-hue-saturation-recolour",
+    "title": "Recolour passes with Tint and Hue/Saturation modifiers",
+    "goal": "Derive shadow tones, night versions or warm light spill from the base palette without new materials."
+   }
+  ]
+ },
+ {
+  "cluster": 7,
+  "areas": [
+   "blender-gp",
+   "sketch"
+  ],
+  "n_sources": 1,
+  "skills": [
+   {
+    "id": "sk:gp-closed-stroke-flat-fill",
+    "title": "Make flat colour areas as closed (cyclic) fill strokes",
+    "goal": "Colour a region without the interactive bucket tool by writing its boundary as one closed stroke."
+   },
+   {
+    "id": "sk:gp-stroke-shape-controls",
+    "title": "Choose curve type, caps and direction for coded strokes",
+    "goal": "Get smooth outlines from few points and predictable stroke ends and ordering."
+   }
+  ]
+ }
+]

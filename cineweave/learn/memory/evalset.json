@@ -1,0 +1,606 @@
+[
+ {
+  "q": "Nét mực tôi vẽ ra cứ xám nhạt, chỗ đậm chỗ lợt. Chỉnh cọ thế nào để nét ra đen đặc và đều tay?",
+  "gold": [
+   "sk:gp-brush-radius-strength"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "While I'm drawing a new frame I'd like to see faint ghosts of the previous and the next drawing, each in a different tint. Where do I turn that on, and how many neighbours should show?",
+  "gold": [
+   "sk:gp-onion-skinning",
+   "sk:gp-onion-skin-setup"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Có cách nào dùng một hình vẽ như cục tẩy, đặt chồng lên là xoá màu của những nét nằm bên dưới mà không phải sửa chính các nét đó không?",
+  "gold": [
+   "sk:gp-holdout-cut-shapes"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "I'm after a speckled, dry-brush look where the line stamps a small mark at every point, with random size and hue, instead of joining the points up.",
+  "gold": [
+   "sk:gp-dots-squares-texture-strokes"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Tôi chỉ muốn vẽ một nửa bông tuyết rồi để máy tự lật ra nửa còn lại, và vẽ một bóng đèn rồi nhân thành cả dây đèn trang trí. Dùng cái gì?",
+  "gold": [
+   "sk:gp-mirror-array-repetition"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "How can I break one continuous line into short pieces with gaps in between, like sewing stitches on a jacket?",
+  "gold": [
+   "sk:gp-dot-dash-pattern-lines"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Bắt đầu một cảnh vẽ tay 2D từ con số không: mở file kiểu nào, chọn cọ ra sao để đi nét gọn, rồi vẽ lần lượt từng hình trên timeline thế nào?",
+  "gold": [
+   "sk:gp-2d-scene-setup",
+   "sk:gp-brush-radius-strength",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Only the outlines should wobble a little on held drawings while the colour underneath stays put, and the outlines use a dozen different materials. How do I set that up?",
+  "gold": [
+   "sk:gp-noise-line-boil",
+   "sk:gp-modifier-stack-and-influence-filters",
+   "sk:gp-pass-index-targeting"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "I've drawn a handful of snowflakes in one object. I want each stroke nudged and rotated at random, the whole pass fading in over a second, and several copies of the object cycling out of step with each other.",
+  "gold": [
+   "sk:gp-offset-modifier-variation",
+   "sk:gp-thickness-opacity-modifiers",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Tôi viết mã sinh ra nhân vật màu bẹt kiểu hoạt hình: cần chất liệu riêng cho nét mực và cho từng màu, mỗi vùng màu là một vòng điểm nối đầu với cuối, và nét phải luôn đè lên màu dù toạ độ điểm thế nào.",
+  "gold": [
+   "sk:gp-material-stroke-and-fill-components",
+   "sk:gp-closed-stroke-flat-fill",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "blender-gp"
+ },
+ {
+  "q": "I'm generating drawings from a script. Before writing anything: what kind of object holds a drawing, what does a single point carry versus a whole stroke, and where do thickness, material and stacking each belong?",
+  "gold": [
+   "sk:gp-data-model-points-strokes-layers",
+   "co:grease-pencil-object",
+   "co:gp-point",
+   "co:gp-stroke"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Tôi định làm mờ hậu cảnh và cho ngọn nến toả quầng sáng. Mấy bộ lọc kiểu này hoạt động trên cái gì, có giới hạn theo lớp được không, và cần hiểu điều gì trước khi tách cảnh ra?",
+  "gold": [
+   "sk:gp-glow-and-blur-effects",
+   "sk:gp-visual-effects-scope",
+   "co:visual-effect"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Every modifier I add changes the paint shapes as well as the ink. What is the general mechanism that decides which strokes a modifier touches, and what is a modifier in this system anyway?",
+  "gold": [
+   "sk:gp-modifier-stack-and-influence-filters",
+   "co:influence-filter",
+   "co:gp-modifier"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Tôi muốn đặt đoạn phim quay con ngựa chạy phía sau khung vẽ để đồ theo. Việc này dựa trên tiện ích nào, lối vẽ đồ theo phim gọi là gì, và file phải chuẩn bị sẵn những gì trước đó?",
+  "gold": [
+   "sk:gp-reference-image-plane",
+   "co:images-as-planes",
+   "co:rotoscoping",
+   "sk:gp-2d-scene-setup"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "blender-gp"
+ },
+ {
+  "q": "Quả bóng nảy của tôi trông cứng như cục đá, chạm đất không có cảm giác mềm và nặng. Biến dạng nó thế nào mà không bị thấy như phình to hay teo nhỏ?",
+  "gold": [
+   "sk:anim-squash-stretch-volume"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "The arm swing looks mechanical, as if it travels at one constant rate the whole way. How should I distribute the positions between the two poses so it accelerates away and decelerates on arrival?",
+  "gold": [
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Nhân vật vừa tạo dáng xong mà tôi cho đứng im thì trông như ảnh chết, còn lướt qua nhanh quá thì khán giả chẳng kịp thấy. Nên dừng bao nhiêu khung, và làm sao cho nó vẫn như đang thở?",
+  "gold": [
+   "sk:anim-holds-and-moving-holds"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "How many frames should each drawing stay on screen? When is it fine to change the drawing only every second or third frame, and when do I need a new one on every frame?",
+  "gold": [
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Nhân vật cứ mở mắt thao láo suốt cảnh nên trông như búp bê. Cần mấy hình vẽ cho một lần mí sụp xuống rồi nhấc lên, xếp theo thứ tự nào, và bao lâu lặp lại một lần để khỏi đều đều như máy?",
+  "gold": [
+   "sk:anim-blink-timing"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "The hills at the back only need to slide slowly sideways across the shot. I don't want to redraw them on every frame; what's the cheap way?",
+  "gold": [
+   "sk:gp-object-transform-keyframes"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "animation"
+ },
+ {
+  "q": "Con mèo có cái đuôi dài và quàng khăn: làm sao cho chuyển động lan dần từ gốc ra ngọn như gợn sóng, và khi mèo đứng lại thì đuôi với khăn còn đung đưa vài nhịp rồi mới yên?",
+  "gold": [
+   "sk:anim-overlap-chain-offset",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "I'm planning a two-second ball throw from scratch. Which drawings do I make first and in what order, how do I keep the hand on a believable path, and how do I prepare the audience for the release?",
+  "gold": [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "sk:anim-arcs-for-in-betweens",
+   "sk:anim-anticipation-before-action"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Làm nhân vật kiểu cắt giấy: đầu và cánh tay nằm ở lớp riêng, xoay quanh khớp; còn thân mình thì phải uốn cong và co giãn được mà không vẽ lại. Dùng những công cụ nào?",
+  "gold": [
+   "sk:gp-layer-transform-and-parent-cutout",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "I have two key drawings made of the same strokes. I want Blender to fill the gap with a drawing every second frame, and then fix the elbow on all of those new drawings in one go.",
+  "gold": [
+   "sk:gp-interpolate-breakdowns",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "Cú đấm của nhân vật nhìn nhạt và giống hệt phim quay thật. Tôi muốn đẩy tư thế mạnh hơn cho có lực, đồng thời thêm một cử chỉ nhỏ đi kèm mà không cướp mất sự chú ý.",
+  "gold": [
+   "sk:anim-exaggeration-with-restraint",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "animation"
+ },
+ {
+  "q": "I want to animate a character leaping up and landing with real weight. Which more basic skills should I already have under my belt before attempting it?",
+  "gold": [
+   "sk:anim-jump-mechanics",
+   "sk:anim-anticipation-before-action",
+   "sk:anim-slow-in-slow-out-spacing",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Khi làm hoạt hình vẽ tay trên timeline: tại sao hình cũ cứ hiện mãi cho tới khi có hình mới, và vì sao tắt nút ghi tự động thì nét mới lại dính vào hình trước?",
+  "gold": [
+   "sk:gp-frame-by-frame-keys",
+   "co:gp-keyframe",
+   "co:auto-keying"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "My character's shocked double-take has no punch. Which more basic ideas, about winding up before a move and about how long to rest on a pose, does that pattern rely on?",
+  "gold": [
+   "sk:anim-take-anticipation-accent-settle",
+   "sk:anim-anticipation-before-action",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Dòng chữ tiêu đề phải hiện dần ra như có người đang viết. Hiệu ứng này dựa vào điều gì của nét vẽ, và cần biết gì trước về cách khoanh vùng modifier để mảng màu không bị ảnh hưởng?",
+  "gold": [
+   "sk:gp-build-modifier-draw-on",
+   "co:build-reveal",
+   "sk:gp-stroke-shape-controls",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "animation"
+ },
+ {
+  "q": "Tôi không muốn tạo cả chục chất liệu chỉ để mỗi chiếc lá có sắc xanh hơi khác nhau một chút. Có cách nào để mỗi nét mang màu của riêng nó mà vẫn dùng chung một chất liệu không?",
+  "gold": [
+   "sk:gp-per-stroke-colour-override",
+   "sk:gp-stroke-fill-materials"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "The shadows I get by mixing in black look dirty and drift greenish. What should I mix toward instead, and how does the temperature of the light decide the hue of the shadow?",
+  "gold": [
+   "sk:colour-warm-cool-contrast"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Muốn nền trời chuyển dần từ xanh đậm xuống xanh nhạt, hay vệt má hồng loang tròn, ngay trong một mảng tô mà không vẽ thêm nét nào.",
+  "gold": [
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Viewers keep staring at a bright red lantern in the background instead of the heroine's face. How do I pull the eye back to her using brightness and intensity?",
+  "gold": [
+   "sk:colour-value-contrast-focal-point"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Nhân vật và hậu cảnh của tôi dùng quá nhiều màu nên nhìn loạn. Chọn bộ màu thế nào cho hài hoà: mấy sắc chính, sắc nào làm chủ, điểm nhấn lấy ở đâu?",
+  "gold": [
+   "sk:colour-limited-palette-scheme"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "color"
+ },
+ {
+  "q": "Finish lighting a flat-coloured girl: one crisp darker tone on the planes turned away from the lamp, small bright spots where the lamp hits, a thin bright edge on her dark side, and none of it may spill past her outline.",
+  "gold": [
+   "sk:colour-cel-shadow-one-tone",
+   "sk:colour-highlight-and-rim-light",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Tô màu nền cho nhân vật bằng xô sơn mà không che mất nét viền: chọn chất liệu nào, tô ở lớp nào, và xử lý sao khi màu không chịu đổ vì nét còn hở?",
+  "gold": [
+   "sk:gp-line-over-fill-layers",
+   "sk:gp-stroke-fill-materials"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Which Grease Pencil controls let me push everything on one layer toward a single bluish hue with one setting, and separately dim or desaturate just the skin materials, all without creating new materials?",
+  "gold": [
+   "sk:gp-layer-blend-opacity-tint",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Muốn có cái bóng in xuống nền sau lưng cô bé và một đường sáng mảnh chạy dọc mép bên phải người, mà không phải vẽ thêm hình nào. Nếu chỉ riêng chiếc áo choàng cần in bóng thì phải tách ra sao, và kiểu bộ lọc này bị giới hạn ở đâu?",
+  "gold": [
+   "sk:gp-shadow-and-rim-effects",
+   "sk:gp-visual-effects-scope"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "color"
+ },
+ {
+  "q": "Cùng một nhân vật, lúc đứng dưới trăng, lúc đứng cạnh ngọn đèn dầu. Muốn đổi màu cho đúng thì phải nắm trước những gì về màu gốc của vật, về nóng–lạnh và về cách đặt bóng?",
+  "gold": [
+   "sk:colour-light-vs-local-night-lamp",
+   "sk:colour-warm-cool-contrast",
+   "sk:colour-cel-shadow-one-tone",
+   "co:local-colour"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "I only have time for an outline colour and one paint colour per drawing. Why do neighbouring hues on the wheel work for that, and what layering has to be in place before I can paint under the outlines?",
+  "gold": [
+   "sk:two-tone-analogous-palette",
+   "co:analogous-colors",
+   "sk:gp-line-over-fill-layers"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "I'd like my outlines to pick up a darker shade of whatever paint they surround. Which earlier pass has to be finished for that to work, and what is that pass exactly?",
+  "gold": [
+   "sk:colour-coloured-line-art",
+   "co:flats",
+   "sk:gp-line-over-fill-layers"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "color"
+ },
+ {
+  "q": "Dáng người tôi vẽ lúc nào cũng cứng như khúc gỗ dù tỉ lệ đúng. Nên bắt đầu bản phác từ cái gì để tư thế có sức sống?",
+  "gold": [
+   "sk:char-line-of-action-first"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "I want viewers to sense that one character is sly and dangerous and another is cuddly before I've drawn a face or picked a colour. What do I vary in the design?",
+  "gold": [
+   "sk:char-shape-language-pick"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "Tôi đồ lại từng khung theo phim quay con ngựa mà nét cứ rung, hình thì bồng bềnh. Nên đồ theo kiểu nào cho hình ổn định và nét tự tin?",
+  "gold": [
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "My figures look like flat stickers and fall apart when I turn them to a new angle. What should I put down underneath before drawing the outline?",
+  "gold": [
+   "sk:char-construct-from-volumes"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "Nét viền đều tăm tắp làm hình trông phẳng, đồ vật như lơ lửng. Chỗ nào nên đi nét đậm dày, chỗ nào mảnh đi hoặc bỏ hẳn?",
+  "gold": [
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "sketch"
+ },
+ {
+  "q": "I'm handing a new character to other artists. They need views from every side that agree with each other, a lineup of facial expressions, and a routine for checking that cleaned-up drawings haven't drifted from the design.",
+  "gold": [
+   "sk:char-model-sheet-turnaround",
+   "sk:char-stay-on-model"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "Vẽ một nhân vật đứng thả lỏng, dồn trọng lượng lên một chân; hai tay hai chân không được giống hệt nhau như soi gương và nhìn phải có chiều sâu.",
+  "gold": [
+   "sk:char-weight-shift-contrapposto",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "My script outputs only a handful of points per outline, so everything is angular. I want smooth curves from those few points, square line ends, and then a rough doubled-pencil look layered on top without editing the points.",
+  "gold": [
+   "sk:gp-stroke-shape-controls",
+   "sk:gp-subdivide-smooth-coded-strokes",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "Làm sao biết con nhân vật mình nghĩ ra, và mỗi dáng đứng của nó, nhìn thoáng qua là nhận ra ngay và khiến người ta muốn xem tiếp? Có phép thử nhanh nào không, và khuôn mặt nên lược bớt tới mức nào?",
+  "gold": [
+   "sk:char-silhouette-test",
+   "sk:anim-appeal-readable-design"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "sketch"
+ },
+ {
+  "q": "I want to fix how tall my heroine is and where her waist and knees fall so every drawing matches. What is the measuring unit, and which earlier sketch stage does the measuring sit on top of?",
+  "gold": [
+   "sk:char-head-height-proportions",
+   "co:head-unit",
+   "sk:char-construct-from-volumes"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "sketch"
+ },
+ {
+  "q": "Các bản vẽ sạch của tôi hay bị sai so với thiết kế gốc: đầu to dần, trang phục thiếu chi tiết. Hiện tượng đó gọi là gì, và phải có tài liệu chuẩn nào trước thì mới so được?",
+  "gold": [
+   "sk:char-stay-on-model",
+   "co:off-model",
+   "sk:char-model-sheet-turnaround",
+   "co:model-sheet"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "sketch"
+ },
+ {
+  "q": "Khung hình dọc quay một nhân vật đứng: nên đặt mắt nhân vật ở độ cao nào, chừa khoảng trống về phía nào, và cần tránh gì với đường chân trời?",
+  "gold": [
+   "sk:anim-staging-one-clear-idea"
+  ],
+  "lang": "vi",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "I need to pass my frames to another program, one image file per frame, with the background see-through rather than white. Which output settings?",
+  "gold": [
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "The final frames show jagged or smeared ink edges, and the scene lamps are brightening and darkening my palette. Where do I fix both?",
+  "gold": [
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  "lang": "en",
+  "type": "paraphrase",
+  "area": "scene"
+ },
+ {
+  "q": "In a busy market shot the girl's gasp is the whole point. How do I arrange the frame and the lights and darks so nobody misses it?",
+  "gold": [
+   "sk:anim-staging-one-clear-idea",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "Tôi chạy Blender không giao diện bằng script: cần giấy vẽ màu trắng, màu ra đúng như đã chọn, mặt vẽ quay thẳng về camera, rồi kết xuất mỗi khung một tệp ảnh mà phần nền để trống để ghép về sau.",
+  "gold": [
+   "sk:gp-2d-template-scene-defaults",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  "lang": "vi",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "A 3D-modelled sleigh shares the shot with drawn characters. I want ink edges produced automatically from the mesh as the camera sees it, and the distant trees softly out of focus.",
+  "gold": [
+   "sk:gp-line-art-from-3d",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  "lang": "en",
+  "type": "task",
+  "area": "scene"
+ },
+ {
+  "q": "Tôi định cho nhân vật vừa bước vừa gãi đầu, vung tay cho cảnh bớt khô. Trước khi thêm mấy thứ đó, phải chốt điều gì về thông điệp của cảnh để chúng không làm rối mắt?",
+  "gold": [
+   "sk:anim-secondary-action-supports-main",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  "lang": "vi",
+  "type": "prereq",
+  "area": "scene"
+ },
+ {
+  "q": "I want automatic contour strokes around a 3D set. What must the scene contain before any appear, what is this generator in the first place, and what general rules about restricting and ordering such operations apply?",
+  "gold": [
+   "sk:gp-line-art-from-3d",
+   "co:line-art",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  "lang": "en",
+  "type": "prereq",
+  "area": "scene"
+ }
+]

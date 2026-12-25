@@ -16,6 +16,88 @@
    "summary": "A 2D animator's bare-minimum tour of Blender Grease Pencil for frame-by-frame line animation: start from the 2D Animation template, set up a brush (radius, strength, stroke material), use the default Lines-over-Fills layer stack, transform and keyframe whole GP objects in Object Mode, then draw one keyframe per drawing on the timeline with auto-keying and onion skinning. The most reusable part is the Noise modifier recipe for an automatic line boil (Position about 0.10-0.15, small Thickness, very low Noise Scale, restricted to one layer through Influence). It closes with a rotoscoping exercise over Muybridge animal photos (simplify the silhouette, vary big/medium/small shapes, two-tone analogous blue palette) and a bonus on importing reference footage as an image plane and matching frame rate and frame range. The UI shown is an older Blender (pre-5.x: px brush radius, legacy Eevee panels), so property names must be re-checked against Blender 5.3."
   },
   {
+   "id": "doc:animation-principles-timing",
+   "kind": "doc",
+   "title": "Classical 2D animation principles, timing and spacing, and the mechanics of a jump, a blink and follow-through (written web sources)",
+   "channel": "Wikipedia and openly readable written tutorials",
+   "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+   "area": "animation",
+   "software_seen": "none (written articles read 2026-12-25; some examples refer to Maya, FrameAnim, Clip Studio Paint and After Effects style easing)",
+   "pages": [
+    "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+    "https://en.wikipedia.org/wiki/Squash_and_stretch",
+    "https://en.wikipedia.org/wiki/Anticipation_(animation)",
+    "https://en.wikipedia.org/wiki/Follow_through_and_overlapping_action",
+    "https://en.wikipedia.org/wiki/Inbetweening",
+    "https://en.wikipedia.org/wiki/Key_frame",
+    "https://en.wikipedia.org/wiki/Traditional_animation",
+    "https://en.wikipedia.org/wiki/Blinking",
+    "http://cartooncraft.blogspot.com/2006/10/understanding-timing-in-animation-part.html",
+    "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/",
+    "https://animatorschecklist.com/en/keys/",
+    "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html",
+    "https://ucbugg.github.io/learn.ucbugg/character-animation/",
+    "https://animperia.com/learn/jump-animation",
+    "https://schoolofmotion.com/blog/how-to-animate-character-takes",
+    "https://tips.clip-studio.com/en-us/articles/2643",
+    "https://frameanim.org.in/tutorials/follow-through",
+    "https://animlog.com/learn/follow-through-and-overlapping-action",
+    "https://pixnote.net/en/learn/animate-waving/"
+   ],
+   "summary": "Notes from written pages on the twelve classical animation principles and on timing. The Wikipedia articles give the definitions: squash and stretch with constant volume, anticipation, staging, straight-ahead versus pose-to-pose, follow through / overlapping action / drag and the moving hold, slow in and slow out, arcs, secondary action, timing, exaggeration, solid drawing and appeal. Timing pages add the numbers: 24 fps exposed on ones, twos or threes, frames per step for walks and runs, minimum hold lengths, how keys, extremes, breakdowns and in-betweens divide the work, and how a timing chart expresses spacing. Tutorials supply concrete mechanics: a 40-frame jump with seven poses, a four-pose reaction ('take') with frame counts, a three-drawing blink, lag per body part and a two-to-three-swing settle for hair and cloth. The most useful part for coded animation is that every principle reduces to a rule about when a part moves and how far per frame."
+  },
+  {
+   "id": "doc:character-sketch-colour",
+   "kind": "doc",
+   "title": "Written sources on cartoon character construction, model sheets, line clean-up, flat colour, cel shading and light colour",
+   "channel": "Wikipedia; Krita Manual; Clip Studio Paint tutorials; Graphixly; line-of-action.com; CGWire blog; Creative Bloq; Simple Art Tips",
+   "url": "https://en.wikipedia.org/wiki/Model_sheet",
+   "area": "sketch",
+   "software_seen": "No single program; general drawing theory plus tutorials that mention Krita and Clip Studio Paint (pages read 2026-12-25 through a web-fetch reader)",
+   "pages": [
+    "https://en.wikipedia.org/wiki/Gesture_drawing",
+    "https://en.wikipedia.org/wiki/Figure_drawing",
+    "https://line-of-action.com/article/gesture-basics-1-line-of-action",
+    "https://en.wikipedia.org/wiki/Composition_(visual_arts)",
+    "https://en.wikipedia.org/wiki/Contrapposto",
+    "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+    "https://simplearttips.squarespace.com/simplearttips/turnaround-sheet",
+    "https://en.wikipedia.org/wiki/Body_proportions",
+    "https://www.clipstudio.net/how-to-draw/archives/164740",
+    "https://en.wikipedia.org/wiki/Chibi_(style)",
+    "https://en.wikipedia.org/wiki/Cuteness",
+    "https://blog.cg-wire.com/character-shape-language/",
+    "https://www.creativebloq.com/art/digital-art/how-shape-can-make-or-break-your-character-art",
+    "https://en.wikipedia.org/wiki/Silhouette",
+    "https://en.wikipedia.org/wiki/Model_sheet",
+    "https://en.wikipedia.org/wiki/Traditional_animation",
+    "https://docs.krita.org/en/tutorials/inking.html",
+    "https://en.wikipedia.org/wiki/Inker",
+    "https://tips.clip-studio.com/en-us/articles/3772",
+    "https://en.wikipedia.org/wiki/Colorist",
+    "https://docs.krita.org/en/tutorials/flat-coloring.html",
+    "https://docs.krita.org/en/tutorials/common_workflows.html",
+    "https://www.clipstudio.net/how-to-draw/archives/162911",
+    "https://en.wikipedia.org/wiki/Cel_shading",
+    "https://graphixly.com/blogs/news/tips-for-cel-shading",
+    "https://graphixly.com/blogs/news/shading-and-lighting",
+    "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)",
+    "https://en.wikipedia.org/wiki/Three-point_lighting",
+    "https://graphixly.com/blogs/news/creating-colored-line-art",
+    "https://tips.clip-studio.com/en-us/articles/11976",
+    "https://en.wikipedia.org/wiki/Color_scheme",
+    "https://en.wikipedia.org/wiki/Color_theory",
+    "https://en.wikipedia.org/wiki/Local_color_(visual_art)",
+    "https://en.wikipedia.org/wiki/Day_for_night",
+    "https://en.wikipedia.org/wiki/Purkinje_effect",
+    "https://tips.clip-studio.com/en-us/articles/11478",
+    "https://www.creativebloq.com/digital-art/paint-moody-night-scene-candle-light-121413602",
+    "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)",
+    "https://en.wikipedia.org/wiki/Vertical_video"
+   ],
+   "summary": "Notes from written reference pages and tutorials on how a cartoon character is drawn and coloured. The sketch part runs from gesture and a single line of action, through opposed hip and shoulder tilts, construction from simple solids and head-unit proportions (7.5-8.5 heads realistic, head one third to one half of the height for chibi), to shape language, the black-silhouette test, model sheets with turnarounds and expression sheets, staying on model, and line weight at clean-up. The colour part covers flats under closed line art, cel shading with one hard-edged multiplied shadow tone placed from a single light direction, warm highlights and sparse rim light, palettes built from a colour scheme, warm/cool and value contrast for the focal point, relighting local colours for moonlight versus lamp light, and coloured line art. A few framing conventions (eyes on the upper third, lead room) are included for the vertical frame, for which the sources say little. The most useful items for code are the one-light, one-shadow-tone recipe and the model sheet treated as data; numeric values not given by the sources are marked as heuristics."
+  },
+  {
    "id": "doc:gp-manual-materials-layers",
    "kind": "doc",
    "title": "Blender Manual - Grease Pencil: structure, layers, materials, strokes and animation basics",
@@ -165,7 +247,7 @@
     "yt:ZkqZRe9IXQ8"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -300,17 +382,27 @@
     "Make 'Fills' the active layer in Object Data > Layers.",
     "Select the 'Solid Fill' material (set the fill colour via Color Attribute).",
     "Click inside each enclosed region of the line art.",
-    "If the bucket fails, close the gap in the line or raise the fill brush gap/dilate settings."
+    "If the bucket fails, close the gap in the line or raise the fill brush gap/dilate settings.",
+    "Make sure the line art encloses each region (close gaps).",
+    "Put a colour layer underneath the line layer.",
+    "Fill each region with its base colour, extending the fill slightly under the line (about 2 px, or to the line's centre).",
+    "Keep each colour role separable (own layer or selectable area) so it can be changed later.",
+    "Check for specks at line junctions and for colour that stops short of a line."
    ],
    "why": "Layer order is draw order: the fill sits behind the line so the outline keeps its full width and edge quality.",
    "pitfalls": [
     "Any gap in the outline stops the region from filling.",
-    "The author found the bucket unreliable enough to finish fills in TVPaint; for code-generated art build the fill shape from the same points as the outline instead of relying on the bucket."
+    "The author found the bucket unreliable enough to finish fills in TVPaint; for code-generated art build the fill shape from the same points as the outline instead of relying on the bucket.",
+    "Open line art makes fills leak; gap-closing settings that are too high leave small areas unfilled.",
+    "Fill stopping at the line's inner edge leaves a pale halo.",
+    "A Multiply line layer over colour darkens coloured lines unpredictably; true transparency is cleaner."
    ],
    "tools": [
     "Blender: Draw Mode > Fill tool",
     "Object Data > Layers (Lines, Fills)",
-    "Material: Solid Fill"
+    "Material: Solid Fill",
+    "Krita: Flood Fill (Grow selection 2 px), Colorize Mask, Color to Alpha",
+    "Clip Studio Paint: Fill (Refer other layers, Close Gap, Area Scaling, fill up to vector path)"
    ],
    "params": {
     "fill_brush": "direction Normal, Precision 1.000, Dilate/Contract 1 px, Thickness 5 px",
@@ -334,11 +426,44 @@
      "t": 508,
      "what": "said: bucket tool is finicky, fills done in TVPaint instead",
      "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "obs": 27,
+     "what": "colour layer below lines; Multiply maths; flats matter more than shading",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 28,
+     "what": "grow 2 px, threshold, closed lines, colorize mask",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 29,
+     "what": "line prep and three ways to lay flats",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 30,
+     "what": "base colours under lines filled to the vector path",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 40,
+     "what": "flats must extend fully under the lines",
+     "source": "doc:character-sketch-colour"
     }
    ],
    "confidence": "high",
    "sources": [
+    "doc:character-sketch-colour",
     "yt:ZkqZRe9IXQ8"
+   ],
+   "merged_from": [
+    {
+     "source": "doc:character-sketch-colour",
+     "name": "colour-flats-first-closed-shapes",
+     "title": "Lay clean flat colours under closed line art before any shading"
+    }
    ],
    "practice": {
     "win": 0,
@@ -558,7 +683,7 @@
     }
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -838,7 +963,7 @@
     "yt:ZkqZRe9IXQ8"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -976,6 +1101,2193 @@
    }
   },
   {
+   "id": "sk:anim-squash-stretch-volume",
+   "name": "anim-squash-stretch-volume",
+   "title": "Squash and stretch while keeping volume",
+   "vi": "Nén và giãn nhưng giữ nguyên thể tích",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Show weight, speed and softness of a body or a ball at impacts and fast moves without it seeming to grow or shrink.",
+   "steps": [
+    "Decide how soft the thing is: a rigid object gets no deformation, a soft one gets more.",
+    "Stretch along the direction of travel while the body is moving fast (falling, just after take-off).",
+    "Squash against the surface on the contact frame; keep it for a very short time.",
+    "Compensate the other axis so area/volume stays constant (taller means narrower, flatter means wider).",
+    "Return to the neutral shape where the motion is slow (top of a bounce, a settled pose)."
+   ],
+   "why": "Non-rigid matter keeps its volume and changes shape according to inertia and elasticity; drawing that change is what tells the viewer the object has mass and is not a cut-out.",
+   "pitfalls": [
+    "Scaling one axis only makes the object look as if it changes size.",
+    "Squashing a part that should be rigid (skull, a hard prop).",
+    "Strong deformation in a realistic scene reads as comedy."
+   ],
+   "tools": [
+    "bouncing-ball test",
+    "flour-sack model"
+   ],
+   "params": {
+    "volume_rule": "2D: sx * sy = 1 (scale width by 1/sy)",
+    "amounts": "not given by the sources; squash sy 0.75-0.85, stretch sy 1.15-1.25 is a starting range (heuristic, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "rigid ball vs squashing ball",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 2,
+     "what": "constant volume rule",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 3,
+     "what": "flour sack, stiff vs non-stiff; simple shape plus squash and stretch",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-anticipation-before-action",
+   "name": "anim-anticipation-before-action",
+   "title": "Put an opposite-direction anticipation before every main action",
+   "vi": "Đặt động tác lấy đà ngược hướng trước mỗi hành động chính",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make the audience see an action coming so that a fast move still reads, and give the move a source of force.",
+   "steps": [
+    "Identify the main action and its direction.",
+    "Add a pose that goes the other way first: crouch before a jump, arm back before a throw, head dip before a look up.",
+    "Ease into and out of the anticipation pose, then leave it quickly into the action.",
+    "Scale it to the action: a bigger or faster action gets a bigger or longer anticipation.",
+    "For acting beats use a non-physical anticipation: eyes go to the target before the body does.",
+    "Leave it out on purpose only when a surprise is wanted."
+   ],
+   "why": "Viewers follow an action only if their eye has been led to it; the wind-up also mirrors how a real body stores energy before releasing it.",
+   "pitfalls": [
+    "Anticipation moving in the same direction as the action adds nothing.",
+    "No anticipation makes a quick move look like a glitch instead of a decision.",
+    "Too long an anticipation for a small action makes the character look sluggish."
+   ],
+   "tools": [
+    "pose-to-pose blocking"
+   ],
+   "params": {
+    "take_anticipation": "4-6 frames at 24 fps, eased both ends",
+    "jump_crouch_example": "8 frames from rest to crouch (frames 1 to 9) at 24 fps",
+    "pre_anticipation": "12 frames for an 'anticipation of the anticipation'"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "definition and examples",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 5,
+     "what": "non-physical use and surprise gag",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 6,
+     "what": "opposite direction",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 42,
+     "what": "4-frame anticipation in a take",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 39,
+     "what": "crouch on frame 9",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 43,
+     "what": "6-frame and 12-frame variants",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-staging-one-clear-idea",
+   "name": "anim-staging-one-clear-idea",
+   "title": "Stage one clear idea per shot",
+   "vi": "Dàn cảnh để mỗi cảnh chỉ nói rõ một ý",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Make sure the viewer looks at the action, expression or mood the shot exists for.",
+   "steps": [
+    "Write down the single idea of the shot (an action, an expression, a mood).",
+    "Place the character in the frame so that idea is unobstructed.",
+    "Use light, shadow and camera angle to point at it.",
+    "Remove or quieten detail and movement that does not serve it.",
+    "Let only one thing move strongly at a time.",
+    "State the single idea of the shot and remove anything that does not serve it.",
+    "Put the main character's eyes about one third down from the top; reduce headroom as the shot gets closer.",
+    "Shift the character off the vertical centre line, leaving the larger space on the side it looks or moves toward.",
+    "Avoid cutting the frame exactly in half with a horizon or floor line.",
+    "Use unequal sizes and spacings between elements; an odd number of subjects if there are several.",
+    "Prefer a single standing figure or a face per shot; the tall frame suits it."
+   ],
+   "why": "Attention is limited; anything that is not the point of the shot competes with it.",
+   "pitfalls": [
+    "Background motion or secondary characters moving during the key action.",
+    "A pose whose important parts overlap the body and cannot be read.",
+    "Too much space above the head is dead space; a cropped head in a medium shot feels cramped.",
+    "A character facing out of the near edge of the frame.",
+    "The pages read contain no rules specific to vertical staging of groups or sideways action; treat those as open (heuristic territory)."
+   ],
+   "tools": [
+    "camera angle and position",
+    "light and shadow",
+    "character placement in frame"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "definition and means of staging",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 15,
+     "what": "secondary action must not distract",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 51,
+     "what": "one clear idea; placement, light, camera",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 53,
+     "what": "eyes one third down; less headroom when closer",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 52,
+     "what": "thirds, lead space, no bisecting, odd numbers, unequal spacing",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 54,
+     "what": "9:16; suits a single person; no further staging rules given",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing",
+    "doc:character-sketch-colour"
+   ],
+   "merged_from": [
+    {
+     "source": "doc:character-sketch-colour",
+     "name": "scene-vertical-frame-staging",
+     "title": "Stage one clear idea in a tall frame: eyes on the upper third, room to look into"
+    }
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:anim-pose-to-pose-keys-breakdowns",
+   "name": "anim-pose-to-pose-keys-breakdowns",
+   "title": "Block pose to pose: golden poses, keys and extremes, breakdowns, then in-betweens",
+   "vi": "Dựng theo từng tư thế: tư thế vàng, khoá và cực điểm, hình trung chuyển, rồi hình trung gian",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Build an action in passes so that poses and timing are settled before any smoothing is done.",
+   "steps": [
+    "Time the action first (act it out, count the frames) and convert seconds to frames.",
+    "Set the few golden poses that tell the story of the shot.",
+    "Add key poses at the start and end of each movement, including anticipations and reactions; extremes are where a part changes direction.",
+    "Review with stepped (held) interpolation so only pose and timing are judged.",
+    "Add breakdowns that decide how the body travels between keys (path, which part leads, overlap).",
+    "Add holds and moving holds where the character should pause.",
+    "Fill in-betweens last; they define acceleration, deceleration and arcs.",
+    "Animate loose parts (hair, cloth) straight ahead on top of the finished body."
+   ],
+   "why": "Pose to pose keeps proportions and composition under control and makes timing changes cheap; straight ahead is more fluid but drifts, so it is kept for the parts where drift does not matter.",
+   "pitfalls": [
+    "Too many keys with no stated purpose.",
+    "Leaving long gaps to automatic interpolation gives floaty motion; the jump lab asks for a pose at least every 4 frames.",
+    "Treating a breakdown as the mechanical midpoint between two keys.",
+    "Two or three keys a second with nothing between them do not read as motion."
+   ],
+   "tools": [
+    "stepped interpolation for blocking",
+    "pencil test / playblast",
+    "timing chart beside each key"
+   ],
+   "params": {
+    "max_gap_before_in_betweening": "about 4 frames between authored poses",
+    "order": "golden -> key/extreme -> breakdown -> hold -> in-between"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "the two methods and their trade-offs",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 36,
+     "what": "four blocking passes",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 38,
+     "what": "golden poses, breakdowns, stepped blocking, 4-frame rule",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 29,
+     "what": "extremes, keys, breakdowns, in-betweens",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 27,
+     "what": "keys set the timing",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 28,
+     "what": "keys, breakdowns, in-betweens in the studio pipeline",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 26,
+     "what": "time it, thumbnail, chart, pencil test",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 51,
+     "what": "loose parts straight ahead",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:anim-slow-in-slow-out-spacing",
+   "name": "anim-slow-in-slow-out-spacing",
+   "title": "Control speed with spacing: crowd drawings near the poses",
+   "vi": "Điều khiển tốc độ bằng khoảng cách giữa các hình: dồn hình về gần tư thế",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a move accelerate out of a pose and decelerate into the next instead of travelling at constant speed.",
+   "steps": [
+    "Fix the frame count of the move (timing).",
+    "Place positions so the gaps are small near the start pose, large in the middle and small near the end pose.",
+    "For a move that only accelerates (a fall) keep the gaps growing all the way to the end.",
+    "For a move that only decelerates (rising to the top of a jump) start with the largest gap and shrink.",
+    "Keep an impact un-eased on the arriving side: the last step before contact stays large.",
+    "Check by listing the step sizes between consecutive frames."
+   ],
+   "why": "Bodies need time to gain and lose speed; equal spacing looks mechanical, and crowding drawings near the extremes also gives those poses more screen time.",
+   "pitfalls": [
+    "Easing everything, including impacts and sudden reactions, removes all force.",
+    "Naming clash: software 'ease-in' means starting slowly, while the classical principle talks about slowing into and out of poses; state the behaviour, not the word.",
+    "Flat interpolation at a key the motion should pass through creates an unwanted pause."
+   ],
+   "tools": [
+    "timing chart",
+    "interpolation curve (linear for impacts)"
+   ],
+   "params": {
+    "even": "0, 25, 50, 75, 100",
+    "accelerating": "0, 5, 20, 50, 100",
+    "decelerating": "0, 50, 80, 95, 100"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "more drawings near start and end",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 30,
+     "what": "in-between nearer one key; frame count and spacing",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 32,
+     "what": "reading a timing chart; example spacing sets",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 31,
+     "what": "software ease-in / ease-out",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 35,
+     "what": "impacts omit the slow-in",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 38,
+     "what": "linear for impacts, flat as automatic ease",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-arcs-for-in-betweens",
+   "name": "anim-arcs-for-in-betweens",
+   "title": "Move parts along arcs and check every in-between against the arc",
+   "vi": "Cho các bộ phận đi theo cung tròn và kiểm tra từng hình trung gian theo cung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep limbs, heads and thrown objects on natural curved paths so motion looks organic.",
+   "steps": [
+    "For each moving end point (hand, foot, head, tip of hair) draw the intended path as a light guide curve.",
+    "Generate limb in-betweens by rotating about the joint, not by sliding the end point along a straight line.",
+    "Use a parabola for anything in free flight.",
+    "Flatten the arc for very fast forward motion and widen turns taken at speed.",
+    "Plot the end point on every frame and fix any drawing that falls off the curve.",
+    "Reserve straight paths for mechanical things."
+   ],
+   "why": "Jointed bodies and thrown objects physically travel on curves; a straight interpolation of a fixed-length limb passes inside the arc, which shortens the limb in the middle and looks erratic.",
+   "pitfalls": [
+    "Linear blending of point positions between two key poses shortens limbs mid-move.",
+    "Confusing the midpoint in time, in angle and on screen.",
+    "A single off-arc in-between produces a visible twitch."
+   ],
+   "tools": [
+    "guide arc sketched and removed later",
+    "motion path of an end point"
+   ],
+   "params": {},
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "natural arcs and speed effects; fingertip example, guide arcs",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 34,
+     "what": "chord midpoint lies inside the arc",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 52,
+     "what": "tip path must be smooth",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-follow-through-drag-settle",
+   "name": "anim-follow-through-drag-settle",
+   "title": "Hair and cloth: drag at the start, overshoot at the stop, settle in two or three shrinking swings",
+   "vi": "Tóc và vải: trễ khi bắt đầu, vượt quá khi dừng, lắng lại sau hai ba nhịp nhỏ dần",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make loosely attached parts behave as separate masses pulled by the body.",
+   "steps": [
+    "Finish and lock the body animation first.",
+    "At the start of a move leave the loose part behind for a few frames (drag), bending away from the direction of travel.",
+    "During the move let it trail behind the attachment point.",
+    "When the body stops, keep the loose part going in the old direction for one to two frames past its rest shape.",
+    "Swing it back past rest, then again, each swing about half the size and shorter in time than the last.",
+    "Stop after two or three swings, on the rest shape.",
+    "Give stiffer or shorter material less lag and fewer swings."
+   ],
+   "why": "Things do not stop all at once: the driver changes velocity first and attached masses follow late because of inertia, losing energy on each swing.",
+   "pitfalls": [
+    "Everything stopping on the same frame makes the figure a rigid prop.",
+    "Five or six overshoots, or swings of equal length, look like jelly or a machine.",
+    "Overshoot at the stop with no drag at the start.",
+    "Putting the offset into the extreme poses so they stop reading."
+   ],
+   "tools": [
+    "separate layer for hair/cloth",
+    "straight-ahead drawing on top of pose-to-pose body"
+   ],
+   "params": {
+    "hair_cloth_lag": "3-4 frames at 12 drawings/s (about 6-8 frames at 24 fps on ones; my conversion)",
+    "overshoots": "2-3",
+    "decay": "each swing about half the previous, and shorter",
+    "stop_example": "body stops frame 10; hair furthest at 12, back at 13, at rest 14"
+   },
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "follow through, overlap, drag defined",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 11,
+     "what": "stopping part by part",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 47,
+     "what": "frame-by-frame hair stop",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 48,
+     "what": "lag per part",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 49,
+     "what": "number and decay of overshoots",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 51,
+     "what": "layers; offsets in breakdowns",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 53,
+     "what": "common faults",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 10,
+     "what": "torso as core, loose parts",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:anim-overlap-chain-offset",
+   "name": "anim-overlap-chain-offset",
+   "title": "Offset body parts and joint chains in time, driver first",
+   "vi": "Lệch thời gian giữa các bộ phận và các khớp trong chuỗi, bộ phận phát lực đi trước",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Break up a move so parts arrive one after another, and make tails, scarves and flags travel as a wave.",
+   "steps": [
+    "Name the driver of the move (hips for a jump, hand for a reach, eyes for a turn) and give it zero lag.",
+    "Delay each further part by a growing amount: chest, head, upper arm, hand.",
+    "In a chain delay each joint 1 to 3 frames after its parent at 24 fps.",
+    "Increase the swing amplitude toward the tip and let the tip settle last.",
+    "For a continuous wave: fix the root, draw one S-curve, and shift the crest toward the tip each frame.",
+    "Vary the lags; do not give every part the same delay.",
+    "Keep rigid parts rigid."
+   ],
+   "why": "Force travels outward from the part that produces it, so parts further down the chain respond later and with more travel.",
+   "pitfalls": [
+    "Uniform lag reads as one object on a delay.",
+    "Copying the same curve down the chain with only a time shift looks mechanical; amplitude must change too.",
+    "Lagging the driver makes the character look pulled instead of acting.",
+    "Moving the whole strand at once looks like a board."
+   ],
+   "tools": [
+    "per-part layers",
+    "motion path of the tip"
+   ],
+   "params": {
+    "lag_at_12_drawings_per_s": "chest 1, head 1-2, upper arm 2, hand 2-3, hair/cloth 3-4, tail tip 4-5",
+    "chain_delay_24fps": "1-3 frames per joint",
+    "wave_cycle": "8-12 frames per wave",
+    "head_turn_order": "eyes, head, shoulders, hips"
+   },
+   "requires": [
+    "anim-follow-through-drag-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "lag hierarchy",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 50,
+     "what": "driver leads; uniform lag fault",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 52,
+     "what": "per-joint delay, amplitude to tip",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 53,
+     "what": "shifted-copy fault",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 54,
+     "what": "travelling S-curve, 8-12 frames",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:anim-secondary-action-supports-main",
+   "name": "anim-secondary-action-supports-main",
+   "title": "Add secondary action that supports the main action, timed around it",
+   "vi": "Thêm hành động phụ để nâng đỡ hành động chính, đặt thời điểm quanh nó",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Enrich a main action (walk, jump, reaction) with smaller actions without stealing attention.",
+   "steps": [
+    "Animate the main action alone and confirm it reads.",
+    "Pick one or two supporting actions (arm swing, expression change, a prop in the hand).",
+    "Keep their amplitude clearly below the main action.",
+    "Place expression changes before or after a big body move, not in the middle of it.",
+    "Play it back; if the eye goes to the secondary action, reduce or remove it."
+   ],
+   "why": "Supporting actions add life and character, but the viewer can follow only one strong thing at a time.",
+   "pitfalls": [
+    "An expression change hidden inside a fast move is wasted work.",
+    "A secondary action that contradicts the mood of the main one."
+   ],
+   "tools": [],
+   "params": {
+    "expression_register": "about 12 frames (half a second) for an expression to be read"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "definition, rule and timing advice",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 25,
+     "what": "12 frames for an expression",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 7,
+     "what": "focus on what is relevant",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:anim-timing-ones-twos-threes",
+   "name": "anim-timing-ones-twos-threes",
+   "title": "Choose the exposure rate: ones, twos or threes",
+   "vi": "Chọn nhịp phơi hình: mỗi hình một, hai hoặc ba khung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Decide how many frames each drawing is held so motion reads at the right speed with the fewest drawings.",
+   "steps": [
+    "Work at 24 fps and default character motion to twos (12 drawings a second).",
+    "Switch to ones for very fast actions and impacts, and for anything locked to a moving camera or panning background.",
+    "Use threes (8 drawings a second) for slow acting and dialogue.",
+    "Do not go below about four drawings a second for anything meant to read as motion.",
+    "Mix rates inside a shot: a pose change on twos with a few frames on ones for the fast part.",
+    "Record the exposure per drawing in a sheet: drawing id, start frame, frames held."
+   ],
+   "why": "Speed on screen is the number of frames times the change per drawing; holding drawings two frames halves the work and is smooth enough for most motion, while fast motion needs every frame.",
+   "pitfalls": [
+    "Character on twos over a camera move on ones stutters visibly.",
+    "Fast action on twos looks choppy or is missed.",
+    "Confusing drawing numbers with frame numbers when retiming."
+   ],
+   "tools": [
+    "exposure sheet (X-sheet / dope sheet)"
+   ],
+   "params": {
+    "ones": "24 drawings/s",
+    "twos": "12 drawings/s",
+    "threes": "8 drawings/s",
+    "frames_per_step": "run 8 (fast 6, very fast 4), jog 10, march 12, walk 16, deliberate walk 18, slow walk or sneak 24"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "frame count sets speed and weight",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 20,
+     "what": "ones, twos, threes at 24 fps; mixed rates in one shot",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 21,
+     "what": "twos default, threes for dialogue",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 23,
+     "what": "ones for camera moves",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 24,
+     "what": "frames per step table",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 22,
+     "what": "exposure sheet and loops",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 33,
+     "what": "drawings vs intervals vs frames",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 35,
+     "what": "twos against a moving camera",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-holds-and-moving-holds",
+   "name": "anim-holds-and-moving-holds",
+   "title": "Hold poses long enough to read, and keep them alive with a moving hold",
+   "vi": "Giữ tư thế đủ lâu để người xem đọc được, và giữ cho nó sống bằng moving hold",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Give key poses and expressions time to register without the character freezing into a still image.",
+   "steps": [
+    "After arriving at an important pose, hold it: never 2 to 5 frames, at least 6.",
+    "Give a facial expression about 12 frames, 16 to 18 if the scene allows.",
+    "Instead of a frozen frame, alternate two almost identical drawings, or drift very slightly between two near-identical poses.",
+    "Let soft parts (hair, cloth) finish their settle during the hold.",
+    "End the hold cleanly; do not ease the hold into the next action."
+   ],
+   "why": "The viewer needs time to read a pose, but a completely static drawing among moving ones looks dead; a small residual motion preserves the illusion of life.",
+   "pitfalls": [
+    "Holds of 4 or 5 frames look like a mistake.",
+    "Holds of a second or more feel too long unless played for comedy.",
+    "A moving hold with too much motion stops being a pose."
+   ],
+   "tools": [
+    "trace-back drawing",
+    "duplicated key pose"
+   ],
+   "params": {
+    "min_hold": "6 frames",
+    "expression_hold": "12 frames (16-18 comfortable, 24+ too long)",
+    "accent_moving_hold": "alternate two poses 2 frames apart, at least 4 times"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "hold length limits; trace-back alternation",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 12,
+     "what": "definition of the moving hold",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 37,
+     "what": "hold vs moving hold in blocking",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 43,
+     "what": "accent sustained by alternating poses",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 11,
+     "what": "moving hold in the five cases",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-exaggeration-with-restraint",
+   "name": "anim-exaggeration-with-restraint",
+   "title": "Push poses and motion beyond reality, in balance",
+   "vi": "Cường điệu tư thế và chuyển động vượt thực tế, nhưng có chừng mực",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make actions and emotions read clearly and feel lively instead of stiffly realistic.",
+   "steps": [
+    "Start from the believable version of the pose or move.",
+    "Push the extreme poses further along their line of action (deeper crouch, longer stretch, wider eyes).",
+    "Put the most extreme drawing on the accent and settle back to a milder pose that is held.",
+    "Match the amount to the style: little for realism, a lot for caricature.",
+    "Exaggerate one or two elements in a scene and keep the others quieter."
+   ],
+   "why": "An exact copy of real motion looks flat when drawn; pushing it restores the impression of energy the viewer would get from the real thing.",
+   "pitfalls": [
+    "Exaggerating everything at once confuses the viewer.",
+    "Breaking volume or proportions while pushing a pose."
+   ],
+   "tools": [],
+   "params": {
+    "accent_then_settle": "accent is the most extreme pose; settle is a milder version of it"
+   },
+   "requires": [
+    "anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "definition, levels, restraint",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 42,
+     "what": "accent more extreme than settle",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 3,
+     "what": "Disney pushed squash and stretch but kept volume",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-solid-drawing-avoid-twins",
+   "name": "anim-solid-drawing-avoid-twins",
+   "title": "Keep forms three-dimensional and break left-right symmetry",
+   "vi": "Giữ hình khối ba chiều và phá đối xứng trái phải",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make each pose look like a body with volume and weight, not a flat symmetrical symbol.",
+   "steps": [
+    "Build the figure from volumes with overlap and a clear balance over the supporting foot.",
+    "Offset left and right limbs in every pose: different angles, heights or timing.",
+    "Tilt shoulders against hips where the action allows.",
+    "Check the pose still has depth cues (which arm is in front, which leg carries weight)."
+   ],
+   "why": "Mirrored 'twin' poses do not occur in living bodies under gravity, so they read as lifeless.",
+   "pitfalls": [
+    "Both arms and both legs doing exactly the same thing at the same time.",
+    "Losing volume from one drawing to the next."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "3D forms and the twins warning",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 50,
+     "what": "parts on different timing",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-appeal-readable-design",
+   "name": "anim-appeal-readable-design",
+   "title": "Design for appeal: simple, readable shapes and poses",
+   "vi": "Thiết kế có sức hút: hình và tư thế đơn giản, dễ đọc",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make the audience want to watch the character, whether hero or villain.",
+   "steps": [
+    "Keep the face simple enough to read at a glance.",
+    "For a likeable character use symmetrical or baby-like facial proportions.",
+    "Compose each pose so it is clear and uncluttered.",
+    "Give villains the same clarity; appeal is about interest, not niceness."
+   ],
+   "why": "Charisma in a drawn character comes from clarity and readable design; complicated faces and muddled poses push the viewer away.",
+   "pitfalls": [
+    "Over-detailed faces that are hard to read.",
+    "Awkward pose composition even on a good design."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "definition and techniques",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 3,
+     "what": "simple shape as sufficient anatomy",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-jump-mechanics",
+   "name": "anim-jump-mechanics",
+   "title": "Animate a jump: crouch, push-off, arc with a slow top, contact, absorb, recover",
+   "vi": "Diễn hoạt cú nhảy: nhún lấy đà, bật lên, bay theo cung chậm ở đỉnh, chạm đất, nhún hãm, đứng dậy",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Produce a standing jump with weight, using a fixed set of key poses and frame positions.",
+   "steps": [
+    "Frame 1: standing at rest.",
+    "Frame 9: anticipation crouch, hips lowered with feet planted, arms drawn back.",
+    "Frame 13: push-off, body fully extended and tall, arms swinging forward, feet still touching the floor.",
+    "Frame 20: top of the flight, ankles tucked up, arms reaching forward.",
+    "Frame 30: contact, feet on the ground line under the body.",
+    "Frame 33: absorption, hips lowered and knees bent, arms down.",
+    "Frame 40: recovered to standing, arms settling at the sides.",
+    "Space the rise so it slows toward the top and the fall so it speeds up toward contact.",
+    "Add breakdowns for when the feet leave and land and for the spine bend at take-off and landing."
+   ],
+   "why": "The crouch is the anticipation that stores energy, the hips drive the move, gravity gives the slow top and accelerating fall, and the knees absorb the landing; missing any stage removes the sense of weight.",
+   "pitfalls": [
+    "Floaty jump: crouch too shallow, push-off too weak, or even spacing in the air.",
+    "Legs left hanging straight toward the floor during flight.",
+    "Feet lifting during the crouch.",
+    "Fixing a landing by squashing the body before the feet are correctly on the ground line."
+   ],
+   "tools": [
+    "pose-to-pose blocking",
+    "side view"
+   ],
+   "params": {
+    "fps": "24",
+    "total": "40 frames (about 1.7 s)",
+    "key_frames": "1 rest, 9 crouch, 13 push-off, 20 apex, 30 contact, 33 absorb, 40 recover",
+    "loop_variant": "32-frame cycle: 1 land, 5 dip, 10 slight rise, 17 deep crouch, 22 extend, 24 airborne, 27 peak"
+   },
+   "requires": [
+    "anim-anticipation-before-action",
+    "anim-slow-in-slow-out-spacing",
+    "anim-arcs-for-in-betweens"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "seven poses with frame numbers",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 40,
+     "what": "slow top, fast descent, faults",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 41,
+     "what": "32-frame looping jump",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 38,
+     "what": "golden poses and breakdowns of the jump",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 50,
+     "what": "hips drive a jump",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 1,
+     "what": "stretch in flight, squash at impact",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-blink-timing",
+   "name": "anim-blink-timing",
+   "title": "Animate a blink with three eye drawings: shut fast, open through a half state",
+   "vi": "Diễn hoạt chớp mắt bằng ba hình mắt: nhắm nhanh, mở qua trạng thái hé",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Add natural blinks to a held or acting character with minimal drawings.",
+   "steps": [
+    "Prepare three eye states on the same registration: open, closed, half open (slightly narrowed).",
+    "Derive the closed eye from the open one so the lid line sits in the right place; drop the white, iris and highlight.",
+    "Expose in the order open, closed, half, open: no in-between on the way down, one on the way up.",
+    "Hold the closed and half drawings only a few frames each.",
+    "Space blinks irregularly, a few seconds apart.",
+    "For an acting blink add a small head dip while the lids close and a slight lift and wider eyes after.",
+    "Place a blink in the middle of a head turn."
+   ],
+   "why": "A real blink is over in a small fraction of a second and happens every few seconds; an eye that never blinks looks dead, and a blink tied to a head move or a thought reads as intention.",
+   "pitfalls": [
+    "Regular, metronomic blinks look robotic.",
+    "A blink with only the lids moving reads weakly in an acting shot.",
+    "Holding the eye closed too long reads as sleepiness."
+   ],
+   "tools": [
+    "onion skin to trace the closed eye over the open one",
+    "separate eye layer"
+   ],
+   "params": {
+    "drawings": "open, closed, half",
+    "exposure_source": "closed 4 frames, half 2 frames at 24 fps (tutorial values)",
+    "real_duration": "100-400 ms, about 2.5-10 frames at 24 fps (conversion mine)",
+    "interval": "2-10 s between blinks at rest; about 17 per minute"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "three drawings, order and holds",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 45,
+     "what": "duration and rate of real blinks",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 44,
+     "what": "blink built as a small take; blink in a head turn",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:anim-take-anticipation-accent-settle",
+   "name": "anim-take-anticipation-accent-settle",
+   "title": "Time a reaction as start, anticipation, accent, settle",
+   "vi": "Canh nhịp một phản ứng: bắt đầu, lấy đà, nhấn, lắng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a character visibly react (surprise, realisation, a change of mood) with a snappy, readable rhythm.",
+   "steps": [
+    "Start pose: the character has just noticed something.",
+    "Anticipation: a smaller move the opposite way (head down, shoulders up, eyes shut), 4 to 6 frames, eased heavily in and out.",
+    "Accent: the most extreme pose (head up, shoulders down, eyes wide), reached in 7 frames with no easing, or popped in 1 frame.",
+    "Settle: ease over about 7 frames into a milder version of the accent and hold that.",
+    "Optional: precede with a 12-frame pre-anticipation, or sustain the accent by alternating two close poses every 2 frames."
+   ],
+   "why": "Contrast in timing (slow wind-up, abrupt accent, soft settle) is what makes the accent felt; the settle pose is the one the audience actually reads.",
+   "pitfalls": [
+    "Easing into the accent kills the snap.",
+    "Holding the extreme accent instead of the settle looks strained.",
+    "No anticipation makes the accent look like a jump cut."
+   ],
+   "tools": [
+    "pose-to-pose blocking"
+   ],
+   "params": {
+    "basic_24fps": "anticipation 4 f, accent 7 f, settle 7 f",
+    "snappy_24fps": "anticipation 6 f, accent 1 f (pop), settle 7 f",
+    "pre_anticipation": "12 f"
+   },
+   "requires": [
+    "anim-anticipation-before-action",
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "four poses and basic timing",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 43,
+     "what": "pop, pre-anticipation, held accent",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 44,
+     "what": "the same pattern on small actions",
+     "source": "doc:animation-principles-timing"
+    },
+    {
+     "obs": 6,
+     "what": "anticipation and reaction poses",
+     "source": "doc:animation-principles-timing"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:animation-principles-timing"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-line-of-action-first",
+   "name": "char-line-of-action-first",
+   "title": "Start every pose with one line of action, then hang the masses on it",
+   "vi": "Bắt đầu mỗi tư thế bằng một đường hành động (line of action), rồi treo các khối lên đó",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Get a pose that reads as alive before any detail exists; use it for every key pose of a character.",
+   "steps": [
+    "Decide what the pose is doing and draw one simple curve from the head down the spine (to the supporting foot for a standing figure).",
+    "Keep it a single C-like curve; push the curvature further than feels natural if the pose looks stiff.",
+    "Optionally add a second line for the arms.",
+    "Hang the torso and hips along the curve, then head and limbs, still as loose shapes.",
+    "Only when the gesture reads, start measuring proportions and adding detail."
+   ],
+   "why": "The amount of curve in the main line is what carries attitude, force and movement, and gesture work deliberately postpones measuring and refining; a pose built detail-first tends to stiffen.",
+   "pitfalls": [
+    "A straight action line gives a stiff pose.",
+    "The line-of-action article warns against an S-shaped or squiggly main line; S-curves are named elsewhere as a general compositional curve, so keep the S for secondary rhythms.",
+    "Starting to erase and refine means the gesture phase has ended; do not do it before the whole pose is down."
+   ],
+   "tools": [
+    "pencil or any rough brush",
+    "whole-arm strokes"
+   ],
+   "params": {
+    "time_to_find_line": "about 2 seconds",
+    "gesture_duration": "5 s - 2 min (classes: 1-3 min)",
+    "line_shape": "one simple curve, not straight, not S"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "line down the spine, first mark, curve = attitude, found in ~2 s",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 3,
+     "what": "single curve, torso and hips hung on it before detail",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 0,
+     "what": "pose durations; rhythm lines first; measuring and refining is a later phase",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 1,
+     "what": "whole-arm strokes, gesture first in every figure",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 4,
+     "what": "curves more dynamic than straights; C and S types",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-weight-shift-contrapposto",
+   "name": "char-weight-shift-contrapposto",
+   "title": "Tilt hips and shoulders in opposite directions to show weight",
+   "vi": "Nghiêng hông và vai ngược chiều nhau để thể hiện trọng lượng (contrapposto)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make a standing character look relaxed and alive instead of standing to attention.",
+   "steps": [
+    "Choose the weight-bearing leg and keep it straight or nearly straight under the body.",
+    "Raise the hip on that side; bend the other (free) leg slightly.",
+    "Tilt the shoulder line the other way: lower shoulder above the higher hip.",
+    "Break any remaining mirror symmetry between left and right arms and legs."
+   ],
+   "why": "Opposed tilts are what a body does when weight rests on one foot; the pose implies motion before and after the moment and avoids the lifeless look of mirrored halves.",
+   "pitfalls": [
+    "'Twins': both arms or both legs doing the same thing in mirror image.",
+    "Tilting hips and shoulders the same way reads as falling over rather than resting."
+   ],
+   "tools": [],
+   "params": {
+    "engaged_leg": "straight or slightly bent",
+    "free_leg": "slightly bent",
+    "tilt_rule": "higher hip and lower shoulder on the same side"
+   },
+   "requires": [
+    "char-line-of-action-first"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "weight on one foot, opposite hip and shoulder levels",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 6,
+     "what": "mirror-image 'twins' look lifeless; weight and balance",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-construct-from-volumes",
+   "name": "char-construct-from-volumes",
+   "title": "Build the figure from simple solids before drawing contours",
+   "vi": "Dựng nhân vật từ các khối đơn giản trước khi vẽ đường viền",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Keep a character's forms consistent from any angle and give them volume and weight.",
+   "steps": [
+    "Over the gesture, place a sphere or oval for the cranium and a cylinder (or cone/tapered block) for the torso.",
+    "Add cylinders for upper and lower limbs and simple blocks for hands and feet.",
+    "Check the stack for balance and overlap: which solid is in front of which.",
+    "Refine the solids towards the real contour, then add hair, clothing and features on top."
+   ],
+   "why": "The same solids can be turned to any view, so a character designed as solids survives rotation, and overlapping volumes read as depth where a traced outline reads flat.",
+   "pitfalls": [
+    "Drawing a flat outline first and trying to add volume afterwards.",
+    "Forgetting that a thin character still has mass; vary the silhouette."
+   ],
+   "tools": [],
+   "params": {
+    "head": "sphere / oval",
+    "torso": "cylinder or cone",
+    "limbs": "cylinders"
+   },
+   "requires": [
+    "char-line-of-action-first"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "sphere for cranium, cylinder for torso, then refine",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 8,
+     "what": "oval head, cylinder limbs, cone torso keep shapes consistent in rotation",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 6,
+     "what": "forms as 3D with volume, weight, balance",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-head-height-proportions",
+   "name": "char-head-height-proportions",
+   "title": "Set proportions in head units: realistic, stylised or chibi",
+   "vi": "Đặt tỉ lệ theo số đầu: tả thực, cách điệu hoặc chibi",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Choose how tall a character is in heads and where the landmarks fall, so every drawing of it uses the same measurements.",
+   "steps": [
+    "Take the head (crown to chin) as the unit and decide the total: about 7.5 for an average adult, 8 idealised, 8.5 heroic.",
+    "For a realistic figure put mid-height at the hip joints, legs at 3.5-4 heads, arms at about 3 heads, hand about one face long.",
+    "For a stylised figure enlarge the head and shorten the torso (one tutorial goes from 8 3/4 to about 6 3/4 heads this way).",
+    "For chibi make the head one third to one half of the total height, with stubby limbs and a small rounded body.",
+    "For a cuter read, enlarge cranium and eyes and shrink nose, mouth and jaw; shorten and thicken the limbs.",
+    "Record the chosen landmark heights on the construction sheet."
+   ],
+   "why": "Viewers judge human proportion very sensitively, and head count is the main dial between realistic, heroic, cartoon and super-deformed looks; baby-like proportions (big rounded head, big eyes, short thick limbs) are what reads as cute and appealing.",
+   "pitfalls": [
+    "The canon numbers are for a standing figure; foreshortened poses will not measure the same.",
+    "The sources give no head count for child or 'ordinary cartoon' characters; values between chibi (2-3) and realistic (7.5) are a design choice, not a sourced rule.",
+    "Shrinking the body without simplifying detail: chibi drops small detail such as clothing folds."
+   ],
+   "tools": [],
+   "params": {
+    "average_adult": "7.5 heads",
+    "ideal": "8 heads",
+    "heroic": "8.5 heads",
+    "legs_floor_to_crotch": "3.5-4 heads",
+    "arms": "about 3 heads",
+    "chibi_head": "1/3 to 1/2 of total height (2-3 heads tall)",
+    "tutorial_landmarks_8_modules": "chest 2, waist ~3, groin 4, knees 6, ankles 8"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "7.5 / 8 / 8.5 heads, leg and arm lengths, mid-height",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 1,
+     "what": "canon applies to a standing pose; proportion errors are noticed",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 10,
+     "what": "module landmarks and 8 3/4 to 6 3/4 stylisation",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 11,
+     "what": "head 1/3-1/2 of height, simplification",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 12,
+     "what": "baby schema features and their use in cartoons",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-shape-language-pick",
+   "name": "char-shape-language-pick",
+   "title": "Choose a dominant shape family for the character's personality",
+   "vi": "Chọn họ hình chủ đạo (tròn / vuông / tam giác) theo tính cách nhân vật",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make a design say 'friendly', 'solid' or 'dangerous' before any detail or colour is added.",
+   "steps": [
+    "Name the trait to communicate and pick the family: round for friendly and soft, boxy for stable and strong, pointed for dangerous, fast or cunning.",
+    "Block the whole character in that family in the first sketch (head, torso, hair mass, props).",
+    "Add a second family in one place to show another side or to make a contrast near the face.",
+    "Compare with the other characters and the background: similar shapes for allies or harmony, contrasting shapes for opposition."
+   ],
+   "why": "The associations with basic shapes are already in the viewer, so the body mass communicates personality instantly; contrast of straights against curves also guides the eye.",
+   "pitfalls": [
+    "Mixing all three families evenly leaves no dominant read.",
+    "Subverting the convention (a round villain) only works when done deliberately."
+   ],
+   "tools": [],
+   "params": {
+    "round": "friendly, approachable, safe, soft",
+    "square": "stable, strong, reliable (also stubborn)",
+    "triangle": "danger, unpredictability, movement, cunning",
+    "line_direction": "horizontal calm / vertical power / diagonal tension"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "meanings of circle, square, triangle and line directions",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 15,
+     "what": "mixing shapes; relations between characters and background",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 16,
+     "what": "one dominant family with contrasting family at the focal point",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 12,
+     "what": "rounded, baby-like forms raise appeal",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-silhouette-test",
+   "name": "char-silhouette-test",
+   "title": "Check the design and each key pose as a solid black silhouette",
+   "vi": "Kiểm tra thiết kế và từng tư thế chính bằng bóng đen đặc (silhouette)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Confirm the character is recognisable and the action readable from outline alone.",
+   "steps": [
+    "Fill the whole figure with one flat colour, no interior lines.",
+    "Ask whether the character can still be identified and whether the pose says what it is doing.",
+    "If limbs or props are lost inside the body mass, move them out so they break the outline.",
+    "For faces and gestures that must be read, prefer a profile or three-quarter angle.",
+    "Repeat at small size."
+   ],
+   "why": "The silhouette is the most immediately recognisable shape of a character and carries a surprising amount of information; designs and poses that are hard to read lose appeal.",
+   "pitfalls": [
+    "Judging readability only with line and colour present.",
+    "The 'move limbs clear of the body' step is the usual studio reading of this test (heuristic, not spelled out in the pages read)."
+   ],
+   "tools": [],
+   "params": {
+    "fill": "single flat colour, usually black, on a light ground"
+   },
+   "requires": [
+    "char-shape-language-pick"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "definition; most recognisable shape; profile clarity",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 15,
+     "what": "identifiable as a plain black silhouette",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 16,
+     "what": "clear silhouette planned before detail",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 13,
+     "what": "hard-to-read designs and poses reduce appeal",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:char-model-sheet-turnaround",
+   "name": "char-model-sheet-turnaround",
+   "title": "Make a model pack: construction, turnaround, colour, expressions, poses",
+   "vi": "Làm bộ model sheet: dựng hình, xoay góc (turnaround), màu, biểu cảm, tư thế",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Fix a character once so that every later drawing, by anyone or by code, matches.",
+   "steps": [
+    "Construction sheet: front and profile built from simple shapes with the head-unit landmarks marked.",
+    "Head turnaround: front, three-quarter, profile, rear, linked by horizontal guides through eye centres, eyebrows, chin and shoulders.",
+    "Body turnaround: reuse the construction figure for each view in a simple pose, then add clothing; derive back views from flipped front views and correct them.",
+    "Colour sheet: list every colour the character uses.",
+    "Expression sheet: about six heads (joy, sadness, anger, surprise, suspicion, boredom), changing mainly eyes, brows and mouth.",
+    "Pose sheet: four or five full-length characteristic poses held to the construction proportions.",
+    "Add notes on head shape, hair, eye and mouth size and placement, plus hands and feet."
+   ],
+   "why": "A model sheet is the shared template that makes many drawings look like one hand's work; horizontal guides across the views are what keep features at the same height as the character turns.",
+   "pitfalls": [
+    "Drawing each view freehand without guides: features drift up and down between views.",
+    "Treating the flipped front as a finished back view; head back, posture and visible fingers and toes differ.",
+    "Skipping the three-quarter view, which is the one that must agree with both front and profile."
+   ],
+   "tools": [
+    "ruler / guide lines",
+    "symmetry ruler for the front view",
+    "tracing or flipped copy for back views"
+   ],
+   "params": {
+    "head_views_min": "front, rear, profile, three-quarter",
+    "expressions_min": "6",
+    "poses": "4-5 full length",
+    "guides": "eye centres, eyebrows, chin, shoulders"
+   },
+   "requires": [
+    "char-construct-from-volumes",
+    "char-head-height-proportions"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "contents of a model sheet",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 20,
+     "what": "order of sheets, views, guide lines",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 21,
+     "what": "expression list and pose sheet",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 22,
+     "what": "view order, matching heights, flipped back views, alignment",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 8,
+     "what": "solids keep shapes consistent as the character turns",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 19,
+     "what": "model sheets with turnarounds, poses, expressions in production",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:char-stay-on-model",
+   "name": "char-stay-on-model",
+   "title": "Keep every drawing on model by checking it against the sheet",
+   "vi": "Giữ nhân vật đúng mẫu (on model) bằng cách đối chiếu từng hình với model sheet",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Stop a character's proportions, features and colours drifting between shots and between artists.",
+   "steps": [
+    "Decide how tight the model is: which measurements may never change and which may stretch for expression.",
+    "Draw roughs freely, then at clean-up restore every model-sheet detail (proportions, hair shape, eye and mouth placement, costume).",
+    "Compare head count and landmark heights of the cleaned drawing with the construction sheet.",
+    "Take colours only from the colour sheet."
+   ],
+   "why": "Consistency is a production property: the clean-up pass exists to put the model-sheet details back, and the allowed looseness is a deliberate style decision balancing expressiveness against smooth, consistent animation.",
+   "pitfalls": [
+    "Letting an exaggerated key pose change the base proportions permanently.",
+    "Checking only faces: hands, feet and costume go off model first when they are not on the sheet."
+   ],
+   "tools": [
+    "model sheet",
+    "colour sheet"
+   ],
+   "params": {
+    "tightness": "set by the director / style; trade-off expressiveness vs consistency"
+   },
+   "requires": [
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "purpose: many artists, one look; off-model; director sets allowed deviation; tightness trade-off",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 19,
+     "what": "clean-up restores every model-sheet detail; colour workbook",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 21,
+     "what": "poses cleaned up to construction-sheet proportions",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:line-weight-hierarchy-cleanup",
+   "name": "line-weight-hierarchy-cleanup",
+   "title": "Clean-up line weight: heavier outline and undersides, thinner inside, lost at contacts",
+   "vi": "Độ dày nét khi clean-up: viền ngoài và mặt dưới dày hơn, nét trong mảnh hơn, mất nét ở chỗ tiếp xúc",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Give flat line art mass and depth without hatching, while keeping it repeatable across frames.",
+   "steps": [
+    "Pick the method at the pencil stage: near-uniform (animation-friendly), bottom-heavy, or bottom-heavy with lines lost at contact points.",
+    "Draw the outer contour slightly heavier than interior lines.",
+    "Thicken lines toward the underside of each form so they double as shadow.",
+    "Where two forms touch or rest on each other, let the line thin and disappear.",
+    "Keep width variation smooth along a stroke (swelling and tapering, not jitter).",
+    "For animation keep the scheme simple enough to repeat on every frame."
+   ],
+   "why": "Line thickness can itself describe weight and light; uniform lines are easiest to reproduce but push all depth onto colour, while bottom-heavy lines carry mass on their own and lost lines at contacts stop objects looking as if they float.",
+   "pitfalls": [
+    "Vector or heavily stabilised lines with no width variation look mechanical.",
+    "Bottom-heavy lines without thinning at contacts can make stacked forms look as if they float.",
+    "The pages read give no numeric ratio between outline and interior width; any ratio is a heuristic."
+   ],
+   "tools": [
+    "pressure-sensitive pen",
+    "pressure curve (concave for thin lines, convex for full strokes)",
+    "stabiliser around 50"
+   ],
+   "params": {
+    "outline_vs_interior": "outline slightly heavier (no number in source)",
+    "underside": "heavier",
+    "contact_points": "thin out to nothing",
+    "sketch_opacity_for_inking": "about 10%"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "three line-weight methods and when to use each",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 23,
+     "what": "long strokes from the arm; sketch at ~10% under the ink; pressure gives swell; over-smoothing and vector lines look mechanical",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 24,
+     "what": "line thickness as part of composition; ink is solid black",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:colour-cel-shadow-one-tone",
+   "name": "colour-cel-shadow-one-tone",
+   "title": "Cel-shade with one hard-edged shadow tone placed from a single light direction",
+   "vi": "Tô bóng cel bằng một tông bóng mép cứng, đặt theo một hướng sáng duy nhất",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Turn flats into a lit, three-dimensional-looking character with the least possible number of shapes.",
+   "steps": [
+    "Choose one light direction for the shot (a key light is typically 30-45 degrees to one side and 30-45 degrees above) and keep it for every element.",
+    "Think of each form as planes: mark the planes that face away from the light.",
+    "Add the near-permanent shadow areas: under the brow, under the nose, under the chin, plus the far side of the nose and of each limb.",
+    "Draw those areas as closed hard-edged shapes on a layer above the flats, clipped or masked to the figure so they can overshoot the outline.",
+    "Fill them with a single dark desaturated blue or purple on Multiply at about 50%, so each base colour yields its own shadow colour.",
+    "Add a second, deeper pass only where needed; stop at two."
+   ],
+   "why": "Cel shading is smooth lighting quantised to a few flat steps, so the only decisions are where the light/shadow boundary runs and what the one shadow colour is; a single multiplied shadow colour keeps all materials consistent with one light source.",
+   "pitfalls": [
+    "Shadows that follow the outline as an even border instead of the planes facing away from the light.",
+    "Different light directions on different parts of the same figure.",
+    "More than two or three shadow steps stops reading as cel shading.",
+    "Without a mask or clip the shadow spills outside the silhouette; shrink the mask a little so its edge hides under the line."
+   ],
+   "tools": [
+    "Multiply layer",
+    "layer mask / clip to flats",
+    "lasso + fill"
+   ],
+   "params": {
+    "shadow_layer": "Multiply, about 50% opacity",
+    "shadow_colour": "one dark desaturated blue or purple",
+    "tones": "base + 1 shadow (optionally a 2nd deeper shadow)",
+    "mask_shrink": "about 2 px",
+    "key_light": "30-45 deg to the side, 30-45 deg above"
+   },
+   "requires": [
+    "colour-flats-first-closed-shapes"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "quantised lighting, solid blocks of shade",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 32,
+     "what": "planes facing away from the light; always-shadow areas of the face",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 33,
+     "what": "Multiply 50%, one desaturated blue/purple",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 34,
+     "what": "one consistent light direction; mask shrunk 2 px; at most 2-3 passes",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 37,
+     "what": "key light angles; fill lifts shadows",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 30,
+     "what": "decide light direction at sketch stage; hard opaque shadow shapes",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 26,
+     "what": "shading left to the colour stage rather than the ink",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:colour-highlight-and-rim-light",
+   "name": "colour-highlight-and-rim-light",
+   "title": "Add small highlights toward the key light and a sparse rim light opposite it",
+   "vi": "Thêm điểm sáng nhỏ về phía nguồn sáng chính và viền sáng (rim light) thưa ở phía đối diện",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Finish a cel-shaded figure so it pops from the background and its shadow side does not go dead.",
+   "steps": [
+    "On a separate layer above the shadows, place highlight shapes on the planes most squarely facing the light.",
+    "Use a warm pale colour (pale yellow) on Screen when shadows are cool; Overlay / Soft Light with pale blue then white is an alternative.",
+    "For rim light, add a thin light edge on the side opposite the main light, inside the shadow area.",
+    "Take the rim colour from the background (an accent hue in the scene).",
+    "Limit rim light to a few edges such as the head, a shoulder and a sleeve."
+   ],
+   "why": "A light from behind draws a bright contour that separates the subject from the background and adds depth, while highlights in the opposite temperature to the shadows strengthen the sense of one coloured light source.",
+   "pitfalls": [
+    "Rim light on every edge weakens the effect.",
+    "A rim on the same side as the key light is just a bigger highlight and gives no separation.",
+    "A back light much stronger than the key turns the figure into a silhouette; fine if intended."
+   ],
+   "tools": [
+    "Screen layer",
+    "Overlay / Soft Light layer"
+   ],
+   "params": {
+    "highlight_layer": "Screen about 75% (example), warm pale yellow",
+    "rim_layer": "Screen, accent colour from background, opposite the key",
+    "silhouette_ratio": "back light about 16x the key"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "highlights on Screen ~75% in warm pale yellow",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 35,
+     "what": "rim on Screen opposite the main light, background accent colour, used sparingly",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 36,
+     "what": "glowing edge, separation, 16x gives silhouette",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 37,
+     "what": "back light draws a rim that separates the contour",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 30,
+     "what": "highlights on their own layer",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:colour-limited-palette-scheme",
+   "name": "colour-limited-palette-scheme",
+   "title": "Pick a limited palette from one colour scheme and fix it on a colour sheet",
+   "vi": "Chọn bảng màu giới hạn theo một sơ đồ màu và cố định trên colour sheet",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Keep characters and backgrounds harmonious and the design readable with few colours.",
+   "steps": [
+    "Choose a scheme: analogous for unity, complementary or split-complementary for contrast, triadic for balanced variety.",
+    "Make one hue dominant and give the others supporting roles; if four hues are used, subdue three.",
+    "Add one accent from the opposite temperature (accented analogous).",
+    "Fill out the palette with neutrals rather than more hues.",
+    "Write every colour on the character's colour sheet and coordinate it with the background colours."
+   ],
+   "why": "Hue relationships on the wheel predict how much contrast a palette has, and a fixed sheet is what keeps characters consistent with each other and with their backgrounds; flat-colour styles work with little visual detail, which is part of why they read clearly.",
+   "pitfalls": [
+    "Equal amounts of several saturated hues look unbalanced.",
+    "Greys shift toward the complement of a neighbouring saturated colour; check neutrals in context.",
+    "Black next to a colour lowers its apparent saturation.",
+    "Too many close shades of one hue cannot be told apart (roughly 5-8 are distinguishable)."
+   ],
+   "tools": [
+    "colour wheel",
+    "colour sheet / colour workbook"
+   ],
+   "params": {
+    "analogous": "base +/- 30 deg",
+    "split_complementary": "base, 150 deg, 210 deg",
+    "triadic": "120 deg apart",
+    "tetradic": "two complementary pairs, one dominant",
+    "distinguishable_shades_per_hue": "about 5-8"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "scheme definitions and angles; accented analogous",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 42,
+     "what": "neutrals, effect of black, 5-8 shades",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 19,
+     "what": "colour stylists and workbook keep backgrounds in harmony with characters",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 20,
+     "what": "colour sheet fixes every colour",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 26,
+     "what": "historic fixed palettes of 64 / 125 colours",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 31,
+     "what": "low visual detail aids clarity",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:colour-warm-cool-contrast",
+   "name": "colour-warm-cool-contrast",
+   "title": "Oppose warm light and cool shadow (or the reverse) for depth and mood",
+   "vi": "Đối lập sáng ấm với bóng lạnh (hoặc ngược lại) để tạo chiều sâu và không khí",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Make light feel coloured and separate planes in space using temperature as well as value.",
+   "steps": [
+    "Decide the temperature of the light: warm (lamp, sunset) or cool (overcast, moonlight).",
+    "Put the shadow colour on the other side of the wheel from the light: cool blue/purple shadows under warm light.",
+    "Put highlights in the light's temperature.",
+    "Use warm colours for what should come forward and cool ones for what should recede.",
+    "Darken colours toward the shadow by mixing toward the complement rather than adding plain black."
+   ],
+   "why": "The strongest temperature contrast lies between red-orange and greenish blue; warm colours tend to advance and cool ones to recede, and darkening with black shifts hue while the complement neutralises cleanly.",
+   "pitfalls": [
+    "Shadows made by adding black look dirty and can drift toward green.",
+    "Warm and cool at equal strength everywhere cancels the effect; let one dominate and the other accent.",
+    "The pages read state the warm-highlight / cool-shadow pairing as tutorial practice, not as a physical law."
+   ],
+   "tools": [],
+   "params": {
+    "warm_hues": "red through yellow, browns",
+    "cool_hues": "blue-green through blue-violet, most greys",
+    "max_contrast_pair": "red-orange vs greenish blue"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "warm and cool hue ranges; advance and recede",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 33,
+     "what": "warm pale-yellow highlights against cool blue/purple shadows",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 44,
+     "what": "black and white shift hue; complement darkens without drift",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 41,
+     "what": "warm accent in a cool palette or the reverse",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 50,
+     "what": "warm palette where the flame reaches, cool elsewhere",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:colour-value-contrast-focal-point",
+   "name": "colour-value-contrast-focal-point",
+   "title": "Reserve the strongest value contrast and saturation for the focal point",
+   "vi": "Dành độ tương phản sáng-tối và độ bão hoà mạnh nhất cho điểm nhấn (focal point)",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Steer the viewer's eye to the face or the key prop in a shot.",
+   "steps": [
+    "Name the one thing the shot is about.",
+    "View the picture in greyscale and check that the lightest-against-darkest meeting is at that spot.",
+    "Lower contrast, saturation and detail everywhere else, most of all toward the frame edges.",
+    "Keep the darkest accents (e.g. eye lines) at the focal point.",
+    "In dark scenes, let the light source or what it lights be the focal point."
+   ],
+   "why": "Bright areas and small high-contrast elements attract attention out of proportion to their size, and contrast between detailed and plain areas tells the eye where to go; value contrast is also what makes form look lit and solid.",
+   "pitfalls": [
+    "Equal contrast everywhere gives pattern, not a picture with a centre of interest.",
+    "A bright, saturated background object stealing attention from the face.",
+    "Judging only in colour: two different hues can have the same value and merge."
+   ],
+   "tools": [
+    "greyscale check"
+   ],
+   "params": {
+    "focal_point": "highest value contrast, sharpest edges, highest saturation",
+    "elsewhere": "lower contrast, less detail"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "value contrast, bright areas and small high-contrast elements draw the eye",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 49,
+     "what": "greyscale value check; focal point sharper and more saturated; lights are focal points",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 39,
+     "what": "darkest lines kept at the eyes to hold attention",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 51,
+     "what": "one clear idea; light and shadow as staging tools",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 50,
+     "what": "flame brightest, everything else mid to dark",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 1
+   }
+  },
+  {
+   "id": "sk:colour-light-vs-local-night-lamp",
+   "name": "colour-light-vs-local-night-lamp",
+   "title": "Relight local colours for moonlit night versus warm lamp light",
+   "vi": "Đổi màu vật theo ánh sáng: đêm trăng (lạnh) so với đèn ấm",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Show the same character under a cool night ambience and under a warm lamp without repainting the design.",
+   "steps": [
+    "Keep the colour sheet as the local colours (appearance under neutral white light).",
+    "Night state: push every local colour toward blue, lower its value (film darkens about two stops) and raise contrast; darken reds more than blues and greens.",
+    "Lamp state: only where the lamp's light reaches, use the warm palette; leave the rest in the cool night palette.",
+    "Make the lamp itself the brightest element and add a glow around it; keep everything else mid to dark.",
+    "Give each light its own direction: shadows from the lamp fall away from the lamp, moon rim light comes from behind.",
+    "Tie the character to the scene by multiplying it with the scene's ambient colour at partial opacity."
+   ],
+   "why": "What we see is local colour modified by the colour and strength of the light; in dim light the eye's sensitivity shifts toward blue-green so reds go dark and moonlit scenes read as bluish, while a nearby warm source overrides that only within its short reach.",
+   "pitfalls": [
+    "Night as 'daytime but darker': it needs the hue shift, the contrast change and visible light sources.",
+    "Keeping reds bright and saturated in moonlight.",
+    "A warm lamp lighting the whole scene evenly; its reach is short.",
+    "No overall blue cast is also an accepted convention (warm tinted night with painted lamp glows); choose one and keep it."
+   ],
+   "tools": [
+    "Multiply layer of the ambient colour",
+    "Screen / Add / Glow Dodge for glows"
+   ],
+   "params": {
+    "night_darkening": "about 2 stops (film day-for-night)",
+    "night_cast": "bluish, contrast raised",
+    "purkinje_peak_shift": "about 555 nm to about 507 nm; reds darken first",
+    "two_sources": "one palette per source, e.g. warm orange lamp vs cool blue moon"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "colour-warm-cool-contrast"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "local colour vs appearance under coloured light",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 47,
+     "what": "blue cast, more contrast, two stops down; lamps stay white/warm; moon rim",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 48,
+     "what": "reds darken, blue-greens stay bright in dim light",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 49,
+     "what": "light source first, blue-dominant muted base, Multiply the ambient over the character, glows",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 50,
+     "what": "warm where the flame reaches, cool elsewhere; one palette per source; flame brightest",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:colour-coloured-line-art",
+   "name": "colour-coloured-line-art",
+   "title": "Colour the line art from its fills instead of leaving it pure black",
+   "vi": "Tô màu nét theo mảng màu bên dưới thay vì để đen thuần (colour hold)",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Soften the drawing and integrate lines with the colour, while keeping black where emphasis is wanted.",
+   "steps": [
+    "Finish the flats first, extended fully under every line.",
+    "For each region set its line colour to a darker, less saturated version of the region's fill.",
+    "Keep the darkest lines (near black) for the focal features such as the eyes.",
+    "Do it non-destructively: a colour layer clipped to the lines, an alpha-locked line layer, or a duplicate line layer on Linear Burn above the flats.",
+    "Recheck line colours after shading or relighting; derived lines follow automatically, hand-painted ones do not."
+   ],
+   "why": "Lines in a darker version of the local colour read as part of the form rather than as a cage around it, and leaving only a few true blacks concentrates attention there.",
+   "pitfalls": [
+    "With the derived (burn) method any gap between fill and line leaves that line black.",
+    "At a boundary between two colour regions the line must be assigned to one of them; inconsistent choices look messy.",
+    "Colouring every line light removes the drawing's structure; keep some dark anchors."
+   ],
+   "tools": [
+    "Clip Studio Paint: Clip to Layer Below, Lock Transparent Pixels, Linear Burn",
+    "Krita: Alpha Lock on the line layer"
+   ],
+   "params": {
+    "line_colour": "darker, less saturated version of the adjacent fill",
+    "kept_black": "eye lines / focal accents"
+   },
+   "requires": [
+    "colour-flats-first-closed-shapes"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "softer look; darker desaturated line colour; eyes kept black",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 40,
+     "what": "manual and Linear Burn methods; flats must reach under lines",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 29,
+     "what": "alpha lock to recolour lines",
+     "source": "doc:character-sketch-colour"
+    },
+    {
+     "obs": 38,
+     "what": "coloured outlines in cel and digital ink-and-paint",
+     "source": "doc:character-sketch-colour"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:character-sketch-colour"
+   ],
+   "practice": {
+    "win": 1,
+    "fail": 0
+   }
+  },
+  {
    "id": "sk:gp-data-model-points-strokes-layers",
    "name": "gp-data-model-points-strokes-layers",
    "title": "Model a drawing as points > strokes > layers > keyframes",
@@ -1105,7 +3417,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -1170,7 +3482,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -1261,7 +3573,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -1336,7 +3648,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -1392,7 +3704,7 @@
    ],
    "practice": {
     "win": 0,
-    "fail": 0
+    "fail": 1
    }
   },
   {
@@ -1498,7 +3810,7 @@
    ],
    "practice": {
     "win": 0,
-    "fail": 0
+    "fail": 1
    }
   },
   {
@@ -1779,7 +4091,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -1904,7 +4216,7 @@
     "doc:gp-manual-materials-layers"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -2790,7 +5102,7 @@
     "doc:gp-manual-modifiers-effects"
    ],
    "practice": {
-    "win": 0,
+    "win": 1,
     "fail": 0
    }
   },
@@ -3087,6 +5399,198 @@
    ]
   },
   {
+   "id": "co:squash-and-stretch",
+   "name": "squash-and-stretch",
+   "def": "Deforming a moving object (flatter at impact, longer when fast) while its volume stays the same, to show weight and flexibility.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:anticipation",
+   "name": "anticipation",
+   "def": "A preparatory pose or move, usually opposite in direction to the main action, that tells the audience what is about to happen.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:follow-through",
+   "name": "follow-through",
+   "def": "Loose parts continuing to move after the body has stopped, passing their rest position and settling.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:overlapping-action",
+   "name": "overlapping-action",
+   "def": "Different parts of a body starting, moving and stopping at different times instead of in unison.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:drag",
+   "name": "drag",
+   "def": "The lag of a loose or distant part behind its driver when a move begins.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:settle",
+   "name": "settle",
+   "def": "The short, shrinking overshoot back and forth by which a part or pose comes to rest after an action or accent.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:moving-hold",
+   "name": "moving-hold",
+   "def": "A held pose that keeps a minimal amount of motion (two near-identical drawings alternated or slightly drifting) so the character stays alive.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:slow-in-slow-out",
+   "name": "slow-in-slow-out",
+   "def": "Placing more drawings near the start and end of an action and fewer in the middle so it accelerates and decelerates.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:timing-vs-spacing",
+   "name": "timing-vs-spacing",
+   "def": "Timing is how many frames an action takes; spacing is how far things move between consecutive frames within that count.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:on-twos",
+   "name": "on-twos",
+   "def": "Holding each drawing for two frames, giving 12 drawings a second at 24 fps (ones = every frame, threes = 8 a second).",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:extreme",
+   "name": "extreme",
+   "def": "A drawing at the furthest point a part reaches before changing direction; drawn first in pose-to-pose work.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:breakdown",
+   "name": "breakdown",
+   "def": "A drawing between two keys that decides how the motion gets from one to the other (path, leading part, overlap), not merely the midpoint.",
+   "sources": [
+    "doc:animation-principles-timing"
+   ]
+  },
+  {
+   "id": "co:line-of-action",
+   "name": "line-of-action",
+   "def": "A single simple curve, usually following the spine, drawn first to summarise the direction and energy of a pose.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:head-unit",
+   "name": "head-unit",
+   "def": "The height of the head from crown to chin used as the ruler for a figure's proportions (about 7.5 for an average adult).",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:super-deformed",
+   "name": "super-deformed",
+   "def": "Chibi stylisation in which the head takes one third to one half of the figure's height and detail is simplified.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:shape-language",
+   "name": "shape-language",
+   "def": "Use of dominant basic shapes (round, square, triangular) to signal a character's personality.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:silhouette-readability",
+   "name": "silhouette-readability",
+   "def": "Whether a character and its pose can be recognised from the filled outline alone.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:model-sheet",
+   "name": "model-sheet",
+   "def": "Reference sheet fixing a character's construction, turnaround views, expressions, poses and colours for everyone who draws it.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:off-model",
+   "name": "off-model",
+   "def": "A drawing whose proportions or details depart from the character's model sheet.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:line-weight",
+   "name": "line-weight",
+   "def": "Variation of line thickness used to show mass, overlap and light, e.g. heavier undersides and lines lost at contacts.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:flats",
+   "name": "flats",
+   "def": "The first colour pass: each region filled with one flat base colour under the line art.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:cel-shading",
+   "name": "cel-shading",
+   "def": "Shading reduced to a few hard-edged flat tones, typically a base colour plus one shadow tone, instead of gradients.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:rim-light",
+   "name": "rim-light",
+   "def": "A thin bright edge from a light behind the subject, on the side away from the key light, that separates it from the background.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
+   "id": "co:local-colour",
+   "name": "local-colour",
+   "def": "The colour of an object under neutral white light, before the colour of the light, shadow and surroundings change how it appears.",
+   "sources": [
+    "doc:character-sketch-colour"
+   ]
+  },
+  {
    "id": "co:gp-point",
    "name": "gp-point",
    "def": "The smallest Grease Pencil element; stores location, thickness, alpha, weight and UV rotation.",
@@ -3248,6 +5752,666 @@
   }
  ],
  "edges": [
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:000"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:001"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:002"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:003"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:004"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:005"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:006"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:007"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:008"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:009"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:010"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:011"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:012"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:013"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:014"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:015"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:016"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:017"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:018"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:019"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:020"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:021"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:022"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:023"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:024"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:025"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:026"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:027"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:028"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:029"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:030"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:031"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:032"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:033"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:034"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:035"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:036"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:037"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:038"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:039"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:040"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:041"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:042"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:043"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:044"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:045"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:046"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:047"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:048"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:049"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:050"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:051"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:052"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:053"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:054"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code00"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code01"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code02"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code03"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code04"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code05"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code06"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code07"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code08"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code09"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code10"
+  ],
+  [
+   "doc:animation-principles-timing",
+   "has_episode",
+   "ep:animation-principles-timing:code11"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:000"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:001"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:002"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:003"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:004"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:005"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:006"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:007"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:008"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:009"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:010"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:011"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:012"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:013"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:014"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:015"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:016"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:017"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:018"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:019"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:020"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:021"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:022"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:023"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:024"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:025"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:026"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:027"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:028"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:029"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:030"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:031"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:032"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:033"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:034"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:035"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:036"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:037"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:038"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:039"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:040"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:041"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:042"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:043"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:044"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:045"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:046"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:047"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:048"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:049"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:050"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:051"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:052"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:053"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:054"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code00"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code01"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code02"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code03"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code04"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code05"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code06"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code07"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code08"
+  ],
+  [
+   "doc:character-sketch-colour",
+   "has_episode",
+   "ep:character-sketch-colour:code09"
+  ],
   [
    "doc:gp-manual-materials-layers",
    "has_episode",
@@ -4322,6 +7486,1336 @@
    "ep:ZkqZRe9IXQ8:035",
    "evidence_of",
    "sk:gp-reference-image-plane"
+  ],
+  [
+   "ep:animation-principles-timing:000",
+   "next",
+   "ep:animation-principles-timing:001"
+  ],
+  [
+   "ep:animation-principles-timing:001",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:001",
+   "evidence_of",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "ep:animation-principles-timing:001",
+   "next",
+   "ep:animation-principles-timing:002"
+  ],
+  [
+   "ep:animation-principles-timing:002",
+   "evidence_of",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "ep:animation-principles-timing:002",
+   "next",
+   "ep:animation-principles-timing:003"
+  ],
+  [
+   "ep:animation-principles-timing:003",
+   "evidence_of",
+   "sk:anim-appeal-readable-design"
+  ],
+  [
+   "ep:animation-principles-timing:003",
+   "evidence_of",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "ep:animation-principles-timing:003",
+   "evidence_of",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "ep:animation-principles-timing:003",
+   "next",
+   "ep:animation-principles-timing:004"
+  ],
+  [
+   "ep:animation-principles-timing:004",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:004",
+   "next",
+   "ep:animation-principles-timing:005"
+  ],
+  [
+   "ep:animation-principles-timing:005",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:005",
+   "next",
+   "ep:animation-principles-timing:006"
+  ],
+  [
+   "ep:animation-principles-timing:006",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:006",
+   "evidence_of",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "ep:animation-principles-timing:006",
+   "next",
+   "ep:animation-principles-timing:007"
+  ],
+  [
+   "ep:animation-principles-timing:007",
+   "evidence_of",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "ep:animation-principles-timing:007",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "ep:animation-principles-timing:007",
+   "next",
+   "ep:animation-principles-timing:008"
+  ],
+  [
+   "ep:animation-principles-timing:008",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:008",
+   "next",
+   "ep:animation-principles-timing:009"
+  ],
+  [
+   "ep:animation-principles-timing:009",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:009",
+   "next",
+   "ep:animation-principles-timing:010"
+  ],
+  [
+   "ep:animation-principles-timing:010",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:010",
+   "next",
+   "ep:animation-principles-timing:011"
+  ],
+  [
+   "ep:animation-principles-timing:011",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:011",
+   "evidence_of",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "ep:animation-principles-timing:011",
+   "next",
+   "ep:animation-principles-timing:012"
+  ],
+  [
+   "ep:animation-principles-timing:012",
+   "evidence_of",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "ep:animation-principles-timing:012",
+   "next",
+   "ep:animation-principles-timing:013"
+  ],
+  [
+   "ep:animation-principles-timing:013",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:013",
+   "next",
+   "ep:animation-principles-timing:014"
+  ],
+  [
+   "ep:animation-principles-timing:014",
+   "evidence_of",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "ep:animation-principles-timing:014",
+   "next",
+   "ep:animation-principles-timing:015"
+  ],
+  [
+   "ep:animation-principles-timing:015",
+   "evidence_of",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "ep:animation-principles-timing:015",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "ep:animation-principles-timing:015",
+   "next",
+   "ep:animation-principles-timing:016"
+  ],
+  [
+   "ep:animation-principles-timing:016",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:016",
+   "next",
+   "ep:animation-principles-timing:017"
+  ],
+  [
+   "ep:animation-principles-timing:017",
+   "evidence_of",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "ep:animation-principles-timing:017",
+   "next",
+   "ep:animation-principles-timing:018"
+  ],
+  [
+   "ep:animation-principles-timing:018",
+   "evidence_of",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  [
+   "ep:animation-principles-timing:018",
+   "next",
+   "ep:animation-principles-timing:019"
+  ],
+  [
+   "ep:animation-principles-timing:019",
+   "evidence_of",
+   "sk:anim-appeal-readable-design"
+  ],
+  [
+   "ep:animation-principles-timing:019",
+   "next",
+   "ep:animation-principles-timing:020"
+  ],
+  [
+   "ep:animation-principles-timing:020",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:020",
+   "next",
+   "ep:animation-principles-timing:021"
+  ],
+  [
+   "ep:animation-principles-timing:021",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:021",
+   "next",
+   "ep:animation-principles-timing:022"
+  ],
+  [
+   "ep:animation-principles-timing:022",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:022",
+   "next",
+   "ep:animation-principles-timing:023"
+  ],
+  [
+   "ep:animation-principles-timing:023",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:023",
+   "next",
+   "ep:animation-principles-timing:024"
+  ],
+  [
+   "ep:animation-principles-timing:024",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:024",
+   "next",
+   "ep:animation-principles-timing:025"
+  ],
+  [
+   "ep:animation-principles-timing:025",
+   "evidence_of",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "ep:animation-principles-timing:025",
+   "evidence_of",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "ep:animation-principles-timing:025",
+   "next",
+   "ep:animation-principles-timing:026"
+  ],
+  [
+   "ep:animation-principles-timing:026",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:026",
+   "next",
+   "ep:animation-principles-timing:027"
+  ],
+  [
+   "ep:animation-principles-timing:027",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:027",
+   "next",
+   "ep:animation-principles-timing:028"
+  ],
+  [
+   "ep:animation-principles-timing:028",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:028",
+   "next",
+   "ep:animation-principles-timing:029"
+  ],
+  [
+   "ep:animation-principles-timing:029",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:029",
+   "next",
+   "ep:animation-principles-timing:030"
+  ],
+  [
+   "ep:animation-principles-timing:030",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:030",
+   "next",
+   "ep:animation-principles-timing:031"
+  ],
+  [
+   "ep:animation-principles-timing:031",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:031",
+   "next",
+   "ep:animation-principles-timing:032"
+  ],
+  [
+   "ep:animation-principles-timing:032",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:032",
+   "next",
+   "ep:animation-principles-timing:033"
+  ],
+  [
+   "ep:animation-principles-timing:033",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:033",
+   "next",
+   "ep:animation-principles-timing:034"
+  ],
+  [
+   "ep:animation-principles-timing:034",
+   "evidence_of",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "ep:animation-principles-timing:034",
+   "next",
+   "ep:animation-principles-timing:035"
+  ],
+  [
+   "ep:animation-principles-timing:035",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:035",
+   "evidence_of",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "ep:animation-principles-timing:035",
+   "next",
+   "ep:animation-principles-timing:036"
+  ],
+  [
+   "ep:animation-principles-timing:036",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:036",
+   "next",
+   "ep:animation-principles-timing:037"
+  ],
+  [
+   "ep:animation-principles-timing:037",
+   "evidence_of",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "ep:animation-principles-timing:037",
+   "next",
+   "ep:animation-principles-timing:038"
+  ],
+  [
+   "ep:animation-principles-timing:038",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:038",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:038",
+   "evidence_of",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "ep:animation-principles-timing:038",
+   "next",
+   "ep:animation-principles-timing:039"
+  ],
+  [
+   "ep:animation-principles-timing:039",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:039",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:039",
+   "next",
+   "ep:animation-principles-timing:040"
+  ],
+  [
+   "ep:animation-principles-timing:040",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:040",
+   "next",
+   "ep:animation-principles-timing:041"
+  ],
+  [
+   "ep:animation-principles-timing:041",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:041",
+   "next",
+   "ep:animation-principles-timing:042"
+  ],
+  [
+   "ep:animation-principles-timing:042",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:042",
+   "evidence_of",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "ep:animation-principles-timing:042",
+   "evidence_of",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "ep:animation-principles-timing:042",
+   "next",
+   "ep:animation-principles-timing:043"
+  ],
+  [
+   "ep:animation-principles-timing:043",
+   "evidence_of",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "ep:animation-principles-timing:043",
+   "evidence_of",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "ep:animation-principles-timing:043",
+   "evidence_of",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "ep:animation-principles-timing:043",
+   "next",
+   "ep:animation-principles-timing:044"
+  ],
+  [
+   "ep:animation-principles-timing:044",
+   "evidence_of",
+   "sk:anim-blink-timing"
+  ],
+  [
+   "ep:animation-principles-timing:044",
+   "evidence_of",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "ep:animation-principles-timing:044",
+   "next",
+   "ep:animation-principles-timing:045"
+  ],
+  [
+   "ep:animation-principles-timing:045",
+   "evidence_of",
+   "sk:anim-blink-timing"
+  ],
+  [
+   "ep:animation-principles-timing:045",
+   "next",
+   "ep:animation-principles-timing:046"
+  ],
+  [
+   "ep:animation-principles-timing:046",
+   "evidence_of",
+   "sk:anim-blink-timing"
+  ],
+  [
+   "ep:animation-principles-timing:046",
+   "next",
+   "ep:animation-principles-timing:047"
+  ],
+  [
+   "ep:animation-principles-timing:047",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:047",
+   "next",
+   "ep:animation-principles-timing:048"
+  ],
+  [
+   "ep:animation-principles-timing:048",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:048",
+   "evidence_of",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "ep:animation-principles-timing:048",
+   "next",
+   "ep:animation-principles-timing:049"
+  ],
+  [
+   "ep:animation-principles-timing:049",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:049",
+   "next",
+   "ep:animation-principles-timing:050"
+  ],
+  [
+   "ep:animation-principles-timing:050",
+   "evidence_of",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "ep:animation-principles-timing:050",
+   "evidence_of",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "ep:animation-principles-timing:050",
+   "evidence_of",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  [
+   "ep:animation-principles-timing:050",
+   "next",
+   "ep:animation-principles-timing:051"
+  ],
+  [
+   "ep:animation-principles-timing:051",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:051",
+   "evidence_of",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "ep:animation-principles-timing:051",
+   "next",
+   "ep:animation-principles-timing:052"
+  ],
+  [
+   "ep:animation-principles-timing:052",
+   "evidence_of",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "ep:animation-principles-timing:052",
+   "evidence_of",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "ep:animation-principles-timing:052",
+   "next",
+   "ep:animation-principles-timing:053"
+  ],
+  [
+   "ep:animation-principles-timing:053",
+   "evidence_of",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "ep:animation-principles-timing:053",
+   "evidence_of",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "ep:animation-principles-timing:053",
+   "next",
+   "ep:animation-principles-timing:054"
+  ],
+  [
+   "ep:animation-principles-timing:054",
+   "evidence_of",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "ep:character-sketch-colour:000",
+   "evidence_of",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "ep:character-sketch-colour:000",
+   "next",
+   "ep:character-sketch-colour:001"
+  ],
+  [
+   "ep:character-sketch-colour:001",
+   "evidence_of",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "ep:character-sketch-colour:001",
+   "evidence_of",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "ep:character-sketch-colour:001",
+   "next",
+   "ep:character-sketch-colour:002"
+  ],
+  [
+   "ep:character-sketch-colour:002",
+   "evidence_of",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "ep:character-sketch-colour:002",
+   "next",
+   "ep:character-sketch-colour:003"
+  ],
+  [
+   "ep:character-sketch-colour:003",
+   "evidence_of",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "ep:character-sketch-colour:003",
+   "next",
+   "ep:character-sketch-colour:004"
+  ],
+  [
+   "ep:character-sketch-colour:004",
+   "evidence_of",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "ep:character-sketch-colour:004",
+   "next",
+   "ep:character-sketch-colour:005"
+  ],
+  [
+   "ep:character-sketch-colour:005",
+   "evidence_of",
+   "sk:char-weight-shift-contrapposto"
+  ],
+  [
+   "ep:character-sketch-colour:005",
+   "next",
+   "ep:character-sketch-colour:006"
+  ],
+  [
+   "ep:character-sketch-colour:006",
+   "evidence_of",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "ep:character-sketch-colour:006",
+   "evidence_of",
+   "sk:char-weight-shift-contrapposto"
+  ],
+  [
+   "ep:character-sketch-colour:006",
+   "next",
+   "ep:character-sketch-colour:007"
+  ],
+  [
+   "ep:character-sketch-colour:007",
+   "evidence_of",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "ep:character-sketch-colour:007",
+   "next",
+   "ep:character-sketch-colour:008"
+  ],
+  [
+   "ep:character-sketch-colour:008",
+   "evidence_of",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "ep:character-sketch-colour:008",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:008",
+   "next",
+   "ep:character-sketch-colour:009"
+  ],
+  [
+   "ep:character-sketch-colour:009",
+   "evidence_of",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "ep:character-sketch-colour:009",
+   "next",
+   "ep:character-sketch-colour:010"
+  ],
+  [
+   "ep:character-sketch-colour:010",
+   "evidence_of",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "ep:character-sketch-colour:010",
+   "next",
+   "ep:character-sketch-colour:011"
+  ],
+  [
+   "ep:character-sketch-colour:011",
+   "evidence_of",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "ep:character-sketch-colour:011",
+   "next",
+   "ep:character-sketch-colour:012"
+  ],
+  [
+   "ep:character-sketch-colour:012",
+   "evidence_of",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "ep:character-sketch-colour:012",
+   "evidence_of",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "ep:character-sketch-colour:012",
+   "next",
+   "ep:character-sketch-colour:013"
+  ],
+  [
+   "ep:character-sketch-colour:013",
+   "evidence_of",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "ep:character-sketch-colour:013",
+   "next",
+   "ep:character-sketch-colour:014"
+  ],
+  [
+   "ep:character-sketch-colour:014",
+   "evidence_of",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "ep:character-sketch-colour:014",
+   "next",
+   "ep:character-sketch-colour:015"
+  ],
+  [
+   "ep:character-sketch-colour:015",
+   "evidence_of",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "ep:character-sketch-colour:015",
+   "evidence_of",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "ep:character-sketch-colour:015",
+   "next",
+   "ep:character-sketch-colour:016"
+  ],
+  [
+   "ep:character-sketch-colour:016",
+   "evidence_of",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "ep:character-sketch-colour:016",
+   "evidence_of",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "ep:character-sketch-colour:016",
+   "next",
+   "ep:character-sketch-colour:017"
+  ],
+  [
+   "ep:character-sketch-colour:017",
+   "evidence_of",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "ep:character-sketch-colour:017",
+   "next",
+   "ep:character-sketch-colour:018"
+  ],
+  [
+   "ep:character-sketch-colour:018",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:018",
+   "evidence_of",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "ep:character-sketch-colour:018",
+   "next",
+   "ep:character-sketch-colour:019"
+  ],
+  [
+   "ep:character-sketch-colour:019",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:019",
+   "evidence_of",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "ep:character-sketch-colour:019",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:019",
+   "next",
+   "ep:character-sketch-colour:020"
+  ],
+  [
+   "ep:character-sketch-colour:020",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:020",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:020",
+   "next",
+   "ep:character-sketch-colour:021"
+  ],
+  [
+   "ep:character-sketch-colour:021",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:021",
+   "evidence_of",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "ep:character-sketch-colour:021",
+   "next",
+   "ep:character-sketch-colour:022"
+  ],
+  [
+   "ep:character-sketch-colour:022",
+   "evidence_of",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "ep:character-sketch-colour:022",
+   "next",
+   "ep:character-sketch-colour:023"
+  ],
+  [
+   "ep:character-sketch-colour:023",
+   "evidence_of",
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  [
+   "ep:character-sketch-colour:023",
+   "next",
+   "ep:character-sketch-colour:024"
+  ],
+  [
+   "ep:character-sketch-colour:024",
+   "evidence_of",
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  [
+   "ep:character-sketch-colour:024",
+   "next",
+   "ep:character-sketch-colour:025"
+  ],
+  [
+   "ep:character-sketch-colour:025",
+   "evidence_of",
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  [
+   "ep:character-sketch-colour:025",
+   "next",
+   "ep:character-sketch-colour:026"
+  ],
+  [
+   "ep:character-sketch-colour:026",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:026",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:026",
+   "next",
+   "ep:character-sketch-colour:027"
+  ],
+  [
+   "ep:character-sketch-colour:027",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:character-sketch-colour:027",
+   "next",
+   "ep:character-sketch-colour:028"
+  ],
+  [
+   "ep:character-sketch-colour:028",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:character-sketch-colour:028",
+   "next",
+   "ep:character-sketch-colour:029"
+  ],
+  [
+   "ep:character-sketch-colour:029",
+   "evidence_of",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "ep:character-sketch-colour:029",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:character-sketch-colour:029",
+   "next",
+   "ep:character-sketch-colour:030"
+  ],
+  [
+   "ep:character-sketch-colour:030",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:030",
+   "evidence_of",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "ep:character-sketch-colour:030",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:character-sketch-colour:030",
+   "next",
+   "ep:character-sketch-colour:031"
+  ],
+  [
+   "ep:character-sketch-colour:031",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:031",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:031",
+   "next",
+   "ep:character-sketch-colour:032"
+  ],
+  [
+   "ep:character-sketch-colour:032",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:032",
+   "next",
+   "ep:character-sketch-colour:033"
+  ],
+  [
+   "ep:character-sketch-colour:033",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:033",
+   "evidence_of",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "ep:character-sketch-colour:033",
+   "evidence_of",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "ep:character-sketch-colour:033",
+   "next",
+   "ep:character-sketch-colour:034"
+  ],
+  [
+   "ep:character-sketch-colour:034",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:034",
+   "next",
+   "ep:character-sketch-colour:035"
+  ],
+  [
+   "ep:character-sketch-colour:035",
+   "evidence_of",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "ep:character-sketch-colour:035",
+   "next",
+   "ep:character-sketch-colour:036"
+  ],
+  [
+   "ep:character-sketch-colour:036",
+   "evidence_of",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "ep:character-sketch-colour:036",
+   "next",
+   "ep:character-sketch-colour:037"
+  ],
+  [
+   "ep:character-sketch-colour:037",
+   "evidence_of",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "ep:character-sketch-colour:037",
+   "evidence_of",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "ep:character-sketch-colour:037",
+   "next",
+   "ep:character-sketch-colour:038"
+  ],
+  [
+   "ep:character-sketch-colour:038",
+   "evidence_of",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "ep:character-sketch-colour:038",
+   "next",
+   "ep:character-sketch-colour:039"
+  ],
+  [
+   "ep:character-sketch-colour:039",
+   "evidence_of",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "ep:character-sketch-colour:039",
+   "evidence_of",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "ep:character-sketch-colour:039",
+   "next",
+   "ep:character-sketch-colour:040"
+  ],
+  [
+   "ep:character-sketch-colour:040",
+   "evidence_of",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "ep:character-sketch-colour:040",
+   "evidence_of",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "ep:character-sketch-colour:040",
+   "next",
+   "ep:character-sketch-colour:041"
+  ],
+  [
+   "ep:character-sketch-colour:041",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:041",
+   "evidence_of",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "ep:character-sketch-colour:041",
+   "next",
+   "ep:character-sketch-colour:042"
+  ],
+  [
+   "ep:character-sketch-colour:042",
+   "evidence_of",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "ep:character-sketch-colour:042",
+   "next",
+   "ep:character-sketch-colour:043"
+  ],
+  [
+   "ep:character-sketch-colour:043",
+   "evidence_of",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "ep:character-sketch-colour:043",
+   "next",
+   "ep:character-sketch-colour:044"
+  ],
+  [
+   "ep:character-sketch-colour:044",
+   "evidence_of",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "ep:character-sketch-colour:044",
+   "next",
+   "ep:character-sketch-colour:045"
+  ],
+  [
+   "ep:character-sketch-colour:045",
+   "evidence_of",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "ep:character-sketch-colour:045",
+   "next",
+   "ep:character-sketch-colour:046"
+  ],
+  [
+   "ep:character-sketch-colour:046",
+   "evidence_of",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "ep:character-sketch-colour:046",
+   "next",
+   "ep:character-sketch-colour:047"
+  ],
+  [
+   "ep:character-sketch-colour:047",
+   "evidence_of",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "ep:character-sketch-colour:047",
+   "next",
+   "ep:character-sketch-colour:048"
+  ],
+  [
+   "ep:character-sketch-colour:048",
+   "evidence_of",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "ep:character-sketch-colour:048",
+   "next",
+   "ep:character-sketch-colour:049"
+  ],
+  [
+   "ep:character-sketch-colour:049",
+   "evidence_of",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "ep:character-sketch-colour:049",
+   "evidence_of",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "ep:character-sketch-colour:049",
+   "next",
+   "ep:character-sketch-colour:050"
+  ],
+  [
+   "ep:character-sketch-colour:050",
+   "evidence_of",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "ep:character-sketch-colour:050",
+   "evidence_of",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "ep:character-sketch-colour:050",
+   "evidence_of",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "ep:character-sketch-colour:050",
+   "next",
+   "ep:character-sketch-colour:051"
+  ],
+  [
+   "ep:character-sketch-colour:051",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "ep:character-sketch-colour:051",
+   "evidence_of",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "ep:character-sketch-colour:051",
+   "next",
+   "ep:character-sketch-colour:052"
+  ],
+  [
+   "ep:character-sketch-colour:052",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "ep:character-sketch-colour:052",
+   "next",
+   "ep:character-sketch-colour:053"
+  ],
+  [
+   "ep:character-sketch-colour:053",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "ep:character-sketch-colour:053",
+   "next",
+   "ep:character-sketch-colour:054"
+  ],
+  [
+   "ep:character-sketch-colour:054",
+   "evidence_of",
+   "sk:anim-staging-one-clear-idea"
   ],
   [
    "ep:gp-manual-materials-layers:000",
@@ -5534,6 +10028,1651 @@
    "sk:gp-keyframe-operators-and-multiframe"
   ],
   [
+   "pb:blink-expression-take",
+   "uses",
+   "co:anticipation"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "co:moving-hold"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "co:settle"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-appeal-readable-design"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-blink-timing"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pb:blink-expression-take",
+   "uses",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "co:breakdown"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "co:extreme"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "co:on-twos"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "co:slow-in-slow-out"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "co:timing-vs-spacing"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:gp-interpolate-breakdowns"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "pb:block-action-pose-to-pose-timing",
+   "uses",
+   "sk:gp-onion-skinning"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "co:head-unit"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "co:model-sheet"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "co:off-model"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "co:shape-language"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:anim-appeal-readable-design"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:char-weight-shift-contrapposto"
+  ],
+  [
+   "pb:character-construction-model-sheet",
+   "uses",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "co:cel-shading"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "co:flats"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "co:layer-mask"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "pb:flat-colour-cel-shadow-coloured-line",
+   "uses",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "co:drag"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "co:follow-through"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "co:moving-hold"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "co:overlapping-action"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "co:settle"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  [
+   "pb:follow-through-hair-cloth-staggered-stops",
+   "uses",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "co:gp-keyframe"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "co:stroke-depth-order"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-2d-template-scene-defaults"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-export-png-sequence-alpha"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "pb:gp-scripted-scene-flat-render",
+   "uses",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "co:anticipation"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "co:extreme"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "co:settle"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "co:squash-and-stretch"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "pb:jump-anticipation-to-settle",
+   "uses",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "co:gp-point"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "co:line-boil"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "co:line-weight"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-brush-radius-strength"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-pass-index-targeting"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  [
+   "pb:line-quality-weight-taper-boil",
+   "uses",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "co:local-colour"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "co:rim-light"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "co:visual-effect"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "pb:relight-moon-night-to-warm-lamp",
+   "uses",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "co:silhouette-readability"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "pb:stage-vertical-9x16-shot",
+   "uses",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "pr:000",
+   "practiced",
+   "sk:gp-2d-scene-setup"
+  ],
+  [
+   "pr:000",
+   "practiced",
+   "sk:gp-2d-template-scene-defaults"
+  ],
+  [
+   "pr:000",
+   "practiced",
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  [
+   "pr:000",
+   "practiced",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "pr:001",
+   "practiced",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "pr:002",
+   "practiced",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "pr:002",
+   "practiced",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "pr:003",
+   "practiced",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "pr:003",
+   "practiced",
+   "sk:line-weight-hierarchy-cleanup"
+  ],
+  [
+   "pr:003",
+   "practiced",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "pr:004",
+   "practiced",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "pr:004",
+   "practiced",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "pr:004",
+   "practiced",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pr:004",
+   "practiced",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "pr:004",
+   "practiced",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "pr:005",
+   "practiced",
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  [
+   "pr:006",
+   "practiced",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "pr:006",
+   "practiced",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "pr:006",
+   "practiced",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "pr:006",
+   "practiced",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "pr:006",
+   "practiced",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "pr:007",
+   "practiced",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "pr:007",
+   "practiced",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "pr:007",
+   "practiced",
+   "sk:anim-exaggeration-with-restraint"
+  ],
+  [
+   "pr:007",
+   "practiced",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "pr:007",
+   "practiced",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "pr:008",
+   "practiced",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "pr:008",
+   "practiced",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "pr:008",
+   "practiced",
+   "sk:anim-secondary-action-supports-main"
+  ],
+  [
+   "pr:009",
+   "practiced",
+   "sk:anim-blink-timing"
+  ],
+  [
+   "pr:009",
+   "practiced",
+   "sk:anim-solid-drawing-avoid-twins"
+  ],
+  [
+   "pr:009",
+   "practiced",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "pr:010",
+   "practiced",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "pr:010",
+   "practiced",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "pr:011",
+   "practiced",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "pr:011",
+   "practiced",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "pr:011",
+   "practiced",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "pr:012",
+   "practiced",
+   "pb:follow-through-hair-cloth-staggered-stops"
+  ],
+  [
+   "pr:012",
+   "practiced",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "sk:anim-anticipation-before-action",
+   "mentions",
+   "co:anticipation"
+  ],
+  [
+   "sk:anim-anticipation-before-action",
+   "similar",
+   "sk:anim-jump-mechanics"
+  ],
+  [
+   "sk:anim-anticipation-before-action",
+   "similar",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-anticipation-before-action",
+   "similar",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "sk:anim-anticipation-before-action",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-appeal-readable-design",
+   "similar",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "sk:anim-appeal-readable-design",
+   "similar",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "sk:anim-appeal-readable-design",
+   "similar",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "sk:anim-appeal-readable-design",
+   "similar",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "sk:anim-arcs-for-in-betweens",
+   "requires",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-arcs-for-in-betweens",
+   "similar",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "sk:anim-arcs-for-in-betweens",
+   "similar",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "sk:anim-arcs-for-in-betweens",
+   "similar",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-arcs-for-in-betweens",
+   "similar",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:anim-blink-timing",
+   "similar",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "sk:anim-blink-timing",
+   "similar",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "sk:anim-blink-timing",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-blink-timing",
+   "similar",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "mentions",
+   "co:line-of-action"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "requires",
+   "sk:anim-squash-stretch-volume"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "similar",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "similar",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-exaggeration-with-restraint",
+   "similar",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "mentions",
+   "co:drag"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "requires",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "similar",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "similar",
+   "sk:anim-overlap-chain-offset"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "similar",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-follow-through-drag-settle",
+   "similar",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "sk:anim-holds-and-moving-holds",
+   "mentions",
+   "co:moving-hold"
+  ],
+  [
+   "sk:anim-holds-and-moving-holds",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-holds-and-moving-holds",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-holds-and-moving-holds",
+   "similar",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "mentions",
+   "co:anticipation"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "mentions",
+   "co:breakdown"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "requires",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "requires",
+   "sk:anim-arcs-for-in-betweens"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "requires",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "similar",
+   "sk:anim-pose-to-pose-keys-breakdowns"
+  ],
+  [
+   "sk:anim-jump-mechanics",
+   "similar",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "sk:anim-overlap-chain-offset",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-overlap-chain-offset",
+   "requires",
+   "sk:anim-follow-through-drag-settle"
+  ],
+  [
+   "sk:anim-overlap-chain-offset",
+   "similar",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "mentions",
+   "co:anticipation"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "mentions",
+   "co:breakdown"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "mentions",
+   "co:moving-hold"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "similar",
+   "sk:anim-slow-in-slow-out-spacing"
+  ],
+  [
+   "sk:anim-pose-to-pose-keys-breakdowns",
+   "similar",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:anim-secondary-action-supports-main",
+   "requires",
+   "sk:anim-staging-one-clear-idea"
+  ],
+  [
+   "sk:anim-secondary-action-supports-main",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-secondary-action-supports-main",
+   "similar",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "sk:anim-slow-in-slow-out-spacing",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:anim-slow-in-slow-out-spacing",
+   "similar",
+   "sk:anim-take-anticipation-accent-settle"
+  ],
+  [
+   "sk:anim-solid-drawing-avoid-twins",
+   "similar",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "sk:anim-solid-drawing-avoid-twins",
+   "similar",
+   "sk:char-weight-shift-contrapposto"
+  ],
+  [
+   "sk:anim-squash-stretch-volume",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-squash-stretch-volume",
+   "mentions",
+   "co:squash-and-stretch"
+  ],
+  [
+   "sk:anim-squash-stretch-volume",
+   "similar",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "sk:anim-staging-one-clear-idea",
+   "similar",
+   "sk:anim-timing-ones-twos-threes"
+  ],
+  [
+   "sk:anim-staging-one-clear-idea",
+   "similar",
+   "sk:colour-value-contrast-focal-point"
+  ],
+  [
+   "sk:anim-take-anticipation-accent-settle",
+   "mentions",
+   "co:anticipation"
+  ],
+  [
+   "sk:anim-take-anticipation-accent-settle",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:anim-take-anticipation-accent-settle",
+   "mentions",
+   "co:settle"
+  ],
+  [
+   "sk:anim-take-anticipation-accent-settle",
+   "requires",
+   "sk:anim-anticipation-before-action"
+  ],
+  [
+   "sk:anim-take-anticipation-accent-settle",
+   "requires",
+   "sk:anim-holds-and-moving-holds"
+  ],
+  [
+   "sk:anim-timing-ones-twos-threes",
+   "mentions",
+   "co:on-twos"
+  ],
+  [
+   "sk:char-construct-from-volumes",
+   "requires",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:char-construct-from-volumes",
+   "similar",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:char-construct-from-volumes",
+   "similar",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "sk:char-construct-from-volumes",
+   "similar",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "mentions",
+   "co:head-unit"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "mentions",
+   "co:super-deformed"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "requires",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "similar",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "similar",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "sk:char-head-height-proportions",
+   "similar",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "sk:char-line-of-action-first",
+   "mentions",
+   "co:line-of-action"
+  ],
+  [
+   "sk:char-line-of-action-first",
+   "similar",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "sk:char-model-sheet-turnaround",
+   "mentions",
+   "co:head-unit"
+  ],
+  [
+   "sk:char-model-sheet-turnaround",
+   "mentions",
+   "co:model-sheet"
+  ],
+  [
+   "sk:char-model-sheet-turnaround",
+   "requires",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "sk:char-model-sheet-turnaround",
+   "requires",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "sk:char-model-sheet-turnaround",
+   "similar",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "sk:char-shape-language-pick",
+   "similar",
+   "sk:char-silhouette-test"
+  ],
+  [
+   "sk:char-silhouette-test",
+   "requires",
+   "sk:char-shape-language-pick"
+  ],
+  [
+   "sk:char-stay-on-model",
+   "mentions",
+   "co:model-sheet"
+  ],
+  [
+   "sk:char-stay-on-model",
+   "mentions",
+   "co:off-model"
+  ],
+  [
+   "sk:char-stay-on-model",
+   "requires",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "sk:char-weight-shift-contrapposto",
+   "requires",
+   "sk:char-line-of-action-first"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "mentions",
+   "co:cel-shading"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "mentions",
+   "co:flats"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "mentions",
+   "co:layer-mask"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "requires",
+   "co:flats"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "similar",
+   "sk:colour-coloured-line-art"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "similar",
+   "sk:colour-highlight-and-rim-light"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "similar",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "sk:colour-cel-shadow-one-tone",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "mentions",
+   "co:flats"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "mentions",
+   "co:local-colour"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "requires",
+   "co:flats"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "similar",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "similar",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "sk:colour-coloured-line-art",
+   "similar",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "sk:colour-highlight-and-rim-light",
+   "mentions",
+   "co:rim-light"
+  ],
+  [
+   "sk:colour-highlight-and-rim-light",
+   "requires",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "sk:colour-highlight-and-rim-light",
+   "similar",
+   "sk:colour-light-vs-local-night-lamp"
+  ],
+  [
+   "sk:colour-highlight-and-rim-light",
+   "similar",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "sk:colour-highlight-and-rim-light",
+   "similar",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "mentions",
+   "co:local-colour"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "mentions",
+   "co:rim-light"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "requires",
+   "sk:colour-cel-shadow-one-tone"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "requires",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "similar",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "sk:colour-light-vs-local-night-lamp",
+   "similar",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:colour-limited-palette-scheme",
+   "similar",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "sk:colour-limited-palette-scheme",
+   "similar",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:colour-limited-palette-scheme",
+   "similar",
+   "sk:two-tone-analogous-palette"
+  ],
+  [
+   "sk:colour-value-contrast-focal-point",
+   "requires",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
+   "sk:colour-value-contrast-focal-point",
+   "similar",
+   "sk:colour-warm-cool-contrast"
+  ],
+  [
+   "sk:colour-warm-cool-contrast",
+   "requires",
+   "sk:colour-limited-palette-scheme"
+  ],
+  [
    "sk:gp-2d-scene-setup",
    "mentions",
    "co:grease-pencil-object"
@@ -5601,7 +11740,7 @@
   [
    "sk:gp-brush-radius-strength",
    "similar",
-   "sk:gp-stroke-fill-materials"
+   "sk:line-weight-hierarchy-cleanup"
   ],
   [
    "sk:gp-brush-radius-strength",
@@ -5700,6 +11839,11 @@
   ],
   [
    "sk:gp-data-model-points-strokes-layers",
+   "mentions",
+   "co:line-weight"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
    "similar",
    "sk:gp-layer-stack-order-2d-layers"
   ],
@@ -5771,11 +11915,6 @@
   [
    "sk:gp-export-png-sequence-alpha",
    "similar",
-   "sk:gp-noise-line-boil"
-  ],
-  [
-   "sk:gp-export-png-sequence-alpha",
-   "similar",
    "sk:gp-reference-image-plane"
   ],
   [
@@ -5806,7 +11945,22 @@
   [
    "sk:gp-frame-by-frame-keys",
    "mentions",
+   "co:breakdown"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:extreme"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
    "co:gp-keyframe"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:on-twos"
   ],
   [
    "sk:gp-frame-by-frame-keys",
@@ -5832,11 +11986,6 @@
    "sk:gp-frame-by-frame-keys",
    "similar",
    "sk:gp-keyframe-operators-and-multiframe"
-  ],
-  [
-   "sk:gp-frame-by-frame-keys",
-   "similar",
-   "sk:gp-onion-skin-setup"
   ],
   [
    "sk:gp-frame-by-frame-keys",
@@ -5921,7 +12070,17 @@
   [
    "sk:gp-interpolate-breakdowns",
    "mentions",
+   "co:breakdown"
+  ],
+  [
+   "sk:gp-interpolate-breakdowns",
+   "mentions",
    "co:breakdown-keyframe"
+  ],
+  [
+   "sk:gp-interpolate-breakdowns",
+   "mentions",
+   "co:on-twos"
   ],
   [
    "sk:gp-interpolate-breakdowns",
@@ -5937,6 +12096,11 @@
    "sk:gp-keyframe-operators-and-multiframe",
    "similar",
    "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-layer-blend-opacity-tint",
+   "mentions",
+   "co:line-weight"
   ],
   [
    "sk:gp-layer-blend-opacity-tint",
@@ -5961,6 +12125,11 @@
   [
    "sk:gp-layer-mask-clip-shading",
    "mentions",
+   "co:flats"
+  ],
+  [
+   "sk:gp-layer-mask-clip-shading",
+   "mentions",
    "co:layer-mask"
   ],
   [
@@ -5971,12 +12140,12 @@
   [
    "sk:gp-layer-mask-clip-shading",
    "similar",
-   "sk:gp-material-stroke-and-fill-components"
+   "sk:gp-shadow-and-rim-effects"
   ],
   [
-   "sk:gp-layer-mask-clip-shading",
-   "similar",
-   "sk:gp-shadow-and-rim-effects"
+   "sk:gp-layer-stack-order-2d-layers",
+   "mentions",
+   "co:flats"
   ],
   [
    "sk:gp-layer-stack-order-2d-layers",
@@ -6007,11 +12176,6 @@
    "sk:gp-layer-transform-and-parent-cutout",
    "requires",
    "sk:gp-data-model-points-strokes-layers"
-  ],
-  [
-   "sk:gp-layer-transform-and-parent-cutout",
-   "similar",
-   "sk:gp-object-transform-keyframes"
   ],
   [
    "sk:gp-layer-transform-and-parent-cutout",
@@ -6067,6 +12231,11 @@
    "sk:gp-line-over-fill-layers",
    "similar",
    "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-material-stroke-and-fill-components",
+   "mentions",
+   "co:flats"
   ],
   [
    "sk:gp-material-stroke-and-fill-components",
@@ -6132,6 +12301,16 @@
    "sk:gp-noise-line-boil",
    "mentions",
    "co:line-boil"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "mentions",
+   "co:line-weight"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "mentions",
+   "co:on-twos"
   ],
   [
    "sk:gp-noise-line-boil",
@@ -6296,6 +12475,11 @@
   [
    "sk:gp-shadow-and-rim-effects",
    "mentions",
+   "co:rim-light"
+  ],
+  [
+   "sk:gp-shadow-and-rim-effects",
+   "mentions",
    "co:visual-effect"
   ],
   [
@@ -6340,6 +12524,11 @@
   ],
   [
    "sk:gp-subdivide-smooth-coded-strokes",
+   "mentions",
+   "co:line-weight"
+  ],
+  [
+   "sk:gp-subdivide-smooth-coded-strokes",
    "requires",
    "sk:gp-modifier-stack-and-influence-filters"
   ],
@@ -6350,6 +12539,11 @@
   ],
   [
    "sk:gp-thickness-opacity-modifiers",
+   "mentions",
+   "co:line-weight"
+  ],
+  [
+   "sk:gp-thickness-opacity-modifiers",
    "requires",
    "sk:gp-modifier-stack-and-influence-filters"
   ],
@@ -6357,6 +12551,11 @@
    "sk:gp-thickness-opacity-modifiers",
    "similar",
    "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:gp-thickness-opacity-modifiers",
+   "similar",
+   "sk:line-weight-hierarchy-cleanup"
   ],
   [
    "sk:gp-time-offset-loops-and-pose-switching",
@@ -6382,6 +12581,26 @@
    "sk:gp-visual-effects-scope",
    "mentions",
    "co:visual-effect"
+  ],
+  [
+   "sk:line-weight-hierarchy-cleanup",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:line-weight-hierarchy-cleanup",
+   "mentions",
+   "co:line-weight"
+  ],
+  [
+   "sk:line-weight-hierarchy-cleanup",
+   "requires",
+   "sk:char-construct-from-volumes"
+  ],
+  [
+   "sk:line-weight-hierarchy-cleanup",
+   "similar",
+   "sk:rotoscope-simplify-silhouette"
   ],
   [
    "sk:rotoscope-simplify-silhouette",

@@ -78,5 +78,36 @@ class TestNotes(unittest.TestCase):
                 self.assertTrue(s.get("evidence"), f"{p.name}: {s.get('name')} thiếu bằng chứng")
 
 
+class TestMemoryFiles(unittest.TestCase):
+    """Các file do agent viết phải chỉ tới mục có thật ở tầng 2."""
+
+    def setUp(self):
+        t2 = json.loads((ROOT / "memory" / "tier2_semantic.json").read_text())
+        self.ids = {s["id"] for s in t2["skills"]} | {c["id"] for c in t2["concepts"]}
+
+    def test_playbooks_use_existing_items(self):
+        from mem3.store import read_playbooks
+        pbs = read_playbooks()
+        self.assertTrue(pbs)
+        for pb in pbs:
+            self.assertTrue(pb.get("id") and pb.get("title") and pb.get("uses"), pb.get("id"))
+            self.assertIn(pb.get("status"), ("draft", "practiced"), pb["id"])
+            missing = [u for u in pb["uses"] if u not in self.ids]
+            self.assertEqual(missing, [], f"{pb['id']}: id không có ở tầng 2")
+
+    def test_evalset_gold_exists(self):
+        qs = json.loads((ROOT / "memory" / "evalset.json").read_text())
+        self.assertEqual(len({q["q"] for q in qs}), len(qs))
+        for q in qs:
+            self.assertTrue(q["gold"], q["q"])
+            self.assertEqual([g for g in q["gold"] if g not in self.ids], [], q["q"])
+
+    def test_practice_log_points_at_existing_items(self):
+        from mem3.store import read_practice
+        for r in read_practice():
+            self.assertIn(r["outcome"], ("win", "fail", "mixed"))
+            self.assertEqual([u for u in r["used"] if u not in self.ids and not u.startswith("pb:")], [], r["task"])
+
+
 if __name__ == "__main__":
     unittest.main()

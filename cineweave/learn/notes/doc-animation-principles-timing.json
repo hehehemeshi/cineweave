@@ -1,0 +1,1383 @@
+{
+ "source": {
+  "id": "doc:animation-principles-timing",
+  "kind": "doc",
+  "title": "Classical 2D animation principles, timing and spacing, and the mechanics of a jump, a blink and follow-through (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+  "area": "animation",
+  "software_seen": "none (written articles read 2026-12-25; some examples refer to Maya, FrameAnim, Clip Studio Paint and After Effects style easing)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+   "https://en.wikipedia.org/wiki/Squash_and_stretch",
+   "https://en.wikipedia.org/wiki/Anticipation_(animation)",
+   "https://en.wikipedia.org/wiki/Follow_through_and_overlapping_action",
+   "https://en.wikipedia.org/wiki/Inbetweening",
+   "https://en.wikipedia.org/wiki/Key_frame",
+   "https://en.wikipedia.org/wiki/Traditional_animation",
+   "https://en.wikipedia.org/wiki/Blinking",
+   "http://cartooncraft.blogspot.com/2006/10/understanding-timing-in-animation-part.html",
+   "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/",
+   "https://animatorschecklist.com/en/keys/",
+   "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html",
+   "https://ucbugg.github.io/learn.ucbugg/character-animation/",
+   "https://animperia.com/learn/jump-animation",
+   "https://schoolofmotion.com/blog/how-to-animate-character-takes",
+   "https://tips.clip-studio.com/en-us/articles/2643",
+   "https://frameanim.org.in/tutorials/follow-through",
+   "https://animlog.com/learn/follow-through-and-overlapping-action",
+   "https://pixnote.net/en/learn/animate-waving/"
+  ]
+ },
+ "summary": "Notes from written pages on the twelve classical animation principles and on timing. The Wikipedia articles give the definitions: squash and stretch with constant volume, anticipation, staging, straight-ahead versus pose-to-pose, follow through / overlapping action / drag and the moving hold, slow in and slow out, arcs, secondary action, timing, exaggeration, solid drawing and appeal. Timing pages add the numbers: 24 fps exposed on ones, twos or threes, frames per step for walks and runs, minimum hold lengths, how keys, extremes, breakdowns and in-betweens divide the work, and how a timing chart expresses spacing. Tutorials supply concrete mechanics: a 40-frame jump with seven poses, a four-pose reaction ('take') with frame counts, a three-drawing blink, lag per body part and a two-to-three-swing settle for hair and cloth. The most useful part for coded animation is that every principle reduces to a rule about when a part moves and how far per frame.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The twelve principles come from Disney animators Ollie Johnston and Frank Thomas (The Illusion of Life, 1981) and summarise studio practice from the 1930s onward. Their stated aim is to make drawn characters appear to obey physical laws, and they also cover less physical matters such as emotional timing and character appeal.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Squash and stretch gives a drawn object weight and flexibility. The standard demonstration is two bouncing balls: a rigid one that never changes shape, and one that elongates while falling and just after the bounce and flattens at the moment of impact. The same idea applies to complex forms such as the muscles of a face.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For realistic work the volume of a squashed or stretched object must not change: if it gets longer vertically it has to get narrower horizontally (and in depth). Pushing the deformation far gives a comic effect.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Only stiff objects stay inert while moving; anything else keeps its overall volume but changes shape, by an amount that depends on the inertia and elasticity of each part. The teaching model is a half-filled flour sack, which sags or stretches when dropped or pulled by its corners yet always holds the same amount. Disney animators in the 1930s pushed the effect further and further but still kept volume constant so the object would not seem to change size. The book treats squash and stretch as the most important principle; Walt Stanchfield is cited for the view that a simple shape plus squash and stretch is all the anatomy a cartoon character needs. The bouncing ball (compress on hitting the ground, extend on the way back up) is described as the simplest training exercise.",
+   "page": "https://en.wikipedia.org/wiki/Squash_and_stretch"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An anticipation pose is a separate drawing that prepares the viewer for the main action and is distinct from both the action and the reaction. Examples: a pitcher winding the arm back, a golfer's backswing, a runner crouching and gathering like a spring. Early Disney animators found audiences could not follow an action unless a planned chain of events led the eye to it; the idea was borrowed from theatre.",
+   "page": "https://en.wikipedia.org/wiki/Anticipation_(animation)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anticipation can be non-physical: a character glances off-screen before someone enters, or attention settles on an object before it is picked up. Deliberately leaving out an expected anticipation produces an anticlimax, used as a 'surprise gag'.",
+   "page": "https://en.wikipedia.org/wiki/Anticipation_(animation)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In a pose-to-pose breakdown of key types, the anticipation is the pose that precedes and prepares an action and generally pushes in the direction opposite to the main action; the reaction is the pose that results from an action.",
+   "page": "https://animatorschecklist.com/en/keys/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Staging means presenting one idea (an action, a personality, an expression or a mood) so that it is unmistakably clear. The means are where the character sits in the frame, light and shadow, and camera angle and position; the essence is keeping attention on what matters and leaving out unnecessary detail.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Straight-ahead action draws frame after frame from start to finish; it gives fluid, dynamic motion but makes it hard to hold proportions and to land on strong poses. Pose-to-pose draws the key frames first and fills the gaps later; it suits dramatic or emotional scenes where composition matters. The two are usually combined. With computers the proportion problem of straight-ahead disappears and in-betweens can be generated, but the animator still has to supervise them and apply the other principles.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "'Follow through and overlapping action' covers three related ideas. Follow through: loosely attached parts keep moving after the character stops, travel past the stopping point, then are pulled back toward the centre of mass or oscillate with decreasing swings. Overlapping action: parts of the body move at different rates (an arm on different timing from the head). Drag: when the character starts to move, some parts take a few frames to catch up.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On a human figure the torso is the core and arms, legs, head and hair are appendages that normally follow it. Parts with a lot of soft tissue (a big belly, loose skin on a dog) move more independently than bony parts. Examples given for follow through include clothing, a car antenna, hair, and the mane and tail of a galloping horse. Exaggerating the effect is comic; realistic work needs it timed exactly.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Walt Disney's instruction behind the principle was that things do not come to a stop all at once but part by part. Thomas and Johnston list five cases: appendages such as a coat or long ears carry on after the figure stops; body parts move at different speeds so one may still be settling when another has stopped; loose flesh such as a dog's jowls moves more slowly and drags behind; the way an action is carried through to its end often matters more than the action itself; and the moving hold.",
+   "page": "https://en.wikipedia.org/wiki/Follow_through_and_overlapping_action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A moving hold animates between two very similar positions: a character that is 'still' keeps a little motion (breathing, a slight shift, soft parts still settling) so the drawing does not go dead. The related article describes it as the figure coming to a halt while fleshy parts continue to follow through, which conveys weight.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Slow in and slow out: real bodies need time to accelerate and decelerate, so an action gets more drawings near its start and end and fewer in the middle. This puts the emphasis on the extreme poses. It applies to a character sitting down or standing up and equally to a bouncing ball, which moves least near the top of its bounce.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Most natural motion follows arcs: a limb swings around a joint, a thrown object follows a parabola. Mechanical motion is the exception and tends to go in straight lines. Higher speed or momentum flattens an arc when moving forward and widens it in a turn (a fastball flies straighter than other pitches; a fast skater needs more room to turn). A part that leaves its natural arc for no reason makes the motion look erratic instead of fluid; the example is a pointing fingertip, which must stay on a logical arc through every in-between. Traditional animators sketch the arc lightly on the paper as a guide and erase it afterwards.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Secondary action is something added to the main action that supports it: swinging arms or hands in pockets during a walk, talking or whistling, a facial expression. It must emphasise the main action; if it competes for attention it is better left out. A facial expression tends to go unnoticed during a big dramatic move, so it is placed at the beginning and the end of the move rather than in the middle.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing is the number of drawings or frames given to an action, which sets its speed on screen. Correct timing makes objects appear to obey physics (a light object reacts to a push faster than a heavy one) and is also expressive: it establishes mood, emotion and reaction and can communicate personality.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Exaggeration: a faithful copy of reality tends to look static and dull, so motion and form are pushed. How far depends on whether the goal is realism, caricature or a particular style; the classical Disney reading is to stay true to reality but show it in a wilder, more extreme form. It needs restraint: if several elements in a scene are exaggerated they have to be balanced so the viewer is not confused.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Solid drawing means treating forms as three-dimensional, with volume and weight; it rests on understanding 3D shape, anatomy, weight, balance, light and shadow. The specific warning is against 'twins': a character whose left and right sides mirror each other looks lifeless.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Appeal is the drawn equivalent of an actor's charisma: the viewer should feel the character is real and interesting. It is not the same as being sympathetic, since villains and monsters can have it. Easy-to-read designs help (symmetrical or baby-like faces for likeable characters); a complicated or hard-to-read face, or awkward pose composition, weakens it.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "At 24 frames per second animators rarely draw every frame. 'On ones' is 24 drawings a second and is only needed for very fast movement; 'on twos' is one drawing per two frames, 12 a second, and serves for most movement; slow movement can go on threes or fours. As few as four drawings a second risks losing the illusion of motion altogether. Computer animation is normally on ones. Exposure rate is a stylistic choice and can differ between elements of one shot: during a pan a character may stay on twos while the background moves on ones. Working on twos has been normal practice for more than a century.",
+   "page": "https://en.wikipedia.org/wiki/Inbetweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On twos is the default for moving characters and is smooth enough for most subjects; quick movements have to go on ones because twos cannot convey them. On threes each drawing stays for three frames, about 8 drawings a second; it is used for budget television, and anime commonly uses threes for ordinary dialogue and slow shots while switching to ones for fast action accents.",
+   "page": "https://en.wikipedia.org/wiki/Traditional_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Repeated motion is drawn once as a loop: a walk loop contains one right step and one left step so it repeats seamlessly, and the article's horse example loops 8 drawings shot on twos. The exposure (dope) sheet is the table that says frame by frame which drawing is shown and for how many frames, alongside dialogue and action. Limited animation saves work by holding the body still and moving only the head or the mouth, at the price of looking less alive.",
+   "page": "https://en.wikipedia.org/wiki/Traditional_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawing-timing chapter gives the practical split: most hand-drawn animation is on twos, with ones kept for camera moves such as pans and trucks and now and then for quick, subtle dialogue. More drawings between two poses read as slower and smoother, fewer as faster and crisper, and mixing the two gives the motion texture. Speed is distance over time: a ball crossing with 7 evenly spaced in-betweens on twos takes 18 frames; one more drawing in each gap stretches it to 26 frames.",
+   "page": "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same chapter lists rough frame counts per step or beat at 24 fps: 2 frames for staggers and vibrations; 4 for a very fast run or a fast head shake; 6 for a fast run; 8 for a normal run or very fast walk; 10 for a jog or brisk walk; 12 for a march (two steps a second); 16 for a typical walk with attitude; 18 for a deliberate walk; 24 for a slow, tired walk or a sneak.",
+   "page": "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hold lengths from the same chapter: two frames is not a hold at all when working on twos, three only slows the action slightly, four or five look like a shooting mistake, and six frames is the shortest hold that reads as intended. About 12 frames (half a second) is just enough for a facial expression to register, 16 to 18 is comfortable, and 24 or more is too long except for comic effect. A short hold in the middle of an action draws attention and builds tension. A hand-drawn moving hold is made by tracing the held drawing once more and then exposing the two near-identical drawings alternately for the length of the hold; the small differences between the tracings keep the line alive.",
+   "page": "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Planning order recommended there: act the action out and time it with a stopwatch (film stopwatches are divided into 24ths of a second), thumbnail the main and secondary key poses, write a timing chart next to each key with the frames per drawing, shoot a pencil test of the thumbnails, adjust and reshoot until the timing works, and only then enlarge, clean up and in-between.",
+   "page": "http://www.brianlemay.com/Pages/animationschool/animation/lipsyncbook/timing.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A key frame marks the start or end of a smooth transition. The sequence of keys defines what movement the viewer sees and their position on the timeline defines its timing; two or three keys per second are not enough on their own to create the illusion of motion, so the rest is filled with in-betweens. In software the animator sets a value at each key and the program interpolates between them.",
+   "page": "https://en.wikipedia.org/wiki/Key_frame"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Studio division of labour: the lead animator draws the keys that define the movement; once the rough is tested and approved, assistants clean up and add breakdowns that define the movement in more detail; an inbetweener then completes the remaining drawings. Small teams do all three themselves. The rough version is tested and approved before any clean-up starts.",
+   "page": "https://en.wikipedia.org/wiki/Inbetweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Working definitions from a timing primer: extremes are the furthest points a part reaches before it changes direction and are drawn first; keys mark the significant points of the motion; breakdowns are the most influential drawings between extremes and show how the transition happens; in-betweens are the remaining transitional drawings that provide fluidity. A frame that differs from the previous one is a change, one that does not is a repeat or hold.",
+   "page": "http://cartooncraft.blogspot.com/2006/10/understanding-timing-in-animation-part.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The frame rate is fixed for a film and is never changed to alter speed. Speed is controlled in two ways: by the number of frames an action takes (more frames = slower) and by spacing, the amount of change between consecutive frames (closer = slower, wider = faster). Planning goes: decide screen time, convert to a frame count with the frame rate, then use spacing to decide which frames change and which repeat. Placement of a single in-between sets the character of the transition: exactly halfway between the keys gives an even, constant move; closer to the first key gives an accelerating move; closer to the second key gives a decelerating move that settles into the pose.",
+   "page": "http://cartooncraft.blogspot.com/2006/10/understanding-timing-in-animation-part.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In tweening software ease-in is defined as a tween that starts slowly and speeds up, and ease-out as one that starts quickly and slows down. (This is the software convention; the classical 'slow in' is described in terms of extra drawings near the ends of an action, so the two vocabularies do not map onto each other word for word.)",
+   "page": "https://en.wikipedia.org/wiki/Inbetweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A timing chart is a small line drawn beside a key with a mark at each end for the two keys and shorter marks between them for the in-betweens, sometimes numbered. Evenly spread marks mean constant spacing; marks crowded toward one end mean the motion is slower there. The chart only says where drawings fall between poses; which drawing is shown on which frame is the job of the exposure sheet, so a drawing at the spatial midpoint need not be at the midpoint in time. Illustrative spacing sets (percent of the way from one key to the next, five positions): even 0, 25, 50, 75, 100; speeding up 0, 5, 20, 50, 100 (steps 5, 15, 30, 50); slowing down 0, 50, 80, 95, 100 (steps 50, 30, 15, 5). For easing at both ends the positions bunch near both keys and spread in the middle. The page presents these as examples to diagnose spacing with, not as formulas.",
+   "page": "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Counts to keep apart: two keys with three in-betweens are five drawings and four intervals; shot on twos that is ten frames, with the last key first appearing after eight frames. The number of in-betweens says nothing about where they sit, and drawing numbers are identifiers, not frame numbers. Lengthening the hold on one key forces a decision: push everything later, or shorten something else.",
+   "page": "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a limb of fixed length rotating about a joint, the straight-line midpoint between the two key positions of the hand lies inside the arc, so it is the wrong in-between. The midpoint in time, the midpoint in angle and the midpoint on screen are three different things and have to be chosen separately.",
+   "page": "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Easing is a choice per action, not a default. A hand coming to rest gently has gaps that shrink toward the final pose; an impact can keep a large last step and omit the slow-in, which conveys force, with the recovery after contact handled as a separate move. A sudden reaction may need a big change immediately instead of a slow start, and easing an entire passage can blur the boundary between a held pose and the action that follows it. Drawings held for two frames can visibly clash with a camera that moves every frame.",
+   "page": "https://new-cinema.com/en/glossary/filmmaking/animation-timing-chart/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A pose-to-pose workflow in four passes: rough blocking with a few golden poses (those that carry the story of the shot) and attitude poses (whole body showing a thought or feeling); blocking with key poses that mark the starts and ends of movements, plus anticipations and reactions; advanced blocking that adds breakdowns (how the body travels from one key to the next), holds and moving holds; and a final pass where in-betweens define acceleration, deceleration and arcs. Beginners tend to set far too many keys because they do not assign each one a purpose.",
+   "page": "https://animatorschecklist.com/en/keys/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hold is a pose with no movement, made by duplicating a key pose so the character pauses at an important moment; a moving hold keeps a minimal amount of movement so the character stays alive while still presenting a strong posture. Holds deliberately break the even spacing that automatic interpolation would otherwise produce.",
+   "page": "https://animatorschecklist.com/en/keys/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A university jump lab separates golden poses (the minimum set that tells the story: landing, crouch, peak) from breakdowns (not needed for the story but showing how the body gets from one golden pose to the next). Poses are blocked first with stepped interpolation, so the figure snaps from pose to pose and only posing and timing are judged; smoothing comes afterwards. The lab's rule is to have a pose at least every 4 frames so that little is left to automatic in-betweening, which otherwise looks floaty. Interpolation types described in that lab: stepped holds a value until the next key; linear gives straight, evenly spaced motion and suits sharp impacts such as a ball hitting the ground; flat levels out at every key, which gives an automatic ease in and out but is poor for keys the motion should pass through; an unconstrained spline is smooth but can overshoot beyond the keyed extreme.",
+   "page": "https://ucbugg.github.io/learn.ucbugg/character-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A written jump exercise at 24 fps runs 40 frames (about 1.7 s) with seven poses: frame 1 standing at rest; frame 9 anticipation crouch with the arm drawn back; frame 13 push-off, body tall, arm swinging forward, feet still on the floor; frame 20 top of the flight with ankles tucked up and back and the arm reaching forward; frame 30 contact, ankles on the ground line under the body; frame 33 absorption, body lowered and knees bent; frame 40 recovered to standing with the arm settling at the side.",
+   "page": "https://animperia.com/learn/jump-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In that exercise the body's rise from push-off to the top is set to decelerate and the descent from the top to contact to accelerate, so the figure hangs briefly at the top and falls faster and faster. In the crouch the body is lowered while the feet stay planted. The listed faults: a floaty jump is cured by a deeper crouch and stronger push-off and by checking the slow top and quick descent; feet that stay stretched toward the floor in the air are cured by posing the ankles tucked; a landing that sinks through the floor is fixed at the ankles on the contact key before touching the body squash.",
+   "page": "https://animperia.com/learn/jump-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The university lab builds a looping jump of 32 frames at 24 fps (frame 33 repeats frame 1): frame 1 landing, upright with arms raised; frame 5 a first crouch (the page calls it an extra anticipation ahead of the main one); frame 10 a slight rise; frame 17 the lowest crouch, described as a big anticipation that stores power; frame 22 extending out of the crouch with feet still down and arms swinging forward; frame 24 off the ground with arms overhead; frame 27 the peak. Things to watch while refining: arm swing, the exact frames the feet leave and touch, and the bend of the spine at take-off and landing.",
+   "page": "https://ucbugg.github.io/learn.ucbugg/character-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character 'take' (a visible reaction) is four poses: start; anticipation, a smaller move in the opposite direction to what follows (head down, shoulders up, eyes closed); accent, the most exaggerated pose (head up, shoulders down, eyes wide), which is felt more than read; and settle, a milder version of the accent that the audience actually reads as the new attitude. Timing at 24 fps in the basic version: 4 frames into the anticipation with strong easing at both ends, 7 frames straight into the accent with no easing, 7 frames easing into the settle.",
+   "page": "https://schoolofmotion.com/blog/how-to-animate-character-takes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Variants of the take: a snappier version takes 6 frames into the anticipation and then pops to the accent in a single frame with no in-between; an 'anticipation of the anticipation' adds a 12-frame pre-move in front; and an accent can be sustained as a moving hold by alternating two slightly different accent poses 2 frames apart at least four times before settling (suited to fear or anger). The general rule is heavy easing around the anticipation and none around the accent.",
+   "page": "https://schoolofmotion.com/blog/how-to-animate-character-takes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A blink that moves only the eyelids reads weakly. The same article builds it like a small take: a slight head dip with the lids closing as the anticipation, then the head lifting a little with the eyes opening slightly wider than normal as the accent, then a settle. A head turn gets the same treatment, with the head dipping and the eyes closing in mid-turn and a small pop up on arrival.",
+   "page": "https://schoolofmotion.com/blog/how-to-animate-character-takes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A human blink lasts roughly 100 to 150 ms by one cited measurement and 100 to 400 ms by another; closures over 1 s count as microsleep. At rest adults blink about 17 times a minute with gaps of roughly 2 to 10 s, dropping to about 4 or 5 a minute while reading. The upper lid does the work (one muscle closes the eye, another lifts the lid). Converted at 24 fps the durations come to roughly 2.5 to 10 frames (conversion is mine, not from the source).",
+   "page": "https://en.wikipedia.org/wiki/Blinking"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawn blink tutorial at 24 fps uses three drawings: eyes open, eyes closed (traced over the open eyes with onion skin, dropping the parts no longer visible such as the whites) and a nearly open, slightly narrowed half state. They are exposed in the order open, closed, half, open (as I read the cel order), so the eye shuts directly and passes through the half drawing only on the way back; in the final version the closed drawing is held 4 frames and the half drawing 2 frames.",
+   "page": "https://tips.clip-studio.com/en-us/articles/2643"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Worked example of follow through on a running stop: the body is stopped on frame 10; the hair is still travelling forward on 11, reaches its furthest forward point on 12, falls back on 13 and is at rest on 14. The body's stop occupies three frames, the hair's five. If every part stops on the same frame the figure reads as a rigid prop.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Starting lag per part behind the hips for a medium-speed stop, in frames (the page states the table for 12 fps): chest about 1, head 1 to 2, upper arm 2, hand 2 to 3, hair or cloth 3 to 4, tail tip 4 to 5. Halve the values for a slow move and raise them for a violent one. Lag accumulates along a chain (a tail base might trail by 1 frame and its tip by 4), and even a one-frame delay on the head is visible. The page calls this a starting hierarchy, not a formula.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Settling after a stop: a loose part passes its rest position, swings back past it and converges. Two or three overshoots are enough; five or six make the character look like jelly. Each swing is about half the size of the one before and also takes less time, so the drawings crowd together; swings of equal duration look mechanical. The same small overshoot applies to an arm or a whole pose arriving at its target.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The part that applies the force leads and is never lagged: hips in a jump, the hand in a reach, the eyes in a turn (then head, shoulders, hips), the shoulder in a punch. Rigid parts (skull, ribcage) get little or no lag, loose parts lag and overshoot, and floppy ends such as a scarf tip lag most and oscillate longest. Giving every part the same lag just looks like one object on a delay.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Practical layout from the same page: split the character into a few layers timed independently (body as the driver planned pose to pose, head one frame behind, arms two behind the chest, hair and cloth three to four behind) and keep the split shallow. Loose elements can be drawn straight ahead on top of a pose-to-pose body. The offsets belong in the breakdowns and in-betweens; the extreme poses stay clean so they still read.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a chain of joints (tail, spine, antenna, arm) each joint moves slightly after the one it hangs from; at 24 fps a delay of 1 to 3 frames per joint is given as a starting point. The swing gets larger toward the tip and the tip is the last to settle. The path of the tip should be a smooth curve without corners. The driving mass is animated and its timing locked first, because overlap built on a body that later changes has to be redone.",
+   "page": "https://animlog.com/learn/follow-through-and-overlapping-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "How much a part moves tells the viewer what it is made of: long hair swings longer than short hair and a stiff collar barely moves. Faults listed: everything stopping on one frame; copying one motion down the chain merely shifted in time (mechanical); overlap on parts that should be rigid; so much overlap the figure looks like jelly; follow through that never settles or that stops with a pop; and overshoot at the stop without matching drag at the start. The practice shot is a ball with a five-joint tail that hops twice over 72 frames at 24 fps, stops on frame 48 and has the tail fully settled by 72.",
+   "page": "https://animlog.com/learn/follow-through-and-overlapping-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Flag, hair or tail waving as a loop: fix the attachment point; draw one gentle S-shaped curve from base to tip; on each following frame move the crest of the wave a little further toward the tip; keep the motion small at the base and let the tip swing widest, like a whip; make the last frame lead back into the first. One wave takes roughly 8 to 12 frames. Moving the whole shape at once makes it look like a stiff board.",
+   "page": "https://pixnote.net/en/learn/animate-waving/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "anim-squash-stretch-volume",
+   "title": "Squash and stretch while keeping volume",
+   "vi": "Nén và giãn nhưng giữ nguyên thể tích",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Show weight, speed and softness of a body or a ball at impacts and fast moves without it seeming to grow or shrink.",
+   "steps": [
+    "Decide how soft the thing is: a rigid object gets no deformation, a soft one gets more.",
+    "Stretch along the direction of travel while the body is moving fast (falling, just after take-off).",
+    "Squash against the surface on the contact frame; keep it for a very short time.",
+    "Compensate the other axis so area/volume stays constant (taller means narrower, flatter means wider).",
+    "Return to the neutral shape where the motion is slow (top of a bounce, a settled pose)."
+   ],
+   "why": "Non-rigid matter keeps its volume and changes shape according to inertia and elasticity; drawing that change is what tells the viewer the object has mass and is not a cut-out.",
+   "pitfalls": [
+    "Scaling one axis only makes the object look as if it changes size.",
+    "Squashing a part that should be rigid (skull, a hard prop).",
+    "Strong deformation in a realistic scene reads as comedy."
+   ],
+   "tools": [
+    "bouncing-ball test",
+    "flour-sack model"
+   ],
+   "params": {
+    "volume_rule": "2D: sx * sy = 1 (scale width by 1/sy)",
+    "amounts": "not given by the sources; squash sy 0.75-0.85, stretch sy 1.15-1.25 is a starting range (heuristic, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "rigid ball vs squashing ball"
+    },
+    {
+     "obs": 2,
+     "what": "constant volume rule"
+    },
+    {
+     "obs": 3,
+     "what": "flour sack, stiff vs non-stiff; simple shape plus squash and stretch"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-anticipation-before-action",
+   "title": "Put an opposite-direction anticipation before every main action",
+   "vi": "Đặt động tác lấy đà ngược hướng trước mỗi hành động chính",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make the audience see an action coming so that a fast move still reads, and give the move a source of force.",
+   "steps": [
+    "Identify the main action and its direction.",
+    "Add a pose that goes the other way first: crouch before a jump, arm back before a throw, head dip before a look up.",
+    "Ease into and out of the anticipation pose, then leave it quickly into the action.",
+    "Scale it to the action: a bigger or faster action gets a bigger or longer anticipation.",
+    "For acting beats use a non-physical anticipation: eyes go to the target before the body does.",
+    "Leave it out on purpose only when a surprise is wanted."
+   ],
+   "why": "Viewers follow an action only if their eye has been led to it; the wind-up also mirrors how a real body stores energy before releasing it.",
+   "pitfalls": [
+    "Anticipation moving in the same direction as the action adds nothing.",
+    "No anticipation makes a quick move look like a glitch instead of a decision.",
+    "Too long an anticipation for a small action makes the character look sluggish."
+   ],
+   "tools": [
+    "pose-to-pose blocking"
+   ],
+   "params": {
+    "take_anticipation": "4-6 frames at 24 fps, eased both ends",
+    "jump_crouch_example": "8 frames from rest to crouch (frames 1 to 9) at 24 fps",
+    "pre_anticipation": "12 frames for an 'anticipation of the anticipation'"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "definition and examples"
+    },
+    {
+     "obs": 5,
+     "what": "non-physical use and surprise gag"
+    },
+    {
+     "obs": 6,
+     "what": "opposite direction"
+    },
+    {
+     "obs": 42,
+     "what": "4-frame anticipation in a take"
+    },
+    {
+     "obs": 39,
+     "what": "crouch on frame 9"
+    },
+    {
+     "obs": 43,
+     "what": "6-frame and 12-frame variants"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-staging-one-clear-idea",
+   "title": "Stage one clear idea per shot",
+   "vi": "Dàn cảnh để mỗi cảnh chỉ nói rõ một ý",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Make sure the viewer looks at the action, expression or mood the shot exists for.",
+   "steps": [
+    "Write down the single idea of the shot (an action, an expression, a mood).",
+    "Place the character in the frame so that idea is unobstructed.",
+    "Use light, shadow and camera angle to point at it.",
+    "Remove or quieten detail and movement that does not serve it.",
+    "Let only one thing move strongly at a time."
+   ],
+   "why": "Attention is limited; anything that is not the point of the shot competes with it.",
+   "pitfalls": [
+    "Background motion or secondary characters moving during the key action.",
+    "A pose whose important parts overlap the body and cannot be read."
+   ],
+   "tools": [
+    "camera angle and position",
+    "light and shadow",
+    "character placement in frame"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "definition and means of staging"
+    },
+    {
+     "obs": 15,
+     "what": "secondary action must not distract"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-pose-to-pose-keys-breakdowns",
+   "title": "Block pose to pose: golden poses, keys and extremes, breakdowns, then in-betweens",
+   "vi": "Dựng theo từng tư thế: tư thế vàng, khoá và cực điểm, hình trung chuyển, rồi hình trung gian",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Build an action in passes so that poses and timing are settled before any smoothing is done.",
+   "steps": [
+    "Time the action first (act it out, count the frames) and convert seconds to frames.",
+    "Set the few golden poses that tell the story of the shot.",
+    "Add key poses at the start and end of each movement, including anticipations and reactions; extremes are where a part changes direction.",
+    "Review with stepped (held) interpolation so only pose and timing are judged.",
+    "Add breakdowns that decide how the body travels between keys (path, which part leads, overlap).",
+    "Add holds and moving holds where the character should pause.",
+    "Fill in-betweens last; they define acceleration, deceleration and arcs.",
+    "Animate loose parts (hair, cloth) straight ahead on top of the finished body."
+   ],
+   "why": "Pose to pose keeps proportions and composition under control and makes timing changes cheap; straight ahead is more fluid but drifts, so it is kept for the parts where drift does not matter.",
+   "pitfalls": [
+    "Too many keys with no stated purpose.",
+    "Leaving long gaps to automatic interpolation gives floaty motion; the jump lab asks for a pose at least every 4 frames.",
+    "Treating a breakdown as the mechanical midpoint between two keys.",
+    "Two or three keys a second with nothing between them do not read as motion."
+   ],
+   "tools": [
+    "stepped interpolation for blocking",
+    "pencil test / playblast",
+    "timing chart beside each key"
+   ],
+   "params": {
+    "max_gap_before_in_betweening": "about 4 frames between authored poses",
+    "order": "golden -> key/extreme -> breakdown -> hold -> in-between"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "the two methods and their trade-offs"
+    },
+    {
+     "obs": 36,
+     "what": "four blocking passes"
+    },
+    {
+     "obs": 38,
+     "what": "golden poses, breakdowns, stepped blocking, 4-frame rule"
+    },
+    {
+     "obs": 29,
+     "what": "extremes, keys, breakdowns, in-betweens"
+    },
+    {
+     "obs": 27,
+     "what": "keys set the timing"
+    },
+    {
+     "obs": 28,
+     "what": "keys, breakdowns, in-betweens in the studio pipeline"
+    },
+    {
+     "obs": 26,
+     "what": "time it, thumbnail, chart, pencil test"
+    },
+    {
+     "obs": 51,
+     "what": "loose parts straight ahead"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-slow-in-slow-out-spacing",
+   "title": "Control speed with spacing: crowd drawings near the poses",
+   "vi": "Điều khiển tốc độ bằng khoảng cách giữa các hình: dồn hình về gần tư thế",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a move accelerate out of a pose and decelerate into the next instead of travelling at constant speed.",
+   "steps": [
+    "Fix the frame count of the move (timing).",
+    "Place positions so the gaps are small near the start pose, large in the middle and small near the end pose.",
+    "For a move that only accelerates (a fall) keep the gaps growing all the way to the end.",
+    "For a move that only decelerates (rising to the top of a jump) start with the largest gap and shrink.",
+    "Keep an impact un-eased on the arriving side: the last step before contact stays large.",
+    "Check by listing the step sizes between consecutive frames."
+   ],
+   "why": "Bodies need time to gain and lose speed; equal spacing looks mechanical, and crowding drawings near the extremes also gives those poses more screen time.",
+   "pitfalls": [
+    "Easing everything, including impacts and sudden reactions, removes all force.",
+    "Naming clash: software 'ease-in' means starting slowly, while the classical principle talks about slowing into and out of poses; state the behaviour, not the word.",
+    "Flat interpolation at a key the motion should pass through creates an unwanted pause."
+   ],
+   "tools": [
+    "timing chart",
+    "interpolation curve (linear for impacts)"
+   ],
+   "params": {
+    "even": "0, 25, 50, 75, 100",
+    "accelerating": "0, 5, 20, 50, 100",
+    "decelerating": "0, 50, 80, 95, 100"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "more drawings near start and end"
+    },
+    {
+     "obs": 30,
+     "what": "in-between nearer one key; frame count and spacing"
+    },
+    {
+     "obs": 32,
+     "what": "reading a timing chart; example spacing sets"
+    },
+    {
+     "obs": 31,
+     "what": "software ease-in / ease-out"
+    },
+    {
+     "obs": 35,
+     "what": "impacts omit the slow-in"
+    },
+    {
+     "obs": 38,
+     "what": "linear for impacts, flat as automatic ease"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-arcs-for-in-betweens",
+   "title": "Move parts along arcs and check every in-between against the arc",
+   "vi": "Cho các bộ phận đi theo cung tròn và kiểm tra từng hình trung gian theo cung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep limbs, heads and thrown objects on natural curved paths so motion looks organic.",
+   "steps": [
+    "For each moving end point (hand, foot, head, tip of hair) draw the intended path as a light guide curve.",
+    "Generate limb in-betweens by rotating about the joint, not by sliding the end point along a straight line.",
+    "Use a parabola for anything in free flight.",
+    "Flatten the arc for very fast forward motion and widen turns taken at speed.",
+    "Plot the end point on every frame and fix any drawing that falls off the curve.",
+    "Reserve straight paths for mechanical things."
+   ],
+   "why": "Jointed bodies and thrown objects physically travel on curves; a straight interpolation of a fixed-length limb passes inside the arc, which shortens the limb in the middle and looks erratic.",
+   "pitfalls": [
+    "Linear blending of point positions between two key poses shortens limbs mid-move.",
+    "Confusing the midpoint in time, in angle and on screen.",
+    "A single off-arc in-between produces a visible twitch."
+   ],
+   "tools": [
+    "guide arc sketched and removed later",
+    "motion path of an end point"
+   ],
+   "params": {},
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "natural arcs and speed effects; fingertip example, guide arcs"
+    },
+    {
+     "obs": 34,
+     "what": "chord midpoint lies inside the arc"
+    },
+    {
+     "obs": 52,
+     "what": "tip path must be smooth"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-follow-through-drag-settle",
+   "title": "Hair and cloth: drag at the start, overshoot at the stop, settle in two or three shrinking swings",
+   "vi": "Tóc và vải: trễ khi bắt đầu, vượt quá khi dừng, lắng lại sau hai ba nhịp nhỏ dần",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make loosely attached parts behave as separate masses pulled by the body.",
+   "steps": [
+    "Finish and lock the body animation first.",
+    "At the start of a move leave the loose part behind for a few frames (drag), bending away from the direction of travel.",
+    "During the move let it trail behind the attachment point.",
+    "When the body stops, keep the loose part going in the old direction for one to two frames past its rest shape.",
+    "Swing it back past rest, then again, each swing about half the size and shorter in time than the last.",
+    "Stop after two or three swings, on the rest shape.",
+    "Give stiffer or shorter material less lag and fewer swings."
+   ],
+   "why": "Things do not stop all at once: the driver changes velocity first and attached masses follow late because of inertia, losing energy on each swing.",
+   "pitfalls": [
+    "Everything stopping on the same frame makes the figure a rigid prop.",
+    "Five or six overshoots, or swings of equal length, look like jelly or a machine.",
+    "Overshoot at the stop with no drag at the start.",
+    "Putting the offset into the extreme poses so they stop reading."
+   ],
+   "tools": [
+    "separate layer for hair/cloth",
+    "straight-ahead drawing on top of pose-to-pose body"
+   ],
+   "params": {
+    "hair_cloth_lag": "3-4 frames at 12 drawings/s (about 6-8 frames at 24 fps on ones; my conversion)",
+    "overshoots": "2-3",
+    "decay": "each swing about half the previous, and shorter",
+    "stop_example": "body stops frame 10; hair furthest at 12, back at 13, at rest 14"
+   },
+   "requires": [
+    "anim-pose-to-pose-keys-breakdowns"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "follow through, overlap, drag defined"
+    },
+    {
+     "obs": 11,
+     "what": "stopping part by part"
+    },
+    {
+     "obs": 47,
+     "what": "frame-by-frame hair stop"
+    },
+    {
+     "obs": 48,
+     "what": "lag per part"
+    },
+    {
+     "obs": 49,
+     "what": "number and decay of overshoots"
+    },
+    {
+     "obs": 51,
+     "what": "layers; offsets in breakdowns"
+    },
+    {
+     "obs": 53,
+     "what": "common faults"
+    },
+    {
+     "obs": 10,
+     "what": "torso as core, loose parts"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-overlap-chain-offset",
+   "title": "Offset body parts and joint chains in time, driver first",
+   "vi": "Lệch thời gian giữa các bộ phận và các khớp trong chuỗi, bộ phận phát lực đi trước",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Break up a move so parts arrive one after another, and make tails, scarves and flags travel as a wave.",
+   "steps": [
+    "Name the driver of the move (hips for a jump, hand for a reach, eyes for a turn) and give it zero lag.",
+    "Delay each further part by a growing amount: chest, head, upper arm, hand.",
+    "In a chain delay each joint 1 to 3 frames after its parent at 24 fps.",
+    "Increase the swing amplitude toward the tip and let the tip settle last.",
+    "For a continuous wave: fix the root, draw one S-curve, and shift the crest toward the tip each frame.",
+    "Vary the lags; do not give every part the same delay.",
+    "Keep rigid parts rigid."
+   ],
+   "why": "Force travels outward from the part that produces it, so parts further down the chain respond later and with more travel.",
+   "pitfalls": [
+    "Uniform lag reads as one object on a delay.",
+    "Copying the same curve down the chain with only a time shift looks mechanical; amplitude must change too.",
+    "Lagging the driver makes the character look pulled instead of acting.",
+    "Moving the whole strand at once looks like a board."
+   ],
+   "tools": [
+    "per-part layers",
+    "motion path of the tip"
+   ],
+   "params": {
+    "lag_at_12_drawings_per_s": "chest 1, head 1-2, upper arm 2, hand 2-3, hair/cloth 3-4, tail tip 4-5",
+    "chain_delay_24fps": "1-3 frames per joint",
+    "wave_cycle": "8-12 frames per wave",
+    "head_turn_order": "eyes, head, shoulders, hips"
+   },
+   "requires": [
+    "anim-follow-through-drag-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "lag hierarchy"
+    },
+    {
+     "obs": 50,
+     "what": "driver leads; uniform lag fault"
+    },
+    {
+     "obs": 52,
+     "what": "per-joint delay, amplitude to tip"
+    },
+    {
+     "obs": 53,
+     "what": "shifted-copy fault"
+    },
+    {
+     "obs": 54,
+     "what": "travelling S-curve, 8-12 frames"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-secondary-action-supports-main",
+   "title": "Add secondary action that supports the main action, timed around it",
+   "vi": "Thêm hành động phụ để nâng đỡ hành động chính, đặt thời điểm quanh nó",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Enrich a main action (walk, jump, reaction) with smaller actions without stealing attention.",
+   "steps": [
+    "Animate the main action alone and confirm it reads.",
+    "Pick one or two supporting actions (arm swing, expression change, a prop in the hand).",
+    "Keep their amplitude clearly below the main action.",
+    "Place expression changes before or after a big body move, not in the middle of it.",
+    "Play it back; if the eye goes to the secondary action, reduce or remove it."
+   ],
+   "why": "Supporting actions add life and character, but the viewer can follow only one strong thing at a time.",
+   "pitfalls": [
+    "An expression change hidden inside a fast move is wasted work.",
+    "A secondary action that contradicts the mood of the main one."
+   ],
+   "tools": [],
+   "params": {
+    "expression_register": "about 12 frames (half a second) for an expression to be read"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "definition, rule and timing advice"
+    },
+    {
+     "obs": 25,
+     "what": "12 frames for an expression"
+    },
+    {
+     "obs": 7,
+     "what": "focus on what is relevant"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-timing-ones-twos-threes",
+   "title": "Choose the exposure rate: ones, twos or threes",
+   "vi": "Chọn nhịp phơi hình: mỗi hình một, hai hoặc ba khung",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Decide how many frames each drawing is held so motion reads at the right speed with the fewest drawings.",
+   "steps": [
+    "Work at 24 fps and default character motion to twos (12 drawings a second).",
+    "Switch to ones for very fast actions and impacts, and for anything locked to a moving camera or panning background.",
+    "Use threes (8 drawings a second) for slow acting and dialogue.",
+    "Do not go below about four drawings a second for anything meant to read as motion.",
+    "Mix rates inside a shot: a pose change on twos with a few frames on ones for the fast part.",
+    "Record the exposure per drawing in a sheet: drawing id, start frame, frames held."
+   ],
+   "why": "Speed on screen is the number of frames times the change per drawing; holding drawings two frames halves the work and is smooth enough for most motion, while fast motion needs every frame.",
+   "pitfalls": [
+    "Character on twos over a camera move on ones stutters visibly.",
+    "Fast action on twos looks choppy or is missed.",
+    "Confusing drawing numbers with frame numbers when retiming."
+   ],
+   "tools": [
+    "exposure sheet (X-sheet / dope sheet)"
+   ],
+   "params": {
+    "ones": "24 drawings/s",
+    "twos": "12 drawings/s",
+    "threes": "8 drawings/s",
+    "frames_per_step": "run 8 (fast 6, very fast 4), jog 10, march 12, walk 16, deliberate walk 18, slow walk or sneak 24"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "frame count sets speed and weight"
+    },
+    {
+     "obs": 20,
+     "what": "ones, twos, threes at 24 fps; mixed rates in one shot"
+    },
+    {
+     "obs": 21,
+     "what": "twos default, threes for dialogue"
+    },
+    {
+     "obs": 23,
+     "what": "ones for camera moves"
+    },
+    {
+     "obs": 24,
+     "what": "frames per step table"
+    },
+    {
+     "obs": 22,
+     "what": "exposure sheet and loops"
+    },
+    {
+     "obs": 33,
+     "what": "drawings vs intervals vs frames"
+    },
+    {
+     "obs": 35,
+     "what": "twos against a moving camera"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-holds-and-moving-holds",
+   "title": "Hold poses long enough to read, and keep them alive with a moving hold",
+   "vi": "Giữ tư thế đủ lâu để người xem đọc được, và giữ cho nó sống bằng moving hold",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Give key poses and expressions time to register without the character freezing into a still image.",
+   "steps": [
+    "After arriving at an important pose, hold it: never 2 to 5 frames, at least 6.",
+    "Give a facial expression about 12 frames, 16 to 18 if the scene allows.",
+    "Instead of a frozen frame, alternate two almost identical drawings, or drift very slightly between two near-identical poses.",
+    "Let soft parts (hair, cloth) finish their settle during the hold.",
+    "End the hold cleanly; do not ease the hold into the next action."
+   ],
+   "why": "The viewer needs time to read a pose, but a completely static drawing among moving ones looks dead; a small residual motion preserves the illusion of life.",
+   "pitfalls": [
+    "Holds of 4 or 5 frames look like a mistake.",
+    "Holds of a second or more feel too long unless played for comedy.",
+    "A moving hold with too much motion stops being a pose."
+   ],
+   "tools": [
+    "trace-back drawing",
+    "duplicated key pose"
+   ],
+   "params": {
+    "min_hold": "6 frames",
+    "expression_hold": "12 frames (16-18 comfortable, 24+ too long)",
+    "accent_moving_hold": "alternate two poses 2 frames apart, at least 4 times"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "hold length limits; trace-back alternation"
+    },
+    {
+     "obs": 12,
+     "what": "definition of the moving hold"
+    },
+    {
+     "obs": 37,
+     "what": "hold vs moving hold in blocking"
+    },
+    {
+     "obs": 43,
+     "what": "accent sustained by alternating poses"
+    },
+    {
+     "obs": 11,
+     "what": "moving hold in the five cases"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-exaggeration-with-restraint",
+   "title": "Push poses and motion beyond reality, in balance",
+   "vi": "Cường điệu tư thế và chuyển động vượt thực tế, nhưng có chừng mực",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make actions and emotions read clearly and feel lively instead of stiffly realistic.",
+   "steps": [
+    "Start from the believable version of the pose or move.",
+    "Push the extreme poses further along their line of action (deeper crouch, longer stretch, wider eyes).",
+    "Put the most extreme drawing on the accent and settle back to a milder pose that is held.",
+    "Match the amount to the style: little for realism, a lot for caricature.",
+    "Exaggerate one or two elements in a scene and keep the others quieter."
+   ],
+   "why": "An exact copy of real motion looks flat when drawn; pushing it restores the impression of energy the viewer would get from the real thing.",
+   "pitfalls": [
+    "Exaggerating everything at once confuses the viewer.",
+    "Breaking volume or proportions while pushing a pose."
+   ],
+   "tools": [],
+   "params": {
+    "accent_then_settle": "accent is the most extreme pose; settle is a milder version of it"
+   },
+   "requires": [
+    "anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "definition, levels, restraint"
+    },
+    {
+     "obs": 42,
+     "what": "accent more extreme than settle"
+    },
+    {
+     "obs": 3,
+     "what": "Disney pushed squash and stretch but kept volume"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-solid-drawing-avoid-twins",
+   "title": "Keep forms three-dimensional and break left-right symmetry",
+   "vi": "Giữ hình khối ba chiều và phá đối xứng trái phải",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make each pose look like a body with volume and weight, not a flat symmetrical symbol.",
+   "steps": [
+    "Build the figure from volumes with overlap and a clear balance over the supporting foot.",
+    "Offset left and right limbs in every pose: different angles, heights or timing.",
+    "Tilt shoulders against hips where the action allows.",
+    "Check the pose still has depth cues (which arm is in front, which leg carries weight)."
+   ],
+   "why": "Mirrored 'twin' poses do not occur in living bodies under gravity, so they read as lifeless.",
+   "pitfalls": [
+    "Both arms and both legs doing exactly the same thing at the same time.",
+    "Losing volume from one drawing to the next."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "3D forms and the twins warning"
+    },
+    {
+     "obs": 50,
+     "what": "parts on different timing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-appeal-readable-design",
+   "title": "Design for appeal: simple, readable shapes and poses",
+   "vi": "Thiết kế có sức hút: hình và tư thế đơn giản, dễ đọc",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make the audience want to watch the character, whether hero or villain.",
+   "steps": [
+    "Keep the face simple enough to read at a glance.",
+    "For a likeable character use symmetrical or baby-like facial proportions.",
+    "Compose each pose so it is clear and uncluttered.",
+    "Give villains the same clarity; appeal is about interest, not niceness."
+   ],
+   "why": "Charisma in a drawn character comes from clarity and readable design; complicated faces and muddled poses push the viewer away.",
+   "pitfalls": [
+    "Over-detailed faces that are hard to read.",
+    "Awkward pose composition even on a good design."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "definition and techniques"
+    },
+    {
+     "obs": 3,
+     "what": "simple shape as sufficient anatomy"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-jump-mechanics",
+   "title": "Animate a jump: crouch, push-off, arc with a slow top, contact, absorb, recover",
+   "vi": "Diễn hoạt cú nhảy: nhún lấy đà, bật lên, bay theo cung chậm ở đỉnh, chạm đất, nhún hãm, đứng dậy",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Produce a standing jump with weight, using a fixed set of key poses and frame positions.",
+   "steps": [
+    "Frame 1: standing at rest.",
+    "Frame 9: anticipation crouch, hips lowered with feet planted, arms drawn back.",
+    "Frame 13: push-off, body fully extended and tall, arms swinging forward, feet still touching the floor.",
+    "Frame 20: top of the flight, ankles tucked up, arms reaching forward.",
+    "Frame 30: contact, feet on the ground line under the body.",
+    "Frame 33: absorption, hips lowered and knees bent, arms down.",
+    "Frame 40: recovered to standing, arms settling at the sides.",
+    "Space the rise so it slows toward the top and the fall so it speeds up toward contact.",
+    "Add breakdowns for when the feet leave and land and for the spine bend at take-off and landing."
+   ],
+   "why": "The crouch is the anticipation that stores energy, the hips drive the move, gravity gives the slow top and accelerating fall, and the knees absorb the landing; missing any stage removes the sense of weight.",
+   "pitfalls": [
+    "Floaty jump: crouch too shallow, push-off too weak, or even spacing in the air.",
+    "Legs left hanging straight toward the floor during flight.",
+    "Feet lifting during the crouch.",
+    "Fixing a landing by squashing the body before the feet are correctly on the ground line."
+   ],
+   "tools": [
+    "pose-to-pose blocking",
+    "side view"
+   ],
+   "params": {
+    "fps": "24",
+    "total": "40 frames (about 1.7 s)",
+    "key_frames": "1 rest, 9 crouch, 13 push-off, 20 apex, 30 contact, 33 absorb, 40 recover",
+    "loop_variant": "32-frame cycle: 1 land, 5 dip, 10 slight rise, 17 deep crouch, 22 extend, 24 airborne, 27 peak"
+   },
+   "requires": [
+    "anim-anticipation-before-action",
+    "anim-slow-in-slow-out-spacing",
+    "anim-arcs-for-in-betweens"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "seven poses with frame numbers"
+    },
+    {
+     "obs": 40,
+     "what": "slow top, fast descent, faults"
+    },
+    {
+     "obs": 41,
+     "what": "32-frame looping jump"
+    },
+    {
+     "obs": 38,
+     "what": "golden poses and breakdowns of the jump"
+    },
+    {
+     "obs": 50,
+     "what": "hips drive a jump"
+    },
+    {
+     "obs": 1,
+     "what": "stretch in flight, squash at impact"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-blink-timing",
+   "title": "Animate a blink with three eye drawings: shut fast, open through a half state",
+   "vi": "Diễn hoạt chớp mắt bằng ba hình mắt: nhắm nhanh, mở qua trạng thái hé",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Add natural blinks to a held or acting character with minimal drawings.",
+   "steps": [
+    "Prepare three eye states on the same registration: open, closed, half open (slightly narrowed).",
+    "Derive the closed eye from the open one so the lid line sits in the right place; drop the white, iris and highlight.",
+    "Expose in the order open, closed, half, open: no in-between on the way down, one on the way up.",
+    "Hold the closed and half drawings only a few frames each.",
+    "Space blinks irregularly, a few seconds apart.",
+    "For an acting blink add a small head dip while the lids close and a slight lift and wider eyes after.",
+    "Place a blink in the middle of a head turn."
+   ],
+   "why": "A real blink is over in a small fraction of a second and happens every few seconds; an eye that never blinks looks dead, and a blink tied to a head move or a thought reads as intention.",
+   "pitfalls": [
+    "Regular, metronomic blinks look robotic.",
+    "A blink with only the lids moving reads weakly in an acting shot.",
+    "Holding the eye closed too long reads as sleepiness."
+   ],
+   "tools": [
+    "onion skin to trace the closed eye over the open one",
+    "separate eye layer"
+   ],
+   "params": {
+    "drawings": "open, closed, half",
+    "exposure_source": "closed 4 frames, half 2 frames at 24 fps (tutorial values)",
+    "real_duration": "100-400 ms, about 2.5-10 frames at 24 fps (conversion mine)",
+    "interval": "2-10 s between blinks at rest; about 17 per minute"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "three drawings, order and holds"
+    },
+    {
+     "obs": 45,
+     "what": "duration and rate of real blinks"
+    },
+    {
+     "obs": 44,
+     "what": "blink built as a small take; blink in a head turn"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-take-anticipation-accent-settle",
+   "title": "Time a reaction as start, anticipation, accent, settle",
+   "vi": "Canh nhịp một phản ứng: bắt đầu, lấy đà, nhấn, lắng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a character visibly react (surprise, realisation, a change of mood) with a snappy, readable rhythm.",
+   "steps": [
+    "Start pose: the character has just noticed something.",
+    "Anticipation: a smaller move the opposite way (head down, shoulders up, eyes shut), 4 to 6 frames, eased heavily in and out.",
+    "Accent: the most extreme pose (head up, shoulders down, eyes wide), reached in 7 frames with no easing, or popped in 1 frame.",
+    "Settle: ease over about 7 frames into a milder version of the accent and hold that.",
+    "Optional: precede with a 12-frame pre-anticipation, or sustain the accent by alternating two close poses every 2 frames."
+   ],
+   "why": "Contrast in timing (slow wind-up, abrupt accent, soft settle) is what makes the accent felt; the settle pose is the one the audience actually reads.",
+   "pitfalls": [
+    "Easing into the accent kills the snap.",
+    "Holding the extreme accent instead of the settle looks strained.",
+    "No anticipation makes the accent look like a jump cut."
+   ],
+   "tools": [
+    "pose-to-pose blocking"
+   ],
+   "params": {
+    "basic_24fps": "anticipation 4 f, accent 7 f, settle 7 f",
+    "snappy_24fps": "anticipation 6 f, accent 1 f (pop), settle 7 f",
+    "pre_anticipation": "12 f"
+   },
+   "requires": [
+    "anim-anticipation-before-action",
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "four poses and basic timing"
+    },
+    {
+     "obs": 43,
+     "what": "pop, pre-anticipation, held accent"
+    },
+    {
+     "obs": 44,
+     "what": "the same pattern on small actions"
+    },
+    {
+     "obs": 6,
+     "what": "anticipation and reaction poses"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "squash-and-stretch",
+   "def": "Deforming a moving object (flatter at impact, longer when fast) while its volume stays the same, to show weight and flexibility."
+  },
+  {
+   "name": "anticipation",
+   "def": "A preparatory pose or move, usually opposite in direction to the main action, that tells the audience what is about to happen."
+  },
+  {
+   "name": "follow-through",
+   "def": "Loose parts continuing to move after the body has stopped, passing their rest position and settling."
+  },
+  {
+   "name": "overlapping-action",
+   "def": "Different parts of a body starting, moving and stopping at different times instead of in unison."
+  },
+  {
+   "name": "drag",
+   "def": "The lag of a loose or distant part behind its driver when a move begins."
+  },
+  {
+   "name": "settle",
+   "def": "The short, shrinking overshoot back and forth by which a part or pose comes to rest after an action or accent."
+  },
+  {
+   "name": "moving-hold",
+   "def": "A held pose that keeps a minimal amount of motion (two near-identical drawings alternated or slightly drifting) so the character stays alive."
+  },
+  {
+   "name": "slow-in-slow-out",
+   "def": "Placing more drawings near the start and end of an action and fewer in the middle so it accelerates and decelerates."
+  },
+  {
+   "name": "timing-vs-spacing",
+   "def": "Timing is how many frames an action takes; spacing is how far things move between consecutive frames within that count."
+  },
+  {
+   "name": "on-twos",
+   "def": "Holding each drawing for two frames, giving 12 drawings a second at 24 fps (ones = every frame, threes = 8 a second)."
+  },
+  {
+   "name": "extreme",
+   "def": "A drawing at the furthest point a part reaches before changing direction; drawn first in pose-to-pose work."
+  },
+  {
+   "name": "breakdown",
+   "def": "A drawing between two keys that decides how the motion gets from one to the other (path, leading part, overlap), not merely the midpoint."
+  }
+ ],
+ "apply_to_code": [
+  "Frame budget: treat the script's timeline as an exposure sheet at 24 fps - a list of (pose, start_frame, frames_held). Default to twos (emit a new Grease Pencil keyframe every 2nd frame; GP holds the last drawing automatically), switch to ones for the frames of a push-off, fall or impact and whenever the camera or background moves, and use threes for quiet dialogue shots.",
+  "Squash and stretch on a pose dict: apply a scale (sx, sy) about the contact point (feet/ground) with sx = 1/sy so area is kept. Stretch along the velocity direction while airborne, squash on the contact drawing and the next one, then back to (1, 1). The sources give no magnitudes; start with sy 0.8 on landing for 2 frames on ones and sy 1.15-1.2 for the frames just after take-off and just before contact (heuristic, not from source). Do not scale rigid parts such as the head or props by the same amount.",
+  "Spacing function instead of linear blending: compute each in-between as key_a + e(u) * (key_b - key_a) with u = frame fraction. Use e(u)=u for constant speed, u*u for accelerating (falls), 1-(1-u)**2 for decelerating (rising to an apex, arriving softly), and smoothstep 3u^2-2u^3 for pose-to-pose moves that leave and arrive gently (the functions are my choice; the sources only give the behaviour and sample sets like 0, 5, 20, 50, 100). Never ease the frames before an impact or into an accent.",
+  "Interpolate joint angles, not point positions: limbs keep their length only if the in-between is a rotation about the parent joint, because the straight-line midpoint of a hand lies inside its arc. After generating frames, collect the hand, foot, head and hair-tip positions per frame and check they lie on a smooth curve; root motion in the air should be a parabola y = y0 + 4*h*u*(1-u) (physics, not from source).",
+  "Jump template at 24 fps (from the written exercise): keys at frames 1 rest, 9 crouch (hips down, feet fixed, arms back), 13 push-off (fully extended, feet still on ground), 20 apex (legs tucked), 30 contact, 33 absorb (hips down, knees bent), 40 recover. Use decelerating spacing 13 to 20, accelerating 20 to 30, redraw on ones from 11 to 33 and on twos elsewhere (ones/twos split is a heuristic, not from source). Keep the foot points pinned to the ground line on every frame up to 13 and from 30 on.",
+  "Anticipation as a rule in the action planner: before any action whose root or limb displacement exceeds a threshold, insert a pose displaced opposite to the action by a fraction of the action's size (about 15-25%, heuristic, not from source), reached in 4-8 frames with ease in and out, then leave it without easing. For a look or reach, move the eyes/pupils to the target 2-4 frames before the head or hand (frame count heuristic; the order eyes, head, shoulders, hips is from the source).",
+  "Blink: keep three eye drawings in the character template (open, closed, half). Schedule blinks at random intervals of 2-10 s; on each, draw closed for 2-4 frames then half for 2 frames then open, with no half drawing on the way down. The tutorial holds closed 4 and half 2; a shorter closed hold of 2 gives a quicker blink of about 4 frames total, inside the 100-400 ms real range (shorter variant is a heuristic, not from source). Trigger an extra blink at the midpoint of any head turn, and for acting shots lower the head 1-2% of its height during the closed frames (amount heuristic).",
+  "Hair and cloth as a delayed chain: model a strand as 3-5 segments from the attachment point. Each frame, give segment k the body's motion from d_k frames earlier, with d growing toward the tip (1-3 frames per segment at 24 fps) and amplitude growing toward the tip, so the strand bends away from the direction of travel at the start (drag). After the body stops at frame F, add a decaying swing: overshoot past rest, then back, 2-3 swings, each half the amplitude and shorter than the last (for example 6, 4 and 3 frames: durations are a heuristic, the halving and the 2-3 count are from the source), ending exactly on the rest shape.",
+  "Stop staggering: never let all parts of the pose dict reach their final value on the same frame. Order arrivals driver first (hips), then chest about 2 frames later, head 2-4, hands 4-6, hair/cloth 6-8 at 24 fps on ones (the source table is 1, 1-2, 2-3, 3-4 at 12 drawings a second; doubling it is my conversion). Use different lags for different parts.",
+  "Holds: when a pose is held, hold it at least 6 frames and give an expression about 12. Do not leave the GP drawing frozen for long holds; either redraw the same pose with tiny point offsets alternating every 2 frames (a coded trace-back, equivalent to the Noise modifier boil already noted elsewhere), or drift the pose 1-2% toward the next key over the hold while hair and cloth finish settling (drift amount heuristic, not from source).",
+  "Reaction ('take') macro: start pose -> anticipation (opposite direction, eyes closed) in 4-6 frames eased -> accent (most extreme pose, eyes wide) in 1-7 frames with linear spacing -> settle to a milder version of the accent over 7 frames with decelerating spacing, then hold the settle. Generate the accent pose by extrapolating about 20-30% past the settle pose along the same joint offsets (percentage heuristic, not from source).",
+  "Pose asymmetry and secondary action checks: reject generated poses where left and right arm (or leg) joint angles are mirror images ('twins'); offset one side by a few degrees or a couple of frames. Schedule expression changes on the frames before or after a large body move rather than during it, and keep any secondary motion's amplitude below the main action's."
+ ],
+ "open_questions": [
+  "Exact falling/rising spacing per frame under gravity (the 'odd rule' style tables used by animators) could not be read: the physics-of-timing tutorial at algarcia.org returned HTTP 503. A parabola from physics is used in apply_to_code instead.",
+  "How much squash and stretch (as a ratio) suits a human-proportioned comic character as opposed to a ball; none of the pages read gives magnitudes.",
+  "Closing versus opening speed of a blink in frames: the pages read give one tutorial exposure (closed 4, half 2) and physiological durations only; no authoritative frame-by-frame asymmetry was found.",
+  "The lag table for follow through is stated for 12 drawings a second; whether to double it when redrawing on ones at 24 fps or keep it and expose on twos needs a test render.",
+  "Frame counts for a jump settle after recovery (overshoot of the whole body past standing) are not given; the written exercise goes straight from absorb (frame 33) to standing (frame 40).",
+  "Blender's own documentation of easing types and F-curve interpolation (docs.blender.org graph editor pages) returned HTTP 403 and was not read; mapping of the spacing functions above to bpy interpolation/easing enums is still open.",
+  "How Grease Pencil per-frame redraw on twos interacts with a camera animated on ones in this pipeline (the sources warn about the cadence clash but give no fix other than animating on ones).",
+  "How many frames a pose must be held for a viewer to read a full-body pose (as opposed to a facial expression, for which about 12 frames is given)."
+ ]
+}

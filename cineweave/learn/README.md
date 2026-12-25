@@ -14,9 +14,14 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 |---|---|
 | Tool xem video (`tools/watch.py`) | Chạy được, đã thử trên 1 video |
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
-| Video đã xem và ghi chú (`notes/`) | **1 / 33**. Sau video đầu, YouTube bắt đầu đòi xác nhận "không phải bot" nên việc tải 32 video còn lại đang dừng |
-| Memory 3 tầng (`mem3/`) | Chạy được: dựng, học GNN, truy hồi, đánh giá, đề xuất playbook, ghi luyện tập |
-| Thư viện vẽ Grease Pencil (`studio/`) | Xem `studio/API-NOTES.md` |
+| Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
+| Nguồn đã học (`notes/`) | 5 nguồn: 1 video, 2 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 2 bộ từ bài viết trên web (nguyên lý diễn hoạt và chia nhịp; dựng hình và tô màu nhân vật) |
+| Memory 3 tầng (`mem3/`, `memory/`) | 466 mục, 1417 cạnh: 306 quan sát, 13 lần luyện tập, 78 kỹ năng, 54 khái niệm, 10 playbook |
+| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim) |
+| Phim thử | `samples/xmas.mp4`: 6 giây, 144 khung, 24 khung/giây, 1080x1920. Kèm `samples/xmas_storyboard.jpg` (6 khung chính) và `samples/character_sheet.jpg` |
+
+Hai bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
+con số bản tóm tắt báo lại. Chỗ nào nguồn không cho số thì ghi chú đánh dấu "heuristic, not from source".
 
 ## 1. Xem video: `tools/watch.py`
 
@@ -87,16 +92,76 @@ Mục đi lên tầng trên thế nào:
 - **Luyện tập → mọi tầng**: mỗi lần vẽ thử là một mục tầng 1, nối tới kỹ năng và playbook đã dùng; kết quả đạt hay
   hỏng đổi thứ hạng của chúng ở lần truy hồi sau.
 
-Con số hiện có chỉ từ 1 video (67 mục, 172 cạnh), chưa đủ để nói GNN hay reranker giúp được bao nhiêu. Bảng đánh giá
-thật (`python -m mem3 eval`) chỉ có nghĩa khi đã nạp đủ video.
+### Đo thử
 
-## 3. Cài đặt
+Bộ câu hỏi `memory/evalset.json`: 60 câu (30 tiếng Việt, 30 tiếng Anh), đáp án là id mục tầng 2. Người viết bộ này
+chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại chữ trong tên thẻ. `python -m mem3 eval`:
+
+| Cấu hình | recall@5 | recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|---|
+| embedder | 0,399 | 0,589 | 0,364 | 0,391 |
+| BM25 | 0,374 | 0,429 | 0,436 | 0,385 |
+| embedder + BM25 | 0,386 | 0,557 | 0,455 | 0,429 |
+| embedder + BM25 + GNN | 0,372 | 0,603 | 0,389 | 0,402 |
+| embedder + BM25 + reranker | 0,553 | 0,643 | 0,604 | 0,542 |
+| embedder + BM25 + GNN + reranker | **0,578** | **0,688** | **0,618** | **0,570** |
+
+Đọc bảng: reranker là thứ giúp nhiều nhất. GNN kéo thêm được mục đúng vào 10 kết quả đầu (recall@10 tăng) nhưng
+nếu không có reranker xếp lại thì nó làm thứ hạng mục đúng đầu tiên kém đi.
+
+Dự đoán cạnh bị giấu khi học GNN (141 cạnh, `memory/index/gnn_report.json`): vector chữ thuần MRR 0,229, hits@10
+0,447; GNN MRR 0,355, hits@10 0,582; GNN khi không cho xem hàng xóm (cách mã hoá câu hỏi) MRR 0,285, hits@10 0,560.
+Con số này dao động giữa các lần học: lần học ngay trước đó trên gần như cùng đồ thị cho GNN MRR 0,261, hits@10
+0,532.
+
+Bảng truy hồi ở trên đo khi memory có 12 lần luyện tập; sau đó thêm 1 lần nữa và học lại GNN, chưa đo lại.
+
+Memory còn nhỏ (5 nguồn) và bộ câu hỏi chỉ 60 câu, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được gì
+chắc chắn.
+
+## 3. Vẽ: `studio/`
+
+```bash
+cd cineweave/learn/studio
+python sheet.py                      # bảng nhân vật: 4 dáng, 2 kiểu ánh sáng -> out/sheet.png
+python xmas.py --still 80            # một khung đủ nét -> out/xmas_0080.png (khoảng 12 giây)
+python xmas.py --draft               # bản nháp nửa độ phân giải để soát chuyển động (khoảng 1 giây/khung)
+python xmas.py                       # bản đủ nét -> out/xmas.mp4 (khoảng 12 giây/khung trên CPU)
+python xmas.py --range 46 80         # chỉ render lại một đoạn
+```
+
+Không có hình vẽ tay hay ảnh AI nào: mọi nét là toạ độ do mã tính ra rồi đưa vào Grease Pencil.
+
+- **Nhân vật** (`char.py`): một bảng tham số dáng (ép-giãn, nhún, nghiêng, góc hai tay, mắt, miệng...) sinh ra toàn
+  bộ hình. Mỗi bộ phận là một đường kín dùng chung cho mảng tô, mảng bóng và nét viền. Nét viền màu tím sẫm, đậm
+  nhạt theo hướng sáng. Hình được vẽ lại ở mỗi khung nên nét rung nhẹ như vẽ tay.
+- **Ánh sáng**: giữ màu gốc của nhân vật, nhân với màu sáng và màu bóng của hai trạng thái (đêm trăng, đèn ấm) rồi
+  pha theo thời gian. Khi đèn cây lên, ánh trăng thành viền sáng mảnh ở mép mũ, tóc, áo.
+- **Chuyển động** (`xmas.py`): 20 dáng chính, nội suy tham số theo kiểu vào/ra riêng từng chặng, góc khớp quay theo
+  đường ngắn nhất. Vẽ on twos, riêng cú nhảy và cú nhún on ones. Đuôi khăn là chuỗi 3 đoạn, quả bông là lò xo, nên
+  chúng tự trễ rồi lắng.
+
+Đoạn phim: cô bé áo đỏ ôm ngôi sao, nhún lấy đà, nhảy gắn sao lên đỉnh cây thông, cây sáng đèn, cô bé reo mừng.
+
+Những gì học được đã đổi gì trong phim (ghi đủ ở `memory/practice.jsonl`):
+
+| Học từ | Áp dụng |
+|---|---|
+| Sách hướng dẫn Blender | Thứ tự nét là thứ tự che, mảng tô kín, màu theo từng nét, glow cho trăng, cửa sổ, đèn cây |
+| Nguyên lý diễn hoạt | Dáng bật nhảy duỗi hết người khi chân còn chạm đất; chớp mắt nhắm ngay rồi mở qua hình hé nửa; nhắm mắt lúc chạm đất trước dáng ngỡ ngàng; hai tay không soi gương nhau; đầu và tay tới đích trễ hơn thân; khăn bị kéo theo cú nhảy |
+| Dựng hình và tô màu | Bóng một tông theo hướng sáng; viền sáng ánh trăng ở phía đối diện đèn chính; nét viền có màu; siết khung hình dọc |
+
+Chỗ còn yếu, đã biết: nhân vật chỉ có một góc nhìn (chưa có bảng xoay), chưa nghiêng vai và hông ngược nhau, chưa
+có bóng đổ của tay lên thân, nền chưa có phối cảnh. Chuyển động mới được soát trên bảng khung hình, chưa có người
+xem bản chạy thật.
+
+## 4. Cài đặt
 
 ```bash
 uv venv --python 3.13 .venv
 uv pip install bpy yt-dlp numpy pillow scikit-learn sentence-transformers faster-whisper
 uv pip install torch --index-url https://download.pytorch.org/whl/cpu
-apt-get install -y libegl1 libegl-mesa0 mesa-vulkan-drivers     # Blender render Grease Pencil không cần GPU
+apt-get install -y libegl1 libegl-mesa0 mesa-vulkan-drivers libgles2 ffmpeg   # Blender render Grease Pencil không cần GPU
 python -m unittest discover -s tests                             # chạy từ cineweave/learn
 ```
 

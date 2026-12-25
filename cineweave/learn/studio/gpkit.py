@@ -451,6 +451,17 @@ def render_still(path, frame_number=None, scene=None):
     return time.time() - t
 
 
+def encode_frames(frames_dir, mp4_path, fps, start, end, crf=18):
+    """Encode frames_dir/f0001.png... (start..end) to an H.264 yuv420p mp4 with ffmpeg."""
+    # Convert to BT.709 and tag it, otherwise players show slightly shifted colours.
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-start_number", str(start),
+                    "-i", os.path.join(frames_dir, "f%04d.png"), "-frames:v", str(end - start + 1),
+                    "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                    "-crf", str(crf), "-movflags", "+faststart", os.path.abspath(mp4_path)], check=True)
+    return os.path.abspath(mp4_path)
+
+
 def render_animation(mp4_path, frames_dir=None, start=None, end=None, step=1, crf=18, keep_frames=False,
                      scene=None):
     """Render frames start..end to PNGs, then encode an H.264 yuv420p mp4 with ffmpeg.
@@ -471,13 +482,7 @@ def render_animation(mp4_path, frames_dir=None, start=None, end=None, step=1, cr
         else:
             shutil.copyfile(last, path)
     spf = (time.time() - t) / (end - start + 1)
-    fps = scene.render.fps / scene.render.fps_base
-    # Convert to BT.709 and tag it, otherwise players show slightly shifted colours.
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", f"{fps:g}", "-start_number", str(start),
-                    "-i", os.path.join(frames_dir, "f%04d.png"), "-frames:v", str(end - start + 1),
-                    "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-                    "-crf", str(crf), "-movflags", "+faststart", mp4_path], check=True)
+    encode_frames(frames_dir, mp4_path, scene.render.fps / scene.render.fps_base, start, end, crf)
     if not keep_frames:
         for f in range(start, end + 1):
             os.remove(os.path.join(frames_dir, f"f{f:04d}.png"))

@@ -1,0 +1,1466 @@
+{
+ "source": {
+  "id": "doc:character-sketch-colour",
+  "kind": "doc",
+  "title": "Written sources on cartoon character construction, model sheets, line clean-up, flat colour, cel shading and light colour",
+  "channel": "Wikipedia; Krita Manual; Clip Studio Paint tutorials; Graphixly; line-of-action.com; CGWire blog; Creative Bloq; Simple Art Tips",
+  "url": "https://en.wikipedia.org/wiki/Model_sheet",
+  "area": "sketch",
+  "software_seen": "No single program; general drawing theory plus tutorials that mention Krita and Clip Studio Paint (pages read 2026-12-25 through a web-fetch reader)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Gesture_drawing",
+   "https://en.wikipedia.org/wiki/Figure_drawing",
+   "https://line-of-action.com/article/gesture-basics-1-line-of-action",
+   "https://en.wikipedia.org/wiki/Composition_(visual_arts)",
+   "https://en.wikipedia.org/wiki/Contrapposto",
+   "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+   "https://simplearttips.squarespace.com/simplearttips/turnaround-sheet",
+   "https://en.wikipedia.org/wiki/Body_proportions",
+   "https://www.clipstudio.net/how-to-draw/archives/164740",
+   "https://en.wikipedia.org/wiki/Chibi_(style)",
+   "https://en.wikipedia.org/wiki/Cuteness",
+   "https://blog.cg-wire.com/character-shape-language/",
+   "https://www.creativebloq.com/art/digital-art/how-shape-can-make-or-break-your-character-art",
+   "https://en.wikipedia.org/wiki/Silhouette",
+   "https://en.wikipedia.org/wiki/Model_sheet",
+   "https://en.wikipedia.org/wiki/Traditional_animation",
+   "https://docs.krita.org/en/tutorials/inking.html",
+   "https://en.wikipedia.org/wiki/Inker",
+   "https://tips.clip-studio.com/en-us/articles/3772",
+   "https://en.wikipedia.org/wiki/Colorist",
+   "https://docs.krita.org/en/tutorials/flat-coloring.html",
+   "https://docs.krita.org/en/tutorials/common_workflows.html",
+   "https://www.clipstudio.net/how-to-draw/archives/162911",
+   "https://en.wikipedia.org/wiki/Cel_shading",
+   "https://graphixly.com/blogs/news/tips-for-cel-shading",
+   "https://graphixly.com/blogs/news/shading-and-lighting",
+   "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)",
+   "https://en.wikipedia.org/wiki/Three-point_lighting",
+   "https://graphixly.com/blogs/news/creating-colored-line-art",
+   "https://tips.clip-studio.com/en-us/articles/11976",
+   "https://en.wikipedia.org/wiki/Color_scheme",
+   "https://en.wikipedia.org/wiki/Color_theory",
+   "https://en.wikipedia.org/wiki/Local_color_(visual_art)",
+   "https://en.wikipedia.org/wiki/Day_for_night",
+   "https://en.wikipedia.org/wiki/Purkinje_effect",
+   "https://tips.clip-studio.com/en-us/articles/11478",
+   "https://www.creativebloq.com/digital-art/paint-moody-night-scene-candle-light-121413602",
+   "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)",
+   "https://en.wikipedia.org/wiki/Vertical_video"
+  ]
+ },
+ "summary": "Notes from written reference pages and tutorials on how a cartoon character is drawn and coloured. The sketch part runs from gesture and a single line of action, through opposed hip and shoulder tilts, construction from simple solids and head-unit proportions (7.5-8.5 heads realistic, head one third to one half of the height for chibi), to shape language, the black-silhouette test, model sheets with turnarounds and expression sheets, staying on model, and line weight at clean-up. The colour part covers flats under closed line art, cel shading with one hard-edged multiplied shadow tone placed from a single light direction, warm highlights and sparse rim light, palettes built from a colour scheme, warm/cool and value contrast for the focal point, relighting local colours for moonlight versus lamp light, and coloured line art. A few framing conventions (eyes on the upper third, lead room) are included for the vertical frame, for which the sources say little. The most useful items for code are the one-light, one-shadow-tone recipe and the model sheet treated as data; numeric values not given by the sources are marked as heuristics.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A gesture drawing is a very fast sketch that records the action, form and pose of a figure. Poses usually run from about 10 seconds to 5 minutes; the article's purpose section narrows that to roughly 5 seconds to 2 minutes and says a drawing that takes longer than about two minutes is generally no longer counted as a gesture. The point of gesture is movement, direction and the basic rhythm lines of the figure, put down with few marks, rather than careful modelling of light and form. As soon as the artist starts measuring, erasing or refining, the work has turned into rendering. Repeated gesture practice builds an instinct for proportion and prevents a stiff drawing style; some artists use the gesture as the first stage of a finished piece.",
+   "page": "https://en.wikipedia.org/wiki/Gesture_drawing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In figure-drawing sessions gesture poses typically last 1 to 3 minutes and come first; some artists begin every figure with a gesture. The strokes are made with the whole arm rather than the wrist so the motion of the pose is caught, and the eye stays on the model instead of the paper. Viewers notice even small errors of human proportion. The article repeats the 7.5 / 8 / 8.5 head canon and adds that these counts hold for a standing figure: foreshortening in a pose changes the measured proportions.",
+   "page": "https://en.wikipedia.org/wiki/Figure_drawing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The line of action is described as an imaginary line running down the spine and is normally the first mark of a figure, whether drawn from life or imagination. The more it curves, the more attitude, force or movement the drawing shows, so its curve may be exaggerated to loosen a stiff pose. The article says it should be found and noted within about the first 2 seconds.",
+   "page": "https://line-of-action.com/article/gesture-basics-1-line-of-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The line of action should be one simple curve: not a straight line, and not an S-shape or squiggle. Some artists add a second line for the arms. Once it is down, the torso and hips are 'hung' along it, and only then do details follow; the line is a summary of the whole pose and its direction.",
+   "page": "https://line-of-action.com/article/gesture-basics-1-line-of-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Curves read as more dynamic and more pleasing than straight lines; the two basic kinds are the simple C-curve and the sinuous S-curve. Oblique and diagonal lines suggest movement and tension, horizontals calm and space, strong verticals height and grandeur. (Note the difference from the line-of-action article above, which advises against an S for the main action line.)",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In contrapposto most of the weight rests on one foot: the weight-bearing ('engaged') leg is straight or nearly so, the free leg slightly bent. Seen from the front, shoulders and hips sit at opposite tilts: on the side where the hip is higher the shoulder is lower. The pose can read as relaxed or as about to move and implies motion before and after the moment drawn, in contrast to a rigid stance with the pelvis square on the vertical axis. It is milder than a full S-curve.",
+   "page": "https://en.wikipedia.org/wiki/Contrapposto"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 'solid drawing' principle asks that forms be treated as three-dimensional, with volume, weight and balance, which needs knowledge of 3D shapes, anatomy and light and shadow. Its classic warning is against 'twins': a pose whose left and right halves mirror each other looks lifeless.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One standard way to build a figure is to rough it in loosely from geometric solids (a sphere for the cranium, a cylinder for the torso are the examples given) and then refine those shapes towards the real form. Alternatives listed: working inside-out from skeleton to muscles to skin to clothing, or working from the shapes of light and dark on the surfaces.",
+   "page": "https://en.wikipedia.org/wiki/Figure_drawing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When tightening rough views for a turnaround, each form is rebuilt from a simple solid (oval head, cylinder limbs, cone torso in the tutorial) so that the same shapes hold as the character rotates. The advice is to draw volume rather than a flat outline, to vary the silhouette, and to remember that even a thin character has mass. In the profile view the near arm may be left out so the torso stays visible.",
+   "page": "https://simplearttips.squarespace.com/simplearttips/turnaround-sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The unit of measure is the head, top of skull to chin. An average adult is about 7.5 heads tall, an idealised figure 8 heads, a heroic figure 8.5 heads with the extra length in a bigger chest and longer legs. Legs from floor to crotch are about 3.5 to 4 heads, arms about 3 heads, and a hand is about as long as the face. The mid-height of the body falls at the hip joints, just above the pubic arch. Comic figures are often drawn with exaggeratedly short limbs and a heavier build; fashion figures with very long limbs.",
+   "page": "https://en.wikipedia.org/wiki/Body_proportions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model-sheet tutorial measures the body in head modules with these landmarks on an eight-module body below the head: chest line at module 2, waist near the end of module 3, the groin as mid-figure at module 4, knees at 6, ankles at 8. The author starts from an 8 3/4-head model and stylises it to about 6 3/4 heads by enlarging the head, lengthening the neck and shortening the torso.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/164740"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ordinary anime characters are around 7 to 8 heads tall, whereas in the super-deformed (chibi) style the head takes one third to one half of the total height, i.e. a figure only 2 to 3 heads tall. The body is tiny and chubby with stubby limbs, the eyes oversized, the nose tiny. Minor detail such as clothing folds is dropped in favour of general shapes, and a character's signature traits (hair, a particular accessory) are made more prominent. The style is used, among other things, to exaggerate emotional reactions.",
+   "page": "https://en.wikipedia.org/wiki/Chibi_(style)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 'baby schema' behind perceived cuteness: a large, rounded cranium with a high forehead, eyes large relative to the face, small nose, mouth and jaw, chubby cheeks. Authors quoted in the article observe that cartoon characters have been redrawn over the years with relatively larger heads and eyes, rounder foreheads and shorter, thicker limbs because this raises their appeal.",
+   "page": "https://en.wikipedia.org/wiki/Cuteness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "'Appeal' is likened to an actor's charisma and applies to villains as well. Symmetrical or baby-like faces tend to work for likeable characters; faces, poses or designs that are complicated and hard to read reduce appeal. 'Exaggeration' means staying true to reality but showing it in a more extreme form, kept in balance so the viewer is not confused.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shape language relies on associations people already have with basic forms. Round forms read as friendly, approachable, safe and soft; boxy forms as stable, strong and reliable (or stubborn and heavy-handed); pointed triangular forms as dangerous, unpredictable, fast or cunning. Line direction carries meaning too: horizontal for calm, vertical for power, diagonal for unrest and tension; thin thread-like forms suggest weakness, elegance or comedy. The article says to think in shapes from the first sketch.",
+   "page": "https://blog.cg-wire.com/character-shape-language/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shapes can be mixed inside one character to show more than one side of a personality (the example is a fluid lower body under a sturdy upper body). Similar or contrasting shapes between characters signal their relationship, and character shapes should either harmonise with the background shapes or contrast with them on purpose. Breaking the conventions is only recommended once they are understood. The article's recognisability test: the character should still be identifiable when shown as a plain black silhouette.",
+   "page": "https://blog.cg-wire.com/character-shape-language/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character illustrator plans the 'architecture' before any detail: a clear silhouette whose shapes work together, the placement and spacing of objects, and the flow or action lines. One shape family dominates (triangles in the example) while the area round the face uses the contrasting family (rounded forms), so straights against curves pull the eye to the face. Similar shapes are repeated in the negative space, and spacing is treated like rhythm so each object stays distinct.",
+   "page": "https://www.creativebloq.com/art/digital-art/how-shape-can-make-or-break-your-character-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A silhouette is a solid shape of one colour whose edge follows the subject's outline, with no interior detail. Concept artists treat it as the most immediately recognisable shape of a character. Research cited in the article found that people read gender and age from a silhouette alone. Profile views are clearer and simpler than full-face views because they rely on the relationship of forehead, nose and chin.",
+   "page": "https://en.wikipedia.org/wiki/Silhouette"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model sheet standardises a character's look, poses and gestures so that work by many artists looks as if one hand drew it. It usually shows head and body from several angles ('model rotation'), sketches of hands and feet, several basic facial expressions, and the structure, proportions, clothing and body language; written notes cover head shape, hair length and style, and the size and placement of eyes and mouth. Subtler attitudes may need extra sheets. A drawing that departs from the standard is called 'off-model'. The animation director decides how much deviation is acceptable, and the 'tightness' of the model is a style decision that trades expressiveness against smoothness and consistency.",
+   "page": "https://en.wikipedia.org/wiki/Model_sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the traditional pipeline character designers prepare model sheets (often with turnarounds, special poses and expressions) and sometimes small sculpted maquettes; key animators draw the key poses; clean-up animators trace the roughs onto new paper and put in every detail from the model sheet so the style stays consistent; in-betweeners fill the frames between. Colour stylists fix the colour schemes and keep a workbook so the painted backgrounds stay tonally in harmony with the character designs.",
+   "page": "https://en.wikipedia.org/wiki/Traditional_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One tutorial builds a full model pack in this order: construction sheet, head turnaround, body turnaround, colour sheet, expression sheet, pose sheet. The head turnaround needs at least front, rear, profile and three-quarter views, tied together by guide lines through the eye centres, chin, eyebrows and shoulders; the three-quarter view is sketched between front and profile until it agrees with both, and the rear view is derived from the front. The body turnaround reuses the construction drawing and then 'dresses the mannequin'. The colour sheet fixes every colour the character uses.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/164740"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same tutorial's expression sheet covers at least joy, sadness, anger, surprise, suspicion and boredom (about six heads) on a simple head structure, concentrating on eyes, mouth and eyebrows. Its pose sheet has four or five full-length characteristic postures, kept loose but held to the construction-sheet proportions when cleaned up, and reinforcing the character's intended silhouette motif.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/164740"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A turnaround tutorial draws front, three-quarter and side views first, freehand, in a simple pose that shows the body from every angle (a pose may still carry personality, e.g. hunched for a shy character). Eyes, nose and mouth, hand and clothing lengths and hair size are kept at matching heights across views. Back and back-three-quarter views start from horizontally flipped copies of the front and three-quarter views and are then corrected for the back of the head, posture and how much of fingers and toes shows. Finally the line-up is aligned with ruler guides.",
+   "page": "https://simplearttips.squarespace.com/simplearttips/turnaround-sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Inking advice from the Krita manual: the longer the stroke, the more of the arm should drive it; shoulder and elbow strokes suit long lines, finger and wrist strokes are precise but short. A sketch is prepared for inking by dropping its opacity to about 10% (or tinting it a colour) and inking on a new layer; for very thin final lines, ink at two to three times the final size. Line swell comes from pen pressure: a slightly concave pressure curve makes thin lines easier, a convex one gives fuller strokes. Heavy stroke smoothing makes lines mechanical and removes natural wobble (a stabiliser value around 50 is suggested as a compromise). Bezier/vector lines are clean and editable but have no width variation by themselves and so can look robotic.",
+   "page": "https://docs.krita.org/en/tutorials/inking.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The comics inker interprets the pencils rather than copying them: giving lines their proper thickness is part of fine-tuning the composition, and anatomy or expression may be corrected at this stage. Because an ink line is solid black, pencil greys are translated into patterns: closely spaced parallel lines, feathering, cross-hatching.",
+   "page": "https://en.wikipedia.org/wiki/Inker"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three line-weight approaches compared in one article. (1) Almost uniform weight, with outlines only slightly heavier than interior lines: fast, common in animation because it is easy to reproduce frame after frame, but it leaves depth to the colour. (2) Heavier lines toward the bottom of each object, which act like built-in shadow and make things feel massive. (3) As (2), but lines thin out and vanish where objects touch, which cures the 'floating' look and clarifies how forms press on each other. The method should be chosen at the pencil stage with the final look in mind.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3772"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Since digital colouring, comics artists tend to leave the line drawing more open and let the colourist supply the shading, by tonal variation or a translucent dark layer, instead of inking heavy shading. Early-1990s comics were coloured from fixed palettes of 64 colours at one large publisher and 125 at another.",
+   "page": "https://en.wikipedia.org/wiki/Colorist"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Flats go on a layer underneath the line art. If the line layer has an opaque white background it is set to Multiply so the white disappears. Multiply darkens: each channel is normalised to 0-1, the two values multiplied, and the result scaled back, e.g. (222,144,123) x (92,176,215) gives about (80,99,103). The page ends on the remark that cleanly filled flats matter more than shading done badly.",
+   "page": "https://docs.krita.org/en/tutorials/flat-coloring.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bucket-filling flats: a 'grow' of 2 px pushes the fill under anti-aliased line edges so no pale fringe is left; the threshold decides what counts as a border (too low leaves specks where lines meet, too high ignores light lines); the method needs closed line art and struggles with gaps. Krita's colorize mask can close gaps automatically. Alternatives are path selections and a filled path tool with fill = foreground and no outline.",
+   "page": "https://docs.krita.org/en/tutorials/flat-coloring.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Workflow notes from the Krita manual: clean scanned line art with Levels, make the paper transparent with Color to Alpha, then lay flats beneath by brush blocking, by flood fill (grow 2 px, not limited to the current layer) or by colorize mask. To recolour lines, lock the alpha of the line layer and bucket-fill it for one colour or brush over it for several.",
+   "page": "https://docs.krita.org/en/tutorials/common_workflows.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A simple anime-colouring walkthrough: decide the light direction and rough in shadow areas already at the sketch stage; ink; put base colours on a layer under the lines, filling up to the line's vector path so no white gap remains; draw the shadows as opaque hard-edged shapes on a new layer with a solid pen; put highlights on another layer; keep the layer count low. Extras are a light airbrushed blush and very subtle gradients on hair or cloth. Finishing: a blurred copy of the merged image at reduced opacity, or on Screen, for diffusion and glow (opacity lowered by about 20-40%).",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/162911"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cel (toon) shading in 3D graphics computes ordinary smooth lighting and then quantises it to a small number of discrete shades, so shadow and highlight appear as solid blocks of colour instead of gradients. The name comes from painted animation cels; strictly it meant only the flat shading, though popularly it includes the ink outline. Outlines are made either by drawing a slightly enlarged black copy of the object behind it (thickness = how far it is pushed out) or by edge detection on depth and surface normals. The low amount of visual detail is cited as helping clarity.",
+   "page": "https://en.wikipedia.org/wiki/Cel_shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 2D cel-shading tutorial treats the form as a faceted surface: every boundary is where the surface changes direction, and whole facets are assigned to light or shadow from the light direction (a sphere is divided by vertical and horizontal lines first). Planes facing the light are lightest; planes turned away, such as the far side of the nose, are darker. Unless the light comes from below, these areas are almost always in shadow: above the eyes (under the brow), under the nose, the top lip and directly under the chin. Anime styles often skip the upper lip and put a small triangle under the mouth instead.",
+   "page": "https://graphixly.com/blogs/news/tips-for-cel-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layer recipe from the same tutorial: the shadow layer sits above the flats, set to Multiply at about 50% opacity, painted with one dark desaturated blue or purple chosen for the mood, so each base colour's undertone carries through and the image looks lit by a single source. Highlights go on a Screen layer (about 75% in the example, more or less with the strength of the light) in a warm colour such as pale yellow to oppose the cool shadows. Shapes are lassoed plane by plane and filled.",
+   "page": "https://graphixly.com/blogs/news/tips-for-cel-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shading tutorial fixes one main light direction and keeps it throughout (light from the left, so shadows fall on the right). One shadow colour (dark blue or dark purple, by mood) is used on a Multiply layer at 50% placed between flats and line art. The shadow layer is masked to the figure's silhouette with the selection shrunk by about 2 px so its edge hides under the line, which lets shadow shapes overshoot the outline. A second, deeper shadow pass is allowed; the author stops at two layers, three for very deep shadow.",
+   "page": "https://graphixly.com/blogs/news/shading-and-lighting"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the same tutorial highlights are painted on Overlay or Soft Light layers (pale blue first, then white; light yellow for some lighting), and rim light goes on a Screen layer on the side opposite the main light, in an accent colour picked from the background so the figure ties into the scene. It is used to bring light back into shadowed areas and kept sparse, because too much rim light weakens the effect.",
+   "page": "https://graphixly.com/blogs/news/shading-and-lighting"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Backlighting puts the light behind the subject, facing the viewer. It gives a glowing outline along the subject's edges while the rest stays darker, separates the subject from the background and adds depth where front light alone looks flat; fuzzy edges such as hair glow like a halo. The back light is also called hair light, shoulder light, kicker or rim light. A back light about sixteen times stronger than the key turns the subject into a silhouette.",
+   "page": "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three-point lighting: the key light sits 30-45 degrees to one side of the camera-subject axis and 30-45 degrees above it and sets the overall design; the fill light comes from the opposite side at about camera height, softer and up to half as bright, lifting the shadows (too much fill flattens the image, none gives stark contrast); the back light shines from behind and usually above, drawing a thin rim that separates the subject's contour, especially its top, from the background.",
+   "page": "https://en.wikipedia.org/wiki/Three-point_lighting"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On physical cels the outline was inked or photocopied onto the front and opaque paint applied to the back. Photocopied outlines were at first black only; later coloured toners allowed other line colours (grey outlines are the example), hand inking continued where distinct coloured lines were wanted, and digital ink-and-paint brought back coloured ink lines and made blended shading possible.",
+   "page": "https://en.wikipedia.org/wiki/Traditional_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Coloured line art looks softer than solid black. The method shown: a layer clipped to the line-art layer is painted with colour, leaving the original lines untouched and reversible. Each line takes a darker, less saturated version of the colour of the area it bounds; some lines are left black for emphasis (the tutorial keeps the lines round the eyes black because they are the darkest area and draw the viewer's attention). Gradients can also be run along lines.",
+   "page": "https://graphixly.com/blogs/news/creating-colored-line-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two ways to colour lines from a Clip Studio article. By hand: lock the line layer's transparency, sample the neighbouring fill, pick a darker version and paint the lines region by region, tidying the boundaries. 'Self-colouring': put a duplicate of the line layer above the flats and set it to Linear Burn, so each line's colour is derived from the fill under it and follows later changes such as gradients. This only works if every flat extends fully under its lines; where the colour stops short the line stays black.",
+   "page": "https://tips.clip-studio.com/en-us/articles/11976"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colour schemes by hue-wheel geometry: monochromatic (tints, tones and shades of one hue); analogous (a dominant base with neighbours about 30 degrees either side, all warm or all cool); complementary (opposites, the strongest hue contrast when saturated); split-complementary (base plus the hues at 150 and 210 degrees, nearly as sharp but less tense); triadic (120 degrees apart); tetradic (two complementary pairs, where one colour must dominate or the result looks unbalanced). 'Accented analogous' adds the complement of the group as an accent: a warm accent in a cool palette or the reverse.",
+   "page": "https://en.wikipedia.org/wiki/Color_scheme"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Neutrals are made by mixing a pure colour with white, black or grey, or by mixing two complements. A neutral placed beside a saturated colour appears tinged with that colour's complement (a grey beside red looks greenish). Black lowers the apparent saturation or brightness of colours next to it. People can practically tell apart only about 5 to 8 shades of a single hue in a legend.",
+   "page": "https://en.wikipedia.org/wiki/Color_scheme"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Warm hues run from red through yellow and include browns and tans; cool hues run from blue-green through blue-violet and include most greys. The strongest warm-cool opposition is put between red-orange and greenish blue. In a picture warm colours tend to advance and cool colours to recede. The labels come from landscape light: warm for daylight and sunset, cool for overcast days.",
+   "page": "https://en.wikipedia.org/wiki/Color_theory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Darkening or lightening a colour is not neutral: adding black can push yellows, oranges and reds toward green or blue, and adding white can push reds and oranges toward blue. Mixing in the complement darkens and greys a colour without that hue drift. By simultaneous contrast, a colour shifts in appearance toward the complement of its neighbour (yellow on blue looks more orange).",
+   "page": "https://en.wikipedia.org/wiki/Color_theory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Value is lightness or darkness. Value contrast creates the illusion of light and makes form look more three-dimensional, while forms with little value variation look flat. For directing attention the composition article notes that bright areas draw the eye, that a small high-contrast element can weigh as much as a larger dull one, and that contrast between detailed and plain areas steers where the viewer looks; clutter should be removed and edges may be painted with less detail.",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Local colour is the colour an object has under flat white light, ignoring form shadow, coloured light and secondary light sources. What is actually seen depends on the colour of the light, the colours of nearby objects, glossiness and surface variation, so realistic pictures have to depart from the 'grass is green' simplification.",
+   "page": "https://en.wikipedia.org/wiki/Local_color_(visual_art)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Day-for-night recipe from film: give the image a bluish cast (via colour temperature), raise contrast, and darken by about two stops. Moonlight is not physically blue; it is perceived as bluish in dim light. Balancing for tungsten makes artificial lights (street lamps, headlights, lit windows) render white while unlit areas turn 'moonlight blue'. A back light serves as moonlight rim, with shadows filled a little but left underlit; glow is added round light sources. Hand-tinted night postcards are noted as a different convention: no overall blue cast, warmer colours and painted lamp glows.",
+   "page": "https://en.wikipedia.org/wiki/Day_for_night"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Purkinje shift: as light dims, the eye's peak sensitivity moves from about 555 nm (green) toward about 507 nm (blue-green). Reds darken first and can look nearly black at dusk while blues and greens stay comparatively bright, so the daytime brightness order of red flowers and green leaves reverses. Hue drifts toward blue-green before colour disappears; full night vision is almost colourless.",
+   "page": "https://en.wikipedia.org/wiki/Purkinje_effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A night-illustration tutorial: a night scene is not a daytime scene made darker. Fix the main light source and its direction before anything else; light sources become the focal points and lit or reflective surfaces act as secondary sources. Base colours are muted and blue-dominant, and values are checked in greyscale. Things far from the light lose clarity. A roughly coloured character is tied into the scene by laying a copy of the background gradient over it on a Multiply layer at reduced opacity. Glows use Add / Glow Dodge layers; the focal point keeps sharper edges and higher saturation than the rest.",
+   "page": "https://tips.clip-studio.com/en-us/articles/11478"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A candle-light painting guide: a single flame lights only nearby objects, and only slightly, so key elements stay close to it or a dim second source (such as a moon) is added. With two sources each gets its own palette, e.g. warm orange for the flame and cool blue for the other. At the sketch stage the picture is divided into areas the flame reaches (warm colours) and areas it does not (cool colours). The flame is the brightest element, everything else medium to dark; the halo is built with Screen, Soft Light and Overlay layers. Light from below reads as dread.",
+   "page": "https://www.creativebloq.com/digital-art/paint-moody-night-scene-candle-light-121413602"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Staging means presenting one idea (an action, a personality, an expression, a mood) so that it is unmistakably clear. Its tools are where the character is placed in the frame, light and shadow, and camera angle and position; anything not relevant is left out.",
+   "page": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Composition rules of thumb: put key features on or near the third lines and their intersections; do not let a horizon or main subject cut the picture exactly in half; leave empty space in the direction a subject looks or moves and never have it face out of frame; an odd number of subjects is livelier than an even one; unequal sizes and spacings give movement where equal ones feel static; a triangular arrangement suggests stability.",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Headroom is the gap between the top of the head and the top of the frame. The working rule places the eyes about one third of the way down from the top (an example with eyes at 28% is given as slightly too little headroom). The closer the shot, the less headroom: in an extreme close-up the top of the head may be cropped while the eyes stay on the third. Too much headroom is dead space that unsettles; a partly cut head feels cramped. Television keeps slightly more because home screens lose about 5% of the frame.",
+   "page": "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A vertical video is taller than wide; 9:16 is the article's example ratio, tied to how phones are held. The only framing remark is that the portrait frame suited a single person and face; tall frescoes and stained-glass windows are named as precedents for vertical composition. The article gives no staging rules for groups, sideways movement or wide scenery.",
+   "page": "https://en.wikipedia.org/wiki/Vertical_video"
+  }
+ ],
+ "skills": [
+  {
+   "name": "char-line-of-action-first",
+   "title": "Start every pose with one line of action, then hang the masses on it",
+   "vi": "Bắt đầu mỗi tư thế bằng một đường hành động (line of action), rồi treo các khối lên đó",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Get a pose that reads as alive before any detail exists; use it for every key pose of a character.",
+   "steps": [
+    "Decide what the pose is doing and draw one simple curve from the head down the spine (to the supporting foot for a standing figure).",
+    "Keep it a single C-like curve; push the curvature further than feels natural if the pose looks stiff.",
+    "Optionally add a second line for the arms.",
+    "Hang the torso and hips along the curve, then head and limbs, still as loose shapes.",
+    "Only when the gesture reads, start measuring proportions and adding detail."
+   ],
+   "why": "The amount of curve in the main line is what carries attitude, force and movement, and gesture work deliberately postpones measuring and refining; a pose built detail-first tends to stiffen.",
+   "pitfalls": [
+    "A straight action line gives a stiff pose.",
+    "The line-of-action article warns against an S-shaped or squiggly main line; S-curves are named elsewhere as a general compositional curve, so keep the S for secondary rhythms.",
+    "Starting to erase and refine means the gesture phase has ended; do not do it before the whole pose is down."
+   ],
+   "tools": [
+    "pencil or any rough brush",
+    "whole-arm strokes"
+   ],
+   "params": {
+    "time_to_find_line": "about 2 seconds",
+    "gesture_duration": "5 s - 2 min (classes: 1-3 min)",
+    "line_shape": "one simple curve, not straight, not S"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "line down the spine, first mark, curve = attitude, found in ~2 s"
+    },
+    {
+     "obs": 3,
+     "what": "single curve, torso and hips hung on it before detail"
+    },
+    {
+     "obs": 0,
+     "what": "pose durations; rhythm lines first; measuring and refining is a later phase"
+    },
+    {
+     "obs": 1,
+     "what": "whole-arm strokes, gesture first in every figure"
+    },
+    {
+     "obs": 4,
+     "what": "curves more dynamic than straights; C and S types"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-weight-shift-contrapposto",
+   "title": "Tilt hips and shoulders in opposite directions to show weight",
+   "vi": "Nghiêng hông và vai ngược chiều nhau để thể hiện trọng lượng (contrapposto)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make a standing character look relaxed and alive instead of standing to attention.",
+   "steps": [
+    "Choose the weight-bearing leg and keep it straight or nearly straight under the body.",
+    "Raise the hip on that side; bend the other (free) leg slightly.",
+    "Tilt the shoulder line the other way: lower shoulder above the higher hip.",
+    "Break any remaining mirror symmetry between left and right arms and legs."
+   ],
+   "why": "Opposed tilts are what a body does when weight rests on one foot; the pose implies motion before and after the moment and avoids the lifeless look of mirrored halves.",
+   "pitfalls": [
+    "'Twins': both arms or both legs doing the same thing in mirror image.",
+    "Tilting hips and shoulders the same way reads as falling over rather than resting."
+   ],
+   "tools": [],
+   "params": {
+    "engaged_leg": "straight or slightly bent",
+    "free_leg": "slightly bent",
+    "tilt_rule": "higher hip and lower shoulder on the same side"
+   },
+   "requires": [
+    "char-line-of-action-first"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "weight on one foot, opposite hip and shoulder levels"
+    },
+    {
+     "obs": 6,
+     "what": "mirror-image 'twins' look lifeless; weight and balance"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-construct-from-volumes",
+   "title": "Build the figure from simple solids before drawing contours",
+   "vi": "Dựng nhân vật từ các khối đơn giản trước khi vẽ đường viền",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Keep a character's forms consistent from any angle and give them volume and weight.",
+   "steps": [
+    "Over the gesture, place a sphere or oval for the cranium and a cylinder (or cone/tapered block) for the torso.",
+    "Add cylinders for upper and lower limbs and simple blocks for hands and feet.",
+    "Check the stack for balance and overlap: which solid is in front of which.",
+    "Refine the solids towards the real contour, then add hair, clothing and features on top."
+   ],
+   "why": "The same solids can be turned to any view, so a character designed as solids survives rotation, and overlapping volumes read as depth where a traced outline reads flat.",
+   "pitfalls": [
+    "Drawing a flat outline first and trying to add volume afterwards.",
+    "Forgetting that a thin character still has mass; vary the silhouette."
+   ],
+   "tools": [],
+   "params": {
+    "head": "sphere / oval",
+    "torso": "cylinder or cone",
+    "limbs": "cylinders"
+   },
+   "requires": [
+    "char-line-of-action-first"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "sphere for cranium, cylinder for torso, then refine"
+    },
+    {
+     "obs": 8,
+     "what": "oval head, cylinder limbs, cone torso keep shapes consistent in rotation"
+    },
+    {
+     "obs": 6,
+     "what": "forms as 3D with volume, weight, balance"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-head-height-proportions",
+   "title": "Set proportions in head units: realistic, stylised or chibi",
+   "vi": "Đặt tỉ lệ theo số đầu: tả thực, cách điệu hoặc chibi",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Choose how tall a character is in heads and where the landmarks fall, so every drawing of it uses the same measurements.",
+   "steps": [
+    "Take the head (crown to chin) as the unit and decide the total: about 7.5 for an average adult, 8 idealised, 8.5 heroic.",
+    "For a realistic figure put mid-height at the hip joints, legs at 3.5-4 heads, arms at about 3 heads, hand about one face long.",
+    "For a stylised figure enlarge the head and shorten the torso (one tutorial goes from 8 3/4 to about 6 3/4 heads this way).",
+    "For chibi make the head one third to one half of the total height, with stubby limbs and a small rounded body.",
+    "For a cuter read, enlarge cranium and eyes and shrink nose, mouth and jaw; shorten and thicken the limbs.",
+    "Record the chosen landmark heights on the construction sheet."
+   ],
+   "why": "Viewers judge human proportion very sensitively, and head count is the main dial between realistic, heroic, cartoon and super-deformed looks; baby-like proportions (big rounded head, big eyes, short thick limbs) are what reads as cute and appealing.",
+   "pitfalls": [
+    "The canon numbers are for a standing figure; foreshortened poses will not measure the same.",
+    "The sources give no head count for child or 'ordinary cartoon' characters; values between chibi (2-3) and realistic (7.5) are a design choice, not a sourced rule.",
+    "Shrinking the body without simplifying detail: chibi drops small detail such as clothing folds."
+   ],
+   "tools": [],
+   "params": {
+    "average_adult": "7.5 heads",
+    "ideal": "8 heads",
+    "heroic": "8.5 heads",
+    "legs_floor_to_crotch": "3.5-4 heads",
+    "arms": "about 3 heads",
+    "chibi_head": "1/3 to 1/2 of total height (2-3 heads tall)",
+    "tutorial_landmarks_8_modules": "chest 2, waist ~3, groin 4, knees 6, ankles 8"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "7.5 / 8 / 8.5 heads, leg and arm lengths, mid-height"
+    },
+    {
+     "obs": 1,
+     "what": "canon applies to a standing pose; proportion errors are noticed"
+    },
+    {
+     "obs": 10,
+     "what": "module landmarks and 8 3/4 to 6 3/4 stylisation"
+    },
+    {
+     "obs": 11,
+     "what": "head 1/3-1/2 of height, simplification"
+    },
+    {
+     "obs": 12,
+     "what": "baby schema features and their use in cartoons"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-shape-language-pick",
+   "title": "Choose a dominant shape family for the character's personality",
+   "vi": "Chọn họ hình chủ đạo (tròn / vuông / tam giác) theo tính cách nhân vật",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make a design say 'friendly', 'solid' or 'dangerous' before any detail or colour is added.",
+   "steps": [
+    "Name the trait to communicate and pick the family: round for friendly and soft, boxy for stable and strong, pointed for dangerous, fast or cunning.",
+    "Block the whole character in that family in the first sketch (head, torso, hair mass, props).",
+    "Add a second family in one place to show another side or to make a contrast near the face.",
+    "Compare with the other characters and the background: similar shapes for allies or harmony, contrasting shapes for opposition."
+   ],
+   "why": "The associations with basic shapes are already in the viewer, so the body mass communicates personality instantly; contrast of straights against curves also guides the eye.",
+   "pitfalls": [
+    "Mixing all three families evenly leaves no dominant read.",
+    "Subverting the convention (a round villain) only works when done deliberately."
+   ],
+   "tools": [],
+   "params": {
+    "round": "friendly, approachable, safe, soft",
+    "square": "stable, strong, reliable (also stubborn)",
+    "triangle": "danger, unpredictability, movement, cunning",
+    "line_direction": "horizontal calm / vertical power / diagonal tension"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "meanings of circle, square, triangle and line directions"
+    },
+    {
+     "obs": 15,
+     "what": "mixing shapes; relations between characters and background"
+    },
+    {
+     "obs": 16,
+     "what": "one dominant family with contrasting family at the focal point"
+    },
+    {
+     "obs": 12,
+     "what": "rounded, baby-like forms raise appeal"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-silhouette-test",
+   "title": "Check the design and each key pose as a solid black silhouette",
+   "vi": "Kiểm tra thiết kế và từng tư thế chính bằng bóng đen đặc (silhouette)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Confirm the character is recognisable and the action readable from outline alone.",
+   "steps": [
+    "Fill the whole figure with one flat colour, no interior lines.",
+    "Ask whether the character can still be identified and whether the pose says what it is doing.",
+    "If limbs or props are lost inside the body mass, move them out so they break the outline.",
+    "For faces and gestures that must be read, prefer a profile or three-quarter angle.",
+    "Repeat at small size."
+   ],
+   "why": "The silhouette is the most immediately recognisable shape of a character and carries a surprising amount of information; designs and poses that are hard to read lose appeal.",
+   "pitfalls": [
+    "Judging readability only with line and colour present.",
+    "The 'move limbs clear of the body' step is the usual studio reading of this test (heuristic, not spelled out in the pages read)."
+   ],
+   "tools": [],
+   "params": {
+    "fill": "single flat colour, usually black, on a light ground"
+   },
+   "requires": [
+    "char-shape-language-pick"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "definition; most recognisable shape; profile clarity"
+    },
+    {
+     "obs": 15,
+     "what": "identifiable as a plain black silhouette"
+    },
+    {
+     "obs": 16,
+     "what": "clear silhouette planned before detail"
+    },
+    {
+     "obs": 13,
+     "what": "hard-to-read designs and poses reduce appeal"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "char-model-sheet-turnaround",
+   "title": "Make a model pack: construction, turnaround, colour, expressions, poses",
+   "vi": "Làm bộ model sheet: dựng hình, xoay góc (turnaround), màu, biểu cảm, tư thế",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Fix a character once so that every later drawing, by anyone or by code, matches.",
+   "steps": [
+    "Construction sheet: front and profile built from simple shapes with the head-unit landmarks marked.",
+    "Head turnaround: front, three-quarter, profile, rear, linked by horizontal guides through eye centres, eyebrows, chin and shoulders.",
+    "Body turnaround: reuse the construction figure for each view in a simple pose, then add clothing; derive back views from flipped front views and correct them.",
+    "Colour sheet: list every colour the character uses.",
+    "Expression sheet: about six heads (joy, sadness, anger, surprise, suspicion, boredom), changing mainly eyes, brows and mouth.",
+    "Pose sheet: four or five full-length characteristic poses held to the construction proportions.",
+    "Add notes on head shape, hair, eye and mouth size and placement, plus hands and feet."
+   ],
+   "why": "A model sheet is the shared template that makes many drawings look like one hand's work; horizontal guides across the views are what keep features at the same height as the character turns.",
+   "pitfalls": [
+    "Drawing each view freehand without guides: features drift up and down between views.",
+    "Treating the flipped front as a finished back view; head back, posture and visible fingers and toes differ.",
+    "Skipping the three-quarter view, which is the one that must agree with both front and profile."
+   ],
+   "tools": [
+    "ruler / guide lines",
+    "symmetry ruler for the front view",
+    "tracing or flipped copy for back views"
+   ],
+   "params": {
+    "head_views_min": "front, rear, profile, three-quarter",
+    "expressions_min": "6",
+    "poses": "4-5 full length",
+    "guides": "eye centres, eyebrows, chin, shoulders"
+   },
+   "requires": [
+    "char-construct-from-volumes",
+    "char-head-height-proportions"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "contents of a model sheet"
+    },
+    {
+     "obs": 20,
+     "what": "order of sheets, views, guide lines"
+    },
+    {
+     "obs": 21,
+     "what": "expression list and pose sheet"
+    },
+    {
+     "obs": 22,
+     "what": "view order, matching heights, flipped back views, alignment"
+    },
+    {
+     "obs": 8,
+     "what": "solids keep shapes consistent as the character turns"
+    },
+    {
+     "obs": 19,
+     "what": "model sheets with turnarounds, poses, expressions in production"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-stay-on-model",
+   "title": "Keep every drawing on model by checking it against the sheet",
+   "vi": "Giữ nhân vật đúng mẫu (on model) bằng cách đối chiếu từng hình với model sheet",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Stop a character's proportions, features and colours drifting between shots and between artists.",
+   "steps": [
+    "Decide how tight the model is: which measurements may never change and which may stretch for expression.",
+    "Draw roughs freely, then at clean-up restore every model-sheet detail (proportions, hair shape, eye and mouth placement, costume).",
+    "Compare head count and landmark heights of the cleaned drawing with the construction sheet.",
+    "Take colours only from the colour sheet."
+   ],
+   "why": "Consistency is a production property: the clean-up pass exists to put the model-sheet details back, and the allowed looseness is a deliberate style decision balancing expressiveness against smooth, consistent animation.",
+   "pitfalls": [
+    "Letting an exaggerated key pose change the base proportions permanently.",
+    "Checking only faces: hands, feet and costume go off model first when they are not on the sheet."
+   ],
+   "tools": [
+    "model sheet",
+    "colour sheet"
+   ],
+   "params": {
+    "tightness": "set by the director / style; trade-off expressiveness vs consistency"
+   },
+   "requires": [
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "purpose: many artists, one look; off-model; director sets allowed deviation; tightness trade-off"
+    },
+    {
+     "obs": 19,
+     "what": "clean-up restores every model-sheet detail; colour workbook"
+    },
+    {
+     "obs": 21,
+     "what": "poses cleaned up to construction-sheet proportions"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "line-weight-hierarchy-cleanup",
+   "title": "Clean-up line weight: heavier outline and undersides, thinner inside, lost at contacts",
+   "vi": "Độ dày nét khi clean-up: viền ngoài và mặt dưới dày hơn, nét trong mảnh hơn, mất nét ở chỗ tiếp xúc",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Give flat line art mass and depth without hatching, while keeping it repeatable across frames.",
+   "steps": [
+    "Pick the method at the pencil stage: near-uniform (animation-friendly), bottom-heavy, or bottom-heavy with lines lost at contact points.",
+    "Draw the outer contour slightly heavier than interior lines.",
+    "Thicken lines toward the underside of each form so they double as shadow.",
+    "Where two forms touch or rest on each other, let the line thin and disappear.",
+    "Keep width variation smooth along a stroke (swelling and tapering, not jitter).",
+    "For animation keep the scheme simple enough to repeat on every frame."
+   ],
+   "why": "Line thickness can itself describe weight and light; uniform lines are easiest to reproduce but push all depth onto colour, while bottom-heavy lines carry mass on their own and lost lines at contacts stop objects looking as if they float.",
+   "pitfalls": [
+    "Vector or heavily stabilised lines with no width variation look mechanical.",
+    "Bottom-heavy lines without thinning at contacts can make stacked forms look as if they float.",
+    "The pages read give no numeric ratio between outline and interior width; any ratio is a heuristic."
+   ],
+   "tools": [
+    "pressure-sensitive pen",
+    "pressure curve (concave for thin lines, convex for full strokes)",
+    "stabiliser around 50"
+   ],
+   "params": {
+    "outline_vs_interior": "outline slightly heavier (no number in source)",
+    "underside": "heavier",
+    "contact_points": "thin out to nothing",
+    "sketch_opacity_for_inking": "about 10%"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "three line-weight methods and when to use each"
+    },
+    {
+     "obs": 23,
+     "what": "long strokes from the arm; sketch at ~10% under the ink; pressure gives swell; over-smoothing and vector lines look mechanical"
+    },
+    {
+     "obs": 24,
+     "what": "line thickness as part of composition; ink is solid black"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-flats-first-closed-shapes",
+   "title": "Lay clean flat colours under closed line art before any shading",
+   "vi": "Tô màu phẳng (flats) sạch dưới nét khép kín trước khi tô bóng",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Give every region its base colour with no gaps or fringes, as the foundation for cel shading.",
+   "steps": [
+    "Make sure the line art encloses each region (close gaps).",
+    "Put a colour layer underneath the line layer.",
+    "Fill each region with its base colour, extending the fill slightly under the line (about 2 px, or to the line's centre).",
+    "Keep each colour role separable (own layer or selectable area) so it can be changed later.",
+    "Check for specks at line junctions and for colour that stops short of a line."
+   ],
+   "why": "Flats define the shapes everything else is clipped to; a fill that tucks under the line hides anti-aliasing fringes, and well-made flats matter more than elaborate shading.",
+   "pitfalls": [
+    "Open line art makes fills leak; gap-closing settings that are too high leave small areas unfilled.",
+    "Fill stopping at the line's inner edge leaves a pale halo.",
+    "A Multiply line layer over colour darkens coloured lines unpredictably; true transparency is cleaner."
+   ],
+   "tools": [
+    "Krita: Flood Fill (Grow selection 2 px), Colorize Mask, Color to Alpha",
+    "Clip Studio Paint: Fill (Refer other layers, Close Gap, Area Scaling, fill up to vector path)"
+   ],
+   "params": {
+    "grow_under_line": "2 px",
+    "layer_order": "flats below lines",
+    "multiply_example": "(222,144,123) x (92,176,215) = about (80,99,103)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "colour layer below lines; Multiply maths; flats matter more than shading"
+    },
+    {
+     "obs": 28,
+     "what": "grow 2 px, threshold, closed lines, colorize mask"
+    },
+    {
+     "obs": 29,
+     "what": "line prep and three ways to lay flats"
+    },
+    {
+     "obs": 30,
+     "what": "base colours under lines filled to the vector path"
+    },
+    {
+     "obs": 40,
+     "what": "flats must extend fully under the lines"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-cel-shadow-one-tone",
+   "title": "Cel-shade with one hard-edged shadow tone placed from a single light direction",
+   "vi": "Tô bóng cel bằng một tông bóng mép cứng, đặt theo một hướng sáng duy nhất",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Turn flats into a lit, three-dimensional-looking character with the least possible number of shapes.",
+   "steps": [
+    "Choose one light direction for the shot (a key light is typically 30-45 degrees to one side and 30-45 degrees above) and keep it for every element.",
+    "Think of each form as planes: mark the planes that face away from the light.",
+    "Add the near-permanent shadow areas: under the brow, under the nose, under the chin, plus the far side of the nose and of each limb.",
+    "Draw those areas as closed hard-edged shapes on a layer above the flats, clipped or masked to the figure so they can overshoot the outline.",
+    "Fill them with a single dark desaturated blue or purple on Multiply at about 50%, so each base colour yields its own shadow colour.",
+    "Add a second, deeper pass only where needed; stop at two."
+   ],
+   "why": "Cel shading is smooth lighting quantised to a few flat steps, so the only decisions are where the light/shadow boundary runs and what the one shadow colour is; a single multiplied shadow colour keeps all materials consistent with one light source.",
+   "pitfalls": [
+    "Shadows that follow the outline as an even border instead of the planes facing away from the light.",
+    "Different light directions on different parts of the same figure.",
+    "More than two or three shadow steps stops reading as cel shading.",
+    "Without a mask or clip the shadow spills outside the silhouette; shrink the mask a little so its edge hides under the line."
+   ],
+   "tools": [
+    "Multiply layer",
+    "layer mask / clip to flats",
+    "lasso + fill"
+   ],
+   "params": {
+    "shadow_layer": "Multiply, about 50% opacity",
+    "shadow_colour": "one dark desaturated blue or purple",
+    "tones": "base + 1 shadow (optionally a 2nd deeper shadow)",
+    "mask_shrink": "about 2 px",
+    "key_light": "30-45 deg to the side, 30-45 deg above"
+   },
+   "requires": [
+    "colour-flats-first-closed-shapes"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "quantised lighting, solid blocks of shade"
+    },
+    {
+     "obs": 32,
+     "what": "planes facing away from the light; always-shadow areas of the face"
+    },
+    {
+     "obs": 33,
+     "what": "Multiply 50%, one desaturated blue/purple"
+    },
+    {
+     "obs": 34,
+     "what": "one consistent light direction; mask shrunk 2 px; at most 2-3 passes"
+    },
+    {
+     "obs": 37,
+     "what": "key light angles; fill lifts shadows"
+    },
+    {
+     "obs": 30,
+     "what": "decide light direction at sketch stage; hard opaque shadow shapes"
+    },
+    {
+     "obs": 26,
+     "what": "shading left to the colour stage rather than the ink"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-highlight-and-rim-light",
+   "title": "Add small highlights toward the key light and a sparse rim light opposite it",
+   "vi": "Thêm điểm sáng nhỏ về phía nguồn sáng chính và viền sáng (rim light) thưa ở phía đối diện",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Finish a cel-shaded figure so it pops from the background and its shadow side does not go dead.",
+   "steps": [
+    "On a separate layer above the shadows, place highlight shapes on the planes most squarely facing the light.",
+    "Use a warm pale colour (pale yellow) on Screen when shadows are cool; Overlay / Soft Light with pale blue then white is an alternative.",
+    "For rim light, add a thin light edge on the side opposite the main light, inside the shadow area.",
+    "Take the rim colour from the background (an accent hue in the scene).",
+    "Limit rim light to a few edges such as the head, a shoulder and a sleeve."
+   ],
+   "why": "A light from behind draws a bright contour that separates the subject from the background and adds depth, while highlights in the opposite temperature to the shadows strengthen the sense of one coloured light source.",
+   "pitfalls": [
+    "Rim light on every edge weakens the effect.",
+    "A rim on the same side as the key light is just a bigger highlight and gives no separation.",
+    "A back light much stronger than the key turns the figure into a silhouette; fine if intended."
+   ],
+   "tools": [
+    "Screen layer",
+    "Overlay / Soft Light layer"
+   ],
+   "params": {
+    "highlight_layer": "Screen about 75% (example), warm pale yellow",
+    "rim_layer": "Screen, accent colour from background, opposite the key",
+    "silhouette_ratio": "back light about 16x the key"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "highlights on Screen ~75% in warm pale yellow"
+    },
+    {
+     "obs": 35,
+     "what": "rim on Screen opposite the main light, background accent colour, used sparingly"
+    },
+    {
+     "obs": 36,
+     "what": "glowing edge, separation, 16x gives silhouette"
+    },
+    {
+     "obs": 37,
+     "what": "back light draws a rim that separates the contour"
+    },
+    {
+     "obs": 30,
+     "what": "highlights on their own layer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-limited-palette-scheme",
+   "title": "Pick a limited palette from one colour scheme and fix it on a colour sheet",
+   "vi": "Chọn bảng màu giới hạn theo một sơ đồ màu và cố định trên colour sheet",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Keep characters and backgrounds harmonious and the design readable with few colours.",
+   "steps": [
+    "Choose a scheme: analogous for unity, complementary or split-complementary for contrast, triadic for balanced variety.",
+    "Make one hue dominant and give the others supporting roles; if four hues are used, subdue three.",
+    "Add one accent from the opposite temperature (accented analogous).",
+    "Fill out the palette with neutrals rather than more hues.",
+    "Write every colour on the character's colour sheet and coordinate it with the background colours."
+   ],
+   "why": "Hue relationships on the wheel predict how much contrast a palette has, and a fixed sheet is what keeps characters consistent with each other and with their backgrounds; flat-colour styles work with little visual detail, which is part of why they read clearly.",
+   "pitfalls": [
+    "Equal amounts of several saturated hues look unbalanced.",
+    "Greys shift toward the complement of a neighbouring saturated colour; check neutrals in context.",
+    "Black next to a colour lowers its apparent saturation.",
+    "Too many close shades of one hue cannot be told apart (roughly 5-8 are distinguishable)."
+   ],
+   "tools": [
+    "colour wheel",
+    "colour sheet / colour workbook"
+   ],
+   "params": {
+    "analogous": "base +/- 30 deg",
+    "split_complementary": "base, 150 deg, 210 deg",
+    "triadic": "120 deg apart",
+    "tetradic": "two complementary pairs, one dominant",
+    "distinguishable_shades_per_hue": "about 5-8"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "scheme definitions and angles; accented analogous"
+    },
+    {
+     "obs": 42,
+     "what": "neutrals, effect of black, 5-8 shades"
+    },
+    {
+     "obs": 19,
+     "what": "colour stylists and workbook keep backgrounds in harmony with characters"
+    },
+    {
+     "obs": 20,
+     "what": "colour sheet fixes every colour"
+    },
+    {
+     "obs": 26,
+     "what": "historic fixed palettes of 64 / 125 colours"
+    },
+    {
+     "obs": 31,
+     "what": "low visual detail aids clarity"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-warm-cool-contrast",
+   "title": "Oppose warm light and cool shadow (or the reverse) for depth and mood",
+   "vi": "Đối lập sáng ấm với bóng lạnh (hoặc ngược lại) để tạo chiều sâu và không khí",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Make light feel coloured and separate planes in space using temperature as well as value.",
+   "steps": [
+    "Decide the temperature of the light: warm (lamp, sunset) or cool (overcast, moonlight).",
+    "Put the shadow colour on the other side of the wheel from the light: cool blue/purple shadows under warm light.",
+    "Put highlights in the light's temperature.",
+    "Use warm colours for what should come forward and cool ones for what should recede.",
+    "Darken colours toward the shadow by mixing toward the complement rather than adding plain black."
+   ],
+   "why": "The strongest temperature contrast lies between red-orange and greenish blue; warm colours tend to advance and cool ones to recede, and darkening with black shifts hue while the complement neutralises cleanly.",
+   "pitfalls": [
+    "Shadows made by adding black look dirty and can drift toward green.",
+    "Warm and cool at equal strength everywhere cancels the effect; let one dominate and the other accent.",
+    "The pages read state the warm-highlight / cool-shadow pairing as tutorial practice, not as a physical law."
+   ],
+   "tools": [],
+   "params": {
+    "warm_hues": "red through yellow, browns",
+    "cool_hues": "blue-green through blue-violet, most greys",
+    "max_contrast_pair": "red-orange vs greenish blue"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "warm and cool hue ranges; advance and recede"
+    },
+    {
+     "obs": 33,
+     "what": "warm pale-yellow highlights against cool blue/purple shadows"
+    },
+    {
+     "obs": 44,
+     "what": "black and white shift hue; complement darkens without drift"
+    },
+    {
+     "obs": 41,
+     "what": "warm accent in a cool palette or the reverse"
+    },
+    {
+     "obs": 50,
+     "what": "warm palette where the flame reaches, cool elsewhere"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-value-contrast-focal-point",
+   "title": "Reserve the strongest value contrast and saturation for the focal point",
+   "vi": "Dành độ tương phản sáng-tối và độ bão hoà mạnh nhất cho điểm nhấn (focal point)",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Steer the viewer's eye to the face or the key prop in a shot.",
+   "steps": [
+    "Name the one thing the shot is about.",
+    "View the picture in greyscale and check that the lightest-against-darkest meeting is at that spot.",
+    "Lower contrast, saturation and detail everywhere else, most of all toward the frame edges.",
+    "Keep the darkest accents (e.g. eye lines) at the focal point.",
+    "In dark scenes, let the light source or what it lights be the focal point."
+   ],
+   "why": "Bright areas and small high-contrast elements attract attention out of proportion to their size, and contrast between detailed and plain areas tells the eye where to go; value contrast is also what makes form look lit and solid.",
+   "pitfalls": [
+    "Equal contrast everywhere gives pattern, not a picture with a centre of interest.",
+    "A bright, saturated background object stealing attention from the face.",
+    "Judging only in colour: two different hues can have the same value and merge."
+   ],
+   "tools": [
+    "greyscale check"
+   ],
+   "params": {
+    "focal_point": "highest value contrast, sharpest edges, highest saturation",
+    "elsewhere": "lower contrast, less detail"
+   },
+   "requires": [
+    "colour-limited-palette-scheme"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "value contrast, bright areas and small high-contrast elements draw the eye"
+    },
+    {
+     "obs": 49,
+     "what": "greyscale value check; focal point sharper and more saturated; lights are focal points"
+    },
+    {
+     "obs": 39,
+     "what": "darkest lines kept at the eyes to hold attention"
+    },
+    {
+     "obs": 51,
+     "what": "one clear idea; light and shadow as staging tools"
+    },
+    {
+     "obs": 50,
+     "what": "flame brightest, everything else mid to dark"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-light-vs-local-night-lamp",
+   "title": "Relight local colours for moonlit night versus warm lamp light",
+   "vi": "Đổi màu vật theo ánh sáng: đêm trăng (lạnh) so với đèn ấm",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Show the same character under a cool night ambience and under a warm lamp without repainting the design.",
+   "steps": [
+    "Keep the colour sheet as the local colours (appearance under neutral white light).",
+    "Night state: push every local colour toward blue, lower its value (film darkens about two stops) and raise contrast; darken reds more than blues and greens.",
+    "Lamp state: only where the lamp's light reaches, use the warm palette; leave the rest in the cool night palette.",
+    "Make the lamp itself the brightest element and add a glow around it; keep everything else mid to dark.",
+    "Give each light its own direction: shadows from the lamp fall away from the lamp, moon rim light comes from behind.",
+    "Tie the character to the scene by multiplying it with the scene's ambient colour at partial opacity."
+   ],
+   "why": "What we see is local colour modified by the colour and strength of the light; in dim light the eye's sensitivity shifts toward blue-green so reds go dark and moonlit scenes read as bluish, while a nearby warm source overrides that only within its short reach.",
+   "pitfalls": [
+    "Night as 'daytime but darker': it needs the hue shift, the contrast change and visible light sources.",
+    "Keeping reds bright and saturated in moonlight.",
+    "A warm lamp lighting the whole scene evenly; its reach is short.",
+    "No overall blue cast is also an accepted convention (warm tinted night with painted lamp glows); choose one and keep it."
+   ],
+   "tools": [
+    "Multiply layer of the ambient colour",
+    "Screen / Add / Glow Dodge for glows"
+   ],
+   "params": {
+    "night_darkening": "about 2 stops (film day-for-night)",
+    "night_cast": "bluish, contrast raised",
+    "purkinje_peak_shift": "about 555 nm to about 507 nm; reds darken first",
+    "two_sources": "one palette per source, e.g. warm orange lamp vs cool blue moon"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "colour-warm-cool-contrast"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "local colour vs appearance under coloured light"
+    },
+    {
+     "obs": 47,
+     "what": "blue cast, more contrast, two stops down; lamps stay white/warm; moon rim"
+    },
+    {
+     "obs": 48,
+     "what": "reds darken, blue-greens stay bright in dim light"
+    },
+    {
+     "obs": 49,
+     "what": "light source first, blue-dominant muted base, Multiply the ambient over the character, glows"
+    },
+    {
+     "obs": 50,
+     "what": "warm where the flame reaches, cool elsewhere; one palette per source; flame brightest"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-coloured-line-art",
+   "title": "Colour the line art from its fills instead of leaving it pure black",
+   "vi": "Tô màu nét theo mảng màu bên dưới thay vì để đen thuần (colour hold)",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Soften the drawing and integrate lines with the colour, while keeping black where emphasis is wanted.",
+   "steps": [
+    "Finish the flats first, extended fully under every line.",
+    "For each region set its line colour to a darker, less saturated version of the region's fill.",
+    "Keep the darkest lines (near black) for the focal features such as the eyes.",
+    "Do it non-destructively: a colour layer clipped to the lines, an alpha-locked line layer, or a duplicate line layer on Linear Burn above the flats.",
+    "Recheck line colours after shading or relighting; derived lines follow automatically, hand-painted ones do not."
+   ],
+   "why": "Lines in a darker version of the local colour read as part of the form rather than as a cage around it, and leaving only a few true blacks concentrates attention there.",
+   "pitfalls": [
+    "With the derived (burn) method any gap between fill and line leaves that line black.",
+    "At a boundary between two colour regions the line must be assigned to one of them; inconsistent choices look messy.",
+    "Colouring every line light removes the drawing's structure; keep some dark anchors."
+   ],
+   "tools": [
+    "Clip Studio Paint: Clip to Layer Below, Lock Transparent Pixels, Linear Burn",
+    "Krita: Alpha Lock on the line layer"
+   ],
+   "params": {
+    "line_colour": "darker, less saturated version of the adjacent fill",
+    "kept_black": "eye lines / focal accents"
+   },
+   "requires": [
+    "colour-flats-first-closed-shapes"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "softer look; darker desaturated line colour; eyes kept black"
+    },
+    {
+     "obs": 40,
+     "what": "manual and Linear Burn methods; flats must reach under lines"
+    },
+    {
+     "obs": 29,
+     "what": "alpha lock to recolour lines"
+    },
+    {
+     "obs": 38,
+     "what": "coloured outlines in cel and digital ink-and-paint"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-vertical-frame-staging",
+   "title": "Stage one clear idea in a tall frame: eyes on the upper third, room to look into",
+   "vi": "Dàn cảnh một ý rõ ràng trong khung dọc: mắt ở đường một phần ba trên, chừa khoảng trống phía nhân vật nhìn",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Place a character in a 9:16 frame so the shot reads at once.",
+   "steps": [
+    "State the single idea of the shot and remove anything that does not serve it.",
+    "Put the main character's eyes about one third down from the top; reduce headroom as the shot gets closer.",
+    "Shift the character off the vertical centre line, leaving the larger space on the side it looks or moves toward.",
+    "Avoid cutting the frame exactly in half with a horizon or floor line.",
+    "Use unequal sizes and spacings between elements; an odd number of subjects if there are several.",
+    "Prefer a single standing figure or a face per shot; the tall frame suits it."
+   ],
+   "why": "Staging exists to make one idea unmistakable, and the eye-level, lead-room and thirds conventions are what viewers find balanced; a portrait frame naturally fits one upright figure.",
+   "pitfalls": [
+    "Too much space above the head is dead space; a cropped head in a medium shot feels cramped.",
+    "A character facing out of the near edge of the frame.",
+    "The pages read contain no rules specific to vertical staging of groups or sideways action; treat those as open (heuristic territory)."
+   ],
+   "tools": [],
+   "params": {
+    "eyes": "about 1/3 from the top",
+    "aspect": "9:16",
+    "lead_room": "more space in the direction of look or movement"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "one clear idea; placement, light, camera"
+    },
+    {
+     "obs": 53,
+     "what": "eyes one third down; less headroom when closer"
+    },
+    {
+     "obs": 52,
+     "what": "thirds, lead space, no bisecting, odd numbers, unequal spacing"
+    },
+    {
+     "obs": 54,
+     "what": "9:16; suits a single person; no further staging rules given"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "line-of-action",
+   "def": "A single simple curve, usually following the spine, drawn first to summarise the direction and energy of a pose."
+  },
+  {
+   "name": "head-unit",
+   "def": "The height of the head from crown to chin used as the ruler for a figure's proportions (about 7.5 for an average adult)."
+  },
+  {
+   "name": "super-deformed",
+   "def": "Chibi stylisation in which the head takes one third to one half of the figure's height and detail is simplified."
+  },
+  {
+   "name": "shape-language",
+   "def": "Use of dominant basic shapes (round, square, triangular) to signal a character's personality."
+  },
+  {
+   "name": "silhouette-readability",
+   "def": "Whether a character and its pose can be recognised from the filled outline alone."
+  },
+  {
+   "name": "model-sheet",
+   "def": "Reference sheet fixing a character's construction, turnaround views, expressions, poses and colours for everyone who draws it."
+  },
+  {
+   "name": "off-model",
+   "def": "A drawing whose proportions or details depart from the character's model sheet."
+  },
+  {
+   "name": "line-weight",
+   "def": "Variation of line thickness used to show mass, overlap and light, e.g. heavier undersides and lines lost at contacts."
+  },
+  {
+   "name": "flats",
+   "def": "The first colour pass: each region filled with one flat base colour under the line art."
+  },
+  {
+   "name": "cel-shading",
+   "def": "Shading reduced to a few hard-edged flat tones, typically a base colour plus one shadow tone, instead of gradients."
+  },
+  {
+   "name": "rim-light",
+   "def": "A thin bright edge from a light behind the subject, on the side away from the key light, that separates it from the background."
+  },
+  {
+   "name": "local-colour",
+   "def": "The colour of an object under neutral white light, before the colour of the light, shadow and surroundings change how it appears."
+  }
+ ],
+ "apply_to_code": [
+  "Pose from a line of action: drive each key pose from one quadratic Bezier (a C-curve, never a straight segment) running head-top to supporting foot; place head, ribcage and pelvis centres at fixed fractions of its length and rotate each part to the curve's tangent, then tilt the shoulder line and the hip line by opposite angles (about 5-10 degrees each is a starting value; heuristic, not from source) with the higher hip over the straight weight-bearing leg. Reject poses where left and right limb angles mirror each other.",
+  "Proportions as data in head units: one parameter heads_tall per character (7.5 average adult, 8 ideal, 8.5 heroic; chibi 2-3 because the head is 1/3-1/2 of the height); realistic landmarks from the sources are mid-height at the hips, legs 3.5-4 heads, arms about 3 heads, hand about one face length. For a cute child-like character enlarge the head ellipse and eyes, shrink nose and mouth, shorten and thicken limb capsules (the exact head count for a cartoon child, e.g. 3-4.5, is a design choice; heuristic, not from source).",
+  "Build parts from solids and a shape family: head = ellipse, torso = tapered capsule or cone, limbs = capsules, generated as closed point loops; expose one 'roundness' control per character (superellipse exponent or corner radius) so a friendly character is all rounded loops, a sturdy one boxier, a threatening one tapered to points. Run a silhouette check by rendering every fill with one black material at thumbnail size and looking for limbs swallowed by the torso; offset arm and leg angles until they break the outline (heuristic reading of the silhouette test).",
+  "Model sheet = one dict per character (head-unit landmarks, part sizes, palette with base/shadow/highlight/line swatches, line widths). Every pose function reads only from it. Generate a turnaround strip (front, three-quarter, side, back) and a six-face expression strip (joy, sadness, anger, surprise, suspicion, boredom; only eyes, brows and mouth change) with horizontal guide strokes at crown, brows, eye centres, chin, shoulders, waist, crotch, knees and soles, and assert in code that these heights agree across views so drift off model is caught before rendering.",
+  "Line weight via per-point thickness: outline strokes of a part heavier than interior strokes (the source says only 'slightly'; 1.3-1.8x is a starting value, heuristic, not from source); multiply thickness by a factor that grows where the outward normal points down or away from the light, taper both ends of open strokes to near zero, and drop or thin the stroke segment where two parts touch (neck into collar, arm against torso, feet on ground). Keep the same rule on every frame so the line does not boil unintentionally.",
+  "Flats: each body part is one cyclic fill stroke built from the same point list as its outline stroke, so colour always reaches under the line (the coded equivalent of growing the fill 2 px); one material per palette role, fills on a layer below the line layer.",
+  "One-tone cel shadow: per shot define a 2D light direction L (key light roughly 30-45 degrees to one side and above). For each part make the shadow crescent as the part's own closed loop minus a copy shifted toward the light by k times the part's width (k about 0.15-0.3; heuristic, not from source), or simply clip a shifted darker copy to the part with a layer mask; hard edge, no gradient. Add fixed small shadow shapes under the brow/fringe, under the nose and under the chin on the neck. Shadow colour per base = base multiplied by one cool shadow tint at about 50% (shadow = base * lerp(white, tint, 0.5), tint a dark desaturated blue or purple), stored as its own material; never more than base + 2 shadow steps.",
+  "Highlight and rim: a small lighter shape on the side of the head/hair facing L (base screened with pale warm yellow), and a thin crescent on the edge opposite L in an accent colour sampled from the background palette; enable rim on at most two or three parts (head, shoulder, one sleeve).",
+  "Two lighting states blended over time: keep the colour sheet as local colours, and derive palette A (warm lamp: warm highlight tint, cool shadow tint, lamp-facing side lit) and palette B (moonlit night: every colour multiplied by a blue ambient and darkened, contrast kept, reds darkened more than blues and greens, shadow tint deeper blue, rim light in pale blue from behind). Animate each material colour as mix(B, A, t) and animate the crescent offset vector from the moon's L to the lamp's L through zero rather than cross-fading two crescent shapes (heuristic); only parts within the lamp's reach get t > 0, and the lamp or the lit face stays the brightest, most saturated spot.",
+  "Line colour instead of black: ink material per region = the region's base colour darkened and desaturated (e.g. value x 0.35-0.5, saturation x 0.7; heuristic numbers, the source gives only 'darker and less saturated'), with near-black kept for eyes and pupils only; in the night state blend ink colours toward dark blue together with the fills. Composition for a 9:16 frame: put the main character's eye line about one third from the top, offset the figure from centre with more space on the side it faces, and keep the highest value contrast at the face."
+ ],
+ "open_questions": [
+  "How wide should the shadow crescent be for a given light angle on a rounded form (where exactly does the light/shadow boundary run)? The pages read give plane-based placement only, no geometry.",
+  "What head count do designers use for cartoon children and for 'ordinary' western cartoon characters? Sources give 7.5-8.5 (realistic) and 2-3 (chibi) only.",
+  "No source read gives a numeric ratio between outline and interior line width, or how much thicker the underside should be.",
+  "How far should a shadow colour shift in hue and saturation from its base (degrees, percent)? Tutorials only say 'dark desaturated blue or purple on Multiply at 50%'.",
+  "Numeric moonlight grading for flat colour art (hue, saturation and value multipliers) is not given; film sources say 'bluish, more contrast, about two stops darker'.",
+  "How is rim light best drawn in flat 2D art: as a thin inner crescent, as a lighter line colour on that edge, or both?",
+  "Rules for staging two or more characters and sideways movement in a vertical 9:16 frame were not found in written sources read here.",
+  "English Wikipedia has no article on the drawing sense of 'line of action' (the page of that name is about force in physics); how to draw the action line for a figure coming straight at the camera stays unanswered."
+ ]
+}
