@@ -1,0 +1,1537 @@
+{
+ "source": {
+  "id": "doc:facial-expressions-acting",
+  "kind": "doc",
+  "title": "Facial expressions and acting for a simple cartoon face: feature recipes per emotion, eyes and blinks, staggered expression changes, head and body attitude, lip-sync mouth charts, chibi readability (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://en.wikipedia.org/wiki/Facial_Action_Coding_System",
+  "area": "animation",
+  "software_seen": "none (written pages read 2026-12-25 through a page-summarising tool; some examples refer to Clip Studio Paint, Animperia, Source Filmmaker and 3D face rigs)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Facial_Action_Coding_System",
+   "https://en.wikipedia.org/wiki/Lip_sync",
+   "https://en.wikipedia.org/wiki/Viseme",
+   "https://en.wikipedia.org/wiki/Saccade",
+   "https://en.wikipedia.org/wiki/Microexpression",
+   "https://en.wikipedia.org/wiki/Smile",
+   "https://en.wikipedia.org/wiki/Facial_expression",
+   "https://en.wikipedia.org/wiki/Body_language",
+   "https://en.wikipedia.org/wiki/Eye_contact",
+   "https://en.wikipedia.org/wiki/Manga_iconography",
+   "https://en.wikipedia.org/wiki/Chibi_(style)",
+   "https://flylib.com/books/en/2.750.1/animating_the_face.html",
+   "https://cada-edu.com/guides/facial-animation-for-games-expressions-lip-sync-and-visemes",
+   "https://animationreference.org/category/facial-expressions",
+   "https://iwanttobeananimator.wordpress.com/tag/turn/",
+   "https://www.linkedin.com/pulse/facial-animation-checklist-steve-bristow",
+   "https://tips.clip-studio.com/en-us/articles/10736",
+   "https://tips.clip-studio.com/en-us/articles/16547",
+   "https://animperia.com/learn/blinks-and-expressions",
+   "https://animperia.com/learn/lip-sync-animation",
+   "https://grasp.study/courses/b797f5ea-48f2-4cca-9c8c-0579c95f3133/modules/6bac0e1a-501f-4f1e-a362-f062760dd74b/lessons/53b71371-2ffa-4b8f-8030-793f13acfbf8",
+   "https://www.garycmartin.com/mouth_shapes.html",
+   "https://www.garycmartin.com/phoneme_examples.html",
+   "https://manto.ai/en/learn/animation-mouth-chart",
+   "http://animateducated.blogspot.com/2014/04/lip-sync-animation.html",
+   "https://www.rmcad.edu/blog/lip-sync-like-a-pro-dialogue-animation-performance/",
+   "https://asfmcompile.com/sfm-facial-animation/",
+   "https://medibangpaint.com/en/use/2020/08/how-to-draw-character-like-cartoon-facial-expression/",
+   "https://medibangpaint.com/en/use/2021/10/how-to-draw-a-chibi-characters-face/",
+   "https://graphixly.com/blogs/news/beginners-guide-to-drawing-expressions",
+   "https://www.academiataure.com/en/chibi-style/",
+   "https://animefacelab.com/tutorials/anime-facial-expressions/",
+   "https://www.characterartschool.com/how-to-draw-facial-expressions/",
+   "https://skyryedesign.com/tutorials/drawing-face-expressions/",
+   "https://www.wingedcanvas.com/single-post/how-to-draw-interesting-facial-expressions",
+   "https://www.christinebritton.com/cute-face-expressions-drawing/",
+   "https://mocaponline.com/blogs/mocap-news/emotion-animation-games-guide",
+   "http://brianlemay.com/Pages/animationschool/animation/4thsemesteranimation/02laugh/laugh.html"
+  ]
+ },
+ "summary": "Notes from written pages on how a simple cartoon face acts. The first group gives the feature recipes: which brow shape, lid position, pupil and mouth make joy, surprise, awe, sadness, anger, fear, determination and shyness, with the muscle-based description (FACS) behind them and the rules that brows carry most of the meaning and that a real smile needs the cheeks and lower lids. The second group covers eyes: gaze jumps in one or two frames and leads the head by two to four, blinks sit on changes of thought and direction, small darts keep a hold alive. The third group is timing: hold, a processing beat, a reaction in which eyes, brows, mouth and head start on different frames, then a hold of half a second or more; with head tilt and posture backing the face. The last groups cover the lip-sync mouth chart (six shapes plus rest, held two frames, led by one or two), laughs as a stagger, and how chibi faces stay readable with symbol eyes and manga marks. The most useful single idea: never change the whole face on one frame, and never leave the two sides identical. Numbers are those reported by a page-summarising tool; my own estimates are marked '(heuristic, not from source)'.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Facial Action Coding System describes a face as a sum of numbered muscle actions. Its sets for the basic emotions: happiness is cheek raiser plus lip-corner puller; sadness is inner-brow raiser, brow lowerer and lip-corner depressor; surprise is inner and outer brow raisers, a slight upper-lid raise and a jaw drop; fear is those two brow raisers together with the brow lowerer, a full upper-lid raise, tightened lids, lips stretched sideways and a jaw drop; anger is brow lowerer, raised upper lid, tightened lids and tightened lips; contempt is a one-sided lip-corner pull. Every action is graded on five steps from a trace to the maximum, and marked for side: one-sided, or 'asymmetric' meaning both sides act with one stronger. Head turn, head up or down, head tilt and eye direction have codes of their own, so head attitude and gaze are scored as parts of the expression.",
+   "page": "https://en.wikipedia.org/wiki/Facial_Action_Coding_System"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character-animation textbook chapter gives recipes for six extremes and says most expressions sit near one of them. Anger: eyes open, brows down, mouth open with tense lips and teeth showing. Fear: mouth wide and pulled back at the corners, jaw dropped, eyes wide, brows raised. Joy: mouth pulled up, upper teeth visible, cheeks lifted, brows relaxed. Sadness: mouth corners down, eyes squinting or shut when crying, the brow raised only in its middle. Surprise: eyes wide, brows raised without a furrow, jaw slack. Disgust: face tight, eyes narrowed, upper lip sneering. Eyes and brows hold most of the meaning and are changed first: with the mouth kept identical, lowering the brows alone turns a happy face into an evil one, and a complex pose is started from the eyes.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawing guide reduces the brows to four readable shapes. Inner ends down with the outer ends level reads as anger, determination or focus. Inner ends up with outer ends down reads as sadness, worry or pleading. Both ends raised reads as surprise, fear or alertness and goes with a wide eye. One brow up and one down reads as scepticism or amusement, a thought more than a feeling. Its drill is one neutral face drawn four times with only the brows changed. An anime tutorial read separately weights the features: brows carry roughly half of the expression, the eyes set the intensity and the mouth confirms it; its three faults are missing brows, eyes left at their normal shape, and a mouth that contradicts the brows.",
+   "page": "https://www.characterartschool.com/how-to-draw-facial-expressions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The eyeball does not change; the upper lid does the expressing through how much eye it uncovers and what shape it takes. A lid dropped halfway reads tired, bored or seductive depending on the brow above it. A lid lifted so that white shows above the iris reads as shock or mania and is easy to overuse. A lower lid pushed upward is the mark of a real smile. The lid is drawn with thickness and overlapping the top of the iris; a flat outline with a full circle inside it looks like a doll's eye.",
+   "page": "https://www.characterartschool.com/how-to-draw-facial-expressions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The resting lid is set at about 80 percent open, not fully open: this still looks alert and leaves room to widen for surprise. Wider eyes read as warmth, and strong warmth lifts the cheeks into 'smiling eyes'. Larger pupils read as innocent or childlike, small ones as beady and less trustworthy; pupil size normally stays the same through a scene.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A genuine (Duchenne) smile uses two muscles: one lifts the mouth corners and the other, around the eye, lifts the cheeks and creases the outer eye corners. A smile made with the mouth muscle alone is the polite or forced kind. Two animation guides read for these notes give the same rule for drawn faces: a smile that moves only the mouth looks pasted on, so the cheeks rise and the eyes narrow with it.",
+   "page": "https://en.wikipedia.org/wiki/Smile"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Mouths express through their corners more than through the curve of the line: corners go back and up, down, forward, tight, or one side only. A smirk is one corner up and back with the rest level; contempt is one tightened corner. On a three-quarter head the mouth wraps round the jaw, so the far corner is cut off sooner than expected; a flat, frontal mouth is a usual reason a turned head still looks frontal.",
+   "page": "https://www.characterartschool.com/how-to-draw-facial-expressions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation tutorial separates two happy faces, starting from a neutral face with a straight horizontal mouth. Smile: eyes as dots or upward curves, mouth curving up; brows and blush optional. Laugh: eyes shut or squeezed into upside-down U shapes because the raised cheeks push them, mouth wide open and possibly showing teeth, creases at the mouth ends, optional head tilt. A cartoon-face tutorial read separately raises and arches the brows for joy, keeps both eyes round and alike for softness, and gets liveliness by raising one mouth corner or shifting the mouth off-centre.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10736"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two levels of anger from the same tutorial. Glare: brows slanting down toward the centre, eyes narrowed, mouth turned down, a crease between the brows. Rage: brows furrowed hard, eyes wide and intense, mouth open with bared teeth, jaw and forehead tense. Another drawing page read adds the one fixed rule (inner brow ends lower than outer ends) and that wide eyes under such brows intensify the rage, while a third enlarges every feature and uses straight brows.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10736"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For sadness the brows may sit high or low but the inner ends must be higher than the outer ends: high brows give hopeless shock, drawn-together brows give melancholy or frustration. Calm sadness and exhaustion use half-lidded eyes, crying scrunches or half-closes them, and the mouth turns down. The animation tutorial read alongside adds a lowered or tilted head, a mouth that trembles, and for crying brows arched up in the middle with an open, downward mouth.",
+   "page": "https://www.wingedcanvas.com/single-post/how-to-draw-interesting-facial-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shock: wide eyes with raised upper lids, brows high and arched, mouth round or a little open, and a frozen face with very little movement. Terror: eyes wide and trembling, whites showing, brows raised and at the same time furrowed, mouth open in a gasp or scream, tense jaw; this page shrinks the pupils. Another drawing guide separates fear from surprise by pulling the mouth slightly back, but it dilates the pupils, so the sources disagree on pupil size.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10736"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Awe is treated as a member of the happy family: the mouth stays upturned and the brows go higher and arch, but the eyes open wide instead of squeezing shut as they do in a laugh. A page on cute simple faces adds extra-large pupils and sparkle highlights for awe, and for a dreamy look half-lidded eyes with sparkly pupils, a slightly open mouth and a tilted head. The manga-symbol article lists star-shaped highlights or star eyes with a smile as excitement.",
+   "page": "https://www.wingedcanvas.com/single-post/how-to-draw-interesting-facial-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Brows turned inward and pulled low near the eyes together with a big wide grin read as confident and determined; the same brows with a frown read as upset or angry, so the mouth is what separates the two. Other pages read describe determination as brows between angry and serious, sharp narrowed eyes with a small glint, a firm straight or tight mouth, and the head angled slightly forward.",
+   "page": "https://graphixly.com/blogs/news/beginners-guide-to-drawing-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shy face on a simple cute character: brows soft, slightly arched, a little closer together and tilted up in the middle; lids half closed with the gaze down or to the side; a closed mouth or tiny smile; gentle blush; a slight head tilt. The listed faults are sharp brows (the face turns grumpy), blush so strong it hides the features, and showing many teeth. An anime tutorial read gives the same set: centre-raised brows, eyes away or down, closed mouth, two curved or diagonal blush marks.",
+   "page": "https://www.christinebritton.com/cute-face-expressions-drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Intensity comes from exaggerating the relationship between features, mainly how far the brow travels from its neutral place, not from making the eyes bigger; a neutral face has to exist first so the change can be measured. When brows, eyes and mouth agree the emotion is plain; when one disagrees the face gains subtext (a smile under flat eyes is menace or forced politeness), so the method is to match all three and then push one against the others on purpose. Another tutorial sizes a secondary emotion at roughly 30 percent on one feature, and a comics guide keeps the most extreme shock (brows leaving the head, mouth filling the lower third of the face) for comedy.",
+   "page": "https://www.characterartschool.com/how-to-draw-facial-expressions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A quick readability test: reduce the face to three marks (brow angle, eye shape, mouth line); if those read, the drawing usually works. Block brows, eyes, mouth and jaw angle before any creases or shading, and judge the result from a distance. Animation pages read give the motion versions of the same test: every expression must read as a still frame, and the acting must read with the sound muted.",
+   "page": "https://skyryedesign.com/tutorials/drawing-face-expressions/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Real eyes move between targets in jumps (saccades), both eyes together, each jump lasting about 20 to 200 ms depending on its size, and people make two to three fixations a second when looking over a scene. Gaze shifts larger than roughly 20 degrees normally bring the head along: the eyes jump to the target first and the head follows more slowly while the eyes counter-rotate to stay on target. At 24 fps 20-200 ms is about half a frame to five frames (conversion mine).",
+   "page": "https://en.wikipedia.org/wiki/Saccade"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation-reference guide puts numbers on the lead: the eyes lock onto the new point of interest 2 to 4 frames before the head or shoulders begin to turn. A professional checklist read separately says the eyeballs are the fastest part and lead everything, starting a few frames before the head turn and before any change of expression, and that thought leads dialogue, so a head turn starts a few frames ahead of the line it belongs to.",
+   "page": "https://animationreference.org/category/facial-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A head-turn tutorial moves the pupils to a new direction in about 1 to 2 frames and never more than 2 to 3, then eases them into place; a slower change makes the eyes float. The eye move starts a few frames before the head starts to rotate, or is hidden inside a blink in the middle of the turn.",
+   "page": "https://iwanttobeananimator.wordpress.com/tag/turn/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Its two worked turns. Fast, 10 frames from a look-left key to a surprised look-right key: frame 3 stays close to the first pose (chest dips slightly, shoulders lift, eyes open a little); frame 5 is the breakdown where the head starts rotating and squashes slightly; the look changes between frames 3 and 5; frame 8 is already near the final pose; then a moving hold of about 10 to 12 frames. Slow, 30 frames: the breakdown at frame 12 is still near the first key, with a small downward move and a half blink (upper lids and brows down, lower lids slightly up); the head does most of its turning between frames 12 and 20 and the eyes switch over roughly frames 14 to 16. Faults listed: default linear interpolation, frozen endings, and start and end poses without expression or asymmetry.",
+   "page": "https://iwanttobeananimator.wordpress.com/tag/turn/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A blink is added when the head turns and when the gaze changes direction; without one a direction change looks floaty or lazy, while the blink gives it purpose and marks the change of focus. The exception is reading-style eye travel, which moves along without blinks. Eye paths follow arcs and dip slightly in the middle of a turn, like the head. Occasional idle blinks keep a waiting character alive.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blink lengths at 24 fps from the pages read: a natural blink of 4 to 6 frames (1-2 closing, 1 shut, 2-3 opening); a blink on a change of thought of 3 to 5 frames (1-2 to close, 2-3 to open), which also hides an eye dart; another guide builds a 7-frame blink (open on 1, shut on 4, open on 7); a Clip Studio tutorial uses 4 frames with two in-betweens and an optional extra-tight squeeze drawing just before the shut key. Where the two halves differ, the close is the quicker one.",
+   "page": "https://animationreference.org/category/facial-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blinks are paired with expression changes, changes of eye direction and head turns, and their speed carries feeling: excited characters blink fast, tired or sinister ones slowly. Other pages read add that sharp quick blinks suggest shock or irritation, that a blink is often placed just before a head turn or as a new thought arrives, that a blink on a fixed timer (their example: every two seconds) looks robotic, and that a face which never blinks looks dead however good the expression.",
+   "page": "https://www.linkedin.com/pulse/facial-animation-checklist-steve-bristow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eyes should move in small fast darts and not in smooth drifts; a few small darts keep a held pose alive. Lids follow the eyeball: when the eye looks down the upper lid comes down with it, and lids that ignore the eye make the face a mask. The checklist read adds pauses between darts and one exception: a focused, driven or concentrating character holds a steady stare. A third page moves the look target at the start of each new sentence or idea. None of the pages read gives a size for a dart.",
+   "page": "https://cada-edu.com/guides/facial-animation-for-games-expressions-lip-sync-and-visemes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eye contact is called the most important part of eye animation. People hold it only part of the time, so an unbroken stare looks wrong; confident characters make contact often; breaking it signals embarrassment or evasion; when the head bobs for emphasis the eyes stay on the target; the audience looks where the character looks. A rule of thumb, offered as theory, for where eyes go while thinking: up for something pictured, level to the side for something heard or for finding words, down for feeling; the checklist read ties eyes down and aside to embarrassment, sadness or shyness. The encyclopedia article on eye contact reports children answering better when they looked away to think, and warns that the meaning of lowered eyes depends on culture.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Practical aiming rules from a pose-by-slider tutorial: keep the look target at a believable distance, because a target very near the face crosses the eyes; keep both eyes parallel when rotating them directly; do not aim at the camera unless the shot is meant to address the audience. The checklist read says eye direction must look right even when that is not geometrically exact, and a drawing page says to check that the irises really point at what the character is looking at. The Clip Studio eye-roll exercise adds that the pupils must stay inside the eye shape, with 2 to 4 in-betweens for a slow roll and 1 or 2 for a quick sarcastic one.",
+   "page": "https://asfmcompile.com/sfm-facial-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A lesson on emotional transitions builds neutral-to-surprise in three stages: hold the neutral face 12 to 24 frames; a short processing beat (it can be only the eyes widening for an instant); then the full reaction. Inside the reaction the order is eyes widen, brows rise almost at once, jaw drops, head pulls back or stretches up, each offset by about one frame, the whole change taking roughly 4 to 8 frames. Details: 1 to 2 frames of anticipation first (a small downward head squash with a slight squint); the chin travels on an arc; a quick 2-frame blink inside the move hides the switch; the extreme is held about 10 frames. Going straight from A to B, or moving brows, eyes and mouth on the same frame, is called abrupt and mechanical.",
+   "page": "https://grasp.study/courses/b797f5ea-48f2-4cca-9c8c-0579c95f3133/modules/6bac0e1a-501f-4f1e-a362-f062760dd74b/lessons/53b71371-2ffa-4b8f-8030-793f13acfbf8"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A worked 'happy' clip at 24 fps: rest face held to frame 12; brows lift around frame 16 and the mouth opens on the same frame; the eyes change around frame 18, two frames after the brows; the expression is held to frame 42; frames 42 to 50 relax back to rest; the clip runs on to frame 72 as a resting pause. Its fault list: a smile that reads as a twitch (move eyes and brows with it and hold longer); an expression that never relaxes (add a hold key and a later reset); highlights left floating above a shut eye (hide the highlight shapes on the closed-eye frames, show them as the eye reopens, and close every shape of the eye, not only the dark part).",
+   "page": "https://animperia.com/learn/blinks-and-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On which feature goes first the pages read do not fully agree. This guide animates eyes, then brows, then mouth corners and cheeks; the textbook chapter says eyes usually lead a change of mood and the upper face leads the lower face in surprise; the transitions lesson has eyes then brows then jaw then head; but the worked clip above and a slider tutorial move the brows first and the mouth after. Common ground: upper face before mouth, offsets of one to a few frames, never everything on one frame.",
+   "page": "https://cada-edu.com/guides/facial-animation-for-games-expressions-lip-sync-and-visemes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing figures from an animation-reference guide: a moving hold or settle after an expression lasts 12 to 24 frames or more so the audience can read it, and shorter holds look twitchy; gesture accents of brows and hands play over 6 to 12 frames and peak 1 to 2 frames before the stressed syllable; key mouth shapes sit 1 to 2 frames ahead of the audio. For comparison, the microexpression article gives a real expression of emotion about half a second to four seconds on the face and under half a second for a microexpression; at 24 fps that is 12 to 96 frames (conversion mine).",
+   "page": "https://animationreference.org/category/facial-expressions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Staging rules from the checklist: set an expression and hold it while the mouth talks, varying its intensity only as the line needs; make successive poses different enough that the change is obvious; put expression changes just before or just after a fast body move, never during it; make sure nothing (nose, hair, camera angle) hides the face. The textbook chapter adds that a significant change of expression is played on a nearly still head and body, and the games guide that a new expression on every word reads as nervous while fewer, clearer changes read as confident.",
+   "page": "https://www.linkedin.com/pulse/facial-animation-checklist-steve-bristow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A game-animation guide ties the speed of a change to its meaning: under about 15 frames for reactive states (shock, startle, sudden joy), about 30 to 90 frames for states that are processed (grief sinking in, rage building). It also asks for a 'beat before' a response to bad news (a held breath or frozen moment), since an instant reaction looks as if the character did not take it in. The checklist read adds character: excitable people change expression fast, devious or sinister ones slowly.",
+   "page": "https://mocaponline.com/blogs/mocap-news/emotion-animation-games-guide"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Drawing counts for frame-by-frame expression changes in the Clip Studio tutorial: a smile needs the two keys plus one breakdown (cheeks and lips half raised, eyes between open and squinted) and an overshoot drawing before the final one; anger uses two in-betweens, the second made an overshoot that then alternates with the final drawing to make a brow and mouth twitch; shock uses four keys (neutral, surprised, eyes shut, eyes reopened) with one breakdown. Its warning: too many breakdowns make a fast expression look slow.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10736"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From the encyclopedia article on facial expression: in the classic cross-cultural recognition study people matched faces to emotions most of the time but had trouble telling fear from surprise. Real faces are not symmetric in feeling: emotions, negative ones especially, show more strongly on the left side of the face. Dilated pupils read as excitement, pleasure or attraction and constricted ones as colder. People also make small unconscious 'punctuation' movements while talking and listening, such as a knit brow when concentrating and raised brows when listening.",
+   "page": "https://en.wikipedia.org/wiki/Facial_expression"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Facial actions overlap like body actions, and one side can lead: a smile may start on the left a frame or two before the right (a games guide read gives the same one-or-two-frame stagger, plus slightly offset brows and one mouth corner leading). Asymmetry avoids 'twins' but has a limit: extreme asymmetry makes the expression unclear, a strongly crooked smile reads as insincere, a single raised brow reads as curiosity. Lowering one side of a smile a little looks natural; a lot changes the meaning.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Head tilt by attitude, from the checklist: to one side for curiosity or a question, forward for stern or serious, back for surprise. The wrong tilt weakens the pose: a frown wants a slight downward tilt, and tilting the head down on a smile makes the smile sinister. The body-language article read agrees on the vertical axis: head up goes with pride and self-assurance, head down with shame, shyness or respect, head to the side with interest.",
+   "page": "https://www.linkedin.com/pulse/facial-animation-checklist-steve-bristow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A game-animation guide orders the body's signals: posture first (open or closed, tall or collapsed), then where the weight sits, then head position, then arms, then gestures; the face matters most in close-up, and the test is to watch with the sound off. Attitudes: joy is expansive (chest lifts, arms out, a bounce, quicker timing); confidence is upward but contained (chest out, head up, holding tall); sadness caves the chest, rounds the shoulders, drops the head and slows everything; fear starts with a fast startle and frozen posture, then freezes (only the eyes move), pulls back with limbs in, or squares up with weight forward; hot anger is fast and tight, cold anger slow and very still. Light emotions make gestures overshoot and drift back; heavy ones add apparent weight.",
+   "page": "https://mocaponline.com/blogs/mocap-news/emotion-animation-games-guide"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The body-language article pairs confidence with a full chest held forward, a tall stance and planted feet, and shyness or shame with a lowered head, a face turned down or hidden behind the hands, a chest pulled back and crossed arms. Sadness is a bowed head, slumped shoulders and heavy steps. It cautions that such readings depend on culture and context.",
+   "page": "https://en.wikipedia.org/wiki/Body_language"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A well animated face on a motionless head looks lifeless: the head nods or bobs to accent lines of dialogue, cocks to the side for curiosity, and turns to show a shift of attention, with a slight opposite move before a turn and a small overshoot and settle after it. A drawing guide read adds that head, neck, shoulders and hands must agree with the face, otherwise the emotion looks pasted on.",
+   "page": "https://flylib.com/books/en/2.750.1/animating_the_face.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A viseme is a group of speech sounds that look the same on the lips, so many sounds share one mouth drawing. The article's groups: p, b, m look alike; t, d, n, l look alike; k, g, ng look alike. Sounds that are close to the ear can still differ to the eye (l and r). Animated lip sync is a two-step job according to the lip-sync article: a breakdown that times the recorded speech, then mouths animated to it; anime commonly uses simplified mouth movement that does not follow the phonemes.",
+   "page": "https://en.wikipedia.org/wiki/Viseme"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The widely copied ten-shape set listed on a reference page: A and I (the open vowel mouth); E; O; U; one shared shape for C, D, G, K, N, R, S, Th, Y, Z; F and V; L; M, B, P (lips shut); W and Q (tight round lips); and a rest pose. The upper teeth stay in the same place in every shape because they are fixed to the skull. The set is drawn neutral on purpose, so a performance still needs emotion and asymmetry added on top.",
+   "page": "https://www.garycmartin.com/mouth_shapes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second chart read uses nine drawings: Rest; Closed for M, B, P; Teeth for most consonants and EE; Open for the vowels of 'men' and 'bat'; Wide for the vowel of 'father'; Round for 'off' and 'bird'; Pucker for OO and W; a teeth-on-lip shape for F and V; and L. Its minimum set is six (Closed, Teeth, Open, Wide, Round, Pucker), with F/V and L added only when the style shows teeth and tongue clearly, plus Rest for silence. A third chart says simple styles manage with five or six by merging E into the open vowel and dropping L/Th.",
+   "page": "https://animperia.com/learn/lip-sync-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A layered order for hand lip sync: first only the jaw opening and closing on syllables, bigger on stressed ones; then mouth width (wide for EE, narrow for OO); then the contacts (lips fully shut on M, B, P, lower lip to teeth on F, V), which viewers notice when missing; then the tongue where visible; last, slide the shapes one or two frames earlier than the sound. The named fault is the chattering mouth, full open and shut on every syllable like a puppet; the cure is to drop small sounds, keep the accents and stay partly open through quick phrases. A blog on classic 2D lip sync agrees: no mouth change on every frame, mouths on twos unless the character talks fast, and a short two-sound word covers 2 to 6 frames depending on speed.",
+   "page": "https://cada-edu.com/guides/facial-animation-for-games-expressions-lip-sync-and-visemes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Timing rules that three or more of the pages read agree on: hold a mouth at least two frames, longer on stressed vowels, because single-frame mouths often do not register; put each mouth one or two frames ahead of its sound; hold vowels and snap consonants; in fast speech keep only vowels and closed lips; return to the rest mouth between phrases; work from the sounds heard, not the spelling. This page's example at 24 fps, 'Hello, my friend': the round shape held about six frames, lips shut two frames on the M, teeth on the lip for the F, most frames being holds. Its rules for drawing a set: build every shape from the rest mouth so position, width and line weight match; pass through Open between Closed and Wide; Round never opens wider than Open.",
+   "page": "https://animperia.com/learn/lip-sync-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For M, B and P the closed pose has to be reached before the consonant, because the sound is often heard as the lips part. To make a shape read, matching or near-matching poses are placed at the start and end of its hold. The advice on quantity is to use fewer mouth keys and hit only the important sounds clearly; software in-betweening defaults are rarely good enough, and the rest pose between spoken sounds needs its own timing.",
+   "page": "https://www.garycmartin.com/phoneme_examples.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Studio mouth charts are drawn per mood: the example charts are happy mouths, and a character who changes mood needs another set (for instance angry mouths). Beyond the standard lettered shapes, some charts add a 'dropped jaw' drawing that shows how far the mouth may open while staying on model; it is used for yells and screams, and a few in-betweens are added on the way into it so the mouth grows smoothly.",
+   "page": "http://animateducated.blogspot.com/2014/04/lip-sync-animation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When emotion is layered over speech, the feeling is kept mainly on brows, lids and eyes and the mouth corners are adjusted as an offset on top of the speech shapes. A strong smile can stop the lips meeting on M and B, so closures are checked at full speed. A slightly wider jaw on stressed words reads as more emotional delivery; other pages read open the jaw wider on a shout and wider on louder sung notes.",
+   "page": "https://asfmcompile.com/sfm-facial-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Acting that goes with a line: nod on the stressed word, blink before a big line, open the jaw wider on a shout, and move jaw, head and brows with the speech so the face is not frozen around a moving mouth. A school article read adds blocking the body poses and beats before any mouth work, and reducing other motion at the important beats so the change in the face is seen.",
+   "page": "https://animperia.com/learn/lip-sync-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A school assignment explains a laugh as a stagger. Each 'ha' is a hard exhale with the stomach tensed (the H) and then a slight opening and release (the A). The shoulders bob on every 'ha' while the whole body follows one path, usually sinking: a small jerk up, down, up, down to the lowest point, then possibly a breath in. Method: draw the high pose of the first 'ha' and the high pose of the last, in-between those with slow-in and slow-out; do the same for the matching low poses with the identical timing chart; then shoot them interleaved (high 1, low 1, high 2, low 2 ...). Timing comes from the recorded laugh, and head and shoulders tilt and twist instead of staying square.",
+   "page": "http://brianlemay.com/Pages/animationschool/animation/4thsemesteranimation/02laugh/laugh.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Clip Studio version of a laugh: neutral and full-laugh keys with breakdowns for squeezing eyes, opening mouth and rising cheeks; then the final drawing is duplicated with the head shifted slightly up or down and the body scaled a little for squash and stretch, and the two are alternated at even intervals until the laugh ends. A second tutorial on the same site builds a laugh from four key drawings (relaxed, smile, wider with head tilted, cheeks up and eyes shut, then widest mouth) spread over 24 frames at 12 fps.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10736"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a chibi face a tutorial sets the eye line below the middle of the head (low eyes look young, high eyes mature), keeps the gap from eyes to mouth short, rounds off the chin and cheeks, reduces the nose to almost nothing or drops it, keeps the mouth small, cuts eye highlights and lash detail and instead pushes the one defining trait of the eye (its roundness, length or size). The encyclopedia article gives the head as one third to one half of total height with oversized eyes and a tiny nose.",
+   "page": "https://medibangpaint.com/en/use/2021/10/how-to-draw-a-chibi-characters-face/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On a chibi face the eyes do most of the acting and can be swapped for symbols: two straight lines for a deadpan or comical look, two arcs for happiness, two dots for surprise, large open eyes for calm. The mouth stays small for a calm character and goes wide open for laughing or shouting, and it must match what the eyes say. The nose can vanish depending on the expression.",
+   "page": "https://www.academiataure.com/en/chibi-style/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Symbols manga adds when the face alone is too small or simple: a sweat drop on the brow for embarrassment or dismay; red cheeks, hatching or oval dots for blushing; a cross-shaped vein mark for anger; vertical lines over the head or under the eyes for mortification or horror; eyes drawn as '> <' for embarrassment or excitement; two thick half-circles for delight; spirals for dizziness; a small fang or cat-shaped mouth for mischief; twitching brows or lids for anger or shock held in. The same article notes that living characters are drawn with glints and highlights in the eyes, dead ones with darker eyes without them, and that eyes shaded over or omitted mean a sullen, silent mood.",
+   "page": "https://en.wikipedia.org/wiki/Manga_iconography"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rules for keeping a very simple face readable: basic rounded shapes; one clear emotion per face; brows and mouth as the main signals; eyes, mouth and head tilt all matched to the same mood; few and consistent highlights and sparkles; blush as an accent. Other pages read add that fine cues (sweat drop, off-centre pupils, mouth twitch) only work when the face is large in frame, that an expression should be checked at normal scene size without zooming, and a drill: a 3 by 3 grid of the same head redrawn until every expression is clearly different.",
+   "page": "https://www.christinebritton.com/cute-face-expressions-drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The fault named by nearly every page read: a mirror-perfect face looks stiff, frozen or mask-like. The cures are small: vary brow angle, lid height and mouth-corner height slightly between the sides, add a small head tilt or shoulder angle. The same list of fakes includes relying only on the mouth curve without cheeks, eyes or brows, adding creases before the emotion reads, and posture that contradicts the face.",
+   "page": "https://skyryedesign.com/tutorials/drawing-face-expressions/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "face-expression-recipes-eight-emotions",
+   "title": "Build each emotion from four controls: brows, lids, pupils, mouth",
+   "vi": "Dựng từng cảm xúc từ bốn thứ: lông mày, mí mắt, con ngươi, miệng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Pose a simple cartoon face so that joy, surprise, awe, sadness, anger, fear, determination and shyness are each unmistakable and different from one another.",
+   "steps": [
+    "Start from a defined neutral: level brows, lids about 80% open, straight or faintly upturned mouth.",
+    "Joy: brows lifted and arched, cheeks up so the lower lid rises (or eyes become upward arcs), mouth corners up; for a laugh shut the eyes into arcs and open the mouth wide.",
+    "Surprise: brows high and arched with no furrow, upper lids raised, mouth small and round or slack-jawed, face momentarily still.",
+    "Awe: surprise eyes and brows on a happy mouth (upturned, slightly open), pupils large with clear highlights.",
+    "Sadness: inner brow ends higher than outer ends, lids drooping or half closed, mouth corners down, head lowered.",
+    "Anger: inner brow ends lower than outer ends and close to the eyes, lids tightened (wide eyes under low brows for rage), mouth turned down, pressed, or open with teeth.",
+    "Fear: brows raised and pinched together, eyes wide with white showing, mouth open and pulled back sideways, body retreating.",
+    "Determination: anger brows at lower intensity over a firm straight mouth or a wide grin, eyes sharp with a glint, head slightly forward.",
+    "Shyness: brows soft and raised in the middle, lids half down, gaze down or aside, small closed mouth, blush, head tilted.",
+    "Check the three marks (brow angle, eye shape, mouth line) from a distance before adding anything else."
+   ],
+   "why": "Viewers classify a face from a few configurations of brow, lid and mouth; muscle-based descriptions (FACS) and drawing guides agree on those configurations, so a parametric face only needs to hit them clearly.",
+   "pitfalls": [
+    "Fear and surprise are easily confused: fear needs the pinched brows and the sideways-stretched mouth.",
+    "Determination with a down-turned mouth becomes plain anger.",
+    "Sharp, angular brows on a shy face make it look grumpy.",
+    "A mouth that contradicts the brows by accident muddles the read."
+   ],
+   "tools": [
+    "expression sheet of one head drawn 8-9 times",
+    "three-mark test"
+   ],
+   "params": {
+    "neutral_lid": "about 80% open",
+    "brows": "the feature with the most weight (one page: about half of the expression)",
+    "secondary_emotion": "about 30% on one feature when mixing two emotions",
+    "pupil_size": "sources disagree for fear (shrink vs dilate); large pupils for awe and innocence"
+   },
+   "requires": [
+    "char-model-sheet-turnaround",
+    "anim-appeal-readable-design"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "muscle sets per emotion"
+    },
+    {
+     "obs": 1,
+     "what": "six textbook recipes"
+    },
+    {
+     "obs": 7,
+     "what": "cartoon joy; smile and laugh"
+    },
+    {
+     "obs": 8,
+     "what": "glare and rage"
+    },
+    {
+     "obs": 9,
+     "what": "sadness rule"
+    },
+    {
+     "obs": 10,
+     "what": "shock vs terror"
+    },
+    {
+     "obs": 11,
+     "what": "awe"
+    },
+    {
+     "obs": 12,
+     "what": "determined vs angry"
+    },
+    {
+     "obs": 13,
+     "what": "shy face"
+    },
+    {
+     "obs": 15,
+     "what": "three-mark check"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "face-brow-shape-vocabulary",
+   "title": "Use the four brow shapes as the main emotion control",
+   "vi": "Dùng bốn kiểu lông mày làm điều khiển cảm xúc chính",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Change what a face means with the least drawing, and scale intensity without distorting the eyes.",
+   "steps": [
+    "Decide the brow shape first: inner ends down (anger, determination, focus); inner ends up (sadness, worry, pleading); both raised (surprise, fear, alertness); one up one down (doubt, amusement).",
+    "Set intensity by how far the brow moves from its neutral height and angle.",
+    "Only then set lids and mouth to agree, or to disagree on purpose for subtext.",
+    "Keep the mouth and swap the brows to test: the meaning should flip (smile plus low brows turns sly or evil)."
+   ],
+   "why": "Brows and eyes carry more emotional information than the mouth, and exaggerating the relation between features reads better than enlarging any one feature.",
+   "pitfalls": [
+    "Forgetting brows altogether on a simplified face.",
+    "Enlarging the eyes to get more intensity; the travel of the brow does that job.",
+    "Brows flying off the head outside a comedy beat."
+   ],
+   "tools": [
+    "one neutral face redrawn four times with only the brows changed"
+   ],
+   "params": {
+    "sad_rule": "inner ends higher than outer ends",
+    "anger_rule": "inner ends lower than outer ends"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "four shapes; brows weigh most"
+    },
+    {
+     "obs": 1,
+     "what": "same mouth, different brows"
+    },
+    {
+     "obs": 14,
+     "what": "intensity = brow travel"
+    },
+    {
+     "obs": 9,
+     "what": "sad rule"
+    },
+    {
+     "obs": 8,
+     "what": "anger rule"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "face-lid-rest-follow-and-overlap",
+   "title": "Eyelids: rest below fully open, overlap the iris, follow the gaze",
+   "vi": "Mí mắt: để nghỉ dưới mức mở hết, che một phần tròng, và đi theo hướng nhìn",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make eyes look alive and leave headroom for surprise.",
+   "steps": [
+    "Set the resting upper lid at about 80% open so it overlaps the top of the iris.",
+    "Give the upper lid visible thickness (a heavier line or lash shape).",
+    "When the pupil moves down, bring the upper lid down with it; when it moves up, lift the lid.",
+    "Reserve white above the iris for shock or mania.",
+    "Raise the lower lid for a real smile; drop the upper lid halfway for tired, bored or coy."
+   ],
+   "why": "The eyeball itself does not change shape, so the lids are what express; a lid that ignores the eye makes the face a mask, and a lid already at maximum cannot widen.",
+   "pitfalls": [
+    "A full round iris floating in an outline looks like a doll or a permanent stare.",
+    "Lids staying put while the pupil moves.",
+    "White above the iris used on every strong expression."
+   ],
+   "tools": [],
+   "params": {
+    "rest_open": "about 0.8",
+    "lid_follow_gain": "not given; lid shift 0.5-0.7 of the pupil's vertical shift (heuristic, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "lid expresses, overlaps iris"
+    },
+    {
+     "obs": 4,
+     "what": "80% rest"
+    },
+    {
+     "obs": 23,
+     "what": "lids follow the eye"
+    },
+    {
+     "obs": 5,
+     "what": "lower lid in a smile"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "face-genuine-smile-cheeks-and-lids",
+   "title": "Make a smile real by lifting cheeks and lower lids with the mouth",
+   "vi": "Nụ cười thật: nâng má và mí dưới cùng với khoé miệng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep a happy face from looking pasted on, and control polite, forced or sinister smiles deliberately.",
+   "steps": [
+    "Lift the mouth corners.",
+    "Lift the cheeks so the lower lids rise and the eyes narrow; at full strength replace the eyes with upward arcs.",
+    "Arch the brows slightly.",
+    "For a polite or forced smile leave the eye area unchanged; for a sly one lower the brows or tilt the head down."
+   ],
+   "why": "A felt smile uses the eye muscle as well as the mouth muscle, and audiences read the missing eye action as insincerity.",
+   "pitfalls": [
+    "Mouth-only smile.",
+    "A smile that appears and vanishes too fast reads as a twitch; move eyes and brows with it and hold it."
+   ],
+   "tools": [],
+   "params": {
+    "hold": "the worked clip holds the smile about 24 frames (frame 18 to 42 at 24 fps)"
+   },
+   "requires": [
+    "face-lid-rest-follow-and-overlap"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "two-muscle smile"
+    },
+    {
+     "obs": 3,
+     "what": "lower lid marks a real smile"
+    },
+    {
+     "obs": 7,
+     "what": "eyes become arcs"
+    },
+    {
+     "obs": 27,
+     "what": "twitch fix, hold"
+    },
+    {
+     "obs": 35,
+     "what": "down tilt makes a smile sinister"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "face-asymmetry-in-pose-and-timing",
+   "title": "Break facial symmetry a little, in the pose and in the timing",
+   "vi": "Phá đối xứng khuôn mặt một chút, cả ở dáng lẫn ở nhịp",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Avoid the mask look of a mirrored face while keeping the expression clear.",
+   "steps": [
+    "Offset one brow slightly in height or angle.",
+    "Let one mouth corner sit higher, or shift the whole mouth a little to one side.",
+    "Let one side lead in time: start a smile or brow move on one side a frame or two before the other.",
+    "Add a small head tilt or shoulder angle so the whole head is not square to camera.",
+    "Stop before the two halves stop reading as one face."
+   ],
+   "why": "Real faces are asymmetric (emotion shows more strongly on one side), so mirrored faces look manufactured; a small offset is enough to remove that.",
+   "pitfalls": [
+    "Extreme asymmetry muddles the emotion; a strongly crooked smile reads as insincere.",
+    "An over-arched single brow turns confidence into villainy.",
+    "Asymmetry applied to everything except timing: both sides still land on the same frame."
+   ],
+   "tools": [
+    "FACS side codes: one-sided vs asymmetric (both sides, one stronger)"
+   ],
+   "params": {
+    "side_lead": "1-2 frames",
+    "pose_offset": "not given by the sources; 10-20% of the feature's travel on one side (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-solid-drawing-avoid-twins"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "one side leads by a frame or two; limits"
+    },
+    {
+     "obs": 0,
+     "what": "side codes"
+    },
+    {
+     "obs": 33,
+     "what": "real asymmetry"
+    },
+    {
+     "obs": 54,
+     "what": "mirror-perfect fault"
+    },
+    {
+     "obs": 7,
+     "what": "one corner raised"
+    },
+    {
+     "obs": 6,
+     "what": "one-sided corner makes a smirk"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "acting-eyes-lead-the-head-turn",
+   "title": "Gaze shift: eyes jump first, blink on big shifts, head follows on a dipping arc",
+   "vi": "Đổi hướng nhìn: mắt nhảy trước, chớp khi đổi lớn, đầu theo sau trên cung hơi chúc",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Show that a character has noticed or decided something before it turns or moves.",
+   "steps": [
+    "Move the pupils to the new target in 1-2 frames (3 at most), then ease the last bit.",
+    "Start that eye move 2-4 frames before the head starts to rotate.",
+    "For a large shift or a fast turn, put a blink over the eye move or in the middle of the turn.",
+    "Turn the head with slow-in and slow-out, dipping slightly in the middle; bring lids and brows down a little at the dip.",
+    "Let chest and shoulders follow the head.",
+    "Finish with a moving hold of about 10-12 frames instead of freezing."
+   ],
+   "why": "Real eyes jump to a target in a fraction of a second and the head follows more slowly, so the audience reads the eye move as the thought and the head move as its consequence.",
+   "pitfalls": [
+    "Pupils taking many frames to change direction look as if they float.",
+    "Eyes and head starting on the same frame.",
+    "Linear interpolation between the two head keys.",
+    "Blinking during reading-style scanning, where no blink belongs."
+   ],
+   "tools": [
+    "breakdown pose near the first key",
+    "moving hold"
+   ],
+   "params": {
+    "eye_move": "1-2 frames, max 2-3",
+    "eye_lead": "2-4 frames before head or shoulders",
+    "fast_turn": "10 frames: breakdown at frame 5, near-final at frame 8",
+    "slow_turn": "30 frames: half-blink breakdown at frame 12, head travels frames 12-20, eyes switch about frames 14-16",
+    "real_gaze": "head joins for shifts over about 20 degrees"
+   },
+   "requires": [
+    "anim-anticipation-before-action",
+    "anim-blink-timing",
+    "anim-arcs-for-in-betweens"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "2-4 frame lead"
+    },
+    {
+     "obs": 18,
+     "what": "1-2 frame eye move"
+    },
+    {
+     "obs": 19,
+     "what": "10-frame turn; 30-frame turn"
+    },
+    {
+     "obs": 20,
+     "what": "blink on turn, arcs dip"
+    },
+    {
+     "obs": 16,
+     "what": "eyes first, head follows"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "acting-eye-darts-and-look-direction",
+   "title": "Keep held poses alive with small eye darts, and choose where the eyes rest",
+   "vi": "Giữ dáng đứng yên có hồn bằng những cú liếc nhỏ, và chọn chỗ mắt dừng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Show thinking during holds and dialogue without moving the body.",
+   "steps": [
+    "Give the eyes a definite target; point both irises at it and judge by eye that it looks right.",
+    "During a hold, shift the pupils in small quick jumps with pauses between them, not smooth drifts.",
+    "Move the look at the start of a new sentence or idea.",
+    "Use direction for thought: up when picturing something, sideways when searching for words, down and aside for held-in feeling or shyness.",
+    "Break eye contact now and then; keep an unbroken steady stare only for a focused, driven or angry character.",
+    "When the head nods for emphasis, keep the pupils on the target."
+   ],
+   "why": "People fixate two or three times a second and look away to think; eyes that never move look painted on, and eyes that drift smoothly look unfocused.",
+   "pitfalls": [
+    "Darting eyes on a character who should be concentrating.",
+    "A look target too close to the face crosses the eyes.",
+    "Looking into camera without meaning to address the audience.",
+    "Pupils leaving the eye shape on an extreme look or eye roll."
+   ],
+   "tools": [],
+   "params": {
+    "dart_duration": "1-2 frames (from the look-change rule)",
+    "dart_size": "not given by any page read; 5-10% of eye width (heuristic, not from source)",
+    "dart_spacing": "real eyes fixate 2-3 times a second; one dart every 12-36 frames is calmer and suits a cartoon hold (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "small fast darts, steady stare exception"
+    },
+    {
+     "obs": 24,
+     "what": "zones; contact and breaking it; looking away to think"
+    },
+    {
+     "obs": 25,
+     "what": "aiming rules"
+    },
+    {
+     "obs": 16,
+     "what": "fixations per second"
+    },
+    {
+     "obs": 18,
+     "what": "1-2 frame move"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "acting-blink-placement-by-thought",
+   "title": "Place blinks on changes of thought, gaze and head direction, not on a timer",
+   "vi": "Đặt cái chớp mắt vào lúc đổi ý, đổi hướng nhìn, quay đầu; không chớp theo đồng hồ",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Use blinks as punctuation that marks thinking, and use their speed as a mood cue.",
+   "steps": [
+    "List the events in the shot: new thought, change of look direction, head turn, the moment before a big line.",
+    "Put a blink on each important event; a blink over an eye move hides the jump.",
+    "Choose the speed from the mood: quick for excited, shocked or irritated; slow for tired, calm or sinister.",
+    "Add only a few idle blinks in long waits, at uneven intervals.",
+    "Leave blinks out during a fixed stare or reading-style scanning.",
+    "Hide eye highlights on the shut frames."
+   ],
+   "why": "A motivated blink tells the audience the character's attention changed; evenly spaced blinks tell them a machine is running, and no blinks at all reads as dead.",
+   "pitfalls": [
+    "Blinking every N frames.",
+    "No blink in a long shot.",
+    "Highlights left visible over a closed eye."
+   ],
+   "tools": [],
+   "params": {
+    "natural_blink": "4-6 frames at 24 fps (1-2 close, 1 shut, 2-3 open); one page uses 7",
+    "thought_blink": "3-5 frames (1-2 close, 2-3 open)",
+    "inside_fast_change": "2 frames",
+    "idle_interval": "not given; 2-6 s varied at random (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-blink-timing"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "pairing and speed"
+    },
+    {
+     "obs": 20,
+     "what": "blink on gaze change"
+    },
+    {
+     "obs": 21,
+     "what": "frame counts"
+    },
+    {
+     "obs": 26,
+     "what": "2-frame blink"
+    },
+    {
+     "obs": 47,
+     "what": "blink before a big line"
+    },
+    {
+     "obs": 27,
+     "what": "hide highlights on shut eyes"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "acting-expression-change-staggered",
+   "title": "Change expression in stages: hold, processing beat, staggered reaction, hold",
+   "vi": "Đổi nét mặt theo chặng: giữ, nhịp tiếp nhận, phản ứng so le từng bộ phận, giữ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Make a change of expression look like a thought happening instead of a swap of drawings.",
+   "steps": [
+    "Hold the first expression 12-24 frames so it is read.",
+    "Processing beat: let only the eyes react first (a look, a small widening), optionally with 1-2 frames of anticipation (slight squint and head squash).",
+    "Reaction over about 4-8 frames for a quick emotion: eyes, then brows about a frame later, then mouth and jaw, then the head; never all on one frame.",
+    "Optionally put a 2-frame blink inside the change.",
+    "Overshoot the extreme slightly, then settle; hold the new expression 12-24 frames or more as a moving hold.",
+    "Keep head and body nearly still while the face changes, and place the change before or after a fast body move.",
+    "Use few, clearly different expressions per shot."
+   ],
+   "why": "Offsets between features show the order in which the feeling spreads from perception outward, and holds give the audience the half second or more that a real expression needs to be read.",
+   "pitfalls": [
+    "Direct A-to-B morph with every feature on the same frame.",
+    "No processing beat, so the character seems not to think.",
+    "Too many breakdowns, which makes a quick emotion look slow.",
+    "A new expression on every word.",
+    "Changing the face during a fast body action where nobody can see it."
+   ],
+   "tools": [
+    "exposure sheet rows per feature"
+   ],
+   "params": {
+    "neutral_hold": "12-24 frames",
+    "quick_change": "about 4-8 frames; reactive states under 15 frames",
+    "slow_change": "about 30-90 frames for processed states (grief, building rage)",
+    "feature_offset": "about 1 frame each (one worked clip: 2 frames between brows and eyes)",
+    "extreme_hold": "about 10 frames, then settle 12-24+",
+    "who_leads": "upper face before mouth; sources differ on eyes-first versus brows-first"
+   },
+   "requires": [
+    "anim-take-anticipation-accent-settle",
+    "anim-overlap-chain-offset",
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "three stages and order; anticipation, blink, hold"
+    },
+    {
+     "obs": 27,
+     "what": "worked frame schedule"
+    },
+    {
+     "obs": 28,
+     "what": "who leads"
+    },
+    {
+     "obs": 29,
+     "what": "12-24 frame holds; real expression durations"
+    },
+    {
+     "obs": 30,
+     "what": "staging rules"
+    },
+    {
+     "obs": 31,
+     "what": "fast vs slow changes"
+    },
+    {
+     "obs": 32,
+     "what": "drawing counts"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "acting-head-tilt-and-body-attitude",
+   "title": "Back the face with head tilt, chest and shoulders",
+   "vi": "Đỡ nét mặt bằng độ nghiêng đầu, ngực và vai",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Make the emotion readable in a wide or vertical shot where the face is small, and stop it looking pasted on.",
+   "steps": [
+    "Set posture first: open and tall for joy or confidence, closed and collapsed for sadness, shame or fear.",
+    "Place the weight: forward for determination or aggression, back for fear or surprise.",
+    "Tilt the head: up for pride, down for shame, shyness or a frown, sideways for curiosity, back for surprise, forward for stern.",
+    "Set the shoulders: lifted for nervous or startled, rounded and dropped for sad, square for determined.",
+    "Scale the tempo: light emotions quicken and overshoot, heavy ones slow down.",
+    "Watch the shot with the sound off and the face covered; the attitude should still read."
+   ],
+   "why": "Posture is the largest signal a figure gives and is seen before the face; face and body judged together are read as one emotion, and a mismatch looks false.",
+   "pitfalls": [
+    "Head tilted down on a smile turns it sinister.",
+    "A perfect face on a rigid, square head and body.",
+    "Body busy enough to hide the face during an expression change.",
+    "The same body attitude for every character regardless of personality."
+   ],
+   "tools": [
+    "sound-off test"
+   ],
+   "params": {
+    "angles": "no page read gives degrees; head tilt 5-12 degrees, shoulder line 3-8 degrees are starting values (heuristic, not from source)"
+   },
+   "requires": [
+    "char-line-of-action-first",
+    "char-weight-shift-contrapposto",
+    "anim-secondary-action-supports-main"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "tilt per attitude"
+    },
+    {
+     "obs": 36,
+     "what": "posture first; attitudes per emotion"
+    },
+    {
+     "obs": 37,
+     "what": "confident vs shy"
+    },
+    {
+     "obs": 38,
+     "what": "head accents"
+    },
+    {
+     "obs": 0,
+     "what": "head codes are part of expression"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "lipsync-mouth-chart-minimal-set",
+   "title": "Draw a small mouth chart: six shapes plus rest, more only if the style shows teeth",
+   "vi": "Vẽ bảng khẩu hình gọn: sáu hình và hình nghỉ, thêm chỉ khi phong cách thấy rõ răng lưỡi",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Cover any dialogue or shout with a handful of reusable mouth drawings that stay on model.",
+   "steps": [
+    "Draw the rest mouth first; build every other shape from it so position, width and line weight match.",
+    "Closed: lips pressed for M, B, P.",
+    "Teeth (slightly open, teeth near together): most consonants and EE.",
+    "Open: jaw dropped for AH-type vowels.",
+    "Wide: corners out for the widest open vowels.",
+    "Round: an O ring, never opened wider than Open.",
+    "Pucker: small forward lips for OO and W.",
+    "Optional: teeth-on-lower-lip for F and V, tongue-up for L and Th, and a dropped-jaw extreme for yells.",
+    "Draw a second set of the same shapes for each mood the character speaks in (smiling set, angry set).",
+    "Play Closed-Open-Wide and Open-Round-Pucker in sequence to check they flow as one movement."
+   ],
+   "why": "Many sounds look identical on the lips, so a few visemes cover speech; shapes that share one base stay on model and do not pop.",
+   "pitfalls": [
+    "Too many shapes; they blur and cost time.",
+    "Shapes drawn independently, so the mouth jumps around the face.",
+    "Detailed mouths on a very simple face.",
+    "Upper teeth moving between shapes."
+   ],
+   "tools": [
+    "classic ten-shape chart: A/I, E, O, U, consonant group, F/V, L, M/B/P, W/Q, rest"
+   ],
+   "params": {
+    "count": "6 + rest minimum; 9-10 for a full chart; 5-6 for very simple styles",
+    "viseme_groups": "p/b/m; t/d/n/l; k/g/ng look alike"
+   },
+   "requires": [
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "sounds sharing a shape"
+    },
+    {
+     "obs": 40,
+     "what": "ten-shape set"
+    },
+    {
+     "obs": 41,
+     "what": "nine shapes, six minimum"
+    },
+    {
+     "obs": 43,
+     "what": "design rules"
+    },
+    {
+     "obs": 45,
+     "what": "sets per mood, dropped jaw"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "lipsync-timing-hold-lead-skip",
+   "title": "Time mouths: hold two frames or more, lead the sound, hit closures, skip small sounds",
+   "vi": "Chia nhịp khẩu hình: giữ từ hai khung, đi trước tiếng, khép môi đúng chỗ, bỏ âm nhỏ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Make drawn mouths look locked to a voice track without chatter.",
+   "steps": [
+    "Listen to the line many times; write it as sounds, not letters, and mark stresses and breaths.",
+    "Key the big shapes first: open vowels on stressed syllables, Closed on every M, B, P.",
+    "Hold each mouth at least two frames, longer on stressed vowels.",
+    "Shift each mouth one or two frames earlier than its sound; reach a closure before the consonant is heard.",
+    "Snap consonants, hold vowels; in fast speech keep only vowels and closures.",
+    "Pass through Open between Closed and Wide.",
+    "Return to the rest mouth between phrases and stay quiet in pauses.",
+    "Compare early and on-time versions in playback and keep the one that looks locked."
+   ],
+   "why": "The eye reads a mouth shape before the ear registers the sound, single-frame shapes do not register, and viewers notice missing lip closures more than any other error.",
+   "pitfalls": [
+    "Animating every letter: the mouth flutters.",
+    "Full open and shut on every syllable (puppet jaw).",
+    "Mouths on or after the sound look late.",
+    "Lips that never fully close on M, B, P.",
+    "No rest between phrases, so the character seems to chatter without stopping."
+   ],
+   "tools": [
+    "exposure sheet / dope sheet with the dialogue broken down per frame"
+   ],
+   "params": {
+    "min_hold": "2 frames (on twos)",
+    "lead": "1-2 frames ahead of the sound",
+    "closure": "can be as short as 1-2 frames but must be there",
+    "example": "24 fps 'Hello, my friend': round held about 6 frames, M closed 2 frames",
+    "short_word": "a two-sound word covers 2-6 frames depending on speed"
+   },
+   "requires": [
+    "lipsync-mouth-chart-minimal-set",
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "hold, lead, skip, rest; worked example"
+    },
+    {
+     "obs": 42,
+     "what": "jaw, width, contacts, tongue; chattering, twos"
+    },
+    {
+     "obs": 44,
+     "what": "closure before the consonant"
+    },
+    {
+     "obs": 29,
+     "what": "mouths 1-2 frames early"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "lipsync-acting-layer-over-speech",
+   "title": "Layer emotion and accents over lip sync: brows, lids, head, jaw size",
+   "vi": "Chồng cảm xúc và nhấn lên khẩu hình: mày, mí, đầu, độ mở hàm",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a speaking character act, instead of a neutral face with a moving mouth.",
+   "steps": [
+    "Block body attitude and the expression for each beat of the line before touching the mouth.",
+    "Set the expression and hold it through the words; change it only at a change of thought.",
+    "Keep the emotion on brows, lids and gaze; bias the mouth chart toward the mood (corners up or down) without losing closures.",
+    "Accent stressed words: head nod, brow lift peaking 1-2 frames before the syllable, a slightly wider jaw.",
+    "Start head turns and gestures a few frames before the line they belong to.",
+    "Blink before a big line; go still at the most important beat.",
+    "For a shout: wide dropped jaw, brows and eyes at full intensity, a few in-betweens into the extreme."
+   ],
+   "why": "Thought comes before speech, so the face and head should announce the line; emphasis in the voice is matched by the head and brows, which the audience watches more than the mouth.",
+   "pitfalls": [
+    "A strong smile that prevents the lips closing on M and B.",
+    "Frozen face and head around an active mouth.",
+    "Accents landing after the stressed syllable.",
+    "Every word given its own expression."
+   ],
+   "tools": [],
+   "params": {
+    "accent_length": "6-12 frames for a brow or hand accent",
+    "accent_lead": "peak 1-2 frames before the stressed syllable",
+    "thought_lead": "a few frames before the line"
+   },
+   "requires": [
+    "lipsync-timing-hold-lead-skip",
+    "acting-expression-change-staggered"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "emotion on upper face, closure check"
+    },
+    {
+     "obs": 47,
+     "what": "nod, blink, shout"
+    },
+    {
+     "obs": 29,
+     "what": "accent timing"
+    },
+    {
+     "obs": 17,
+     "what": "thought leads dialogue"
+    },
+    {
+     "obs": 30,
+     "what": "hold the expression while talking"
+    },
+    {
+     "obs": 45,
+     "what": "mood sets, dropped jaw for yells"
+    },
+    {
+     "obs": 38,
+     "what": "head accents"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "face-laugh-stagger-cycle",
+   "title": "Animate a laugh as a stagger: alternating high and low poses on one path",
+   "vi": "Diễn tiếng cười bằng nhịp giật: xen dáng cao và dáng thấp trên một đường đi",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Get the shaking rhythm of a laugh with few drawings.",
+   "steps": [
+    "Pose the laughing face: eyes shut into upward arcs, cheeks up, mouth wide open, brows raised (or pinched for a helpless laugh).",
+    "Go from neutral to the laugh through one or two breakdowns (eyes squeezing, mouth opening, cheeks rising).",
+    "Decide the path of the whole laugh, normally sinking as the breath runs out.",
+    "Make a high pose and a low pose for each 'ha': shoulders and head jerk up on the exhale, drop on the release.",
+    "In-between the highs along the path with slow-in and slow-out; give the lows the identical spacing.",
+    "Play them interleaved: high, low, high, low; add a small squash and stretch of head or body between the two.",
+    "Tilt and twist head and shoulders; end with a breath in or a settle."
+   ],
+   "why": "A laugh is a series of sharp exhales driven by the stomach, which shakes the shoulders and head; alternating two offset drawings on a common path reproduces that vibration cheaply.",
+   "pitfalls": [
+    "Only the mouth moves.",
+    "Even, symmetrical bouncing with no overall path.",
+    "Timing invented without listening to the laugh sound."
+   ],
+   "tools": [
+    "stagger timing chart",
+    "duplicate-and-offset of the final drawing"
+   ],
+   "params": {
+    "alternation": "interleave high and low drawings one after the other; on twos that is 2 frames each (heuristic, not from source)",
+    "example": "one tutorial: 4 key drawings over 24 frames at 12 fps",
+    "amplitude": "not given; 2-4% of head height, decaying (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-squash-stretch-volume",
+    "anim-slow-in-slow-out-spacing"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "stagger method"
+    },
+    {
+     "obs": 49,
+     "what": "alternating drawings, four keys"
+    },
+    {
+     "obs": 7,
+     "what": "laughing face"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "face-chibi-readable-simplification",
+   "title": "Keep a simplified or chibi face readable: symbol eyes, small mouth, big brow moves",
+   "vi": "Giữ mặt giản lược / chibi dễ đọc: mắt ký hiệu, miệng nhỏ, mày di chuyển rộng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make expressions read on a face with almost no detail, at small size on screen.",
+   "steps": [
+    "Put the eyes low on a round head, keep the nose to a dot or nothing and the mouth small.",
+    "Let the eyes act: swap the eye shape per emotion (upward arcs happy, dots surprised, flat lines deadpan, big open with highlights calm or awed).",
+    "Open the mouth wide only for laughing or shouting.",
+    "Move the brows a long way; they can be short dashes.",
+    "One emotion per face; eyes, mouth and head tilt all say the same thing.",
+    "Add a symbol when the feature change is too small to see: blush, sweat drop, sparkle, anger mark.",
+    "Keep highlights few and consistent, and hide them when the eyes close.",
+    "Check at the real size the face has in the frame."
+   ],
+   "why": "With detail removed, only the shape and position of two or three marks are left to carry the emotion, so each must change strongly and they must agree.",
+   "pitfalls": [
+    "Fine cues (pupil offset, lip twitch) on a face too small to show them.",
+    "Blush or sparkles so heavy they cover the features.",
+    "Over-detailed eyes and nose on a chibi head.",
+    "Eyes set high, which reads as older."
+   ],
+   "tools": [
+    "3 by 3 expression grid of one head",
+    "manga emotion symbols"
+   ],
+   "params": {
+    "head_ratio": "head is 1/3 to 1/2 of total height",
+    "eye_line": "below the middle of the head"
+   },
+   "requires": [
+    "char-head-height-proportions",
+    "anim-appeal-readable-design"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "placement and simplification"
+    },
+    {
+     "obs": 51,
+     "what": "symbol eyes"
+    },
+    {
+     "obs": 52,
+     "what": "symbols"
+    },
+    {
+     "obs": 53,
+     "what": "readability rules"
+    },
+    {
+     "obs": 15,
+     "what": "three marks"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "face-fear-surprise-awe-separation",
+   "title": "Separate the three wide-eyed emotions: surprise, fear, awe",
+   "vi": "Tách ba cảm xúc mắt mở to: ngạc nhiên, sợ, trầm trồ",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Stop wide eyes and raised brows from reading as the wrong emotion.",
+   "steps": [
+    "All three: brows up, eyes wide.",
+    "Surprise: smooth arched brows, small round or slack mouth, face briefly frozen, head back; it is short and resolves into something else.",
+    "Fear: brows also pinched together, white visible round the iris, mouth stretched sideways or open in a gasp, body pulling back or frozen.",
+    "Awe: mouth upturned and slightly open, large pupils with strong highlights, head tilted up or toward the object, body open and still.",
+    "Limit how far the eyes enlarge for surprise so it does not tip into fear."
+   ],
+   "why": "Fear and surprise share the raised brows and lids and are the pair viewers confuse most, so the mouth, the brow pinch and the body have to make the distinction.",
+   "pitfalls": [
+    "Eyes enlarged too far for mild surprise.",
+    "Awe drawn with a tense mouth.",
+    "Using pupil size alone, on which the sources disagree."
+   ],
+   "tools": [],
+   "params": {
+    "surprise_change": "about 4-8 frames, extreme held about 10 frames"
+   },
+   "requires": [
+    "face-expression-recipes-eight-emotions"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "fear adds brow lowerer and lip stretch"
+    },
+    {
+     "obs": 10,
+     "what": "shock vs terror"
+    },
+    {
+     "obs": 33,
+     "what": "confusable pair"
+    },
+    {
+     "obs": 11,
+     "what": "awe"
+    },
+    {
+     "obs": 36,
+     "what": "fear body"
+    },
+    {
+     "obs": 26,
+     "what": "surprise timing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "face-acting-fault-checklist",
+   "title": "Check a finished shot against the usual facial-acting faults",
+   "vi": "Soát cảnh đã xong theo danh sách lỗi diễn xuất mặt thường gặp",
+   "area": "animation",
+   "kind": "pitfall",
+   "goal": "Catch dead eyes, mask faces and mechanical timing before delivery.",
+   "steps": [
+    "Dead eyes: is there at least one motivated blink, a highlight in each open eye, and a real target for the gaze?",
+    "Mask: are the two sides of the face identical in pose and in timing? Offset them slightly.",
+    "Everything at once: do eyes, brows, mouth and head change on the same frame? Stagger them.",
+    "Twitch: is any expression held for less than about half a second? Lengthen the hold.",
+    "Floating eyes: does any look change take more than 2-3 frames?",
+    "Timer blinks: are blinks evenly spaced?",
+    "Chatter: does the mouth open fully on every syllable, or never rest?",
+    "Pasted-on: do head tilt and posture agree with the face?",
+    "Still-frame and sound-off tests: does each key expression read alone, and does the shot read muted?"
+   ],
+   "why": "Each fault has a specific, cheap cure, and most of them cannot be seen in single frames, only in playback at full speed.",
+   "pitfalls": [
+    "Fixing a weak pose by adding motion; if it does not read as a still it will not read moving."
+   ],
+   "tools": [
+    "full-speed playback",
+    "muted playback",
+    "frame stepping"
+   ],
+   "params": {
+    "min_hold": "12 frames at 24 fps",
+    "max_eye_move": "2-3 frames"
+   },
+   "requires": [
+    "acting-expression-change-staggered",
+    "acting-blink-placement-by-thought",
+    "face-asymmetry-in-pose-and-timing"
+   ],
+   "evidence": [
+    {
+     "obs": 52,
+     "what": "living eyes carry highlights"
+    },
+    {
+     "obs": 27,
+     "what": "floating highlight bug"
+    },
+    {
+     "obs": 22,
+     "what": "never blinking, timer blinks"
+    },
+    {
+     "obs": 54,
+     "what": "mirror face"
+    },
+    {
+     "obs": 26,
+     "what": "all at once"
+    },
+    {
+     "obs": 29,
+     "what": "twitchy holds"
+    },
+    {
+     "obs": 18,
+     "what": "floating eyes"
+    },
+    {
+     "obs": 42,
+     "what": "chatter"
+    },
+    {
+     "obs": 15,
+     "what": "still and muted tests"
+    },
+    {
+     "obs": 38,
+     "what": "pasted-on emotion"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "action-unit",
+   "def": "One numbered, visible facial muscle action in the Facial Action Coding System (for example inner-brow raiser or lip-corner puller); expressions are described as sets of action units with an intensity and a side."
+  },
+  {
+   "name": "viseme",
+   "def": "A group of speech sounds that look the same on the lips and therefore share one mouth drawing (p, b, m is one viseme)."
+  },
+  {
+   "name": "mouth-chart",
+   "def": "The model sheet of mouth drawings for a character, one per viseme plus rest, optionally repeated per mood."
+  },
+  {
+   "name": "eye-dart",
+   "def": "A small, very fast jump of the pupils between two resting points (a saccade), used to show thought during a hold."
+  },
+  {
+   "name": "gaze-lead",
+   "def": "The eyes reaching a new target a few frames before the head or body starts to turn toward it."
+  },
+  {
+   "name": "processing-beat",
+   "def": "The short moment between seeing something and reacting to it, shown by a tiny change such as the eyes alone moving before the rest of the face."
+  },
+  {
+   "name": "duchenne-smile",
+   "def": "A smile in which the cheeks rise and the eyes narrow together with the lifted mouth corners; read as genuine."
+  },
+  {
+   "name": "facial-asymmetry",
+   "def": "Small deliberate differences between the left and right sides of an expression, in pose or in timing, that keep a face from looking mirrored."
+  },
+  {
+   "name": "lid-follow",
+   "def": "The upper eyelid moving down or up together with the pupil when the gaze changes vertically."
+  },
+  {
+   "name": "manpu",
+   "def": "Manga emotion symbols drawn on or near the face (sweat drop, blush marks, anger vein, vertical gloom lines) that state a feeling the features alone are too simple to show."
+  },
+  {
+   "name": "stagger",
+   "def": "A vibration made by interleaving two sets of drawings that follow the same path slightly offset from each other, used for laughs and shivers."
+  },
+  {
+   "name": "dropped-jaw-mouth",
+   "def": "The widest on-model mouth drawing of a chart, kept for yells, screams and big laughs."
+  }
+ ],
+ "apply_to_code": [
+  "Expression presets as pose-table rows. Keep the existing face keys (eyes, happy, mouth, brow, brow_tilt, eye_wide, head_tilt, pitch) and add gaze_x, gaze_y, pupil, mouth_curve and blush. Starting values, all (heuristic, not from source) except the direction of each change: neutral eyes 0.8; joy brow +0.4, brow_tilt 0, eyes 0.65 with lower lid raised (or happy 1 for arc eyes), mouth_curve +1; surprise brow +1, brow_tilt 0, eye_wide 1, mouth small round 0.35; awe = surprise brows and eye_wide 0.8 with mouth_curve +0.6, mouth 0.3, pupil 1.2 and a second highlight; sadness brow_tilt +1 (inner ends up), eyes 0.55, mouth_curve -0.8, pitch down; anger brow -0.6, brow_tilt -1, eyes 0.6, mouth_curve -0.6; fear brow +0.8 with brow_tilt +0.6, eye_wide 1, pupil 0.8, mouth wide and flat 0.5; determination brow -0.4, brow_tilt -0.7, eyes 0.75, mouth straight or grin; shy brow_tilt +0.5, eyes 0.55, gaze down-and-aside, mouth small, blush 1, head_tilt 8 degrees.",
+  "Draw the eye as three closed flat shapes so lids can act: white (or the dark eye ellipse), pupil, and a skin-coloured upper-lid shape on top whose lower edge sits at 0.8 of the eye height at rest and overlaps the top of the pupil. Pupil position = eye centre + (gaze_x, gaze_y) clamped so the pupil never leaves the eye shape; when gaze_y is negative move the lid edge down by about 0.6 of the pupil's shift (heuristic, not from source). The highlight shapes are skipped whenever eyes < 0.15 or the arc eye is drawn, so no highlight floats over a shut eye. Give the upper-lid outline the heaviest per-point thickness of the face.",
+  "Do not key a whole expression on one frame. Write change_expression(f0, a, b) that interpolates groups on offset clocks at 24 fps: gaze starts at f0 and finishes in 2 frames; lids and eye_wide f0 to f0+3; brows f0+1 to f0+5; mouth f0+2 to f0+6; head_tilt and pitch f0+3 to f0+9; for a quick emotion the whole thing stays within 4-8 frames, for grief or building anger stretch every span to 30-90 frames. Precede it with a hold of at least 12 frames, add a 10% overshoot key on brows and mouth that settles over 6 frames (overshoot size is a heuristic, not from source), then hold 12-24 frames with a moving hold. Because every frame is redrawn from the pose table, this is just per-key easing functions with different start frames.",
+  "Gaze shift with head turn: schedule (1) pupils jump to the new gaze in 1-2 frames at frame f; (2) if the jump is large, a blink of 3-5 frames centred on it (eyes 0.8 -> 0 in 1-2 frames, back up in 2-3); (3) yaw starts at f+2 to f+4 with slow-in and slow-out, and pitch dips a few degrees at the midpoint of the turn (dip size heuristic, not from source); (4) shoulder_tilt and lean follow 2 frames after the head; (5) 10-12 frames of moving hold. A fast turn is about 10 frames, a slow one about 30.",
+  "Blink and dart scheduler driven by events, not by a period: take the list of beats of the shot (new thought, gaze change, head turn, frame before a big line) and emit a blink on each; fill waits longer than about 3 s with idle blinks at random intervals of 2-6 s (heuristic, not from source). During holds emit eye darts: gaze offset of 5-10% of eye width, moved in 1 frame, held 12-36 frames, then back or on to another point (sizes and intervals heuristic, not from source). Give a 'focused' flag that suppresses darts and idle blinks for determined or angry beats.",
+  "Asymmetry as parameters: allow brow_l/brow_r and corner_l/corner_r offsets on top of the shared values, default about 10-20% of the feature's travel on one side (heuristic, not from source), and a side_lead of 1-2 frames so one side's keys are evaluated at f - side_lead. Keep the same leading side through a shot. Cap the difference so that the two halves still read as one expression; a lint check can flag any key pose where left and right parameters are exactly equal and any frame where four feature groups all start changing together.",
+  "Mouth chart as closed fill shapes generated from one base (same centre, same rest width, same line radius): rest, closed (pressed line), teeth (thin opening with a white strip), open, wide, round, pucker, plus dropped_jaw for shouts and laughs; only the lower edge and corners move, the upper-teeth strip keeps its position. A mood bias shifts the corners up or down for every shape. Lip-sync track = list of (frame, shape); enforce minimum 2 frames per shape, subtract 1-2 frames from every start, force a closed shape of at least 2 frames before each M/B/P, insert open between closed and wide, and return to rest in pauses. For a non-speaking film the same chart serves gasps, shouts and laughs.",
+  "Laugh as a two-row pose table: build high[i] and low[i] poses along a sinking path (crouch and pitch increasing slightly, slow-in and slow-out along i), low being high with shoulders dropped, head down 2-4% of head height and sy squashed a few percent (amounts heuristic, not from source); emit high[0], low[0], high[1], low[1] ... each held 2 frames. Face during the laugh: happy 1 (arc eyes), mouth = dropped_jaw scaled 0.8-1.0 in step with the highs, blush up, highlights off.",
+  "Head and body attitude table used together with every expression preset (angles heuristic, not from source; directions from the sources): joy chest up, lean slightly back, head_tilt 5-8 degrees, bounce; awe head pitched up toward the object, body still, arms slightly open; sadness pitch down, shoulders rounded, crouch small, slower timing; anger and determination lean forward, shoulders square, head forward, steady gaze; fear lean back, shoulders up, limbs in; shy pitch down, head_tilt 8-12 degrees, shoulder_tilt opposite, one shoulder raised, gaze away. In the vertical 1080x1920 frame, when the head is under roughly 250 px tall rely on this table and on symbol eyes, blush and brows; keep pupil offsets and lid subtleties for close-ups (pixel threshold heuristic, not from source).",
+  "Readability checks to script: render each key expression as a still at delivery size and compare presets pairwise (surprise vs fear vs awe, anger vs determination, sadness vs shyness) by listing which parameters differ; require at least two feature groups to differ strongly between any two presets. Render the sequence without the mouth layer to confirm brows, lids and head alone carry the emotion, and check no expression is held under 12 frames."
+ ],
+ "open_questions": [
+  "Size of an eye dart and how often to dart: none of the pages read gives numbers; the classic article on animating eyes and brows (animationtipsandtricks.com) returned HTTP 503 and the Animation Mentor blog posts on blinks and organic facial animation returned 403.",
+  "Eyes first or brows first when an expression changes: the pages read disagree (three put the eyes first, two start with the brows). Needs a test on our own character to see which reads better at its eye and brow sizes.",
+  "Pupil size for fear: one drawing page shrinks the pupils, another dilates them. For a simple dark-ellipse eye, which reads as fear at small size?",
+  "Degrees of head tilt, shoulder tilt and lean per emotion: no page read gives angles; the values in apply_to_code are guesses to be tuned by rendering.",
+  "How the mouth should be shaped for each viseme on a face seen at three-quarter yaw: one page says the far corner is cut off early, but none gives a construction; the mouth shapes in studio/char.py are frontal curves shifted by yaw.",
+  "The original Preston Blair chart with drawn mouths could not be read as text (the page lists the sounds, the shapes are images; the university page with the chart did not resolve), so the per-shape drawing notes come from two secondary charts.",
+  "Frame counts for a laugh (frames per 'ha', how fast the stagger alternates) are not in the pages read; the laugh assignment times everything from its soundtrack.",
+  "How to show shyness and determination through body acting in motion (fidgeting, weight shifts over time): only static posture cues were found.",
+  "Which Grease Pencil mechanism suits swapping mouth and eye drawings best for a coded character (redraw per frame from the pose table, or separate layers with Time Offset as a drawing switch) was not covered by these pages."
+ ]
+}

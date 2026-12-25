@@ -1,0 +1,1541 @@
+{
+ "source": {
+  "id": "doc:light-shadow-forms",
+  "kind": "doc",
+  "title": "Light and shadow on forms for cartoon and cel-style art: terminator geometry, cast and occlusion shadows, edges, shadow colour, key/fill/rim, faces, in-scene light sources and highlights (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://en.wikipedia.org/wiki/Shadow",
+  "area": "color",
+  "software_seen": "none (written articles read 2026-12-25; some examples refer to Clip Studio Paint layer modes, Aseprite and Blender lights)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Shading",
+   "https://en.wikipedia.org/wiki/Umbra,_penumbra_and_antumbra",
+   "https://en.wikipedia.org/wiki/Shadow",
+   "https://en.wikipedia.org/wiki/Terminator_(solar)",
+   "https://en.wikipedia.org/wiki/Lunar_phase",
+   "https://en.wikipedia.org/wiki/Lambert%27s_cosine_law",
+   "http://gurneyjourney.blogspot.com/2010/02/light-and-form-part-1_15.html",
+   "https://gurneyjourney.blogspot.com/2010/02/light-and-form-part-2.html",
+   "http://gurneyjourney.blogspot.com/2010/02/light-and-form-part-3.html",
+   "https://gurneyjourney.blogspot.com/2007/12/albino-frogs-occlusion-shadows.html",
+   "http://gurneyjourney.blogspot.com/2018/05/how-should-i-paint-light-in-shadows.html",
+   "https://www.thedrawingsource.com/light-and-form.html",
+   "https://thevirtualinstructor.com/how-to-draw-paint-cast-shadows.html",
+   "https://www.sketchlikeanarchitect.com/blog/tutorial-on-shading-in-perspective",
+   "https://animeartacademy.com/p/how-to-draw-anime-shading",
+   "https://bueskenart.com/cel-shading/",
+   "https://pixelartworkshop.com/guides/how-to-shade-pixel-art-hue-shifting-dithering",
+   "https://tips.clip-studio.com/en-us/articles/1312",
+   "https://tips.clip-studio.com/en-us/articles/16719",
+   "https://tips.clip-studio.com/en-us/articles/3874",
+   "https://artofsoulburn.com/art_lessons/shadow_types/shadow_types.htm",
+   "https://androidarts.com/art_tut.htm",
+   "https://en.wikipedia.org/wiki/Hard_and_soft_light",
+   "https://en.wikipedia.org/wiki/Specular_highlight",
+   "https://en.wikipedia.org/wiki/Catch_light",
+   "https://en.wikipedia.org/wiki/Key_light",
+   "https://en.wikipedia.org/wiki/Fill_light",
+   "https://en.wikipedia.org/wiki/Lighting_ratio",
+   "https://en.wikipedia.org/wiki/Rembrandt_lighting",
+   "https://photographyicon.com/portrait-lighting-patterns/",
+   "https://en.wikipedia.org/wiki/Ambient_occlusion",
+   "https://en.wikipedia.org/wiki/Inverse-square_law",
+   "https://en.wikipedia.org/wiki/Diffuse_sky_radiation",
+   "https://paintmini.com/pages/techniques/object-source-lighting",
+   "https://artwod.com/blog/how-to-draw-glowing-light-and-secondary-lighting"
+  ]
+ },
+ "summary": "Notes from written pages on how light and shadow fall on simple forms and on a cartoon figure. Wikipedia supplies the physics: the terminator as the circle where rays graze a sphere, the half-ellipse shape of the lit part (as in lunar phases), cosine falloff with angle, umbra and penumbra, shadow length from light elevation, inverse-square falloff, specular highlights and catch lights, key/fill ratios. Painters' and illustrators' pages supply the working vocabulary and order of values (center light, halftone, terminator, core, reflected light, cast and occlusion shadow), rules for cast shadows on a figure (name the blocker; the head's shadow on the neck is large), hard versus soft edges, shadow colour as local colour under ambient light, portrait lighting patterns by key angle, and how a light inside the scene lights its neighbours in bands. The most useful result for drawing by code is geometric: with a 3D light direction the shadow edge on a ball is an ellipse of known size, on a limb a straight line at a known offset, and a cast shadow is the blocker's outline shifted by gap times light slope. Those formulas are derived by the note-taker from the cited geometry and are marked as such.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Artists' vocabulary splits shadow in two. A form shadow lies on the parts of an object that are turned away from the light; a cast shadow appears when one object stands between the light and another surface. Inside each there is a darker zone - the core shadow inside the form shadow and the occlusion shadow inside the cast shadow - and both exist because reflected light lifts the rest of the shadow.",
+   "page": "https://en.wikipedia.org/wiki/Shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Leaving distortion aside, the outline of a cast shadow is the silhouette of the object as it would be seen from the position of the light (seen from the opposite side it is the mirror image). Where an object touches the surface it shadows, the shadow runs right up to the point of contact.",
+   "page": "https://en.wikipedia.org/wiki/Shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The length of a shadow on the ground is proportional to the cotangent of the light's elevation above the horizon: a light directly overhead puts the shadow straight underneath, a low light stretches it very long. The shadow also grows when the blocking object is farther from the receiving surface or closer to the light.",
+   "page": "https://en.wikipedia.org/wiki/Shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A point light gives a single sharp shadow. A light with real width gives a fully dark inner zone plus a partly lit fringe, and the wider the light, the more blurred the edge. Very diffuse light, such as an overcast sky, leaves almost no visible shadows, while with no scattering medium at all (space) edges are stark.",
+   "page": "https://en.wikipedia.org/wiki/Shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Umbra is the innermost zone where the whole source is hidden; penumbra is the zone from which the source is only partly hidden. A collimated beam or a true point source casts an umbra only, with no penumbra.",
+   "page": "https://en.wikipedia.org/wiki/Umbra,_penumbra_and_antumbra"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Each light makes its own shadow; where two shadows overlap the area is darker, and lights of different colours give shadows of different colours. Outdoor daytime shadows look bluish because the sun is blocked there while the blue sky still lights the area.",
+   "page": "https://en.wikipedia.org/wiki/Shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The terminator is the line separating the lit and unlit sides of a globe: the set of points where a ray from the light just grazes the surface. It is a circle that cuts the globe roughly in half, and (as the page implies) the light arrives at right angles to the plane of that circle. An atmosphere blurs it; without one it is sharp. Close to the terminator the grazing light throws long shadows from relief, which is why surface features show best there.",
+   "page": "https://en.wikipedia.org/wiki/Terminator_(solar)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Seen by a viewer, the lit part of a sphere is bounded by half of the round outline plus half of an ellipse whose long axis equals the disc's diameter. When the half-ellipse bulges outward the lit shape is gibbous, when it curves inward it is a crescent. The lit fraction of the disc is (1 - cos theta)/2 with theta the light-viewer elongation, the same as (1 + cos i)/2 for the angle i between the light direction and the viewing direction.",
+   "page": "https://en.wikipedia.org/wiki/Lunar_phase"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For an ideal matte (Lambertian) surface the light received depends on the cosine of the angle between the surface normal and the light direction, and the surface then looks equally bright from every viewing direction. Brightness reaches zero where the normal is at 90 degrees to the light.",
+   "page": "https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Computer-graphics light types: ambient (same from all directions, no shadows of its own), point (spreads from one position), spot (a cone), area (a small surface, more realistic) and directional (parallel rays like the sun, with no falloff with distance). Falloff with distance x is modelled as 1/x^n: n = 0 none, n = 1 linear, n = 2 quadratic, the last being the real-world behaviour in clear air.",
+   "page": "https://en.wikipedia.org/wiki/Shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With flat shading every flat face gets one colour computed from the angle between that face and the light, so a box shows each visible face as one distinct tone and its edges read as sharp breaks; smooth shading instead varies the tone continuously across a curved surface.",
+   "page": "https://en.wikipedia.org/wiki/Shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On a sphere in direct sun the tones follow a fixed order. The light side holds the center light (where rays hit most squarely), the highlight on shiny surfaces, and lighter and darker halftones; the terminator sits where the rays are tangent to the form; the form shadow starts just beyond it. A softer, indirect source makes that transition gradual. A quick test of what is lit: a pencil's cast shadow shows up only on the lit areas.",
+   "page": "http://gurneyjourney.blogspot.com/2010/02/light-and-form-part-1_15.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Author's clarifications in the comments: the highlight and the center light are almost never in the same place unless the light comes from over the viewer's shoulder; a specular highlight sits where a small mirror on the surface would reflect the source toward the viewer; the dark 'core' is usually a little past the terminator, does not always appear, and its regular use in comics is a convention. Modelling both the lights and the shadows in full over-models the form.",
+   "page": "http://gurneyjourney.blogspot.com/2010/02/light-and-form-part-1_15.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shadow is not empty: it is lit by weaker secondary sources. Outdoors the blue sky lights shadow planes according to how much they face upward, and light bounced off the ground raises the tone of the shadow. The darkest parts are at points of contact where no secondary light reaches. The core band just past the terminator only shows when the secondary light does not overlap much with the main light. A sharp cast-shadow edge is the sign of a hard source.",
+   "page": "https://gurneyjourney.blogspot.com/2010/02/light-and-form-part-2.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Under overcast light there is no distinct light side, shadow side, terminator or core, and a ball's cast shadow has no definite edge. Planes get lighter the more they face up toward the sky. Occlusion shadows then carry the drawing and often appear as notably sharp dark accents. A relatively warm shadow suggests a cool light source.",
+   "page": "http://gurneyjourney.blogspot.com/2010/02/light-and-form-part-3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wherever two forms touch, or a form touches the floor, a dark line or accent appears because little light reaches the contact; the same happens inside folds and wrinkles and in the inner corner of a room. Pressing two fingers together shows it as a thin dark line. 3-D lighting artists call these occlusion shadows.",
+   "page": "https://gurneyjourney.blogspot.com/2007/12/albino-frogs-occlusion-shadows.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To convey light, group the shadows, simplify them and keep them clearly separate from the lights; solid black shadows are a choice for drama, not a default. A commenter's rules the post keeps: the lightest value inside the shadow mass is almost never as light as the darkest value in the light mass, and under a single warm source such as the sun the shadow mass reads cooler (bluer or more violet) than the lights.",
+   "page": "http://gurneyjourney.blogspot.com/2018/05/how-should-i-paint-light-in-shadows.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Value order on a lit sphere: the highlight is the lightest value, then the direct (center) light, then halftones that darken toward the shadow edge. The core shadow is the darkest part of the form shadow because reflected light affects it least. Reflected light on the underside is clearly lighter than the core but must stay darker than the darkest halftone. The occlusion shadow directly under the object is the darkest value of all.",
+   "page": "https://www.thedrawingsource.com/light-and-form.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To find a cast shadow's limits, run rays from the light past the edges of the object's shadow boundary and continue them until they hit the supporting surface. The cast shadow's edge is sharpest where it meets the object and softens with distance from it. The object's contour against the background is the sharpest edge in the picture and the halftone transition is the softest.",
+   "page": "https://www.thedrawingsource.com/light-and-form.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Constructing a box's shadow from a nearby light in perspective: place the light above the horizon; drop a vertical from it to the horizon to get the shadow vanishing point; draw rays from the light over the box's top corners and lines from the shadow vanishing point through the matching bottom corners; the intersections are the shadow's corners. The closer the light sits to the horizon, the longer the shadow.",
+   "page": "https://thevirtualinstructor.com/how-to-draw-paint-cast-shadows.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a sphere, box the circle in a square, project the square's corners and edge midpoints with the same two sets of lines to get a four-sided shadow, then fit an ellipse inside it: the cast shadow of a ball on flat ground is an ellipse.",
+   "page": "https://thevirtualinstructor.com/how-to-draw-paint-cast-shadows.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Architectural sketching method for sunlight: treat the rays as parallel, draw a line in the ray direction through every relevant corner (with the sun's direction in plan giving the ground direction), and join the landing points into the shadow outline. 'Shade' (the unlit faces of the object) and 'shadow' (the area cast onto another surface) are kept as two tones, the cast shadow being the darker one.",
+   "page": "https://www.sketchlikeanarchitect.com/blog/tutorial-on-shading-in-perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rule for cast shadows on a figure: for every one, name the part that blocks the light; if no blocker can be named the shadow should not be there. The blocker's own underside must also be in form shadow - the underside of the jaw is dark and the neck shadow continues from it. The same outline reads as an open tube when a shadow sits inside the rim and as a solid post when only its side is shaded.",
+   "page": "https://animeartacademy.com/p/how-to-draw-anime-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With light from above, the head blocks the light from the neck, so the neck shadow is larger and darker than beginners draw it: in side view it runs from under the jaw down to the collarbone and covers the upper neck. A thin line under the jaw makes the head look pasted on. Other standing dark spots: under the arms, below the chest, at elbows, knees and ankles, between the legs, under sleeves, below the shirt hem and under folded collars. Clothing does not remove them.",
+   "page": "https://animeartacademy.com/p/how-to-draw-anime-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shadows are graded by how far a side turns away from the light: a cube shows a light top, a mid-tone side and a darkest side. Anime colouring uses flat shadows with clean hard edges, so every shape is visible and must be placed correctly. Listed mistakes: all shadows equally dark, light from two directions on one figure, and clothes wiping out the body's shadows (shade the body first, then add clothing shadows).",
+   "page": "https://animeartacademy.com/p/how-to-draw-anime-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two-value cel shading starts the shadow where the form turns away from the light (the terminator). On a sphere, moving the light toward the viewer enlarges the lit area and shrinks the shadow; moving it behind the object enlarges the shadow and reverses the shape. A cube, cuboid or pyramid has one or two whole side planes in shadow depending on the light. Cylinders and cones behave like the sphere: the terminator slides around as the light moves.",
+   "page": "https://bueskenart.com/cel-shading/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character is shaded as a set of simple forms, each shaded for the same light, and then cast shadows are added: everything casts a shadow somewhere, and a cast shadow bends to follow the surface it lands on. On a figure the casters include the nose, the head, strands of hair, the lips, clothing and the chest.",
+   "page": "https://bueskenart.com/cel-shading/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shadow darkness: some artists make the shadow 20-30% darker than the lit colour, the author prefers 40-60% depending on the picture. Under warm light, lit tones shift slightly toward yellow and shadows toward blue or purple (the sky's ambient light is the reason given); under cool light the shadows go toward red or orange, which is harder to make work. Pure black shadows are a style. A second light opposite the main one lights part of the shadow and adds a third tone. A Threshold filter is a way to check shadow shapes.",
+   "page": "https://bueskenart.com/cel-shading/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A pixel-art shading guide gives per-step shifts for the shadow colour: under warm light hue about 15-25 degrees toward red/purple, saturation +10-15%, lightness -15-20%; under cool light hue 15-25 degrees toward blue/teal, saturation +5-10%, lightness -10-15%; under neutral light hue 5-10 degrees, saturation +5%, lightness -20%; roughly +5% saturation per -10% lightness. Its prose and its table disagree about the direction under warm light. It also names 'pillow shading' (darkening all edges regardless of light direction) as the standard mistake.",
+   "page": "https://pixelartworkshop.com/guides/how-to-shade-pixel-art-hue-shifting-dithering"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Four light positions for manga figures: from above (top bright, underside dark, plus a shadow on the ground; called rare), from diagonally above left or right (one side of the figure darker; the common case), from behind (edges bright, the side facing the viewer dark) and from below (the pattern of top light reversed, e.g. a character on a glowing floor). The shadow always lies on the side opposite the light, and the shadow under the head is singled out as the most effective one.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3874"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Round, soft forms (forehead, eye, nose) take soft shadows and angular forms (chin) hard ones. Diffuse ambient light gives soft shadows; a focused source close to the figure gives harder ones. Of two objects side by side, the first gets soft shadows on itself but throws a harder shadow onto the second. Shadow colours are chosen from the complement of the base: for skin between yellow and orange, a blue-violet mix at slightly reduced intensity.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3874"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For an upper-left light on a head: bunched hair throws a shadow onto the forehead; the eye is treated as a ball, with the upper lid's shadow drawn as a curve across its top; the inside of the mouth (back of the tongue, inner cheeks) is dark; the hollows at the collarbone are shaded as a triangular dent. The highlight is the point the light meets at a right angle, and areas lit only by reflected light never get brighter than directly lit areas.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1312"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On skin, form shadows (cheek curve, bridge of the nose) get soft edges and cast shadows (nose onto upper lip, chin onto neck) get hard, clearly cut edges; using both keeps structure without a muddy over-blended look. The deepest recesses - under the jaw, beneath the nose, along the collarbone, inside ear folds - are reinforced as the darkest contact shadows. Bounce light in the shadow must stay darker than the midtones or it flattens the form.",
+   "page": "https://tips.clip-studio.com/en-us/articles/16719"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On light skin, light scattering inside the tissue gives a saturated red-orange band along the shadow edge and makes shadows look softer and warmer; on dark skin this shows mainly in thin parts such as ears and nostrils. Crisp highlights sit on taut areas over bone - bridge of the nose, cheekbones, brow ridge, collarbones. The jaw and chin pick up cool bounce from below.",
+   "page": "https://tips.clip-studio.com/en-us/articles/16719"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The terminator is where the surface is at 90 degrees to the key light's direction, and the form's darkest shadow begins there. On a black table with nothing to bounce light the whole shadow side is black; a reflecting table makes the dark band smaller and lighter. Bounce light takes the local colour of the surface it left (an orange table gives orange bounce) and is always weaker than the key.",
+   "page": "https://artofsoulburn.com/art_lessons/shadow_types/shadow_types.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A cast shadow can fall on another object or on the caster itself and lies on the side opposite the light: an arm throws one on the body and on the ground. With a small or direct source it is sharp near the caster; with a large source it blurs with distance. Sky or room light adds a separate soft darkening under objects that is darkest next to the object. Shadow colour is tinted by the ambient light (sky outdoors, room bounce indoors): a pink sunset sky gives pinkish shadows, so 'shadows are blue' is not a rule, and cool-shadow-with-warm-light is partly an artistic choice.",
+   "page": "https://artofsoulburn.com/art_lessons/shadow_types/shadow_types.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hard light comes from a source small relative to the subject and gives crisp, high-contrast shadows; soft light wraps around the subject and gives fuzzy edges. Softness depends on the source's size, its distance and the diffusion in front of it. A shadow with no transition at all needs a point source; even direct sunlight is not perfectly hard.",
+   "page": "https://en.wikipedia.org/wiki/Hard_and_soft_light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A specular highlight appears where the surface normal points halfway between the direction to the light and the direction to the viewer. Smooth surfaces give a small, sharp spot (a perfect mirror shows an image of the source); rough ones spread it into a larger, dimmer blur. On plastics and skin the highlight takes the colour of the light, because a clear outer layer reflects all wavelengths alike; on metals such as gold it is tinted by the material.",
+   "page": "https://en.wikipedia.org/wiki/Specular_highlight"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A catch light is the specular reflection of a light source in the eye. Its shape copies the source (a ring light gives a ring, a softbox a square). Eyes without one read as dull, lifeless or even sinister, so film lighting adds them on purpose and sometimes removes them from villains; anime uses exaggerated catch lights to show emotion.",
+   "page": "https://en.wikipedia.org/wiki/Catch_light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Every surface reflects specularly; dull surfaces just scatter and dilute the reflection. Small point-like speculars need a small source (sun, bulb, small window). Cloth has almost none, leather a few, wet surfaces more, glass sudden white ones, plastic slightly coloured ones, polished metal behaves as a mirror. Overusing highlights hides an object's own colour; shadows should do the work of describing volume.",
+   "page": "https://androidarts.com/art_tut.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The sky acts as a blue dome light and up-facing surfaces pick up its hue; bounced light carries the colour of the surface it left. Shadows are flatter and less saturated than the lit side, and ambient colour is easiest to see in them. The transition between light and shadow should be more saturated than a plain mix of the two colours. A hard edge between two values is far more noticeable than a gradient and describes more with fewer values. A cool light from above with a warm fill from below can show form by hue alone.",
+   "page": "https://androidarts.com/art_tut.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The key light is the main light that brings out form. In three-point lighting it sits about 30-60 degrees to the side of the camera axis and most often about 30 degrees above eye level, low enough that the nose's shadow does not reach the lips. A key from below distorts the face (a horror or comedy effect); a high key gives strong cheekbones and long nose shadows. Used alone it gives high contrast. It need not be white.",
+   "page": "https://en.wikipedia.org/wiki/Key_light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill light lowers contrast by lighting the shadows; how much there is changes the mood. A fill close to the camera axis casts almost no visible shadows of its own. Two equal lights on opposite sides cancel each other and flatten the face. Skylight is a natural fill: it comes from all directions and is diffuse. Direct sun and open shade differ by roughly three stops. The textbook starting key is 45 degrees up and 45 degrees to the side.",
+   "page": "https://en.wikipedia.org/wiki/Fill_light"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lighting ratio compares the lit side (key plus fill) with the shadow side (fill only): a key twice as strong as the fill gives 3:1 by this additive count. Each stop doubles the light, so 4:1 is two stops and 8:1 three stops; higher ratios mean more contrast.",
+   "page": "https://en.wikipedia.org/wiki/Lighting_ratio"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rembrandt lighting: the key is high and to one side in front, and the far cheek keeps a small lit triangle under the eye that should be no longer than the nose and no wider than the eye (the article flags this size rule as uncited; a second page repeats it). A reflector or fill at about half the key's power is placed on the other side.",
+   "page": "https://en.wikipedia.org/wiki/Rembrandt_lighting"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Portrait patterns are named by where the nose shadow falls as the key moves around the head. Key on the camera axis and about 45 degrees up: a small shadow straight under the nose, about halfway to the lip, with shading under cheekbones and jaw. Key 30-45 degrees to the side: a small loop slanting toward the corner of the mouth that does not touch the cheek's shadow. Key 45-60 degrees: nose shadow joins the cheek shadow and encloses the lit triangle. Key at 90 degrees: the face splits into a lit half and a dark half along the nose.",
+   "page": "https://photographyicon.com/portrait-lighting-patterns/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Usual key height is 30-45 degrees above eye level; near 60 degrees the eye sockets go dark, and a light below the face looks unnatural and menacing. Broad lighting (the side of the face toward the camera is lit) widens a face; short lighting (the side turned away is lit) puts most of the visible face in shadow and slims it. With a frontal high key the catch lights sit at the top of each eye; a reflector below adds a second, lower catch light.",
+   "page": "https://photographyicon.com/portrait-lighting-patterns/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ambient occlusion measures how exposed each surface point is to light arriving from all around: sheltered places - the inside of a tube, the inner angle of a corner - get darker the deeper they are. Used alone it looks like an overcast day. It is soft, has no direction and makes no clear shadow edges; it depends on the surrounding geometry, not on where a lamp is.",
+   "page": "https://en.wikipedia.org/wiki/Ambient_occlusion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Light from a point source falls off with the square of the distance: twice as far gives a quarter of the light; about 1.4 times the distance halves it. The rule holds well while the source is smaller than about a fifth of the distance; beams and very large sources fall off more slowly.",
+   "page": "https://en.wikipedia.org/wiki/Inverse-square_law"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Skylight is an unsaturated blue because short wavelengths scatter most. Near sunrise and sunset the direct light has lost most blue and green and looks orange to red. Under overcast there is essentially no direct sun; clouds scatter all colours about equally, so the light is untinted and comes from the whole sky, at roughly one sixth of direct sunlight for thin cloud.",
+   "page": "https://en.wikipedia.org/wiki/Diffuse_sky_radiation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Painting a light that sits inside the scene: surfaces touching the source take its colour at full strength, surfaces a little farther get a diluted version, and surfaces on the far side or angled away get none - light does not wrap around a body. The falloff is steep near the source and gentle farther out, and is better shown as two or three distinct bands than as one smooth wash. A small near-white hotspot on the source itself, added last, is what makes it read as emitting. The hue identifies the source (amber for flame, cyan-white for technology, and so on).",
+   "page": "https://paintmini.com/pages/techniques/object-source-lighting"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A convincing glow has two parts: the emitting object and its effect on nearby forms. The source stays the brightest element and the lit forms show a weaker version; surfaces turned toward the source get most, the effect has a limited reach, and some parts stay untouched. The main light and base values are set first and the secondary light must not erase the light/shadow split. Glow reads best against darker surroundings. Check: the viewer can tell what glows, what is lit by it and what stays in shadow. Over-saturated or over-bright secondary light competes with the subject.",
+   "page": "https://artwod.com/blog/how-to-draw-glowing-light-and-secondary-lighting"
+  }
+ ],
+ "skills": [
+  {
+   "name": "light-terminator-ellipse-on-round-forms",
+   "title": "Run the shadow edge on a ball-like form as a half-ellipse set by a 3D light direction",
+   "vi": "Vẽ mép bóng trên khối tròn thành nửa elip, xác định từ hướng sáng 3 chiều",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Place the light/shadow boundary on heads, bodies, mittens and ornaments where a real light would put it, instead of a fixed-width border.",
+   "steps": [
+    "Give the shot a 3D light direction, not only a 2D one: how far to the side, how far up, and how far toward or away from the viewer.",
+    "On a ball the boundary is the great circle perpendicular to the light; on screen that circle is an ellipse whose long axis is the ball's full diameter, at right angles to the light's on-screen direction.",
+    "The ellipse's short half-axis is the radius times the cosine of the angle between the light and the viewing direction: light from the pure side gives a straight line through the centre, light nearer the viewer pushes the line toward the far edge.",
+    "Shadow shape = that half-ellipse closed by the half of the outline on the side away from the light (a crescent while the light is in front; more than half the disc once the light goes behind).",
+    "Light from behind: the same construction leaves only a thin lit crescent on the light's side - this is the geometry of a rim light.",
+    "For egg- or bean-shaped parts, do the construction on a circle and stretch it with the part."
+   ],
+   "why": "A matte surface stops receiving light where its normal is at 90 degrees to the light, and on a sphere that locus is a circle seen in perspective as an ellipse - exactly how the Moon's phases are shaped. Cel shading keeps only this one boundary, so its position carries all the information about the light.",
+   "pitfalls": [
+    "A band of constant width along the outline ('pillow shading') says nothing about light direction.",
+    "Using only the 2D direction: the crescent width cannot then change when the light moves in front of or behind the character.",
+    "Drawing the boundary as a circular arc concentric with the outline; it must meet the outline at the two ends of a diameter."
+   ],
+   "tools": [
+    "sphere study",
+    "Threshold filter to check the shape"
+   ],
+   "params": {
+    "terminator": "great circle perpendicular to the light; meets the outline at the two ends of the diameter perpendicular to the light's on-screen direction",
+    "crescent_max_width": "r * (1 - cos a), a = angle between light and view direction (derived by the note-taker from the cited geometry, not stated in a source)",
+    "lit_fraction_of_disc": "(1 + cos a) / 2",
+    "examples": "key 30 deg side / 30 deg up: 0.25 r; 45/30: 0.39 r; 60/30: 0.57 r; pure side: 1.0 r (derived by the note-taker from the cited geometry, not stated in a source)"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "terminator is a circle where rays graze the surface, perpendicular to the light"
+    },
+    {
+     "obs": 7,
+     "what": "lit shape = half outline + half ellipse; lit fraction formula"
+    },
+    {
+     "obs": 8,
+     "what": "light received falls to zero at 90 degrees"
+    },
+    {
+     "obs": 34,
+     "what": "terminator at 90 degrees to the key direction"
+    },
+    {
+     "obs": 25,
+     "what": "light toward viewer shrinks the shadow, behind reverses it"
+    },
+    {
+     "obs": 11,
+     "what": "terminator where rays are tangent to the form"
+    },
+    {
+     "obs": 28,
+     "what": "pillow shading named as the standard mistake"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-terminator-cylinder-and-box",
+   "title": "Shade limbs as cylinders (a straight edge parallel to the axis) and boxes as whole faces",
+   "vi": "Tô bóng tay chân như hình trụ (mép bóng thẳng, song song trục) và hình hộp theo từng mặt",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Put the shadow edge correctly on arms, legs, necks, trunks, gift boxes and buildings.",
+   "steps": [
+    "Cylinder: the boundary is a straight line running the length of the form, parallel to its axis; only the part of the light that crosses the axis matters.",
+    "Find its sideways position like on a ball's equator: light from the pure side puts it on the centre line, light closer to the viewer moves it toward the far edge and narrows the shadow strip.",
+    "Cone: the same, but the line converges to the tip.",
+    "Box: each flat face is wholly lit or wholly in shadow; the boundary runs along the edges. Decide per face from whether it faces the light at all.",
+    "Give a box three tones: the face most square to the light lightest, the grazing face a middle tone, the face turned away darkest.",
+    "Keep cast shadow one step darker than the unlit faces if the two must be told apart."
+   ],
+   "why": "A flat face has a single normal so it has a single tone; a cylinder has the same normal all along a line parallel to its axis, so its terminator is that line. Grading faces by how far they turn from the light is what makes a box read as solid.",
+   "pitfalls": [
+    "A curved or wavy shadow edge on a straight limb makes it look lumpy.",
+    "Splitting one flat face into a light and a dark part without a cast shadow to explain it.",
+    "All shadow faces the same darkness: the form flattens."
+   ],
+   "tools": [],
+   "params": {
+    "cylinder_strip_width": "r * (1 - cos b), b = angle between view direction and the light after dropping its component along the axis (derived by the note-taker from the cited geometry, not stated in a source)",
+    "box_face_lit_test": "lit if the face normal points toward the light (dot product > 0)",
+    "box_tones": "3 (top / side / far side)",
+    "shade_vs_cast": "cast shadow the darker of the two"
+   },
+   "requires": [
+    "light-terminator-ellipse-on-round-forms"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "one tone per flat face from its angle to the light"
+    },
+    {
+     "obs": 25,
+     "what": "cube: one or two whole planes in shadow; cylinder and cone behave like the sphere"
+    },
+    {
+     "obs": 24,
+     "what": "cube with light top, mid side, darkest side"
+    },
+    {
+     "obs": 8,
+     "what": "tone depends on normal-to-light angle"
+    },
+    {
+     "obs": 21,
+     "what": "shade versus shadow as two tones, cast shadow darker"
+    },
+    {
+     "obs": 22,
+     "what": "open tube versus solid post from shadow placement"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-cast-shadow-part-onto-part",
+   "title": "Cast one body part's shadow onto another as its shifted silhouette, clipped to the receiver",
+   "vi": "Đổ bóng của một bộ phận lên bộ phận khác: bóng là hình bóng (silhouette) của vật chắn bị dịch đi, cắt theo vật nhận",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add the shadows that tie parts together - head on neck, hair on forehead, nose on lip, arm on torso, hat brim or collar on what is under it.",
+   "steps": [
+    "For each candidate shadow name the blocker and the receiver; no blocker, no shadow.",
+    "Take the blocker's outline as seen from the light - in practice its drawn outline - and slide it away from the light across the receiver.",
+    "Slide it farther the bigger the gap in depth between blocker and receiver and the more the light comes from the side; with zero gap the shadow starts exactly at the contact.",
+    "Clip the result to the receiver and bend it over the receiver's form (it follows a neck as a curve, not a straight band).",
+    "Make sure the blocker's own underside is in form shadow so the cast shadow continues from it (jaw underside into neck shadow).",
+    "Give it a clean hard edge; in a two-tone style use the same tone as the form shadow so the two merge into one shape.",
+    "Head on neck: make it a real shape from the jaw down toward the collarbone, not a thin line."
+   ],
+   "why": "A cast shadow is the blocker's silhouette projected along the light rays, so its outline repeats the blocker's shape and its offset encodes both the light direction and the distance between the two forms. That is why these shadows explain depth that flat fills cannot.",
+   "pitfalls": [
+    "A hairline of shadow under the jaw: the head looks pasted on.",
+    "A cast shadow whose direction disagrees with the form shadows.",
+    "A shadow floating away from its blocker where the two forms actually touch.",
+    "Clothing drawn over the body with the body's shadows deleted."
+   ],
+   "tools": [
+    "layer mask / clip to the receiving part",
+    "lasso fill with a hard edge"
+   ],
+   "params": {
+    "offset": "gap_depth * (light sideways-and-vertical component) / (light toward-viewer component), direction away from the light (derived by the note-taker from the cited geometry, not stated in a source)",
+    "edge": "hard near the blocker",
+    "tone": "same as form shadow in 2-tone work; one step darker if 3 tones are used",
+    "neck_shadow_extent": "from under the jaw to about the collarbone under top light",
+    "hat_brim": "not described in any page read; treated as the same construction (heuristic, not from source)"
+   },
+   "requires": [
+    "light-terminator-ellipse-on-round-forms",
+    "gp-layer-mask-clip-shading"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "shadow outline is the silhouette seen from the light; it reaches the contact point"
+    },
+    {
+     "obs": 22,
+     "what": "name the blocker; underside of the blocker also in shadow"
+    },
+    {
+     "obs": 23,
+     "what": "size of the neck shadow; standing dark spots"
+    },
+    {
+     "obs": 26,
+     "what": "casters on a figure; shadow follows the receiving surface"
+    },
+    {
+     "obs": 31,
+     "what": "hair on forehead, lid on eyeball"
+    },
+    {
+     "obs": 32,
+     "what": "nose onto lip, chin onto neck with hard edges"
+    },
+    {
+     "obs": 35,
+     "what": "arm onto body and ground; a form can shadow itself"
+    },
+    {
+     "obs": 18,
+     "what": "rays past the shadow boundary give the cast shadow's limits"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-ground-shadow-length-and-contact",
+   "title": "Build the character's ground shadow from light height, anchored at the feet",
+   "vi": "Dựng bóng đổ của nhân vật trên mặt đất theo độ cao nguồn sáng, neo tại bàn chân",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Seat a character or prop on the ground and show where the light is and how high.",
+   "steps": [
+    "Start the shadow exactly at every point that touches the ground (feet, base of a tree).",
+    "Send it away from the light; its length is the object's height times the cotangent of the light's elevation - short under a high light, long under a low one.",
+    "Distant light (sun, moon): project every point along parallel rays. Nearby lamp: project from the lamp's position, with ground directions fanning out from the point on the ground directly below the lamp.",
+    "Only points above the ground need projecting; a ball's shadow is an ellipse, a box's shadow is the polygon through its projected top corners.",
+    "Sharpen the edge next to the feet and let it soften or lighten with distance when the light has any width.",
+    "Let it climb any wall or object it meets, following that surface."
+   ],
+   "why": "Shadow length follows directly from the ray angle, and the shadow has to meet the object where the object meets the ground; a shadow that is detached or of the wrong length makes the figure float or contradicts the lighting on the figure.",
+   "pitfalls": [
+    "A gap between feet and shadow reads as hovering (use that on purpose for a jump).",
+    "The same round blob under every character regardless of light direction when a clear key light exists.",
+    "A long shadow under a light that the form shadows say is overhead."
+   ],
+   "tools": [
+    "shadow vanishing point below the light",
+    "parallel-ray projection"
+   ],
+   "params": {
+    "length": "height * cot(light elevation): 60 deg -> 0.58 h, 45 deg -> 1.0 h, 30 deg -> 1.73 h",
+    "nearby_light": "rays from the light over top points x lines from the point under the light through base points",
+    "sphere_shadow": "ellipse",
+    "edge": "sharpest at contact, softer with distance"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "cotangent rule; overhead and low light"
+    },
+    {
+     "obs": 1,
+     "what": "shadow converges to the contact point"
+    },
+    {
+     "obs": 19,
+     "what": "light point and shadow vanishing point construction for a box"
+    },
+    {
+     "obs": 20,
+     "what": "ball's shadow fitted as an ellipse"
+    },
+    {
+     "obs": 21,
+     "what": "parallel rays for sunlight through every corner"
+    },
+    {
+     "obs": 18,
+     "what": "edge sharpest at the object, softens away"
+    },
+    {
+     "obs": 29,
+     "what": "top light adds a shadow on the ground"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-occlusion-contact-accents",
+   "title": "Add small dark occlusion accents wherever forms touch or fold",
+   "vi": "Thêm nét/mảng tối nhỏ (bóng tiếp xúc, occlusion) ở mọi chỗ hai khối chạm nhau hoặc gấp nếp",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Ground objects and separate overlapping parts, under any lighting including flat overcast light.",
+   "steps": [
+    "List the contacts: feet on ground, chin on neck or scarf, arm against torso, hat on hair, fingers together, folds and creases, inside corners.",
+    "Put a thin dark line or small wedge right in each contact, darkest at the touching point and fading out within a short distance.",
+    "Use the darkest tone of the picture's shadow family here - darker than form and cast shadows.",
+    "Keep them independent of the key light's direction: they stay when the light changes.",
+    "Under soft or overcast light let these accents, not a terminator, describe the forms."
+   ],
+   "why": "Neither the main light nor sky and bounce light can get into a crevice, so contacts are the darkest places in a scene; the eye uses them to judge that two things touch.",
+   "pitfalls": [
+    "Making them wide: they turn into a second cast shadow.",
+    "Forgetting the one under the feet, so the figure floats even with a cast shadow.",
+    "Using them as an even dark border around every shape."
+   ],
+   "tools": [],
+   "params": {
+    "value": "darkest of the shadow family",
+    "width": "a line to a thin wedge; no numbers in the sources",
+    "direction_dependence": "none (depends on geometry only)"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "line-weight-hierarchy-cleanup"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "dark line wherever forms touch; folds; room corners"
+    },
+    {
+     "obs": 13,
+     "what": "darkest parts at points of contact"
+    },
+    {
+     "obs": 14,
+     "what": "sharp occlusion accents carry the form in diffuse light"
+    },
+    {
+     "obs": 47,
+     "what": "sheltered places darker; no direction"
+    },
+    {
+     "obs": 17,
+     "what": "occlusion shadow under the object is the darkest value"
+    },
+    {
+     "obs": 35,
+     "what": "soft darkening under objects, darkest next to the object"
+    },
+    {
+     "obs": 32,
+     "what": "deepest recesses under jaw, nose, collarbone, ear folds"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-shadow-edge-hard-or-soft",
+   "title": "Choose hard or soft shadow edges from the light's size and the shadow's distance",
+   "vi": "Chọn mép bóng cứng hay mềm theo kích cỡ nguồn sáng và khoảng cách bóng đổ",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Make the edge quality of each shadow say what kind of light is in the scene.",
+   "steps": [
+    "Classify the light: small or far and bare (sun, moon, bare bulb) = hard; large, close or diffused (overcast sky, window, big lamp shade) = soft.",
+    "Hard light: crisp cast shadows and a clear terminator. Soft light: wide gradual transitions; fully diffuse light: no terminator at all.",
+    "For any light with width, keep a cast shadow sharp where it starts at the blocker and soften it as it gets farther away.",
+    "On a figure, cut cast shadows hard and let form shadows on gently rounded forms be softer; angular forms take hard form-shadow edges.",
+    "In a flat cel style keep every edge hard, and express 'soft light' by fewer, smaller, lower-contrast shadow shapes instead of blur."
+   ],
+   "why": "From inside the fringe of a shadow part of the source is still visible; the larger the source appears from there and the farther the receiver is from the blocker, the wider that fringe. A hard edge is also far more noticeable than a gradient, so it should be spent where structure matters.",
+   "pitfalls": [
+    "Soft blurry cast shadows together with a sharp terminator (two different lights implied).",
+    "Blurring everything: forms go muddy.",
+    "Hard long shadows in a scene that is supposed to be overcast."
+   ],
+   "tools": [
+    "hard pen or lasso for cast shadows",
+    "soft brush / gradient / Blur effect for penumbra"
+   ],
+   "params": {
+    "penumbra_width": "about (blocker-to-receiver distance) * (source width / source distance) (derived by the note-taker from the cited geometry, not stated in a source)",
+    "hard_sources": "sun or moon in clear sky, small bare lamp",
+    "soft_sources": "overcast sky, large diffused lamp"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "wider source, blurrier edge; overcast nearly shadowless"
+    },
+    {
+     "obs": 4,
+     "what": "point source has no penumbra"
+    },
+    {
+     "obs": 36,
+     "what": "size, distance and diffusion control softness"
+    },
+    {
+     "obs": 18,
+     "what": "sharpest at the object, softens with distance"
+    },
+    {
+     "obs": 35,
+     "what": "sharp near the caster, blurrier far away with a large source"
+    },
+    {
+     "obs": 32,
+     "what": "soft for form shadows, hard for cast shadows"
+    },
+    {
+     "obs": 30,
+     "what": "round forms soft, angular hard; close focused source harder"
+    },
+    {
+     "obs": 13,
+     "what": "sharp cast-shadow edge reveals a hard source"
+    },
+    {
+     "obs": 40,
+     "what": "a hard edge is much more noticeable than a gradient"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-core-band-and-bounce-second-tone",
+   "title": "Spend a second shadow tone on a core band at the edge and bounce light on the far side",
+   "vi": "Dùng tông bóng thứ hai cho dải lõi bóng (core) sát mép bóng và ánh hắt (bounce) ở phía xa",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make a rounded form turn inside its shadow without leaving the cel look.",
+   "steps": [
+    "Keep the first shadow tone as the whole shadow family.",
+    "Add a darker band just inside the shadow edge (the core), following the terminator's curve.",
+    "Leave the part of the shadow nearest the ground or a neighbouring bright surface at the lighter shadow tone - that is the bounce light - and tint it with that surface's colour (snow, a red coat, warm floor).",
+    "Check the order: bounce tone darker than every lit tone; core darker than bounce; contact accents darkest.",
+    "Use it on a few large forms only (head, torso, big ornaments); small parts stay two-tone."
+   ],
+   "why": "The shadow side is lit by weaker secondary light from the surroundings, which reaches the far side best and the zone next to the terminator least, leaving a darker band there. Comics and animation use that band as a convention because it makes a form look round.",
+   "pitfalls": [
+    "Bounce light as bright as the lit side: the form splits in two and the single light source is lost.",
+    "A core band on every small shape (over-modelling).",
+    "Showing a core when the fill comes from near the key's direction; then there is none."
+   ],
+   "tools": [],
+   "params": {
+    "tones": "lit, shadow (bounce level), core, plus contact accent",
+    "bounce_colour": "local colour of the surface the light bounced from, weaker than the key",
+    "core_width": "not given by the sources; about 15-25% of the shadow's width as a start (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "light-terminator-ellipse-on-round-forms"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "core and occlusion zones exist because of reflected light"
+    },
+    {
+     "obs": 17,
+     "what": "core darkest in the form shadow; reflected light darker than the darkest halftone"
+    },
+    {
+     "obs": 13,
+     "what": "core shows only when secondary light does not overlap the main light"
+    },
+    {
+     "obs": 12,
+     "what": "core just past the terminator; a comics convention; avoid over-modelling"
+    },
+    {
+     "obs": 34,
+     "what": "bounce shrinks and lightens the dark band and takes the table's colour"
+    },
+    {
+     "obs": 31,
+     "what": "reflected light never brighter than direct light"
+    },
+    {
+     "obs": 32,
+     "what": "bounce stays darker than midtones"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-shadow-colour-from-ambient",
+   "title": "Derive each shadow colour from what still lights the shadow (sky, room, bounce)",
+   "vi": "Suy ra màu bóng từ thứ ánh sáng còn chiếu vào vùng bóng (trời, phòng, ánh hắt)",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Pick shadow hue, value and saturation per lighting situation instead of one stock blue-purple.",
+   "steps": [
+    "Ask what lights the shadow once the key is blocked: blue sky by day, deep blue night sky under the moon, the room's wall colour indoors, a warm lamp elsewhere in the scene.",
+    "Shadow colour = local colour darkened and tinted toward that ambient colour, never toward black.",
+    "Warm key: lit tones lean slightly yellow, shadows lean blue to violet. Cool key (moon, overcast): shadows may lean warm, especially where a warm secondary source or warm ground bounce reaches them.",
+    "Set the value drop by mood: a mild 20-30% for airy scenes, 40-60% for strong sun or drama.",
+    "Keep the shadow family less saturated than the lit family overall, but allow a narrow more saturated strip right at the edge on skin and thin translucent things.",
+    "Tint planes in shadow that face up toward the sky colour and planes facing down toward the ground colour when a third tone is available.",
+    "Re-derive when the scene's ambient changes (sunset sky gives pinkish shadows)."
+   ],
+   "why": "Shadow is the same surface lit by weaker, differently coloured light, so its colour is local colour times ambient colour. The warm-light / cool-shadow pairing is the common daylight case of this (yellowish sun, blue sky) and also a deliberate complementary contrast, not a law.",
+   "pitfalls": [
+    "Black or grey shadows: dull, and they kill the local colour.",
+    "A hue shift so large that the shadow reads as a different material.",
+    "Blue shadows in a scene whose ambient is clearly warm.",
+    "Blending lit and shadow colours through a grey middle."
+   ],
+   "tools": [
+    "Multiply layer of the ambient colour",
+    "HSV adjustment"
+   ],
+   "params": {
+    "value_drop": "20-30% (mild) to 40-60% (strong), one tutorial",
+    "hue_shift": "about 10-25 degrees toward the ambient hue per step (single pixel-art source that contradicts itself on direction; low confidence)",
+    "saturation": "sources disagree: 'less saturated than the lit side' versus '+5% per -10% lightness'",
+    "skin_shadow": "blue-violet mix at reduced intensity for yellow-orange skin",
+    "terminator_strip": "more saturated, red-orange on light skin"
+   },
+   "requires": [
+    "colour-warm-cool-contrast",
+    "colour-cel-shadow-one-tone"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "daytime shadows bluish because the sky still lights them"
+    },
+    {
+     "obs": 49,
+     "what": "skylight is unsaturated blue; sunset light orange-red; overcast untinted"
+    },
+    {
+     "obs": 35,
+     "what": "shadow tinted by ambient; not always blue; partly an artistic choice"
+    },
+    {
+     "obs": 27,
+     "what": "20-30% versus 40-60% darker; warm light with blue/purple shadows and the reverse"
+    },
+    {
+     "obs": 28,
+     "what": "numeric hue, saturation and lightness shifts"
+    },
+    {
+     "obs": 30,
+     "what": "complementary shadow colour for skin"
+    },
+    {
+     "obs": 40,
+     "what": "shadows less saturated; saturated transition; sky dome; bounce carries colour"
+    },
+    {
+     "obs": 33,
+     "what": "saturated band at the edge on light skin; cool bounce under the jaw"
+    },
+    {
+     "obs": 14,
+     "what": "warm shadow implies cool light"
+    },
+    {
+     "obs": 16,
+     "what": "shadow mass cooler under a single warm source"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-key-fill-rim-three-readable-tones",
+   "title": "Combine key, fill and rim so only the key draws shadow shapes",
+   "vi": "Phối key, fill và rim sao cho chỉ đèn chính (key) tạo hình mảng bóng",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Use several light sources in one shot and still read the figure in two or three flat tones.",
+   "steps": [
+    "Rank the lights: one key (strongest), one fill (sky, bounce or a weak source), at most one rim or accent light.",
+    "Let the key alone decide every form-shadow and cast-shadow shape.",
+    "Express the fill only as the colour and darkness of the shadow tone; it draws no shapes of its own.",
+    "Set contrast with the key-to-fill ratio: low ratio for gentle daytime, high ratio for night and drama.",
+    "Add the rim or second light as a third tone that appears only inside the key's shadow area, on the side facing that light.",
+    "Never let two lights of equal strength hit the figure from opposite sides.",
+    "Group and simplify: the shadow shapes should still read as one connected pattern when the picture is reduced to black and white."
+   ],
+   "why": "A fill near the viewing axis or from the whole sky casts no visible shadows, so it changes only how dark the shadows are; treating it as a tone keeps one clear light/shadow split. Equal opposing lights cancel modelling, and every extra set of shadow shapes weakens the grouping that makes light read.",
+   "pitfalls": [
+    "Two sets of form shadows from two directions on one figure.",
+    "Fill so strong that the shadow tone nearly equals the lit tone.",
+    "A rim light drawn on the key's side, or on every edge.",
+    "Overlapping cast shadows from several lights without a darker overlap."
+   ],
+   "tools": [
+    "Threshold filter / black-and-white check"
+   ],
+   "params": {
+    "key_position": "30-60 deg to the side of the view axis, about 30-45 deg above eye level",
+    "ratio_stops": "2:1 one stop, 4:1 two stops, 8:1 three stops; key twice the fill = 3:1 counted as (key+fill):fill",
+    "sun_vs_shade": "about three stops",
+    "shadow_tone_as_fraction_of_lit": "about 0.73 at 2:1, 0.61 at 3:1, 0.53 at 4:1, 0.39 at 8:1 in display values (ratio converted with gamma 2.2) (heuristic, not from source)",
+    "max_tones": "lit + shadow + one accent (rim or second light)"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "colour-highlight-and-rim-light"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "key position and what the key alone does"
+    },
+    {
+     "obs": 42,
+     "what": "fill lowers contrast, near-axis fill casts no visible shadows, equal opposite lights flatten"
+    },
+    {
+     "obs": 43,
+     "what": "ratio definition and stops"
+    },
+    {
+     "obs": 27,
+     "what": "second light opposite the main adds a third tone; threshold check"
+    },
+    {
+     "obs": 5,
+     "what": "several lights give several shadows, darker where they overlap"
+    },
+    {
+     "obs": 16,
+     "what": "group, simplify and separate shadows from lights"
+    },
+    {
+     "obs": 24,
+     "what": "light from two directions listed as a mistake"
+    },
+    {
+     "obs": 13,
+     "what": "shadows are lit by weaker secondary sources"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-face-shadow-pattern-by-key-angle",
+   "title": "Light a face by choosing the nose-shadow pattern that matches the key's angle",
+   "vi": "Chiếu sáng khuôn mặt: chọn kiểu bóng mũi theo góc đèn chính",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Place the few shadow shapes on a face so they agree with the light and with the mood wanted.",
+   "steps": [
+    "Decide the key's sideways angle from the direction the face looks, and its height (normally 30-45 degrees up).",
+    "Frontal high key: small shadow straight under the nose about halfway to the lip, shading under cheekbones and jaw - open, glamorous.",
+    "Key 30-45 degrees to the side: short nose shadow slanting toward the far corner of the mouth, not joined to the cheek shadow - the natural default.",
+    "Key 45-60 degrees: nose shadow joins the far cheek's shadow, leaving a lit triangle under the far eye no wider than the eye and no longer than the nose - serious, sculpted.",
+    "Key at 90 degrees: half the face dark, split down the nose - dramatic.",
+    "Add the fixed companions: shadow of the fringe on the forehead, the upper lid's curved shadow across the top of the eyeball, a shadow under the lower lip, and the large head-on-neck shadow.",
+    "Choose which side is lit: the side turned to the camera (face looks wider, brighter) or the side turned away (most of the visible face in shadow, slimmer, moodier).",
+    "Keep the light above the face unless a menacing or campfire effect is wanted; a key much above 60 degrees blacks out the eye sockets."
+   ],
+   "why": "The nose, brow and jaw are the face's main overhangs, so their cast shadows move in a known way as the light travels round the head; photographers have named the stages, and each carries a mood the audience already knows.",
+   "pitfalls": [
+    "Nose shadow pointing one way while the neck shadow points another.",
+    "Cutting the eyes in half with a shadow edge on a cute or friendly character.",
+    "Under-lighting by accident (a low lamp in the scene) on a character meant to look kind: soften it or keep the main key higher."
+   ],
+   "tools": [],
+   "params": {
+    "butterfly": "0 deg side, about 45 deg up",
+    "loop": "30-45 deg side, slightly above eye level",
+    "rembrandt": "45-60 deg side, a little higher; triangle <= eye width and <= nose length",
+    "split": "90 deg side, eye level",
+    "height_limits": "usual 30-45 deg above eye level; sockets dark near 60 deg",
+    "fill_for_rembrandt": "about half the key's power"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part",
+    "light-key-fill-rim-three-readable-tones"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "nose shadow for frontal, 30-45, 45-60 and 90 degree keys"
+    },
+    {
+     "obs": 46,
+     "what": "height limits; broad versus short lighting"
+    },
+    {
+     "obs": 44,
+     "what": "triangle size; fill at half power"
+    },
+    {
+     "obs": 41,
+     "what": "about 30 degrees up so the nose shadow misses the lips; low and high keys"
+    },
+    {
+     "obs": 31,
+     "what": "fringe shadow, eyelid shadow curve, collarbone hollow"
+    },
+    {
+     "obs": 32,
+     "what": "nose onto lip and chin onto neck as hard cast shadows"
+    },
+    {
+     "obs": 23,
+     "what": "large neck shadow"
+    },
+    {
+     "obs": 29,
+     "what": "shadow under the head the most effective"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-figure-standing-shadow-checklist",
+   "title": "Run the standing-shadow checklist on a clothed figure under top light",
+   "vi": "Rà danh sách các chỗ luôn có bóng trên nhân vật mặc quần áo khi sáng từ trên xuống",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Catch the body shadows that are easy to forget once clothes are drawn.",
+   "steps": [
+    "Shade the body's forms first, then add clothing shadows on top.",
+    "Tick off under top or high-side light: under the jaw and on the neck; under the arms; below the chest; under each sleeve end; below the hem of a shirt, coat or skirt; between the legs; at elbows, knees and ankles; under a folded collar or scarf; inside any open tube (cuff, boot top, hood).",
+    "Add a shadow inside each fold and where one garment piece overlaps another.",
+    "Grade them: parts facing straight away from the light darker than parts only slightly turned.",
+    "Rounder shadow shapes on soft or rounded figures, straighter ones on angular figures."
+   ],
+   "why": "Under any light from above, overhanging parts keep shading the same places, so these spots form a predictable set; restoring them under clothing is what keeps a dressed figure solid.",
+   "pitfalls": [
+    "Clothes drawn as flat colour with no shadow at hem, cuffs and collar.",
+    "Every shadow the same darkness.",
+    "Shadows with no blocker."
+   ],
+   "tools": [],
+   "params": {
+    "light": "from above or diagonally above; reverse the list for light from below"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "list of standing dark spots and that clothing keeps them"
+    },
+    {
+     "obs": 22,
+     "what": "blocker test; inside of an open tube"
+    },
+    {
+     "obs": 24,
+     "what": "grading by angle; body first then clothes"
+    },
+    {
+     "obs": 26,
+     "what": "clothing and chest as casters"
+    },
+    {
+     "obs": 29,
+     "what": "top light: underside dark"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-local-source-facing-and-falloff-bands",
+   "title": "Light nearby surfaces from a lamp inside the scene by facing and distance, in two or three bands",
+   "vi": "Chiếu sáng các bề mặt gần nguồn sáng trong cảnh (cây thông có đèn, cửa sổ) theo hướng quay mặt và khoảng cách, chia 2-3 dải",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make a lit tree, window, lantern or candle visibly light the character and ground around it.",
+   "steps": [
+    "Set the main (ambient or key) lighting and base values first.",
+    "Mark the source's position and give it the brightest value in the picture, with a near-white hot centre added last.",
+    "For each nearby surface ask two things: does it face the source, and how far is it? Facing and close gets the strong tint, facing and farther a weaker one, facing away or behind another form none.",
+    "Drop the strength quickly near the source and slowly farther out; show it as two or three stepped bands or rings rather than one smooth wash.",
+    "Stop the effect at a limited radius; beyond it the scene keeps its base lighting.",
+    "Shadows from this source point directly away from it (radially), unlike the parallel shadows of sun or moon.",
+    "Keep the surroundings darker than the lit zone, but not uniformly black.",
+    "Check that the viewer can tell three things apart: what glows, what it lights, what stays in shadow."
+   ],
+   "why": "Light from a small source thins out with the square of the distance and only reaches surfaces that face it, so a believable glow is mostly about how the neighbours respond; if the surroundings do not change, the source looks like a painted disc.",
+   "pitfalls": [
+    "Only the lamp is bright and nothing around it responds.",
+    "Everything around it equally bright (no falloff, no hierarchy).",
+    "Warm light wrapping onto surfaces turned away from the lamp.",
+    "Secondary light so saturated or strong that it beats the face as focal point or erases the main light/shadow split.",
+    "Wrong hue for the kind of source."
+   ],
+   "tools": [
+    "Add (Glow) / Screen layer",
+    "radial gradient",
+    "Glow effect"
+   ],
+   "params": {
+    "falloff": "1 / distance^2 for a small source: 2x distance = 1/4, 1.4x distance = 1/2; valid while the source is under about 1/5 of the distance",
+    "bands": "2-3 visible steps",
+    "hotspot": "small, near white, on the source, painted last",
+    "source_hues": "flame or bulb amber-orange; technology cyan-white",
+    "band_radii": "full tint within about 1 source-width, half tint to about 2-3, faint to about 5 (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-light-vs-local-night-lamp",
+    "gp-gradient-fill-color-ramp",
+    "gp-glow-and-blur-effects"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "full / diluted / none by distance and facing; bands; hotspot; hue"
+    },
+    {
+     "obs": 51,
+     "what": "two components of glow; hierarchy; limited reach; do not flatten the main light; three-way check"
+    },
+    {
+     "obs": 48,
+     "what": "inverse-square numbers and validity"
+    },
+    {
+     "obs": 9,
+     "what": "point light versus directional light; falloff exponents"
+    },
+    {
+     "obs": 19,
+     "what": "shadows from a nearby light fan out from the point under it"
+    },
+    {
+     "obs": 8,
+     "what": "only surfaces facing the source receive light"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-specular-spot-placement-by-material",
+   "title": "Place specular spots between the form's centre and its brightest lit point, sized by glossiness",
+   "vi": "Đặt đốm phản quang (specular) ở khoảng giữa tâm khối và điểm hứng sáng nhất, cỡ đốm theo độ bóng vật liệu",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make ornaments, eyes, buttons, boots and wet or polished things look glossy, and keep matte things matte.",
+   "steps": [
+    "Find the spot where the surface would mirror the light to the viewer: the point whose normal is halfway between the light direction and the viewing direction - on a ball, part-way from the centre of the disc toward the light.",
+    "Do not put it at the point facing the light squarely; that is the center light, a different place, unless the light is behind the viewer.",
+    "Size and sharpness by material: glass, glazed ornaments and eyes get a small hard-edged near-white spot; plastic and leather a slightly larger, softer one; cloth, wool, bark and skin little or none.",
+    "Colour it with the light's colour for non-metals; tint it with the object's own colour for gold and other coloured metals.",
+    "Give the spot the shape of the source when the surface is very smooth (round bulb, square window).",
+    "One spot per light per glossy object, and keep the total area small."
+   ],
+   "why": "A specular highlight is a blurred mirror image of the light source, so its position depends on the viewer as well as the light, and its size on how rough the surface is. Because it replaces the local colour with the light's colour, too many highlights erase the colour identity of the object.",
+   "pitfalls": [
+    "Highlight on the outline edge nearest the light instead of inside the form.",
+    "Glossy spots on fabric or fur.",
+    "White highlights on gold (should be pale yellow).",
+    "Highlights in the shadow area with no second light to explain them."
+   ],
+   "tools": [
+    "Add (Glow) / Screen layer above the line art"
+   ],
+   "params": {
+    "position_on_sphere": "offset from the disc centre toward the light = r * (light's on-screen component) / |L + V|; about 0.5 r for a key 60 deg off the view axis, versus 0.87 r for the center light (derived by the note-taker from the cited geometry, not stated in a source)",
+    "size": "smooth = small and sharp, rough = large and faint",
+    "colour": "light's colour on plastic, glaze, eyes, skin; material's colour on metals",
+    "spot_radius": "glossy ornament 0.12-0.2 r, semi-gloss 0.25-0.35 r at lower contrast (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-highlight-and-rim-light",
+    "light-terminator-ellipse-on-round-forms"
+   ],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "half-way normal; roughness and size; colour of the highlight"
+    },
+    {
+     "obs": 12,
+     "what": "highlight differs from center light; pocket-mirror rule"
+    },
+    {
+     "obs": 11,
+     "what": "center light versus highlight on the light side"
+    },
+    {
+     "obs": 39,
+     "what": "speculars by material; small source for point speculars; do not overuse"
+    },
+    {
+     "obs": 17,
+     "what": "highlight is the lightest value"
+    },
+    {
+     "obs": 33,
+     "what": "crisp highlights on taut areas over bone"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-eye-catch-light",
+   "title": "Give each eye a catch light placed toward the key and shaped like the source",
+   "vi": "Cho mỗi mắt một đốm sáng (catch light) lệch về phía đèn chính, hình dạng theo nguồn sáng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Keep a character's eyes alive, and use the catch light to show mood and the scene's lights.",
+   "steps": [
+    "Draw one main catch light per eye on the upper part of the iris/pupil area, displaced toward the key light.",
+    "Put it on the same side in both eyes (both upper-left or both upper-right); a distant light reflects at the same place on two similar balls.",
+    "Shape it after the source: round for sun, moon or bulb, squarish for a window; several small dots for a string of lights.",
+    "Optionally add a smaller, dimmer second spot low on the opposite side for a fill, bounce or second light, in that light's colour.",
+    "Enlarge or multiply the spots for joy and wonder; shrink or remove them for a dull, shocked, lifeless or sinister look.",
+    "Keep the upper lid's shadow across the top of the eye so the catch light sits against a darker area."
+   ],
+   "why": "The wet surface of the eye mirrors the lights in front of the face; viewers read an eye with that glint as alive and attentive and one without it as dull, which is why cinematographers add or remove it deliberately and anime exaggerates it.",
+   "pitfalls": [
+    "Mirrored catch lights (left in one eye, right in the other).",
+    "A catch light on the side away from the scene's key.",
+    "Forgetting to remove or hide it when the eyelid closes over it during a blink."
+   ],
+   "tools": [
+    "Add (Glow) layer above the line art"
+   ],
+   "params": {
+    "position": "upper iris toward the key; top centre for a frontal high key; a low second one from a reflector or light below",
+    "count": "1 main, optional 1 secondary",
+    "same_side_rule": "inference from reflection geometry, not stated in the pages read (heuristic, not from source)",
+    "size": "main spot about 20-30% of iris diameter for a cute style (heuristic, not from source)"
+   },
+   "requires": [
+    "light-specular-spot-placement-by-material",
+    "anim-blink-timing"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "definition, shape follows the source, lifeless without, anime exaggeration"
+    },
+    {
+     "obs": 46,
+     "what": "catch light at the top of the eye for a frontal high key; second lower one from a reflector"
+    },
+    {
+     "obs": 45,
+     "what": "position of the key sets the pattern"
+    },
+    {
+     "obs": 37,
+     "what": "mirror-like reflection where the normal is halfway between light and viewer"
+    },
+    {
+     "obs": 31,
+     "what": "eye as a ball with the upper lid's shadow across the top"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "light-diffuse-overcast-mode",
+   "title": "Shade for soft or overcast light with up-facing planes lighter and no terminator",
+   "vi": "Tô bóng cho ánh sáng tán xạ / trời u ám: mặt ngửa lên sáng hơn, không có mép bóng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Light snowy overcast days, fog, or interiors with no single strong lamp without inventing a fake key.",
+   "steps": [
+    "Drop the side-to-side light/shadow split.",
+    "Lighten planes by how much they face up to the sky: tops of head, shoulders, lap, upper arm surfaces, ground.",
+    "Darken vertical and down-facing planes a step: under the chin, underside of arms, lower torso.",
+    "Carry the form with contact accents: under the feet, at the neck, between overlapping parts.",
+    "Replace the directional ground shadow by a small soft dark pool directly under the figure, strongest at the contact.",
+    "Keep the light's colour neutral (cloud light is untinted); use a mild value range."
+   ],
+   "why": "With the whole sky as the source there is no direction to turn away from, so the only variables left are how much sky a plane can see and how sheltered a crevice is.",
+   "pitfalls": [
+    "A sharp crescent shadow and a long cast shadow in a scene described as overcast.",
+    "No shading at all: the figure goes flat; the top-down gradient and the contact accents are still needed."
+   ],
+   "tools": [
+    "vertical gradient fill",
+    "soft radial gradient for the contact pool"
+   ],
+   "params": {
+    "terminator": "none",
+    "tone_rule": "more upward-facing = lighter",
+    "cast_shadow": "no definite edge; soft pool under the object",
+    "overcast_intensity": "about 1/6 of direct sun for thin cloud, far less for thick"
+   },
+   "requires": [
+    "light-occlusion-contact-accents",
+    "gp-gradient-fill-color-ramp"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "no light side, terminator or core; up-facing planes lighter; sharp occlusion accents"
+    },
+    {
+     "obs": 47,
+     "what": "occlusion-only shading resembles an overcast day"
+    },
+    {
+     "obs": 3,
+     "what": "overcast sky leaves few visible shadows"
+    },
+    {
+     "obs": 49,
+     "what": "overcast light is diffuse and untinted; intensity"
+    },
+    {
+     "obs": 35,
+     "what": "soft darkening under objects from sky light"
+    },
+    {
+     "obs": 42,
+     "what": "skylight is omnidirectional and diffuse"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "light-below-and-behind-directions",
+   "title": "Handle light from below and from behind as reversed versions of the normal pattern",
+   "vi": "Xử lý sáng từ dưới lên và sáng từ phía sau như các phiên bản đảo của kiểu bóng thông thường",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Shade a figure standing over a glowing floor or low lamp, or in front of a bright window, tree or moon.",
+   "steps": [
+    "From below: swap the checklist - undersides (under chin, under nose, under brow, underside of arms and hat brim) are lit, tops are dark; cast shadows go upward (nose shadow up between the eyes, body shadow up the wall).",
+    "Use from-below light knowingly: it reads as eerie or comic; for a friendly scene keep it weak and let a higher key dominate.",
+    "From behind: the side facing the viewer is in the shadow family; only a thin lit edge remains on the side(s) toward the light.",
+    "The thin edge widens as the light swings round toward the side and disappears when it is exactly behind a round form.",
+    "With a back light, send the ground shadow toward the viewer (down-screen).",
+    "Keep the face readable in a back-lit shot with a fill tone light enough to show features."
+   ],
+   "why": "The terminator construction is the same for any direction; these two directions are unfamiliar only because daylight normally comes from above and in front, which is also why under-light looks unnatural.",
+   "pitfalls": [
+    "Back-lit figure with front-lit shading (bright face) and a rim: two contradictory keys.",
+    "Under-lit face on a character who should look warm and kind.",
+    "Shadow falling away from the viewer in a back-lit shot."
+   ],
+   "tools": [],
+   "params": {
+    "rim_width_on_round_form": "r * (1 - |cos a|) for a light behind the form, a = angle between light and view axis (derived by the note-taker from the cited geometry, not stated in a source)",
+    "from_below": "reverse of the top-light pattern",
+    "mood": "from below = horror or comedy; from behind = silhouette, mystery, separation"
+   },
+   "requires": [
+    "light-terminator-ellipse-on-round-forms",
+    "colour-highlight-and-rim-light"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "four light positions including behind and below"
+    },
+    {
+     "obs": 41,
+     "what": "light from below distorts the face; horror and comedy"
+    },
+    {
+     "obs": 46,
+     "what": "a light below the face looks menacing"
+    },
+    {
+     "obs": 25,
+     "what": "light behind the object enlarges and reverses the shadow"
+    },
+    {
+     "obs": 7,
+     "what": "crescent shape when most of the disc is unlit"
+    },
+    {
+     "obs": 2,
+     "what": "shadow lies opposite the light"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "form-shadow",
+   "def": "Shadow on the part of an object that is turned away from the light, as opposed to shadow thrown by something else."
+  },
+  {
+   "name": "cast-shadow",
+   "def": "Shadow that one form throws onto another surface (or onto another part of itself) by blocking the light; its outline is the blocker's silhouette as seen from the light."
+  },
+  {
+   "name": "terminator",
+   "def": "The boundary on a form between the side the light reaches and the side it does not: where the light rays are tangent to the surface, 90 degrees from the light direction."
+  },
+  {
+   "name": "core-shadow",
+   "def": "The darker band of a form shadow just past the terminator, which secondary and reflected light reach least."
+  },
+  {
+   "name": "reflected-light",
+   "def": "Bounce light: light that leaves a nearby lit surface, carries that surface's colour and weakly lights the shadow side; always darker than the directly lit areas."
+  },
+  {
+   "name": "occlusion-shadow",
+   "def": "Small dark accent where forms touch or fold and almost no light of any kind can enter; independent of light direction."
+  },
+  {
+   "name": "center-light",
+   "def": "The spot on a lit form that faces the light most squarely; fixed relative to the light, unlike the highlight."
+  },
+  {
+   "name": "specular-highlight",
+   "def": "Mirror-like reflection of the light source on a glossy surface, located where the normal is halfway between light and viewer; smaller and sharper on smoother surfaces."
+  },
+  {
+   "name": "catch-light",
+   "def": "The specular highlight of a light source in an eye, shaped like the source; its presence makes eyes look alive."
+  },
+  {
+   "name": "penumbra",
+   "def": "The partly lit fringe of a shadow from which only part of the light source is hidden; it widens with a larger source and with distance from the blocker."
+  },
+  {
+   "name": "hard-and-soft-light",
+   "def": "Hard light comes from a source small relative to the subject and makes crisp shadows; soft light comes from a large or diffused source, wraps around forms and makes fuzzy shadows."
+  },
+  {
+   "name": "lighting-ratio",
+   "def": "Brightness of the lit side (key plus fill) compared with the shadow side (fill alone); each doubling is one stop and a higher ratio means more contrast."
+  }
+ ],
+ "apply_to_code": [
+  "Light as a 3D unit vector per shot: L = (sin(az)*cos(el), sin(el), cos(az)*cos(el)) with x right, y up, z toward the camera (az = side angle from the view axis, el = height). The 2D direction the existing crescent() uses is u = (Lx, Ly)/m with m = sqrt(Lx^2 + Ly^2); the new number is Lz. Typical key: az 30-60 deg, el 30-45 deg (from the sources), giving Lz between about 0.35 and 0.75.",
+  "Shadow on a round part (head, body, mitten, ornament) as an exact loop instead of a fixed-width crescent (derived by the note-taker from the cited geometry, not stated in a source): with centre c, radius r, u as above and v = u rotated 90 deg, the terminator is c + r*cos(t)*v - r*Lz*sin(t)*u for t in [0, pi], and the shadow fill is that curve closed by the outline arc c + r*cos(s)*v - r*sin(s)*u for s from pi back to 0. Its widest point is r*(1 - Lz): about 0.25 r to 0.65 r for the typical key. Lz = 0 gives a straight split, Lz < 0 (light behind) leaves a lit sliver of width r*(1 - |Lz|) on the +u side, which is the rim-light shape. For non-circular loops build it on a unit circle and apply the part's affine stretch, or keep crescent() and pass width = (1 - Lz) * half-width of the part along u.",
+  "Limbs made by tube() are cylinders (derived by the note-taker from the cited geometry, not stated in a source): remove from L its component along the limb axis, renormalise, call the remaining toward-camera component Lz'; the shadow strip runs the whole limb length on the side away from the light with constant width r*(1 - Lz') measured from that edge (taper it with the limb radius). Boxes (gifts, houses) get one fill per face: lit if dot(face normal, L) > 0, with three swatches (most-facing, grazing, away) and the ground shadow one step darker than the 'away' face.",
+  "Cast shadow of part A on part B (derived by the note-taker from the cited geometry, not stated in a source): copy A's fill loop, translate it by d = -g * (Lx, Ly) / max(Lz, 0.25), where g is the depth gap between the two parts in scene units, fill it with B's shadow colour on B's shading layer and clip it with B's layer mask. Because the shadow is A's own outline it moves with the pose for free. Starting gaps (heuristic, not from source): head over neck g = 0.4 head radii, hair fringe over forehead 0.08, nose over cheek 0.15, arm in front of torso 0.3 torso half-widths, hat brim over face 0.3-0.5 head radii, scarf or collar over coat 0.1. Use the same tone as the form shadow so the shapes merge; do these for neck, fringe and the arm nearest the camera before anything else.",
+  "Ground shadow by projecting the outline (derived by the note-taker from the cited geometry, not stated in a source): for a figure standing on a ground line y0, with a ground plane foreshortened on screen by a factor s (s about 0.25-0.35 for a slightly raised orthographic camera; (heuristic, not from source)), an outline point at height h above the ground lands at (x - h*Lx/Ly, y0 + s*h*Lz/Ly). The result touches the feet, has length h*cot(elevation) sideways (0.58 h at 60 deg, 1.0 h at 45, 1.73 h at 30) and lies behind the figure when the light is in front. Draw it as one flat darker fill on the ground layer; add a second, smaller and darker ellipse right at the feet as the contact shadow, and for a wide or near light fade the far end with a gradient fill or put the shadow on its own object with the Blur effect. For a lamp inside the scene project from the lamp's position instead of a constant L.",
+  "Occlusion accents as data: keep a per-character list of contacts (feet-ground, jaw-neck, arm-torso, hat-hair, scarf-coat, cuff-mitten, boot top-leg). At each one emit a thin wedge fill, or raise the line pressure there through weight(), in a tone darker than the shadow swatch (shadow value x 0.7-0.8; (heuristic, not from source)). They do not depend on L, so they stay when the lighting state blends from moon to warm lamp and are the only shading left in an overcast shot.",
+  "Swatches per material: lit, shadow, core/contact, and optionally bounce. Compute shadow = local colour x ambient multiplier (the existing LIGHTS[...]['shade'] triples) rather than a black mix; value drop 20-30% for gentle scenes and 40-60% for strong light (source figures); shift hue about 10-25 deg toward the ambient hue (single low-confidence source). Bounce = shadow mixed 20-30% toward the ground colour, e.g. snow blue-white (heuristic, not from source). Add an assert in the palette builder that every shadow-family swatch has lower luminance than every lit-family swatch of the same material.",
+  "Several lights: only the key L produces loops (terminators, cast shadows). The fill enters as the shadow multiplier: for a ratio R counted as (key+fill):fill the shadow's linear light is 1/R of the lit side, about 0.73 / 0.61 / 0.53 / 0.39 of the lit display value for R = 2 / 3 / 4 / 8 with gamma 2.2 ((heuristic, not from source)); use 2-3 for gentle scenes and 4-8 for night. A rim or second light is a second vector L2 with its own sliver loop, drawn only where the key's shadow already is, on at most two or three parts, as the third tone.",
+  "Face: store the nose-shadow shape as a function of the key's side angle - |az| < 15 deg: small blob under the nose reaching halfway to the lip; 30-45 deg: short loop toward the far mouth corner, separate from the cheek shadow; 45-60 deg: merged with the cheek shadow leaving a lit triangle no wider than the eye and no longer than the nose; about 90 deg: the far half of the face in shadow. For a simplified cartoon face without a modelled nose keep the three cheap ones: the head-on-neck shadow (from the jaw down to the collar), the fringe shadow on the forehead (fringe loop shifted by d), and a curved lid shadow across the top of each eye white.",
+  "A light inside the scene (lit tree, window) at position S: for each part take the vector from the part to S; tint the part only if its outward normal faces S, with strength P / (dist^2 + d0^2) quantised to three bands ((heuristic, not from source) for the softening d0 and the band limits: full within 1 source-width, half to 2-3, faint to 5). Draw the same bands on the ground as a radial gradient fill with three hard stops, give each bulb a near-white core plus the Glow effect, keep the bulbs the brightest values in the frame, and send that source's cast shadows radially away from S. Glossy ornaments and eyes get a specular dot at c + r*(Lx, Ly)/|L + V| with V = (0, 0, 1) (derived by the note-taker from the cited geometry, not stated in a source) - about half-way from the centre toward the light - radius 0.12-0.2 r for glass and glaze ((heuristic, not from source)), light-coloured for glass and plastic, pale yellow on gold; eyes get the same offset in both eyes plus, once the tree is lit, a second small warm dot low on the other side."
+ ],
+ "open_questions": [
+  "Where exactly artists put the main catch light (clock position) and whether it must be on the same side in both eyes: the written lesson found on eye highlights in animation (neilblevins.com) returned HTTP 503 twice, so the same-side rule here is a geometric inference.",
+  "How many degrees to shift a shadow's hue and whether to raise or lower its saturation: only one page gives numbers (a pixel-art guide whose text and table contradict each other), and two other pages disagree on saturation. Needs a test render or a better source.",
+  "No page read constructs the cast shadow of a cylinder, or a hat brim's shadow on a face; both are treated here as the general 'shifted silhouette' case.",
+  "How wide the core band should be, and how light the bounce tone, as numbers: sources give order only (core darkest, bounce below every lit tone).",
+  "Depth gaps between body parts (how far the head stands in front of the neck, a fringe off the forehead) are not in any source; the starting values in apply_to_code are guesses to tune by eye.",
+  "How studios keep hand-placed shadow shapes stable from frame to frame (shadow 'boil', animating shadows on twos, simplifying shadows on small figures) was not covered by any page read.",
+  "How rim light is best drawn in flat 2D (inner sliver, lighter line colour, or both) is still open; the pages give the geometry of a back light but not the drawing convention.",
+  "Pages that could not be read: Blender manual Toon BSDF (403), itchy-animation light tutorial (503), animeoutline (403) and easyanimedrawings (522) on shading an anime face by light direction, artgraphica shadows in perspective (503), thedesignsketchbook parallel-light cast shadows (403)."
+ ]
+}

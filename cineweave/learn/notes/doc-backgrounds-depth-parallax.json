@@ -1,0 +1,1436 @@
+{
+ "source": {
+  "id": "doc:backgrounds-depth-parallax",
+  "kind": "doc",
+  "title": "Backgrounds and depth for a 2D animated shot: layering, atmospheric perspective, horizon and scale, parallax and multiplane, readable backgrounds, snow, pines, hills, night sky, grounding and tangents (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://en.wikipedia.org/wiki/Multiplane_camera",
+  "area": "scene",
+  "software_seen": "none (written articles read 2026-12-25; some examples refer to Blender image planes, Clip Studio Paint, CSS and canvas code, oil, acrylic and watercolour painting)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Aerial_perspective",
+   "https://en.wikipedia.org/wiki/Multiplane_camera",
+   "https://en.wikipedia.org/wiki/Parallax_scrolling",
+   "https://en.wikipedia.org/wiki/Perspective_(graphical)",
+   "https://en.wikipedia.org/wiki/Depth_perception",
+   "https://en.wikipedia.org/wiki/Horizon",
+   "https://en.wikipedia.org/wiki/Figure%E2%80%93ground_(perception)",
+   "https://en.wikipedia.org/wiki/Background_artist",
+   "https://perspectivegrids.com/guides/how-to-draw-figures-in-perspective/",
+   "https://gridmypic.com/learn/perspective/horizon-line",
+   "https://ivyallie.com/resources/perspective/",
+   "https://skyryedesign.com/tutorials/perspective-drawing/",
+   "https://cmerritthoughton.substack.com/p/art-perspective-the-scaling-triangle",
+   "https://www.artistsnetwork.com/art-subjects/master-atmospheric-perspective-beyond-cooler-and-lighter/",
+   "https://jerwoodvisualarts.org/blog/how-to-paint-atmospheric-perspective/",
+   "https://human.libretexts.org/Courses/Coalinga_College/Drawing_Perspectives/05%3A_Atmospheric_Perspective/5.03%3A_Visual_Characteristics_of_Atmospheric_Perspective",
+   "https://geturna.com/en/guides/parallax-effect-blender",
+   "https://lumitree.art/blog/parallax-effect",
+   "https://purecss.com/falling-snow/",
+   "https://tips.clip-studio.com/en-us/articles/7156",
+   "https://anarchy.mrbray.com/animation-anarchy/2025/3/19/animation-anarchy-the-art-college-crash-courselesson-26-how-to-make-backgrounds-that-dont-suck-or-why-your-scenes-look-like-lazy-clip-art",
+   "https://applesforartists.org/content/tutorials/backgrounds/",
+   "https://mitchalbala.com/value-divisions-in-landscape/",
+   "https://artofsoulburn.com/art_lessons/composition_tangents/composition_tangents.htm",
+   "https://doodleberryjam.tumblr.com/post/164539541076/the-schweizer-guide-to-spotting-tangents",
+   "https://www.artmistakes.com/mistakes/pencil/figure-floating-with-no-cast-shadow/",
+   "https://samuelearp.com/blog/painting-snow/",
+   "https://makingartfun.com/how-to-paint-snow/",
+   "https://www.stelava.com/blogs/wall-art/painting-pine-trees-techniques-and-tips",
+   "https://debasreedeyart.com/winter-night-landscape-painting/",
+   "https://skyryedesign.com/art/drawing/landscapes/how-to-draw-a-night-sky/",
+   "https://www.clipstudio.net/how-to-draw/archives/161327"
+  ]
+ },
+ "summary": "Notes from written pages on how to give a flat 2D shot depth and keep the character readable in front of it. Wikipedia supplies the mechanisms: the pictorial depth cues, aerial perspective as a veil of scattered sky light, linear perspective with the horizon at eye level, motion parallax, the multiplane camera and parallax scrolling. Tutorials add working rules: treat foreground, midground and background as separate overlapping planes; let shadows lighten and cool with distance while lit parts change little; scale figures by where their feet meet the ground relative to the horizon; move each layer in inverse proportion to its distance (worked factor sets such as 0.2 / 0.5 / 1.0 / 1.8), remembering that an orthographic camera gives no parallax by itself; plan the background in three or four value groups and keep it below the character in contrast, saturation, detail and edge sharpness. Subject pages cover snow (never pure white, cool soft shadows), pines (stacked irregular tiers, simplified with distance), a night sky (blue gradient lightest at the horizon, glow before stars, clustered stars), falling snow in three depth tiers with numbers, contact shadows, and the catalogue of tangents. The most useful single idea for coded scenes is that depth is a per-plane table: colour pair, detail level, scale and parallax factor all follow from one distance value per plane.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Aerial (atmospheric) perspective is what the air does to the look of a far object: the contrast between the object and whatever is behind it drops, the contrast of markings inside the object drops too, fine detail disappears, colours lose saturation, and the hue drifts toward the colour of the background air, which is normally bluish.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The cause is daylight scattered into the line of sight by air molecules, water vapour and smoke. That scattered sky light is added on top of the object's own light like a veil, so darks are lifted. It is rich in short wavelengths, hence blue by day; near sunrise or sunset the veil is reddish, and in fog it is simply grey.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Aerial perspective is not the same as blur. Blur removes contrast only from fine detail; the atmosphere lowers contrast at every scale, including the big shapes. Fine detail goes first only because the eye is already weak at seeing it.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Painters use it by making far things paler, less detailed and usually bluer. It appears in Roman wall painting from about 30 BCE and was described and used systematically by Leonardo. The name does not mean a view from the air; a ground-level landscape uses it just the same.",
+   "page": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rule of thumb for receding forms: cooler colour, lighter value, less contrast. Yellows and warm oranges are the first colours to drop out with distance, which is why far hills end up as soft blues, violets and greys.",
+   "page": "https://www.artistsnetwork.com/art-subjects/master-atmospheric-perspective-beyond-cooler-and-lighter/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lit and shadowed parts do not recede the same way. Distant surfaces in direct sun keep most of their warmth and brightness and only dim a little and lose edge sharpness. Distant shadows change most: they turn cool and get much lighter, until the darkest darks come close to the value of the sky near the horizon. A practical method is to premix one average light colour and one average shadow colour for each depth plane.",
+   "page": "https://www.artistsnetwork.com/art-subjects/master-atmospheric-perspective-beyond-cooler-and-lighter/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Per depth zone: the foreground gets the strongest value contrast, the richest and often warmest colour, crisp edges and visible texture; the middle distance gets moderate contrast and detail with edges starting to soften and colour starting to cool; the far distance is kept light, close to the sky's value, least saturated, with feathered or dissolving edges and almost no detail. Far mountains should never be outlined with a hard dark stroke.",
+   "page": "https://jerwoodvisualarts.org/blog/how-to-paint-atmospheric-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Suggested order is back to front: lay in the farthest plane first and add contrast and detail as the planes come forward. Listed mistakes: equal detail everywhere, distant things painted too dark, too many hard edges (flattens space), an over-saturated background (pulls it forward), and forgetting the haze colour of the particular scene (dusty warm neutrals in a desert, cool misty greys on a coast).",
+   "page": "https://jerwoodvisualarts.org/blog/how-to-paint-atmospheric-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A teaching page reduces atmospheric perspective to three things to turn down gradually with distance: light-dark contrast together with saturation, colour temperature (toward blue and violet, attributed to Rayleigh scattering), and detail or texture, so that far trees become simple soft shapes with no leaves.",
+   "page": "https://human.libretexts.org/Courses/Coalinga_College/Drawing_Perspectives/05%3A_Atmospheric_Perspective/5.03%3A_Visual_Characteristics_of_Atmospheric_Perspective"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Depth cues that work in a flat picture (monocular cues): occlusion (one thing partly covering another; it gives only the order, not the distance), relative size (of two things assumed equal, the bigger looks nearer), familiar size, texture gradient (texture gets finer and merges with distance), elevation (things closer to the horizon line look farther away), linear perspective, aerial perspective, shading and cast shadows, and defocus blur.",
+   "page": "https://en.wikipedia.org/wiki/Depth_perception"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Motion parallax: when the viewer moves, stationary things shift against each other, near ones sweeping past quickly and far ones seeming to stand still. It is a depth cue on its own, needing only one eye.",
+   "page": "https://en.wikipedia.org/wiki/Depth_perception"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Linear perspective rests on one optical fact: an object moved N times farther from the eye appears N times smaller. Dimensions along the line of sight are shortened more than those across it (foreshortening). The picture is what you get where the rays from the object to the eye cross a flat picture plane.",
+   "page": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-point perspective uses a single central vanishing point; two-point uses two, to left and right, for a box seen corner-on; three-point adds a third far above or below for the vertical edges. A perspective image is exact from only one viewing position and distorts toward the edges of the frame, so artists correct by hand (a sphere is drawn as a circle, not the ellipse the construction gives).",
+   "page": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In drawing, the horizon line is the same thing as eye level: an imaginary horizontal line that tells where the scene is viewed from. Placed above, at or below the middle of the picture it means looking down at, straight at or up at the scene. The point on it directly opposite the eye is where lines running straight into the picture vanish; every other point on it is the vanishing point of some other horizontal direction.",
+   "page": "https://en.wikipedia.org/wiki/Horizon"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The horizon's height comes from the viewer, not from a visible skyline; a closed room has one too. Standing eyes are about 160 cm from the floor and seated eyes about 120 cm. Anything below eye level shows its top surface, anything above shows its underside, and a flat surface exactly at eye level collapses to a line.",
+   "page": "https://gridmypic.com/learn/perspective/horizon-line"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Choosing the height: a low horizon (below the subject) is a view from the ground looking up; a high one is a view from a hill looking down; one through the figures' eye height is a person standing in the street and is what most drawings want. Tilting the camera up pushes the horizon down the frame. Errors: giving different objects different horizons (the picture then has two viewers), a tilted horizon from vanishing points at unequal heights, and taking a shoreline seen from high up for eye level.",
+   "page": "https://gridmypic.com/learn/perspective/horizon-line"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On level ground a standing figure as tall as the viewer has its eyes on the horizon at every distance. Distance changes only how far below the horizon the feet are: near feet sit low in the picture, far feet climb toward the line. So the heads of a standing crowd form a level row for a standing viewer; they rise as they recede if the viewer is lower (kneeling, a child) and fall if the viewer is higher (balcony).",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-figures-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To size a figure at any depth, draw one reference figure, run lines from a vanishing point on the horizon through its head and its feet, and fit the new figure between those lines; a sideways slide along a horizontal keeps size. Size is inversely proportional to distance: on a 50 mm full-frame view a 1.75 m person fills about 73% of picture height at 5 m, 36% at 10 m, 18% at 20 m and 9% at 40 m.",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-figures-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Other heights are fractions of the standing height at that depth: a seated adult's head is at about 3/4, a six-year-old about 2/3, a toddler about 1/2. A figure on a step is sized as if on the floor and then lifted by the step height in the same scale. Distant figures are simplified: at around 20 m a silhouette with a light and a dark side is enough. Typical errors are sizing by eye and feet that float above or sink into the ground plane.",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-figures-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The scaling construction is really a grounding construction: mark the new figure's foot on the ground first, draw from the reference foot through it to the horizon, come back from that point to the reference head, and raise a vertical from the new foot to that line. Viewers judge size by where feet touch the ground; if a nearer object hides a far figure's feet the figure reads as tiny or pasted on. Cast shadows start at the feet, all obey one sun position, are short under a high sun and long under a low one, and run parallel to the horizon when the light comes from the side.",
+   "page": "https://cmerritthoughton.substack.com/p/art-perspective-the-scaling-triangle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-point perspective is recommended as the default because it needs only a ruler; in two-point, draw the near vertical edge of a box and send its top and bottom to each vanishing point. Vanishing points close together distort and feel cramped; far apart (often off the page) looks natural, and very far apart looks flat like a telephoto lens.",
+   "page": "https://ivyallie.com/resources/perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Repeating equal units in depth (fence posts, windows): cross the diagonals of one bay to find its centre, and a line from a top corner through the centre of the next upright gives the position of the one after. A deliberately 'flat' alternative to true perspective also works for cartoons: farther things are drawn smaller, nearer things get heavier lines and sit lower in the frame, and characters stand on a horizontal ground line. Distant things can be drawn with lighter line weight and empty space instead of texture.",
+   "page": "https://ivyallie.com/resources/perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pick the system from the camera angle: straight-on view, one point; corner view, two points; looking steeply up or down, three. Always block the object as a plain box and get the box right before windows, doors or shading. Typical errors: no clear horizon, vanishing points too close together, repeated objects shrinking unevenly, detail before structure.",
+   "page": "https://skyryedesign.com/tutorials/perspective-drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A multiplane camera photographs several sheets of artwork stacked at different distances from the lens, each moved frame by frame at its own speed; parts of each sheet are transparent so the ones behind show through. The rule is that the farther a layer is from the camera, the slower it moves. The result is parallax, a real sense of depth.",
+   "page": "https://en.wikipedia.org/wiki/Multiplane_camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Disney's 1937 camera took up to seven layers painted in oil on glass. Earlier versions: Lotte Reiniger (designed 1923, used for a 1926 feature) and Ub Iwerks (1933). Moving background and foreground in opposite directions gives an effect of the scene rotating around the subject. In a move toward the scene a distant moon can stay the same size while nearer planes grow, which a single painting cannot do. The nearest plane can be thrown strongly out of focus.",
+   "page": "https://en.wikipedia.org/wiki/Multiplane_camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Parallax scrolling is the same idea in computer graphics: background images pass the camera more slowly than foreground ones. Each layer moves a different amount in the same direction, and the faster a layer moves the closer it seems. Layers may also be put in front of the plane where the action happens. In the article's three-layer example the ground moves 8 times as fast as the vegetation, which moves twice as fast as the clouds. An early game simply kept the starry sky fixed and let clouds drift slowly.",
+   "page": "https://en.wikipedia.org/wiki/Parallax_scrolling"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On-screen shift for a sideways camera move is proportional to the move and inversely proportional to distance: a layer twice as far moves half as fast, and a layer 2 m away moves five times faster than one at 10 m. A perspective camera in Blender gives this automatically from planes placed at different depths. An orthographic camera gives no parallax at all: every layer keeps its size and speed whatever its distance, so each layer has to be animated at its own speed by hand.",
+   "page": "https://geturna.com/en/guides/parallax-effect-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Under a perspective camera a plane twice as far must be twice as big to look the same size. Every layer must also be wide enough to cover the whole camera travel or its edge slides into frame. Listed mistakes: background too small for the move, layers so close together that their speeds look the same, a low-resolution foreground (it is enlarged most), hard cut-out edges that show once layers move. A small push forward added to the sideways move strengthens the effect.",
+   "page": "https://geturna.com/en/guides/parallax-effect-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Worked sets of speed factors: four layers at 0.2, 0.5, 1.0 and 1.8 times the base speed (the 1.8 layer is in front), and five terrain layers at 0.15, 0.3, 0.6, 1.0, 1.5. Angular speed is velocity divided by distance. Three or four layers are enough for the effect and more than about four to six adds little. In the same examples farther layers are fainter and bluer, and near particles are larger and softer while far ones are small sharp points.",
+   "page": "https://lumitree.art/blog/parallax-effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A falling-snow design in three depth tiers: far flakes 3 px, 60% opacity, 15 s to cross a 260 px stage; middle 5 px, 85%, 10.5 s; near 8 px, 100%, 7.5 s. Size, opacity and fall speed all rise together toward the viewer. Each flake sways sideways by plus or minus 1.6 of its own width (so near flakes swing farther) with periods of 4.2, 3.4 and 2.7 s for far, middle and near. Flakes start at scattered points of their fall, get speed multipliers between 0.88 and 1.17, and fade in over the first tenth and out over the last eighth of the fall.",
+   "page": "https://purecss.com/falling-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To make a character read against a background, separate them by value first: a light figure on a darker ground or the reverse, checked by viewing the picture in greyscale. Then take a little saturation out of the background, and contrast the shape language (a soft round character against sharp steep background shapes, or the opposite). Place the subject near a rule-of-thirds intersection, leave empty space in the direction it moves, and aim paths and tree lines at it.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7156"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Background blur scales with how tight the shot is: slight in a medium long shot, more in a medium shot, heavy in a close-up. A busy background can be calmed with blur, simpler line work or both, and far objects reduced to plain silhouettes. Falling particles (snow, leaves, rain) are scattered both in front of and behind the subject for depth. A shadow that fades out along the ground ties the subject to the background, and a light behind the subject (rim light) sharpens its silhouette.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7156"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Listed background mistakes: background value too near the subject's so the subject melts in; background detail as sharp and busy as the foreground; background as saturated as the subject; background shapes echoing the character's shapes; subject dead centre or jammed against an edge.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7156"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Checklist from an animation course page: build the scene from overlapping foreground, midground and background layers (the cure for a flat look); keep background contrast below the character's; make far things lighter, bluer and less detailed; use one main light for the whole scene and let objects cast shadows or they look like stickers; frame the character with something like a doorway; keep background and character in one style.",
+   "page": "https://anarchy.mrbray.com/animation-anarchy/2025/3/19/animation-anarchy-the-art-college-crash-courselesson-26-how-to-make-backgrounds-that-dont-suck-or-why-your-scenes-look-like-lazy-clip-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Roles of the three planes: the foreground holds a few large elements that establish depth; the middle ground holds the subject and the action and gets the highest contrast; the background sets place, mood and scale with the least detail, contrast and saturation. Give each plane its own shared tonal family. A three-step summary: fade the far plane, focus the centre, put the texture in the front.",
+   "page": "https://applesforartists.org/content/tutorials/backgrounds/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Value massing: squint until detail blurs and sort what is left into big dark, middle and light blocks, limiting the whole scene to three or four values. Small light and dark spots scattered over the picture are visual noise. Test a layout as three tiny thumbnails in light, mid and dark only. Background objects should be recognisable from outline alone: jagged outlines for mountains, soft curves for hills. Keep the sharpest edges for the subject and soften edges as things recede, but not all of them, or the picture goes muddy.",
+   "page": "https://applesforartists.org/content/tutorials/backgrounds/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Carlson's theory of angles sorts a daylight landscape into four value groups by how squarely each plane faces the sky: the sky is lightest; flat ground is next (half-light); slopes such as hills and roofs are darker (half-dark); upright things such as trees and walls are darkest. The sky-to-land edge is normally the biggest value jump in the picture. Exceptions: snow, sand or desert ground can be lighter than the sky, and the sunlit wall of a light-coloured building can break the order.",
+   "page": "https://mitchalbala.com/value-divisions-in-landscape/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Perception reads a region as figure rather than ground when it is smaller, convex, moving against a static surround, or when the other region appears to continue as one colour behind it. The shared contour is seen as belonging to the figure. When figure and ground compete, the image becomes ambiguous.",
+   "page": "https://en.wikipedia.org/wiki/Figure%E2%80%93ground_(perception)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In a studio the layout artist designs the background, its lighting and the camera angle, and the background artist then sets the colour, style and mood of that scene. Commonly a few background keys or the establishing shot are painted first and the rest of the backgrounds are matched to them.",
+   "page": "https://en.wikipedia.org/wiki/Background_artist"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tangent is a place where two elements touch or almost touch by accident, so that the eye is drawn there or the depth becomes unclear. Kinds: two objects just touching; an object touching the frame edge; a foreground object touching a background object (the viewer cannot tell they are at different depths); a foreground edge continuing the line of a background edge; unrelated things lined up vertically or horizontally (a bird straight above a head reads as a hat); a frame or shape edge cutting a symmetrical subject exactly down the middle. Fixes: move one element so there is clear space or clear overlap, or lower the contrast of one, or put mist between the depths.",
+   "page": "https://artofsoulburn.com/art_lessons/composition_tangents/composition_tangents.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In animation a tangent matters only if it stays on screen long enough to be noticed: judge at playback speed, not on a paused frame, and check the held poses. Fixing a touch by overlapping can create new tangents where the new edges meet, so re-check.",
+   "page": "https://artofsoulburn.com/art_lessons/composition_tangents/composition_tangents.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A comics artist's list of tangents: the long line (one object's line runs straight on into another's), the parallel (two outlines run side by side so one shape is lost; keep such edges at least 45 degrees apart), the corner (a stray line runs into the corner of a shape), the bump-up (an outline pressed against another or against the frame, including figures standing exactly on the bottom border; give room or crop decisively), and the directional (a broken long line, acceptable when used on purpose to lead the eye).",
+   "page": "https://doodleberryjam.tumblr.com/post/164539541076/the-schweizer-guide-to-spotting-tangents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A figure floats when the ground colour runs unbroken under its feet. Fix in order: decide where the light is; put a tight, dark contact shadow directly under the soles (it can be the darkest, sharpest mark in the drawing); extend a longer cast-shadow shape along the ground away from the light; soften that shape as it gets farther from the feet. Test by squinting at the base of the figure.",
+   "page": "https://www.artmistakes.com/mistakes/pencil/figure-floating-with-no-cast-shadow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Snow is not pure white. Sunlit snow is a light value tinted by the light (warm in evening sun); snow in shadow is an upper-middle value, light enough to stay snow but clearly darker than the lit part, and usually bluish under a clear sky because the sky is what lights it, tempered with some warmth so it is not a raw blue. The very lightest touches go on last and sparingly, on ridges and the tops of drifts. Pines are the darkest values in a snow scene. Large areas of pure white look flat, and starting too light leaves no room for highlights.",
+   "page": "https://samuelearp.com/blog/painting-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Snow takes its colour from the sky and surroundings: blues, purples, soft greys, sometimes warm tones. Shadow shapes on sloping drifts are soft-edged, while the top ridge of a snowbank can be crisp. Snow sitting on branches gets a cool shadow on its underside and a cool shadow below the branch; a few dark twigs or grasses poking through add character; roofs carry a thick white layer. Mistakes: only white, no shadows, no clear light direction.",
+   "page": "https://makingartfun.com/how-to-paint-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A pine reads as stacked triangles or cones narrowing to the top. Each tier of branches is a roughly horizontal slice with a flat or drooping lower edge, and the foliage masses sit at the branch ends. Start with the trunk line, add branch lines that are staggered and uneven, then irregular clumps, and check that the silhouette alone says pine. Limit to three values; lit side warmer, shadow side cooler. Mistakes: mirror-symmetric branches, drawing every needle, one flat green.",
+   "page": "https://www.stelava.com/blogs/wall-art/painting-pine-trees-techniques-and-tips"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Distant trees are lighter, cooler, greyer, softer-edged and less detailed; near trees are darker, more intense and crisp. In a group, vary height, spacing and shape, overlap the trees a little and leave gaps. Cast shadows lie on the ground in the direction away from the light, in blue, grey or violet. Snow on a pine is white on the upper side of each branch with pale blue or cool grey underneath.",
+   "page": "https://www.stelava.com/blogs/wall-art/painting-pine-trees-techniques-and-tips"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A moonlit winter scene built back to front: sky from a blue with a little green, darkest at the edges and lightest around the moon; snow ground laid in white and blended with the sky colour so it carries a light blue; distant pines in blue-black with blue-white highlights; cast shadows on the snow falling away from the moon; then one large foreground pine with more layers of highlight, and white snow on its branches last.",
+   "page": "https://debasreedeyart.com/winter-night-landscape-painting/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Night sky rules: never pure black; use deep blue or indigo, with violet in the darkest part. Lightest at the horizon, darkest overhead, with no visible band in between. Put in the glow of the light source before any stars; stars go last. Vary star size and brightness, place them in loose clusters of three or four with empty gaps rather than an even grid, and keep almost all of them plain dots. For the moon, build a soft halo that fades outward first, then give the disc a clean edge. Digitally, keep stars on their own layer and add faint grain so the gradient is not perfectly smooth.",
+   "page": "https://skyryedesign.com/art/drawing/landscapes/how-to-draw-a-night-sky/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another night-sky recipe: a gradient between two dark colours, bright star dots, then smaller dimmer dots behind them for depth; only a few clouds, in colours close to the sky's, lightened where bright moonlight reaches them. A day sky is the reverse of the land's logic: darker at the top, brighter at the bottom, with a hue shift along the gradient.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/161327"
+  }
+ ],
+ "skills": [
+  {
+   "name": "scene-three-plane-layering-overlap",
+   "title": "Build every shot from overlapping foreground, midground and background planes",
+   "vi": "Dựng mỗi cảnh từ ba lớp tiền cảnh, trung cảnh, hậu cảnh chồng lên nhau",
+   "area": "scene",
+   "kind": "workflow",
+   "goal": "Give a flat 2D shot depth before any colour or camera trick, and decide where the character lives in it.",
+   "steps": [
+    "Split the scene into three planes: background (sky, far hills, far tree line), midground (the plane the character stands and acts on), foreground (one or two big framing shapes nearest the camera).",
+    "Put the character and the action on the midground plane and give that plane the highest contrast.",
+    "Make each plane partly cover the one behind it: every hill edge, tree group or roof should cut across something farther away.",
+    "Stack the other cheap cues in the same direction: farther things smaller, higher up the frame toward the horizon, finer or no texture.",
+    "Give each plane its own tonal family so the planes separate when the picture is viewed in greyscale.",
+    "Keep the foreground sparse and simple: a few large shapes at the edges, never across the character."
+   ],
+   "why": "Occlusion, relative size, height in the field and texture gradient are depth cues that work in a flat picture; overlap is the strongest ordering cue and layering supplies it everywhere.",
+   "pitfalls": [
+    "Planes that never overlap (each object sitting in its own gap) read as a flat frieze.",
+    "A detailed, contrasty foreground steals the shot from the character.",
+    "Overlap only gives order, not distance: without size and value changes the layers look like cut-outs stacked close together."
+   ],
+   "tools": [
+    "three-value thumbnail",
+    "one Grease Pencil object per plane"
+   ],
+   "params": {
+    "planes": "3 minimum (background, midground with the subject, foreground); 4-6 if the camera moves",
+    "contrast": "highest on the subject's plane; far and near planes lighter or softer"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "roles of the three planes; subject plane gets the contrast"
+    },
+    {
+     "obs": 33,
+     "what": "overlapping layers cure flatness"
+    },
+    {
+     "obs": 9,
+     "what": "occlusion, relative size, elevation, texture gradient"
+    },
+    {
+     "obs": 21,
+     "what": "nearer things lower in frame and heavier; layers add depth and framing"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-atmospheric-perspective-per-plane",
+   "title": "Recede a plane with atmosphere: lighter darks, less contrast, less saturation, hue toward the sky",
+   "vi": "Đẩy lớp nền ra xa bằng phối cảnh không khí: tối nhạt dần, giảm tương phản, giảm bão hoà, ngả về màu trời",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Set the colours of each background plane so its distance is readable without any line perspective.",
+   "steps": [
+    "Pick the air colour of the scene: the sky colour near the horizon (blue-grey by day, deep blue at night, warm near sunset, plain grey in fog).",
+    "For each plane choose two colours only: an average lit colour and an average shadow colour.",
+    "Going back plane by plane, move the shadow colour strongly toward the air colour (lighter and cooler) and the lit colour only a little.",
+    "Lower saturation as well; warm yellows and oranges go first.",
+    "Shrink the value gap between the two colours of the plane until, at the farthest plane, both sit close to the sky's value.",
+    "Drop interior detail and outlines with distance; the farthest plane is one flat silhouette with a soft or broken top edge.",
+    "Work back to front so each nearer plane can be made a step darker and crisper than the last."
+   ],
+   "why": "Scattered sky light is added over everything seen through air, so the more air, the more the object's own darks are lifted and tinted toward the sky colour; contrast falls at all scales, not only in detail.",
+   "pitfalls": [
+    "Far hills darker than near ones in daylight (reverses the depth).",
+    "Only blurring the far layer: blur removes detail but keeps the big contrast, which still reads as near.",
+    "Hard dark outline around far mountains or far trees.",
+    "Blue haze by habit when the scene's air is warm (sunset, lamp-lit fog).",
+    "Snow or a sunlit wall is an exception: lit whites stay light and warm even far away."
+   ],
+   "tools": [
+    "greyscale check",
+    "Grease Pencil layer Tint / Opacity"
+   ],
+   "params": {
+    "direction": "per step back: darks lighter, contrast lower, saturation lower, hue toward air colour",
+    "mix_amount": "sources give no numbers; start by mixing each plane's shadow colour 25-35% further toward the horizon-sky colour per plane and its lit colour 10-15% (heuristic, not from source)",
+    "farthest_plane": "value within a small step of the sky at the horizon"
+   },
+   "requires": [
+    "scene-three-plane-layering-overlap"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "what changes with distance"
+    },
+    {
+     "obs": 1,
+     "what": "veil of sky light; colour of the veil varies"
+    },
+    {
+     "obs": 2,
+     "what": "contrast drops at all scales, unlike blur"
+    },
+    {
+     "obs": 4,
+     "what": "cooler, lighter, less contrast; warm colours drop first"
+    },
+    {
+     "obs": 5,
+     "what": "shadows lighten most; lit parts keep warmth; premix light and shadow per plane"
+    },
+    {
+     "obs": 6,
+     "what": "treatment per zone; far plane near sky value"
+    },
+    {
+     "obs": 7,
+     "what": "back to front; listed mistakes"
+    },
+    {
+     "obs": 8,
+     "what": "contrast and saturation, temperature, detail"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-horizon-at-eye-level",
+   "title": "Place the horizon line by the camera's eye height and hang everything on it",
+   "vi": "Đặt đường chân trời theo tầm mắt máy quay rồi dựng mọi thứ theo nó",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Fix one viewpoint for the shot so ground, buildings and characters agree.",
+   "steps": [
+    "Decide who is looking: an adult standing (eye about 160 cm), someone seated (about 120 cm), a child, or a high or low camera.",
+    "Draw one horizontal horizon line for the whole shot at that eye height; it exists even when hills or walls hide it.",
+    "Put it low in the frame for a look-up shot, high for a look-down shot, and through the characters' eyes for a neutral standing view.",
+    "Send every horizontal receding edge to a vanishing point on this line.",
+    "Show the top of anything below the line, the underside of anything above it, and draw a flat surface at exactly eye level as a line.",
+    "Check each new object and each character against the same line."
+   ],
+   "why": "The horizon is the trace of the viewer's eye-level plane on the picture; all horizontal directions vanish on it, so one line encodes the camera height for the whole scene.",
+   "pitfalls": [
+    "Two horizons in one shot (background drawn from one height, house or character from another).",
+    "Using the top of the hills as the horizon: the hill line is terrain, the horizon is eye level.",
+    "A tilted horizon from vanishing points at different heights."
+   ],
+   "tools": [
+    "horizon guide line on a non-rendering layer"
+   ],
+   "params": {
+    "eye_height": "standing about 160 cm, seated about 120 cm",
+    "frame_position": "low = looking up, middle = level, high = looking down"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "horizon equals eye level; position means looking up or down"
+    },
+    {
+     "obs": 14,
+     "what": "set by the viewer; tops and undersides; eye heights"
+    },
+    {
+     "obs": 15,
+     "what": "low, high and middle horizon; errors"
+    },
+    {
+     "obs": 22,
+     "what": "no clear horizon is the first listed error"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-figure-scale-on-ground-plane",
+   "title": "Scale and place a character by its feet on the ground plane",
+   "vi": "Định cỡ và đặt nhân vật theo vị trí bàn chân trên mặt đất",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Put a character (or a second character, a tree, a house) at any depth at the right size, so it stands in the scene rather than on it.",
+   "steps": [
+    "Mark the foot point first: where on the ground the character stands. Lower in the frame is nearer, closer to the horizon is farther.",
+    "For a camera at a standing adult's eye height, put an adult's eyes on the horizon whatever the distance; only the feet move.",
+    "For other cases take one reference figure, draw lines from a point on the horizon through its feet and its head, and fit the new figure between the two lines above its own foot point.",
+    "Equivalently: height on screen = reference height x (new foot-to-horizon distance / reference foot-to-horizon distance).",
+    "Apply fractions for other heights at that depth: child about 2/3, toddler about 1/2, seated adult head at about 3/4.",
+    "Keep the feet visible or clearly resting on something; do not let a nearer shape cover the contact with the ground.",
+    "Simplify far figures to a two-tone silhouette."
+   ],
+   "why": "Apparent size falls in proportion to distance, and on flat ground the gap between a foot point and the horizon falls in the same proportion, so the ratio of height to that gap is constant for a given real height.",
+   "pitfalls": [
+    "Sizing by eye: a far figure too large looks like a giant, too small like a toy.",
+    "Feet above or below the ground surface at that depth (floating or sunk).",
+    "Heads of same-height figures at different heights when the camera is at their eye level.",
+    "Rule holds for level ground only; on a slope or a step add the lift in the local scale."
+   ],
+   "tools": [
+    "reference figure",
+    "horizon line"
+   ],
+   "params": {
+    "scale_rule": "size proportional to 1/distance; doubling distance halves height",
+    "example": "1.75 m person on a 50 mm full-frame view: 73% of frame height at 5 m, 36% at 10 m, 18% at 20 m, 9% at 40 m",
+    "fractions": "seated 3/4, six-year-old 2/3, toddler 1/2 of standing adult height"
+   },
+   "requires": [
+    "scene-horizon-at-eye-level"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "eyes on the horizon; feet carry the distance"
+    },
+    {
+     "obs": 17,
+     "what": "transfer lines and the percentage table"
+    },
+    {
+     "obs": 18,
+     "what": "fractions, steps, simplification, errors"
+    },
+    {
+     "obs": 19,
+     "what": "foot first; hidden feet distort scale"
+    },
+    {
+     "obs": 11,
+     "what": "N times farther, N times smaller"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-perspective-one-or-two-point",
+   "title": "Choose one-point or two-point perspective and build objects as boxes",
+   "vi": "Chọn phối cảnh một điểm tụ hay hai điểm tụ và dựng vật thể từ hình hộp",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Draw a road, a fence, a room or a house so its edges agree with the horizon of the shot.",
+   "steps": [
+    "Straight-on view of a road, path, street or room: use one vanishing point on the horizon; front faces stay rectangular, all depth edges go to the point.",
+    "Corner view of a box-like object (a house seen from an angle): use two vanishing points on the horizon, verticals stay vertical.",
+    "Reserve a third point for steep up or down shots; most character shots do not need it.",
+    "Start from the nearest vertical edge of the box, send its top and bottom to each vanishing point, close the sides with two more verticals.",
+    "Keep the two points far apart, usually outside the frame.",
+    "Add doors, windows and roof only after the box is right; space repeated things (fence posts, windows) with the diagonal method so they bunch up toward the vanishing point.",
+    "For a simple storybook look, a consistent flat scheme is acceptable instead: frontal shapes, smaller and higher with distance, standing on horizontal ground lines."
+   ],
+   "why": "Parallel horizontal edges converge to a point on the eye-level line; a box makes that convergence explicit and everything else is drawn inside it.",
+   "pitfalls": [
+    "Vanishing points too close together: the object looks stretched, as through a very wide lens.",
+    "Repeated objects shrinking by eye instead of by construction.",
+    "Mixing a true-perspective house with a flat frontal scene (or the reverse) by accident.",
+    "Distortion grows toward frame edges; correct by eye, for example keep round things round."
+   ],
+   "tools": [
+    "construction lines on a guide layer"
+   ],
+   "params": {
+    "vp_spacing": "sources say only 'far apart'; a starting value is both points at least one frame width outside the frame edges for a calm look (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-horizon-at-eye-level"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "one-, two- and three-point; distortion and correction"
+    },
+    {
+     "obs": 20,
+     "what": "one-point as default; box steps; spacing of points"
+    },
+    {
+     "obs": 21,
+     "what": "repeating units; flat alternative"
+    },
+    {
+     "obs": 22,
+     "what": "choose by camera angle; box first; errors"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-parallax-layer-speeds",
+   "title": "Set parallax speed per layer in inverse proportion to its distance",
+   "vi": "Đặt tốc độ trượt của từng lớp tỉ lệ nghịch với khoảng cách (parallax)",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Make a camera pan or track read as movement through deep space instead of a flat picture sliding.",
+   "steps": [
+    "List the layers from far to near and give each a nominal distance from the camera; the character's plane is the reference.",
+    "Speed factor of a layer = reference distance / layer distance: the character's plane gets 1, a plane twice as far 0.5, four times as far 0.25, anything in front of the character more than 1.",
+    "Treat sky, moon and stars as infinitely far: factor 0 (they stay fixed in frame).",
+    "Move all layers in the same direction, opposite to the camera's travel, each by camera travel x its factor.",
+    "Space the factors widely; neighbouring layers with nearly equal factors show no depth.",
+    "Use the same easing curve on every layer so the ratios hold on every frame.",
+    "For a move toward the scene, scale near layers up more than far ones and leave the moon and sky unscaled."
+   ],
+   "why": "This is motion parallax: for a sideways move the angular speed of a point is the viewer's speed divided by the point's distance, so near things sweep past and far things hardly move.",
+   "pitfalls": [
+    "All layers at one speed: the scene reads as a single painted card.",
+    "Far layer faster than a nearer one (depth order contradicts overlap).",
+    "Different easing or different key frames per layer: layers appear to swim against each other.",
+    "Moving the moon or stars with the hills."
+   ],
+   "tools": [
+    "multiplane camera",
+    "parallax scrolling",
+    "keyed object location"
+   ],
+   "params": {
+    "rule": "screen shift = camera move x (reference distance / layer distance)",
+    "example_sets": "0.2 / 0.5 / 1.0 / 1.8 (four layers) and 0.15 / 0.3 / 0.6 / 1.0 / 1.5 (five layers), 1.0 = subject plane",
+    "wikipedia_example": "ground 8x vegetation, vegetation 2x clouds",
+    "layer_count": "3-4 is enough, more than 4-6 adds little; classic film camera used up to 7"
+   },
+   "requires": [
+    "scene-three-plane-layering-overlap",
+    "gp-object-transform-keyframes"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "near things pass quickly, far appear stationary"
+    },
+    {
+     "obs": 23,
+     "what": "farther from camera, slower"
+    },
+    {
+     "obs": 24,
+     "what": "seven layers; moon constant in a track-in; opposite directions"
+    },
+    {
+     "obs": 25,
+     "what": "same direction, different amounts; example ratios; fixed sky"
+    },
+    {
+     "obs": 26,
+     "what": "inverse proportion to distance, 2 m vs 10 m"
+    },
+    {
+     "obs": 28,
+     "what": "factor sets and layer count"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-ortho-camera-manual-parallax-overscan",
+   "title": "Fake a multiplane under an orthographic camera: key each layer and draw it wide enough",
+   "vi": "Giả lập multiplane với camera trực giao: key từng lớp và vẽ lớp đủ rộng",
+   "area": "scene",
+   "kind": "workflow",
+   "goal": "Get parallax in a scene whose camera is orthographic, where object depth changes nothing on screen.",
+   "steps": [
+    "Accept that with an orthographic camera depth only sets draw order; parallax has to be animated layer by layer.",
+    "Either keep the camera still and key each layer's sideways position by -(pan distance x factor), or move the camera and key each layer by +(pan distance x (1 - factor)) so it partly follows the camera.",
+    "Before drawing, compute how wide each layer must be: frame width plus the distance that layer travels relative to the frame during the shot, plus a margin.",
+    "Draw far layers at the size they should appear; there is no automatic shrinking with depth.",
+    "Give cut-out layers soft or irregular top edges (tree tops, drifts) rather than long straight ones, since edges become visible once layers slide.",
+    "Render a still at the first and the last frame and look at both frame edges of every layer."
+   ],
+   "why": "An orthographic projection has no convergence, so distance from the camera does not change apparent size or speed; the multiplane effect must be supplied by moving each plane by hand, as a rostrum camera operator did.",
+   "pitfalls": [
+    "Background too narrow: its end slides into frame late in the pan.",
+    "Parenting everything to one root and moving the root (no parallax at all).",
+    "Layers placed at different depths with a static orthographic camera and expecting them to separate."
+   ],
+   "tools": [
+    "Blender orthographic camera",
+    "one Grease Pencil object per layer"
+   ],
+   "params": {
+    "layer_width": "frame width + |pan distance x factor| + margin (derived from the cover-the-travel rule; margin of 5-10% of frame width is a heuristic, not from source)",
+    "perspective_camera_alternative": "frame width = 0.72 x distance on a 50 mm lens with a 36 mm sensor; a plane twice as far must be twice as big"
+   },
+   "requires": [
+    "scene-parallax-layer-speeds",
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "orthographic camera gives no parallax; animate each layer"
+    },
+    {
+     "obs": 27,
+     "what": "layer must cover camera travel; listed mistakes; hard edges show"
+    },
+    {
+     "obs": 23,
+     "what": "each plane moved frame by frame at its own speed"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-background-subordinate-to-character",
+   "title": "Keep the background below the character in contrast, saturation, detail and edge sharpness",
+   "vi": "Giữ nền thấp hơn nhân vật về tương phản, độ bão hoà, chi tiết và độ sắc nét của cạnh",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Make the character the first thing read in every frame, whatever the setting.",
+   "steps": [
+    "Decide the value relation first: light character on a darker ground, or dark character on a lighter ground, and hold it for the area the character moves through.",
+    "Check in greyscale that the character's silhouette separates from whatever is directly behind it.",
+    "Keep the value range inside the background narrower than the range inside the character.",
+    "Take some saturation out of the background; the most saturated colour in frame belongs to the character or a story prop.",
+    "Put less detail and thinner or no outlines behind the character; put texture toward the frame edges and the near ground instead.",
+    "Use shapes that contrast with the character's (soft round figure against straight or pointed scenery, or the reverse).",
+    "Blur the background more the tighter the framing; add a rim of light on the character if the values behind it cannot be changed."
+   ],
+   "why": "The eye goes to the strongest contrast and sharpest edges, and reads the smaller, moving, bounded region as figure when the surround continues quietly behind it.",
+   "pitfalls": [
+    "Background value equal to the character's: the figure melts into it.",
+    "Background as sharp, busy or saturated as the character.",
+    "A bright or high-contrast background object right next to the character's head.",
+    "Realistic painted scenery behind flat characters by accident rather than by choice."
+   ],
+   "tools": [
+    "greyscale check",
+    "Grease Pencil Blur effect",
+    "layer Tint"
+   ],
+   "params": {
+    "blur_by_shot": "medium long shot slight, medium shot more, close-up heavy",
+    "numbers": "sources give no ratios; a starting target is background internal value range at most half the character's and background saturation 60-80% of the character's (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-value-contrast-focal-point",
+    "scene-three-plane-layering-overlap"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "value separation, desaturation, shape contrast, placement"
+    },
+    {
+     "obs": 31,
+     "what": "blur by framing; simplification; rim light"
+    },
+    {
+     "obs": 32,
+     "what": "listed mistakes"
+    },
+    {
+     "obs": 33,
+     "what": "background contrast below the character's; one style"
+    },
+    {
+     "obs": 34,
+     "what": "subject plane gets the highest contrast"
+    },
+    {
+     "obs": 37,
+     "what": "what makes a region read as figure"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-value-grouping-thumbnail",
+   "title": "Plan the background in three or four value groups before drawing anything",
+   "vi": "Lên bố cục nền bằng ba đến bốn nhóm sắc độ trước khi vẽ chi tiết",
+   "area": "scene",
+   "kind": "workflow",
+   "goal": "Get a background that reads at a glance and leaves a clear place for the character.",
+   "steps": [
+    "Reduce the scene to big shapes: sky, far land, ground, uprights (trees, house), and the character's silhouette.",
+    "Assign each shape one of three or four values. Daylight default: sky lightest, flat ground next, slopes darker, uprights darkest.",
+    "Apply the exceptions: snow or sand ground may be lighter than the sky; at night the sky is dark and the snow ground and the moon are the lights.",
+    "Make two or three tiny versions with different arrangements and pick the one where the story reads.",
+    "Check that the biggest value jump is where the character is, or at the sky-land edge if the character is small.",
+    "Only then add colour inside each group, keeping every colour within its group's value."
+   ],
+   "why": "A few large value masses are read instantly; many small lights and darks scattered about are noise that competes with the figure. The angle of a plane to the sky sets how much light it receives, which gives the default order.",
+   "pitfalls": [
+    "Small light and dark accents sprinkled all over the background.",
+    "Ground painted as light as the sky in an ordinary daylight scene.",
+    "Detail added inside a mass with values from a different group, breaking the mass."
+   ],
+   "tools": [
+    "thumbnail",
+    "squint test",
+    "greyscale render"
+   ],
+   "params": {
+    "values": "3-4 groups for the whole frame",
+    "daylight_order": "sky > ground > slopes > uprights (light to dark)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "squint, 3-4 values, thumbnails, no scattered accents"
+    },
+    {
+     "obs": 36,
+     "what": "four value divisions and exceptions"
+    },
+    {
+     "obs": 30,
+     "what": "thumbnail values first; greyscale check"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-tangent-check-pass",
+   "title": "Run a tangent check between character, scenery and frame",
+   "vi": "Rà lỗi tiếp tuyến (tangent) giữa nhân vật, cảnh nền và khung hình",
+   "area": "scene",
+   "kind": "pitfall",
+   "goal": "Remove accidental touches and alignments that flatten depth or pull the eye to the wrong place.",
+   "steps": [
+    "On each held pose, trace the character's outline and look for places where it just touches, or runs along, a background edge.",
+    "Check the horizon and hill lines: they must not pass exactly through the neck, the top of the head, the eye line, the waist or the feet.",
+    "Check that no tree trunk, roof peak or chimney rises directly from the top of the head, and no small object sits exactly above it.",
+    "Check the frame: nothing important just touching an edge, no figure standing exactly on the bottom edge, nothing symmetrical cut exactly in half.",
+    "Check that a foreground edge does not continue the line of a background edge.",
+    "Fix by moving one element until there is clear overlap or clear space, by changing an angle, or by lowering the contrast of the background element.",
+    "Re-check after each fix, and judge moving shots at playback speed."
+   ],
+   "why": "When two contours meet at a point or share a line the viewer cannot tell which is in front, so the depth collapses there and the coincidence itself attracts attention.",
+   "pitfalls": [
+    "Fixing one tangent by overlap and creating another where the new edges cross.",
+    "Checking only one paused frame of a move; brief tangents during fast motion do not matter, held ones do.",
+    "Parallel edges: a limb or prop running alongside a background line."
+   ],
+   "tools": [
+    "silhouette view",
+    "flipped view"
+   ],
+   "params": {
+    "parallel_rule": "edges that could run alongside each other should differ by at least 45 degrees",
+    "clearance": "no number in the sources; treat a gap smaller than about 2 line widths as a touch, and make an overlap at least about 5% of the smaller shape's width (heuristic, not from source)"
+   },
+   "requires": [
+    "char-silhouette-test"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "kinds of tangent and fixes"
+    },
+    {
+     "obs": 40,
+     "what": "animated tangents; new tangents from overlap"
+    },
+    {
+     "obs": 41,
+     "what": "long line, parallel, corner, bump-up, directional; 45 degrees"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-ground-contact-shadow",
+   "title": "Anchor the character with a dark contact shadow and a soft cast shadow",
+   "vi": "Neo nhân vật xuống đất bằng bóng tiếp xúc đậm và bóng đổ mềm",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Stop a character, tree or house from looking pasted on or floating above the ground.",
+   "steps": [
+    "Fix the light direction for the whole scene (one main light).",
+    "Under each foot or base, put a small, tight, dark shape exactly at the contact; it is narrower than the foot and has a hard edge.",
+    "Add a larger cast-shadow shape on the ground starting at the feet and pointing away from the light: short for a high light, long for a low one.",
+    "Make the cast shadow lighter and softer the farther it is from the feet.",
+    "Colour it as a darker, cooler version of the ground (blue-violet on snow), not grey or black.",
+    "Give every grounded object in the scene a shadow from the same light, all in the same direction.",
+    "When the character leaves the ground, remove the contact shadow and shrink and lighten the cast shadow."
+   ],
+   "why": "A shadow that begins at the feet proves the body stands on that spot and blocks the light there; viewers use the ground contact to judge both position and size.",
+   "pitfalls": [
+    "Ground colour passing unbroken under the feet.",
+    "Shadow not touching the feet, or pointing a different way from other shadows in the scene.",
+    "A shadow as dark and hard along its whole length as it is at the contact.",
+    "A nearer shape hiding the contact point."
+   ],
+   "tools": [
+    "squint test",
+    "Grease Pencil layer under the character"
+   ],
+   "params": {
+    "contact": "darkest, sharpest mark; directly under the soles",
+    "cast": "elongated away from the light, softening with distance",
+    "opacity": "not given by the pages read; contact 60-80% and cast shadow 20-35% of a dark cool ground colour is a starting range (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-figure-scale-on-ground-plane"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "cause, squint test, four-step fix"
+    },
+    {
+     "obs": 19,
+     "what": "shadows start at the foot; one sun; length by sun height"
+    },
+    {
+     "obs": 31,
+     "what": "fading shadow ties subject to background"
+    },
+    {
+     "obs": 33,
+     "what": "objects without shadows look like stickers"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-snow-ground-values",
+   "title": "Draw snow as tinted light planes with cool, soft shadow shapes",
+   "vi": "Vẽ tuyết bằng các mảng sáng có ngả màu và bóng lạnh, mềm",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Make a snow field look like snow with form, and leave pure white free for highlights.",
+   "steps": [
+    "Set the lit snow a step below pure white and tint it with the light (warm for low sun, pale blue for moonlight).",
+    "Set shadowed snow as an upper-middle value tinted with the sky colour, usually blue to blue-violet, slightly greyed.",
+    "Shape the ground as a few overlapping drift curves; each drift has a crisp top ridge against the drift behind and a soft-edged shadow on the side away from the light.",
+    "Lay cast shadows from trees, house and character across the snow in the same cool colour, following the slope.",
+    "Add near-white highlights last and sparingly, only on ridges and drift tops facing the light.",
+    "Add a few small dark accents (twigs, grass tips, footprints) to give scale and break the white.",
+    "Put a thick white cap on roofs and on the upper side of branches, each with a cool underside.",
+    "Remember the exception to the usual value order: snow ground can be lighter than the sky, and at night it is the main light area after the moon."
+   ],
+   "why": "Snow is a white diffuse surface, so it shows the colour of whatever lights it: direct light on lit faces, the sky in the shadows. Its form is visible only through those shadow shapes.",
+   "pitfalls": [
+    "Large areas of pure white: flat, and nothing lighter left for highlights.",
+    "Raw saturated blue shadows.",
+    "No clear light direction, so drifts have no form.",
+    "Hard-edged shadows everywhere on soft drifts."
+   ],
+   "tools": [
+    "gradient fill for the ground",
+    "tapered line for drift ridges"
+   ],
+   "params": {
+    "lit_snow": "light value, tinted by the light, below pure white",
+    "shadow_snow": "upper-middle value, sky-coloured (blue or violet), greyed",
+    "hex_start": "day: lit #f2f5fb, shadow #b9c6e8; moonlit night: lit #dbe4fb, shadow #8f9fd6 (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-light-vs-local-night-lamp",
+    "gp-gradient-fill-color-ramp"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "not white; shadow value and colour; highlights last; pines darkest"
+    },
+    {
+     "obs": 44,
+     "what": "soft shadows, crisp ridge, twigs, roofs, branches"
+    },
+    {
+     "obs": 36,
+     "what": "snow ground can be lighter than the sky"
+    },
+    {
+     "obs": 47,
+     "what": "moonlit snow carries the sky's blue; shadows away from the moon"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-pine-tree-tiers",
+   "title": "Draw a pine as stacked, drooping, irregular tiers and simplify it with distance",
+   "vi": "Vẽ cây thông bằng các tầng tán xếp chồng, rủ xuống, không đều và giản lược dần theo khoảng cách",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Produce readable pines for near, middle and far planes, with or without snow.",
+   "steps": [
+    "Draw the trunk axis; lean it a few degrees for life.",
+    "Stack tiers down the axis: narrow at the top, wider toward the base, each tier a roughly horizontal slab whose lower edge droops and is jagged.",
+    "Break the symmetry: offset tiers left and right, vary their width and spacing, leave one or two gaps where the trunk shows.",
+    "Fill with three values only: dark mass, a cooler dark on the side away from the light, a lighter touch on the lit ends of the tiers.",
+    "For snow, put a white cap on the upper side of each tier with a pale blue line under it.",
+    "Near pine: darkest value in the scene, crisp edges, visible tier structure. Middle pine: fewer tiers, two values. Far pine: one flat triangle-like silhouette in the far plane's colour.",
+    "Plant them in groups of varied height that overlap, with gaps between groups, and give each near pine a cast shadow."
+   ],
+   "why": "The eye recognises a conifer from its tapering, tiered silhouette; detail inside adds little, and regular spacing makes it look manufactured.",
+   "pitfalls": [
+    "Perfect mirror symmetry and equal tier spacing (a Christmas-card stamp).",
+    "Individual needles.",
+    "Far trees as dark and sharp as near ones.",
+    "A row of identical evenly spaced trees."
+   ],
+   "tools": [
+    "closed fill stroke per tier",
+    "silhouette check"
+   ],
+   "params": {
+    "values": "3 per near tree, 2 for middle, 1 for far",
+    "proportions": "the page gives none; base width about 0.5-0.7 of the height, 4-6 tiers for a near tree, 2-3 for a middle one, tier width jitter 10-20% (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-atmospheric-perspective-per-plane",
+    "gp-closed-stroke-flat-fill"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "stacked cones, tiers, order of work, mistakes"
+    },
+    {
+     "obs": 46,
+     "what": "distant versus near; grouping; shadows; snow on branches"
+    },
+    {
+     "obs": 43,
+     "what": "pines are the darkest values in a snow scene"
+    },
+    {
+     "obs": 47,
+     "what": "blue-black distant pines, large foreground pine"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-night-sky-gradient-stars-moon",
+   "title": "Build a night sky: blue gradient light at the horizon, glow first, uneven stars last",
+   "vi": "Dựng trời đêm: dải chuyển xanh sáng dần về chân trời, vầng sáng trước, sao rải không đều sau cùng",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "A night sky that feels deep and lit rather than a black card with dots.",
+   "steps": [
+    "Fill with a vertical gradient of dark blues: darkest (indigo, a touch of violet) at the top, lighter and slightly warmer or greener toward the horizon. No pure black.",
+    "Keep the transition free of visible bands; use several gradient stops.",
+    "Place the moon and build its glow first: a soft halo that fades outward, brightening the sky around it.",
+    "Draw the moon disc with a clean edge on top of the halo.",
+    "Scatter stars last, on their own layer: mostly tiny dim dots, fewer medium, very few bright ones.",
+    "Group stars in loose clusters of three or four with empty stretches between; thin them out and dim them near the horizon and near the moon's glow.",
+    "Add a second pass of smaller, dimmer dots for depth.",
+    "Keep any clouds few, soft-edged and close to the sky's colour, lighter only where the moon reaches them.",
+    "Tint everything below the sky with the same blue so land and sky belong to one light."
+   ],
+   "why": "The air near the horizon carries more scattered light, so a real night sky is lightest low down; the glow, not the disc, is what makes the moon look luminous; randomness with clusters and gaps is what a real star field looks like.",
+   "pitfalls": [
+    "Pure black sky.",
+    "Stars of one size on an even grid.",
+    "A hard band in the gradient.",
+    "Stars drawn in front of the moon or over hills (wrong layer order).",
+    "Five-pointed star shapes everywhere; at most one or two."
+   ],
+   "tools": [
+    "gradient fill",
+    "Glow effect on the moon object",
+    "separate star layer"
+   ],
+   "params": {
+    "gradient": "lightest at the horizon, darkest at the zenith",
+    "clusters": "3-4 stars per loose group",
+    "star_mix": "no distribution in the sources; about 50% tiny, 35% small, 15% larger, with opacity 0.4-1.0, is a starting mix (heuristic, not from source)"
+   },
+   "requires": [
+    "gp-gradient-fill-color-ramp",
+    "gp-glow-and-blur-effects"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "no black; gradient direction; glow before stars; clusters; moon halo"
+    },
+    {
+     "obs": 49,
+     "what": "two dark colours; dim dots behind bright ones; few clouds near sky colour"
+    },
+    {
+     "obs": 47,
+     "what": "sky lightest around the moon; green in the night blue"
+    },
+    {
+     "obs": 24,
+     "what": "the moon stays the same size in a move toward the scene"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-falling-snow-depth-tiers",
+   "title": "Animate falling snow in three depth tiers, in front of and behind the character",
+   "vi": "Diễn hoạt tuyết rơi theo ba tầng độ sâu, cả trước và sau nhân vật",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Snowfall that adds depth and atmosphere instead of a flat curtain over the picture.",
+   "steps": [
+    "Make at least three snow layers: far (behind the midground), middle (around the character), near (in front of the character).",
+    "Scale size, opacity and fall speed up together from far to near.",
+    "Use many flakes in the far tier and only a few in the near tier.",
+    "Add a sideways sway to each flake proportional to its size, with its own phase, and optionally a common wind drift.",
+    "Randomise start height and speed per flake by about 10-15% so no rows form, and start the shot with flakes already distributed down the whole frame.",
+    "Soften or blur the near tier; keep the far tier as small crisp points.",
+    "When the camera pans, give each snow tier the parallax factor of its depth.",
+    "Keep near flakes away from the character's face in held poses, or lower their opacity."
+   ],
+   "why": "Flakes of equal real size and speed look bigger, brighter and faster the nearer they are; the eye reads the three coupled changes as distance.",
+   "pitfalls": [
+    "One layer of uniform flakes: reads as noise on the lens.",
+    "Near flakes as numerous as far ones: hides the character.",
+    "All flakes starting at the top on frame 1.",
+    "Identical sway phase: the whole field swings as a sheet."
+   ],
+   "tools": [
+    "one Grease Pencil object per snow tier",
+    "Blur effect on the near tier"
+   ],
+   "params": {
+    "size_ratio": "far : middle : near = 3 : 5 : 8",
+    "opacity": "60% / 85% / 100%",
+    "fall_time_ratio": "15 s : 10.5 s : 7.5 s over the same height (near about 2x the speed of far)",
+    "sway": "amplitude about 1.6 x flake width each side; periods 4.2 / 3.4 / 2.7 s",
+    "speed_jitter": "x0.88 to x1.17",
+    "counts": "not in the source; about 6 : 3 : 1 far : middle : near is a starting ratio (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-parallax-layer-speeds"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "three tiers with sizes, opacity, durations, sway, jitter"
+    },
+    {
+     "obs": 31,
+     "what": "particles in front of and behind the subject"
+    },
+    {
+     "obs": 28,
+     "what": "near particles larger and softer, far ones small and sharp"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-hills-overlapping-silhouettes",
+   "title": "Draw hills as a few overlapping silhouettes stepped in value toward the sky",
+   "vi": "Vẽ đồi bằng vài mảng bóng chồng nhau, sắc độ tiến dần về màu trời",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "A simple rolling background that gives depth and a quiet stage for the character.",
+   "steps": [
+    "Use two to four hill bands; each is one closed shape with a soft curved top edge (jagged only for mountains).",
+    "Make every band overlap the one behind, with crests offset so the peaks do not line up.",
+    "Vary the rhythm: one large gentle curve, one smaller, different heights; avoid evenly repeated bumps.",
+    "Step the fill colour of each band toward the horizon-sky colour as it gets farther (on snow at night the far band is darker and bluer than the near snow, but still closer to the sky).",
+    "Shrink what stands on the hills with distance: tree line and house get smaller and simpler band by band.",
+    "Place the top edge of the band behind the character so it does not cross the head or neck; a dip or a plain stretch behind the figure works as a frame.",
+    "Leave the band directly behind the character free of small detail."
+   ],
+   "why": "Overlap gives the order, the value steps give the distance, and a hill silhouette is recognisable from its outline alone, so no interior drawing is needed.",
+   "pitfalls": [
+    "Hill crest touching the top of the character's head or running along the shoulders (tangent).",
+    "Equal value steps reversed (far band darkest in daylight).",
+    "Regular, repeated bumps.",
+    "Outlining every band with the same dark line."
+   ],
+   "tools": [
+    "closed fill stroke",
+    "smoothed control points"
+   ],
+   "params": {
+    "bands": "2-4",
+    "outline": "far bands no outline or a line only slightly darker than the fill; heavier line only on the nearest band"
+   },
+   "requires": [
+    "scene-atmospheric-perspective-per-plane",
+    "scene-tangent-check-pass"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "soft curves for hills, jagged for mountains; readable from outline"
+    },
+    {
+     "obs": 6,
+     "what": "far plane near sky value, no hard dark outlines"
+    },
+    {
+     "obs": 36,
+     "what": "slopes sit between ground and uprights in value"
+    },
+    {
+     "obs": 39,
+     "what": "foreground touching background; alignments"
+    },
+    {
+     "obs": 21,
+     "what": "lighter line and empty space for distant things"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-small-house-box-and-roof",
+   "title": "Draw a small background house as a box with a roof, on the scene's horizon and light",
+   "vi": "Vẽ căn nhà nhỏ ở hậu cảnh từ hình hộp và mái, đúng đường chân trời và hướng sáng của cảnh",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "A cottage that sits in the landscape at a believable size and does not fight the character.",
+   "steps": [
+    "Fix its foot line on the ground at the chosen depth and size it from the figure scale (a door is a little taller than a standing adult at that depth).",
+    "Choose the view: frontal (flat or one-point) for a storybook look, or corner-on with two vanishing points on the scene's horizon.",
+    "Draw the wall box first; in two-point, start from the near vertical corner.",
+    "Add the roof as a sloping plane on top with eaves overhanging the walls; find the gable peak above the centre of the end wall.",
+    "Place door and windows inside the box using the same vanishing points; keep them few.",
+    "Value: walls are uprights (dark group), the roof is a slope (lighter than walls), unless snow covers it, in which case the roof is among the lightest shapes.",
+    "Tie it to the ground: a contact line along the base, a cast shadow away from the light, snow banked a little against the wall.",
+    "At night, light the windows warm with a small glow as the only saturated warm note in the background, kept away from the character's silhouette."
+   ],
+   "why": "A house is a box; once the box agrees with the horizon and the light, the details can be minimal. Its familiar size also gives the viewer a scale for the whole scene.",
+   "pitfalls": [
+    "House drawn from a different eye level than the scene (roof top visible when it is above the horizon).",
+    "Door and windows out of scale with the characters.",
+    "Base floating on the snow with no contact or shadow.",
+    "A bright window competing with the character's face."
+   ],
+   "tools": [
+    "box construction",
+    "Glow effect for windows"
+   ],
+   "params": {
+    "detail": "far house: silhouette plus lit windows only; midground house: add door, chimney, roof edge",
+    "door_height": "about 2 m, i.e. roughly 1.15 x a 1.75 m figure at the same depth (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-perspective-one-or-two-point",
+    "scene-figure-scale-on-ground-plane",
+    "colour-light-vs-local-night-lamp"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "box from the near vertical edge to two points"
+    },
+    {
+     "obs": 22,
+     "what": "box before windows and doors"
+    },
+    {
+     "obs": 36,
+     "what": "roofs are slopes, walls uprights; sunlit wall exception"
+    },
+    {
+     "obs": 44,
+     "what": "thick white layer on roofs"
+    },
+    {
+     "obs": 9,
+     "what": "familiar size gives distance"
+    },
+    {
+     "obs": 42,
+     "what": "contact line and cast shadow"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "aerial-perspective",
+   "def": "The loss of contrast, saturation and detail, and the drift of colour toward the sky colour, that air imposes on things as they get farther away."
+  },
+  {
+   "name": "horizon-line-eye-level",
+   "def": "The horizontal line across a picture at the height of the viewer's eye; all horizontal receding edges vanish on it and its position tells whether the camera looks up, level or down."
+  },
+  {
+   "name": "vanishing-point",
+   "def": "The point where a family of parallel edges appears to converge; for horizontal edges it lies on the horizon line."
+  },
+  {
+   "name": "ground-plane",
+   "def": "The flat surface the scene stands on; where an object's base meets it fixes the object's distance and therefore its size."
+  },
+  {
+   "name": "motion-parallax",
+   "def": "The depth cue from movement: when the camera travels sideways, near things shift quickly across the view and far things slowly or not at all."
+  },
+  {
+   "name": "multiplane-camera",
+   "def": "An animation camera shooting several transparent artwork layers at different distances, each moved at its own speed, to produce parallax and depth."
+  },
+  {
+   "name": "parallax-factor",
+   "def": "The fraction of the camera's sideways movement that a layer shows on screen: 1 for the subject's plane, less for farther layers, 0 for the sky, more than 1 for layers in front."
+  },
+  {
+   "name": "overscan",
+   "def": "The extra width a background layer needs beyond the frame so that its edges never enter the picture during a camera move."
+  },
+  {
+   "name": "value-massing",
+   "def": "Grouping a scene into three or four large areas of distinct lightness so it reads at a glance."
+  },
+  {
+   "name": "theory-of-angles",
+   "def": "Carlson's rule that a landscape plane's value follows its angle to the sky: sky lightest, flat ground, then slopes, then uprights darkest."
+  },
+  {
+   "name": "tangent",
+   "def": "An accidental touch or alignment of two contours (or a contour and the frame) that confuses depth or attracts the eye."
+  },
+  {
+   "name": "contact-shadow",
+   "def": "The small, dark, sharp shadow exactly where an object meets the ground, which shows it rests there."
+  }
+ ],
+ "apply_to_code": [
+  "One Grease Pencil object per depth plane, built back to front: sky (gradient fill), moon (own object so it can have a Glow effect and parallax factor 0), far hills with tree line, mid hills with house, the character's ground plane, the character, foreground framing shapes, plus three snow objects interleaved (far behind the mid hills, middle just behind or around the character, near in front). Under the orthographic camera the object's depth value only sets draw order.",
+  "Plane colour table instead of hand-picked colours: define sky_horizon colour H and, for each plane i from near to far, a (lit, shadow) pair. Compute shadow_i = mix(shadow_0, H, k_i) and lit_i = mix(lit_0, H, 0.4 * k_i) with k = 0, 0.3, 0.55, 0.75 for four planes (heuristic, not from source); the sources only fix the directions: shadows lighten and cool most, lit colours least, contrast and saturation shrink, farthest plane close to the sky's value. Render one frame in greyscale and check that plane values step monotonically toward the sky.",
+  "Detail by plane: near plane gets outline strokes with per-point thickness and a few texture marks; midground gets fills plus a thin outline slightly darker than the fill; far planes are closed fills only (no stroke, or hide_stroke) with 1 value, and their top edge can use a softer or lower-opacity line. Never draw a far tree line with the character's ink colour.",
+  "Horizon and scale in code: store HORIZON_Y (frame units) and a reference pair (foot_y_ref, height_ref) for the character on the main ground plane. For any object standing on flat ground at foot_y, scale = (HORIZON_Y - foot_y) / (HORIZON_Y - foot_y_ref). Use this one function for the house, the trees, footprints receding into the distance, and a second character. If the camera is at the character's eye height, the character's eye line equals HORIZON_Y at every depth.",
+  "Parallax with the orthographic, keyable camera: give each object a factor f = d_subject / d_layer (sky and moon 0; far hills about 0.15-0.25; mid hills about 0.5; subject plane 1; foreground 1.5-1.8, from the factor sets in the sources). If the camera is keyed to move by dx(t), key each layer's x to (1 - f) * dx(t) on the same frames with the same interpolation, so its on-screen shift is -f * dx. With f = 0 the layer follows the camera exactly. A helper should take the camera's keyed curve and write the layer keys, so the ratios hold on every frame.",
+  "Overscan check before rendering: for a pan of total length D each layer's drawn width must be at least frame_width + f * |D| + margin (for layers keyed as above, measured in the layer's own coordinates), centred on the midpoint of its travel. Assert this in the build script; for a vertical 9:16 frame 9 units wide, a 4-unit pan needs the subject ground 13+ units wide but the far hills only about 10.",
+  "Character readability gate (automatic): sample the rendered background in the character's bounding box without the character, convert to luminance, and require (a) mean background luminance differs from the character's dominant fill luminance by at least 0.25 on a 0-1 scale, (b) background luminance range inside the box is at most half the character's own range, (c) background mean saturation is at most 0.8 of the character's (all three thresholds heuristic, not from source). If it fails, lower the plane's contrast with a layer Tint toward its mean colour, or add a Blur effect to the background objects, stronger for tighter shots.",
+  "Tangent test on pose tables: for each held pose compute the character outline polygon and, for every background edge polyline (hill crests, roof lines, trunk edges, frame edges), flag (1) a background horizontal within 0.03 of the frame height of the head top, chin/neck, waist or foot line, (2) a vertical background edge within 0.03 of the frame width of the character's centre line or rising from the head's bounding box, (3) segments of the two outlines that stay within 2 line widths of each other and within 15 degrees of parallel for a noticeable length, (4) any stroke point within 2 line widths of the frame edge without crossing it (thresholds heuristic, not from source). Resolve by shifting the background object sideways, which is cheap because each plane is its own object.",
+  "Grounding: under the character draw two extra closed fills on a layer of the ground object or a shadow object keyed with the character's root: a contact ellipse under each foot (width about 0.8 of the foot, height about 0.2 of its width, dark cool colour at 60-80% opacity, hard edge) and a cast ellipse offset away from the light (width about 1.2-1.5 of the stance, 20-35% opacity, softened with a Blur effect or stroke softness) (sizes heuristic, not from source). In a jump, drop the contact ellipses on the airborne frames and scale the cast ellipse down and lighter with height; bring both back on the contact frame.",
+  "Procedural set pieces with seeded randomness: pine(x, foot_y, height, tiers, lod) builds stacked closed tiers with jittered half-widths, drooping jagged lower edges and a lean, lod 0/1/2 giving 3/2/1 values and 5/3/1 tiers; hills(control points) smooths a crest and closes it to the frame bottom; night_sky() makes a multi-stop gradient light at the horizon, stars placed by picking cluster centres and adding 3-4 stars around each plus sparse singles, thinning below a height near the horizon; snow tiers use size : opacity : speed ratios 3:5:8, 0.6:0.85:1.0 and 1:1.4:2 from the source, drawn on ones because they move every frame, with start positions pre-distributed over the full height."
+ ],
+ "open_questions": [
+  "How fast a background may pan before it strobes at 24 fps in drawn animation (units per frame, and whether pans must be on ones while the character is on twos). No page read gives a figure; only a search snippet about live-action film suggested a full-frame-width pan should take at least about five to seven seconds, which was not verified on a page.",
+  "Numeric colour steps for atmospheric perspective (how much value, saturation and hue change per plane). Every page read gives directions only; the percentages in this file are starting heuristics to be tuned by eye and by the greyscale check.",
+  "Software manuals on multiplane set-up could not be read: the Toon Boom Harmony pages returned 404/403 and Adobe Animate's Layer Depth page returned 403. Whether Blender's own manual recommends a perspective camera with planes at real depths over hand-keyed layers under an orthographic camera for Grease Pencil 2D was not checked.",
+  "No page read gives a step-by-step for a small house (gable roof construction, eave overhang, chimney proportions) or measured proportions for pines; those skills are assembled from the box-perspective, value and snow pages and marked medium confidence.",
+  "How to handle vertical 9:16 framing specifically: where the horizon should sit in a tall frame and how much sky versus ground to show. The pages read discuss only low, middle and high horizons in general.",
+  "Whether Grease Pencil layer Tint, an Opacity change or a Hue/Saturation modifier is the best way to apply a per-plane haze in Blender 5.3, and what each costs at render time; needs a test in the studio code.",
+  "Depth-of-field blur amounts per shot size (the source gives only slight, more, heavy) and how the Blur effect's size in Blender units maps to those."
+ ]
+}

@@ -1,0 +1,1608 @@
+{
+ "source": {
+  "id": "doc:fx-animation-loops",
+  "kind": "doc",
+  "title": "2D effects (FX) animation and looping cycles: snow, twinkles and sparkles, fairy lights, glow, flame, smoke, breath, impact puffs and magic bursts (written web sources)",
+  "channel": "Wikipedia and openly readable written tutorials",
+  "url": "https://particlefx.studio/guides/2d-vfx-timing",
+  "area": "animation",
+  "software_seen": "none (written articles read 2026-12-25; examples refer to Flash/Animate, Clip Studio Paint, After Effects, Procreate and CSS/canvas demos)",
+  "pages": [
+   "https://particlefx.studio/guides/2d-vfx-timing",
+   "http://flashfx.blogspot.com/",
+   "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html",
+   "https://toonmentor.in/blog/how-to-create-magic-scenes-and-effects-in-2d-animation",
+   "http://flashfx.blogspot.com/2014/01/10-energy-strikes.html",
+   "http://flashfx.blogspot.com/2008/12/2-smoke.html",
+   "https://www.ibenlo.com/workshop/simple-2d-smoke-after-effects/",
+   "https://www.moople.in/blog/2d-animation-class-how-to-create-effects-animation-for-fire-smoke-and-water/",
+   "https://flashfx.blogspot.com/2015/06/12-fire.html?m=1",
+   "https://zumola.com/drawing-practice/fire-animation-drawing/",
+   "https://skulitom.github.io/Pixelbolt/guides/pixel-art-fire-animation/",
+   "https://www.lemon8-app.com/@emberberryart/7444895395576775224?region=us",
+   "https://purecss.com/falling-snow/",
+   "https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice",
+   "https://effect-labs.com/en/effects/particles/snow-fall.html",
+   "https://assets.clip-studio.com/en-us/detail?id=1889946",
+   "https://en.wikipedia.org/wiki/Parallax_scrolling",
+   "https://en.wikipedia.org/wiki/Snow",
+   "https://en.wikipedia.org/wiki/Twinkling",
+   "https://en.wikipedia.org/wiki/Diffraction_spike",
+   "https://georgiee.github.io/stargazers-twinkling-sky/",
+   "https://yossiabramov.com/blog/vanilla-js-starry-night/",
+   "https://ics.media/en/entry/261001/",
+   "https://tips.clip-studio.com/en-us/articles/7666",
+   "https://particlefx.studio/effects/sparkle-burst",
+   "https://thechristmaslightemporium.com/blogs/all-about-christmas-lights/how-christmas-light-chase-controllers-work",
+   "https://tips.clip-studio.com/en-us/articles/9781",
+   "https://en.wikipedia.org/wiki/Bloom_(shader_effect)",
+   "https://www.styleframe.ai/blog/how-to-make-a-glow-brush-in-procreate",
+   "https://blog.pond5.com/15996-animate-cold-weather-breath-like-pro/",
+   "https://animationclub.school/blog/how-to-create-looping-animation/",
+   "https://www.rokoko.com/insights/loop-animation",
+   "https://animperia.com/learn/animating-on-twos",
+   "https://flipanimation.app/guides/animation-frame-rate/",
+   "https://www.star-beast.com/guides/timing-and-spacing-explained.html"
+  ]
+ },
+ "summary": "Notes from written pages on hand-drawn and procedural 2D effects. The common pattern is a three-beat shape in time: a short anticipation, a one- or two-frame impact that is the brightest and largest drawing, and a long dissipation that slows down, with the fast part on ones and the tail on twos and longer holds. Clouds of smoke, dust or vapour are built from a few tracked blobs with an irregular edge, expand fast, open from the centre and thin away; flames keep a still base and change at the tip, or pour upward as bulges that pinch off. Ambient effects are loops: snow in three depth layers that wrap off-screen, stars and bulbs that pulse on their own periods and phases, sparkles that pop, swell, turn and shrink, and glows made of a white core with soft additive halos. The most useful part for coded animation is that every one of these is a small cycle or one-shot repeated with offsets, so a seamless loop reduces to making each period divide the loop length and never drawing the seam frame twice.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A one-shot effect is described as three beats. Anticipation warns the viewer and stores something for the hit to release (energy gathering, a shape shrinking to a point). Impact is the instant of contact or release: the brightest, biggest and fastest part and also the shortest, often only one or two frames. Dissipation is everything afterwards (smoke drifting, sparks slowing and dropping, rings thinning, shapes shrinking away) and is the longest and calmest beat.",
+   "page": "https://particlefx.studio/guides/2d-vfx-timing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Proportion rule from the same guide: anticipation plus impact should take at most about a third of the effect and dissipation the rest. Its example for a punch spark is 2 frames of wind-up, 1 frame of flash and 6 frames of fade. Giving each beat an equal share makes the effect look mechanical, and an effect that outlasts the gap to the next hit piles up into noise.",
+   "page": "https://particlefx.studio/guides/2d-vfx-timing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Frame table from the timing guide (think in seconds first, then convert). At 24 fps: anticipation of a quick hit 2-6 frames (0.1-0.25 s), impact flash 1-2 frames (0.03-0.1 s), hold or hit-stop 1-4 frames, expanding burst 2-7 frames (0.1-0.3 s), dissipation 7-24 frames (0.3-1 s). At 12 fps the same beats are 1-3, 1, 1-2, 1-4 and 4-12 frames. Typical whole-effect lengths: small hit or pickup spark 0.2-0.5 s, heavy hit or spell impact 0.5-1 s, explosion with smoke 0.8-2 s, ambient loop 1-4 s.",
+   "page": "https://particlefx.studio/guides/2d-vfx-timing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three kinds of hold help the peak of an effect register: a hit-stop (the action freezes for a few frames at contact while flash and shake continue), a shape hold (a shape pops to full size, stays, then shrinks away instead of fading), and an ease-out so strong that fast particles almost stop, which reads as a hold in motion.",
+   "page": "https://particlefx.studio/guides/2d-vfx-timing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One-shot versus loop: a one-shot (hit, explosion, pickup) starts from nothing and has to end completely empty, otherwise its last frame visibly blinks off; a loop (aura, fire, idle glow) has no beginning or end. For a regular pulse the bursts are spaced evenly over the cycle, or there is a single burst per cycle that has fully cleared before the next one, and the seam must be checked. A one-frame flash reads well at 12 fps (83 ms); at 30 fps the same flash needs two or three frames.",
+   "page": "https://particlefx.studio/guides/2d-vfx-timing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An explosion write-up on the FX blog splits the effect into blast, smoke, fire and debris and tells the animator to offset them in time so they do not all peak together. Smoke shoots out fast and slows sharply (strong ease-out) and breaks into smaller puffs as it thins; fire is short-lived and changes shape every frame or two; debris travels on arcs, fastest at the blast. Studying real footage first is presented as the first rule.",
+   "page": "http://flashfx.blogspot.com/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A cloud is roughed out as a cluster of a few roughly spherical 'dustballs' and each ball is tracked from drawing to drawing so it expands and disperses consistently (the lesson's exercise limits a design to six spheres). The outline must not become 'popcorn', meaning the same regular arc repeated around the edge; the edge is broken with controlled irregularity so the line varies and flows.",
+   "page": "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Impact dust has four stages: impact (a sharp, directional burst), billow (the cloud swells into rounded forms), breakup (the cloud fragments) and disperse (it expands and fades into a hanging mist that settles). Most of the energy is in the first few frames: in the lesson's sample the drawings for frames 1-3 are sharp and those for frames 5-17 are cloudy. A stronger impact gets more pointed, directional shapes at the start.",
+   "page": "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Exposure for impact dust: the impact itself is almost always on ones, followed by a short passage on twos, and then the slow dispersal is eased out on fours, eights, sixteens, thirty-twos and longer. Straight-ahead and pose-to-pose drawing are combined.",
+   "page": "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two ways to end a cloud. Dissipation in the strict sense breaks it into smaller and smaller pieces until nothing is left (the classic cartoon method; it can look very good but breaking up the cloud is the most tedious part). Dispersion keeps fewer pieces and lets the cloud morph, fade and blur into mist; the lesson calls it the more realistic and quicker one. Dust does not vanish, it spreads, thins and settles.",
+   "page": "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Even flat 2D dust should read as a volume: one transparent layer looks flat, so at least two layers are used (three or more for big or full-screen dust). A two-tone light/shadow treatment suggests density and suits heavy smoke but is often too much for small cartoon dust and fights with transparency. Finishing touches listed: little or no blur at the start increasing toward the end, a faint rim of light along the top, a slightly darker underside and a ground shadow.",
+   "page": "https://draw.love-ink-llc.com/animatefx/BCAFXContent/BCAFX_Level-02/0203_07_ImpactDust.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Design advice for magic effects: animate the main shape before any particles or glow and test it with the glow turned off; if it cannot be read as a silhouette the core design is wrong. Energy should move on curved paths rather than straight lines and can squash and stretch. Particles need a behaviour (rising, orbiting, being drawn toward the spell) instead of random scatter, and a mix of large, medium and tiny ones gives depth.",
+   "page": "https://toonmentor.in/blog/how-to-create-magic-scenes-and-effects-in-2d-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Sequence for a magic beat: the character anticipates, energy builds in stages (small glow and particles first), the release is very fast, the impact combines a flash, particles and a reaction from the surroundings followed by a brief pause, and the dissipation echoes how the magic began. The page's energy-orb example is keyed at frame 1 small, 8 growing, 15 charged, 18 release, 25 impact, 35 dissipated, and an idle orb 'breathes' by scaling 100% to 105% and back.",
+   "page": "https://toonmentor.in/blog/how-to-create-magic-scenes-and-effects-in-2d-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Glow on a magic effect is layered as a brightest core, a strong but controlled inner glow, a soft outer glow and a weaker 'environmental' light on nearby things. The effect should throw its colour onto the character first and then onto the ground and nearby objects so it does not look pasted on; using glow everywhere makes everything equally bright.",
+   "page": "https://toonmentor.in/blog/how-to-create-magic-scenes-and-effects-in-2d-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Burst recipe from an energy-strike tutorial: a circular shape implodes with radial lines travelling inward; then comes a blank frame and a single frame of a simple radial gradient as the flash; then a ball of energy that blasts outward and dissipates quickly while its uneven linework scatters, breaks up as it thins and spreads like a ripple. A sweeping streak in the same post uses six key drawings plus a couple of break-up drawings and is shot on ones; the largest shape is drawn first, about halfway through the effect.",
+   "page": "http://flashfx.blogspot.com/2014/01/10-energy-strikes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In that tutorial the drawn core is recoloured white and the colour comes only from a glow applied to a duplicate layer underneath (the author compares it to a lightsaber blade). The glow layer is duplicated to intensify it; sample settings are blur 20 with strength 300, and for many tiny pieces the blur is lowered and the strength raised. The glow colour can change across the effect (orange before the flash frame, blue after).",
+   "page": "http://flashfx.blogspot.com/2014/01/10-energy-strikes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a stylised smoke burst the animator first decides size and speed (does it vanish quickly, or hit fast and then hang as slow dust?), draws the largest, most extreme drawing first and in-betweens toward it. The motion is a fast blast outward followed by a slower dissipation; the sample burst is 12 drawings all on ones. Puffs get larger as they come toward the camera.",
+   "page": "http://flashfx.blogspot.com/2008/12/2-smoke.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A stationary puff starts as a small cloud, expands quickly on ones, then breaks apart as holes grow from the centre outward, and the remains dissipate slowly on twos with very small spacing at the end. The author says a mixture of ones and twos generally works best. Key poses can be set on fours or sixes and then broken down frame by frame.",
+   "page": "http://flashfx.blogspot.com/2008/12/2-smoke.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reuse method for lingering or room-filling smoke: animate one puff, then place several copies whose start frames are staggered within about four to five frames, each varied in size, rotation and starting point, some flipped or slightly squashed, and a copy can hold its last few frames on twos to change its timing. Groups are nested into clusters to make an endless cycle; a simple layered smoke cycle in the post is 18 frames. Stacking many semi-transparent clusters softens the edges.",
+   "page": "http://flashfx.blogspot.com/2008/12/2-smoke.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shape-layer smoke recipe: build each puff from overlapping circles and stretched ovals of different proportions, move it upward while scaling from zero to full size, then shrink or drift it away; ease the keys; bend the path only slightly (no large S-curve, few keys). Copies are offset by a few frames and given different path directions because similar shapes at different speeds look better than synchronised ones. If the smoke rises too fast the whole thing is stretched to 200-250% duration, and only the useful section is looped.",
+   "page": "https://www.ibenlo.com/workshop/simple-2d-smoke-after-effects/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Smoke is drawn as rounded overlapping billows that grow while rising, fast at the source and slowing as it spreads. It should end by shrinking its inner shapes, thinning its edges or losing opacity rather than being removed abruptly. Value follows the source: smoke from fire is dark and heavy, steam is lighter and disappears quickly. A loop should be watched for about 30 seconds continuously to find hitches.",
+   "page": "https://www.moople.in/blog/2d-animation-class-how-to-create-effects-animation-for-fire-smoke-and-water/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three fire behaviours are distinguished: a stable-base fire whose flames converge inward as tips rise and vanish (low shape contrast, roughly 80% of the volume in an almost motionless core); an outward-shooting fire that works like a bubble inflating and being pushed up (build up, pour out, dissipate, base re-inflates); and a 'seaweed' flame that whips from side to side as it rises and thins at the tip. The base hardly moves and pours fire upward; pieces break off at a chosen point, then shrink and pop away while the rise continues at a steady rate. The shapes are S-curves turning into C-curves and back. Small flames are exaggerated less.",
+   "page": "https://flashfx.blogspot.com/2015/06/12-fire.html?m=1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bubble-guide method for a looping flame: on a guide layer animate a simple bubble that rises and grows, straight ahead; close the cycle by reusing the first drawings at the end; then draw the flame over it starting from the largest-bubble frame, with a fixed base. Flame tips should point the opposite way from the previous drawing; pieces break off and shrink following the vanishing bubble while the base regrows with the next bubble but never larger than the original drawing, which keeps the loop smooth. The first key is copied to the end temporarily as an onion-skin target and deleted afterwards. The example cycle is shown on twos.",
+   "page": "https://flashfx.blogspot.com/2015/06/12-fire.html?m=1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fire colouring convention in the same tutorial: yellow interior, orange outer shape, yellow outline (no outline at all in distant shots), with an inner shape kept animating inside the flame at all times.",
+   "page": "https://flashfx.blogspot.com/2015/06/12-fire.html?m=1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A small flame has a wide base on the ground line, a body that narrows upward and a tip that leans; an inner heat shape sits inside without touching the outline and changes less than the tip. The base stays almost constant from frame to frame so it reads as one object, and the flicker comes mainly from the lean of the tip plus one side lobe. Basic cycle: four frames with the tip left, centre, right, centre. A six-frame variant also changes height: tall, medium, tall, medium, short, medium. Mistakes listed: big changes of base width, changing every part at once, inner shape crossing the outline.",
+   "page": "https://zumola.com/drawing-practice/fire-animation-drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another written recipe gives a fire cycle of 8 to 12 drawings looped, on twos, made of teardrop tongues that rise, stretch, split and vanish with an S-curve lean. Three nested shapes are used (dark orange or red outside, orange-yellow middle, small bright core) with slightly offset timing so they do not move in lockstep, tongue size and speed are deliberately irregular, and embers drifting upward are added as a secondary element.",
+   "page": "https://www.moople.in/blog/2d-animation-class-how-to-create-effects-animation-for-fire-smoke-and-water/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A sprite guide's hand-drawn flame loop has only 4 frames with unequal durations of 110, 90, 120 and 80 ms, and one of the frames is a mirrored copy of another. Its simulated torch loop is 16 frames and its campfire 24 frames, both at 70 ms per frame; embers are emitted at a fractional rate so some frames spawn one and others none, and the palette runs from a dark outline colour to a white-hot core.",
+   "page": "https://skulitom.github.io/Pixelbolt/guides/pixel-art-fire-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand-animated snowfall is built from three layers. Background flakes are smaller, fainter and slower; foreground flakes are larger, perhaps slightly blurred, and faster. Flakes are simple dots or irregular blobs with variety, their appearances are staggered instead of synchronised, opacity can vary a little during the fall, a slight sideways drift is added when there is a breeze, and the loop works by letting flakes leave at the bottom and return at the top with matching first and last frames.",
+   "page": "https://www.lemon8-app.com/@emberberryart/7444895395576775224?region=us"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A three-layer snow demo on a 260 px tall stage uses: far layer 3 px dots at 0.6 opacity falling in 15 s with a 4.2 s sway; middle 5 px at 0.85 opacity, 10.5 s fall, 3.4 s sway; near 8 px at full opacity, 7.5 s fall, 2.7 s sway. So the near layer is about 2.7 times the size and twice the speed of the far one, and its sway is quicker. Thirty flakes fill the stage (40 in the storm variant), each with a soft bluish halo.",
+   "page": "https://purecss.com/falling-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Loop mechanics in that demo: the fall is linear and each flake travels the stage height plus a small margin larger than the biggest flake, so the jump back to the top happens outside the visible area. Negative start delays place every flake part-way through its fall on the first frame so the scene is already full. Each flake's fall time is multiplied by one of a few speed factors (0.88, 1, 1.08, 1.17) and it starts at one of seven different fractions of its path; flakes also fade in over the first 10% of the fall and out after 88% to hide the edges.",
+   "page": "https://purecss.com/falling-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Sway in the demo is a separate eased back-and-forth motion (ease in and out, alternating) whose width is proportional to the flake's own size, about 1.6 flake widths each side, so a 3 px far flake drifts roughly 5 px and an 8 px near flake roughly 13 px. The storm variant shortens fall times to about a third and moves each flake diagonally, 140 px sideways over one fall, with a static snow bank along the bottom.",
+   "page": "https://purecss.com/falling-snow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A pixel-art snow scene uses three depths: 150 small flakes at 24 px/s, 105 brighter flakes at 34 px/s and 40 large (2 px) flakes at 48 px/s, with colours from a bluish grey (#cdd6e8) through #f0f4fc to pure white for the nearest. Each flake's speed is multiplied by a random 0.85-1.15, the sway is 1.5-4 px wide at 0.3-0.7 Hz, each flake starts above the screen at its own random time, and landed flakes rest about half a second before falling again.",
+   "page": "https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A canvas snowfall example uses 100 flakes (60 suggested for a light fall, 150 for a dense one), radius 1-4 px, vertical speed 0.5-1.5 px per frame, a constant per-flake wind of up to 0.25 px per frame either way, and a sway term of 0.3 x sin(0.01 x y) added to x each frame; because sway depends on height, flakes at the same height sway in phase. Opacity is 0.3-0.8 per flake. A flake leaving the bottom reappears just above the top at a new random x, and one leaving a side edge wraps to the other side.",
+   "page": "https://effect-labs.com/en/effects/particles/snow-fall.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A ready-made snow asset for Clip Studio Paint is organised the same way: separate foreground, middle and background layers, with counts of 60, 120 and 240 given for the three layers, on a 3200 x 1800 canvas, looping once every 10 seconds.",
+   "page": "https://assets.clip-studio.com/en-us/detail?id=1889946"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Parallax scrolling comes from the multiplane camera of 1930s animation: layers that move faster are perceived as nearer to the camera. The article's sample animation moves the ground eight times as fast as the vegetation and the vegetation twice as fast as the clouds.",
+   "page": "https://en.wikipedia.org/wiki/Parallax_scrolling"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Encyclopedia facts relevant to drawing snow: what reaches the ground is usually aggregates of crystals clumped together, not single crystals; flurry, shower and storm name increasing duration and intensity; a blizzard is defined by strong wind and low visibility, and intensity is graded by visibility (light above 1 km, heavy below 0.5 km). The part of the article that was read gives no fall speed.",
+   "page": "https://en.wikipedia.org/wiki/Snow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Twinkling (scintillation) is the variation in apparent brightness, colour or position of a distant light seen through turbulent air. Point-like stars twinkle strongly, while planets, which show a small disc, hardly do because light from many points averages out. Twinkling is much stronger near the horizon than overhead. The article gives no rate or period.",
+   "page": "https://en.wikipedia.org/wiki/Twinkling"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The rays drawn around a bright star are diffraction spikes, an artefact of light bending around straight edges in the optics. An aperture with an even number of blades gives that many spikes (4 blades give 4, 6 give 6) and an odd number gives twice as many (5 give 10). Star or cross-screen filters produce the same pointed-star look on purpose.",
+   "page": "https://en.wikipedia.org/wiki/Diffraction_spike"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A night-sky tutorial twinkles each star with two independent animations: a deliberately uneven scale animation of 5 s played back and forth (x and y scaled differently, between about 0.2 and 1.6) and an opacity animation from 1 to 0.1 over 2 s, also back and forth. The different durations stop the two from repeating together. Stars in sync look artificial, so every star gets a negative start delay between 0 and 4 s, which starts it part-way through its cycle with no waiting. The sky has 250 small stars.",
+   "page": "https://georgiee.github.io/stargazers-twinkling-sky/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second starfield example scatters 800 stars of 1-3 px at random positions and scales each from 1 to 1.5 and back, with a duration of 1 to 5 seconds and a delay of 1 to 5 seconds chosen per star, and a soft halo (about 5 px blur) at the bright end.",
+   "page": "https://yossiabramov.com/blog/vanilla-js-starry-night/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A third example on natural variation gives each star its own size (2-7 px), glow blur (8-28 px), twinkle duration (0.6-1.8 s, eased, alternating direction) and a negative delay of up to one full cycle. Its particle-burst demo picks, per particle, a direction anywhere on the circle, a travel distance of 220-290 px, a duration of 1.2-1.8 s and a start delay of 0-160 ms. The general advice is to vary position, angle, size, opacity, distance, duration and start time for decorative particles.",
+   "page": "https://ics.media/en/entry/261001/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand-drawn magic sparkle is planned as particles that appear slowly, converge on the centre while speeding up, then burst outward. The implosion is exposed 7, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1 (a long first hold, then twos, then ones: 25 frames at 24 fps), and the explosion is on ones. The steady state is a loop of six rays, each with four key poses that rotate one into the next, held two frames each, so the loop is 8 frames.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7666"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Glow for that sparkle: the drawn sparkle folder is duplicated, recoloured, blurred with a Gaussian blur and set to the additive 'Add (Glow)' blend mode above the other layers; the blur is light during the implosion and strongest during the explosion. A warm airbrushed tint and a yellow 'light' layer in Add (Glow) are clipped to the drawing, and a white circle is drawn frame by frame at the centre as it explodes.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7666"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A looping 'sparkle burst' preset is assembled from layers that start 0.02-0.14 s apart: one afterglow that grows as it ages, one flash/ring, one core that swells then shrinks, 14 large four-point twinkles and 22 small ones that swell, spin, slow down by drag and shrink away, 90 specks of glitter dust that fall under gravity, and 21 late glints in four timed groups. Colours run from white at birth to orange or gold; most layers are additive. The whole loop lasts 1.2 s (36 frames at 30 fps).",
+   "page": "https://particlefx.studio/effects/sparkle-burst"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chasing decorative lights do not move; whole groups ('channels') switch in order. Chase: one channel is on at a time and the lit position steps through the channels and repeats. Build-up: channels come on one after another and stay lit until all are on, then everything resets. Bounce: the sequence runs forward and then back. Flasher: a single circuit pulses. More channels look smoother (four is smoother than three). The slowest dial setting is roughly 1-3 s per step; the fastest is a rapid flicker that looks almost constantly on. One multi-function unit lists slow chase, fast chase, twinkle, shimmer, slow glow, cross fade and all on.",
+   "page": "https://thechristmaslightemporium.com/blogs/all-about-christmas-lights/how-christmas-light-chase-controllers-work"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A beginner loop tutorial runs 24 frames at 8 fps (3 s). Glowing objects pulse by opacity with smooth interpolation: 100% at frames 1, 13 and 24 and about 23% at frames 7 and 18. Lights that blink use hold (stepped) interpolation, switching between 100% and 0% on single frames. Sparkles get the same opacity pulse plus a small up-and-down position change. The loop closes because frame 1 and the last frame carry identical values, and the last key must sit at the very end of the timeline or the animation stalls for a frame.",
+   "page": "https://tips.clip-studio.com/en-us/articles/9781"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bloom imitates a camera artefact: no lens focuses perfectly, so very bright areas spill fringes of light past their borders, which makes the light seem intense. It is most visible where a very bright area meets a much darker one, and it is produced by blurring the bright image (a Gaussian blur approximates an imperfect lens). The article notes the effect was widely overused in games of the late 2000s.",
+   "page": "https://en.wikipedia.org/wiki/Bloom_(shader_effect)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A painted glow is built from concentric white discs on black: large, medium and small, with the largest blurred most and the outer ones at about 50% opacity so the halo stays faint and the core brightest. It is applied additively (Add; Screen is the alternative when compositing a glow painted on black). Saturated colours are used because stacked additive strokes clip toward white, giving a white centre with a coloured fringe; glow only shows over a dark background. Core and halo are kept on separate layers so each can be animated on its own.",
+   "page": "https://www.styleframe.ai/blog/how-to-make-a-glow-brush-in-procreate"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cold-weather breath: it is invisible for the first 2-3 inches in front of the mouth and should fade in rather than appear at full strength; it is made of wisps like cirrus cloud, not soft round blobs; it takes the colour of the light behind the subject rather than pure white; its opacity is patchy; it swirls and is bent by wind instead of travelling straight; successive breaths differ a lot in visibility; and it should be used sparingly because it pulls the eye.",
+   "page": "https://blog.pond5.com/15996-animate-cold-weather-breath-like-pro/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A looping guide separates seamless loops, whose end frame matches the start so the join is invisible (bouncing ball, wheel, blinking lights), from cyclical loops that repeat with natural variation, pauses or a visible reset (breathing, flickering fire, waves). It recommends planning the end first, working at 12 fps, starting from a three-drawing loop A, B, C and back to A, then adding one in-between between each pair, keeping the movement simple with arcs and eases, adding subtle motion so the loop is not robotic, and previewing on repeat early and often.",
+   "page": "https://animationclub.school/blog/how-to-create-looping-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Criteria for a 'perfect' loop from a motion-capture guide: start and end poses match (the first and last keys should differ slightly rather than be exact duplicates), motion curves do not spike or flatten at the join so velocity does not change suddenly, and stepping through the join frame by frame still looks right. Its loop tool closes a cycle by spreading the difference between first and last frame across the whole clip. A flickering candle is given as a short loop with three different key shapes; short loops suit games, and realism needs a longer loop or small random deviations.",
+   "page": "https://www.rokoko.com/insights/loop-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Exposure rates at 24 fps: ones are 24 drawings a second, twos 12, threes 8. Twos are the default for character acting; ones are for fast action, camera pans, scrolling backgrounds and smoothly sliding objects; threes and longer holds are for slow or stylised motion. Rates are mixed inside one film. Fast objects on twos strobe (they look like separate copies), and a camera pan on twos stutters, so the camera stays on ones even when the characters are on twos.",
+   "page": "https://animperia.com/learn/animating-on-twos"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A frame-rate guide repeats the same exposure definitions and adds that holds and loops are what keep the drawing count down (a 10-second shot at 12 fps is 120 frames but far fewer drawings), that slow background pans belong on ones because they judder on twos, and that at 12 fps a hold needs about 4-8 frames for a pose to read.",
+   "page": "https://flipanimation.app/guides/animation-frame-rate/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Worked spacing example from a timing guide: 200 px covered in 8 frames is 25 px per frame when even, but with slow-out and slow-in the gaps are 6.25, 18.75, 31.25, 43.75, 43.75, 31.25, 18.75, 6.25 px. Three drawings take 6 frames on twos and 3 frames on ones, so the exposure rate changes the speed of the same drawings.",
+   "page": "https://www.star-beast.com/guides/timing-and-spacing-explained.html"
+  }
+ ],
+ "skills": [
+  {
+   "name": "fx-three-beat-timing",
+   "title": "Time a one-shot effect as anticipation, impact, dissipation with a short front and a long tail",
+   "vi": "Chia thời gian một hiệu ứng: lấy đà, bùng nổ, tan dần (đầu ngắn, đuôi dài)",
+   "kind": "principle",
+   "goal": "Give any burst, puff, flash or sparkle a readable shape in time instead of an even fade.",
+   "steps": [
+    "Decide the total length in seconds first (small spark 0.2-0.5 s, heavy hit 0.5-1 s, burst with smoke 0.8-2 s), then convert to frames.",
+    "Spend at most about a third of it on anticipation plus impact; give the rest to dissipation.",
+    "Keep the impact to 1-2 frames at 24 fps and make it the brightest and largest drawing.",
+    "Optionally hold the peak (1-4 frames) or use a shape hold: pop to full size, stay, then shrink.",
+    "Let the tail slow down: big spacing right after the impact, tiny spacing at the end.",
+    "End on a completely empty frame; never leave a last drawing that blinks off.",
+    "If the effect has several parts (flash, ring, smoke, specks), start them a frame or two apart so they do not peak together."
+   ],
+   "why": "The eye needs a warning, a clear peak and time to watch the energy drain; equal beats or an even fade look mechanical.",
+   "pitfalls": [
+    "Equal time for each beat.",
+    "A tail longer than the gap before the next effect, so effects pile up.",
+    "Ending with a still-visible drawing."
+   ],
+   "tools": [
+    "exposure sheet at 24 fps"
+   ],
+   "params": {
+    "anticipation_24fps": "2-6 frames",
+    "impact_flash_24fps": "1-2 frames",
+    "hold_24fps": "1-4 frames",
+    "burst_expand_24fps": "2-7 frames",
+    "dissipation_24fps": "7-24 frames",
+    "front_share": "anticipation + impact <= 1/3 of total",
+    "example": "2 wind-up, 1 flash, 6 fade"
+   },
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "three beats"
+    },
+    {
+     "obs": 1,
+     "what": "one-third rule and 2-1-6 example"
+    },
+    {
+     "obs": 2,
+     "what": "frame table"
+    },
+    {
+     "obs": 3,
+     "what": "hold types"
+    },
+    {
+     "obs": 4,
+     "what": "end empty"
+    },
+    {
+     "obs": 5,
+     "what": "offset the parts"
+    },
+    {
+     "obs": 12,
+     "what": "same shape in an orb example"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-design-clusters-no-popcorn",
+   "title": "Design FX from a few tracked blobs, with an irregular edge and big-medium-small pieces",
+   "vi": "Thiết kế hiệu ứng từ vài khối tròn được theo dõi, viền không đều, có mảnh to-vừa-nhỏ",
+   "kind": "principle",
+   "goal": "Make smoke, dust, vapour and magic shapes that read as a silhouette and stay coherent from drawing to drawing.",
+   "steps": [
+    "Rough the mass as 3-6 overlapping circles or ovals of different sizes; draw the largest, most extreme drawing first.",
+    "Track every circle through the effect: each one moves, grows and fades on its own path.",
+    "Trace the outline around the cluster, varying the size of the bumps; never repeat one arc all the way round.",
+    "Check the shape with glow and transparency off; if it does not read, fix the shape, not the glow.",
+    "Move pieces on curved paths; let shapes pass through S-curve and C-curve stages rather than staying symmetric.",
+    "Give particles a job (rise, orbit, fall, be pulled in) and mix large, medium and tiny ones.",
+    "Use two or more overlapping layers when the effect should feel like a volume."
+   ],
+   "why": "An effect is a record of energy moving through matter; tracked blobs keep that motion consistent, while uneven edges and mixed sizes stop the pattern-like look that betrays a drawn cloud.",
+   "pitfalls": [
+    "'Popcorn' edges made of equal scallops.",
+    "Random particle scatter with no behaviour.",
+    "Relying on glow to make a weak shape readable.",
+    "A single flat transparent layer."
+   ],
+   "tools": [
+    "circle/sphere construction",
+    "silhouette test"
+   ],
+   "params": {
+    "spheres_per_cloud": "up to 6 in the lesson's exercise",
+    "layers": ">= 2, 3+ for large clouds",
+    "bump_size_ratio": "roughly 1 : 0.6 : 0.35 for big, medium, small (heuristic, not from source)"
+   },
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "dustballs and popcorn"
+    },
+    {
+     "obs": 10,
+     "what": "layers for volume"
+    },
+    {
+     "obs": 11,
+     "what": "silhouette, curved paths, particle sizes"
+    },
+    {
+     "obs": 16,
+     "what": "largest drawing first"
+    },
+    {
+     "obs": 19,
+     "what": "overlapping circles and ovals"
+    },
+    {
+     "obs": 21,
+     "what": "S to C curves"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-exposure-ones-then-longer",
+   "title": "Expose FX on ones at the hit, twos in the middle, longer holds as it fades",
+   "vi": "Phơi hình hiệu ứng: ones lúc va chạm, twos ở giữa, giữ lâu dần khi tan",
+   "kind": "technique",
+   "goal": "Choose how many frames each FX drawing is held so fast parts are crisp and slow parts are cheap and calm.",
+   "steps": [
+    "Put the impact or burst drawings on ones.",
+    "Follow with a few drawings on twos as the shape billows.",
+    "Stretch the fade over progressively longer holds (fours, eights and more) or very small spacing on twos.",
+    "Keep ambient cycles (flame, smoke column, sparkle idle) on twos.",
+    "Keep anything that slides smoothly or follows a camera move (falling snow, drifting haze, a pan) on ones.",
+    "FX layers may use a different rate from the character layer; only the frames where they touch must agree."
+   ],
+   "why": "Short fast events strobe on twos, while slow diffuse shapes gain nothing from 24 drawings a second; the rate change itself adds the fast-then-slow feel.",
+   "pitfalls": [
+    "Snow or drifting layers moved on twos judder.",
+    "A whole puff on twos loses the snap of the first frames.",
+    "Holding a large high-contrast drawing too long makes it look frozen."
+   ],
+   "tools": [
+    "exposure sheet"
+   ],
+   "params": {
+    "impact": "ones",
+    "transition": "twos, briefly",
+    "dispersal": "4s, 8s, 16s, 32s",
+    "flame_cycle": "twos",
+    "implosion_example": "holds of 7,2,2,2,2,2,2,1,1,1,1,1,1 frames"
+   },
+   "requires": [
+    "sk:anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "ones, twos, then fours and longer"
+    },
+    {
+     "obs": 17,
+     "what": "expand on ones, dissipate on twos"
+    },
+    {
+     "obs": 41,
+     "what": "exposure list for an implosion"
+    },
+    {
+     "obs": 22,
+     "what": "flame cycle on twos"
+    },
+    {
+     "obs": 25,
+     "what": "fire on twos"
+    },
+    {
+     "obs": 51,
+     "what": "ones for pans and sliding objects"
+    },
+    {
+     "obs": 52,
+     "what": "pans judder on twos"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-loop-closure",
+   "title": "Close a cycle: last drawing leads into the first, with matching speed at the seam",
+   "vi": "Khép vòng lặp: hình cuối dẫn vào hình đầu, tốc độ khớp ở chỗ nối",
+   "kind": "technique",
+   "goal": "Make any FX cycle repeat with no pop, stall or jump.",
+   "steps": [
+    "Plan the end before drawing: decide the cycle length N and what state frame 1 is in.",
+    "While in-betweening the last drawings, show the first drawing as an onion-skin target (copy it to the end temporarily, then remove it).",
+    "Do not leave a duplicate of frame 1 as the last frame of the cycle; the frame after the last is frame 1.",
+    "Match direction and speed across the seam, not only the pose: the spacing from last to first must equal the neighbouring spacings.",
+    "Keep the cycle from growing: nothing in the loop may end bigger, higher or brighter than it started.",
+    "For keyframed values (opacity, scale) give the first and last keys the same value and put the last key on the true end of the range.",
+    "Play it on repeat for about 30 seconds and step through the seam one frame at a time."
+   ],
+   "why": "A loop is invisible only if both position and velocity are continuous at the join; a repeated frame causes a one-frame stall and a mismatch causes a pop.",
+   "pitfalls": [
+    "Duplicated first/last drawing gives a hiccup each time round.",
+    "Easing into the last frame of a motion that should be constant.",
+    "A cycle so short and regular that it looks robotic; add a second, different-length cycle on top."
+   ],
+   "tools": [
+    "onion skin",
+    "repeat playback"
+   ],
+   "params": {
+    "starter_cycle": "3 drawings A-B-C-A, then one in-between each",
+    "test": "about 30 s of continuous playback",
+    "typical_ambient_loop": "1-4 s"
+   },
+   "evidence": [
+    {
+     "obs": 49,
+     "what": "seamless vs cyclical, 3-drawing loop"
+    },
+    {
+     "obs": 50,
+     "what": "three criteria; first and last not exact duplicates"
+    },
+    {
+     "obs": 22,
+     "what": "copy first key to the end as reference, never exceed original size"
+    },
+    {
+     "obs": 45,
+     "what": "identical end values; stall if last key not at the end"
+    },
+    {
+     "obs": 20,
+     "what": "30-second test"
+    },
+    {
+     "obs": 4,
+     "what": "check the seam; ambient loop length"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-desync-instances",
+   "title": "Desynchronise repeated FX with phase offsets, varied periods and varied size",
+   "vi": "Làm lệch pha các bản sao hiệu ứng: lệch thời điểm, chu kỳ và kích cỡ",
+   "kind": "technique",
+   "goal": "Turn one small cycle into a believable field (stars, flakes, puffs, bulbs) without drawing more cycles.",
+   "steps": [
+    "Give every instance a start offset inside its cycle (a 'negative delay') so the scene is already populated on frame 1.",
+    "Vary the period per instance within a range instead of using one period for all.",
+    "Layer two cycles of different length on the same instance (for example scale and brightness) so the combination repeats rarely.",
+    "Vary size, rotation, mirror and position per copy; for puffs stagger starts by a few frames.",
+    "Draw all the random values from a seeded generator so every render is identical."
+   ],
+   "why": "Identical instances moving in step look artificial; offsets cost nothing and hide the shortness of the underlying cycle.",
+   "pitfalls": [
+    "All copies starting on frame 1 gives a visible wave.",
+    "Periods that do not divide the shot loop length break the seam.",
+    "Too large a variation in speed inside one depth layer destroys the depth reading."
+   ],
+   "tools": [
+    "seeded random.Random"
+   ],
+   "params": {
+    "star_delay": "0 to one full cycle (examples: up to 4 s, or up to 1.8 s)",
+    "puff_stagger": "about 4-5 frames between copies",
+    "speed_jitter": "x0.85-1.15 per flake",
+    "two_cycle_example": "5 s scale cycle with 2 s opacity cycle"
+   },
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "negative delays and two durations"
+    },
+    {
+     "obs": 40,
+     "what": "per-star duration and delay ranges"
+    },
+    {
+     "obs": 39,
+     "what": "random duration per star"
+    },
+    {
+     "obs": 18,
+     "what": "staggered copies varied in size and rotation"
+    },
+    {
+     "obs": 19,
+     "what": "offset copies"
+    },
+    {
+     "obs": 29,
+     "what": "start part-way through the fall"
+    },
+    {
+     "obs": 31,
+     "what": "speed jitter"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-snow-depth-layers",
+   "title": "Build falling snow in three depth layers: far small, faint and slow; near large and fast",
+   "vi": "Tuyết rơi ba lớp chiều sâu: xa thì nhỏ, mờ, chậm; gần thì to, nhanh",
+   "kind": "technique",
+   "goal": "Give a flat snowfall depth and a calm, natural rhythm.",
+   "steps": [
+    "Make three layers (objects): far, middle, near, placed behind and in front of the characters as needed.",
+    "Far layer: the most flakes, the smallest dots, lowest opacity and slowest fall.",
+    "Near layer: the fewest flakes, the largest dots, full opacity, fastest fall, optionally soft-edged.",
+    "Scale size and speed together from far to near, about 1 : 1.7 : 2.7 in size and 1 : 1.4 : 2 in speed.",
+    "Add a small sideways sway per flake, wider for near flakes, with a period of a few seconds and its own phase.",
+    "Jitter each flake's speed by about 15% either way and vary flake shape slightly (dots and small blobs).",
+    "For wind, add the same constant sideways velocity to a whole layer; for a storm make it fast and diagonal."
+   ],
+   "why": "Faster and larger reads as nearer (parallax); matched size and speed ratios keep the three layers looking like one snowfall seen at different distances.",
+   "pitfalls": [
+    "One layer with one speed looks like a scrolling texture.",
+    "Near flakes too many or too opaque hide the characters.",
+    "Perfectly round identical dots in a grid-like spread."
+   ],
+   "tools": [
+    "three GP layers or objects",
+    "seeded random"
+   ],
+   "params": {
+    "sizes_px_on_260px_stage": "3 / 5 / 8",
+    "opacity": "0.6 / 0.85 / 1.0",
+    "fall_time_per_screen_height": "15 s / 10.5 s / 7.5 s",
+    "sway_period": "4.2 s / 3.4 s / 2.7 s",
+    "sway_amplitude": "about 1.6 flake widths each side (other example: 1.5-4 px at 0.3-0.7 Hz)",
+    "counts_far_to_near": "150/105/40 or 240/120/60 (roughly 4 : 2 : 1)",
+    "speed_jitter": "x0.85-1.15",
+    "pixel_example_speeds": "24 / 34 / 48 px/s"
+   },
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "three layers and their qualities"
+    },
+    {
+     "obs": 28,
+     "what": "sizes, opacities, fall and sway times"
+    },
+    {
+     "obs": 30,
+     "what": "sway proportional to size; storm"
+    },
+    {
+     "obs": 31,
+     "what": "counts, speeds, colours, jitter"
+    },
+    {
+     "obs": 33,
+     "what": "60/120/240 on three layers"
+    },
+    {
+     "obs": 34,
+     "what": "faster reads as nearer"
+    },
+    {
+     "obs": 32,
+     "what": "single-layer ranges"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-snow-wrap-loop",
+   "title": "Loop snowfall by wrapping flakes off-screen with whole-number cycles",
+   "vi": "Lặp tuyết rơi bằng cách cho bông tuyết quay vòng ngoài khung, số vòng nguyên",
+   "kind": "technique",
+   "goal": "Make a snowfall of any length that loops with no seam and is full from the first frame.",
+   "steps": [
+    "Let each flake travel a path taller than the frame: frame height plus a margin bigger than the largest flake, so the jump back to the top is never visible.",
+    "Use constant (linear) fall speed.",
+    "Start each flake at its own fraction of the path so the frame is full at frame 1.",
+    "For a loop of N frames, choose each flake's speed so it completes a whole number of passes in N frames, and its sway a whole number of swings.",
+    "Optionally fade each flake in during the first 10% and out during the last 12% of its path when the top and bottom edges are in view.",
+    "Wrap sideways too if wind carries flakes across the frame."
+   ],
+   "why": "Position computed modulo the path length is identical at frame 1 and frame N+1 when the number of passes is an integer, so the loop closes exactly without matching drawings by hand.",
+   "pitfalls": [
+    "Wrapping inside the visible area shows flakes popping.",
+    "Non-integer passes per loop make every flake jump at the seam.",
+    "A 'falling in from an empty sky' start when the shot should open mid-snowfall."
+   ],
+   "tools": [
+    "modulo arithmetic on y"
+   ],
+   "params": {
+    "path": "frame height + margin (example margin 12 px for an 8 px flake)",
+    "loop_length_example": "10 s for a three-layer loop",
+    "fade_in_out": "first 10% / after 88% of the path",
+    "integer_passes": "speed = k * path / N with k = 1, 2, 3 by layer (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-snow-depth-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "off-screen wrap, negative delays, edge fades"
+    },
+    {
+     "obs": 32,
+     "what": "wrap to top at random x, side wrap"
+    },
+    {
+     "obs": 27,
+     "what": "exit bottom, re-enter top"
+    },
+    {
+     "obs": 33,
+     "what": "10-second loop"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-star-twinkle",
+   "title": "Twinkle stars with small, slow, unsynchronised changes of size and brightness",
+   "vi": "Sao lấp lánh: đổi nhẹ cỡ và độ sáng, chậm, mỗi ngôi sao một nhịp",
+   "kind": "technique",
+   "goal": "Animate a night sky so it feels alive without flashing.",
+   "steps": [
+    "Scatter many small dots at random positions with a few sizes; keep most tiny.",
+    "For each star animate brightness between full and a low value, and scale between about 1 and 1.5, going forth and back.",
+    "Give each star its own period in the range of roughly 1-5 s and its own phase.",
+    "Run size and brightness on different periods so the pattern does not repeat exactly.",
+    "Twinkle stars low in the sky more than those high up; keep a planet or the moon steady.",
+    "Add a soft halo that follows the brightness for the few brightest stars; add four or six rays only on hero stars."
+   ],
+   "why": "Real twinkling is irregular brightness change of point sources, stronger near the horizon; periods shorter than about a second read as strobing.",
+   "pitfalls": [
+    "All stars pulsing together.",
+    "Periods under one second look like a strobe.",
+    "Large scale changes make stars look like blinking lamps."
+   ],
+   "tools": [
+    "seeded random",
+    "per-star phase"
+   ],
+   "params": {
+    "size_px": "1-3 (larger example 2-7)",
+    "scale_range": "1.0-1.5",
+    "opacity_range": "1.0 down to 0.1 (gentler example 100% to about 23%)",
+    "period": "1-5 s per star (other example 0.6-1.8 s each way)",
+    "count": "250-800 on a full web page",
+    "halo_blur": "5-28 px",
+    "rays": "4 or 6"
+   },
+   "requires": [
+    "sk:fx-desync-instances"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "scale + opacity on 5 s and 2 s"
+    },
+    {
+     "obs": 39,
+     "what": "sizes, scale 1-1.5, 1-5 s"
+    },
+    {
+     "obs": 40,
+     "what": "ranges for size, glow, duration"
+    },
+    {
+     "obs": 36,
+     "what": "what twinkling is; horizon; planets steady"
+    },
+    {
+     "obs": 37,
+     "what": "4 or 6 rays"
+    },
+    {
+     "obs": 45,
+     "what": "opacity pulse 100% to 23%"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-sparkle-pop-swell-shrink",
+   "title": "Animate a sparkle or glint: pop in, swell, turn, shrink away",
+   "vi": "Tia lấp lánh: bật ra, phình to, xoay, co lại rồi biến mất",
+   "kind": "technique",
+   "goal": "Draw the short four-point glint used on ornaments, snow crystals, eyes and 'ta-da' moments.",
+   "steps": [
+    "Draw a four-point star with thin concave arms; keep the core white.",
+    "Pop it in small on the first drawing, reach full size within two or three drawings.",
+    "Rotate it a little while it is visible (or cycle its rays through a few poses).",
+    "Shrink it to nothing instead of fading; finish on an empty frame.",
+    "For a steady sparkle, loop a few ray poses on twos.",
+    "Scatter several glints with staggered starts and different sizes; mix big ones with many small ones.",
+    "Colour from white at birth toward warm gold or orange as it dies; add an additive blurred copy as glow."
+   ],
+   "why": "A glint is a tiny one-shot effect: a fast swell gives the flash and a shrink gives a clean exit that needs no transparency.",
+   "pitfalls": [
+    "Fading by opacity only looks soft and slow.",
+    "All glints the same size and timing.",
+    "Leaving the last small drawing on screen."
+   ],
+   "tools": [
+    "scale about the star's centre",
+    "additive glow layer"
+   ],
+   "params": {
+    "steady_loop": "6 rays x 4 key poses on twos = 8 frames",
+    "burst_mix": "14 large + 22 small twinkles + 90 dust specks in one preset",
+    "stagger": "0.02-0.14 s between layers",
+    "burst_total": "1.2 s",
+    "single_glint_exposure": "about 2 frames in, 2-4 hold/turn, 4-6 shrink at 24 fps (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-three-beat-timing"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "ray loop of 8 frames"
+    },
+    {
+     "obs": 43,
+     "what": "swell, spin, drag, shrink; counts and colours"
+    },
+    {
+     "obs": 3,
+     "what": "shape hold: pop, stay, shrink"
+    },
+    {
+     "obs": 42,
+     "what": "additive blurred duplicate"
+    },
+    {
+     "obs": 37,
+     "what": "pointed-star look"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-fairy-lights-patterns",
+   "title": "Blink fairy lights as channel patterns: chase, build-up, bounce, twinkle",
+   "vi": "Đèn dây nhấp nháy theo kênh: đuổi, sáng dần, dội lại, lấp lánh",
+   "kind": "technique",
+   "goal": "Animate a string of bulbs so it looks like real decorative lighting.",
+   "steps": [
+    "Assign every bulb a channel number (for a travelling look: bulb index modulo the channel count).",
+    "Chase: light one channel at a time and step to the next at a fixed interval; repeat.",
+    "Build-up: switch channels on one by one and keep them lit; when all are on, switch all off and restart.",
+    "Bounce: run the chase forward, then backward.",
+    "Twinkle: give random bulbs their own slow on/off timers that drift out of step.",
+    "Switch states with stepped (hold) changes for a hard blink or with a short ramp for a 'slow glow'.",
+    "Drive each bulb's halo and core brightness from the same on/off value."
+   ],
+   "why": "Real chasing lights are whole groups switched in sequence; the eye joins the steps into travel, and more channels make the travel smoother.",
+   "pitfalls": [
+    "Two channels only alternate and read as flicker, not travel.",
+    "A step so fast that bulbs look permanently on.",
+    "Interpolating a blink smoothly when a hard switch is wanted."
+   ],
+   "tools": [
+    "stepped keyframes",
+    "per-bulb channel index"
+   ],
+   "params": {
+    "channels": "3-4 for a chase (4 smoother than 3)",
+    "slow_step": "about 1-3 s per channel at the slowest setting",
+    "cosy_default": "4 channels, 12 frames per step at 24 fps, cycle 48 frames (heuristic, not from source)",
+    "blink_keys": "100% / 0% on single frames with hold interpolation"
+   },
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "patterns, channel count, speeds"
+    },
+    {
+     "obs": 45,
+     "what": "hold interpolation for blinking lights"
+    },
+    {
+     "obs": 49,
+     "what": "blinking lights as a seamless loop"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-glow-core-halo",
+   "title": "Build a glow from a white core and nested soft halos added over dark",
+   "vi": "Vầng sáng: lõi trắng và các quầng mềm lồng nhau, cộng sáng trên nền tối",
+   "kind": "technique",
+   "goal": "Make lamps, bulbs, candles, stars and magic look like they emit light.",
+   "steps": [
+    "Keep the light's core shape white or near white.",
+    "Put the colour in the halo: a saturated hue, not a pale one.",
+    "Nest two or three halos: small and strong, medium, large and faint (about half strength).",
+    "Blend halos additively (or Screen) and place them over a dark background.",
+    "Keep core and halo as separate layers so each can pulse or flicker on its own.",
+    "Add a weaker tint of the same colour on nearby surfaces and on the character.",
+    "Use glow on few things; for many tiny lights use a tighter, stronger halo."
+   ],
+   "why": "Bloom is light spilling past the edge of something much brighter than its surroundings, so a clipped white centre with a coloured fringe on a dark ground is what reads as brightness.",
+   "pitfalls": [
+    "Pale halo colours go muddy or invisible.",
+    "Glow on a light background does not read.",
+    "Glow on everything flattens the picture.",
+    "Letting the glow carry a shape that does not read on its own."
+   ],
+   "tools": [
+    "additive blend",
+    "blurred duplicate layer",
+    "radial gradient"
+   ],
+   "params": {
+    "halo_layers": "3 (large, medium, small)",
+    "outer_opacity": "about 50%",
+    "blend": "Add, or Screen for a softer non-clipping result",
+    "intensify": "duplicate the glow layer",
+    "idle_pulse": "scale 100% to 105% and back",
+    "radius_ratio": "core : inner : outer about 1 : 2 : 4 (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:gp-glow-and-blur-effects",
+    "sk:gp-gradient-fill-color-ramp"
+   ],
+   "evidence": [
+    {
+     "obs": 47,
+     "what": "concentric discs, 50%, Add, saturated colour, separate layers"
+    },
+    {
+     "obs": 46,
+     "what": "why bloom appears"
+    },
+    {
+     "obs": 15,
+     "what": "white core, colour from glow, duplicate to intensify"
+    },
+    {
+     "obs": 13,
+     "what": "core, inner, outer, environmental light"
+    },
+    {
+     "obs": 42,
+     "what": "blurred additive duplicate"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "fx-candle-flame-flicker",
+   "title": "Flicker a candle flame: fixed base, leaning tip, three or more shapes, uneven holds",
+   "vi": "Ngọn nến bập bùng: gốc cố định, ngọn nghiêng, ít nhất ba hình, giữ hình không đều",
+   "kind": "technique",
+   "goal": "Animate a small steady flame (candle, lantern, match) as a short loop.",
+   "steps": [
+    "Draw the flame as a teardrop: wide stable base, narrowing body, leaning tip; add an inner brighter shape that never touches the outline.",
+    "Keep the base width almost unchanged in every drawing.",
+    "Make at least three different drawings; a basic cycle is tip left, centre, right, centre.",
+    "For more life add height changes: tall, medium, tall, medium, short, medium.",
+    "Move the inner shape less than the outline.",
+    "Hold the drawings for slightly different lengths, or reorder them now and then, so the loop is not metronomic.",
+    "Mirror a drawing to get an extra one cheaply.",
+    "Let the halo and the light on nearby surfaces follow the flame height with a small change."
+   ],
+   "why": "A small flame is mostly a still core with a restless tip; changing only the tip keeps it one object, and uneven timing hides how few drawings there are.",
+   "pitfalls": [
+    "Changing the base width or every part at once makes it jump.",
+    "Only two drawings read as a glitch.",
+    "Exaggerating a small flame as much as a bonfire."
+   ],
+   "tools": [
+    "3-6 flame drawings",
+    "mirror"
+   ],
+   "params": {
+    "cycle_drawings": "3 key shapes minimum; 4 (L, C, R, C) or 6 with height changes",
+    "frame_durations_example": "110, 90, 120, 80 ms for a 4-frame loop",
+    "at_24fps": "hold each drawing 2-3 frames, uneven (heuristic, not from source)",
+    "halo_change": "about 5% in size with the flame (heuristic, not from source)"
+   },
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "base, tip, inner shape, 4- and 6-frame cycles"
+    },
+    {
+     "obs": 26,
+     "what": "4 frames with unequal durations and a mirrored frame"
+    },
+    {
+     "obs": 50,
+     "what": "candle as three key shapes"
+    },
+    {
+     "obs": 21,
+     "what": "stable base with a barely moving core; small flames less exaggerated"
+    },
+    {
+     "obs": 12,
+     "what": "100-105% breathing scale"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation",
+   "requires": []
+  },
+  {
+   "name": "fx-fire-cycle-bubble-guide",
+   "title": "Animate a larger fire as rising bulges that pinch off, shrink and pop",
+   "vi": "Lửa lớn: các bọng lửa dâng lên, tách ra, co lại và tắt",
+   "kind": "technique",
+   "goal": "Make a looping fireplace, campfire or torch flame with upward flow.",
+   "steps": [
+    "On a guide, animate a bubble that starts at the base, rises and grows, then leaves; make it cycle.",
+    "Draw the flame around the bubble starting from the frame where the bubble is largest, base fixed.",
+    "Each drawing, push the bulge upward at a steady rate; point the tips the opposite way to the previous drawing.",
+    "Pick a height where a piece pinches off; over the next drawings that piece shrinks and pops away.",
+    "Let the base swell again as the next bubble starts, never beyond the first drawing's size.",
+    "Animate an inner lighter shape inside at all times; nest outer, middle and core shapes with slightly offset timing.",
+    "Expose on twos; add a few embers drifting up as a secondary element."
+   ],
+   "why": "Fire pours upward like a liquid: the base feeds bulges that rise, thin and separate. Following one bulge gives the drawings direction, and reusing the first drawing as the target closes the loop.",
+   "pitfalls": [
+    "A flame that only wiggles in place has no upward flow.",
+    "Base growing over the cycle breaks the loop.",
+    "All tongues the same size and speed."
+   ],
+   "tools": [
+    "guide layer",
+    "onion skin of previous drawing only"
+   ],
+   "params": {
+    "cycle_drawings": "8-12 on twos (16-24 frames at 24 fps)",
+    "sim_examples": "torch 16 frames, campfire 24 frames at 70 ms",
+    "colours": "yellow inside, orange outside; dark orange/red, orange-yellow, bright core in the three-shape version",
+    "shape_change": "every 1-2 frames in a fast fire"
+   },
+   "requires": [
+    "sk:fx-loop-closure"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "bubble-guide steps"
+    },
+    {
+     "obs": 21,
+     "what": "pour upward, break off, shrink, pop"
+    },
+    {
+     "obs": 23,
+     "what": "colours and inner shape"
+    },
+    {
+     "obs": 25,
+     "what": "8-12 drawings, three layers, twos, embers"
+    },
+    {
+     "obs": 26,
+     "what": "16- and 24-frame loops"
+    },
+    {
+     "obs": 5,
+     "what": "fire changes every frame or two"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-smoke-puff-expand-breakup",
+   "title": "Animate a puff: burst out fast, billow, open holes from the centre, thin away slowly",
+   "vi": "Cụm khói: bung nhanh, phồng lên, thủng từ giữa ra, tan chậm",
+   "kind": "technique",
+   "goal": "Draw a one-shot puff of smoke, steam or dust that appears and disappears convincingly.",
+   "steps": [
+    "Decide size and how long it lingers; draw the largest drawing first.",
+    "Go from a small cloud to nearly full size in a few drawings on ones, with large spacing.",
+    "Billow: the blobs keep growing slowly and roll over each other.",
+    "Break up: open gaps in the middle and let them grow outward so the cloud becomes a ring of pieces.",
+    "Finish by either shrinking the pieces to nothing (dissipation) or fading and softening the whole mass (dispersion).",
+    "Slow everything down through the tail: twos, then longer holds, with tiny spacing.",
+    "Never remove the last pieces abruptly."
+   ],
+   "why": "Released gas moves fastest at the source and decelerates as it mixes with air; it thins from where it is least dense, so opening it from the centre and shrinking the pieces matches what smoke does.",
+   "pitfalls": [
+    "Even spacing makes it look like a scaling sticker.",
+    "A puff that only fades without changing shape.",
+    "Too fast overall: smoke is easy to animate too quickly."
+   ],
+   "tools": [
+    "circle construction",
+    "holdout or cutter shapes for the gaps"
+   ],
+   "params": {
+    "sample_burst": "12 drawings on ones",
+    "expand": "ones",
+    "dissipate": "twos with very small spacing",
+    "keys_first": "key poses on 4s or 6s, then break down",
+    "slow_down_fix": "stretch the whole puff to 200-250% length if it reads too fast"
+   },
+   "requires": [
+    "sk:fx-design-clusters-no-popcorn",
+    "sk:fx-exposure-ones-then-longer"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "plan, largest drawing first, 12 drawings"
+    },
+    {
+     "obs": 17,
+     "what": "expand on ones, break from centre, twos"
+    },
+    {
+     "obs": 9,
+     "what": "two endings"
+    },
+    {
+     "obs": 20,
+     "what": "fade by shrinking inner shapes or thinning edges"
+    },
+    {
+     "obs": 19,
+     "what": "scale up then shrink; stretch if too fast"
+    },
+    {
+     "obs": 5,
+     "what": "strong ease-out, smaller puffs"
+    }
+   ],
+   "confidence": "high",
+   "area": "animation"
+  },
+  {
+   "name": "fx-chimney-smoke-stream",
+   "title": "Make a continuous smoke column from one puff cycle repeated with staggered starts",
+   "vi": "Cột khói ống khói: lặp một chu kỳ cụm khói với các điểm bắt đầu so le",
+   "kind": "technique",
+   "goal": "Animate chimney smoke or kettle steam as an endless stream without drawing a long cycle.",
+   "steps": [
+    "Animate one puff that is born small at the opening, rises, grows and thins to nothing.",
+    "Give its path a slight bend in the wind direction; keep the bend gentle.",
+    "Place several copies on the same path with start frames staggered by a few frames.",
+    "Vary each copy: size, rotation, mirror, a small sideways offset of the path.",
+    "Make the puff's life a whole number of stagger intervals so the stream loops.",
+    "Stack two or three such groups at different opacity for a thicker column.",
+    "Use a lighter value and a shorter life for steam, a darker value and a longer life for wood smoke."
+   ],
+   "why": "A stream is a queue of puffs at different ages; reusing one puff with offsets keeps the birth-grow-thin behaviour and guarantees a loop.",
+   "pitfalls": [
+    "Copies with identical size and rotation read as a conveyor belt.",
+    "A strong S-curve path looks like a ribbon.",
+    "Puffs that end with a visible pop at the top."
+   ],
+   "tools": [
+    "instanced puff cycle",
+    "time offset per copy"
+   ],
+   "params": {
+    "stagger": "about 4-5 frames between copies",
+    "simple_cycle": "18-frame smoke cycle in the source",
+    "rise_scale": "0 to full size while rising",
+    "cosy_default": "puff life 48 frames, new puff every 8 frames, 6 alive, on twos (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-smoke-puff-expand-breakup",
+    "sk:fx-desync-instances",
+    "sk:gp-time-offset-loops-and-pose-switching"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "staggered duplicates, nested clusters, 18-frame cycle"
+    },
+    {
+     "obs": 19,
+     "what": "rise, scale from zero, slight curve, offset copies"
+    },
+    {
+     "obs": 20,
+     "what": "grow while rising; steam vs smoke values"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-breath-vapour-wisp",
+   "title": "Draw cold-air breath as a small wisp that appears a little away from the mouth",
+   "vi": "Hơi thở trong trời lạnh: làn hơi mảnh, hiện ra cách miệng một chút",
+   "kind": "technique",
+   "goal": "Show cold with visible breath without stealing attention from the face.",
+   "steps": [
+    "Start the vapour a short gap in front of the mouth, not touching the lips.",
+    "Fade or grow it in over the first drawings instead of showing it at full strength.",
+    "Shape it as an elongated wisp with a ragged, thinning end, not a round bubble.",
+    "Send it forward and slightly up, curling, and bend it with any wind.",
+    "Tint it with the scene's light colour at low opacity rather than pure white.",
+    "Vary breaths: one clear, the next faint or skipped.",
+    "Time one puff to each exhale or spoken phrase and keep it small."
+   ],
+   "why": "Exhaled air only condenses once it has cooled, so the visible part begins away from the mouth; real vapour is thin and irregular and very eye-catching, so less is more.",
+   "pitfalls": [
+    "A white opaque cloud stuck to the mouth.",
+    "The same puff on every breath.",
+    "Long-lingering breath in every shot."
+   ],
+   "tools": [
+    "low-opacity fill",
+    "puff cycle scaled down"
+   ],
+   "params": {
+    "gap_from_mouth": "2-3 inches (5-8 cm), about a third of a head width on a cartoon head (heuristic, not from source)",
+    "puff_length": "about 16-24 frames at 24 fps on twos (heuristic, not from source)",
+    "opacity_peak": "30-50% (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-smoke-puff-expand-breakup"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "gap, fade-in, wisps, colour, variation, restraint"
+    },
+    {
+     "obs": 20,
+     "what": "steam is light and disappears quickly"
+    },
+    {
+     "obs": 9,
+     "what": "disperse by fading and softening"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-impact-puff-landing",
+   "title": "Kick up a landing puff: sharp sideways streaks for two or three frames, then a soft low cloud",
+   "vi": "Bụi/tuyết bắn lên khi tiếp đất: vài khung tia sắc hướng ngang, rồi đám mây thấp mềm",
+   "kind": "technique",
+   "goal": "Add dust or powder snow when a character lands, skids or drops something, to sell weight.",
+   "steps": [
+    "Start on the contact frame, at the contact point, behind or beside the feet.",
+    "Frames 1-3 on ones: pointed, directional shapes shooting outward low along the ground, away from the impact.",
+    "Then billow: round the shapes into a few growing balls that stay on or near the ground.",
+    "Break the cloud up and let it thin and settle; slow the exposure to twos and then longer holds.",
+    "Scale sharpness and size to the force of the impact.",
+    "Use a second, fainter layer behind for volume; add a slightly darker underside and a ground shadow if the style allows.",
+    "For snow, add a few small clumps thrown on arcs that fall back within the same time, and keep the puff bright and cool in colour."
+   ],
+   "why": "An impact shoves air out suddenly; particles show that turbulence, which is fast and directional for an instant and then only drifts. Matching that fast-then-slow profile is what conveys weight.",
+   "pitfalls": [
+    "Starting the puff before contact.",
+    "Round soft shapes on the first frames remove the snap.",
+    "A cloud that rises high like smoke instead of hugging the ground.",
+    "Popcorn outlines."
+   ],
+   "tools": [
+    "circle construction",
+    "two layers"
+   ],
+   "params": {
+    "sharp_frames": "1-3",
+    "cloudy_frames": "5-17 in the lesson sample",
+    "exposure": "ones, short twos, then 4s/8s/16s",
+    "spheres": "<= 6",
+    "small_landing_total": "about 12-16 frames at 24 fps (heuristic, not from source)",
+    "snow_clumps": "3-5 clumps on arcs (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-design-clusters-no-popcorn",
+    "sk:anim-jump-mechanics"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "impact, billow, breakup, disperse; frames 1-3 sharp"
+    },
+    {
+     "obs": 8,
+     "what": "ones then twos then longer"
+    },
+    {
+     "obs": 6,
+     "what": "dustballs, six spheres"
+    },
+    {
+     "obs": 10,
+     "what": "two layers, rim, underside, ground shadow"
+    },
+    {
+     "obs": 16,
+     "what": "fast hit then lingering dust"
+    },
+    {
+     "obs": 5,
+     "what": "debris on arcs"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  },
+  {
+   "name": "fx-magic-tada-burst",
+   "title": "Stage a 'ta-da' light-up: gather, one-frame flash, ring and glints outward, lingering glow",
+   "vi": "Khoảnh khắc 'ta-da' khi bật sáng: tụ lại, loé một khung, vòng sáng và tia lấp lánh toả ra, dư quang",
+   "kind": "workflow",
+   "goal": "Mark the moment something lights up or a small spell lands (tree lights switching on, a star placed on top).",
+   "steps": [
+    "Anticipation: a few specks or lines converge on the spot, speeding up as they arrive.",
+    "Flash: a single frame of a simple radial gradient or white disc at the spot.",
+    "Burst: on the next frames a ring or ball expands quickly and thins; its line breaks into bits.",
+    "Glints: four-point sparkles fly outward, spin, slow down and shrink; fine dust falls a little under gravity.",
+    "Afterglow: a soft halo grows slowly and settles to the object's steady glow.",
+    "Tint the character and nearby surfaces with the light colour from the flash onward.",
+    "Keep the main shape readable without glow, and stop the burst completely before the next beat."
+   ],
+   "why": "The implode-flash-burst order is the three-beat rule applied to light: the converge points the eye at the spot, the single bright frame is the accent, and the slow glints and halo let the moment land.",
+   "pitfalls": [
+    "No anticipation, so the flash looks like a glitch.",
+    "Flash held too long at 24 fps whites out the frame.",
+    "Radially symmetric, evenly spaced glints.",
+    "Glow on every element."
+   ],
+   "tools": [
+    "radial gradient fill",
+    "additive glow",
+    "sparkle cycle"
+   ],
+   "params": {
+    "implosion": "about 25 frames with accelerating exposure in one tutorial; 2-6 frames for a quick one",
+    "flash": "1 frame (2 at most) at 24 fps",
+    "orb_example_keys": "small 1, growing 8, charged 15, release 18, impact 25, gone 35",
+    "burst_layers_stagger": "0.02-0.14 s",
+    "glint_travel": "ease-out, 1.2-1.8 s in one example",
+    "total": "about 1-1.5 s for the burst, afterglow settling over 1 s more (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:fx-three-beat-timing",
+    "sk:fx-sparkle-pop-swell-shrink",
+    "sk:fx-glow-core-halo"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "implode, blank, one-frame gradient flash, burst"
+    },
+    {
+     "obs": 41,
+     "what": "converge then explode, exposures"
+    },
+    {
+     "obs": 43,
+     "what": "layer list and stagger"
+    },
+    {
+     "obs": 12,
+     "what": "phase order and orb frame numbers"
+    },
+    {
+     "obs": 13,
+     "what": "light on character and surroundings"
+    },
+    {
+     "obs": 40,
+     "what": "burst direction, distance, duration ranges"
+    },
+    {
+     "obs": 2,
+     "what": "flash length"
+    }
+   ],
+   "confidence": "medium",
+   "area": "animation"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "fx-dissipation",
+   "def": "The long, calm last beat of an effect in which its shapes slow, break up, shrink or thin until nothing is left."
+  },
+  {
+   "name": "dissipation-vs-dispersion",
+   "def": "Two endings for a cloud: breaking into ever smaller pieces (dissipation) versus spreading, fading and softening into mist (dispersion)."
+  },
+  {
+   "name": "shape-hold",
+   "def": "An effect shape that pops to full size, stays unchanged for a few frames and then shrinks away instead of fading."
+  },
+  {
+   "name": "hit-stop",
+   "def": "A freeze of a few frames at the moment of contact, while flash and shake continue, that lets an impact register."
+  },
+  {
+   "name": "one-shot-vs-loop",
+   "def": "A one-shot effect starts from nothing and ends in nothing; a loop has no start or end and must be continuous at its seam."
+  },
+  {
+   "name": "popcorn-edge",
+   "def": "The unwanted look of a cloud outline built from the same regular scallop repeated all the way round."
+  },
+  {
+   "name": "phase-offset",
+   "def": "Starting each copy of a cycle at a different point within the cycle (a negative delay) so copies never move in step and the scene is populated from frame 1."
+  },
+  {
+   "name": "wrap-around-loop",
+   "def": "Looping a field of particles by moving each one a path longer than the frame and returning it to the start outside the visible area."
+  },
+  {
+   "name": "scintillation",
+   "def": "Twinkling: irregular change in the apparent brightness, colour or position of a point light seen through turbulent air, strongest near the horizon."
+  },
+  {
+   "name": "bloom",
+   "def": "Light from a very bright area appearing to spill over its edges into darker surroundings, an optical artefact imitated by blurring and adding the bright parts."
+  },
+  {
+   "name": "chase-sequence",
+   "def": "A lighting pattern in which groups of lamps are switched on in a repeating order so that light appears to travel along them."
+  },
+  {
+   "name": "bubble-guide",
+   "def": "A simple rising, growing circle animated first as a guide that a flame's bulges are then drawn to follow."
+  }
+ ],
+ "apply_to_code": [
+  "Represent every effect as a pure function of the frame number: draw_fx(frame) -> list of (closed shape points, material, layer). Each instance carries {birth_frame, life, seed}; its age u = (frame - birth) / life drives size, position and opacity, and the function returns nothing when u < 0 or u >= 1 so a one-shot always ends on an empty frame. Redrawing from parameters each frame is the coded equivalent of straight-ahead FX drawing.",
+  "Loop rule for coded cycles: for a loop of N frames, generate drawings for frames 0..N-1 only (frame N would equal frame 0, so never emit it) and make every periodic term an integer number of cycles per N. Snow: y = (y0 - k * L * frame / N) mod L with L = frame height + margin and integer k per layer (for example k = 1, 2, 3 far to near on a 240-frame loop; the k values are a heuristic, not from source). Sway: x = x0 + a * sin(2*pi*(m*frame/N + phase)) with integer m. Twinkle and bulb cycles: period P with N % P == 0.",
+  "Snow as three Grease Pencil objects (far behind the set, mid, near in front of the characters), each a list of flakes from random.Random(seed): flake radius about 0.4%, 0.7% and 1.1% of frame height, opacity 0.6 / 0.85 / 1.0, counts about 4 : 2 : 1 (these map the 3/5/8 px on a 260 px stage and 150/105/40 examples; the exact percentages are a heuristic, not from source). Draw each flake as a small filled closed stroke of 6-8 points with slightly irregular radii, no outline. Move flakes every frame (ones) even if the characters are on twos, since smooth sliding motion on twos judders.",
+  "Exposure in code: keep one FX frame function but sample it at a held frame index, f_held = birth + step * ((frame - birth) // step), with step = 1 for the first 3 frames after an impact, 2 for the next 6-8 frames, then 4 (the frame counts are a heuristic, not from source; the ones-twos-fours order is from the source). Flame, smoke-column and sparkle idle cycles use step = 2; snow, drifting haze and anything attached to a camera move use step = 1.",
+  "Puff as tracked blobs: a puff is 3-6 circles, each with its own centre path, radius curve r(u) and hole/shrink time. Outline = union silhouette sampled as one closed fill stroke (or simply overlapping filled circles of the same flat material, which already reads as a cloud). Spacing uses ease-out, e.g. p(u) = 1 - (1 - u)**3 for position and radius (function is my choice; the source only says fast then slow). Break-up: after u = 0.5 shrink each blob toward its own centre at different rates and drop the central one first so the gap opens from the middle.",
+  "Glow without a compositor: for each light draw three concentric filled circles under the white core using the light's saturated colour at about 50%, 30% and 15% opacity with radii about 2x, 3x and 4.5x the core (values are a heuristic, not from source), or one circle with a radial gradient fill from colour to transparent; put them on a separate layer set to an additive blend, and scale that layer by 1.00-1.05 for a breathing pulse. Add a large, very faint tint shape of the same colour on the nearby wall, snow or face. Glow only reads if the scene behind it is dark, so plan night or dusk values first.",
+  "Fairy lights: bulbs are an ordered list along the wire; channel = index % C with C = 4. State function on(frame, channel) for chase = ((frame // step) % C == channel), build-up = (channel <= (frame // step) % (C + 1)) with the extra step being all-off, bounce = a triangle wave over the channels. Loop length N must be a multiple of step * C (48 frames for step 12; the step is a heuristic, not from source). For 'twinkle' give each bulb its own period and phase from a seeded generator. Each bulb is a core shape plus a halo whose opacity is the on value; switch hard for a blink or ramp over 3-4 frames for a slow glow.",
+  "Candle flame from a parameter table: flame outline = closed stroke through base-left, base-right (fixed), two side control points and a tip; pose table of 4-6 rows giving tip_x offset (about +/- 15% of flame width), height (0.85-1.1) and one side-bulge value (ranges are a heuristic, not from source). Play rows in the order L, C, R, C or the six-step height pattern, holding each row 2 or 3 frames in an uneven but fixed pattern that sums to a divisor of the loop length. The inner shape uses half the tip offset. The halo radius and the warm tint on nearby objects follow flame height.",
+  "Stars: scatter from a seeded generator, radius 0.1-0.3% of frame height for most and up to 0.6% for a few (heuristic, not from source). Per star store period P in 24-120 frames (1-5 s at 24 fps) rounded so the loop length is a multiple, and a phase. Brightness b = 0.55 + 0.45 * sin(2*pi*(frame/P + phase)) drives opacity and a scale of 1 + 0.25*b; multiply the amplitude by a factor that is larger for stars low in the frame and zero for the moon or a planet (the formula is mine; the ranges for period, scale and the horizon rule are from the sources). Only hero stars get a four-ray sparkle shape.",
+  "Landing puff hook: when the pose table reaches the contact frame of a jump, spawn a puff instance at the foot position with birth = contact frame. Frames 0-2: two or three flat pointed wedges low to the ground on each side moving outward fast; frames 3 onward: 3-5 blobs per side, radius growing by ease-out to about 0.4 of the character's foot-to-knee height, centres drifting outward and only slightly up, opacity falling to zero by about frame 14 (sizes and the 14-frame total are a heuristic, not from source). Draw it on a layer behind the feet with a second paler copy offset behind it."
+ ],
+ "open_questions": [
+  "No page read gives the real fall speed of snowflakes or a hand-drawn rule for frames per screen height; the speeds here come from screen demos (7.5-15 s per 260 px, 24-48 px/s) and need to be judged by eye at the film's framing.",
+  "No written source was found for hand-drawn twinkle exposure (how many drawings and frames for a single star twinkle at 24 fps); the periods come from web animations and the pixel-art twinkle tutorial could not be opened (login redirect).",
+  "Frame counts for a chimney smoke cycle and for a single breath puff were not found; only the stagger of about 4-5 frames, an 18-frame cycle and the qualitative behaviour are sourced.",
+  "How fast real fairy-light chase and twinkle modes step in a typical cosy setting; the vendor page only gives the slowest dial setting (roughly 1-3 s per step).",
+  "Nothing read says how FX on ones should sit over a character on twos in the same shot beyond the general advice that rates may be mixed and that sliding motion needs ones.",
+  "Which Blender 5.3 Grease Pencil layer blend mode and which bpy properties give an additive glow layer, and how the Time Offset modifier should be set to repeat an FX cycle: the Blender manual pages for F-curve modifiers and Time Offset returned HTTP 403 in this session.",
+  "Pages that could not be read and might fill gaps: the AWN article on Joseph Gilland's 'Elemental Magic' (403), the SitePoint CSS fire article (403), the DrawnColor GIF looping guide (503), the Tuts+ Photoshop snow tutorial (403), the 'Smoke Wisps' post on the Flash FX blog (page had no tutorial text).",
+  "How powder snow kicked up by a landing differs in shape and timing from dust; the impact-dust lesson covers dust only, and the snow clumps on arcs are an extrapolation."
+ ]
+}

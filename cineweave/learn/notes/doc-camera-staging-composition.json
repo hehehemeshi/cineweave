@@ -1,0 +1,1383 @@
+{
+ "source": {
+  "id": "doc:camera-staging-composition",
+  "kind": "doc",
+  "title": "Camera, shot composition and staging for a short animated shot, including vertical 9:16 delivery (written web sources)",
+  "channel": "Wikipedia; Blender Manual; storyboard course pages (Brian Lemay, Flooby Nooby, D'source, an ANM116 class glossary); vertical-video and safe-zone guides (StudioBinder, Shotcraft, Viewgum, Beerector, Orelon); a Godot screen-shake recipe and an After Effects shake tutorial",
+  "url": "https://en.wikipedia.org/wiki/Shot_(filmmaking)",
+  "area": "scene",
+  "software_seen": "Blender 5.3 Manual pages for camera, F-Curves and markers (read 2026-12-25); other pages are general film, storyboard and vertical-video writing, with one Godot and one After Effects tutorial for camera shake",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Shot_(filmmaking)",
+   "https://en.wikipedia.org/wiki/Long_shot",
+   "https://en.wikipedia.org/wiki/Medium_shot",
+   "https://en.wikipedia.org/wiki/Close-up",
+   "https://en.wikipedia.org/wiki/Rule_of_thirds",
+   "https://en.wikipedia.org/wiki/Lead_room",
+   "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)",
+   "https://en.wikipedia.org/wiki/Negative_space",
+   "https://en.wikipedia.org/wiki/Composition_(visual_arts)",
+   "https://en.wikipedia.org/wiki/180-degree_rule",
+   "https://en.wikipedia.org/wiki/Screen_direction",
+   "https://en.wikipedia.org/wiki/Panning_(camera)",
+   "https://en.wikipedia.org/wiki/Tracking_shot",
+   "https://en.wikipedia.org/wiki/Zooming_(filmmaking)",
+   "https://en.wikipedia.org/wiki/Multiplane_camera",
+   "https://en.wikipedia.org/wiki/Parallax_scrolling",
+   "https://en.wikipedia.org/wiki/Shaky_camera",
+   "https://en.wikipedia.org/wiki/Long_take",
+   "https://en.wikipedia.org/wiki/Continuity_editing",
+   "https://en.wikipedia.org/wiki/30-degree_rule",
+   "https://en.wikipedia.org/wiki/Storyboard",
+   "https://docs.blender.org/manual/en/latest/render/cameras.html",
+   "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html",
+   "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/modifiers.html",
+   "https://docs.blender.org/manual/en/latest/animation/markers.html",
+   "https://www.dsource.in/course/storyboard-and-animatic-animation/storyboard-animation/storyboard-conventions/camera",
+   "https://www.brianlemay.com/Pages/animationschool/storyboarding/storyboarding%20basics.html",
+   "http://anm116.blogspot.com/2007/08/heres-list-of-storyboarding-terms.html",
+   "http://www.floobynooby.com/boards/comp3.html",
+   "https://www.studiobinder.com/blog/vertical-video/",
+   "https://beerector.com/blog/camera-framing-and-shot-progression-for-vertical-video",
+   "https://orelon.ai/blog/vertical-video-cinematography-9-16-guide",
+   "https://shotcraft.video/reference/platform-safe-zones/",
+   "https://viewgum.com/safe-zones",
+   "https://kidscancode.org/godot_recipes/4.x/2d/screen_shake/index.html",
+   "https://adobevideoworld.com/camera-shake-after-effects/"
+  ]
+ },
+ "summary": "Notes from written pages on how to frame, stage and move the camera for a short 2D animated shot, with a section on vertical 9:16 delivery. Film reference articles give the vocabulary: shot sizes defined by where the frame cuts the figure and what each is for, thirds, headroom, lead room, balance and negative space, what attracts the eye, the 180-degree and 30-degree rules, screen direction, and cutting on action. Storyboard course pages add the animation view: in 2D every move is a pan or a zoom, every move and every cut needs a reason, thumbnails and a timed animatic come before finished drawings. The Blender manual supplies the mechanics: orthographic scale, composition guides and safe-area overlays, F-Curve easing modes, a Noise modifier for shake, and markers that switch cameras for cuts. Vertical-video guides agree on staging in depth instead of across the width, eyes high in the frame, vertical and push-in moves over sideways ones, and a platform-interface safe box (about 288 px top, 672 px bottom, 120 px left, 300 px right on 1080 x 1920). The most useful result for coded animation is that framing, safe box, easing, parallax and shake all reduce to a few numbers on an orthographic camera; where the sources give no number, the values are marked as heuristics.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A shot is an unbroken run of frames: in editing, whatever lies between two cuts. Shot length sets pace: long shots feel calmer and slower, short ones more urgent. One feature film cited has 1,292 shots in 117 minutes, an average of about 5.4 seconds per shot, while another is a single 96-minute take.",
+   "page": "https://en.wikipedia.org/wiki/Shot_(filmmaking)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Field sizes from widest to closest, defined by where the frame cuts a standing figure: extreme long shot (panorama), long/wide shot (subject plus surroundings, often the establishing shot), full shot (whole figure just fits), medium-long (frame ends near the knees), medium (just above or below the waist), medium close-up (head and more of the shoulders), close-up (shoulder line visible), extreme close-up (chin to forehead or a single detail).",
+   "page": "https://en.wikipedia.org/wiki/Shot_(filmmaking)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A wide shot shows a whole figure or object in relation to its surroundings. Graded variants: wide (the person fills the frame head to toe), very wide (the figure is only just visible in the location), extreme wide (so far the figure is barely or not visible, which makes a character look lost or insignificant). It is chosen to give a sense of place, scale or isolation and to keep a whole action visible without a cut. An establishing shot is usually the first shot of a new scene; a master shot keeps every relevant character in frame for the scene.",
+   "page": "https://en.wikipedia.org/wiki/Long_shot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A medium shot cuts the figure around the waist. It shows face and body language together with some background, roughly what the eye takes in at a glance; it is called the most common shot and usually follows the establishing shot. It suits dialogue and small groups. The boundaries between long, medium and close are not fixed: some texts call a knees-up or even a full-length view 'medium'.",
+   "page": "https://en.wikipedia.org/wiki/Medium_shot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Close-ups: medium close-up (head and shoulders), close-up (the head or other feature fills the frame), extreme close-up (only a detail such as the eyes). They carry emotion and fine hand activity, often as a cutaway from a wider shot, and they mark a character as important. Costs: surroundings disappear, and too many leave the viewer unsure what they are looking at. The subject is usually placed slightly off-centre. A 'lean-in' is a sequence that steps from wide towards close; 'lean-out' is the reverse.",
+   "page": "https://en.wikipedia.org/wiki/Close-up"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation-school storyboard primer defines the long (full-body) shot as leaving space above the head and below the feet, the medium-long as cut near the knees, the medium as cut between knees and waist, the close-up as shoulders up, and the extreme close-up as a single detail. Shots are also named by head count (one-shot, two-shot, three-shot, crowd for more than three) and by device: over-the-shoulder (a large partial foreground figure frames a smaller one behind), silhouette (for mystery or fear), point of view, establishing shot. A Dutch tilt held to one side creates unease.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/storyboarding/storyboarding%20basics.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rule of thirds: divide the frame with two horizontal and two vertical lines into nine equal parts and put important elements on the lines or their four crossings (called power points). A horizon goes on a horizontal line, not through the middle. For a person, the body follows a vertical line and the eyes a horizontal line. The stated purpose is to avoid a centred subject or a frame split in half. A 2014 study of rated photographs and paintings found the rule played little or no role in what was judged high quality, so it is a default, not a law.",
+   "page": "https://en.wikipedia.org/wiki/Rule_of_thirds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Headroom is the gap between the top of the head and the top of the frame. The eyes belong about one third of the way down. The tighter the shot, the smaller the headroom: in an extreme close-up the top of the head can be cropped while the eyes stay on the third line. In a wide shot the figure necessarily has much space above it and sky and ground may share the frame more evenly. Too much headroom is dead space and unsettling; a clipped head feels cramped. Either can be used on purpose for mood.",
+   "page": "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When the camera zooms in on a person the operator has to tilt up at the same time so the eyes stay near the one-third line, and tilt down when zooming out. Perception studies quoted there say a static object seems to be pulled toward the centre, an edge or a corner depending on where it sits; placement is right when it no longer seems to slide out of frame. Broadcast framing adds a little headroom because home screens show about 5% less picture.",
+   "page": "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lead room (nose room) is empty space in front of a subject, on the side it faces or moves toward; it applies to still and moving subjects alike. A moving car framed with space ahead looks free to travel, and without it looks blocked. The article gives no proportion.",
+   "page": "https://en.wikipedia.org/wiki/Lead_room"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Balance and spacing rules from a composition overview: place the main subject off-centre unless a formal symmetrical image is intended, and balance it with smaller secondary elements; never bisect the frame exactly; leave space where a figure looks or moves and do not let it face out of the picture; prefer odd numbers of subjects (at least three if several); make no two gaps between objects equal and vary sizes; the eye should be able to travel round all elements before leaving the picture.",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "What pulls the eye, per the same overview: brighter areas, strong colour and contrast (a small high-contrast element can outweigh a large dull one), and contrast between detailed and plain areas. Lines, whether real edges, borders between tones or rows of separate objects, can point at the main subject or divide the frame into compartments. Many lines with no clear target read as chaos. A picture needs a centre of interest.",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Simplification: remove content that does not serve the subject, use lighting to reduce clutter (bright areas attract), use less detail toward the edges of the picture, and blur the background so that only the subject is sharp; a sharp background competes for attention.",
+   "page": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Negative space is the empty area around and between subjects. It defines the subject's outline (a black subject on white is a silhouette), gives the eye a place to rest and counterweights the visually heavier positive space. Anything that draws attention away from the subject does not count as negative space. A drawing exercise is to draw the gaps between forms instead of the forms.",
+   "page": "https://en.wikipedia.org/wiki/Negative_space"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender's camera has Composition Guides that overlay the camera view: Thirds, Center (halves), Center Diagonal (corner to corner), Golden Ratio (lines at about 0.618 of the size from each side), Golden Triangle A/B and Harmony Triangle A/B, with a shared colour and opacity. Passepartout darkens everything outside the camera frame.",
+   "page": "https://docs.blender.org/manual/en/latest/render/cameras.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender's camera Safe Areas panel draws Title Safe and Action Safe rectangles; each margin is a percentage of the distance from the centre to the render edge, separately for X and Y, and the values are shared with the Sequencer. Title safe is for text and graphics; action safe is for significant action and characters and doubles as a margin that keeps elements from piling up against the edges. Defaults follow the EBU broadcast standard; a second pair (Center-Cut) shows a 4:3 area inside 16:9 by default.",
+   "page": "https://docs.blender.org/manual/en/latest/render/cameras.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With an Orthographic camera, objects keep their size whatever their distance and parallel lines never converge. Orthographic Scale sets the apparent size of objects in the image and is described as effectively the only lens setting that matters in this mode; lens Shift in orthographic mode is equivalent to translating the camera.",
+   "page": "https://docs.blender.org/manual/en/latest/render/cameras.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A storyboard glossary for animation notes that the vocabulary differs from live action: in animation every camera move except a zoom is called a pan (pan right, left, up, down), so a live-action tilt is a 'pan up/down'; moves toward or away from the subject (push, dolly, truck in/out) are simply 'zoom' in 2D. A 'BG pan' keeps a moving object at a fixed place in frame while the background slides past. 'Into scene' and 'out of scene' mean a character enters or leaves under its own power, not because the camera moved. A 'hook-up' is an action continued across a cut from the same instant, which must match.",
+   "page": "http://anm116.blogspot.com/2007/08/heres-list-of-storyboarding-terms.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same storyboard primer lists moves: horizontal pan (parallel to the horizon), vertical pan, diagonal pan, a non-linear move that follows the subject anywhere, track (a pan that keeps pace with a moving character so the background passes behind), truck in / zoom in and truck out / zoom out (used to draw focus or to reveal), and rotation from a few degrees to a full turn. A truck is drawn on the board as a smaller box inside the panel with arrows.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/storyboarding/storyboarding%20basics.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A design-school storyboard course defines five moves: tilt (camera pivots up or down), pan (pivots sideways about a fixed point), zoom (focal length changes so the subject looks nearer or farther), dolly (camera travels toward or away) and truck (camera travels sideways while staying square to the subject). It says zoom directs attention to part of the scene, works as a reveal, and is among the most overused moves.",
+   "page": "https://www.dsource.in/course/storyboard-and-animatic-animation/storyboard-animation/storyboard-conventions/camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A zoom changes focal length during the shot, going from wide to close or back; it only enlarges or shrinks the whole image and leaves the relative sizes of near and far objects unchanged, whereas moving the camera changes the viewpoint. Zoom speed is itself an expressive choice; very slow zooms are cited as a recognisable style.",
+   "page": "https://en.wikipedia.org/wiki/Zooming_(filmmaking)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Tracking shot is the umbrella term for a shot where the camera itself travels: toward or away from the subject (dolly in/out), sideways (trucking), around it, or following a subject that would otherwise leave the frame. A pan differs because the camera stays in place and pivots. Travelling shots are used to give a sense of movement, to follow, or to draw the viewer into the action.",
+   "page": "https://en.wikipedia.org/wiki/Tracking_shot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Panning swivels the camera horizontally from a fixed position, so the scene passes by but is still seen from one point. In a follow pan the moving subject is held at the same spot in the frame while the background streaks; slower subjects make the pan more likely to look jerky.",
+   "page": "https://en.wikipedia.org/wiki/Panning_(camera)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The multiplane camera photographed artwork on separate transparent planes moved frame by frame at different speeds: the farther a plane is from the camera, the slower it moves, which reads as depth. The Disney version used up to seven layers. Moving foreground and background in opposite directions produces an apparent rotation. Digital compositing later replaced the rig.",
+   "page": "https://en.wikipedia.org/wiki/Multiplane_camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Parallax scrolling is the same idea in computer graphics: layers that move faster read as nearer, slower ones as farther. The article's three-layer example moves the ground 8 times as fast as the vegetation and the vegetation twice as fast as the clouds (ground 16 times the clouds); no general formula is given.",
+   "page": "https://en.wikipedia.org/wiki/Parallax_scrolling"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender F-Curve interpolation modes: Constant holds the value until the next key (a stair step, normally for blocking); Linear joins keys with straight lines, avoiding jumps in value but not in speed; Bezier, the default, is smooth in value and speed. Auto Clamped handles stop the curve overshooting between keys; with handle smoothing set to Continuous Acceleration the manual recommends Auto Clamped and says the mode suits animation made from few interpolated keys.",
+   "page": "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender's 'Easing (by strength)' interpolations accelerate or decelerate a value between two keys, with an Easing option: Ease In (slow at the start of the segment, fast at the end), Ease Out (fast first, slowing to the end), Ease In Out (slow, fast in the middle, slow), and Automatic (Ease In for the easing types, Ease Out for dynamic effects). Dynamic effects: Back (overshoots the target and returns, with a size parameter), Bounce (several decaying bounces) and Elastic (overshoot and rebound with shrinking swings; Amplitude and Period).",
+   "page": "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender's F-Curve Noise modifier adds a noise function to an animated channel and is described as useful for randomness such as camera shake. Parameters: Blend Type (Replace gives noise in -0.5..0.5; Add, Subtract and Multiply use 0..1), Scale (horizontal; higher means slower oscillation), Strength (vertical size), Offset (time shift), Phase (seed), Depth (detail) and Lacunarity. Every F-Curve modifier also has Influence and Restrict Frame Range with Start, End and Blend In/Out frame counts, so a shake can be limited to a few frames and faded.",
+   "page": "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/modifiers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender timeline markers can switch cameras: with a camera object active, Marker > Bind Camera to Markers (Ctrl-B) ties it to the selected marker (or creates one); the marker takes the camera's name and a camera icon, and from that frame on that object is the scene's active camera. Moving the marker moves the cut.",
+   "page": "https://docs.blender.org/manual/en/latest/animation/markers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Deliberately shaking the camera suggests unrehearsed, documentary footage and conveys energy, instability, nervousness or anxiety. The recurring criticism is excess: too much makes viewers dizzy or nauseous, and one director calls it a gimmick that can stand in for energy the scene lacks; the praised uses are restrained.",
+   "page": "https://en.wikipedia.org/wiki/Shaky_camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 2D screen-shake recipe from game development: keep a 'trauma' value from 0 to 1; each event adds to it (capped at 1) and it decays linearly at 0.8 per second. The shake amount is trauma raised to a power of 2 or 3, so small trauma barely moves the camera and large trauma hits hard. Offsets are amount times a maximum (100 px horizontal, 75 px vertical in a game view) times a value in -1..1, plus a small roll (maximum 0.1 radian, to be used sparingly). Independent random values per frame look erratic; sampling smooth noise for each axis gives a more natural motion.",
+   "page": "https://kidscancode.org/godot_recipes/4.x/2d/screen_shake/index.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A motion-graphics tutorial on camera shake: an impact shake is a sharp burst keyed exactly at the moment of impact with a fast attack and quick decay (its example uses three rapidly shrinking wobbles before coming to rest); a shake should be tied to a visible event or a sound, should die away instead of stopping abruptly, and should stay short of distracting. Continuous shake has two controls, frequency and amount: slow and gentle reads as calm hand-held, fast with small amplitude as nervous. Motion blur is advised so fast shake does not look like jitter. No numeric values are given.",
+   "page": "https://adobevideoworld.com/camera-shake-after-effects/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation storyboard course sums up the board artist's concerns as camera, characters, composition and clarity. On camera: decide the shot size, the angle and how long to stay; keep continuity and the stage line from shot to shot; always have a good reason for when and how the camera moves. Each cut must also be motivated and feel natural, and every shot type must have a purpose. It names three elements to control: where things sit in the frame, how they move inside a fixed frame, and movement of the frame itself.",
+   "page": "http://www.floobynooby.com/boards/comp3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A guide to shot planning for vertical drama advises one camera move per clip (static, slow push-in, or gentle pan). A locked-off camera suits dialogue and comic timing because the viewer can watch small expressions. A slow push-in from medium close-up to close-up over about 3 seconds marks a realisation or decision; a gentle pull-back reveals a character's isolation in a larger space. Unmotivated sweeps and rapid hand-held shake make a scene harder to follow.",
+   "page": "https://beerector.com/blog/camera-framing-and-shot-progression-for-vertical-video"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Continuity editing keeps space and time readable across cuts: an establishing shot shows the whole space (and can be repeated to re-orient); an eyeline match has a character look toward what the next shot shows; a match on action continues a movement across the cut from the same point in the motion, which keeps attention on the action rather than on the edit. A jump cut joins two shots so similar that the picture visibly jumps. Dissolves and fades signal skipped time.",
+   "page": "https://en.wikipedia.org/wiki/Continuity_editing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 30-degree rule: between two successive shots of the same subject the camera position should change by at least 30 degrees, otherwise the cut looks like a jump. A companion rule asks for a clear change of focal length (at least 20 mm) when the angle stays the same; a cut straight in along the lens axis is accepted on that basis. The general principle quoted from an editor: viewers resist a change that is neither subtle nor total, such as a full figure cut to a slightly tighter framing.",
+   "page": "https://en.wikipedia.org/wiki/30-degree_rule"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The vertical-drama guide's practical version: never cut between two framings of the same character at the same size and angle; change shot size by at least one step (medium to close-up) or the angle by at least 30 degrees, or put a roughly 1.5-second reaction or detail shot between them. A push-in inside the shot achieves the tighter framing without any cut. It gives example lengths: about 2 seconds for an establishing shot of a new place and about 1.5 seconds for a full-body shot of movement, and wants 75-80% of dialogue time in medium to close framings.",
+   "page": "https://beerector.com/blog/camera-framing-and-shot-progression-for-vertical-video"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 180-degree rule: draw a line through two interacting characters and keep every camera position on one side of it, so each character stays on the same side of the screen. It covers movement too: a character who walks out of frame on the left should come into the next shot from the right, so the direction of travel is unchanged. A cut to the far side reverses left and right and disorients. Ways to cross: move the camera across during a shot, change the action, or insert a buffer shot taken on the line itself.",
+   "page": "https://en.wikipedia.org/wiki/180-degree_rule"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Screen direction is the direction something moves across the frame as the audience sees it (frame left, frame right). If a subject moves left-to-right in one shot and right-to-left in the next, viewers read it as having turned back; consistent direction over several shots reads as one continuing journey. A pursuer and the pursued must keep the same direction; two subjects shown moving in opposite directions are expected to meet. In close-ups, where the setting gives no cues, the direction of a look matters most. Most films move the action left to right.",
+   "page": "https://en.wikipedia.org/wiki/Screen_direction"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The storyboard course's rule for changing screen direction: keep it continuous, and when it must change, do it by moving the camera, by showing the character change course inside a shot, or by cutting away to something else and returning to the new direction. A character may also walk across the axis on screen so that the two swap sides visibly.",
+   "page": "http://www.floobynooby.com/boards/comp3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A long take runs much longer than the film's normal cutting pace; a sequence shot covers a whole scene in one. Staging replaces editing: actors move between foreground, middle ground and background while the camera pans or travels to follow, so attention is redirected without a cut. The price is choreography, since every department has to hit its marks in one go.",
+   "page": "https://en.wikipedia.org/wiki/Long_take"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Transitions in the storyboard primer: a cut is an instant change with no time passing; a cross dissolve replaces one image gradually (example: over 100 frames, one image loses 1% per frame while the other gains 1%) and usually means a short passage of time or a change of place; a wipe slides the new scene over the old, usually a change of place at the same time; a fade to or from black ends a sequence or marks a larger time jump.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/storyboarding/storyboarding%20basics.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A vertical-cinematography guide proposes this structure for a 30-second piece: a hook lasting under a second, three to five shots of 2-3 seconds, one held shot of 4-5 seconds, and a closing image that resolves or loops. It recommends cutting on an action (a reaching hand, a turning head), using one dominant movement per shot (either the camera or the subject), and a test: if the eye has to search for the subject more than once in a shot, the shot or the cut needs rework. A quiet held shot stands out more in a tall frame than a fast cut.",
+   "page": "https://orelon.ai/blog/vertical-video-cinematography-9-16-guide"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A film-education article on vertical video: deliver 9:16 at 1080 x 1920; narrative work at 24 fps. Put the eyes around the upper third with only enough headroom to avoid a cramped look, since extra headroom reads as emptiness in a tall frame. Lead room has to be planned because a subject reaches the side edge sooner. Do not centre everything by default; centred symmetry should be a choice. Space above a figure can suggest isolation or anticipation; space below it leaves room for graphics and subtitles.",
+   "page": "https://www.studiobinder.com/blog/vertical-video/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same article on staging in a tall frame: stack information from front to back instead of across the width (for example a doorway in the foreground, the actor in the middle, lights or architecture behind), separate the layers with light, and let a foreground element partly block the frame before revealing the subject. Two subjects are staged at different depths, one nearer and one farther, not side by side. Close-ups work especially well; wide shots are hard unless the setting itself is tall. Moves that suit the format are push-ins, pull-backs, tilts, crane moves and vertical reveals, while sideways tracking feels cramped because subjects leave the frame quickly.",
+   "page": "https://www.studiobinder.com/blog/vertical-video/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shot sizes redefined for 9:16 in the vertical-drama guide: full shot is head to toe with the tall environment (for an entrance, exit or a short establishing beat); medium is waist or hip up with hands visible (for handling a prop); medium close-up is chest to head (the main dialogue framing, eyes on the upper-third line); close-up is collarbone to forehead filling the upper two thirds of the frame (for a realisation, a punchline, a quiet reaction). A side-by-side two-shot makes both figures tiny with empty space above and below, so the pair is staged in depth, for example over a foreground shoulder. It asks for the lower 25% of the frame to stay free of critical content.",
+   "page": "https://beerector.com/blog/camera-framing-and-shot-progression-for-vertical-video"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The vertical-cinematography guide's placement rules: use the centre column for the subject or line of action but offset it 10-20% of the frame width so it looks intended; eyeline about 40-45% down from the top (lower than the one-third rule other pages give); stack the frame as a low foreground anchor, the subject in the middle band and air or a point of interest at the top. A tall frame holds one idea comfortably and two at most; a second subject goes low in the foreground or high in the background. A medium shot in 9:16 already feels as close as a close-up does in a wide frame.",
+   "page": "https://orelon.ai/blog/vertical-video-cinematography-9-16-guide"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On movement in 9:16 the same guide says vertical moves feel bigger than they are (a 30-degree tilt reads as a large gesture), a slow tilt up from hands to face works as a reveal, and a push-in along the depth axis is the most dependable move. Sideways pans mostly fail for lack of room: shorten them, combine them with a push, or keep the frame locked and let the subject move; a figure walking toward a static camera often gives more momentum than a moving camera. Whip pans, fast lateral tracking, heavy shake and stacked rotations are to be avoided, and a shot that moves upward is best followed by one that continues upward.",
+   "page": "https://orelon.ai/blog/vertical-video-cinematography-9-16-guide"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Platform interface margins on a 1080 x 1920 frame, compiled from the platforms' advertising templates (top / bottom / left / right in pixels): TikTok feed 240 / 660 / 120 / 120, widening to 300 on the right across the button column (y 840-1260 from the top); Instagram Reels 269 / 672 / 65 / 65 (published as 14% / 35% / 6% / 6%, and the 6% does not cover the right-hand button column); YouTube Shorts 288 / 672 / 48 / 192; Snapchat 192 / 672 / 65 / 162 across its button band. The top carries status bar and tabs, the bottom the handle, caption, sound label and navigation, the right the like/comment/share column; the left has no interface. A second compilation gives the same TikTok, Reels and Shorts figures.",
+   "page": "https://shotcraft.video/reference/platform-safe-zones/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Taking the largest margin on each edge gives a box safe on all four platforms: top 288, bottom 672, left 120, right 300 px, i.e. a 660 x 960 px area at x 120-780, y 288-1248 from the top-left, about 61% of the width and 50% of the height. Its centre is at x = 450, 90 px (about 8% of the width) left of the frame centre, so the page advises shifting the main subject about 8% left. The bottom third (about 35%) should hold nothing essential on any platform, and TikTok's bottom band can grow to about 53% with a long caption and a button. Captions should stay off bright lower areas. The figures are undated ad-template values and need re-checking.",
+   "page": "https://shotcraft.video/reference/platform-safe-zones/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second safe-zone reference states per-platform boxes on 1080 x 1920: TikTok x 120-960, y 240-1260, narrowing to x 120-780 below y 840 (scaled from a 720 x 1280 template); YouTube Shorts x 48-888, y 288-1248; Reels x 65-1015, y 269-1248. It recommends the advertising figures for ordinary posts too, since captions and buttons sit in the same places, and says faces, text and logos belong inside the box.",
+   "page": "https://viewgum.com/safe-zones"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A storyboard is a sequence of simple drawings that pre-visualises a film, drawn in frames with the same aspect ratio as the final picture. Arrows or written notes show how characters and the camera move; margins hold dialogue and technical notes. Work starts as thumbnails (rough sketches, sometimes enough on their own) and is refined only if needed. Boards settle shot type, angle, framing and blocking before production, expose problems early, and show which parts of a set never enter the frame and need not be built.",
+   "page": "https://en.wikipedia.org/wiki/Storyboard"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animatic is the storyboard turned into a timed mock-up: the still panels are shown in sync with rough dialogue or a rough soundtrack, and simple zooms and pans are applied to the stills to stand in for camera moves. It is used to test camera positions, the shot list and timing; the board and sound are revised and a new animatic made until it works. The reason given is cost: a few minutes of drawn animation can represent months of work, so a scene cut late is labour thrown away.",
+   "page": "https://en.wikipedia.org/wiki/Storyboard"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The storyboard course on thumbnailing: work very rough, in big shapes and strong lines of action, imagining the animatic as you go; clear staging and readable silhouettes matter more than detail, and telling the story matters more than a pretty drawing. An experienced artist roughs about 200 panels in a day against about 30 clean ones, and a 27-panel thumbnail pass took 15 minutes, so the rough pass is where alternatives are tried. Cuts and pose changes are timed against the soundtrack already at the thumbnail stage. Simple shading is added to lift characters off the background. Its timing note: keep the story slightly ahead of the audience (suspense, surprise) or slightly behind (the audience knows before the character), never far in either direction.",
+   "page": "http://www.floobynooby.com/boards/comp3.html"
+  }
+ ],
+ "skills": [
+  {
+   "name": "scene-shot-size-by-purpose",
+   "title": "Pick the shot size from what the viewer must read: place, body or face",
+   "vi": "Chọn cỡ cảnh theo thứ người xem cần đọc: bối cảnh, thân người hay khuôn mặt",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Decide how much of the character and setting a shot shows before drawing anything.",
+   "steps": [
+    "Name what the shot is for: where we are or how big the place is (wide / very wide); a whole-body action such as a jump or an entrance (full shot, with space above the head and below the feet); gesture plus expression (medium, cut near the waist); a line of dialogue (medium close-up, chest to head); a feeling or a small detail (close-up or extreme close-up).",
+    "Define each size by where the frame cuts the figure and store that as a number, not by camera distance.",
+    "Open a new place with a wide or full shot, then go closer; do not start a scene on an unexplained close-up unless confusion is the point.",
+    "Choose one named size; avoid an in-between framing that is neither clearly one size nor the next.",
+    "In 9:16, shift everything one step tighter: a medium shot already feels close, and full shots are kept short."
+   ],
+   "why": "Each size trades context for intimacy: wide shots give place, scale and the whole action, close shots give emotion and importance but hide the surroundings.",
+   "pitfalls": [
+    "Too many close-ups leave the viewer without bearings.",
+    "A full-body action framed so tight that feet, hands or the top of a jump leave the frame.",
+    "Treating the size names as fixed standards; sources draw the boundaries differently."
+   ],
+   "tools": [
+    "shot list",
+    "Blender: orthographic camera Orthographic Scale"
+   ],
+   "params": {
+    "full": "head to toe plus a margin above and below",
+    "medium_long": "frame ends near the knees",
+    "medium": "just above or below the waist",
+    "medium_close_up": "chest or shoulders to head",
+    "close_up": "shoulder line or collarbone to forehead; in 9:16 fills about the upper two thirds",
+    "extreme_close_up": "chin to forehead or one detail"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "cut lines for each field size"
+    },
+    {
+     "obs": 2,
+     "what": "what wide shots are for; establishing shot"
+    },
+    {
+     "obs": 3,
+     "what": "face plus body language; fuzzy boundaries"
+    },
+    {
+     "obs": 4,
+     "what": "uses and costs of close-ups"
+    },
+    {
+     "obs": 5,
+     "what": "animation primer's cut lines"
+    },
+    {
+     "obs": 45,
+     "what": "sizes redefined for 9:16"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-headroom-retilt-on-zoom",
+   "title": "Keep the eyes on the upper-third line while the frame scales",
+   "vi": "Giữ mắt nhân vật ở đường một phần ba trên khi khung hình phóng to hay thu nhỏ",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Stop a push-in or pull-back from ending with a face in the middle of the frame or a clipped head.",
+   "steps": [
+    "For the start and the end framing separately, compute the camera centre that puts the eye line one third down from the top.",
+    "Key camera position together with camera scale so the centre rises as the frame tightens and falls as it widens.",
+    "Let headroom shrink with shot size: generous in a full shot, small in a close-up, zero or negative (cropped hair) in an extreme close-up.",
+    "Check the first and last frames with a thirds overlay."
+   ],
+   "why": "A zoom about the frame centre scales headroom along with everything else; operators compensate with a tilt so the eyes, the main point of interest, stay where viewers expect them.",
+   "pitfalls": [
+    "Scaling about the centre only: the face drifts toward the middle and dead space opens above it.",
+    "Keeping wide-shot headroom in a close-up.",
+    "One vertical-video source puts the eyeline lower, at 40-45% from the top; choose one convention per film."
+   ],
+   "tools": [
+    "Blender: camera Composition Guides > Thirds"
+   ],
+   "params": {
+    "eye_line": "about 33% from the top (28% is called slightly too little headroom)",
+    "alternative": "40-45% from the top in one 9:16 guide"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea",
+    "cam-2d-move-vocabulary-ortho"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "eyes at one third; headroom shrinks with shot size"
+    },
+    {
+     "obs": 8,
+     "what": "tilt up when zooming in, down when zooming out"
+    },
+    {
+     "obs": 46,
+     "what": "40-45% alternative"
+    },
+    {
+     "obs": 14,
+     "what": "thirds overlay"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-balance-negative-space-margins",
+   "title": "Balance the frame: off-centre subject, unequal gaps, quiet negative space, clear edges",
+   "vi": "Cân bằng khung hình: chủ thể lệch tâm, khoảng cách không đều, khoảng trống yên tĩnh, mép khung thoáng",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Arrange character, props and background shapes so the frame feels deliberate and the subject separates from its surroundings.",
+   "steps": [
+    "Place the subject off the centre line unless a formal symmetrical shot is wanted, with the larger empty side in front of its face or direction of travel.",
+    "Counterweight it with one or two smaller, quieter elements on the other side.",
+    "Keep horizon and floor lines off the exact middle; put them on a third.",
+    "Make the gaps between objects and their sizes unequal; group in odd numbers.",
+    "Keep the area directly around the subject's outline plain so the outline reads; anything busy there is not negative space.",
+    "Keep important shapes inside an action-safe margin so nothing sits against the frame edge."
+   ],
+   "why": "Positive shapes carry visual weight and empty areas offset them; a subject that faces into space looks free to act, and equal divisions read as static.",
+   "pitfalls": [
+    "A character looking or moving straight out of the near edge.",
+    "Background detail of the same contrast as the character directly behind it.",
+    "Treating thirds as a law; evidence that it predicts quality is weak."
+   ],
+   "tools": [
+    "Blender: camera Safe Areas (Action Safe)",
+    "Blender: Composition Guides"
+   ],
+   "params": {
+    "lead_room": "no proportion given by the sources; about 60% of the free width in front of the subject and 40% behind (heuristic, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "off-centre, satellites, no bisection, odd numbers, unequal gaps"
+    },
+    {
+     "obs": 9,
+     "what": "space in front of the subject"
+    },
+    {
+     "obs": 13,
+     "what": "negative space defines outline and balances"
+    },
+    {
+     "obs": 6,
+     "what": "purpose and limits of thirds"
+    },
+    {
+     "obs": 15,
+     "what": "action-safe margin keeps elements off the edges"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-guide-eye-lines-detail-framing",
+   "title": "Lead the eye with lines, detail contrast and a foreground frame",
+   "vi": "Dẫn mắt người xem bằng đường nét, độ tương phản chi tiết và khung tiền cảnh",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Make the eye land on the subject within the first moments of a shot and stay there.",
+   "steps": [
+    "Decide the one centre of interest.",
+    "Give it the brightest or most contrasting spot and the most detail; flatten detail and contrast toward the frame edges.",
+    "Aim background edges (a path, roof line, row of lights, a tonal border) toward the subject instead of across it.",
+    "Add a dark or plain foreground shape (a doorway, a branch, a shoulder) that partly encloses the subject.",
+    "Remove or mute lines that point nowhere.",
+    "Test: look away, look back, and note where the eye lands first."
+   ],
+   "why": "Bright, contrasting and detailed areas attract attention, and lines are followed to where they point; simplifying everything else leaves only one place to look.",
+   "pitfalls": [
+    "Many competing lines read as chaos.",
+    "A small bright prop far from the subject steals the shot.",
+    "If the eye has to hunt for the subject more than once in a shot, the staging has failed."
+   ],
+   "tools": [
+    "thumbnail in three values"
+   ],
+   "params": {},
+   "requires": [
+    "colour-value-contrast-focal-point"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "contrast, detail contrast, lines pointing at the subject"
+    },
+    {
+     "obs": 12,
+     "what": "remove clutter; less detail at the edges"
+    },
+    {
+     "obs": 44,
+     "what": "foreground element frames and reveals"
+    },
+    {
+     "obs": 5,
+     "what": "over-the-shoulder foreground framing"
+    },
+    {
+     "obs": 42,
+     "what": "eye-search test"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-stage-action-open-silhouette",
+   "title": "Stage the action in profile to the camera against plain space, framed for its widest moment",
+   "vi": "Dàn hành động sao cho bóng dáng đọc được trên nền trống, khung tính theo lúc hành động rộng nhất",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Make a jump, throw, reach or reaction readable from its outline alone at phone size.",
+   "steps": [
+    "Find the widest and tallest extent of the action over the whole shot (top of the jump, full arm reach) and frame for that, plus a margin.",
+    "Turn the action so limbs and props extend into empty space beside the body instead of overlapping the torso.",
+    "Put a plain, contrasting area of background behind the path of the action.",
+    "Separate character from background by value: add simple shading or a lighter/darker backdrop.",
+    "Check each key pose as a flat black shape inside the actual frame, including the background shapes that touch it."
+   ],
+   "why": "The outline is defined by the negative space around it; if that space is busy or the limbs sit inside the body mass, the pose has no outline to read.",
+   "pitfalls": [
+    "Checking the silhouette of the character alone and then placing it over a background of the same value.",
+    "Framing for the starting pose so the peak of the action leaves the frame.",
+    "Tangents: a limb just touching the frame edge or a background edge."
+   ],
+   "tools": [
+    "silhouette render (all fills black)"
+   ],
+   "params": {
+    "margin_around_extent": "at least 8-10% of frame height above and below (heuristic, not from source)"
+   },
+   "requires": [
+    "char-silhouette-test",
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "outline defined by surrounding space"
+    },
+    {
+     "obs": 53,
+     "what": "clear staging and silhouettes; shading lifts characters off the background"
+    },
+    {
+     "obs": 2,
+     "what": "wide framing keeps a whole action visible"
+    },
+    {
+     "obs": 5,
+     "what": "full shot leaves space above head and below feet"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-2d-move-vocabulary-ortho",
+   "title": "Translate pan, tilt, truck and zoom into two orthographic camera channels",
+   "vi": "Quy đổi pan, tilt, truck, zoom thành hai kênh của camera trực giao",
+   "area": "scene",
+   "kind": "tool",
+   "goal": "Know exactly which keyed property produces each named camera move in a flat 2D scene.",
+   "steps": [
+    "Treat every sideways or vertical move as a pan: key the camera's position in the drawing plane (live-action pan/truck = horizontal, tilt/crane = vertical).",
+    "Treat every move toward or away as a zoom: key Orthographic Scale (smaller = closer).",
+    "For a follow shot, key the camera position to the character's position so the character keeps its place in frame and the background slides.",
+    "For a reveal, start on a detail and widen or slide to the context, or the reverse.",
+    "Note the move on the board as a start frame and an end frame with an arrow between them."
+   ],
+   "why": "An orthographic camera has no perspective, so rotating it or moving it in depth adds nothing: pan and truck collapse into translation and dolly and zoom into scale, which is exactly how 2D animation names them.",
+   "pitfalls": [
+    "Rotating an orthographic camera to 'pan' skews the flat artwork.",
+    "A pure translation or scale change gives no depth cue: slide nearer background layers faster than farther ones during the move (the multiplane idea) when it should feel like travel through space.",
+    "Zoom is the most overused move."
+   ],
+   "tools": [
+    "Blender: Camera > Lens > Orthographic, Orthographic Scale",
+    "storyboard: inner box with arrows for a truck/zoom"
+   ],
+   "params": {
+    "pan": "camera location in the drawing plane",
+    "zoom": "Orthographic Scale"
+   },
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "animation calls all non-zoom moves pans; push/dolly become zoom"
+    },
+    {
+     "obs": 18,
+     "what": "pan variants, track, truck in/out, board notation"
+    },
+    {
+     "obs": 19,
+     "what": "five moves defined; zoom overused"
+    },
+    {
+     "obs": 20,
+     "what": "zoom only scales the image"
+    },
+    {
+     "obs": 21,
+     "what": "follow shot"
+    },
+    {
+     "obs": 16,
+     "what": "orthographic scale is the only lens setting; shift equals translation"
+    },
+    {
+     "obs": 22,
+     "what": "follow pan holds the subject in place while the background passes"
+    },
+    {
+     "obs": 23,
+     "what": "depth during a move comes from planes moving at different speeds"
+    },
+    {
+     "obs": 24,
+     "what": "faster layers read as nearer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cam-ease-camera-keys",
+   "title": "Ease every camera move in and out with the F-Curve easing modes",
+   "vi": "Cho mọi chuyển động camera vào và ra êm bằng chế độ easing của F-Curve",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a camera move start and stop without a jolt, or make it snap on purpose.",
+   "steps": [
+    "Key only the start and end of the move on camera position and scale.",
+    "Set the same interpolation on all moving channels so pan and zoom stay in step.",
+    "Default: Bezier with Auto Clamped handles, or an easing type with Ease In Out, for a move that starts and ends at rest.",
+    "A move that begins at the first frame of a shot already in motion: Ease Out only (fast, then settle). A move that carries into a cut: Ease In only.",
+    "Linear only for a constant follow of a constantly moving subject; Constant for a cut-like jump.",
+    "For a deliberate snap zoom, use Back with Ease Out for a small overshoot and return.",
+    "Let the camera come to rest a few frames after the character does, not before."
+   ],
+   "why": "Linear keys avoid jumps in position but not in speed, so the frame visibly lurches at both ends; eased curves change speed gradually like a physical camera with mass.",
+   "pitfalls": [
+    "Different interpolation on position and scale makes the subject wander in frame during the move.",
+    "Automatic (unclamped) handles can overshoot and make the camera drift back.",
+    "Exposing a camera move on twos while the character is on twos causes strobing; move the camera on ones (carried over from the existing timing notes)."
+   ],
+   "tools": [
+    "Blender: Graph Editor > F-Curve > Active Keyframe > Interpolation, Easing",
+    "Blender: handle type Auto Clamped"
+   ],
+   "params": {
+    "default": "Bezier / Ease In Out",
+    "cushion_length": "not given by the sources; ease about the first and last quarter of the move, minimum 4-6 frames at 24 fps (heuristic, not from source)",
+    "push_in_example": "medium close-up to close-up over about 3 s"
+   },
+   "requires": [
+    "anim-slow-in-slow-out-spacing",
+    "cam-2d-move-vocabulary-ortho"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "Constant, Linear, Bezier; Auto Clamped"
+    },
+    {
+     "obs": 26,
+     "what": "Ease In, Ease Out, Ease In Out; Back, Bounce, Elastic"
+    },
+    {
+     "obs": 33,
+     "what": "3-second push-in"
+    },
+    {
+     "obs": 20,
+     "what": "zoom speed is an expressive choice"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-motivated-move-or-lock-off",
+   "title": "Move the camera only for a reason; otherwise lock it off",
+   "vi": "Chỉ di chuyển camera khi có lý do; không thì để máy đứng yên",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Decide whether a shot gets a camera move at all, and which single one.",
+   "steps": [
+    "Start from a static frame; it is the default for acting, comedy timing and small expressions.",
+    "Add a move only if it does one of these jobs: follow a subject that would leave the frame; reveal something (widen, slide, tilt up); concentrate attention on a realisation (slow push-in); show isolation or scale (pull-back); punctuate an impact (short shake).",
+    "Allow one move per shot, and one dominant mover per shot: either the camera or the character.",
+    "Start the move with or just after the action that motivates it and end it on the pose the shot is about.",
+    "Write the reason next to the move in the shot list; if no reason can be written, delete the move."
+   ],
+   "why": "The frame's own movement is one of the three things a viewer tracks; when it moves for no reason it competes with the character, and when it moves with the story beat it tells the viewer where the weight is.",
+   "pitfalls": [
+    "Constant drifting or zooming to 'add life'.",
+    "Camera and character both moving strongly so neither reads.",
+    "Stacking pan, zoom and rotation in one short shot."
+   ],
+   "tools": [
+    "shot list with a 'reason' column"
+   ],
+   "params": {
+    "moves_per_shot": "1"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "always a good reason for when and how the camera moves; three elements"
+    },
+    {
+     "obs": 33,
+     "what": "one move per clip; static for dialogue; push-in and pull-back meanings"
+    },
+    {
+     "obs": 42,
+     "what": "one dominant movement per shot"
+    },
+    {
+     "obs": 19,
+     "what": "zoom directs attention and reveals; overused"
+    },
+    {
+     "obs": 21,
+     "what": "follow a subject that would leave frame"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cam-impact-shake-decay",
+   "title": "Punctuate an impact with a short camera shake that decays",
+   "vi": "Nhấn cú va chạm bằng rung camera ngắn rồi tắt dần",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Add weight to a landing, slam or explosion without making the shot hard to read.",
+   "steps": [
+    "Start the shake on the contact frame, never before it.",
+    "Set an intensity value to its peak on that frame and let it fall to zero over a fraction of a second.",
+    "Offset = maximum offset x intensity squared (or cubed) x a smooth noise value in -1..1, sampled separately for X and Y; add a very small roll if at all.",
+    "Make the vertical component dominant for a landing, horizontal for a sideways hit.",
+    "Return exactly to the unshaken framing; the last offsets should be tiny, not a hard stop.",
+    "In Blender, alternatively add a Noise F-Curve modifier to the camera location channels with Restrict Frame Range from the contact frame and a Blend Out of several frames.",
+    "Use at most once or twice in a short piece and pair it with the impact sound."
+   ],
+   "why": "A fast attack and quick decay imitates a camera jolted by a shock; squaring the intensity keeps small events subtle and makes the tail die away smoothly, and smooth noise avoids frame-to-frame jitter.",
+   "pitfalls": [
+    "Shake that continues after the action has settled, or that runs through a whole shot.",
+    "Uncorrelated random offsets every frame look like a glitch.",
+    "Shake large enough to show the edge of the background art; overscan the background.",
+    "Too much shake causes discomfort and hides weak animation."
+   ],
+   "tools": [
+    "Blender: Graph Editor > Modifiers > Noise (Scale, Strength, Phase, Restrict Frame Range, Blend In/Out, Influence)"
+   ],
+   "params": {
+    "decay": "trauma falls 0.8 per second in the game recipe",
+    "exponent": "2 or 3",
+    "wobbles": "about three shrinking swings in the tutorial example",
+    "amplitude": "game example 100 x 75 px on its own screen; for a 1080 x 1920 film frame start at 1-2% of frame height for a landing (heuristic, not from source)",
+    "duration": "6-10 frames at 24 fps (heuristic, not from source)",
+    "roll": "max 0.1 rad in the recipe, 'sparingly'"
+   },
+   "requires": [
+    "cam-ease-camera-keys"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "trauma, decay 0.8/s, power 2-3, noise instead of random"
+    },
+    {
+     "obs": 31,
+     "what": "on the impact frame, fast attack, three shrinking wobbles, tie to sound"
+    },
+    {
+     "obs": 27,
+     "what": "Noise F-Curve modifier with frame range and blend"
+    },
+    {
+     "obs": 29,
+     "what": "restraint; excess causes nausea"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-one-shot-or-cut-short-piece",
+   "title": "Decide between one continuous shot and a few cuts for a 5-6 second piece",
+   "vi": "Chọn một cảnh liền hay vài lần cắt cho đoạn phim 5-6 giây",
+   "area": "scene",
+   "kind": "workflow",
+   "goal": "Fit shot count to a very short running time so every shot can be read.",
+   "steps": [
+    "List what the viewer must learn (place, action, reaction). If one framing can show it all, use one continuous shot and redirect attention by staging: the character moves in the frame, or one eased push-in tightens on the reaction.",
+    "Cut only when the needed framings differ too much for one move (a wide for a full-body action, then a close-up for the face) or when a cut on the action adds snap.",
+    "If cutting, make the change total: at least one full step of shot size, or a clearly different angle; never a slightly tighter repeat.",
+    "Cut during a movement and continue it from the same point of the motion in the next shot.",
+    "Give each shot enough time: about 2 s for a wide that establishes, 1.5 s minimum for an insert or reaction, the longest hold on the shot that carries the emotion.",
+    "Keep screen direction and the character's side of frame across the cut."
+   ],
+   "why": "Shot length sets pace, and each new shot costs the viewer a moment to re-orient; in five or six seconds there is room for very few such moments, so staging and one camera move usually do the work cuts would do in a longer piece.",
+   "pitfalls": [
+    "Three or more shots in five seconds, none long enough to read.",
+    "A jump cut between two nearly identical framings.",
+    "Cutting away at the instant of the main pose instead of holding it."
+   ],
+   "tools": [
+    "animatic",
+    "Blender: Marker > Bind Camera to Markers"
+   ],
+   "params": {
+    "reference_lengths": "establishing about 2 s, movement wide about 1.5 s, reaction insert about 1.5 s, push-in about 3 s, held shot 4-5 s, typical short-form shots 2-3 s",
+    "for_5_to_6_s": "1 shot, or 2 shots (about 2 s wide + 3-4 s closer); 3 only for a fast gag (heuristic, not from source)",
+    "frames": "5-6 s = 120-144 frames at 24 fps"
+   },
+   "requires": [
+    "scene-shot-size-by-purpose",
+    "cam-motivated-move-or-lock-off"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "shot length and pace; 5.4 s average example"
+    },
+    {
+     "obs": 40,
+     "what": "staging and camera movement replace cuts"
+    },
+    {
+     "obs": 35,
+     "what": "change must be clear: 30 degrees or a real size change; subtle-or-total principle"
+    },
+    {
+     "obs": 36,
+     "what": "one size step; shot lengths; push-in instead of a cut"
+    },
+    {
+     "obs": 34,
+     "what": "match on action"
+    },
+    {
+     "obs": 42,
+     "what": "2-3 s shots, one 4-5 s hold; cut on action"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cam-cut-with-marker-bound-cameras",
+   "title": "Make cuts in one Blender scene by binding cameras to timeline markers",
+   "vi": "Tạo các lần cắt cảnh trong một scene Blender bằng cách gắn camera vào marker",
+   "area": "pipeline",
+   "kind": "tool",
+   "goal": "Render a multi-shot piece from one scene and one timeline without re-keying a single camera with jumps.",
+   "steps": [
+    "Create one camera object per shot, each with its own framing and its own eased move.",
+    "On the first frame of each shot, add a marker and bind that shot's camera to it (Marker > Bind Camera to Markers, Ctrl-B, with the camera active).",
+    "Retime a cut by moving its marker; the camera's own keys stay untouched.",
+    "Name cameras by shot so the markers, which take the camera's name, read as a shot list."
+   ],
+   "why": "A cut is an instant change of view; switching the active camera on a frame is exactly that, while keying one camera from one framing to another needs Constant interpolation on every channel and is easy to get wrong by one frame.",
+   "pitfalls": [
+    "A camera move that starts before its marker frame will already be under way at the cut (use this on purpose or shift the keys).",
+    "Forgetting that all cameras share the scene's resolution and aspect."
+   ],
+   "tools": [
+    "Blender: Timeline > Marker > Bind Camera to Markers (Ctrl-B)"
+   ],
+   "params": {},
+   "requires": [
+    "gp-2d-scene-setup"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "bind camera to marker; marker frame switches the active camera"
+    },
+    {
+     "obs": 25,
+     "what": "Constant interpolation as the alternative"
+    },
+    {
+     "obs": 41,
+     "what": "a cut is an instant change"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-screen-direction-axis",
+   "title": "Hold screen direction and each character's side of frame across cuts",
+   "vi": "Giữ hướng chuyển động trên màn hình và phía đứng của mỗi nhân vật qua các lần cắt",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Keep the viewer oriented about who is where and which way the action is going.",
+   "steps": [
+    "For the whole piece assign each character a side (A on the left looking right, B on the right looking left) and each journey a direction.",
+    "In every shot draw the character facing and moving the assigned way, including close-ups where only the eyeline shows it.",
+    "A character that leaves on one side enters the next shot from the opposite side, still travelling the same way.",
+    "Chaser and chased move the same way; two characters about to meet move in opposite ways.",
+    "To change direction: show the turn inside a shot, move the camera across during a shot, or cut away to something neutral and come back.",
+    "Mirroring a whole drawing left-to-right is a valid fix for a wrong-side shot, provided asymmetric details are corrected."
+   ],
+   "why": "Viewers build a map of the scene from left and right on screen; a reversal without a visible cause reads as the character having turned back or as a different place.",
+   "pitfalls": [
+    "Flipping a pose for convenience between shots.",
+    "A close-up eyeline pointing the wrong way so the character seems to look at someone else.",
+    "In 9:16 a sideways journey has little room; prefer movement toward or away from the camera or along the tall axis."
+   ],
+   "tools": [
+    "top-down floor plan with the axis line drawn"
+   ],
+   "params": {
+    "convention": "most films move the action left to right"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "one side of the line; exit left, enter right; ways to cross"
+    },
+    {
+     "obs": 38,
+     "what": "reversal reads as turning back; chase and meeting; eyelines"
+    },
+    {
+     "obs": 39,
+     "what": "three ways to change direction; walking across the axis"
+    },
+    {
+     "obs": 36,
+     "what": "side and eyeline per character"
+    },
+    {
+     "obs": 47,
+     "what": "continue upward movement; sideways room is scarce"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "scene-vertical-ui-safe-box",
+   "title": "Keep faces, key poses and text inside the platform-safe box of a 9:16 frame",
+   "vi": "Giữ mặt, tư thế chính và chữ trong vùng an toàn giao diện của khung 9:16",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Make sure app buttons, captions and tabs do not cover what the shot is about on TikTok, Reels or Shorts.",
+   "steps": [
+    "Work at 1080 x 1920 and define the strict safe box: 288 px from the top, 672 px from the bottom, 120 px from the left, 300 px from the right (x 120-780, y 288-1248 from the top-left).",
+    "Put the face and the key action inside that box; its centre is about 8% of the width left of the frame centre, so bias the subject slightly left.",
+    "Treat the bottom 35% as scenery only: ground, feet, foreground shapes, nothing the story needs.",
+    "Treat the right-hand column between about y 840 and y 1260 as covered.",
+    "Let background art fill the full frame; the box limits the subject, not the picture.",
+    "Put any drawn text in the upper part of the box, never in the bottom band.",
+    "View the result at phone size, ideally under a screenshot of the app interface."
+   ],
+   "why": "Apps draw their interface over the video: tabs at the top, handle, caption and navigation at the bottom, a button column on the right. Only the left edge is free, and the bottom band can grow with caption length.",
+   "pitfalls": [
+    "Centring a face vertically in the frame puts the chin and mouth close to the caption band.",
+    "Feet-level action (a landing, a prop on the ground) hidden under the caption: raise the ground line or tighten the shot.",
+    "The figures come from undated advertising templates and differ per app; re-check before relying on them."
+   ],
+   "tools": [
+    "safe-box overlay layer (hidden at render)",
+    "Blender: camera Safe Areas margins"
+   ],
+   "params": {
+    "strict_box_px": "x 120-780, y 288-1248 on 1080 x 1920 (660 x 960)",
+    "strict_box_fraction": "x 11.1%-72.2%, y 15%-65% from the top",
+    "tiktok": "top 240, bottom 660, left 120, right 120 (300 across y 840-1260)",
+    "reels": "top 269, bottom 672, sides 65 (14% / 35% / 6%)",
+    "shorts": "top 288, bottom 672, left 48, right 192",
+    "looser_rules_seen": "bottom 20% or 25% kept clear in two other guides"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "per-platform margins and what covers each edge"
+    },
+    {
+     "obs": 49,
+     "what": "combined box, 8% left bias, bottom 35%"
+    },
+    {
+     "obs": 50,
+     "what": "second source with the same figures"
+    },
+    {
+     "obs": 45,
+     "what": "lower 25% kept clear"
+    },
+    {
+     "obs": 43,
+     "what": "top and bottom bands; space below for subtitles"
+    },
+    {
+     "obs": 15,
+     "what": "Blender safe-area overlays"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-vertical-stack-depth",
+   "title": "In a tall frame, stack subjects and layers in depth instead of side by side",
+   "vi": "Trong khung dọc, xếp nhân vật và các lớp theo chiều sâu thay vì dàn ngang",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Stage two characters or a character and its setting in 9:16 without making everything small.",
+   "steps": [
+    "Build the frame in three bands: a low foreground anchor, the subject in the middle band, air or a point of interest at the top.",
+    "For two characters, put one nearer (larger, lower, possibly cropped by the bottom or side edge) and one farther (smaller, higher), overlapping in width; or use an over-the-shoulder arrangement.",
+    "Decide which of the two the shot belongs to and give that one the face toward camera and the stronger contrast.",
+    "Separate the planes by value and line weight: darker or heavier foreground, lighter and thinner far background.",
+    "If both faces must read equally, cut between two single shots with matching eyelines instead of a two-shot.",
+    "Choose settings with a vertical read (stairs, a tree, a doorway, falling snow) for wide shots."
+   ],
+   "why": "The frame has less than a third of the width of a wide screen, so two figures side by side each get a sliver with dead space above and below; depth and height are the dimensions the format has.",
+   "pitfalls": [
+    "Two faces at opposite side edges look like two separate rooms.",
+    "A foreground element that covers the safe box.",
+    "More than two subjects of equal weight in one tall frame."
+   ],
+   "tools": [
+    "separate Grease Pencil object per depth plane"
+   ],
+   "params": {
+    "ideas_per_frame": "one comfortably, two at most",
+    "scale_ratio_near_to_far": "about 1.5-2x (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea",
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "front-to-back stacking; two subjects at different depths"
+    },
+    {
+     "obs": 46,
+     "what": "three bands; one idea, two at most; foreground low, background high"
+    },
+    {
+     "obs": 45,
+     "what": "side-by-side two-shot fails; over-the-shoulder"
+    },
+    {
+     "obs": 5,
+     "what": "over-the-shoulder device"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-vertical-moves-along-tall-axis",
+   "title": "Move along the tall axis or in depth in 9:16; keep sideways travel short",
+   "vi": "Trong khung 9:16, chuyển động theo trục dọc hoặc chiều sâu; hạn chế di chuyển ngang",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Choose character paths and camera moves that have room to play out in a narrow frame.",
+   "steps": [
+    "Prefer vertical action (jump, rise, fall, something dropping in) and action toward or away from the camera (grow or shrink in frame).",
+    "For camera moves use a tilt (vertical pan), a push-in or a pull-back; use a tilt up from a detail to the face as a reveal.",
+    "Keep vertical camera travel small: it reads larger than it is.",
+    "If a sideways walk is required, lock the camera and let the character cross a short distance, or follow with a BG pan so the character stays in place.",
+    "Plan lead room explicitly: with so little width, start the character near the trailing edge.",
+    "Follow an upward-moving shot with one that also moves upward."
+   ],
+   "why": "A subject crossing a narrow frame reaches the edge almost at once, while the long axis offers travel distance and makes height dramatic.",
+   "pitfalls": [
+    "Fast lateral pans and whip pans.",
+    "A character walking sideways out of frame within a second.",
+    "A slightly tilted horizon, which is more noticeable in a tall frame."
+   ],
+   "tools": [],
+   "params": {
+    "best_moves": "push-in, pull-back, tilt, vertical reveal",
+    "avoid": "whip pan, fast lateral tracking, heavy shake, stacked rotations"
+   },
+   "requires": [
+    "cam-motivated-move-or-lock-off"
+   ],
+   "evidence": [
+    {
+     "obs": 47,
+     "what": "vertical moves read big; push-in most reliable; lateral pans fail"
+    },
+    {
+     "obs": 44,
+     "what": "moves that suit vertical; sideways tracking cramped"
+    },
+    {
+     "obs": 43,
+     "what": "subjects reach the edge sooner"
+    },
+    {
+     "obs": 17,
+     "what": "BG pan"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-thumbnail-board-animatic",
+   "title": "Plan the piece as thumbnails, then a timed animatic, before drawing final frames",
+   "vi": "Lên kế hoạch bằng phác thảo nhỏ rồi animatic có thời lượng trước khi vẽ khung chính thức",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Fix shot choice, framing, screen direction and timing while changes are still cheap.",
+   "steps": [
+    "Write the single idea of each shot and what the viewer must read.",
+    "Thumbnail each shot in a frame of the final aspect ratio (9:16) using big simple shapes; try several versions quickly.",
+    "Mark camera moves as start and end frames with arrows, character moves with arrows, and note shot size and the reason for any move.",
+    "Check each thumbnail for silhouette, eye landing point, safe box and screen direction.",
+    "Assemble an animatic: hold each thumbnail for its planned frame count, add the pans and zooms as simple transforms, and play it at speed, with sound if there is any.",
+    "Adjust holds and cut points until every pose can be read once, then lock frame numbers and build the real shot from them."
+   ],
+   "why": "Finished animation is expensive to change; rough panels are fast, and playing them in time is the only way to judge whether shots are long enough and cuts fall in the right place.",
+   "pitfalls": [
+    "Polishing drawings before the timing has been played back.",
+    "Thumbnails in the wrong aspect ratio.",
+    "Timing that leaves the viewer far behind (confusion) or far ahead (boredom)."
+   ],
+   "tools": [
+    "storyboard panels with arrows and notes",
+    "animatic / story reel"
+   ],
+   "params": {
+    "speed_reference": "about 200 rough panels versus 30 clean panels per day; 27 thumbnails in 15 minutes"
+   },
+   "requires": [
+    "anim-staging-one-clear-idea"
+   ],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "panels in final aspect ratio; arrows and notes; what boards decide"
+    },
+    {
+     "obs": 52,
+     "what": "timed stills with simple pans and zooms; iterate; cost argument"
+    },
+    {
+     "obs": 53,
+     "what": "rough first, speed figures, timing against sound, story timing"
+    },
+    {
+     "obs": 18,
+     "what": "board notation for a truck"
+    },
+    {
+     "obs": 32,
+     "what": "purpose for every shot, cut and move"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "shot-size",
+   "def": "How much of the subject the frame includes, named by where it cuts a standing figure: wide, full, medium, medium close-up, close-up, extreme close-up."
+  },
+  {
+   "name": "rule-of-thirds",
+   "def": "A default placement grid of two horizontal and two vertical lines at thirds of the frame; subjects go on the lines or their crossings instead of the centre."
+  },
+  {
+   "name": "headroom",
+   "def": "The space between the top of a subject's head and the top of the frame, which shrinks as the shot gets tighter."
+  },
+  {
+   "name": "lead-room",
+   "def": "Empty space left in front of a subject on the side it faces or moves toward; also called nose room or looking room."
+  },
+  {
+   "name": "negative-space",
+   "def": "The empty area around and between subjects, which defines their outline and balances their visual weight."
+  },
+  {
+   "name": "screen-direction",
+   "def": "The direction a subject faces or moves across the frame as the audience sees it, which must stay consistent from shot to shot unless a change is shown."
+  },
+  {
+   "name": "axis-of-action",
+   "def": "The imaginary line through two interacting characters (or along a path of travel) that the camera stays on one side of; the basis of the 180-degree rule."
+  },
+  {
+   "name": "jump-cut",
+   "def": "A cut between two framings of the same subject so similar that the picture appears to jump instead of changing view."
+  },
+  {
+   "name": "match-on-action",
+   "def": "Cutting during a movement and continuing it in the next shot from the same point of the motion, so the cut is hidden by the action."
+  },
+  {
+   "name": "motivated-camera-move",
+   "def": "A camera move triggered by and serving a story beat (following, revealing, concentrating attention, showing scale or punctuating an impact), as opposed to movement added for its own sake."
+  },
+  {
+   "name": "ui-safe-zone",
+   "def": "The part of a vertical video frame not covered by an app's tabs, captions and buttons, where faces, action and text must sit."
+  },
+  {
+   "name": "animatic",
+   "def": "Storyboard panels held for their planned durations and played in sequence, with rough sound and simple pans or zooms, to test shot choice and timing before animating."
+  }
+ ],
+ "apply_to_code": [
+  "Frame units: describe every framing in normalised frame coordinates (u, v in 0..1, origin top-left, aspect 9:16 = 1080 x 1920) and convert to camera values once. For an orthographic camera in a portrait frame, visible height H = Orthographic Scale and visible width = H x 9/16 (assumes Sensor Fit Auto maps the scale to the longer side; verify once by rendering a 1-unit square). A framing is then (cam_x, cam_y, H): cam_y = y_target + (v_target - 0.5) x H, cam_x = x_target - (u_target - 0.5) x H x 9/16.",
+  "Shot size as a function of the character: with character height h and landmark heights from the pose table (feet 0, knees 0.28h, waist 0.55h, chest 0.72h, chin 0.87h, eyes 0.93h, top 1.0h; ratios are heuristic, not from source, and should be read from the actual rig), set H so the frame's bottom edge sits at the named cut line: full shot H = about 1.25h (margin above and below), medium bottom at the waist, medium close-up bottom at the chest, close-up bottom at the collarbone. Then set cam_y so the eyes land at v = 0.33 (full and medium) and stay at 0.33 as H shrinks; never choose H by eye.",
+  "Safe box for vertical delivery: keep the bounding box of the head and of each key pose inside u 0.111..0.722, v 0.15..0.65 (the union of the platform margins on 1080 x 1920: 288 px top, 672 px bottom, 120 px left, 300 px right). Background layers still cover the full frame plus overscan. Add an assert in the scene script that projects the head centre and the action extremes on the key frames and fails if they leave the box; bias the subject's u to about 0.42-0.45 instead of 0.5. Put the ground line near v = 0.62-0.65 for full shots so feet stay above the caption band (heuristic placement derived from the box).",
+  "Camera moves: key only camera location X/Y (pans, tilts, follows) and Orthographic Scale (zoom / push-in) on a camera that never rotates. Two keys per move, same interpolation on all three channels, Bezier with Auto Clamped handles or an easing type with Ease In Out; Ease Out alone when the shot opens mid-move, Ease In alone when the move runs into a cut. For a push-in, compute the end framing with the eye line at v = 0.33 and key location and scale together so the face does not drift toward the centre. Step camera channels on ones even when the character is drawn on twos. Typical lengths: push-in 60-72 frames at 24 fps (about 3 s, from source); settle the camera 4-6 frames after the character's final pose (heuristic, not from source).",
+  "Impact shake as a function, not hand keys: on the contact frame f0 set trauma = 0.6-1.0; for frame f, trauma = max(0, t0 - 0.8 x (f - f0) / fps) or a faster decay to finish in 6-10 frames; offset_x = Ax x trauma^2 x noise(seed1, f), offset_y = Ay x trauma^2 x noise(seed2, f), with Ay about 1-2% of H for a landing and Ax about half of that (amplitudes heuristic, not from source); add the offsets to the camera location after easing, and make the final frame's offset exactly zero. The Blender-native alternative is a Noise F-Curve modifier on camera location with Restrict Frame Range starting at f0 and a Blend Out; overscan the background by the amplitude.",
+  "Cuts: one camera object per shot, bound to a timeline marker on the shot's first frame; never key a single camera to jump. For a 120-144 frame piece (5-6 s at 24 fps) default to one shot with staging plus at most one eased move; if two shots, give the first at least 36-48 frames and change shot size by a full step (full to medium close-up), cut on a frame where the character is moving, and start the second shot's pose from the same phase of that movement. Assert that the character's facing sign (+1 right, -1 left) and its side of frame are unchanged across each cut unless the turn is drawn.",
+  "Staging checks to run on every key pose before rendering: (1) silhouette: render character fills in black on the actual background values and confirm arms, props and the head separate from the torso and from background shapes; (2) lead room: the character's bounding-box centre is on the trailing side of the safe box centre, with more free width in the facing direction; (3) extent: the union of the character's bounding boxes over the whole shot, not just the first pose, fits inside the action-safe area with a margin; (4) one mover: in any frame range either the camera channels or the character's root are changing fast, not both.",
+  "Guiding the eye with flat fills and weighted lines: reserve the highest value contrast and thickest outline for the character; reduce background line thickness and contrast by depth (for example line weight x 0.6 and contrast x 0.5 on the far layer; heuristic, not from source); leave a plain patch of background behind the head and behind the path of the action; aim long background edges (roof lines, a path, a string of lights) so their extensions pass through the safe-box area where the face sits; add one dark foreground shape low in the frame as an anchor when the shot is wide.",
+  "Planning pass in code: before building a shot, emit an animatic from the same data: for each shot a list of (pose name, start frame, hold frames, framing (cam_x, cam_y, H), facing, reason for move) rendered as stick or block poses at low resolution in 9:16. Review it at phone size for readability, safe box and screen direction, then reuse the same table to drive the final camera keys and pose keys so the timing that was approved is the timing that renders."
+ ],
+ "open_questions": [
+  "No source read gives frame counts for easing a 2D camera move (how many frames of cushion for a pan or zoom of a given length) or a maximum pan speed before strobing at 24 fps; the cushion and settle numbers above are heuristics.",
+  "No written source specific to hand-drawn animation was found for camera-shake amplitude and duration; the numbers come from a game recipe (pixels on a game screen) and a motion-graphics tutorial without values.",
+  "Whether a 5-6 second piece should be one shot or several is not answered directly by any page; the recommendation is inferred from typical shot lengths (2-3 s, holds of 4-5 s) and from the one-move-per-shot advice.",
+  "Blender API names and defaults were not on the manual pages read: the property for Orthographic Scale and how it maps to a portrait render (longer side or sensor-fit dependent), the default Title/Action safe margin values, and the Python call for binding a camera to a marker need checking in Blender 5.3.",
+  "Platform safe-zone figures are undated advertising-template values relayed by two third-party pages; the platforms' own pages were not read, and organic-feed layouts (especially TikTok's) may differ.",
+  "Sources disagree on the eyeline height in 9:16 (one third from the top versus 40-45%) and on how much of the bottom to keep clear (20%, 25% or 35%); the strictest values are used here.",
+  "Toon Boom's 'language of storyboards' lesson on camera moves and the AWN storyboarding article for short films could not be loaded (HTTP 403), so their views on motivated camera moves and storyboard notation are missing.",
+  "No page read covers horizontal multi-character action (a chase, a crowd) composed for 9:16 beyond 'stage in depth' and 'keep lateral moves short'."
+ ]
+}

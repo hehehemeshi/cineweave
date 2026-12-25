@@ -459,6 +459,10 @@ def draw_girl(pen: Pen, p: dict):
              (0.0, 0.62)]
     bangs = np.array(bangs) + np.array([0.08 * yaw, 0.0])
     pen.shape(gk.smooth(head(bangs), closed=True, step=0.03), "hair", shade_w=0.05)
+    # bóng vành mũ đổ lên tóc mái: dải tối sát dưới vành, không phụ thuộc hướng sáng
+    under = [(-0.90, 0.33), (-0.50, 0.27), (0.0, 0.25), (0.50, 0.27), (0.90, 0.33), (0.88, 0.20), (0.50, 0.15), (0.0, 0.13),
+             (-0.50, 0.15), (-0.88, 0.20)]
+    pen.fill(gk.smooth(head(under), closed=True, step=0.03), _hex(_rgb(L.shade("hair")) * 0.82))
     for side in (-1, 1):                                     # mày vẽ sau tóc mái, nét mảnh
         ex = side * 0.335 + fx
         by = 0.155 + fy + 0.05 * p["brow"]
@@ -466,7 +470,7 @@ def draw_girl(pen: Pen, p: dict):
         inner, outer = -side * 0.12, side * 0.12             # đầu mày trong nằm về phía giữa mặt
         brow = [(ex + inner, by - 0.012 + 0.055 * bt), (ex, by + 0.025 + 0.01 * abs(bt)), (ex + outer, by - 0.012 - 0.035 * bt)]
         brow.sort()
-        pen.line_open(gk.smooth(head(brow), step=0.02), lw=0.9, taper=(0.3, 0.3), color=L.lit("#8a5a45"))
+        pen.line_open(gk.smooth(head(brow), step=0.02), lw=1.15, taper=(0.3, 0.3), color=L.lit("#7a4a38"))
 
     # ---- mũ len
     dome = [(-0.90, 0.44), (-0.88, 0.80), (-0.62, 1.06), (-0.20, 1.12), (0.30, 1.06), (0.70, 0.88), (0.90, 0.50), (0.0, 0.40)]
