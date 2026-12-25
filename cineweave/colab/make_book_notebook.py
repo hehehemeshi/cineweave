@@ -247,6 +247,10 @@ EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{MEND} {what}")]) for
     ("p28be", 2, 0, "E_p28b", "the old man has turned towards the young man and holds up his bare right hand, open, without a mitten, between them, as he speaks gravely; the young man has turned his head and looks at the old man."),
     ("p29e", 2, 0, "E_p29", "the standing man wears a long grey hooded cloak that reaches to his ankles, the same grey as the child's, instead of his jacket and trousers, and he has a dark moustache; he has turned his head and looks down at the little girl."),
     ("p29g", 1, 0, "E_p29", "the standing man is gone: there is no man in the picture, only the little girl alone before the wall of snow, with her small hand laid flat upon the snow of the wall."),
+    # part 1, to match the lines put back into the reading: Tibb pays in cheeses; the loaf is still on the board while she laughs at "white dust"
+    ("p05e", 2, 0, "E_p05", "on the snow at the old man's feet, in front of him, stands a row of five round pale yellow cheeses, each as big as a loaf of bread."),
+    ("p06e", 2, 1, "E_p06", "the fair-haired man's hands are empty and hang at his sides; the round brown loaf lies on the wooden board beside the lantern."),
+    ("p06g", 2, 1, "E_p06", "the fair-haired man's hands are empty and hang at his sides; the round brown loaf lies on the wooden board beside the lantern. The woman's bare forearms are white with flour up to the elbows."),
 )})
 
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "

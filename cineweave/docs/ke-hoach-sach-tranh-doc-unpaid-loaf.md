@@ -284,3 +284,7 @@ Người dùng xem ba tập đầu và báo: "mạch truyện dịch ra tiếng 
 - `film.py`: tập 1 bắt đầu từ `p00`; chỗ nghỉ sau "Không gì cả" dời theo số dòng mới.
 
 Hệ quả: lời tiếng Việt dài thêm khoảng 22% (mỗi tập thêm chừng một phút); ba tập đã gửi phải đọc lại và dựng lại; 238 dòng cần đọc lại (khoảng 85 phút GPU), 53 tệp giọng cũ dùng lại. `tale.vi.md` (bản truyện đầy đủ) chưa sửa theo: làm sau khi người dùng duyệt giọng văn mới. `pages.json` và `cut.txt` giữ bản cắt cũ; từ nay `heard.json` là bản gốc của lời đọc.
+
+Bài read-6 (đọc lại 238 dòng theo lời mới, seed 7) gửi 04:42Z, xong sau 94 phút, đủ 238 dòng. Tải về bị Kaggle chặn: các lệnh liệt kê và tải tệp kết quả (ListKernelSessionOutput, DownloadKernelOutput) trả 429 liên tục hơn 20 phút dù chờ đúng Retry-After (25 đến 40 giây); nhật ký chỉ giữ phần đuôi (khoảng 220 KB, 4 tệp) nên không lấy được qua nhật ký. Cách xử lý: nghỉ hẳn mọi lệnh Kaggle 25 phút rồi tải một lượt bằng `kpull` (liệt kê theo trang, bỏ qua tệp đã có). Bài học: sau khi bài xong chỉ gọi tải MỘT lần; mỗi lần thử lại sớm có vẻ làm khóa kéo dài.
+
+Dựng thử tập 1 với lời mới (tiếng giả cho câu chưa có giọng): chạy được, trang lời dẫn `p00` hiển thị đúng, tập 1 dài khoảng 5 phút 45 giây. Soát tranh theo lời mới thấy hai chỗ lệch: trang 5 không có hàng pho mát của ông Tibb (lời đã đưa lại câu "một hàng pho mát xếp trên tuyết"), trang 6 Corin đã cầm ổ bánh trong khi đến trang 7 Maud mới trao. Đã thêm ba khóa sửa `p05e`, `p06e`, `p06g` (nền `E_p05`, `E_p06`), sẽ chạy chung với bài sửa tập 4.
