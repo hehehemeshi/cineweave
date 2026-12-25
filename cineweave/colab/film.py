@@ -16,14 +16,15 @@ PX, PY, PW, PH = 40, 210, 1000, 750  # the window the picture is seen through
 TEMPO = {"vi": 1.07, "en": 1.0}  # the teller a little quicker, as asked
 WARM = "bass=g=3:f=180:w=0.7,equalizer=f=320:t=q:w=1:g=1.5,treble=g=-2.5:f=6000"
 SERIF, BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-EPISODES = (("p01", "p09"), ("p10", "p15"), ("p16", "p24"), ("p25", "p31"), ("p32", "p99"))
+EPISODES = (("p00", "p09"), ("p10", "p15"), ("p16", "p24"), ("p25", "p31"), ("p32", "p99"))
 TITLE = {"vi": "Ổ bánh không trả được  ·  Tập {}", "en": "The Unpaid Loaf  ·  Part {}"}
 NAME = {"vi": {"corin": "CORIN", "maud": "MAUD", "sunnifa": "SUNNIFA", "tibb": "ÔNG LÃO TIBB", "girl": "CÔ BÉ", "boy": "CẬU BÉ"},
         "en": {"corin": "CORIN", "maud": "MAUD", "sunnifa": "SUNNIFA", "tibb": "OLD TIBB", "girl": "A GIRL", "boy": "A BOY"}}
 INK = {"narrator": (58, 44, 34), "corin": (62, 84, 110), "maud": (140, 78, 40), "sunnifa": (52, 52, 72), "tibb": (96, 80, 52), "girl": (150, 70, 70), "boy": (70, 100, 70)}
-PAUSE = {("p07", 2): 1.6}  # after "Nothing."
+PAUSE = {("p07", 3): 1.6}  # after "Nothing."
 # page: picture, how much snow falls, where a flame is (x, y, reach) or None, camera shots [(x, y, zoom) from, to], all in the picture's own 1280x704
 SHOTS = {
+    "p00": ("D_wall", .5, None, [((960, 250, 1.5), (640, 352, 1)), ((640, 352, 1), (645, 380, 1.5))]),  # the framing lead: the Wall and its law
     "p01": ("D_p01", .5, None, [((480, 352, 1), (640, 400, 1.2)), ((645, 470, 1.9), (645, 480, 2.2))]),
     "p02": ("F_p02", .3, None, [((860, 300, 1.1), (560, 300, 1.3))]),
     "p03": ("D_p03", .4, None, [((560, 330, 1.05), (800, 320, 1.15))]),
