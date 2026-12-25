@@ -262,6 +262,16 @@ EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{lead} {what}")]) for
     ("p35k", 2, 0, "E_p34", KEEP + " Change only this:", "the black-haired woman wears no cloak and no hood, only her plain long dark-blue gown with long sleeves. The man, still wrapped in the long grey cloak, holds her right hand in both of his hands and presses her fingers shut over something small, speaking to her, urgent; she looks down at their hands, moved. Low golden light of sunrise lies just above the ground behind them."),
 )})
 
+# book-12: the two oven pages stood and looked at us (the best of three redraws is the ground now), page 28b once more with heads only, and one half of bread too many on 32b
+EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{lead} {what}")]) for k, people, loaves, base, lead, what in (
+    ("p30k", 2, 0, "E_p30", KEEP + " Change only this:", "the man has turned to the oven, so that we see him from the side: with both hands he tips the small round black iron pot over the mouth of the oven, and one single glowing red coal falls out of the pot into the oven. The woman has turned her head to the oven and watches the coal, her hands empty at her sides. Nobody looks at us."),
+    ("p30m", 2, 0, "E_p30", MEND, "the man and the woman have both turned their heads towards the mouth of the oven and look at the small black pot there, not at us; one single glowing red coal lies in the mouth of the oven beside the pot."),
+    ("p31k", 2, 0, "E_p31b", KEEP + " Change only this:", "the man holds a small round black iron pot open in both hands at the stone edge of the oven mouth, and the one glowing red coal now lies inside the pot; the woman holds the long handle of an iron rake in both hands, its iron end resting on the edge of the pot. Both look down at the coal in the pot. Nobody looks at us."),
+    ("p31m", 2, 0, "E_p31b", MEND, "the man holds a small round black iron pot in both hands close to the stone edge of the oven mouth, and the one glowing red coal lies inside the pot, no longer on the stone; the man and the woman both look down at the coal in the pot, not at us."),
+    ("p28bf", 2, 0, "E_p28b", MEND, "the old man has turned his head towards the young man beside him and looks at him gravely, his mouth open as he speaks; the young man has turned his head towards the old man and looks at him."),
+    ("p32m", 3, 2, "E_p32b", MEND, "the man's outstretched right hand is empty and open, palm up: there is no bread in it. There are exactly two pieces of bread in the picture: the half in the woman's hands and the half in the man's left hand."),
+)})
+
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
