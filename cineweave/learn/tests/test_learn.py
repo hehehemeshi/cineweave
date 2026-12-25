@@ -102,11 +102,37 @@ class TestMemoryFiles(unittest.TestCase):
             self.assertTrue(q["gold"], q["q"])
             self.assertEqual([g for g in q["gold"] if g not in self.ids], [], q["q"])
 
+    def test_cast_records_are_complete(self):
+        """Hồ sơ diễn viên: nhân vật chỉ gọi trang phục có thật, trang phục chỉ dùng màu có khai, biểu cảm đủ tham số."""
+        from mem3 import store
+        assets = store.read_assets()
+        outfits = {d["id"]: d for d in assets if d["kind"] == "outfit"}
+        chars = [d for d in assets if d["kind"] == "character"]
+        self.assertTrue(chars and outfits)
+        for c in chars:
+            self.assertIn(c["default_outfit"], outfits)
+            for o in c["outfits"]:
+                self.assertIn(o, outfits)
+                known = set(c["palette"]) | set(outfits[o]["palette"])
+                for part in ("torso", "sleeves", "hands", "legs", "feet", "neck", "head"):
+                    for k, v in (outfits[o].get(part) or {}).items():
+                        if k in ("colour", "trim", "cuff", "stripe", "rib", "skirt", "collar", "ribbon", "sock") and v:
+                            self.assertIn(v, known, f"{o}.{part}.{k}")
+            p = c["proportions"]
+            arm = p["upper_arm"] + p["forearm"] + p["hand_offset"] + p["hand_r"][0]
+            self.assertLess(arm, p["neck_y"], "tay (vai -> đầu ngón) phải ngắn hơn thân (hông -> cổ)")
+            self.assertGreaterEqual(p["thigh"] + p["shin"], p["hip_h"] + p["hip_joint_y"] - p["ankle_h"])
+        emo = next(d for d in assets if d["kind"] == "emotions")
+        for name, e in emo["presets"].items():
+            for k in ("eyes", "happy", "mouth", "smile", "brow", "brow_tilt", "eye_wide", "blush"):
+                self.assertIn(k, e, name)
+
     def test_practice_log_points_at_existing_items(self):
-        from mem3.store import read_practice
+        from mem3.store import read_assets, read_practice
+        known = set(self.ids) | {d["_id"] for d in read_assets()}
         for r in read_practice():
             self.assertIn(r["outcome"], ("win", "fail", "mixed"))
-            self.assertEqual([u for u in r["used"] if u not in self.ids and not u.startswith("pb:")], [], r["task"])
+            self.assertEqual([u for u in r["used"] if u not in known and not u.startswith("pb:")], [], r["task"])
 
 
 if __name__ == "__main__":

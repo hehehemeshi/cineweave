@@ -1,0 +1,42 @@
+{
+ "id": "sao",
+ "kind": "character",
+ "name": "Sao",
+ "version": 2,
+ "summary": "Cô bé chibi khoảng 6 tuổi, cao 2,5 đầu, tóc bob nâu có mái bằng, mắt nâu sẫm to, má hồng, hay cười. Nhân vật chính của phim demo; lần đầu xuất hiện trong đoạn phim Giáng Sinh gắn sao lên cây thông.",
+ "keywords": "nhân vật chính, cô bé, chibi, tóc nâu, mắt to, main character, girl, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, proportions",
+ "units": "Gốc toạ độ ở mặt đất, giữa hai bàn chân. Đầu rộng 1,72 và cao 1,60; cả người (không mũ) cao 4,06, tức khoảng 2,5 đầu.",
+ "rules": [
+  "Độ dài xương là hằng số: không kéo giãn đầu, thân, tay, chân ở bất kỳ dáng nào.",
+  "Nhún người bằng cách gập gối (IK hai khúc xương), bàn chân đứng yên trên đất.",
+  "Tay luôn có khuỷu: cánh tay và cẳng tay là hai khúc cứng.",
+  "Mềm mại chỉ đến từ thứ mềm thật: đuôi khăn, quả bông, tóc.",
+  "Tỉ lệ: tay (vai đến đầu ngón) ngắn hơn thân (hông đến cổ); buông thẳng thì khuỷu ngang eo, đầu ngón tay tới đầu đùi, không quá giữa đùi; chân (hông đến đất) dài từ 0,8 đến 1,1 lần thân."
+ ],
+ "line": 0.02,
+ "proportions": {"hip_h": 1.16, "hip_half": 0.24, "hip_joint_y": 0.05, "thigh": 0.435, "shin": 0.42, "ankle_h": 0.36, "stance_half": 0.27, "leg_r": [0.19, 0.17, 0.16], "chest_y": 0.95, "shoulder_half": 0.37, "shoulder_y": 1.16, "neck_y": 1.36, "upper_arm": 0.46, "forearm": 0.42, "arm_r": [0.19, 0.17, 0.15], "hand_offset": 0.17, "hand_r": [0.19, 0.17], "head_up": 0.74, "head_rx": 0.86, "head_ry": 0.8},
+ "face": {
+  "cheek": [[305, 0.07], [235, 0.07], [270, -0.025]],
+  "eye_x": 0.335,
+  "eye_y": -0.2,
+  "eye_rx": 0.15,
+  "eye_ry": 0.215,
+  "brow_y": 0.155,
+  "brow_half": 0.12,
+  "blush_x": 0.53,
+  "blush_y": -0.42,
+  "blush_rx": 0.155,
+  "blush_ry": 0.085,
+  "nose_y": -0.36,
+  "mouth_y": -0.52
+ },
+ "hair": {
+  "back": [[-0.92, 0.25], [-0.98, -0.35], [-0.84, -0.86], [-0.4, -1.0], [0.3, -0.98], [0.8, -0.8], [0.93, -0.3], [0.88, 0.3], [0.0, 0.62]],
+  "fringe": [[-0.92, 0.42], [-0.95, -0.1], [-0.85, -0.5], [-0.76, -0.12], [-0.66, 0.1], [-0.42, 0.06], [-0.2, 0.12], [0.04, 0.08], [0.28, 0.14], [0.5, 0.1], [0.68, 0.12], [0.78, -0.1], [0.85, -0.46], [0.93, -0.08], [0.92, 0.42]],
+  "crown": [[0.87, 0.6], [0.6, 0.89], [0.0, 1.03], [-0.6, 0.89], [-0.87, 0.6]]
+ },
+ "palette": {"skin": "#ffd9c4", "hair": "#5a3327", "eye": "#3b2420", "mouth": "#9a3344", "tongue": "#f58f96", "blush": "#ff8f8f", "brow": "#7a4a38"},
+ "built_with": ["sk:char-head-height-proportions", "sk:char-model-sheet-turnaround", "sk:char-stay-on-model", "sk:face-expression-recipes-eight-emotions"],
+ "default_outfit": "winter",
+ "outfits": ["winter", "daily", "party"]
+}

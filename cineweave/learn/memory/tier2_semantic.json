@@ -5584,7 +5584,7 @@
    ],
    "practice": {
     "win": 1,
-    "fail": 0
+    "fail": 1
    }
   },
   {
@@ -5858,7 +5858,7 @@
    ],
    "practice": {
     "win": 0,
-    "fail": 0
+    "fail": 1
    }
   },
   {
@@ -5913,7 +5913,7 @@
    ],
    "practice": {
     "win": 0,
-    "fail": 1
+    "fail": 2
    }
   },
   {
@@ -8849,7 +8849,7 @@
    ],
    "practice": {
     "win": 0,
-    "fail": 1
+    "fail": 2
    }
   },
   {
@@ -18757,6 +18757,46 @@
   }
  ],
  "edges": [
+  [
+   "as:character:sao",
+   "uses",
+   "as:emotions"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "as:outfit:daily"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "as:outfit:party"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "as:outfit:winter"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "as:character:sao",
+   "uses",
+   "sk:face-expression-recipes-eight-emotions"
+  ],
   [
    "doc:animation-principles-timing",
    "has_episode",
@@ -36216,6 +36256,51 @@
    "pr:024",
    "practiced",
    "sk:scene-background-subordinate-to-character"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "as:character:sao"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "as:emotions"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "as:outfit:daily"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "as:outfit:party"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "as:outfit:winter"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "sk:char-head-height-proportions"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "sk:char-model-sheet-turnaround"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "sk:char-stay-on-model"
+  ],
+  [
+   "pr:025",
+   "practiced",
+   "sk:face-expression-recipes-eight-emotions"
   ],
   [
    "sk:acting-expression-change-staggered",

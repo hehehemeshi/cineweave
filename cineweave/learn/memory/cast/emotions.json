@@ -1,0 +1,20 @@
+{
+ "id": "emotions",
+ "kind": "emotions",
+ "name": "Bảng biểu cảm",
+ "summary": "Các biểu cảm gọi theo tên cho mọi nhân vật trong cast: mỗi biểu cảm là một bộ tham số khuôn mặt (mắt, mày, miệng, má hồng, nghiêng đầu), không đổi tỉ lệ khuôn mặt.",
+ "keywords": "biểu cảm, cảm xúc, khuôn mặt, emotion, expression presets, vui, buồn, ngạc nhiên, giận, lo, buồn ngủ, quyết tâm",
+ "params": "eyes 1 mở .. 0 nhắm; happy 1 = mắt cười hình cung; mouth 0 ngậm .. 1 há to; smile +1 cong lên .. -1 cong xuống; brow nhướn mày; brow_tilt -1 đầu mày trong chúc xuống .. +1 nhướn lên; eye_wide 0..1; blush độ đậm má hồng",
+ "presets": {
+  "neutral":    {"vi": "bình thường", "eyes": 1.0, "happy": 0, "mouth": 0.0, "smile": 0.6, "brow": 0.0, "brow_tilt": 0.2, "eye_wide": 0.0, "blush": 1.0},
+  "happy":      {"vi": "vui", "eyes": 1.0, "happy": 0, "mouth": 0.5, "smile": 1.0, "brow": 0.5, "brow_tilt": 0.4, "eye_wide": 0.1, "blush": 1.2},
+  "laugh":      {"vi": "cười to", "eyes": 1.0, "happy": 1, "mouth": 1.0, "smile": 1.0, "brow": 0.8, "brow_tilt": 0.5, "eye_wide": 0.0, "blush": 1.4, "head_tilt": -4},
+  "awe":        {"vi": "ngỡ ngàng", "eyes": 1.0, "happy": 0, "mouth": 0.42, "smile": 1.0, "brow": 1.0, "brow_tilt": 0.6, "eye_wide": 0.9, "blush": 1.0},
+  "determined": {"vi": "quyết tâm", "eyes": 0.9, "happy": 0, "mouth": 0.0, "smile": 0.3, "brow": 0.1, "brow_tilt": -0.9, "eye_wide": 0.0, "blush": 0.8},
+  "sad":        {"vi": "buồn", "eyes": 0.75, "happy": 0, "mouth": 0.0, "smile": -0.9, "brow": 0.3, "brow_tilt": 1.0, "eye_wide": 0.0, "blush": 0.5, "head_tilt": 4, "pitch": -0.5},
+  "worried":    {"vi": "lo lắng", "eyes": 1.0, "happy": 0, "mouth": 0.28, "smile": -0.4, "brow": 0.6, "brow_tilt": 1.0, "eye_wide": 0.35, "blush": 0.6},
+  "angry":      {"vi": "giận dỗi", "eyes": 0.8, "happy": 0, "mouth": 0.0, "smile": -0.7, "brow": -0.3, "brow_tilt": -1.0, "eye_wide": 0.0, "blush": 1.5},
+  "sleepy":     {"vi": "buồn ngủ", "eyes": 0.42, "happy": 0, "mouth": 0.3, "smile": 0.2, "brow": 0.2, "brow_tilt": 0.6, "eye_wide": 0.0, "blush": 0.7, "head_tilt": 5},
+  "asleep":     {"vi": "ngủ", "eyes": 0.0, "happy": 0, "mouth": 0.0, "smile": 0.5, "brow": 0.0, "brow_tilt": 0.3, "eye_wide": 0.0, "blush": 0.9, "head_tilt": 6}
+ }
+}

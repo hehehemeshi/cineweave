@@ -148,6 +148,16 @@ def render(rec: dict, mem: Memory, full: bool = False) -> str:
             if it.kind == "playbook":
                 L.append(f"### {it.id}  {d.get('title', '')}   (điểm {h['score']:.2f})")
                 L.append(d.get("body", "") if full else d.get("body", "")[:700])
+            elif it.kind == "asset":
+                L.append(f"### {it.id}  {d.get('name', '')}   (điểm {h['score']:.2f})")
+                L.append(f"- {d.get('summary', '')}")
+                L.append(f"- Hồ sơ: {d.get('_path', '')} (vẽ bằng studio/cast.py)")
+                if d.get("outfits"):
+                    L.append("- Trang phục: " + ", ".join(d["outfits"]))
+                if d.get("presets"):
+                    L.append("- Biểu cảm: " + ", ".join(d["presets"]))
+                for rule in d.get("rules", []):
+                    L.append(f"- Luật: {rule}")
             elif it.kind == "skill":
                 pr = d.get("practice", {})
                 tag = f"  · luyện: {pr.get('win', 0)} đạt / {pr.get('fail', 0)} hỏng" if pr.get("win") or pr.get("fail") else ""

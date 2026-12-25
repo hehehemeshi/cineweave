@@ -27,7 +27,7 @@ import torch.nn.functional as F
 
 from .store import INDEX, RELATIONS, Memory
 
-KINDS = ["source", "episode", "practice", "skill", "concept", "playbook"]
+KINDS = ["source", "episode", "practice", "skill", "concept", "playbook", "asset"]
 
 
 class RGCN(nn.Module):

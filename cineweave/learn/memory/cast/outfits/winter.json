@@ -1,0 +1,15 @@
+{
+ "id": "winter",
+ "kind": "outfit",
+ "name": "Áo khoác đỏ mùa đông",
+ "summary": "Áo khoác đỏ dáng chuông viền lông trắng, mũ len đỏ có quả bông, khăn quàng và găng tay xanh ngọc, quần tất xanh than, ủng nâu cổ lông. Trang phục của đoạn phim Giáng Sinh.",
+ "keywords": "trang phục mùa đông, Giáng Sinh, áo khoác, mũ len, khăn quàng, găng tay, ủng, winter outfit, coat, beanie, scarf, mittens, boots",
+ "palette": {"coat": "#e0473c", "trim": "#fff4e2", "scarf": "#3fb394", "scarf2": "#9be0c6", "hat": "#e0473c", "legs": "#3f4672", "boot": "#7a4a38", "mitt": "#3fb394"},
+ "torso": {"type": "bell_coat", "colour": "coat", "trim": "trim", "buttons": 2},
+ "sleeves": {"length": "long", "colour": "coat", "cuff": "trim"},
+ "hands": {"type": "mitt", "colour": "mitt"},
+ "legs": {"colour": "legs"},
+ "feet": {"type": "boot", "colour": "boot", "cuff": "trim"},
+ "neck": {"type": "scarf", "colour": "scarf", "stripe": "scarf2"},
+ "head": {"type": "beanie", "colour": "hat", "trim": "trim", "pom": true}
+}

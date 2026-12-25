@@ -1,0 +1,658 @@
+"""Diễn viên: nhân vật lưu thành hồ sơ, vẽ lại lần nào cũng đúng một người.
+
+Hồ sơ nằm ở memory/cast/ (cũng được nạp vào memory 3 tầng, loại "asset"):
+  characters/<id>.json   tỉ lệ xương, khuôn mặt, tóc, màu da: thứ KHÔNG đổi giữa các cảnh
+  outfits/<id>.json      trang phục: màu và kiểu từng món, gọi theo tên
+  emotions.json          biểu cảm gọi theo tên: bộ tham số khuôn mặt
+
+Khác với char.draw_girl (đoạn phim Giáng Sinh): ở đây bộ xương CỨNG. Độ dài cánh tay, cẳng tay, đùi, ống chân, cỡ
+đầu và thân là hằng số lấy từ hồ sơ; dáng chỉ đổi GÓC khớp. Nhún người = gập gối (IK hai khúc), bàn chân đứng yên.
+Không có ép-giãn cả người.
+
+    ch = cast.load("sao", outfit="daily")
+    ch.draw(pen, ch.pose(emotion="happy", arm_f=(40, 70)))
+
+Dòng lệnh:
+    python cast.py list                     các nhân vật, trang phục, biểu cảm đang lưu
+    python cast.py sheet sao                bảng nhân vật -> out/cast_sao_*.png
+    python cast.py check sao                đo độ dài xương trên nhiều dáng: phải bằng nhau
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+import char
+import gpkit as gk
+from char import GAPS, INK, _hex, _rgb, d2, rot, tube
+
+CAST = Path(__file__).resolve().parent.parent / "memory" / "cast"
+
+# Dáng: chỉ có góc khớp, vị trí bàn chân và khuôn mặt. Không có tham số nào kéo giãn cơ thể.
+POSE = dict(
+    x=0.0, y=0.0,               # vị trí giữa hai bàn chân; y = cả người rời mặt đất bao nhiêu
+    lean=0.0,                   # nghiêng thân quanh hông (độ, dương = ngả về bên trái hình)
+    crouch=0.0,                 # hạ hông; gối tự gập vì bàn chân đứng yên
+    hip_shift=0.0, shoulder_tilt=0.0,
+    head_tilt=0.0, yaw=0.35, pitch=0.0,
+    arm_f=(-70.0, -95.0),       # tay bên phải hình: hướng cánh tay, hướng cẳng tay (độ, 0 = sang phải, 90 = lên)
+    arm_n=(-110.0, -80.0),      # tay bên trái hình
+    front=0.0,                  # 1: tay phải hình vẽ trước thân
+    spread=0.0,                 # hai bàn chân dang ra
+    foot_f=(0.0, 0.0, 0.0),     # bàn chân bên phải hình: (dời ngang, nhấc lên, chúc mũi chân độ)
+    foot_n=(0.0, 0.0, 0.0),
+    knees=None,                 # None: gối gập ra ngoài; -1 / +1: cả hai gối gập về một phía
+    eyes=1.0, happy=0.0, mouth=0.0, smile=1.0, brow=0.0, brow_tilt=0.0, eye_wide=0.0, blush=1.0, gaze=(0.0, 0.0),
+    prop=None,                  # "star": cầm ngôi sao ở tay phải hình
+    tail=None, pom=None,        # điểm đuôi khăn và quả bông từ mô phỏng; None = buông tự nhiên
+)
+FACE_KEYS = ("eyes", "happy", "mouth", "smile", "brow", "brow_tilt", "eye_wide", "blush", "head_tilt", "pitch")
+
+
+def read(kind, id_=None):
+    p = CAST / (f"{kind}.json" if id_ is None else f"{kind}/{id_}.json")
+    return json.loads(p.read_text())
+
+
+def ik(hip, ankle, l1, l2, side):
+    """Khớp giữa của hai khúc xương dài l1, l2 nối hip với ankle. Nếu hai đầu xa hơn l1 + l2 thì đầu ankle bị kéo
+    về (chân không dài ra). side: gối gập sang phải (+1) hay trái (-1) của hướng hip -> ankle nhìn trên hình."""
+    hip, ankle = np.asarray(hip, float), np.asarray(ankle, float)
+    v = ankle - hip
+    d = float(np.linalg.norm(v)) + 1e-9
+    dmax = (l1 + l2) * 0.9995
+    if d > dmax:
+        ankle, d = hip + v / d * dmax, dmax
+    d = max(d, abs(l1 - l2) + 1e-3)
+    base = math.atan2(v[1], v[0])
+    ang = math.acos(float(np.clip((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)))
+    knee = hip + l1 * np.array([math.cos(base + side * ang), math.sin(base + side * ang)])
+    return knee, hip + (ankle - hip) * (np.linalg.norm(ankle - hip) > 0)
+
+
+def limb(a, b, c, radii):
+    """Đường bao của một chi hai khúc cứng (a-b, b-c), tròn ở khớp. Chiều dài không đổi theo góc gập."""
+    g = unary_union([Polygon(tube([a, b], radii[:2])).buffer(0), Polygon(tube([b, c], radii[1:])).buffer(0)])
+    g = g.buffer(0.035).buffer(-0.035)                    # lấp khe nhọn ở mặt trong khớp
+    if g.geom_type != "Polygon":
+        g = max(g.geoms, key=lambda x: x.area)
+    return gk.resample(np.asarray(g.exterior.coords)[:-1], 0.035, closed=True)
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / (np.linalg.norm(v) + 1e-9)
+
+
+class Character:
+    def __init__(self, spec, outfit, emotions):
+        self.spec, self.outfit, self.emotions = spec, outfit, emotions
+        self.P, self.F, self.H = spec["proportions"], spec["face"], spec["hair"]
+        self.palette = dict(char.LOCAL, **spec["palette"], **outfit.get("palette", {}))
+
+    def pen(self, drawing, light, xf, scale=1.0, seed=0, boil_amp=0.002):
+        """Bút với độ dày nét ghi trong hồ sơ; nét chỉ rung rất nhẹ để hình không phập phồng giữa các khung."""
+        return char.Pen(drawing, light, xf, scale=scale, seed=seed, boil_amp=boil_amp, line=self.spec.get("line", 0.024))
+
+    # ------------------------------------------------------------ dáng
+    def pose(self, base=None, emotion=None, **kw):
+        """Một dáng đủ tham số: POSE, chồng `base`, chồng biểu cảm gọi theo tên, chồng tham số riêng."""
+        p = dict(POSE)
+        p.update(base or {})
+        if emotion:
+            e = self.emotions["presets"][emotion]
+            p.update({k: e[k] for k in FACE_KEYS if k in e})
+        p.update(kw)
+        return p
+
+    def skeleton(self, p):
+        """Vị trí các khớp trong toạ độ nhân vật (gốc ở mặt đất giữa hai bàn chân), chưa cộng (x, y)."""
+        P = self.P
+        lean = p["lean"]
+        org = np.array([p["hip_shift"], P["hip_h"] - p["crouch"]])
+
+        def body(pt):
+            return rot(np.asarray(pt, float), lean) + org
+
+        cpiv = np.array([0.0, P["chest_y"]])
+
+        def chest(pt):
+            return body(rot(np.asarray(pt, float) - cpiv, p["shoulder_tilt"]) + cpiv)
+
+        head_c = chest(rot((0.0, P["head_up"]), p["head_tilt"] * 0.5) + np.array([0.0, P["neck_y"]]))
+        ht = lean + p["head_tilt"]
+
+        def head(pt):
+            return rot(np.asarray(pt, float), ht) + head_c
+
+        limbs = {}
+        for key, side in (("n", -1), ("f", 1)):
+            s = chest((side * P["shoulder_half"], P["shoulder_y"]))
+            a0, a1 = p["arm_" + key]
+            e = s + d2(a0 + lean, P["upper_arm"])
+            w = e + d2(a1 + lean, P["forearm"])
+            dx, lift, toe = p["foot_" + key]
+            hip = body((side * P["hip_half"], P["hip_joint_y"]))
+            target = np.array([side * (P["stance_half"] + p["spread"]) + dx, P["ankle_h"] + lift])
+            knee, ankle = ik(hip, target, P["thigh"], P["shin"], side if p["knees"] is None else p["knees"])
+            limbs[key] = dict(shoulder=s, elbow=e, wrist=w, hand=w + unit(w - e) * P["hand_offset"], hip=hip, knee=knee,
+                              ankle=ankle, toe=toe, side=side)
+        return dict(body=body, chest=chest, head=head, head_c=head_c, neck=chest((0.0, P["neck_y"])), limbs=limbs,
+                    knot=chest((-0.40, 1.30)), tip=head((-0.52, 1.02)))
+
+    def measure(self, p):
+        """Độ dài từng khúc xương và cỡ đầu ở dáng p: dùng để kiểm tra chúng không đổi."""
+        sk = self.skeleton(p)
+        out = {}
+        for key, j in sk["limbs"].items():
+            out[f"upper_arm_{key}"] = float(np.linalg.norm(j["elbow"] - j["shoulder"]))
+            out[f"forearm_{key}"] = float(np.linalg.norm(j["wrist"] - j["elbow"]))
+            out[f"thigh_{key}"] = float(np.linalg.norm(j["knee"] - j["hip"]))
+            out[f"shin_{key}"] = float(np.linalg.norm(j["ankle"] - j["knee"]))
+        a, b, c = sk["head"]((0.0, 0.0)), sk["head"]((1.0, 0.0)), sk["head"]((0.0, 1.0))
+        out["head_unit_x"], out["head_unit_y"] = float(np.linalg.norm(b - a)), float(np.linalg.norm(c - a))
+        piv = sk["body"]((0.0, self.P["chest_y"]))                      # thân: hông -> ngực -> gốc cổ -> tâm đầu
+        out["spine"] = float(np.linalg.norm(piv - sk["body"]((0.0, 0.0))))
+        out["chest"] = float(np.linalg.norm(sk["neck"] - piv))
+        out["neck"] = float(np.linalg.norm(sk["head_c"] - sk["neck"]))
+        return out
+
+    # ------------------------------------------------------------ vẽ
+    def draw(self, pen, p):
+        saved = dict(char.LOCAL)
+        char.LOCAL.clear()
+        char.LOCAL.update(self.palette)
+        try:
+            return self._draw(pen, p)
+        finally:
+            char.LOCAL.clear()
+            char.LOCAL.update(saved)
+
+    def _draw(self, pen, p):
+        L, P, F, O = pen.light, self.P, self.F, self.outfit
+        sk = self.skeleton(p)
+        body, chest, head, J = sk["body"], sk["chest"], sk["head"], sk["limbs"]
+        yaw, pitch = p["yaw"], p["pitch"]
+        gx = np.array([p["x"], p["y"]])
+        old_xf = pen.xf
+        pen.xf = lambda q: old_xf(np.asarray(q, float) + gx)
+        torso, sleeves, hands, legs, feet, neck, headwear = (O.get(k) or {} for k in
+                                                             ("torso", "sleeves", "hands", "legs", "feet", "neck", "head"))
+
+        def upper(pts):                       # thân trên: phần vai theo đường vai, phần dưới theo hông
+            return gk.smooth([chest(q) if q[1] > 1.0 else body(q) for q in pts], closed=True)
+
+        # ---- đường bao tính trước: vừa để vẽ, vừa làm vật chắn / vật nhận của bóng đổ
+        bell = [(-0.40, 1.26), (-0.52, 0.72), (-0.70, 0.20), (-0.84, -0.14), (-0.45, -0.24), (0.0, -0.27), (0.45, -0.24),
+                (0.84, -0.14), (0.70, 0.20), (0.52, 0.72), (0.40, 1.26), (0.0, 1.38)]
+        if torso.get("type") == "top_skirt":
+            top_pts = upper([(-0.40, 1.26), (-0.50, 0.80), (-0.50, 0.40), (0.0, 0.34), (0.50, 0.40), (0.50, 0.80), (0.40, 1.26),
+                             (0.0, 1.38)])
+            skirt_pts = gk.smooth(body([(-0.46, 0.50), (-0.64, 0.12), (-0.86, -0.20), (-0.45, -0.31), (0.0, -0.34),
+                                        (0.45, -0.31), (0.86, -0.20), (0.64, 0.12), (0.46, 0.50), (0.0, 0.54)]), closed=True)
+            tpts, low_pts = top_pts, skirt_pts
+        else:
+            tpts = upper(bell)
+            low_pts = gk.smooth(body([(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04),
+                                      (0.42, -0.06), (0.0, -0.09), (-0.42, -0.06), (-0.80, 0.04)]), closed=True)
+        th = np.linspace(0, 2 * math.pi, 72, endpoint=False)
+        deg = np.degrees(th)
+        r = np.ones_like(th)
+        for c, amp in F["cheek"]:
+            dd = np.minimum(np.abs(deg - c), 360 - np.abs(deg - c))
+            r += amp * np.exp(-(dd / 30) ** 2)
+        face = head(np.stack([P["head_rx"] * r * np.cos(th) + 0.05 * yaw * np.clip(-np.sin(th), 0, 1),
+                              P["head_ry"] * r * np.sin(th)], axis=1))
+        fringe = np.array(self.H["fringe"] + self.H["crown"]) + np.array([0.08 * yaw, 0.0])
+        fringe_pts = gk.smooth(head(fringe), closed=True, step=0.03)
+        brim_pts = gk.smooth(head([(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56),
+                                   (0.50, 0.50), (0.0, 0.48), (-0.50, 0.50), (-0.96, 0.56)]), closed=True)
+        arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
+
+        # ---- tóc phía sau
+        pen.shape(gk.smooth(head(self.H["back"]), closed=True), "hair", shade_w=0.14, rim=0.05)
+
+        # ---- tay: hai khúc cứng, có khuỷu
+        def arm(key):
+            j = J[key]
+            e, w = j["elbow"], j["wrist"]
+            dirv = unit(w - e)
+            nv = np.array([-dirv[1], dirv[0]])
+            if sleeves.get("length") == "short":
+                pen.shape(arm_poly[key], "skin", shade_w=0.08)
+                s = j["shoulder"]
+                puff = tube([s, s + (e - s) * 0.66], [0.225, 0.215])
+                pen.shape(puff, sleeves["colour"], shade_w=0.08)
+            else:
+                pen.shape(arm_poly[key], sleeves.get("colour", "skin"), shade_w=0.09)
+            m = j["hand"]
+            ang = math.atan2(dirv[1], dirv[0])
+            hand_col = hands.get("colour", "skin")
+            mit = gk.ellipse(m[0], m[1], P["hand_r"][0], P["hand_r"][1], n=40, rot=ang)
+            pen.shape(mit, hand_col, shade_w=0.07, round_=True)
+            cuff_pts = None
+            if sleeves.get("cuff"):
+                c0 = w - dirv * 0.10
+                cuff = np.array([c0 - nv * 0.19, c0 + nv * 0.19, c0 + nv * 0.19 + dirv * 0.16, c0 - nv * 0.19 + dirv * 0.16])
+                cuff_pts = gk.smooth(cuff, closed=True, step=0.03)
+                pen.cast(cuff_pts, mit, GAPS["cuff_mitt"], hand_col)
+            tb = m + nv * (-0.17 * j["side"]) - dirv * 0.02                     # ngón cái, phía trong
+            pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
+            if cuff_pts is not None:
+                pen.shape(cuff_pts, sleeves["cuff"], shade_w=0.05)
+            return m, dirv
+
+        def far_arm():
+            hand, dirv = arm("f")
+            if p["prop"] == "star":
+                c = hand + dirv * 0.30 if p["front"] < 0.5 else (hand + J["n"]["hand"]) / 2 + np.array([0.0, 0.20])
+                char.draw_star(pen, c, 0.40, 90 + p["lean"])
+            return hand, dirv
+
+        if p["front"] < 0.5:
+            hand_f, dir_f = far_arm()
+
+        # ---- chân: đùi và ống chân cứng, gối do IK đặt; rồi tất, giày
+        for key in ("n", "f"):
+            j = J[key]
+            leg = limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
+            pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
+            pen.cast(low_pts, leg, GAPS["coat_legs"], legs.get("colour", "skin"))
+            up = unit(j["knee"] - j["ankle"])
+            if legs.get("sock"):
+                pen.shape(tube([j["ankle"] - up * 0.02, j["ankle"] + up * 0.10], [0.175, 0.182]), legs["sock"], shade_w=0.05,
+                          lw=0.9)
+            base = j["ankle"] + np.array([0.0, 0.34 - P["ankle_h"]])
+            piv = np.array([0.0, 0.34])
+            if feet.get("type") == "shoe":
+                shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.32, -0.02), (0.45, 0.06), (0.41, 0.17),
+                                 (0.22, 0.20), (0.18, 0.24)])
+                pen.shape(gk.smooth(rot(shoe - piv, -j["toe"]) + base, closed=True, step=0.03), feet["colour"], shade_w=0.06)
+                strap = np.array([(-0.17, 0.22), (0.0, 0.26), (0.19, 0.22)])
+                pen.line_open(gk.smooth(rot(strap - piv, -j["toe"]) + base, step=0.02), lw=1.6, taper=(0.8, 0.8),
+                              color=L.shade(feet["colour"]))
+            else:
+                boot = np.array([(-0.20, 0.34), (-0.25, 0.06), (-0.10, -0.02), (0.34, -0.02), (0.47, 0.08), (0.40, 0.22),
+                                 (0.20, 0.27), (0.17, 0.36)])
+                pen.shape(gk.smooth(rot(boot - piv, -j["toe"]) + base, closed=True, step=0.03), feet.get("colour", "boot"),
+                          shade_w=0.08)
+                if feet.get("cuff"):
+                    cf = np.array([(-0.24, 0.30), (0.22, 0.30), (0.23, 0.44), (-0.25, 0.44)])
+                    pen.shape(gk.smooth(rot(cf - piv, -j["toe"]) + base, closed=True, step=0.03), feet["cuff"], shade_w=0.04,
+                              lw=0.9)
+
+        # ---- thân: áo khoác chuông / áo len và váy / váy liền; bóng của đầu và tay đổ lên thân
+        kind = torso.get("type", "bell_coat")
+        col = torso.get("colour", "coat")
+        bx = 0.16 * yaw
+        if kind == "top_skirt":
+            pen.shape(skirt_pts, torso["skirt"], shade_w=0.20, round_=True, flat=0.25)
+            for fx_ in (-0.42, -0.14, 0.16, 0.44):                      # nếp váy
+                pen.line_open(body([(fx_ * 0.75, 0.30), (fx_ * 1.25, -0.24)]), lw=0.7, taper=(0.3, 0.5),
+                              color=L.shade(torso["skirt"]))
+            pen.shape(top_pts, col, shade_w=0.22, rim=0.06, round_=True, flat=0.15)
+            rib = gk.smooth(body([(-0.52, 0.50), (0.0, 0.44), (0.52, 0.50), (0.51, 0.36), (0.0, 0.29), (-0.51, 0.36)]),
+                            closed=True, step=0.03)
+            pen.shape(rib, torso["rib"], shade_w=0.05, lw=0.9)
+        else:
+            pen.shape(tpts, col, shade_w=0.24, rim=0.06, round_=True, flat=0.15)
+        pen.cast(face, tpts, GAPS["head_body"], col)
+        pen.cast(arm_poly["n"], tpts, GAPS["arm_body"], col)
+        if p["front"] >= 0.5:
+            pen.cast(arm_poly["f"], tpts, GAPS["arm_body"], col)
+        if kind == "bell_coat":
+            pen.shape(low_pts, torso["trim"], shade_w=0.07)
+            pen.line_open(body([(bx, 1.05), (bx + 0.02, 0.5), (bx + 0.03, -0.05)]), lw=0.7, taper=(0.4, 0.3), color=L.shade(col))
+            for by in (0.78, 0.38)[:torso.get("buttons", 2)]:
+                b = body((bx + 0.11, by))
+                pen.shape(gk.ellipse(b[0], b[1], 0.065, n=20), torso["trim"], shade_w=0.0, lw=0.7)
+        elif kind == "dress":
+            pen.line_open(gk.smooth(body([(-0.80, -0.05), (-0.42, -0.15), (0.0, -0.18), (0.42, -0.15), (0.80, -0.05)]), step=0.03),
+                          lw=1.5, taper=(0.9, 0.9), color=L.lit(torso["ribbon"]))               # viền gấu váy
+            belt = gk.smooth(body([(-0.56, 0.72), (0.0, 0.66), (0.56, 0.72), (0.58, 0.58), (0.0, 0.52), (-0.58, 0.58)]),
+                             closed=True, step=0.03)
+            pen.shape(belt, torso["ribbon"], shade_w=0.05, lw=0.9)
+            kx = bx - 0.30
+            for sgn in (-1, 1):                                         # nơ thắt lưng
+                loop = rot(gk.ellipse(sgn * 0.13, 0.0, 0.13, 0.09, n=20), sgn * 18) + np.array([kx, 0.62])
+                pen.shape(body(loop), torso["ribbon"], shade_w=0.03, lw=0.8)
+            pen.shape(body(gk.ellipse(kx, 0.62, 0.055, n=14)), torso["ribbon"], shade_w=0.0, lw=0.8)
+        if torso.get("collar"):
+            for sgn in (-1, 1):
+                tri = [(sgn * 0.34 + bx * 0.5, 1.33), (sgn * 0.03 + bx, 1.30), (sgn * 0.17 + bx, 1.10)]
+                pen.shape(gk.smooth(chest(tri), closed=True, step=0.03), torso["collar"], shade_w=0.0, lw=0.8)
+
+        # ---- khăn quàng
+        if neck.get("type") == "scarf":
+            wrap_pts = gk.smooth(chest([(-0.56, 1.30), (-0.44, 1.12), (0.0, 1.04), (0.46, 1.12), (0.58, 1.32), (0.40, 1.50),
+                                        (0.0, 1.56), (-0.40, 1.50)]), closed=True)
+            pen.cast(wrap_pts, tpts, GAPS["scarf_coat"], col)
+            pen.shape(wrap_pts, neck["colour"], shade_w=0.10)
+            pen.cast(face, wrap_pts, GAPS["head_body"], neck["colour"])
+            for sxp in (-0.22, 0.06, 0.32):
+                pen.line_open(chest([(sxp, 1.10), (sxp + 0.03, 1.50)]), lw=2.0, taper=(0.9, 0.9), color=L.lit(neck["stripe"]))
+            tail = p["tail"]
+            if tail is None:
+                k = sk["knot"]
+                tail = [k, k + (-0.05, -0.30), k + (-0.08, -0.60), k + (-0.06, -0.88)]
+            tail = np.asarray(tail, float)
+            pen.shape(tube(tail, [0.12, 0.15, 0.16, 0.17]), neck["colour"], shade_w=0.07)
+            e = unit(tail[-1] - tail[-2])
+            nrm = np.array([-e[1], e[0]])
+            for o in (-0.09, 0.0, 0.09):
+                a = tail[-1] + nrm * o + e * 0.12
+                pen.line_open([a, a + e * 0.13], lw=0.9, taper=(1.0, 0.3), color=L.shade(neck["colour"]))
+            mid = (tail[1] + tail[2]) / 2
+            pen.line_open([mid - nrm * 0.11, mid + nrm * 0.11], lw=2.2, taper=(0.9, 0.9), color=L.lit(neck["stripe"]))
+            kn = chest([(-0.52, 1.36), (-0.50, 1.16), (-0.30, 1.12), (-0.26, 1.34), (-0.38, 1.44)])
+            pen.shape(gk.smooth(kn, closed=True, step=0.03), neck["colour"], shade_w=0.05)
+
+        # ---- đầu
+        pen.shape(face, "skin", shade_w=0.20, round_=True, flat=0.62)
+        pen.cast(fringe_pts, face, GAPS["fringe_face"], "skin")
+        fx, fy = 0.22 * yaw, 0.05 * pitch
+        gzx, gzy = p["gaze"]
+        for side in (-1, 1):                                            # má hồng
+            bl = gk.ellipse(side * F["blush_x"] + fx * 0.8, F["blush_y"] + fy, F["blush_rx"] * (1 - 0.25 * yaw * side),
+                            F["blush_ry"], n=28)
+            gk.stroke(pen.d, pen.xf(head(bl)), material=pen.fillmat, cyclic=True, fill_color=L.lit("blush"),
+                      fill_opacity=float(np.clip(0.55 * p["blush"], 0, 0.95)))
+        key_side = float(np.clip(L.dir[0] * 2.5, -1, 1))
+        for side in (-1, 1):                                            # mắt
+            ex, ey = side * F["eye_x"] + fx, F["eye_y"] + fy
+            wide = 1 + 0.14 * p["eye_wide"]
+            rx = F["eye_rx"] * (1 - 0.28 * yaw * side) * (1 + 0.05 * p["eye_wide"])
+            ry = F["eye_ry"] * wide
+            if p["happy"] > 0.5 or p["eyes"] < 0.15:
+                up = 1 if p["happy"] > 0.5 else -1
+                arc = [(ex - rx * 1.15, ey - 0.02 * up), (ex, ey + 0.11 * up), (ex + rx * 1.15, ey - 0.02 * up)]
+                pen.line_open(gk.smooth(head(arc), step=0.02), lw=1.7, taper=(0.35, 0.35))
+            else:
+                ry2 = ry * (0.35 + 0.65 * p["eyes"])
+                ex2, ey2 = ex + 0.03 * gzx, ey + 0.025 * gzy
+                pen.fill(head(gk.ellipse(ex2, ey2, rx, ry2, n=28)), L.lit("eye"))
+                px_, py_ = 0.03 * yaw + 0.02 * gzx, 0.05 * pitch + 0.045
+                pen.fill(head(gk.ellipse(ex2 + px_ + 0.042 * key_side, ey2 + py_ + 0.03, rx * 0.36, ry2 * 0.30, n=14)), "#ffffff")
+                pen.fill(head(gk.ellipse(ex2 - 0.04 * key_side, ey2 - ry2 * 0.42, rx * 0.22, ry2 * 0.16, n=12)), L.lit("#c9a79a"))
+                o = side
+                lash = [(ex - o * rx * 1.0, ey + ry2 * 0.66), (ex - o * rx * 0.4, ey + ry2 * 1.04), (ex + o * rx * 0.5, ey + ry2 * 1.02),
+                        (ex + o * rx * 1.28, ey + ry2 * 0.60)]
+                pen.line_open(gk.smooth(head(lash), step=0.02), lw=1.8, taper=(0.3, 0.45), peak=0.6)
+        nx = 0.30 * yaw                                                 # mũi và miệng
+        pen.line_open(head([(nx + 0.02, F["nose_y"] + fy), (nx + 0.06, F["nose_y"] - 0.03 + fy)]), lw=0.9, taper=(0.5, 0.5),
+                      color=L.shade("skin"))
+        mx, my = 0.26 * yaw, F["mouth_y"] + fy
+        mo, sm_ = p["mouth"], p["smile"]
+        if mo < 0.25:
+            w_ = 0.15 + 0.1 * mo
+            line = [(mx - w_, my + 0.03 * sm_ - 0.01), (mx, my - 0.05 * sm_ - 0.01), (mx + w_, my + 0.04 * sm_ - 0.01)]
+            pen.line_open(gk.smooth(head(line), step=0.02), lw=1.3, taper=(0.35, 0.35))
+        else:
+            w_, h_ = 0.17 + 0.05 * mo, 0.10 + 0.16 * mo
+            if sm_ < 0:                                                 # miệng tròn nhỏ khi lo, ngạc nhiên
+                w_ *= 0.72
+            top = 0.05 if sm_ >= 0 else -0.01
+            mouth = [(mx - w_, my + top), (mx, my + 0.02), (mx + w_, my + top), (mx + w_ * 0.72, my - h_ * 0.7), (mx, my - h_),
+                     (mx - w_ * 0.72, my - h_ * 0.7)]
+            mp = gk.smooth(mouth, closed=True, step=0.02)
+            pen.fill(head(mp), L.lit("mouth"))
+            pen.fill(head(gk.ellipse(mx, my - h_ * 0.78, w_ * 0.55, h_ * 0.36, n=20)), L.lit("tongue"))
+            gk.stroke(pen.d, pen.xf(head(mp)), radius=pen.line * 1.0 * pen.scale, material=pen.inkmat, cyclic=True)
+
+        # ---- tóc mái (kèm chỏm tóc), rồi mày
+        pen.shape(fringe_pts, "hair", shade_w=0.06, rim=0.05)
+        hat = headwear.get("type")
+        if hat == "beanie":
+            pen.cast(brim_pts, fringe_pts, GAPS["brim_hair"], "hair", mul=0.82)
+            under = [(-0.90, 0.33), (-0.50, 0.27), (0.0, 0.25), (0.50, 0.27), (0.90, 0.33), (0.89, 0.25), (0.50, 0.20), (0.0, 0.18),
+                     (-0.50, 0.20), (-0.89, 0.25)]
+            pen.fill(gk.smooth(head(under), closed=True, step=0.03), _hex(_rgb(L.shade("hair")) * 0.74))
+        else:                                                           # không mũ: vệt sáng trên tóc
+            hl = [(-0.50 + 0.1 * yaw, 0.62), (-0.20 + 0.1 * yaw, 0.70), (0.16 + 0.1 * yaw, 0.68)]
+            pen.line_open(gk.smooth(head(hl), step=0.02), lw=2.4, taper=(0.9, 0.9), color=_hex(_rgb(L.lit("hair")) * 1.35))
+        for side in (-1, 1):
+            ex = side * F["eye_x"] + fx
+            by = F["brow_y"] + fy + 0.05 * p["brow"]
+            bt = p["brow_tilt"]
+            inner, outer = -side * F["brow_half"], side * F["brow_half"]
+            brow = [(ex + inner, by - 0.012 + 0.055 * bt), (ex, by + 0.025 + 0.01 * abs(bt)), (ex + outer, by - 0.012 - 0.035 * bt)]
+            brow.sort()
+            pen.line_open(gk.smooth(head(brow), step=0.02), lw=1.15, taper=(0.3, 0.3), color=L.lit("brow"))
+
+        # ---- thứ đội trên đầu
+        if hat == "beanie":
+            dome = [(-0.90, 0.44), (-0.88, 0.80), (-0.62, 1.06), (-0.20, 1.12), (0.30, 1.06), (0.70, 0.88), (0.90, 0.50), (0.0, 0.40)]
+            pen.shape(gk.smooth(head(dome), closed=True), headwear["colour"], shade_w=0.16, rim=0.06, round_=True, flat=0.2)
+            pen.shape(brim_pts, headwear["trim"], shade_w=0.07)
+            for bxp in np.linspace(-0.72, 0.72, 7):
+                pen.line_open(head([(bxp, 0.27), (bxp * 0.98, 0.48)]), lw=0.6, taper=(0.5, 0.5), color=L.shade(headwear["trim"]))
+            if headwear.get("pom"):
+                pom = np.asarray(sk["tip"] if p["pom"] is None else p["pom"], float)
+                a = np.linspace(0, 2 * math.pi, 64, endpoint=False)
+                rr = 0.25 * (1 + 0.05 * np.cos(9 * a))
+                pen.shape(np.stack([pom[0] + rr * np.cos(a), pom[1] + rr * np.sin(a)], axis=1), headwear["trim"], shade_w=0.09,
+                          round_=True)
+        elif hat == "band":
+            band = [(-0.93, 0.34), (-0.66, 0.78), (0.0, 0.99), (0.66, 0.78), (0.93, 0.34), (0.85, 0.28), (0.60, 0.67), (0.0, 0.86),
+                    (-0.60, 0.67), (-0.85, 0.28)]
+            pen.shape(gk.smooth(head(band), closed=True, step=0.03), headwear["colour"], shade_w=0.04, lw=0.9)
+        if hat in ("bow", "band"):
+            c = np.array([-0.60, 0.70]) if hat == "bow" else np.array([0.66, 0.76])
+            s_ = 1.0 if hat == "bow" else 0.7
+            tilt = 28 if hat == "bow" else -40
+            for sgn in (-1, 1):
+                loop = rot(gk.ellipse(sgn * 0.19 * s_, 0.0, 0.20 * s_, 0.13 * s_, n=24), tilt + sgn * 16) + c
+                pen.shape(head(loop), headwear["colour"], shade_w=0.04, lw=0.9)
+            pen.shape(head(gk.ellipse(c[0], c[1], 0.075 * s_, n=16)), headwear["colour"], shade_w=0.0, lw=0.9)
+
+        # ---- tay trước thân
+        if p["front"] >= 0.5:
+            hand_f, dir_f = far_arm()
+        arm("n")
+        pen.xf = old_xf
+        return {"hand_f": hand_f + gx, "dir_f": dir_f, "head_c": sk["head_c"] + gx, "skeleton": sk}
+
+
+def load(char_id, outfit=None):
+    spec = read("characters", char_id)
+    return Character(spec, read("outfits", outfit or spec["default_outfit"]), read("emotions"))
+
+
+# Các dáng thử: cùng một bộ xương, chỉ khác góc khớp.
+TEST_POSES = {
+    "đứng": dict(),
+    "nhún": dict(crouch=0.40, lean=5, arm_f=(-62, -48), arm_n=(-118, -132), pitch=0.6),
+    "với": dict(y=0.45, lean=-10, arm_f=(48, 62), arm_n=(-128, -108), foot_n=(-0.10, 0.10, 30), foot_f=(0.06, 0.22, 38), pitch=0.8),
+    "reo": dict(arm_f=(40, 72), arm_n=(140, 108), yaw=0.2, head_tilt=-4),
+    "bước": dict(lean=-4, arm_f=(-112, -128), arm_n=(-66, -40), foot_f=(0.34, 0.0, -14), foot_n=(-0.34, 0.10, 26), knees=1,
+                 hip_shift=0.02),
+    "ngồi xổm": dict(crouch=0.62, lean=8, arm_f=(-80, -20), arm_n=(-100, -160), pitch=-0.3, spread=0.10),
+}
+
+
+def check(char_id="sao", n=400, seed=0):
+    """Độ dài xương trên các dáng thử và n dáng ngẫu nhiên: lệch lớn nhất so với hồ sơ phải gần 0."""
+    ch = load(char_id)
+    rng = np.random.default_rng(seed)
+    poses = [ch.pose(v) for v in TEST_POSES.values()]
+    for _ in range(n):
+        poses.append(ch.pose(crouch=rng.uniform(0, 0.65), lean=rng.uniform(-15, 15), hip_shift=rng.uniform(-0.1, 0.1),
+                             shoulder_tilt=rng.uniform(-6, 6), head_tilt=rng.uniform(-8, 8),
+                             arm_f=tuple(rng.uniform(-180, 180, 2)), arm_n=tuple(rng.uniform(-180, 180, 2)),
+                             spread=rng.uniform(0, 0.2), foot_f=(rng.uniform(-0.4, 0.4), rng.uniform(0, 0.3), 0.0),
+                             foot_n=(rng.uniform(-0.4, 0.4), rng.uniform(0, 0.3), 0.0)))
+    P = ch.P
+    want = dict(upper_arm=P["upper_arm"], forearm=P["forearm"], thigh=P["thigh"], shin=P["shin"], head_unit=1.0,
+                spine=P["chest_y"], chest=P["neck_y"] - P["chest_y"], neck=P["head_up"])
+    worst = {k: 0.0 for k in want}
+    for p in poses:
+        for k, v in ch.measure(p).items():
+            base = k.rsplit("_", 1)[0] if k.rsplit("_", 1)[0] in want else k
+            worst[base] = max(worst[base], abs(v - want[base]))
+    return len(poses), want, worst
+
+
+def proportions(char_id="sao"):
+    """Luật tỉ lệ ghi trong hồ sơ, đo trên số của hồ sơ. Trả về [(tên, giá trị, đạt hay không, khoảng cho phép)]."""
+    P = read("characters", char_id)["proportions"]
+    torso = P["neck_y"]                                             # hông -> gốc cổ
+    arm = P["upper_arm"] + P["forearm"] + P["hand_offset"] + P["hand_r"][0]   # vai -> đầu ngón tay
+    leg = P["hip_h"] + P["hip_joint_y"]                             # khớp hông -> mặt đất
+    shoulder = P["hip_h"] + P["shoulder_y"]
+    tip = shoulder - arm                                            # đầu ngón tay khi buông thẳng
+    elbow = shoulder - P["upper_arm"]
+    hipj, waist = leg, P["hip_h"] + 0.45 * P["neck_y"]
+    head = 2 * P["head_ry"]
+    total = P["hip_h"] + P["neck_y"] + P["head_up"] + P["head_ry"]
+    rows = [
+        ("tay / thân", arm / torso, 0.80, 0.98),
+        ("chân / thân", leg / torso, 0.80, 1.10),
+        ("đầu ngón tay so với khớp hông (phần đùi)", (hipj - tip) / P["thigh"], 0.0, 0.5),
+        ("khuỷu so với eo (phần thân)", abs(elbow - waist) / torso, 0.0, 0.15),
+        ("chiều cao tính bằng đầu", total / head, 2.3, 2.8),
+        ("xương đủ dài để đứng thẳng", (P["thigh"] + P["shin"]) / (leg - P["ankle_h"]), 1.0, 1.03),
+    ]
+    return [(n, v, lo <= v <= hi, (lo, hi)) for n, v, lo, hi in rows]
+
+
+def _to_px(pt, size, frame_width):
+    w, h = size
+    hw = frame_width / 2
+    hh = hw * h / w
+    return (pt[0] + hw) / (2 * hw) * w, (hh - pt[1]) / (2 * hh) * h
+
+
+def sheet(char_id="sao"):
+    """Bảng nhân vật: (1) cùng một người trong các bộ trang phục, (2) bảng biểu cảm, (3) các dáng kèm bộ xương."""
+    from PIL import Image, ImageDraw, ImageFont
+    spec = read("characters", char_id)
+    emo = read("emotions")
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 26)
+    BG = "#f3ead8"
+    out = []
+
+    def stage(w, h, fw):
+        gk.setup_scene(w, h, frames=(1, 1), frame_width=fw, bg=BG, samples=8)
+        return gk.frame(gk.layer(gk.gp_object("cast"), "cast"), 1)
+
+    def place(x, y, s=1.0):
+        return lambda q: np.asarray(q, float) * s + np.array([x, y])
+
+    light = char.Light(1.0)
+
+    # (1) trang phục
+    W, H, FW = 2160, 1280, 13.5
+    d = stage(W, H, FW)
+    xs = np.linspace(-4.4, 4.4, len(spec["outfits"]))
+    for i, (o, x) in enumerate(zip(spec["outfits"], xs)):
+        ch = load(char_id, o)
+        ch.draw(ch.pen(d, light, place(x, -2.6), boil_amp=0.0), ch.pose(emotion="neutral"))
+    path = f"out/cast_{char_id}_outfits.png"
+    gk.render_still(path)
+    im = Image.open(path).convert("RGB")
+    dr = ImageDraw.Draw(im)
+    for o, x in zip(spec["outfits"], xs):
+        name = read("outfits", o)["name"]
+        px, py = _to_px((x, -2.6), im.size, FW)
+        dr.text((px, py + 40), f"{o}: {name}", fill="#3a2030", font=small, anchor="ma")
+    dr.text((W / 2, 40), f"{spec['name']} - một nhân vật, ba bộ trang phục (cùng bộ xương, cùng khuôn mặt)", fill="#3a2030",
+            font=font, anchor="ma")
+    im.save(path)
+    out.append(path)
+
+    # (2) biểu cảm: vẽ cả người rồi cắt lấy phần đầu vai
+    names = list(emo["presets"])
+    cols = 5
+    rows = (len(names) + cols - 1) // cols
+    W, H, FW = 2400, 1100 * rows, 15.0
+    hh = FW / 2 * H / W
+    d = stage(W, H, FW)
+    ch = load(char_id, "daily")
+    cells = []
+    for i, n_ in enumerate(names):
+        cx = (i % cols - (cols - 1) / 2) * 3.0
+        cy = hh - 4.9 - (i // cols) * (2 * hh / rows)
+        ch.draw(ch.pen(d, light, place(cx, cy), boil_amp=0.0), ch.pose(emotion=n_))
+        cells.append((n_, cx, cy))
+    path = f"out/cast_{char_id}_emotions_full.png"
+    gk.render_still(path)
+    full = Image.open(path).convert("RGB")
+    cw, chh = 440, 470
+    im = Image.new("RGB", (cols * cw, rows * (chh + 60) + 90), BG)
+    dr = ImageDraw.Draw(im)
+    dr.text((im.size[0] / 2, 24), f"{spec['name']} - bảng biểu cảm (gọi theo tên)", fill="#3a2030", font=font, anchor="ma")
+    for i, (n_, cx, cy) in enumerate(cells):
+        px, py = _to_px((cx, cy + 3.05), full.size, FW)                 # tâm đầu
+        box = (int(px - cw / 2), int(py - chh * 0.52), int(px + cw / 2), int(py + chh * 0.48))
+        x0, y0 = (i % cols) * cw, 90 + (i // cols) * (chh + 60)
+        im.paste(full.crop(box), (x0, y0))
+        dr.text((x0 + cw / 2, y0 + chh + 8), f"{n_} · {emo['presets'][n_]['vi']}", fill="#3a2030", font=small, anchor="ma")
+    path = f"out/cast_{char_id}_emotions.png"
+    im.save(path)
+    out.append(path)
+
+    # (3) dáng và bộ xương: hàng trên là hình vẽ, hàng dưới là cùng dáng đó với bộ xương chồng lên
+    W, H, FW = 2700, 1500, 22.5
+    d = stage(W, H, FW)
+    ch = load(char_id, "winter")
+    xs = np.linspace(-9.2, 9.2, len(TEST_POSES))
+    marks = []
+    for (name, kw), x in zip(TEST_POSES.items(), xs):
+        p = ch.pose(kw, emotion="happy")
+        for row, y0 in enumerate((0.55, -5.6)):
+            info = ch.draw(ch.pen(d, light, place(x, y0), boil_amp=0.0), p)
+            if row == 1:
+                marks.append((name, x, y0, p, info["skeleton"]))
+    path = f"out/cast_{char_id}_poses.png"
+    gk.render_still(path)
+    im = Image.open(path).convert("RGB")
+    dr = ImageDraw.Draw(im, "RGBA")
+    for name, x, y0, p, sk in marks:
+        off = np.array([x + p["x"], y0 + p["y"]])
+        px = lambda q: _to_px(np.asarray(q, float) + off, im.size, FW)
+        bones = [(sk["body"]((0, 0)), sk["neck"]), (sk["neck"], sk["head_c"])]
+        for j in sk["limbs"].values():
+            bones += [(j["shoulder"], j["elbow"]), (j["elbow"], j["wrist"]), (j["hip"], j["knee"]), (j["knee"], j["ankle"])]
+        for a, b in bones:
+            dr.line([px(a), px(b)], fill=(20, 60, 200, 255), width=7)
+        for a, b in bones:
+            for q in (a, b):
+                cx_, cy_ = px(q)
+                dr.ellipse([cx_ - 9, cy_ - 9, cx_ + 9, cy_ + 9], fill=(255, 255, 255, 255), outline=(20, 60, 200, 255), width=4)
+        tx, ty = _to_px((x, y0 - 0.25), im.size, FW)
+        dr.text((tx, ty), name, fill="#3a2030", font=small, anchor="ma")
+    dr.text((W / 2, 30), f"{spec['name']} - sáu dáng, một bộ xương: độ dài xương (vạch xanh) không đổi, chỉ góc khớp đổi",
+            fill="#3a2030", font=font, anchor="ma")
+    im.save(path)
+    out.append(path)
+    return out
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "list":
+        for kind in ("characters", "outfits"):
+            for f in sorted((CAST / kind).glob("*.json")):
+                x = json.loads(f.read_text())
+                print(f"{kind[:-1]:10s} {x['id']:10s} {x['name']}: {x['summary'][:90]}")
+        print("emotions   " + ", ".join(read("emotions")["presets"]))
+    elif cmd == "sheet":
+        for p_ in sheet(sys.argv[2] if len(sys.argv) > 2 else "sao"):
+            print(p_)
+    elif cmd == "check":
+        n, want, worst = check(sys.argv[2] if len(sys.argv) > 2 else "sao")
+        print(f"{n} dáng")
+        for k in want:
+            print(f"  {k:10s} hồ sơ {want[k]:.3f}   lệch lớn nhất {worst[k]:.6f}")
+        rows = proportions(sys.argv[2] if len(sys.argv) > 2 else "sao")
+        print("luật tỉ lệ")
+        for name, v, ok, (lo, hi) in rows:
+            print(f"  {'ok ' if ok else 'SAI'} {name:42s} {v:5.2f}   (cho phép {lo}..{hi})")
+        sys.exit(1 if max(worst.values()) > 1e-6 or not all(r[2] for r in rows) else 0)
+    else:
+        print(__doc__)

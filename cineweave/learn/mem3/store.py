@@ -37,7 +37,7 @@ def slug(s: str) -> str:
 class Item:
     id: str
     tier: int          # 1, 2, 3; 0 = nguồn (video)
-    kind: str          # source | episode | practice | skill | concept | playbook
+    kind: str          # source | episode | practice | skill | concept | playbook | asset
     text: str          # chữ đem đi nhúng và rerank
     data: dict = field(default_factory=dict)
 
@@ -95,6 +95,28 @@ def read_playbooks() -> list[dict]:
         head["body"] = m.group(2).strip()
         out.append(head)
     return out
+
+
+def read_assets() -> list[dict]:
+    """Hồ sơ diễn viên ở memory/cast/: nhân vật, trang phục, bảng biểu cảm. Đây là dữ liệu studio/cast.py dùng để vẽ;
+    nạp vào memory (tầng 3, loại "asset") để hỏi "nhân vật nào, mặc gì, biểu cảm gì" là ra đúng hồ sơ."""
+    out = []
+    cast = MEM / "cast"
+    for p in sorted(cast.glob("*/*.json")) + sorted(cast.glob("*.json")):
+        d = json.loads(p.read_text())
+        d["_id"] = f"as:{d['kind']}:{d['id']}" if d["kind"] != "emotions" else "as:emotions"
+        d["_path"] = str(p.relative_to(MEM.parent))
+        out.append(d)
+    return out
+
+
+def asset_text(d: dict) -> str:
+    parts = [f"{d.get('name', '')}. {d.get('summary', '')}", d.get("keywords", "")]
+    if d["kind"] == "character":
+        parts += d.get("rules", []) + ["Trang phục: " + ", ".join(d.get("outfits", []))]
+    if d["kind"] == "emotions":
+        parts.append("Biểu cảm: " + ", ".join(f"{k} ({v.get('vi', '')})" for k, v in d.get("presets", {}).items()))
+    return " ".join(x for x in parts if x)[:3000]
 
 
 def read_practice() -> list[dict]:
@@ -275,6 +297,17 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
             if u in skills or u in concepts:
                 edges.append((pid, "uses", u))
 
+    # ---- tầng 3: hồ sơ diễn viên (nhân vật dùng trang phục và bảng biểu cảm; "built_with" trỏ tới kỹ năng đã dùng)
+    assets = read_assets()
+    for d in assets:
+        items.append(Item(d["_id"], 3, "asset", asset_text(d), d))
+        if d["kind"] == "character":
+            for o in d.get("outfits", []):
+                edges.append((d["_id"], "uses", f"as:outfit:{o}"))
+            edges.append((d["_id"], "uses", "as:emotions"))
+        for u in d.get("built_with", []):
+            edges.append((d["_id"], "uses", u))
+
     # ---- lần luyện tập: tầng 1, nối tới thứ đã dùng
     for i, p in enumerate(practice):
         pid = f"pr:{i:03d}"
@@ -320,6 +353,8 @@ def load() -> Memory:
         data["pb:" + pb["id"]] = pb
     for i, pr in enumerate(read_practice()):
         data[f"pr:{i:03d}"] = pr
+    for d in read_assets():
+        data[d["_id"]] = d
     items = [Item(m["id"], m["tier"], m["kind"], m["text"], data.get(m["id"], {})) for m in meta]
     mem = Memory(items, [tuple(e) for e in t2["edges"]])
     mem.emb = np.load(INDEX / "emb.npy")

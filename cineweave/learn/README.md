@@ -16,8 +16,9 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
 | Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
 | Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1404 mục, 4636 cạnh: 940 quan sát, 25 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1410 mục, 4653 cạnh: 940 quan sát, 26 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook, 5 hồ sơ diễn viên |
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
+| Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Chưa có góc nghiêng, chưa đi và chạy, chưa dùng trong phim |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -121,10 +122,10 @@ recall@10 0,688, MRR@10 0,618, nDCG@10 0,570. Số lần này thấp hơn ở m�
 kho mục lớn gấp ba và bộ đề khác. Chưa đo riêng 60 câu cũ trên memory mới, nên chưa biết phần giảm là do kho lớn hơn
 hay do 60 câu mới khó hơn.
 
-Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (463 cạnh, `memory/index/gnn_report.json`): vector chữ thuần
-MRR 0,237, hits@10 0,361; GNN MRR 0,292, hits@10 0,572; GNN khi không cho xem hàng xóm (cách
-mã hoá câu hỏi) MRR 0,233, hits@10 0,538. Con số này dao động giữa các lần học: ba lần học trước đó
-trên đồ thị gần giống cho GNN MRR 0,303, 0,358 và 0,308, hits@10 0,576, 0,621 và 0,584.
+Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (`memory/index/gnn_report.json`): vector chữ thuần
+MRR 0,236, hits@10 0,389; GNN MRR 0,329, hits@10 0,600; GNN khi không cho xem hàng xóm (cách
+mã hoá câu hỏi) MRR 0,253, hits@10 0,548. Con số này dao động giữa các lần học: bốn lần học trước đó
+trên đồ thị gần giống cho GNN MRR 0,303, 0,358, 0,308 và 0,292, hits@10 0,576, 0,621, 0,584 và 0,572.
 
 Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
 gì chắc chắn.
@@ -205,6 +206,35 @@ dáng; nhân vật chỉ có một góc nhìn; cụm tuyết bung trông hơi gi
 mảnh nên khó thấy độ nghiêng ở cỡ điện thoại; một bóng đèn chồng lên quả châu; nền chưa có phối cảnh. Blender bị
 segfault ở cả hai lần render liền 144 khung (khung 140 ở bản 2, khung 139 ở bản 3), phải render nốt bằng `--range`. Chuyển động mới được
 soát trên bảng khung hình, chưa có người xem bản chạy thật.
+
+### Diễn viên: nhân vật lưu thành hồ sơ (`studio/cast.py`)
+
+Mục tiêu đang theo (người dùng đặt ngày 2026-12-25): một phim demo 2D dài 30–60 giây, nét chibi, cùng một nhân vật
+qua mọi cảnh, chỉ đổi trang phục và biểu cảm theo kịch bản; người dùng duyệt từng bản.
+
+Đoạn phim Giáng Sinh bị chê hai điểm: chi tiết cơ thể không đều và diễn hoạt làm người trông như cao su. Nguyên
+nhân nằm ở `char.py`: cả người bị ép-giãn theo một hệ số, tay là ống uốn không có khuỷu, chân co ngắn khi nhún, và
+tỉ lệ cơ thể nằm cứng trong mã nên không có gì để gọi lại. `cast.py` làm lại phần này:
+
+```bash
+python cast.py list          # nhân vật, trang phục, biểu cảm đang lưu
+python cast.py check sao     # độ dài xương trên 406 dáng phải bằng hồ sơ; luật tỉ lệ phải đạt
+python cast.py sheet sao     # ba bảng: trang phục, biểu cảm, dáng kèm bộ xương -> out/cast_sao_*.png
+```
+
+- **Hồ sơ** ở `memory/cast/`: `characters/sao.json` (tỉ lệ xương, khuôn mặt, tóc, màu da, độ dày nét, luật),
+  `outfits/*.json` (mỗi món đồ một kiểu và một màu), `emotions.json` (10 biểu cảm, mỗi cái là một bộ tham số mặt).
+  `mem3 build` nạp chúng vào memory thành mục tầng 3 loại `asset` (`as:character:sao`, `as:outfit:winter`...), nên
+  `mem3 query "nhân vật mặc gì"` trả về đúng hồ sơ và đường dẫn file.
+- **Bộ xương cứng**: cánh tay, cẳng tay, đùi, ống chân, thân, đầu có độ dài lấy từ hồ sơ. Dáng chỉ đổi góc khớp và
+  vị trí bàn chân; gối do IK hai khúc xương đặt, bàn chân đứng yên khi hông hạ. Không còn tham số kéo giãn.
+- **Luật tỉ lệ** (đo trên số của hồ sơ, có trong `check` và trong test): tay ngắn hơn thân, đầu ngón tay buông tới
+  đầu đùi, khuỷu ngang eo, chân dài 0,8–1,1 lần thân, cả người 2,3–2,8 đầu. Bản hồ sơ đầu có tay dài 1,61 so với
+  thân 1,36; người dùng chỉ ra, bản 2 của hồ sơ sửa còn 0,91 lần thân.
+- Đổi trang phục: `cast.load("sao", outfit="daily")`. Đổi biểu cảm: `ch.pose(emotion="worried")`.
+
+Giới hạn hiện tại: chỉ có góc nhìn thẳng hơi chếch; ba kiểu thân áo, hai kiểu giày, bốn kiểu đội đầu là mã vẽ sẵn,
+hồ sơ trang phục chỉ chọn kiểu và màu chứ chưa tả được hình dáng mới; đoạn phim Giáng Sinh vẫn dùng `char.py` cũ.
 
 ## 4. Cài đặt
 
