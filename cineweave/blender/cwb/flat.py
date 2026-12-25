@@ -132,6 +132,66 @@ class Plate:
         return self
 
 
+# Khẩu hình theo âm (IPA của espeak, giọng Anh): ba mức khép / hé / mở.
+_OPEN = set("aɑɐæɒʌɔɛeɜo")                                               # nguyên âm mở: hàm hạ, miệng mở
+_LIPS = set("mbp")                                                       # âm hai môi: môi khép hẳn
+_STRESS, _LONG, _GLUE = set("ˈˌ"), "ː", " "
+_REST = 0.085                                                            # dấu câu kéo dài từ mức này (giây) là quãng nghỉ: miệng khép
+
+
+def mouth_track(ph, a, b, fps, lead=0.035):
+    """Khẩu hình từng khung hình (0 khép, 1 hé, 2 mở) cho các khung a..b-1, từ mốc từng âm ph = [[âm, bắt đầu, kết thúc]].
+
+    Dấu nhấn nhập vào âm đứng sau, dấu kéo dài vào âm đứng trước; khoảng trắng giữa hai từ chia đôi cho hai âm kề bên;
+    dấu câu là quãng nghỉ nếu đủ dài. Mỗi khung lấy theo các âm rơi vào khung đó (sớm hơn tiếng lead giây: miệng đi trước
+    tiếng một chút như người nói thật): có nguyên âm mở thì mở, chỉ có phụ âm hay nguyên âm khép thì hé, quãng nghỉ thì
+    khép. Âm hai môi (m, b, p) đủ dài thì khung trùng với nó nhiều nhất phải khép môi."""
+    seg = []                                                             # [loại, bắt đầu, kết thúc]: "r" nghỉ, "s" khép môi, "h" hé, "o" mở
+    carry = None
+    for i, (p, t0, t1) in enumerate(ph):
+        if p in _STRESS:
+            carry = t0 if carry is None else carry
+            continue
+        if p == _LONG and seg and seg[-1][0] in "ho":
+            seg[-1][2] = t1
+            continue
+        if carry is not None:
+            t0, carry = carry, None
+        nxt = ph[i + 1][0] if i + 1 < len(ph) else ""
+        kind = ("g" if p == _GLUE else "s" if p in _LIPS else "o" if p in _OPEN or (p == "ə" and nxt == "ʊ") else
+                "h" if p.isalpha() else "r")
+        seg.append([kind, t0, t1])
+    i = 0
+    while i < len(seg):                                                  # dấu câu và khoảng trắng liền nhau: nghỉ nếu đủ dài
+        if seg[i][0] in "gr":
+            j = i
+            while j < len(seg) and seg[j][0] in "gr":
+                j += 1
+            rest = any(x[0] == "r" for x in seg[i:j]) and seg[j - 1][2] - seg[i][1] >= _REST
+            if rest or i == 0 or j == len(seg):
+                seg[i:j] = [["r", seg[i][1], seg[j - 1][2]]]
+            else:                                                        # chia đôi cho âm trước và âm sau
+                mid = (seg[i][1] + seg[j - 1][2]) / 2
+                seg[i - 1][2], seg[j][1] = mid, mid
+                del seg[i:j]
+                continue
+        i += 1
+    over = lambda x, w0, w1: max(0.0, min(x[2], w1) - max(x[1], w0))
+    win = lambda f: ((f - 1) / fps + lead, f / fps + lead)
+    st = []
+    for f in range(a, b):
+        w0, w1 = win(f)
+        d = {k: sum(over(x, w0, w1) for x in seg if x[0] == k) for k in "rsho"}
+        talk = d["s"] + d["h"] + d["o"]
+        st.append(0 if talk < 0.02 or d["r"] > 0.6 / fps else 2 if d["o"] >= 0.022 else 1 if d["h"] >= d["s"] else 0)
+    for x in seg:                                                        # m, b, p: môi phải khép ở khung trùng nhiều nhất
+        if x[0] == "s" and x[2] - x[1] >= 0.04:
+            f = max(range(a, b), key=lambda f: over(x, *win(f)), default=None)
+            if f is not None and over(x, *win(f)) >= 0.03:
+                st[f - a] = 0
+    return st
+
+
 class Cutout:
     """Hình cắt rời, gốc ở giữa đáy (bàn chân). height: chiều cao tính theo bề ngang tranh nền."""
     _n = 0
@@ -212,19 +272,33 @@ class Cutout:
         return self.face(f1, None)
 
     def lipsync(self, voice, line, f0=None, f1=None, half=0.10, full=0.34, mouths=None, flap=False):
-        """Miệng theo độ to của giọng. voice: nội dung audio/<cảnh>.json; line: câu thoại trong đó.
+        """Miệng theo câu thoại. voice: nội dung audio/<cảnh>.json; line: câu thoại trong đó.
 
         mouths = (khép, hé, mở): tên biến thể của từng khẩu hình, None = bản vẽ gốc. Mặc định bản gốc là miệng khép;
         với bản vẽ gốc đang mở miệng thì dùng ("shut", "half", None).
-        flap: chia khẩu hình theo từng âm tiết (đỉnh âm lượng thì mở, giữa các tiếng thì hé, quãng nghỉ thì khép), tính
-        theo mức to của chính câu đó; không flap thì theo ngưỡng cố định half/full.
+        Câu có mốc từng âm (line["ph"], do tools/tts.py ghi) thì miệng theo đúng từng âm: xem mouth_track(). Không có thì
+        theo độ to của giọng: flap = chia theo từng âm tiết (đỉnh âm lượng thì mở, giữa các tiếng thì hé, quãng nghỉ thì
+        khép), tính theo mức to của chính câu đó; không flap thì theo ngưỡng cố định half/full.
         Chỉ đặt khoá trong [f0, f1] (mặc định cả câu), để hai hình của cùng nhân vật chia nhau một câu."""
         shut, mid, wide = mouths or getattr(self, "mouths", (None, "half", "open"))
         have = lambda k: k is None or k in self.variants
         fps, hz, env = bpy.context.scene.render.fps, voice["env_hz"], voice["env"]
         a, b = int(line["start"] * fps) + 1, int(line["end"] * fps) + 2
         cut = lambda f: env[int((f - 1) / fps * hz):max(int(f / fps * hz), int((f - 1) / fps * hz) + 1)] or [0]
-        if flap:
+        if line.get("ph"):
+            st = mouth_track(line["ph"], a, b, fps)
+            x = [max(cut(f)) for f in range(a, b)]                    # chỗ thật sự không có tiếng (âm cuối câu ngân dài,
+            ref = sorted(x)[int(len(x) * 0.9)] or 1.0                 # quãng lặng giữa hai ý): miệng khép
+            i = 0
+            while i < len(x):
+                j = i
+                while j < len(x) and (x[j] < 0.05 * ref) == (x[i] < 0.05 * ref):
+                    j += 1
+                if x[i] < 0.05 * ref and (j - i >= 2 or i == 0 or j == len(x)):
+                    st[i:j] = [0] * (j - i)
+                i = j
+            st.append(0)
+        elif flap:
             x = [sum(cut(f)) / len(cut(f)) for f in range(a, b)]
             ref = sorted(x)[int(len(x) * 0.9)] or 1.0
             n = [t / ref for t in x]

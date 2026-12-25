@@ -4,7 +4,8 @@ rồi phóng nét 4 lần.
     python tools/comic_plates.py [tên ...] [--sheet file.jpg]
 
 Phần nối thêm dùng lại chính nét vẽ của tranh: màu nền lấy từ mép tranh, bụi cỏ là các bụi cỏ cắt ra từ tranh rồi rải lại.
-Các bụi cỏ cao bị mép dưới tranh gốc cắt ngang thì xoá đi (nối xuống sẽ lộ vết cắt). Trong nhà thì nền chìm dần vào bóng tối.
+Các bụi cỏ cao bị mép dưới tranh gốc cắt ngang thì xoá đi (nối xuống sẽ lộ vết cắt). Trong nhà thì nối tiếp nền gạch (soi
+gương dải gạch sát mép tranh, giãn dần), tối dần về phía máy.
 Ghi art/comic/bg/<tên>.jpg và plates.json: base = cao/rộng của tranh gốc, top = phần nối phía trên (theo bề ngang tranh).
 """
 import json
@@ -37,7 +38,7 @@ P = {
     "door": dict(src="comic-v6/bg_door.png", top=0.0, bottom=0.20, ground="grass", clean=30, seed=7, ink=92,
                  tones=((164, 184, 107), (145, 161, 97)),
                  donors=[(0.0, 0.905, 0.38, 0.975), (0.64, 0.905, 1.0, 0.975)]),
-    "room": dict(src="comic-v4/bg_room.png", top=0.0, bottom=0.20, ground="dark"),
+    "room": dict(src="comic-v4/bg_room.png", top=0.0, bottom=0.20, ground="floor"),
     # phông đêm: chính tranh ban ngày, nhuộm ánh trăng (night_grade) rồi nối trời sao; nét vẽ giữ nguyên nên cùng một nét với s1-1
     "yard_night": dict(like="yard", night=True, top=0.62, moon=(0.570, 0.065, 0.021), warm=(0.270, 0.585, 0.330, 0.725), warm_open=7),
     "door_night": dict(like="door", night=True, warm=(0.385, 0.24, 0.62, 0.80)),
@@ -163,24 +164,36 @@ def grass_below(im, px, p, rng):
     return out
 
 
-def dark_below(im, px, strip=44):
-    """Trong nhà: dải strip px sát mép (toàn gạch nền) soi gương xuống, phần còn lại là bóng tối. Phần chìm dần vào tối do
-    lớp shade() phủ lên trên cả nền lẫn nhân vật."""
+def floor_below(im, px, band=56, legs=0.845, k0=1.3, k1=2.6, wide=0.5, cu=0.45):
+    """Trong nhà: nối px dòng nền gạch phía dưới tranh. Dải band px sát mép tranh (chỉ có gạch nền) được soi gương xuống,
+    hết dải thì soi ngược trở lại, cứ thế; nét gạch liền qua mọi chỗ nối vì hai bên chỗ nối là ảnh gương của nhau. Càng xuống
+    dưới (càng gần máy) gạch càng to: kéo giãn dọc từ k0 tới k1 lần, giãn ngang quanh u = cu tới 1 + wide lần.
+    legs: từ u này sang phải có chân ghế chạm mép tranh; ở đó lấy gạch của dải bên trái lật sang để chân ghế không soi bóng
+    xuống nền (phần nối dưới chân ghế vì thế không khớp nét với tranh: đừng đặt khung hình vào góc đó)."""
     h, w = im.shape[:2]
-    out = np.vstack([im, im[::-1][:strip], np.zeros((px - strip, w, 3), np.uint8)])
-    out[h + strip:] = NIGHT
-    return out
+    src = im.copy()
+    x0 = int(legs * w)
+    src[h - band:, x0:] = src[h - band:, 2 * x0 - w:x0][:, ::-1]
+    r = np.arange(px, dtype=np.float32)
+    t = px / (k1 - k0) * np.log((k0 + (k1 - k0) * r / px) / k0)                          # đã đi bao nhiêu dòng của dải gạch
+    tri = np.abs((t + band) % (2 * band) - band)                                         # 0 ở mép tranh, band ở đầu trên của dải
+    my = np.repeat((h - 1 - np.clip(tri, 0, band - 1))[:, None], w, 1).astype(np.float32)
+    m = (1 + wide * r / px)[:, None]
+    mx = (cu * w + (np.arange(w, dtype=np.float32)[None] - cu * w) / m).astype(np.float32)
+    ext = cv2.remap(src, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return np.vstack([im, ext])
 
 
 SOFT = 0.0013                                                                            # độ mờ hậu cảnh, theo bề ngang tranh
 NIGHT = (20, 13, 12)                                                                     # BGR: bóng tối hơi xanh như trần nhà
 
 
-def shade(h, w, px, start=0.925, reach=40):
-    """Lớp phủ trong suốt -> tối dần xuống dưới (BGRA, cỡ nhỏ): từ v = start tới reach px dưới mép tranh gốc."""
+def shade(h, w, px, start=0.985, full=0.80):
+    """Lớp phủ trong suốt -> tối dần xuống dưới (BGRA, cỡ nhỏ): nền nhà ở gần máy chìm dần vào bóng tối, từ v = start
+    tới đáy phần nối thêm (ở đó đậm full)."""
     y = np.arange(h + px, dtype=np.float32)
-    t = np.clip((y - start * h) / ((1 - start) * h + reach), 0, 1)
-    t = t * t * (3 - 2 * t)
+    t = np.clip((y - start * h) / (h + px - start * h), 0, 1)
+    t = t * t * (3 - 2 * t) * full
     out = np.zeros((h + px, w, 4), np.uint8)
     out[..., :3] = NIGHT
     out[..., 3] = (t * 255)[:, None]
@@ -308,7 +321,7 @@ def build(name):
     if p["ground"] == "grass":
         ext = grass_below(clean_bottom(im, p), bottom, p, rng)
     else:
-        ext = dark_below(im, bottom)
+        ext = floor_below(im, bottom)
         cv2.imwrite(str(OUT / f"{name}_shade.png"), shade(h, w, bottom))
     if p.get("night"):
         ext, sky = night_grade(ext, p, h)

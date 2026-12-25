@@ -5,9 +5,14 @@
 Đọc lời từ outputs/the-thirtieth-morning/07-san-xuat/dung-phim.csv: cột voice_over do người dẫn chuyện đọc,
 cột dialogue dạng "Tên: câu nói" do giọng của nhân vật đó đọc. Mỗi câu bắt đầu sau đầu shot 0.3 giây (LEADS: riêng từng shot);
 lời dài hơn shot thì mọi câu trong shot đọc nhanh lên như nhau.
-audio/<cảnh>.json ghi từng câu (ai nói, bắt đầu, kết thúc) và độ to của giọng theo từng 1/24 giây, để khớp miệng.
+audio/<cảnh>.json ghi từng câu (ai nói, bắt đầu, kết thúc), mốc thời gian của từng âm trong câu ("ph": [âm, bắt đầu, kết
+thúc], giây tính từ đầu cảnh) để khớp miệng, và độ to của giọng theo từng 1/24 giây.
 
-Cần: pip install kokoro-onnx soundfile
+Mốc từng âm lấy từ chính model: bản ONNX chỉ trả về tiếng, nên lần chạy đầu tạo một bản sao của model có thêm đầu ra
+"duration" (số khung 25 ms của mỗi âm; cần gói onnx). Tiếng sinh ra không đổi. Thiếu gói onnx thì không có "ph", miệng
+sẽ nhép theo độ to.
+
+Cần: pip install kokoro-onnx soundfile onnx
 """
 import argparse
 import csv
@@ -41,7 +46,34 @@ voices_npz.parent.mkdir(exist_ok=True)
 if not voices_npz.exists() or any(v not in np.load(voices_npz).files for v, _ in VOICES.values()):
     np.savez(voices_npz, **{v: np.fromfile(hf_hub_download(REPO, f"voices/{v}.bin"), dtype=np.float32).reshape(-1, 1, 256)
                             for v, _ in VOICES.values()})
-tts = Kokoro(hf_hub_download(REPO, "onnx/model.onnx"), str(voices_npz))
+
+
+def timed_model(path):
+    """Bản sao của model có thêm đầu ra "duration" (thời lượng từng âm), để kokoro_onnx trả về mốc thời gian từng âm."""
+    out = HERE / "audio" / ".cache" / "kokoro_timed.onnx"
+    if not out.exists():
+        try:
+            import onnx
+        except ImportError:
+            print("!! thiếu gói onnx: không lấy được mốc từng âm, miệng sẽ nhép theo độ to")
+            return path
+        m = onnx.load(path)
+        dur = next(n.output[0] for n in m.graph.node if n.op_type == "Clip" and n.name.startswith("/encoder/"))
+        m.graph.node.append(onnx.helper.make_node("Identity", [dur], ["duration"], name="expose_duration"))
+        m.graph.output.append(onnx.helper.make_tensor_value_info("duration", onnx.TensorProto.FLOAT, None))
+        out.parent.mkdir(exist_ok=True)
+        onnx.save(m, str(out))
+    return str(out)
+
+
+tts = Kokoro(timed_model(hf_hub_download(REPO, "onnx/model.onnx")), str(voices_npz))
+
+
+def speak(text, voice, speed):
+    """Đọc một câu: (tiếng, [(âm, bắt đầu, kết thúc)] tính từ đầu câu). Không chèn thêm quãng nghỉ sau dấu câu."""
+    wav, _, spoken = tts.create_timed(text, voice=voice, speed=speed, lang="en-gb", sentence_pause=0.0, clause_pause=0.0)
+    return wav, [(t.phoneme, t.start, t.end) for t in spoken]
+
 
 track = np.zeros(int((float(rows[-1]["end_s"]) - t0) * SR), np.float32)
 lines = []
@@ -51,22 +83,24 @@ for r in rows:
     parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
     parts = [(ALIAS.get(who, who), text) for who, text in parts]
-    say = lambda k: [tts.create(text, voice=VOICES[who][0], speed=VOICES[who][1] * k, lang="en-gb")[0] for who, text in parts]
+    say = lambda k: [speak(text, VOICES[who][0], VOICES[who][1] * k) for who, text in parts]
     wavs, k = say(1.0), 1.0
     lead = LEADS.get(r["shot"], LEAD)
     room = s1 - 0.1 - (s0 + lead)
-    need = sum(len(w) for w in wavs) / SR + GAP * (len(wavs) - 1)
+    need = sum(len(w) for w, _ in wavs) / SR + GAP * (len(wavs) - 1)
     if parts and need > room:                                  # lời dài hơn shot: mọi câu trong shot đọc nhanh lên như nhau
         k = (need - GAP * (len(wavs) - 1)) / max(room - GAP * (len(wavs) - 1), 1.0) * 1.03
         wavs = say(k)
     t = s0 + lead
-    for (who, text), wav in zip(parts, wavs):
+    for (who, text), (wav, spoken) in zip(parts, wavs):
         i = int(t * SR)
         wav = wav[:len(track) - i]
         track[i:i + len(wav)] += wav
         lines.append({"shot": r["shot"], "who": who, "text": text, "start": round(t, 2), "end": round(t + len(wav) / SR, 2),
                       "voice": VOICES[who][0], "speed": round(VOICES[who][1] * k, 2)})
         print(lines[-1])
+        if spoken:
+            lines[-1]["ph"] = [[p, round(i / SR + p0, 3), round(i / SR + p1, 3)] for p, p0, p1 in spoken]
         t += len(wav) / SR + GAP
 
 track = np.clip(track / max(np.abs(track).max(), 1e-6) * 0.9, -1, 1)
