@@ -174,16 +174,11 @@ RUNS = {
                 "arms and two hands. Plain cream paper background, no text.", 1056, 704, ref_area=262144),
         ],
     ],
-    # Cảnh s1-2, đợt hai: khẩu hình miệng còn thiếu của các bản vẽ có thoại (vẽ lại ô quanh đầu), thêm hai người lính cho
-    # đoàn người đỡ lặp mặt, và vẽ lại Ermyn ngủ (bản đầu vẫn chống tay). Các bản mẫu là bản vẽ của đợt s1-2-poses.
+    # Cảnh s1-2, đợt hai: thêm hai người lính khác mặt cho đoàn người đỡ lặp mặt, và vẽ lại Ermyn ngủ (bản đầu vẫn chống
+    # tay). Các bản mẫu là bản vẽ của đợt s1-2-poses. Khẩu hình miệng của s1-2 không cần model vẽ: tools/comic_mouths.py
+    # bẻ ra từ chính bản vẽ.
     "s1-2-fix": [
         [
-            mouth("gerwin_guard", "open", (250, 40), "man", "He speaks in a low, stern voice."),
-            mouth("gerwin_defy", "shut", (245, 45), "man"),
-            mouth("ermyn_bed_plead", "shut", (170, 110), "young woman"),
-            mouth("ragnald_talk", "shut", (235, 15), "man", beard=True),
-            mouth("ragnald_order", "shut", (320, 40), "man", beard=True),
-            mouth("odric_mule", "open", (334, 194), "old man", "He speaks mildly, still smiling a little.", size=192, beard=True),
             job("soldier_d", "soldier", "Draw a different soldier in the same uniform and the same drawing style: a stocky man of "
                 "thirty-five with a round ruddy face and a thick black beard, wearing a wide-brimmed iron kettle hat instead of the "
                 "round helmet, the same shirt of mail and grey surcoat with the black tower emblem, standing in three-quarter view "
