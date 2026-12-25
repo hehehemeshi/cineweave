@@ -1,0 +1,15 @@
+{
+ "id": "winter_noscarf",
+ "kind": "outfit",
+ "name": "Áo khoác đỏ mùa đông, không khăn",
+ "summary": "Bộ mùa đông của Sao sau khi đã cho đi chiếc khăn: áo khoác đỏ dáng chuông viền lông trắng, mũ len đỏ có quả bông, găng tay xanh ngọc, quần tất xanh than, ủng nâu cổ lông; cổ để trống. Dùng trong phim Chiếc khăn ấm từ cảnh 6.",
+ "keywords": "trang phục mùa đông không khăn, Giáng Sinh, áo khoác, mũ len, găng tay, ủng, winter outfit without scarf",
+ "palette": {"coat": "#e0473c", "trim": "#fff4e2", "scarf": "#3fb394", "scarf2": "#9be0c6", "hat": "#e0473c", "legs": "#3f4672", "boot": "#7a4a38", "mitt": "#3fb394"},
+ "torso": {"type": "bell_coat", "colour": "coat", "trim": "trim", "buttons": 2},
+ "sleeves": {"length": "long", "colour": "coat", "cuff": "trim"},
+ "hands": {"type": "mitt", "colour": "mitt"},
+ "legs": {"colour": "legs"},
+ "feet": {"type": "boot", "colour": "boot", "cuff": "trim"},
+ "neck": null,
+ "head": {"type": "beanie", "colour": "hat", "trim": "trim", "pom": true}
+}

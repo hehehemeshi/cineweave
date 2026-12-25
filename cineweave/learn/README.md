@@ -20,6 +20,7 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
 | Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
 | Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`, 12 khung của một vòng chạy `samples/motion_run_12_frames.jpg`. Chưa có đi về phía trái, quay người, nhảy |
+| Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`. Bản nét chưa render: chờ người dùng duyệt bảng phân cảnh và bản nháp |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -265,6 +266,32 @@ python gait_test.py scene     # cảnh thử 8 giây: đứng, lấy đà, đi, 
   kỳ đi 0,000, chu kỳ chạy 0,001, cảnh thử 0,000 đơn vị (bàn chân dài khoảng 0,7). Độ dài xương không đổi.
 
 Chưa có: xoay hông và ngực, đi về phía trái hoặc quay người lại, nhảy, mang vác. Chưa ai xem clip khi đang phát: tôi chỉ soát từng khung và số đo.
+
+### Phim ngắn "Chiếc khăn ấm" (`studio/short.py`)
+
+Đích của mục tiêu: một phim demo 30–60 giây có cốt truyện nhẹ, cùng một nhân vật qua mọi cảnh. Kịch bản ở
+`studio/short_script.md`: đêm Giáng Sinh, Sao gặp một người tuyết đang run dưới cột đèn và quàng cho nó chiếc khăn
+của mình. 36 giây, 9 cảnh, dọc 9:16, không lời.
+
+```bash
+python short.py still 500 [--draft]     # một khung bất kỳ
+python short.py board                   # bảng phân cảnh: một khung chính mỗi cảnh, render từ đúng mã phim
+python short.py render --draft          # bản nháp 540x960 để duyệt nhịp và diễn xuất
+python short.py render                  # bản nét 1080x1920; tự chia đoạn 96 khung, mỗi đoạn một tiến trình
+```
+
+- **Nhân vật** lấy từ hồ sơ: Sao mặc `winter`, từ cảnh 6 đổi sang `winter_noscarf` (cùng bộ, cổ để trống); người
+  tuyết là hồ sơ đạo cụ `memory/cast/props/snowman.json` với các trạng thái gọi bằng số (buồn ↔ vui, run, có khăn).
+- **Diễn xuất**: đi và chạy bằng `motion.travel`; hành động tay (đưa tay lên khăn, thắt khăn, chắp tay, vẫy) đặt
+  bằng điểm đích của bàn tay rồi giải ngược ra góc khuỷu, xương không đổi dài; biểu cảm pha dần giữa các bộ tham số
+  trong `emotions.json` và đi kèm chớp mắt.
+- **Cảnh nền** theo playbook `night-snow-background-depth-planes`: trời, sao, trăng, đồi xa, làng có cửa sổ sáng,
+  đồi giữa, mặt tuyết, ụ tuyết tiền cảnh; mỗi lớp trôi theo máy quay với một hệ số riêng (0 tới 1,35). Ba lớp tuyết
+  rơi. Sao ấm dần khi tới gần cột đèn (`relight-moon-night-to-warm-lamp`), bóng trên tuyết đổi theo.
+- **Máy quay** theo `camera-plan-vertical-short-shot`: mỗi cảnh một cỡ khung chọn theo thứ cần đọc (nơi chốn, cả
+  người, nét mặt); cắt thì đổi ít nhất một bậc cỡ cảnh; hướng màn hình giữ nguyên qua mọi chỗ cắt.
+- Test (`TestShortFilm`): các cảnh liền nhau, Sao có dáng ở mọi khung cần có, xương không đổi dài trong cả phim,
+  trang phục đổi đúng ở khung 421, bàn chân không lún dưới mặt tuyết.
 
 ## 4. Cài đặt
 

@@ -178,5 +178,43 @@ class TestMotion(unittest.TestCase):
         self.assertAlmostEqual(poses[-1]["foot_f"][0], 0.0, places=3)
 
 
+class TestShortFilm(unittest.TestCase):
+    """Phim ngắn: Sao có dáng ở mọi khung cần có, xương không đổi dài, đổi trang phục đúng chỗ, chân không trượt."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import cast
+        import short
+        cls.short, cls.ch = short, cast.load("sao")
+        cls.sao, cls.prints = short.sao_tracks()
+
+    def test_shots_are_contiguous(self):
+        s = self.short.SHOTS
+        self.assertEqual(s[0][1], 1)
+        for a, b in zip(s, s[1:]):
+            self.assertEqual(a[2] + 1, b[1])
+        self.assertTrue(30 <= self.short.END / self.short.FPS <= 60)
+
+    def test_sao_is_posed_wherever_she_appears(self):
+        absent = {"s3", "s9"}
+        for name, a, b in self.short.SHOTS:
+            for f in range(a, b + 1):
+                self.assertEqual(f in self.sao, name not in absent, f)
+
+    def test_same_bones_in_every_frame_and_scarf_given_away(self):
+        ref = self.ch.measure(self.sao[1][0])
+        for f, (p, outfit) in self.sao.items():
+            for k, v in self.ch.measure(p).items():
+                self.assertAlmostEqual(v, ref[k], places=6, msg=f"{k} @ {f}")
+            self.assertEqual(outfit, "winter" if f < 421 else "winter_noscarf")
+
+    def test_ground_contact(self):
+        for f, (p, _) in self.sao.items():
+            for key in "nf":
+                self.assertGreaterEqual(p["foot_" + key][1], -1e-9, f)       # bàn chân không lún dưới mặt tuyết
+        self.assertGreater(len(self.prints), 20)
+
+
 if __name__ == "__main__":
     unittest.main()

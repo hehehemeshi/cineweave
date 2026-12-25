@@ -98,7 +98,7 @@ def read_playbooks() -> list[dict]:
 
 
 def read_assets() -> list[dict]:
-    """Hồ sơ diễn viên ở memory/cast/: nhân vật, trang phục, bảng biểu cảm. Đây là dữ liệu studio/cast.py dùng để vẽ;
+    """Hồ sơ diễn viên ở memory/cast/: nhân vật, trang phục, đạo cụ, bảng biểu cảm. Đây là dữ liệu studio/cast.py dùng để vẽ;
     nạp vào memory (tầng 3, loại "asset") để hỏi "nhân vật nào, mặc gì, biểu cảm gì" là ra đúng hồ sơ."""
     out = []
     cast = MEM / "cast"
@@ -114,6 +114,8 @@ def asset_text(d: dict) -> str:
     parts = [f"{d.get('name', '')}. {d.get('summary', '')}", d.get("keywords", "")]
     if d["kind"] == "character":
         parts += d.get("rules", []) + ["Trang phục: " + ", ".join(d.get("outfits", []))]
+    if d["kind"] == "prop":
+        parts += d.get("rules", []) + [f"{k}: {v}" for k, v in d.get("states", {}).items()]
     if d["kind"] == "emotions":
         parts.append("Biểu cảm: " + ", ".join(f"{k} ({v.get('vi', '')})" for k, v in d.get("presets", {}).items()))
     return " ".join(x for x in parts if x)[:3000]
