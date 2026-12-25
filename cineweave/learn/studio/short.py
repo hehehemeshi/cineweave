@@ -43,6 +43,12 @@ def bump(u):
     return math.sin(math.pi * min(max(u, 0.0), 1.0)) ** 2
 
 
+def ground_y(f):
+    """Sao đứng trên vạch y = 0; ở cảnh 8 cô bước chéo ra phía máy quay để chạy vòng trước mặt người tuyết."""
+    name, t, _ = shot_at(f)
+    return -0.42 * ramp(t, 42, 60) if name == "s8" else 0.0
+
+
 def shot_at(f):
     for name, a, b in SHOTS:
         if a <= f <= b:
@@ -116,7 +122,8 @@ def sao_tracks():
             for i, (p, info) in enumerate(zip(poses, infos)):
                 on = info["stance_" + key]
                 if on and not was and info["v"] > 0.01:
-                    prints.append((start + max(i - pre, 0), p["x"] + p["foot_" + key][0] + side * 0.076))
+                    fr = start + max(i - pre, 0)
+                    prints.append((fr, p["x"] + p["foot_" + key][0] + side * 0.076, ground_y(fr)))
                 was = on
         for i in range(pre, len(poses)):
             p = poses[i]
@@ -255,8 +262,8 @@ def sao_tracks():
         c_f = reach(ch, kw, "f", g + (0.50, 1.92 + kw["y"]), -1)
         up = ramp(t, 5, 13) * (1 - ramp(t, 26, 40))
         down = bump(t / 8.0) * 0.8
-        kw["arm_n"] = mix_arm(mix_arm(c_n, (-128.0, -112.0), down), (140.0, 108.0), up)
-        kw["arm_f"] = mix_arm(mix_arm(c_f, (-58.0, -70.0), down), (40.0, 72.0), up)
+        kw["arm_n"] = mix_arm(mix_arm(c_n, (-128.0, -112.0), down), (168.0, 125.0), up)      # chữ V, bàn tay ở ngoài mặt
+        kw["arm_f"] = mix_arm(mix_arm(c_f, (-58.0, -70.0), down), (12.0, 55.0), up)
         kw["gaze"] = (0.6, -0.2)
     emit("s7", kws, infos, face_track([(0, 0, laugh)]), pre7, outfit="winter_noscarf")
 
@@ -624,7 +631,7 @@ def draw_snow(d, mat, f, cam, k, n, size, speed, seed, opacity=1.0):
 
 
 # ------------------------------------------------------------------ dựng và render
-TEXTS = [("Chiếc khăn ấm", 10, 84, 0.16, 96), ("Giáng Sinh an lành", 781, 864, 0.17, 84)]
+TEXTS = [("Chiếc khăn ấm", 10, 84, 0.31, 96), ("Giáng Sinh an lành", 781, 864, 0.17, 84)]
 
 
 def build(frames, res=(1080, 1920), samples=8):
@@ -666,9 +673,9 @@ def build(frames, res=(1080, 1920), samples=8):
         draw_snow(gk.frame(snow_mid, f), mat, f, cams[f], 1.0, 60, 0.055, 1.9, 6)
         draw_snow(gk.frame(snow_near, f), mat, f, cams[f], 1.5, 16, 0.11, 2.8, 7, 0.9)
         d = gk.frame(pr, f)
-        for pf, px_ in prints:                              # dấu chân để lại trên tuyết
+        for pf, px_, py_ in prints:                              # dấu chân để lại trên tuyết
             if pf < f and abs(px_ - cx) < hw + 0.5:
-                gk.stroke(d, gk.ellipse(px_ + 0.10, -0.04, 0.30, 0.075, n=16), material=mat, cyclic=True, fill_color="#9aaade",
+                gk.stroke(d, gk.ellipse(px_ + 0.10, py_ - 0.04, 0.30, 0.075, n=16), material=mat, cyclic=True, fill_color="#9aaade",
                           fill_opacity=0.8)
         ds = gk.frame(shl, f)
         # người tuyết
@@ -710,13 +717,14 @@ def build(frames, res=(1080, 1920), samples=8):
                 ch = chars[outfit]
                 w = ramp(p["x"], -1.5, 2.0)                 # càng gần cột đèn càng ấm
                 Lg = char.Light(w)
-                pen = ch.pen(gk.frame(sal, f), Lg, lambda q: np.asarray(q, float), seed=f)
+                gy = ground_y(f)
+                pen = ch.pen(gk.frame(sal, f), Lg, lambda q: np.asarray(q, float) + np.array([0.0, gy]), seed=f)
                 pen.sil = []
                 ch.draw(pen, p)
                 k = 1.0 / (1.0 + 0.5 * p["y"])
-                fill_geom(ds, ground_shadow(pen.sil, MOON_L, 0.0), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w) * k)
+                fill_geom(ds, ground_shadow(pen.sil, MOON_L, gy), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w) * k)
                 if w > 0.02:
-                    fill_geom(ds, ground_shadow(pen.sil, WARM_L, 0.0), mat, "#6f7ec4", 0.70 * w * k)
+                    fill_geom(ds, ground_shadow(pen.sil, WARM_L, gy), mat, "#6f7ec4", 0.70 * w * k)
             else:
                 gk.frame(sal, f)
         else:
