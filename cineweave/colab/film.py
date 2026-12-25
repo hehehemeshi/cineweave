@@ -22,7 +22,11 @@ NAME = {"vi": {"corin": "CORIN", "maud": "MAUD", "sunnifa": "SUNNIFA", "tibb": "
         "en": {"corin": "CORIN", "maud": "MAUD", "sunnifa": "SUNNIFA", "tibb": "OLD TIBB", "girl": "A GIRL", "boy": "A BOY"}}
 INK = {"narrator": (58, 44, 34), "corin": (62, 84, 110), "maud": (140, 78, 40), "sunnifa": (52, 52, 72), "tibb": (96, 80, 52), "girl": (150, 70, 70), "boy": (70, 100, 70)}
 PAUSE = {("p07", 3): 1.6}  # after "Nothing."
-# page: picture, how much snow falls, where a flame is (x, y, reach) or None, camera shots [(x, y, zoom) from, to], all in the picture's own 1280x704
+# page: picture, how much snow falls, where a flame is (x, y, reach) or None, camera shots [(x, y, zoom) from, to], all in the picture's own 1280x704.
+# A shot may carry a third part, {...}: "at", the caption of the page (counted from 0) with which the shot begins, so that the picture shows who speaks and
+# what is told (shots without it share the page evenly); and "pic", "snow", "flame", when the shot looks at another picture than the page's own, for a page
+# whose lines happen in more than one place.
+LEAD = .3  # a shot tied to a caption begins this long before it: the cross-fade is half done when the line starts
 SHOTS = {
     "p00": ("D_wall", .5, None, [((960, 250, 1.5), (640, 352, 1)), ((640, 352, 1), (645, 380, 1.5))]),  # the framing lead: the Wall and its law
     "p01": ("D_p01", .5, None, [((480, 352, 1), (640, 400, 1.2)), ((645, 470, 1.9), (645, 480, 2.2))]),
@@ -54,17 +58,42 @@ SHOTS = {
     "p23": ("F_p23", .5, None, [((660, 380, 1.6), (650, 390, 1.9)), ((330, 400, 1.5), (420, 400, 1.3)), ((500, 400, 1.15), (560, 390, 1.35))]),
     "p24": ("F_p24", .3, None, [((860, 300, 1.4), (760, 340, 1.2)), ((450, 360, 1.5), (440, 352, 1.7)), ((640, 352, 1.15), (640, 352, 1))]),
     # part 4: the field before the Wall (the pot's red light flickers), the cold bakehouse, what Tibb remembers, the red window
-    "p25": ("F_p25", .3, (740, 500, 140), [((400, 330, 1), (500, 340, 1.15)), ((650, 360, 1.5), (760, 420, 1.9))]),
-    "p26": ("F_p26", .3, (646, 634, 120), [((420, 300, 1.4), (600, 300, 1.2)), ((800, 250, 1.7), (810, 230, 2))]),
-    "p26b": ("F_p26b", .3, (597, 614, 120), [((860, 250, 1.5), (640, 300, 1.15)), ((800, 250, 1.6), (820, 215, 1.8))]),
-    "p27": ("F_p27", .3, (653, 590, 170), [((640, 520, 1.9), (650, 480, 1.5)), ((640, 450, 1.3), (780, 430, 1.6))]),
-    "p28": ("F_p28", 0, (524, 446, 120), [((900, 300, 1.3), (760, 300, 1.2)), ((690, 290, 1.6), (500, 300, 1.25))]),
-    "p28b": ("F_p28b", 0, (535, 448, 130), [((640, 352, 1), (400, 310, 1.5)), ((900, 330, 1.7), (640, 352, 1))]),  # two shots, so that the old man is on the page for the whole of his speech
-    "p29": ("F_p29", .4, None, [((640, 352, 1), (680, 420, 1.5)), ((700, 430, 1.8), (660, 440, 2.1))]),
-    "p29b": ("F_p29b", .4, None, [((560, 370, 1.9), (560, 360, 1.5)), ((470, 340, 1.6), (450, 330, 1.9))]),
-    "p30": ("F_p30", 0, (805, 460, 200), [((1050, 300, 1.6), (900, 330, 1.25)), ((700, 330, 1.5), (780, 400, 1.9)), ((760, 380, 1.3), (640, 352, 1))]),
-    "p31": ("F_p31", .5, (1021, 427, 260), [((300, 352, 1.3), (520, 360, 1.1)), ((900, 440, 1.5), (940, 460, 1.8))]),
-    "p31b": ("F_p31b", 0, (775, 425, 200), [((780, 420, 2.1), (850, 330, 1.5)), ((1080, 300, 1.8), (960, 340, 1.3))]),
+    # part 4, every shot tied to its line (the owner found the part full of faults: the picture did not show what was being told)
+    "p25": ("F_p25", .3, (740, 500, 140), [
+        ((500, 330, 1.15), (700, 352, 1.35), {"pic": "D_shut", "snow": .5, "flame": None}),                 # the law: the Wall shut for ever
+        ((640, 352, 1), (560, 370, 1.3), {"at": 3, "pic": "D_street", "snow": .4, "flame": None}),          # the dark village
+        ((1076, 270, 2.3), (1090, 220, 2.5), {"at": 5, "pic": "G_p28", "snow": 0, "flame": None}),          # the cracked oven
+        ((294, 400, 1.6), (270, 380, 1.75), {"at": 7}),                                                     # Maud before the Wall; the gap and Corin are not yet seen
+        ((640, 352, 1.1), (650, 360, 1.6), {"at": 10, "pic": "D_wall", "flame": None}),                     # the gap opens
+        ((760, 360, 1.3), (880, 350, 1.8), {"at": 11, "pic": "D_street", "snow": .4, "flame": None}),       # what the people in grey see
+        ((640, 380, 1.15), (770, 450, 2), {"at": 13})]),                                                    # Corin comes out alone
+    "p26": ("F_p26", .3, (646, 634, 120), [((430, 330, 1.7), (450, 320, 1.9)), ((800, 275, 1.7), (800, 250, 1.85), {"at": 1}), ((600, 330, 1.25), (610, 320, 1.35), {"at": 2}),
+            ((660, 519, 1.9), (790, 262, 1.8), {"at": 4}), ((800, 255, 1.85), (800, 240, 2.05), {"at": 5})]),                                               # the pot set down, then the hand on the button
+    "p26b": ("G_p26b", .3, (597, 614, 120), [((880, 250, 1.6), (860, 230, 1.8)), ((350, 380, 1.8), (340, 360, 2), {"at": 2}), ((600, 352, 1.05), (610, 322, 1.15), {"at": 3}),
+             ((850, 210, 1.95), (845, 200, 2.1), {"at": 4}), ((810, 330, 2.6), (855, 212, 1.95), {"at": 5})]),
+    "p27": ("G_p27", .3, (653, 590, 170), [((640, 380, 1.15), (645, 430, 1.42)), ((440, 330, 1.7), (450, 320, 1.8), {"at": 1}), ((640, 380, 1.3), (650, 400, 1.4), {"at": 2}),
+            ((860, 400, 1.6), (820, 422, 1.7), {"at": 4}), ((440, 320, 1.8), (480, 380, 1.65), {"at": 6})]),
+    "p28": ("G_p28", 0, (524, 446, 120), [
+        ((860, 400, 1.7), (850, 380, 1.85), {"pic": "G_p27", "snow": .3, "flame": (653, 590, 170)}),        # the first lines are still out by the Wall
+        ((435, 410, 1.6), (445, 385, 1.7), {"at": 1, "pic": "G_p27", "snow": .3, "flame": (653, 590, 170)}),
+        ((560, 420, 1.4), (575, 388, 2.3), {"at": 2, "pic": "D_street", "snow": .4, "flame": None}),        # up the lane, one small dark window
+        ((520, 330, 1.25), (540, 320, 1.4), {"at": 4}),                                                     # the bakehouse
+        ((800, 300, 1.5), (810, 290, 1.55), {"at": 5}),                                                     # Maud and the cold oven behind her arm
+        ((560, 310, 1.45), (555, 300, 1.52), {"at": 6}),                                                    # she to Corin
+        ((290, 280, 2), (288, 270, 2.12), {"at": 7})]),                                                     # Corin
+    "p28b": ("G_p28b", 0, (535, 448, 130), [((640, 352, 1), (600, 345, 1.08)), ((330, 290, 1.5), (310, 240, 1.95), {"at": 1}), ((1000, 330, 1.9), (1010, 320, 2.05), {"at": 4}),
+             ((640, 352, 1.02), (640, 340, 1.12), {"at": 5}), ((305, 240, 1.95), (300, 230, 2.05), {"at": 8})]),            # the two together where they answer one another line by line
+    "p29": ("F_p29", .4, None, [((470, 400, 1.4), (540, 430, 1.8)), ((600, 470, 2.2), (625, 450, 2.6), {"at": 3}),            # the child alone, till the old man comes into his own telling
+            ((860, 250, 1.6), (800, 330, 1.25), {"at": 6}), ((570, 400, 1.75), (620, 410, 2.3), {"at": 7})]),
+    "p29b": ("F_p29b", .4, None, [((600, 350, 1.3), (560, 340, 1.7)), ((420, 330, 2), (420, 310, 2.3), {"at": 2}),
+             ((310, 238, 1.92), (305, 230, 2.05), {"at": 3, "pic": "G_p28b", "snow": 0, "flame": (535, 448, 130)})]),          # "your mother": the old man who tells it
+    "p30": ("F_p30", 0, (805, 460, 200), [((1045, 310, 1.9), (1045, 290, 2.25)),                                           # Maud looks (the small girl is in no picture yet)
+            ((750, 318, 1.75), (760, 312, 1.8), {"at": 2}), ((860, 440, 2.6), (850, 432, 2.75), {"at": 3}), ((850, 215, 2.6), (850, 185, 2.75), {"at": 4}), ((1057, 330, 2.1), (1060, 320, 2.2), {"at": 5})]),
+    "p31": ("F_p31", .5, (150, 365, 200), [((361, 352, 1.3), (276, 360, 1.7)), ((420, 400, 1.5), (530, 430, 2), {"at": 2}),
+            ((900, 440, 1.5), (940, 470, 1.8), {"at": 4, "flame": (1021, 427, 260)}),                                       # hot bread at the door
+            ((308, 243, 1.9), (302, 232, 2.05), {"at": 5, "pic": "G_p28b", "snow": 0, "flame": (535, 448, 130)}),            # old Tibb
+            ((1040, 330, 2.1), (1030, 310, 2.4), {"at": 6, "pic": "G_p28b", "snow": 0, "flame": None})]),                   # Corin, who eats nothing
+    "p31b": ("G_p31b", 0, (775, 425, 200), [((755, 425, 2.7), (795, 312, 1.85)), ((960, 325, 1.7), (975, 310, 1.8), {"at": 1})]),
     # part 5 (p32b, p34, p35, p37, p40 wait for their mends)
     "p32": ("F_p32", .3, (413, 495, 110), [((680, 410, 1.6), (640, 400, 1.25)), ((413, 470, 1.8), (600, 380, 1.3))]),
     "p32b": ("F_p32b", .3, None, [((653, 400, 1.7), (740, 330, 1.5)), ((720, 420, 1.9), (520, 440, 1.6)), ((500, 430, 1.4), (560, 400, 1.15))]),
@@ -161,12 +190,14 @@ def snow(seed):
 
 def page(job):
     pg, out, n0, n1, lang, title = job; name, amount, flame, shots = SHOTS[pg["id"]]
-    base = cv2.imread(str(next((BOOK / "look").glob(name + ".*")))); base = cv2.resize(base, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_LANCZOS4)
-    bh, bw = base.shape[:2]; fly = snow(len(pg["id"]) + n0); T = (n1 - n0) / FPS; back, hole = sheet(title)
-    cuts = [0] + [min((c[1] - pg["start"] for c in pg["caps"][:-1]), key=lambda t: abs(t - T * k / len(shots))) for k in range(1, len(shots))] + [T]
+    opt = [{"pic": name, "snow": amount, "flame": flame, **(s[2] if len(s) > 2 else {})} for s in shots]
+    bases = {n: cv2.resize(cv2.imread(str(next((BOOK / "look").glob(n + ".*")))), None, fx=1.5, fy=1.5, interpolation=cv2.INTER_LANCZOS4) for n in {o["pic"] for o in opt}}
+    fly = snow(len(pg["id"]) + n0); T = (n1 - n0) / FPS; back, hole = sheet(title); ends = [c[1] - pg["start"] for c in pg["caps"][:-1]]
+    cuts = [0] + [max(0, pg["caps"][o["at"]][0] - pg["start"] - LEAD) if "at" in o else min(ends, key=lambda t: abs(t - T * k / len(shots))) for k, o in enumerate(opt) if k] + [T]
+    assert all(a < b for a, b in zip(cuts, cuts[1:])), (pg["id"], cuts)
     YY, XX = np.mgrid[0:PH, 0:PW].astype("float32")
     def look(k, t):
-        (x0, y0, z0), (x1, y1, z1) = shots[k]; u = np.clip((t - cuts[k]) / (cuts[k + 1] - cuts[k]), 0, 1); u = u * u * (3 - 2 * u) * .5 + u * .5
+        (x0, y0, z0), (x1, y1, z1) = shots[k][:2]; base, flame = bases[opt[k]["pic"]], opt[k]["flame"]; bh, bw = base.shape[:2]; u = np.clip((t - cuts[k]) / (cuts[k + 1] - cuts[k]), 0, 1); u = u * u * (3 - 2 * u) * .5 + u * .5
         h = bh / (z0 + (z1 - z0) * u); w = h * PW / PH
         x = np.clip((x0 + (x1 - x0) * u) * 1.5, w / 2, bw - w / 2); y = np.clip((y0 + (y1 - y0) * u) * 1.5, h / 2, bh - h / 2); s = PW / w
         M = np.float32([[s, 0, PW / 2 - x * s], [0, s, PH / 2 - y * s]]); im = cv2.warpAffine(base, M, (PW, PH), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype("float32")
@@ -182,7 +213,7 @@ def page(job):
         if k and t - cuts[k] < FADE: u = (t - cuts[k]) / FADE; im = im * u + look(k - 1, cuts[k]) * (1 - u)
         for v, a in zip((26, 48, 86), fly):
             dy = int(v * n / FPS) % PH; dx = int(v * .25 * n / FPS + 14 * np.sin(n / FPS * .5 + v)) % PW
-            im += (np.roll(a, (dy, dx), (0, 1))[..., None] * amount * .75) * (255 - im)
+            im += (np.roll(a, (dy, dx), (0, 1))[..., None] * opt[k]["snow"] * .75) * (255 - im)
         e = min(1, (t + .02) / .5, (T - t) / .5); fr = back.copy(); win = fr[PY:PY + PH, PX:PX + PW]; win[:] = win * (1 - hole * e) + im * hole * e
         s = n / FPS
         for a, b, (y0, y1, ink, alpha) in caps:
