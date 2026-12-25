@@ -19,7 +19,9 @@ import cast
 import char
 import gpkit as gk
 import motion
-from xmas import MOON_L, WARM_L, fill_geom, ground_shadow, sparkle_points
+from xmas import fill_geom, sparkle_points
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 FPS = 24
 SHOTS = [("s1", 1, 108), ("s2", 109, 216), ("s3", 217, 276), ("s4", 277, 360), ("s5", 361, 420), ("s6", 421, 540),
@@ -31,8 +33,62 @@ SAO_X = 1.55                          # chỗ Sao đứng cạnh người tuyế
 WALK_V = motion.speed("walk")
 FKEYS = ("eyes", "happy", "mouth", "smile", "brow", "brow_tilt", "eye_wide", "blush")
 PROP = cast.read("props", "snowman")
-char.SOFT[PROP["palette"]["snow"]] = 0.62          # bóng trên tuyết nhạt và xanh, không tím sẫm
 _s = motion._smooth
+
+
+# ------------------------------------------------------------------ ánh sáng của cảnh
+LAMP_TOP = (LAMP_X, LAMP_Y + 6.05)    # bóng đèn
+MOON = dict(lit=(0.95, 0.94, 1.00), shade=(0.64, 0.63, 0.90), dir=122.0, front=0.62)
+WARM = dict(lit=(1.00, 0.97, 0.90), shade=(0.72, 0.56, 0.68), front=0.42)
+SNOW = PROP["palette"]["snow"]
+SNOW_SHADE = "#c2cdee"                # bóng trên tuyết lấy màu trời đêm, không ngả tím hồng của bóng đèn
+SHADOW_H = 10.0                       # độ cao đèn dùng để chiếu bóng xuống tuyết (cao hơn hình vẽ để bóng không quá dài)
+
+
+class SceneLight(char.Light):
+    """Ánh sáng tại một chỗ của cảnh: ánh trăng (hướng cố định, trên trái) pha với đèn đường. Mức pha và hướng đèn
+    tính từ vị trí thật của bóng đèn, nên đứng bên nào cột đèn thì mảng bóng nằm bên kia.
+
+    Ánh trăng ở đây gần trung tính và chiếu hơi chếch từ phía trước: nhân một màu xanh đậm vào da cam sẽ ra xám,
+    và hướng sáng quá ngang làm mảng bóng phủ gần nửa mặt."""
+
+    def __init__(self, x, y=2.3):
+        dx, dy = LAMP_TOP[0] - x, LAMP_TOP[1] - y
+        w = 1.0 - ramp(abs(dx), 3.0, 6.5)
+        self.w = w
+        self.lit_mul = np.array(MOON["lit"]) * (1 - w) + np.array(WARM["lit"]) * w
+        self.shade_mul = np.array(MOON["shade"]) * (1 - w) + np.array(WARM["shade"]) * w
+        ang = math.radians(MOON["dir"] * (1 - w) + math.degrees(math.atan2(dy, dx)) * w)
+        self.dir = np.array([math.cos(ang), math.sin(ang)])
+        self.front = MOON["front"] * (1 - w) + WARM["front"] * w
+        self.l2 = self.dir * math.sqrt(1.0 - self.front ** 2)
+
+    def shade(self, name):
+        if name == SNOW:
+            return SNOW_SHADE
+        base = char._rgb(char.LOCAL.get(name, name))
+        k = char.SOFT.get(name, 0.0) + (0.14 * (1 - self.w) if name == "skin" else 0.0)
+        return char._hex(base * (self.shade_mul * (1 - k) + self.lit_mul * k))
+
+
+def shadow_on_snow(polys, y0, kind):
+    """Bóng của các đường bao đổ xuống mặt tuyết ở vạch đất y0. Điểm cao h so với đất:
+    "moon": trượt sang phải 0,62·h (trăng cao 58 độ bên trái) và hơi về phía máy quay;
+    "lamp": chiếu từ bóng đèn (nguồn điểm) ra xa cột đèn, và về phía máy quay vì cột đèn đứng lùi phía sau.
+    Chân chạm đất thì bóng dính vào chân; nhảy lên thì bóng tự tách ra. Trả về một đa giác gộp."""
+    out = []
+    for p in polys:
+        p = np.asarray(p, float)
+        h = np.clip(p[:, 1] - y0, 0.0, SHADOW_H * 0.7)
+        if kind == "moon":
+            q = np.stack([p[:, 0] + 0.62 * h, y0 - 0.02 - 0.10 * h], axis=1)
+        else:
+            k = h / (SHADOW_H - h)
+            q = np.stack([p[:, 0] - k * (LAMP_X - p[:, 0]), y0 - 0.02 - k * (LAMP_Y - y0) - 0.03 * h], axis=1)
+        g = Polygon(q).buffer(0)
+        if not g.is_empty:
+            out.append(g)
+    return unary_union(out) if out else None
 
 
 def ramp(t, a, b):
@@ -388,13 +444,13 @@ def draw_snowman(pen, st, f):
     arm(1, st["wave_r"])
     arm(-1, st["wave_l"])
     body = gk.ellipse(bc[0], bc[1] - 0.25 * sq, P["body_rx"] * (1 + 0.25 * sq), P["body_ry"] * (1 - 0.3 * sq), n=56)
-    pen.shape(B(body), C["snow"], shade_w=0.2, round_=True, flat=0.2)
+    pen.shape(B(body), C["snow"], shade_w=0.2, round_=True, flat=0.35)
     for by in (1.16, 0.74):
         pen.shape(B(gk.ellipse(-0.20, by, 0.075, n=14)), C["coal"], shade=False, lw=0.7)
     head = gk.ellipse(hc[0], P["head_c"][1], P["head_r"], n=48)
     head_pts = Hd(head)
-    pen.shape(head_pts, C["snow"], shade_w=0.2, round_=True, flat=0.3)
-    pen.cast(head_pts, B(body), 0.12, C["snow"])
+    pen.shape(head_pts, C["snow"], shade_w=0.2, round_=True, flat=0.4)
+    pen.cast(head_pts, B(body), 0.07, C["snow"])
     fx = P["face_dx"]
     # xô thiếc đội lệch
     bk = char.rot(np.array([(-0.50, 0.0), (0.50, 0.0), (0.38, 0.62), (-0.38, 0.62)]), 10.0) + (0.10, P["head_c"][1] + 0.50)
@@ -437,8 +493,7 @@ def draw_snowman(pen, st, f):
             pen.line_open(B([a, a + e * 0.13]), lw=1.5, taper=(0.9, 0.2), color=L.lit(C["scarf"]))
         mid = (tail[2] + tail[3]) / 2
         pen.line_open(B([mid - nrm * 0.14, mid + nrm * 0.14]), lw=2.0, taper=(0.9, 0.9), color=L.lit(C["scarf2"]))
-        pen.shape(B(band), C["scarf"], shade_w=0.10)
-        pen.cast(head_pts, B(band), 0.10, C["scarf"])
+        pen.shape(B(band), C["scarf"], shade_w=0.10)         # khăn quấn ngoài cổ: chỉ có dải bóng ở mép khuất của nó
         for sx in (-0.30, 0.12, 0.44):
             pen.line_open(B([(sx, ny + 0.10 - 0.05 * (1 - abs(sx))), (sx + 0.02, ny - 0.13 - 0.05 * (1 - abs(sx)))]), lw=2.0,
                           taper=(0.9, 0.9), color=L.lit(C["scarf2"]))
@@ -658,7 +713,8 @@ def draw_snow(d, mat, f, cam, k, n, size, speed, seed, opacity=1.0):
 
 
 # ------------------------------------------------------------------ dựng và render
-TEXTS = [("Chiếc khăn ấm", 10, 84, 0.31, 96), ("Giáng Sinh an lành", 781, 864, 0.17, 84)]
+# (chữ, khung đầu, khung cuối, vị trí dọc, cỡ chữ, vị trí ngang); chữ kết lệch trái để không cắt ngang cột đèn
+TEXTS = [("Chiếc khăn ấm", 10, 84, 0.31, 96, 0.5), ("Giáng Sinh an lành", 781, 864, 0.17, 72, 0.38)]
 
 
 def build(frames, res=(1080, 1920), samples=8, tight=False):
@@ -692,7 +748,7 @@ def build(frames, res=(1080, 1920), samples=8, tight=False):
     snow_near = gk.layer(near_ob, "snow_near")
     gk.blur(near_ob, 0.06)
     chars = {o: cast.load("sao", o) for o in ("winter", "winter_noscarf")}
-    snow_light = char.Light(0.85)
+    snow_light = SceneLight(SNOW_X, SNOW_Y + 1.4)
 
     for f in frames:
         name, t, n = shot_at(f)
@@ -710,13 +766,13 @@ def build(frames, res=(1080, 1920), samples=8, tight=False):
         # người tuyết
         st = snowman_state(f)
         dm = gk.frame(sml, f)
-        gk.stroke(ds, gk.ellipse(SNOW_X - 0.1, SNOW_Y - 0.02, 1.15, 0.17, n=28), material=mat, cyclic=True, fill_color="#6f7ec4",
-                  fill_opacity=0.7)
+        gk.stroke(ds, gk.ellipse(SNOW_X - 0.05, SNOW_Y - 0.02, 0.98, 0.13, n=28), material=mat, cyclic=True,
+                  fill_color="#6f7ec4", fill_opacity=0.5)       # bóng tiếp đất
         pen = char.Pen(dm, snow_light, lambda q: np.asarray(q, float) + np.array([SNOW_X, SNOW_Y]), seed=f, boil_amp=0.0015,
                        line=0.02)
         pen.sil = []
         draw_snowman(pen, st, f)
-        fill_geom(ds, ground_shadow(pen.sil, WARM_L, SNOW_Y), mat, "#6f7ec4", 0.55)
+        fill_geom(ds, shadow_on_snow(pen.sil, SNOW_Y, "lamp"), mat, "#6f7ec4", 0.55)
         dfx = gk.frame(fxl, f)
         if name == "s3":                                    # gió lạnh: vệt tuyết bay ngang
             for i in range(7):
@@ -744,18 +800,22 @@ def build(frames, res=(1080, 1920), samples=8, tight=False):
             p, outfit = sao[f]
             if abs(p["x"] - cx) < hw + 1.5:
                 ch = chars[outfit]
-                w = ramp(p["x"], -1.5, 2.0)                 # càng gần cột đèn càng ấm
-                Lg = char.Light(w)
                 gy = ground_y(f)
+                Lg = SceneLight(p["x"], 2.3 + gy)           # càng gần cột đèn càng ấm, bóng nằm phía xa đèn
+                w = Lg.w
                 pen = ch.pen(gk.frame(sal, f), Lg, lambda q: np.asarray(q, float) + np.array([0.0, gy]), seed=f)
                 pen.sil = []
                 ch.draw(pen, p)
                 if "ribbon" in p:
                     draw_ribbon(pen, p["ribbon"], ch.palette)
                 k = 1.0 / (1.0 + 0.5 * p["y"])
-                fill_geom(ds, ground_shadow(pen.sil, MOON_L, gy), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w) * k)
+                gk.stroke(ds, gk.ellipse(p["x"] + 0.05, gy - 0.03, 0.55 * k, 0.085 * k, n=24), material=mat, cyclic=True,
+                          fill_color="#6f7ec4", fill_opacity=0.40 * k)                # bóng tiếp đất, nhạt dần khi nhảy
+                # trong quầng đèn chỉ còn bóng của đèn, ngoài quầng chỉ có bóng trăng: không có hai bóng ngược hướng
+                if w < 0.98:
+                    fill_geom(ds, shadow_on_snow(pen.sil, gy, "moon"), mat, "#7f8fcb", 0.55 * (1 - w) ** 1.5 * k)
                 if w > 0.02:
-                    fill_geom(ds, ground_shadow(pen.sil, WARM_L, gy), mat, "#6f7ec4", 0.70 * w * k)
+                    fill_geom(ds, shadow_on_snow(pen.sil, gy, "lamp"), mat, "#6f7ec4", 0.60 * w * k)
             else:
                 gk.frame(sal, f)
         else:
@@ -778,7 +838,7 @@ def render_range(a, b, draft):
 def overlay(im, f):
     """Chữ tựa và chữ kết, đặt bằng PIL lên khung đã render."""
     from PIL import Image, ImageDraw, ImageFont
-    for text, a, b, v, size in TEXTS:
+    for text, a, b, v, size, hx in TEXTS:
         if a <= f <= b:
             alpha = ramp(f, a, a + 12) * (1 - ramp(f, b - 12, b) if b < END else 1.0)
             w, h = im.size
@@ -786,8 +846,8 @@ def overlay(im, f):
             lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
             dr = ImageDraw.Draw(lay)
             o = max(2, int(4 * w / 1080))
-            dr.text((w / 2 + o, h * v + o), text, fill=(11, 16, 48, int(150 * alpha)), font=font, anchor="mm")
-            dr.text((w / 2, h * v), text, fill=(255, 244, 214, int(255 * alpha)), font=font, anchor="mm")
+            dr.text((w * hx + o, h * v + o), text, fill=(11, 16, 48, int(150 * alpha)), font=font, anchor="mm")
+            dr.text((w * hx, h * v), text, fill=(255, 244, 214, int(255 * alpha)), font=font, anchor="mm")
             im = Image.alpha_composite(im.convert("RGBA"), lay)
     return im.convert("RGB")
 

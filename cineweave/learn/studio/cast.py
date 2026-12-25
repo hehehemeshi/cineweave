@@ -32,6 +32,10 @@ from char import GAPS, INK, _hex, _rgb, d2, rot, tube
 
 CAST = Path(__file__).resolve().parent.parent / "memory" / "cast"
 
+# Khe hở chiều sâu giữa vật chắn và vật nhận bóng. Tay áp sát thân và cằm sát ngực nên khe nhỏ: bóng đổ là một dải
+# mảnh ôm theo vật chắn, không phải một mảng lớn trùm lên áo. body_arm: thân che tay phía xa (góc nhìn 3/4).
+GAPS = dict(GAPS, head_body=0.08, arm_body=0.045, body_arm=0.14)
+
 # Dáng: chỉ có góc khớp, vị trí bàn chân và khuôn mặt. Không có tham số nào kéo giãn cơ thể.
 POSE = dict(
     x=0.0, y=0.0,               # vị trí giữa hai bàn chân; y = cả người rời mặt đất bao nhiêu
@@ -243,23 +247,32 @@ class Character:
         pen.shape(gk.smooth(head(back) + wb[:, None] * dh, closed=True), "hair", shade_w=0.14, rim=0.05)
 
         # ---- tay: hai khúc cứng, có khuỷu
-        def arm(key):
+        def arm(key, under=None):
+            """under: đường bao của bộ phận nằm trước cánh tay này (thân), để nó đổ bóng lên tay."""
             j = J[key]
+
+            def shaded(poly, col):
+                if under is not None:
+                    pen.cast(under, poly, GAPS["body_arm"], col)
+
             e, w = j["elbow"], j["wrist"]
             dirv = unit(w - e)
             nv = np.array([-dirv[1], dirv[0]])
             if sleeves.get("length") == "short":
                 pen.shape(arm_poly[key], "skin", shade_w=0.08)
+                shaded(arm_poly[key], "skin")
                 s = j["shoulder"]
                 puff = tube([s, s + (e - s) * 0.66], [0.225, 0.215])
                 pen.shape(puff, sleeves["colour"], shade_w=0.08)
             else:
                 pen.shape(arm_poly[key], sleeves.get("colour", "skin"), shade_w=0.09)
+                shaded(arm_poly[key], sleeves.get("colour", "skin"))
             m = j["hand"]
             ang = math.atan2(dirv[1], dirv[0])
             hand_col = hands.get("colour", "skin")
             mit = gk.ellipse(m[0], m[1], P["hand_r"][0], P["hand_r"][1], n=40, rot=ang)
             pen.shape(mit, hand_col, shade_w=0.07, round_=True)
+            shaded(mit, hand_col)
             cuff_pts = None
             if sleeves.get("cuff"):
                 c0 = w - dirv * 0.10
@@ -270,10 +283,11 @@ class Character:
             pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
             if cuff_pts is not None:
                 pen.shape(cuff_pts, sleeves["cuff"], shade_w=0.05)
+                shaded(cuff_pts, sleeves["cuff"])
             return m, dirv
 
         def far_arm():
-            hand, dirv = arm("f")
+            hand, dirv = arm("f", under=tpts if p["front"] < 0.5 else None)
             if p["prop"] == "star":
                 c = hand + dirv * 0.30 if p["front"] < 0.5 else (hand + J["n"]["hand"]) / 2 + np.array([0.0, 0.20])
                 char.draw_star(pen, c, 0.40, 90 + p["lean"])
