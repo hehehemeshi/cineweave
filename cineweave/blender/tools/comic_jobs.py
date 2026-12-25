@@ -285,31 +285,63 @@ RUNS = {
                 "has just risen behind the trees and its low light comes through the trunks from the right, throwing long blue "
                 "shadows of the trunks across the frosty grass toward the left; the sky is pale gold and pink. No cottage and "
                 "no well." + NIGHT, 1280, 720),
-            job("gerwin_fell_b", ["gerwin_hurt", "fell_sit"], "Draw the man from Picture 1 crouching down on his heels beside the "
-                "dog from Picture 2, both seen from the side. The man is on the left and turned to the right; his right hand "
-                "rests on the back of the dog's neck with his fingers in its fur, and his left forearm rests on his knee. His "
-                "face is sad but gentle, his eyes lowered to the dog, his mouth slightly open as he speaks softly. The big "
-                "shaggy dog sits on the right, turned to the left, looking up into the man's face with its ears pricked; "
-                "sitting, its head is as high as the crouching man's shoulder." + HURT + " Keep both exactly as they are in the "
-                "pictures: the man's face, short yellow hair, clothes and colours, the dog's shaggy grey and white coat and red "
-                "collar, and exactly the same drawing style, ink line work, hatching and colouring. The man has exactly two "
-                "arms and two hands; the dog has exactly four legs and one tail. Plain cream paper background, both whole "
-                "figures visible, no text.", 1024, 768, seed=11, ref_area=262144),
-            job("gerwin_wake_b", "gerwin_hurt", "Draw this same man sitting on the ground, seen from the side in three-quarter "
-                "view and turned to the right. He has just come to his senses after a blow on the head: he sits slumped, leaning "
-                "back as if against a wall behind him (do not draw the wall), one leg stretched out in front of him and the "
-                "other knee drawn up, one hand pressed to the side of his head above the ear, the other hand flat on the ground "
-                "beside him. His eyes are squeezed half shut and his teeth clenched in pain, his face pale and drawn, his mouth "
-                "closed." + HURT + SAME_G, 928, 928, seed=11),
-            job("gerwin_notch_b", "gerwin_hurt", "Draw this same man standing seen from the side, turned to the left, cutting a "
-                "notch into a thick weathered wooden door-post that rises straight up at the left edge of the picture from the "
-                "bottom edge to the top edge. His right hand holds a small plain knife with its blade pressed against the post "
-                "at the height of his chest, and his left hand is laid flat on the post a little higher. Above the knife a long "
-                "row of small notches, one above another, is cut into the post. His head is slightly bowed, his eyes on the "
-                "blade, his jaw set hard, his mouth slightly open as he speaks low." + HURT + SAME_G, seed=11),
         ],
     ],
 }
+
+
+def again(run, name, seed=11, tag="b"):
+    """Một bản vẽ của đợt `run` vẽ lại với hạt giống khác (tên thêm đuôi _b): để có hai bản mà chọn."""
+    j = next(j for rnd in RUNS[run] for j in rnd if j["out"] == name)
+    return dict(j, out=f"{name}_{tag}", seed=seed)
+
+
+RUNS["s2-1-poses"][0] += [again("s2-1-poses", n) for n in ("gerwin_fell", "gerwin_wake", "gerwin_notch")]
+# Đợt thứ hai của s2-1 (chạy song song với đợt trên, là một phiên bản khác của cùng kernel): phông khổ dọc 9:16 cho ba chỗ
+# mới (dấu vó ngựa, chuồng bò sau nhà, bìa rừng sồi) và tấm bản đồ Gerwin vạch trên sương; Gerwin gọt vết khía với con dao
+# giơ ngang tầm mắt (các vết khía của s1-1 bắt đầu từ ngang đầu người: gọt vết trên cùng thì tay phải giơ cao, bản vẽ ở đợt
+# trên lại để dao ngang ngực); dáng Gerwin chống tay nhổm dậy; bản thứ hai của ba dáng nữa.
+RUNS["s2-1-more"] = [[
+    job("bg_tracks_p", "bg_door", "Draw a different view in the same place and the same drawing style, as a tall upright "
+        "picture: the ground in front of this cottage at dawn on a frosty morning, seen from standing height looking forward and "
+        "down, so that short grass white with hoar frost fills the whole picture and there is no sky, no horizon and no "
+        "building. The grass is trampled and churned by many horses: a broad trail of deep crescent-shaped hoof-prints, dark "
+        "against the white frost, starts at the bottom edge of the picture and leads away up the picture to the top right "
+        "corner, the prints growing smaller with distance. Near the bottom of the picture, beside the trail, a dark brown "
+        "stain of dried blood the size of a hand lies on the trampled grass. Cold blue-grey light." + NIGHT, 720, 1280),
+    job("bg_wood_p", "bg_yard", "Draw a different view near this same place in the same drawing style, as a tall upright "
+        "picture: the edge of the clearing at sunrise, where the great wood begins. Tall smooth grey beech trunks with bare "
+        "branches rise through the whole height of the right half of the picture, standing close together, with a few dark "
+        "holly bushes between them and deep shadow further in. The left half of the picture and its whole bottom third are "
+        "open flat ground, short grass white with frost. The red-gold sun has just risen behind the trees and its low light "
+        "comes through the trunks from the right, throwing long blue shadows of the trunks across the frosty grass toward "
+        "the lower left; the sky above the open ground is pale gold and pink. No cottage and no well." + NIGHT, 720, 1280),
+    job("bg_byre_p", "bg_door", "Draw the back of this same grey field-stone cottage at dawn on a frosty morning, as a tall "
+        "upright picture. Built against its rough stone wall is a low lean-to byre with a grass turf roof white with frost and "
+        "a rough plank door standing open on a dark inside; beside the door stand a chopping block and a pile of split "
+        "firewood. The cottage wall and the byre stand in the middle band of the picture, seen from straight in front. The "
+        "bottom third of the picture is open flat ground, short grass white with frost. The top third is a pale grey sky "
+        "turning pink near the horizon, with a dark line of woods far away behind the roof. Cold blue-grey light, no sun." + NIGHT,
+        720, 1280),
+    job("bg_map", "bg_yard", "Draw a close view looking straight down at flat ground covered with white hoar frost and short "
+        "frosted grass, as a tall upright picture in the same drawing style. Scratched through the frost with the point of a "
+        "stick, showing as dark lines of bare earth, is a simple map: near the bottom a small square house; near the top a "
+        "small tower standing on a hill; between them, in the middle, a cluster of small scratched fir-tree shapes that stands "
+        "for a wood. One long line runs from the house in a wide curve round the left side of the wood and up to the tower. A "
+        "second line runs straight from the house up through the middle of the wood to the tower. The lines are rough, uneven "
+        "and hand-scratched. Cold blue-grey light." + NIGHT, 720, 1280),
+    job("gerwin_notch_hi", "gerwin_hurt", "Draw this same man standing seen from the side, turned to the left, close to a thick "
+        "weathered wooden door-post that rises straight up at the left edge of the picture from the bottom edge to the top "
+        "edge. His right hand is raised to the level of his eyes and holds a small plain knife with its blade pressed against "
+        "the post; his left hand is laid flat on the post at the height of his chest. Below the knife a long row of small "
+        "notches, one below another, runs down the post. His head is level, his eyes on the blade, his jaw set hard, his "
+        "mouth slightly open as he speaks low." + HURT + SAME_G),
+    job("gerwin_rise", "gerwin_hurt", "Draw this same man half lying on the ground on his side, seen from the side, with his "
+        "head at the right of the picture and his feet at the left, raising himself on one elbow. His other hand is pressed to "
+        "the side of his head above the ear. His eyes are half open and dazed, his brow is knotted with pain, his mouth "
+        "closed. His blue cloak lies crumpled under him." + HURT + SAME_G, 1152, 768),
+    again("s2-1-poses", "gerwin_gone"), again("s2-1-poses", "gerwin_plan"), again("s2-1-poses", "gerwin_axe_walk"),
+]]
 
 
 def encode(path, box=None):

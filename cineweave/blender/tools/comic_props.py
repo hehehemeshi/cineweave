@@ -11,6 +11,8 @@ một dải tối mép thẳng; ở cận cảnh, dải ấy trông như một t
 cái giường thì mép dưới của gầm giường tan dần vào nền nhà.
 
 mist_1..3: ba làn hơi nước bốc lên từ miệng giếng (s2-1: rạng đông sương giá).
+
+notches_30, notches_29: cột vết khía trên cột cửa (ba mươi vết Gerwin khắc ở s1-1; bản 29 đã gọt đi vết trên cùng).
 """
 import json
 import sys
@@ -155,7 +157,57 @@ def mist(seed=1, size=(360, 900)):
     return rgba, dict(seed=seed)
 
 
-PROPS = {"door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5)}
+NOTCH = dict(u=0.356, v=0.345, step=0.0125, wide=0.030)                                   # như các vạch của s1-1 (scenes/s1_1_comic.py)
+CUT, LIP, FRESH = (30, 24, 26), (176, 186, 196), (178, 196, 214)                         # BGR: rãnh khía, mép sáng của rãnh, gỗ mới gọt
+
+
+def notches(pared=0, n=30, plate="door", seed=6):
+    """Cột n vết khía Gerwin khắc trên cột cửa (s1-1), vẽ kiểu nét mực: mỗi vết một rãnh ngắn hơi lượn, mép dưới bắt sáng.
+    pared vết trên cùng đã bị gọt đi (s2-1: mỗi sáng gọt một vết), chỗ ấy còn một mảng gỗ mới, sáng màu. Đặt lên phông cửa
+    bằng một hình cắt: tâm ngang u, đáy ở v (ghi trong props.json)."""
+    meta = json.loads((BG / "plates.json").read_text())[plate]
+    W = cv2.imread(str(BG / f"{plate}.jpg")).shape[1]
+    K = 2                                                                                # vẽ ở cỡ gấp đôi rồi thu lại cho mượt
+    step, wide = NOTCH["step"] * meta["base"] * W * K, NOTCH["wide"] * W * K
+    w, h = int(wide * 1.35), int(step * (n + 1))
+    rng = np.random.default_rng(seed)
+    bgr = np.zeros((h, w, 3), np.float32)
+    a = np.zeros((h, w), np.float32)
+
+    def stroke(pts, colour, thick):
+        m = np.zeros((h, w), np.uint8)
+        cv2.polylines(m, [np.array(pts, np.int32)], False, 255, thick, cv2.LINE_AA)
+        m = m.astype(np.float32)[..., None] / 255
+        bgr[:] = bgr * (1 - m) + np.array(colour, np.float32) * m
+        a[:] = np.maximum(a, m[..., 0])
+
+    for i in range(n):
+        cy = step * (i + 0.75)
+        half = wide / 2 * rng.uniform(0.80, 1.0)
+        cx = w / 2 + rng.uniform(-0.04, 0.04) * wide
+        tilt = rng.uniform(-0.035, 0.035)
+        xs = np.linspace(cx - half, cx + half, 9)
+        ys = cy + (xs - cx) * tilt + wobble(9, rng, step * 0.035, 3)
+        if i < pared:                                                                    # vết đã gọt: mảng gỗ mới hình thoi dẹt, viền mực mảnh
+            m = np.zeros((h, w), np.uint8)
+            cv2.ellipse(m, (int(cx), int(cy)), (int(half * 1.08), int(step * 0.36)), np.degrees(tilt), 0, 360, 255, -1, cv2.LINE_AA)
+            m = m.astype(np.float32)[..., None] / 255
+            bgr[:] = bgr * (1 - m) + np.array(FRESH, np.float32) * m
+            a[:] = np.maximum(a, m[..., 0])
+            cv2.ellipse(m := np.zeros((h, w), np.uint8), (int(cx), int(cy)), (int(half * 1.08), int(step * 0.36)), np.degrees(tilt), 0, 360,
+                        255, max(2, int(step * 0.05)), cv2.LINE_AA)
+            m = m.astype(np.float32)[..., None] / 255
+            bgr[:] = bgr * (1 - m) + np.array(CUT, np.float32) * m
+            continue
+        stroke(list(zip(xs, ys + step * 0.21)), LIP, max(2, int(step * 0.15)))           # mép dưới của rãnh bắt sáng
+        stroke(list(zip(xs, ys)), CUT, max(3, int(step * 0.27)))                         # rãnh khía, đậm ngang nét mực của phông
+    rgba = np.dstack([bgr, a * 255]).astype(np.uint8)
+    rgba = cv2.resize(rgba, (w // K, h // K), interpolation=cv2.INTER_AREA)
+    return rgba, dict(plate=plate, u=NOTCH["u"], v=round(NOTCH["v"] + NOTCH["step"] * (n - 0.5), 5), h=round(h / K / W, 5))
+
+
+PROPS = {"door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5),
+         "notches_30": lambda: notches(0), "notches_29": lambda: notches(1)}
 
 
 def main():

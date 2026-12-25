@@ -22,7 +22,8 @@ HERE = Path(__file__).resolve().parents[1]
 SRC = HERE / "samples" / "thiet-ke"
 OUT = HERE / "art" / "comic" / "bg"
 
-# top, bottom: phần nối thêm, tính theo bề ngang tranh. clean: dải sát mép dưới (px) trong đó xoá các bụi cỏ bị cắt ngang.
+# top, bottom: phần nối thêm, tính theo bề ngang tranh. ground: cách nối phía dưới ("grass" nền cỏ, "floor" nền gạch, None
+# không nối). clean: dải sát mép dưới (px) trong đó xoá các bụi cỏ bị cắt ngang.
 # tones: hai sắc nền đất (RGB: mảng sáng, mảng sẫm). ink: nét mực là các điểm tối hơn mức này.
 # donors: các ô (u0, v0, u1, v1) chỉ có cỏ, để lấy mẫu bụi cỏ. keep: khoảng u không xoá gì (bóng cây đổ dài ở mép phải).
 # like: dùng lại mọi thông số của một phông khác. night: nhuộm ánh trăng, trời thành trời sao. moon: trăng bán nguyệt
@@ -46,6 +47,13 @@ P = {
     "yard_dawn": dict(like="yard", frost="dawn"),
     "yard_sun": dict(like="yard", frost="sun"),
     "door_dawn": dict(like="door", frost="dawn"),
+    # s2-1: căn nhà lúc rạng đông, bếp đã tàn (model vẽ lại từ bg_room, bố cục giữ nguyên nên nối nền gạch như phông room)
+    "room_cold": dict(src="comic-v8/bg_room_cold.jpg", top=0.0, bottom=0.20, ground="floor"),
+    # s2-1: các phông vẽ sẵn khổ dọc 9:16, không nối thêm gì (ground=None)
+    "tracks": dict(src="comic-v8/bg_tracks_p.jpg", top=0.0, bottom=0.0, ground=None),
+    "byre": dict(src="comic-v8/bg_byre_p.jpg", top=0.0, bottom=0.0, ground=None),
+    "wood": dict(src="comic-v8/bg_wood_p.jpg", top=0.0, bottom=0.0, ground=None),
+    "map": dict(src="comic-v8/bg_map.jpg", top=0.0, bottom=0.0, ground=None),
 }
 
 
@@ -368,9 +376,11 @@ def build(name):
     top, bottom = round(p["top"] * w), round(p["bottom"] * w)
     if p["ground"] == "grass":
         ext = grass_below(clean_bottom(im, p), bottom, p, rng)
-    else:
+    elif p["ground"] == "floor":
         ext = floor_below(im, bottom)
         cv2.imwrite(str(OUT / f"{name}_shade.png"), shade(h, w, bottom))
+    else:
+        ext = im
     if p.get("night"):
         ext, sky = night_grade(ext, p, h)
         lay = stars(sky.shape, rng, p, sky)[..., None]
@@ -395,6 +405,10 @@ def main():
     meta = json.loads((OUT / "plates.json").read_text()) if (OUT / "plates.json").exists() else {}
     small = []
     for name in names:
+        src = P[P[name].get("like", name)].get("src")
+        if src and not (SRC / src).exists():
+            print(name, "chưa có bản vẽ gốc", src, "nên bỏ qua")
+            continue
         ext, meta[name] = build(name)
         small.append(ext)
         if not sheet:

@@ -62,6 +62,19 @@ def build():
     hold(dog, 1, 72, DOORWAY[0] + 0.062, DOORWAY[1] + 0.020, scale=KD, flip=True, sway=0.0, breathe=0.0)
     steam(st, yard, 1, 72, DAWN)
 
+    # ================= CỬA (phông door_dawn): ngưỡng cửa phủ sương; chỗ đứng và cỡ người như s1-2
+    door = st.plate("door_dawn")
+    GH = 0.34                                                             # một người đứng trước cửa
+    G = (0.500, 0.935)                                                    # chỗ Gerwin đứng đêm qua
+    D = lambda name, **kw: C(name, GH * TALL[name], door, DAWN, **kw)
+
+    # sh2 (11s): Gerwin nằm sấp trên ngưỡng cửa, tóc bết máu khô; Fell khập khiễng tới liếm mặt chủ; anh gượng ngồi dậy tựa cột cửa
+    g_down, f_nose = D("gerwin_down_hurt"), D("fell_stand", key="f_nose")
+    cam(73, door, 0.520, 0.985, 0.400, at=0.70)
+    cam(130, door, 0.535, 0.985, 0.370, at=0.70)
+    hold(g_down, 73, 130, G[0] - 0.055, 0.972, sway=0.0, breathe=0.004, beat=14)
+    hold(f_nose, 73, 130, G[0] + 0.215, 0.990, flip=True, sway=0.6, beat=5)
+
     # ================= sh10 (8s): cái giếng một mình trong nắng sớm, không còn ai canh
     eye(1117, sun, 0.512, 0.580, 0.480)
     eye(END, sun, 0.500, 0.558, 0.520)
