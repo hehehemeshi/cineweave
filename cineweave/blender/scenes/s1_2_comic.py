@@ -38,7 +38,7 @@ GRADE = [(1, (1, 1, 1)), (96, (1, 1, 1))] + _flick + [(1633, (1, 1, 1))]   # l�
 
 # ngọn lửa đuốc trong từng bản vẽ lính: (lệch ngang tính từ giữa hình, theo bề rộng hình; độ cao theo chiều cao hình)
 # (soldier_k, soldier_g, soldier_b_y, soldier_c_n: cùng bản vẽ, khác màu râu tóc; xem bảng TONE trong tools/comic_cutouts.py)
-FLAME = {n: (-0.415, 0.895) for n in ("soldier", "soldier_k", "soldier_g", "soldier_b", "soldier_b_y")}
+FLAME = {n: (-0.415, 0.895) for n in ("soldier", "soldier_k", "soldier_g", "soldier_b", "soldier_b_y", "soldier_d")}
 # Chiều cao của từng bản vẽ (cả hình cắt), tính theo "một người đứng" = Gerwin đứng thẳng. Đo trên bản vẽ (đỉnh đầu tới
 # cằm, mắt tới mũi, bề ngang mũ sắt) rồi quy về cùng một cỡ đầu: Gerwin lao tới vẽ nhỏ hơn Gerwin đứng 13%, người lính
 # trúng gươm vẽ to hơn lính đứng, Fell nằm vẽ to hơn Fell đứng 22%... Bản vẽ lính còn ngọn đuốc, mũi giáo, cây gậy cao quá
@@ -46,10 +46,10 @@ FLAME = {n: (-0.415, 0.895) for n in ("soldier", "soldier_k", "soldier_g", "sold
 # đội mũ sắt to quá khổ). Ragnald cao hơn Gerwin 7%; người đàn bà thấp bé; Odric tính cả con la, người chở Ermyn cả con ngựa.
 TALL = {"gerwin_guard": 1.00, "gerwin_defy": 1.00, "gerwin_strike": 1.10, "gerwin_sit": 0.855, "gerwin_down": 0.313,
         "ragnald": 1.07, "ragnald_talk": 1.066, "ragnald_order": 1.075, "ragnald_cup": 1.09,
-        "soldier": 1.011, "soldier_b": 1.020, "soldier_c": 1.127, "soldier_hit": 0.785, "soldier_club": 1.013,
+        "soldier": 1.011, "soldier_b": 1.020, "soldier_c": 1.127, "soldier_d": 1.012, "soldier_hit": 0.785, "soldier_club": 1.013,
         "decoy": 0.83, "odric_mule": 1.04, "rider_ermyn": 1.48,
         "fell_stand": 0.40, "fell_leap": 0.26, "fell_sit": 0.37, "fell_lie": 0.163, "fell_down": 0.163,
-        "ermyn_bed_sleep": 0.519, "ermyn_bed_plead": 0.519}
+        "ermyn_bed_sleep2": 0.408, "ermyn_bed_plead": 0.519}
 # cùng bản vẽ, khác màu râu tóc
 TALL.update({f"{n}_{x}": TALL[n] for n, xs in (("soldier", "kg"), ("soldier_b", "y"), ("soldier_c", "n"), ("soldier_club", "kg"))
              for x in xs})
@@ -87,7 +87,7 @@ def build():
     # Một người đứng cao RH: Gerwin đứng cao gần tới xà nhà, cái giường dài hơn người một chút, ghế cao ngang đầu gối.
     # Khung hình không rộng quá 0.41 và mép phải không quá u = 0.86 (xem floor_below trong tools/comic_plates.py).
     BED, SIT, DOG = (0.665, 0.905), (0.335, 0.955), (0.200, 0.972)
-    asleep, plead = R("ermyn_bed_sleep"), R("ermyn_bed_plead")
+    asleep, plead = R("ermyn_bed_sleep2"), R("ermyn_bed_plead")
     f_lie, f_sit = R("fell_lie"), R("fell_sit")
     g_sit, g_up = R("gerwin_sit"), R("gerwin_guard")
     SAY = L[1]
@@ -98,7 +98,7 @@ def build():
     cam(124, room, 0.615, 0.940, 0.30, at=0.80)
     cam(214, room, 0.290, 0.990, 0.385, at=0.76)
     cam(240, room, 0.288, 0.990, 0.378, at=0.76)
-    hold(asleep, 97, a - 3, *BED, sway=0.0, nod=0, breathe=0.0)
+    hold(asleep, 97, a - 3, BED[0] + (asleep.w - plead.w) / 2, BED[1], sway=0.0, nod=0, breathe=0.0)   # hai bản vẽ: đầu giường trùng nhau
     hold(g_sit, 97, b + 12, *SIT, sway=0.12)
     hold(f_lie, 97, 248, *DOG, flip=True, sway=0.0)
 
@@ -198,7 +198,7 @@ def build():
     odric = Man("odric", "odric_mule", (0.125, 0.004), 1.0, 12, talk=[l_odr])
     host += [odric,
              Man("s5", "soldier_b_y", (0.268, -0.004), 1.0, 11, vary=0.99),
-             Man("s6", "soldier_g", (-0.212, -0.002), 1.0, 14, vary=1.02),
+             Man("s6", "soldier_d", (-0.212, -0.002), 1.0, 14, vary=1.02),
              Man("s7", "soldier_k", (0.300, 0.004), 1.0, 12, vary=1.01)]
     rider = Y("rider_ermyn")
     g_far, f_far = Y("gerwin_guard", key="g_far"), Y("fell_stand", key="f_far")
@@ -223,7 +223,8 @@ def build():
     EYE_R = A[1] - H * TALL["ragnald"] * 0.94 / yard.H                    # đường mắt Ragnald
     EYE_O = odric.at[1] - H * TALL["odric_mule"] * 0.94 / yard.H          # đường mắt Odric
     HEAD_O = odric.at[0] + 0.085 * odric.c.w                              # đầu Odric nằm lệch phải trong hình (con la ở bên trái)
-    ALL = (A[0] - 0.045, 0.975, 0.50)                                     # khung chứa trọn đoàn người, từ người lính ngoài cùng bên trái tới Odric
+    # khung chứa trọn đoàn người, từ người lính ngoài cùng bên trái tới Odric; mũi giáo ngoài cùng còn cách mép trái một quãng
+    ALL = (A[0] - 0.056, 0.975, 0.50)
 
     # sh4 (12s): Gerwin mở cửa, gươm trong tay; trước mặt anh: Ragnald, Odric cưỡi la, những người lính cầm đuốc đứng thành
     # nửa vòng, người đàn bà vừa kêu cứu đứng lẫn trong đó
@@ -234,7 +235,7 @@ def build():
     everyone(409, a - 3)
     everyone(a - 2, TAB - 1, lord=rag_talk)
     cam(457, yard, *ALL, at=0.76)
-    cam(552, yard, ALL[0], ALL[1], ALL[2] - 0.02, at=0.76)
+    cam(552, yard, ALL[0] + 0.001, ALL[1], ALL[2] - 0.010, at=0.76)
 
     # sh5 (21s): Gerwin hỏi; Ragnald trả lời; rồi cả hai bên đứng im nhìn nhau: đoàn người trước giếng, Gerwin trong khung cửa
     cam(553, door, G[0] + 0.010, EYE_G, near(HG, 0.14), at=0.28)
@@ -267,7 +268,7 @@ def build():
     cam(b + 7, yard, A[0] - 0.002, EYE_R, near(HR, 0.16), at=0.29)         # Ragnald lặng im, mặt như đá
     cam(1160, yard, A[0] - 0.002, EYE_R, near(HR, 0.20), at=0.30)
     cam(1161, yard, *ALL, at=0.76)                                         # cả đoàn người, đuốc bập bùng
-    cam(1200, yard, ALL[0], ALL[1], ALL[2] - 0.012, at=0.76)
+    cam(1200, yard, ALL[0] + 0.001, ALL[1], ALL[2] - 0.010, at=0.76)
 
     # sh7 (10s): "Bắt lấy người giữ giếng và Chén." Một người lính xông vào, Gerwin chém trúng tay; Fell chồm lên, bị đánh gục
     everyone(1201, 1392, lord=rag_order)

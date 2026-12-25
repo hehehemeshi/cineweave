@@ -45,12 +45,14 @@ CH = {
     "gerwin_down": ("comic-v7/gerwin_down.png", []),
     "ermyn_bed_sleep": ("comic-v7/ermyn_bed_sleep.png", []), "ermyn_bed_plead": ("comic-v7/ermyn_bed_plead.png", []),
     "fell_leap": ("comic-v7/fell_leap.png", []),
+    # đợt vẽ bổ sung của s1-2: thêm một người lính khác hẳn (mũ vành, râu đen) và Ermyn nằm hẳn xuống ngủ
+    "soldier_d": ("comic-v8/soldier_d.png", []), "ermyn_bed_sleep2": ("comic-v8/ermyn_bed_sleep2.png", []),
 }
 
 
 # tên hình -> các vùng (x0, y0, x1, y1) tô kín thành bóng tối: nét gạch chéo dưới gầm giường nhìn như mã vạch khi vào phim
 SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)], "ermyn_bed_sleep": [(0.113, 0.772, 0.893, 0.868)],
-         "ermyn_bed_plead": [(0.108, 0.772, 0.893, 0.868)]}
+         "ermyn_bed_plead": [(0.108, 0.772, 0.893, 0.868)], "ermyn_bed_sleep2": [(0.119, 0.750, 0.893, 0.826)]}
 DARK = (26, 20, 24)
 
 
