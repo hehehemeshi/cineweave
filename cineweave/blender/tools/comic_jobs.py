@@ -1,0 +1,198 @@
+"""Ghép danh sách bản vẽ cần model vẽ thành design/colab/run.py (CFG + ROUNDS + INPUTS + design/colab/cell.py).
+
+    python tools/comic_jobs.py s1-2-poses [--kaggle file.py]
+
+Mỗi đợt vẽ là một mục trong RUNS: các vòng (round) chạy lần lượt; bản vẽ của vòng trước dùng làm ảnh mẫu cho vòng sau
+(tấm chuẩn của nhân vật mới -> các dáng của nhân vật đó). Ảnh mẫu lấy từ samples/thiet-ke; tên ảnh không có trong SRC thì
+phải là bản vẽ của một vòng trước trong cùng đợt.
+--kaggle: ghi thêm bản chạy trên Kaggle (kết quả lưu vào /kaggle/working/out).
+"""
+import base64
+import io
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parents[1]
+SRC_DIR = HERE / "samples" / "thiet-ke"
+CFG = {"gguf": "Qwen-Image-Edit-2509-Q3_K_M.gguf", "steps": 8}
+AREA = 640 * 960                                   # cỡ lớn nhất của ảnh mẫu gửi đi (số điểm ảnh)
+
+# ảnh mẫu: tên -> file trong samples/thiet-ke
+SRC = {
+    "gerwin": "comic-v2/gerwin.png", "ermyn": "comic-v4/ermyn.png", "wife": "comic-v2/wife.png",
+    "ermyn_bed": "comic-v6/ermyn_bed.png", "fell_lie": "comic-v5/fell_lie.jpg", "fell_stand": "comic-v5/fell_stand.jpg",
+    "bg_yard": "comic-v4/bg_yard.png", "bg_room": "comic-v4/bg_room.png", "bg_door": "comic-v6/bg_door.png",
+}
+
+STYLE = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, "
+         "naturalistic proportions, muted colours), draw a completely different character instead of the man: ")
+PAPER = " Plain cream paper background, full body visible, no text."
+TWO = " He has exactly two arms and two hands."
+SAME_G = (" Keep exactly the same person: the same face, the same short yellow hair, the same clothes and colours, and exactly "
+          "the same drawing style, ink line work, hatching and colouring." + TWO + PAPER)
+SAME_E = (" Keep exactly the same person: the same young smooth face of a twenty-year-old, the same long black braid, the same "
+          "green dress, and exactly the same drawing style, ink line work, hatching and colouring. She has exactly two arms and "
+          "two hands. Keep the wooden bed, the pillow and the grey blanket exactly as they are. Plain cream paper background, no text.")
+SAME_F = (" Keep exactly the same dog: the same shaggy grey and white coat and red collar, and exactly the same drawing style, "
+          "ink line work, hatching and colouring. The dog has exactly four legs and one tail. Plain cream paper background, "
+          "whole body visible, no text.")
+SAME_M = (" Keep exactly the same person: the same face, hair, beard, clothes and colours, and exactly the same drawing style, "
+          "ink line work, hatching and colouring." + TWO + PAPER)
+NIGHT = (" Keep exactly the same realistic drawing style, ink line work and hatching. No people, no animals, no text.")
+
+
+def job(out, images, prompt, w=768, h=1152, seed=7, **kw):
+    return dict(out=out, images=images if isinstance(images, list) else [images], prompt=prompt, w=w, h=h, seed=seed, **kw)
+
+
+RUNS = {
+    # Cảnh s1-2 (nửa đêm, Ragnald tới bắt người giữ giếng): nhân vật mới, phông đêm, các dáng mới
+    "s1-2-poses": [
+        [
+            job("ragnald", "gerwin", STYLE + "Lord Ragnald, a tall lean nobleman of thirty-two with a hard proud face, short black hair, "
+                "a close-trimmed black beard and deep-set dark eyes. He wears a long black surcoat with a grey tower emblem on the chest "
+                "over a shirt of mail, a long black cloak hanging from his shoulders, black boots, a sword in a black scabbard at his "
+                "belt and a gold ring on his thumb. He stands upright facing the viewer with both hands gripping his sword-belt, his "
+                "mouth closed, his look cold." + TWO + PAPER),
+            job("odric", "gerwin", STYLE + "Odric, an old steward of sixty-four, small and stooping, with thin white hair, a soft white "
+                "beard and mild pale-blue eyes, smiling gently like a kind grandfather. He wears a long plain grey wool gown down to "
+                "his feet and a leather girdle from which hang a bunch of iron keys and a little black horn box; simple dark shoes. "
+                "No armour and no weapon. He stands a little stooped facing the viewer with his hands folded in front of him." + TWO + PAPER),
+            job("soldier", "gerwin", STYLE + "a rough man-at-arms of forty with a broad weathered unshaven face, wearing a plain round "
+                "iron helmet with a nose-guard, a shirt of mail down to his knees with a sleeveless grey surcoat over it that has a "
+                "black tower emblem on the chest, a leather belt with a sheathed sword, dark hose and worn leather boots. No cloak. "
+                "He stands in three-quarter view turned to the left, holding up a burning pine torch in one raised hand, its flame "
+                "bright orange and yellow, no smoke; his face is grim." + TWO + PAPER),
+            job("decoy", "wife", "Change this woman into a different character and keep the picture otherwise the same: she is now a "
+                "serving-woman of thirty with a narrow sly face; a dark blue-grey hood covers her hair instead of the white kerchief; "
+                "her dress is plain dark blue-grey wool; she looks down uneasily to one side and wrings her hands in front of her. "
+                "Keep exactly the same drawing style, ink line work, hatching, colouring and plain cream paper background. Full body, "
+                "no text."),
+            job("bg_yard_night", "bg_yard", "Show this exact same place at midnight in early spring: the same cottage, well, stone, "
+                "birch trees, fir wood and mountain with its tower in exactly the same positions, but it is a cold clear night. The sky "
+                "is deep dark blue with small stars, and a bright half moon hangs low over the fir wood on the right. Cold blue "
+                "moonlight; the grass and the turf roof are white with frost; a dim red firelight glow shows inside the dark doorway "
+                "of the cottage." + NIGHT, 1280, 720),
+            job("bg_night_a", "bg_yard", "Draw a closer view of the front of this same grey field-stone cottage at midnight. The cottage "
+                "stands at the left side of the picture and is cut off by the left edge: its rough stone wall and the hanging edge of "
+                "its grass turf roof, with an open doorway that has no door leaf, framed by a thick pale oak door-post and lintel; "
+                "inside the doorway a warm orange firelight glow. The right two thirds of the picture are open flat ground: short "
+                "grass white with frost, empty, with the black fir wood far behind and a bright half moon low above the wood in a deep "
+                "blue night sky with a few stars. Cold blue moonlight. No well." + NIGHT, 1280, 720),
+            job("bg_night_b", "bg_yard", "Draw a closer view of the front of this same grey field-stone cottage at midnight. The cottage "
+                "stands at the left side of the picture and is cut off by the left edge: its rough stone wall and the hanging edge of "
+                "its grass turf roof, with an open doorway that has no door leaf, framed by a thick pale oak door-post and lintel; "
+                "inside the doorway a warm orange firelight glow. The right two thirds of the picture are open flat ground: short "
+                "grass white with frost, empty, with the black fir wood far behind and a bright half moon low above the wood in a deep "
+                "blue night sky with a few stars. Cold blue moonlight. No well." + NIGHT, 1280, 720, seed=11),
+            job("gerwin_sit", "gerwin", "Draw this same man sitting on a low three-legged wooden stool, seen in three-quarter view turned "
+                "to the left, his drawn long sword lying across his knees with both hands resting on it, the scabbard at his belt empty, "
+                "his shoulders heavy and tired, his face weary and watchful, looking to the left, his mouth closed." + SAME_G),
+            job("gerwin_guard", "gerwin", "Draw this same man standing in three-quarter view turned to the right, holding his drawn long "
+                "sword low in his right hand with the point toward the ground, the scabbard at his belt empty, his feet apart, his "
+                "face stern and cold, looking to the right, his mouth closed." + SAME_G),
+            job("gerwin_defy", "gerwin", "Draw this same man standing in three-quarter view turned to the right, his drawn long sword held "
+                "low in his right hand, the scabbard at his belt empty, his left hand raised with the open palm forward in a firm "
+                "gesture of refusal, his chin lifted, his face hard and defiant, looking to the right, his mouth open as he speaks." + SAME_G),
+            job("gerwin_strike", "gerwin", "Draw this same man seen from the side, lunging to the right and slashing with his long sword "
+                "held in his right hand, the arm stretched out, the scabbard at his belt empty, his blue cloak flying behind him, his "
+                "teeth bared and his face fierce." + SAME_G),
+            job("gerwin_down", "gerwin", "Draw this same man lying unconscious on the ground on his stomach, seen from the side, stretched "
+                "out with his head at the right, his face turned toward the viewer with his eyes closed and his mouth closed, one arm "
+                "stretched out in front of him with the open hand empty, his blue cloak spread over his back, the scabbard at his belt "
+                "empty. No blood." + SAME_G, 1152, 768),
+            job("ermyn_bed_sleep", "ermyn_bed", "Draw this same young woman in the same wooden box-bed under the same grey blanket, but now "
+                "lying back with her head on the pillow, asleep and feverish: her eyes closed, her mouth closed, her brows drawn, her "
+                "face flushed with drops of sweat on her brow, one hand resting on the blanket. No tears." + SAME_E, 1152, 768),
+            job("ermyn_bed_plead", "ermyn_bed", "Draw this same young woman in the same wooden box-bed under the same grey blanket, propped "
+                "up on one elbow, but now her face is gentle and pleading, her brows raised in pity, not angry, and she stretches her "
+                "other arm out to the left with an open hand, her mouth open as she speaks, looking to the left. Her face is flushed "
+                "with fever. No tears." + SAME_E, 1152, 768),
+            job("fell_alert", "fell_lie", "Draw this same dog lying on its belly seen from the side, large in the picture, but now with its "
+                "head raised high and alert, ears pricked, staring ahead, its lips drawn back a little in a low growl." + SAME_F, 1152, 768),
+            job("fell_leap", "fell_stand", "Draw this same dog seen from the side, large in the picture, leaping forward through the air with its front legs "
+                "stretched out and its hind legs pushing off, its jaws wide open showing its teeth, snarling, ears laid back." + SAME_F,
+                1152, 768),
+        ],
+        [
+            job("ragnald_talk", "ragnald", "Draw this same man standing in three-quarter view turned to the left, his chin lifted proudly, "
+                "both hands gripping his sword-belt, his mouth open as he speaks, his face cold and hard, looking to the left." + SAME_M),
+            job("ragnald_order", "ragnald", "Draw this same man standing in three-quarter view turned to the left, pointing straight ahead "
+                "to the left with his outstretched arm and finger as he gives a command, his other hand on his sword-belt, his mouth "
+                "open, his face grim." + SAME_M),
+            job("ragnald_cup", "ragnald", "Draw this same man standing in three-quarter view turned to the right, holding up a small golden "
+                "cup in his raised right hand and looking at it with a thin satisfied smile, his mouth closed, his other hand resting "
+                "on his sword hilt." + SAME_M),
+            job("odric_mule", "odric", "Draw this same old man riding a small brown mule, seen from the side in three-quarter view, the mule "
+                "standing still and facing left. He sits in the saddle a little stooped with both hands folded on the pommel, smiling "
+                "mildly, looking to the left, his mouth closed; the keys and the little black horn box hang at his girdle. The whole "
+                "mule with its four legs and long ears and the whole rider are visible. Keep exactly the same person: the same face, "
+                "white hair and beard, the same grey gown, and exactly the same drawing style, ink line work, hatching and colouring. "
+                "He has exactly two arms and two hands; the mule has exactly four legs. Plain cream paper background, no text."),
+            job("soldier_b", "soldier", "Draw a different soldier in the same uniform and the same drawing style: a younger, thinner man of "
+                "twenty-five with a narrow face and a short brown beard, wearing a mail hood instead of the helmet, the same shirt of "
+                "mail and grey surcoat with the black tower emblem, standing in three-quarter view turned to the left, holding a "
+                "burning pine torch high in one hand and resting the other hand on his sword hilt. Keep exactly the same drawing style, "
+                "ink line work, hatching and colouring." + TWO + PAPER),
+            job("soldier_c", "soldier", "Draw a different soldier in the same uniform and the same drawing style: a big heavy man of fifty "
+                "with a grey moustache, wearing the same round iron helmet, shirt of mail and grey surcoat with the black tower emblem, "
+                "standing in three-quarter view turned to the left and leaning on a long spear held upright in both hands. No torch. "
+                "Keep exactly the same drawing style, ink line work, hatching and colouring." + TWO + PAPER),
+            job("soldier_club", "soldier", "Draw this same soldier seen from the side, turned to the left, swinging a thick wooden club "
+                "down with both hands raised above his head, his body twisting into the blow, his teeth clenched. No torch." + SAME_M),
+            job("soldier_hit", "soldier", "Draw this same soldier seen from the side, turned to the left, staggering backwards and bent "
+                "over in pain, clutching his wounded right forearm with his left hand, his mouth open in a cry, a dark stain on his "
+                "sleeve. No torch." + SAME_M),
+            job("rider_ermyn", ["soldier", "ermyn"], "Draw the soldier from Picture 1 riding a dark brown horse, seen from the side, the "
+                "horse walking to the right. In front of him on the saddle he holds the young woman from Picture 2 with one arm: she is "
+                "wrapped in a long grey cloak over her green dress, her long black braid hanging down, her bare feet showing; she is "
+                "pale and feverish, and she turns her head back to the left over his arm with frightened eyes. The whole horse with "
+                "its four legs and both riders are visible. Keep both people exactly as they are in the pictures: the same faces, hair, "
+                "clothes and colours, and exactly the same drawing style, ink line work and hatching. Each person has exactly two "
+                "arms and two hands. Plain cream paper background, no text.", 1056, 704, ref_area=262144),
+        ],
+    ],
+}
+
+
+def encode(path, full=False):
+    """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
+    (Kaggle chỉ nhận mã nguồn dưới 1 MB). full: giữ nguyên cỡ, cho các bản vẽ lại một vùng nhỏ (job có "crop")."""
+    im = Image.open(path).convert("RGB")
+    k = (AREA / (im.width * im.height)) ** 0.5
+    if k < 1 and not full:
+        im = im.resize((round(im.width * k / 16) * 16, round(im.height * k / 16) * 16), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=90)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def main():
+    name = sys.argv[1]
+    rounds = RUNS[name]
+    made, need = set(), []
+    for rnd in rounds:
+        for j in rnd:
+            for n in j["images"]:
+                if n not in made and n not in need:
+                    assert n in SRC, f"{j['out']}: không có ảnh mẫu {n}"
+                    need.append(n)
+        made |= {j["out"] for j in rnd}
+    crops = {j["images"][0] for rnd in rounds for j in rnd if "crop" in j}
+    inputs = {n: encode(SRC_DIR / SRC[n], n in crops) for n in need}
+    cell = (HERE / "design" / "colab" / "cell.py").read_text()
+    head = f"CFG = {json.dumps(CFG)}\nROUNDS = {json.dumps(rounds)}\nINPUTS = {json.dumps(inputs)}\n"
+    (HERE / "design" / "colab" / "run.py").write_text(head + cell)
+    print(name, [len(r) for r in rounds], "bản vẽ;", len(inputs), "ảnh mẫu;", round(len(head) / 1e6, 2), "MB")
+    if "--kaggle" in sys.argv:
+        lines = cell.split("\n")
+        i = next(k for k, ln in enumerate(lines) if ln.startswith("OUT = "))
+        lines[i] = 'OUT = "/kaggle/working/out"'
+        Path(sys.argv[sys.argv.index("--kaggle") + 1]).write_text(head + "\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

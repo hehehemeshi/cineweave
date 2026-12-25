@@ -12,16 +12,17 @@ from mathutils import Quaternion, Vector
 from .toon import fcurves
 
 
-def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False, samples=6):
+def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False, samples=6, layers=12):
     """ortho: máy quay chiếu song song - hình cắt hiện đúng toạ độ trên tranh dù nằm ở lớp nào, và cận cảnh không bị phóng lệch
     (nên dùng cho cảnh mới). Mặc định là máy phối cảnh như các cảnh cũ.
-    samples: số tia mỗi điểm ảnh; tranh phẳng không có ánh sáng nên chỉ để khử răng cưa, thời gian render tỉ lệ với nó."""
+    samples: số tia mỗi điểm ảnh; tranh phẳng không có ánh sáng nên chỉ để khử răng cưa, thời gian render tỉ lệ với nó.
+    layers: số lớp trong suốt được chồng lên nhau ở một điểm (đám đông nhiều hình cắt, quầng sáng thì tăng lên)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples, sc.cycles.use_denoising = samples, False
     sc.render.use_persistent_data = True          # giữ tranh trong bộ nhớ giữa các khung, khỏi nạp lại
-    sc.cycles.transparent_max_bounces = 12
+    sc.cycles.transparent_max_bounces = layers
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.fps = fps
     sc.view_settings.view_transform = "Standard"
@@ -140,7 +141,8 @@ class Cutout:
         self.plate = plate
         Cutout._n += 1
         self.depth = -0.004 * Cutout._n
-        self.ob, _ = _plane(name, png_path, height * img.size[0] / img.size[1], height, origin_bottom=True)
+        self.w, self.h = height * img.size[0] / img.size[1], height      # bề rộng, chiều cao (theo bề ngang tranh nền)
+        self.ob, _ = _plane(name, png_path, self.w, height, origin_bottom=True)
         self.ob.location.y = self.depth
         self.mat, self.variants = self.ob.data.materials[0], {}
         self.show(1, False)
@@ -411,8 +413,9 @@ def tint(cutout, rgb):
     return cutout
 
 
-def mark(plate, u, v, w, h, color, f_on, name="mark"):
-    """Một vệt màu nhỏ trên tranh nền (vết khắc, giọt nước...), hiện ra từ khung f_on."""
+def mark(plate, u, v, w, h, color, f_on, name="mark", f_off=None, depth=-0.001):
+    """Một vệt màu nhỏ trên tranh nền (vết khắc, giọt nước...), hiện ra từ khung f_on (tới f_off nếu có).
+    depth: -0.001 là sát tranh nền (sau nhân vật); âm hơn mọi hình cắt thì nằm trước tất cả (chớp sáng cả khung)."""
     x, z = plate.xz(u, v)
     me = bpy.data.meshes.new(name)
     me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], [], [(0, 1, 2, 3)])
@@ -429,17 +432,96 @@ def mark(plate, u, v, w, h, color, f_on, name="mark"):
     me.materials.append(m)
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
-    ob.location = (x, -0.001, z)
+    ob.location = (x, depth, z)
     ob.hide_render = True
     ob.keyframe_insert("hide_render", frame=1)
     ob.hide_render = False
     ob.keyframe_insert("hide_render", frame=f_on)
+    if f_off:
+        ob.hide_render = True
+        ob.keyframe_insert("hide_render", frame=f_off)
     return ob
 
 
-def camera(sc, f, plate, u, v, w, linear=True):
-    """Máy nhìn vào điểm (u, v) của tranh, khung hình rộng w lần bề ngang tranh."""
+class Glow:
+    """Quầng sáng cộng thêm lên tranh (đuốc, bếp lửa): đĩa tròn bán kính r, sáng nhất ở tâm, tắt dần ra mép.
+
+    depth: -0.0015 = nằm sát tranh nền, sau nhân vật (ánh sáng hắt lên tường, lên cỏ); âm hơn các hình cắt = quầng trước
+    ngọn lửa. flicker(f0, f1): bập bùng; at(f, u, v): dời theo người cầm đuốc; show(f, on)."""
+    _n = 0
+
+    def __init__(self, plate, u, v, r, color=(1.0, 0.55, 0.16), strength=0.5, depth=-0.0015, name="glow"):
+        Glow._n += 1
+        self.plate, self.depth, self.strength = plate, depth - 0.00001 * Glow._n, strength
+        name = f"{name}{Glow._n}"
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([(-r, 0, -r), (r, 0, -r), (r, 0, r), (-r, 0, r)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new()
+        for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[i].uv = c
+        m = bpy.data.materials.new(name)
+        try:
+            m.use_nodes = True
+        except Exception:
+            pass
+        nt = m.node_tree
+        nt.nodes.clear()
+        N = nt.nodes.new
+        co, sub, ln = N("ShaderNodeTexCoord"), N("ShaderNodeVectorMath"), N("ShaderNodeVectorMath")
+        sub.operation, ln.operation = "SUBTRACT", "LENGTH"
+        sub.inputs[1].default_value = (0.5, 0.5, 0.0)
+        fall, sq, mul = N("ShaderNodeMath"), N("ShaderNodeMath"), N("ShaderNodeMath")
+        fall.operation, fall.use_clamp = "MULTIPLY_ADD", True               # 1 - 2 * khoảng cách tới tâm
+        fall.inputs[1].default_value, fall.inputs[2].default_value = -2.0, 1.0
+        sq.operation, mul.operation = "POWER", "MULTIPLY"
+        sq.inputs[1].default_value = 2.0
+        self.val = N("ShaderNodeValue")
+        self.val.outputs[0].default_value = strength
+        em, tr, add, out = N("ShaderNodeEmission"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeAddShader"), N("ShaderNodeOutputMaterial")
+        em.inputs["Color"].default_value = (*color, 1)
+        L = nt.links.new
+        L(co.outputs["UV"], sub.inputs[0]); L(sub.outputs[0], ln.inputs[0]); L(ln.outputs["Value"], fall.inputs[0])
+        L(fall.outputs[0], sq.inputs[0]); L(sq.outputs[0], mul.inputs[0]); L(self.val.outputs[0], mul.inputs[1])
+        L(mul.outputs[0], em.inputs["Strength"]); L(tr.outputs[0], add.inputs[0]); L(em.outputs[0], add.inputs[1])
+        L(add.outputs[0], out.inputs["Surface"])
+        me.materials.append(m)
+        self.ob = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(self.ob)
+        self.at(1, u, v)
+        self.show(1, False)
+
+    def at(self, f, u, v, scale=1.0):
+        x, z = self.plate.xz(u, v)
+        self.ob.location = (x, self.depth, z)
+        self.ob.scale = (scale, 1, scale)
+        for p in ("location", "scale"):
+            self.ob.keyframe_insert(p, frame=f)
+        return self
+
+    def show(self, f, on=True):
+        self.ob.hide_render = not on
+        self.ob.keyframe_insert("hide_render", frame=f)
+        return self
+
+    def level(self, f, k=1.0):
+        self.val.outputs[0].default_value = self.strength * k
+        self.val.outputs[0].keyframe_insert("default_value", frame=f)
+        return self
+
+    def flicker(self, f0, f1, seed=0, step=3, depth=0.28):
+        """Bập bùng: độ sáng đổi ngẫu nhiên quanh mức gốc (±depth), mỗi step khung một mốc."""
+        import random
+        rnd = random.Random(seed * 7919 + Glow._n)
+        for f in range(f0, f1 + 1, step):
+            self.level(f, 1 - depth + 2 * depth * rnd.random())
+        return self
+
+
+def camera(sc, f, plate, u, v, w, linear=True, roll=0.0):
+    """Máy nhìn vào điểm (u, v) của tranh, khung hình rộng w lần bề ngang tranh. roll: nghiêng máy (độ)."""
     cam = sc.camera
+    cam.rotation_euler = (math.radians(90), math.radians(roll), 0)
+    cam.keyframe_insert("rotation_euler", frame=f)
     x, z = plate.xz(u, v)
     r = sc.render
     hv = w * r.resolution_y / r.resolution_x / 2 / plate.H                 # nửa chiều cao khung, tính theo v

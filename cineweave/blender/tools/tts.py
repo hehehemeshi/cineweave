@@ -3,7 +3,8 @@
     python tools/tts.py s1-1 --shots 4        ->  audio/s1-1.wav  và  audio/s1-1.json
 
 Đọc lời từ outputs/the-thirtieth-morning/07-san-xuat/dung-phim.csv: cột voice_over do người dẫn chuyện đọc,
-cột dialogue dạng "Tên: câu nói" do giọng của nhân vật đó đọc. Mỗi câu bắt đầu sau đầu shot 0.3 giây.
+cột dialogue dạng "Tên: câu nói" do giọng của nhân vật đó đọc. Mỗi câu bắt đầu sau đầu shot 0.3 giây (LEADS: riêng từng shot);
+lời dài hơn shot thì mọi câu trong shot đọc nhanh lên như nhau.
 audio/<cảnh>.json ghi từng câu (ai nói, bắt đầu, kết thúc) và độ to của giọng theo từng 1/24 giây, để khớp miệng.
 
 Cần: pip install kokoro-onnx soundfile
@@ -21,8 +22,11 @@ from kokoro_onnx import Kokoro
 HERE = Path(__file__).resolve().parents[1]
 CSV = HERE.parents[1] / "outputs" / "the-thirtieth-morning" / "07-san-xuat" / "dung-phim.csv"
 REPO = "onnx-community/Kokoro-82M-v1.0-ONNX"
-VOICES = {"narrator": ("bm_george", 0.92), "Ermyn": ("bf_emma", 0.95), "Gerwin": ("bm_lewis", 0.95)}
-SR, STEP, LEAD = 24000, 1000, 0.3     # STEP mẫu = 1/24 giây
+VOICES = {"narrator": ("bm_george", 0.92), "Ermyn": ("bf_emma", 0.95), "Gerwin": ("bm_lewis", 0.95),
+          "Ragnald": ("bm_daniel", 0.90), "Odric": ("bm_fable", 0.86)}
+ALIAS = {"Ragnald of Greyhallow": "Ragnald"}          # tên trong kịch bản -> tên ngắn (hiện trên phụ đề)
+SR, STEP, LEAD, GAP = 24000, 1000, 0.3, 0.4     # STEP mẫu = 1/24 giây; GAP: quãng nghỉ giữa hai câu trong một shot
+LEADS = {"s1-2-sh3": 3.0}            # shot mở đầu bằng một quãng diễn không lời: câu đầu vào muộn hơn (giây)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
@@ -34,7 +38,7 @@ rows = rows[:a.shots] if a.shots else rows
 t0 = float(rows[0]["start_s"])
 voices_npz = HERE / "audio" / "voices.npz"
 voices_npz.parent.mkdir(exist_ok=True)
-if not voices_npz.exists():
+if not voices_npz.exists() or any(v not in np.load(voices_npz).files for v, _ in VOICES.values()):
     np.savez(voices_npz, **{v: np.fromfile(hf_hub_download(REPO, f"voices/{v}.bin"), dtype=np.float32).reshape(-1, 1, 256)
                             for v, _ in VOICES.values()})
 tts = Kokoro(hf_hub_download(REPO, "onnx/model.onnx"), str(voices_npz))
@@ -46,20 +50,24 @@ for r in rows:
     s1 = max(float(x["end_s"]) for x in rows if x["shot"] == r["shot"]) - t0   # shot chia nhiều phần: câu được trải hết shot
     parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
-    t = s0 + LEAD
-    for who, text in parts:
-        voice, speed = VOICES[who]
-        wav, _ = tts.create(text, voice=voice, speed=speed, lang="en-gb")
-        if t + len(wav) / SR > s1 - 0.1:                      # câu dài hơn shot: đọc nhanh lên cho vừa
-            speed *= (len(wav) / SR) / max(s1 - 0.1 - t, 1.0) * 1.03
-            wav, _ = tts.create(text, voice=voice, speed=speed, lang="en-gb")
+    parts = [(ALIAS.get(who, who), text) for who, text in parts]
+    say = lambda k: [tts.create(text, voice=VOICES[who][0], speed=VOICES[who][1] * k, lang="en-gb")[0] for who, text in parts]
+    wavs, k = say(1.0), 1.0
+    lead = LEADS.get(r["shot"], LEAD)
+    room = s1 - 0.1 - (s0 + lead)
+    need = sum(len(w) for w in wavs) / SR + GAP * (len(wavs) - 1)
+    if parts and need > room:                                  # lời dài hơn shot: mọi câu trong shot đọc nhanh lên như nhau
+        k = (need - GAP * (len(wavs) - 1)) / max(room - GAP * (len(wavs) - 1), 1.0) * 1.03
+        wavs = say(k)
+    t = s0 + lead
+    for (who, text), wav in zip(parts, wavs):
         i = int(t * SR)
         wav = wav[:len(track) - i]
         track[i:i + len(wav)] += wav
         lines.append({"shot": r["shot"], "who": who, "text": text, "start": round(t, 2), "end": round(t + len(wav) / SR, 2),
-                      "voice": voice, "speed": round(speed, 2)})
+                      "voice": VOICES[who][0], "speed": round(VOICES[who][1] * k, 2)})
         print(lines[-1])
-        t += len(wav) / SR + 0.4
+        t += len(wav) / SR + GAP
 
 track = np.clip(track / max(np.abs(track).max(), 1e-6) * 0.9, -1, 1)
 out = HERE / "audio" / f"{a.scene}.wav"

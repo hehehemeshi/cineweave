@@ -2,6 +2,7 @@
 
 --from N: chỉ render lại từ khung N (các khung trước giữ nguyên), rồi ghép cả phim.
 Cảnh có thể khai GRADE = [(khung, (r, g, b)), ...]: nhân màu toàn khung hình, nội suy giữa các mốc (hoàng hôn, ánh lửa).
+Cảnh có thể khai POST(khung, ảnh BGR) -> ảnh: xử lý thêm từng khung sau khi render (mờ, tối viền, chớp sáng, tối dần...).
 Có audio/<cảnh>.wav thì ghép tiếng, và phụ đề chạy theo đúng lúc từng câu được đọc (audio/<cảnh>.json).
 """
 import importlib
@@ -140,6 +141,10 @@ def main():
         sc.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
         grade(path, f, getattr(mod, "GRADE", None))
+        if hasattr(mod, "POST"):
+            done = mod.POST(f, cv2.imread(str(path)))
+            if done is not None:
+                cv2.imwrite(str(path), done)
     if stills:
         return
     srt = out / "sub.srt"
