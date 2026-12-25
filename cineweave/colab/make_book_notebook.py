@@ -272,6 +272,16 @@ EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{lead} {what}")]) for
     ("p32m", 3, 2, "E_p32b", MEND, "the man's outstretched right hand is empty and open, palm up: there is no bread in it. There are exactly two pieces of bread in the picture: the half in the woman's hands and the half in the man's left hand."),
 )})
 
+# book-13, page 28b a third way (the owner asked for one more try): the old man's face changed whenever his head was turned (moustache lost, a beard grown),
+# so one mend turns only the young man's head, and two give the old man's own picture as image 2 to hold his face
+FACE = ("Image 2 shows the old man of image 1 alone, for his face only: a big white moustache, a clean-shaven chin with no beard, white hair under a brown hat. He keeps exactly that face. "
+        "There are exactly two people in the picture.")
+EDIT.update({k: (2, 0, 1280, 704, 2, [(refs, f"{lead} {what}")]) for k, refs, lead, what in (
+    ("p28bg", ["E_p28b"], MEND, "the young man has turned his head towards the old man beside him and looks at the old man's face, listening. The old man is not changed at all: his face, his big white moustache, his hat and his pose stay exactly as they are."),
+    ("p28bh", ["E_p28b", "C_tibb_2"], MEND, "the old man has turned his head a little towards the young man beside him and looks at him gravely, his mouth a little open as he speaks; the young man has turned his head and looks at the old man. " + FACE),
+    ("p28bk", ["E_p28b", "C_tibb_2"], KEEP + " Change only this:", "the two men have turned to face each other: the old man, at the left, has pulled off his right mitten and holds up his bare open right hand between them as he speaks gravely; the young man looks steadily at the old man's face. Nobody looks at us. " + FACE),
+)})
+
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
