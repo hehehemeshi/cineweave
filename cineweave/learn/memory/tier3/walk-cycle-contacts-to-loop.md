@@ -3,7 +3,7 @@ id: walk-cycle-contacts-to-loop
 title: Vòng bước đi từ dáng chạm đất tới vòng lặp sạch (và chạy khác đi ở đâu)
 area: animation
 uses: [sk:anim-walk-step-timing-by-mood, sk:anim-walk-four-poses-per-step, sk:anim-walk-cycle-frame-layout, sk:anim-walk-hip-bounce-and-sway, sk:anim-walk-foot-roll-heel-to-toe, sk:anim-walk-foot-plant-no-slide, sk:anim-walk-hip-shoulder-counter-rotation, sk:anim-walk-arm-swing-opposition-drag, sk:anim-walk-in-place-vs-travelling, sk:fx-loop-closure, sk:anim-walk-personality-levers, sk:anim-walk-sneak-tiptoe, sk:anim-jump-mechanics, sk:anim-run-lean-arms-airborne, sk:anim-skip-step-hop-cycle, sk:anim-walk-cycle-fault-checklist, sk:anim-track-point-check-spacing, sk:anim-balance-cog-over-feet, sk:anim-overlap-chain-offset, sk:gp-frames-api-retime-reuse-tag, sk:gp-time-offset-loops-and-pose-switching, co:walk-cycle, co:contact-pose, co:down-pose, co:passing-pose, co:up-pose, co:foot-roll, co:foot-slide, co:walk-in-place, co:stride-length, co:counter-rotation, co:flight-phase, co:double-bounce-walk]
-status: draft
+status: practiced
 ---
 ## Khi nào dùng
 Nhân vật phải đi bộ (hoặc chạy, rón rén, nhảy chân sáo) trong nhiều hơn một hai bước, nên đáng dựng một vòng hai
@@ -130,10 +130,17 @@ trượt, tay vung, rồi khép vòng và cho vòng chạy tại chỗ hoặc ti
   ngả sau ở 21 và 45.
 - Lặp bằng key dùng chung drawing: vòng 4 hình on twos = key ở 1, 3, 5, 7 rồi bản dùng chung ở 9, 11, 13, 15
   (heuristic layout, not from source).
-- `char.py` hiện **không có** tham số nào cho bước đi: hai bàn chân cố định ở `±(0.27 + spread)`, gối nội suy giữa
-  hông và bàn chân (`+0.22·crouch/0.4` ra ngoài), ủng chỉ xoay theo `toe` quanh mắt cá, không có lăn gót–mũi, không
-  có xoay hông hay ngực (chỉ `hip_shift`, `shoulder_tilt`, `lean`), tay đặt bằng góc `arm_f`, `arm_n`. `xmas.py`
-  không có bước đi nào; nhân vật đổi chỗ bằng cú nhảy.
+- **Đã làm trong `studio/motion.py`** (bộ xương cứng của `cast.py`, góc 3/4): bước sinh từ pha, không vẽ tay từng dáng.
+  Đi: vòng 24 khung, chân trụ 60% vòng, sải 0.70, hông hạ 0.10 ± 0.04 (thấp nhất ở pha 0.25 của bước), nhấc chân
+  0.15, thân đổ 3°, tay quét ±28° quanh −92°, khuỷu 10–38°. Chạy: vòng 16 khung, chân trụ 32% vòng (4 khung trên
+  không mỗi vòng), sải 0.78, hông hạ 0.17 ± 0.07, nhấc chân 0.42, thân đổ 11°, tay quét ±46°, khuỷu 60–92°. Cánh
+  tay trễ 1.5 khung sau chân, cẳng tay trễ 3.5 khung, vai nghiêng trễ 2 khung. Tốc độ thân = sải / (phần trụ × số
+  khung một vòng): 0.049 và 0.152 đơn vị mỗi khung.
+- **Đi trong cảnh** (`motion.travel`): mỗi bàn chân nhớ chỗ đặt xuống trong toạ độ thế giới và ở yên đó suốt pha
+  trụ, kể cả khi đang đổi tốc độ hoặc đổi từ đi sang chạy; chân vung đi từ chỗ nhấc tới chỗ sẽ đặt (thân lúc chạm
+  + nửa sải). Thân đổ thêm −700 × gia tốc (độ, chặn ±9, lọc 0.7/0.3), gối nhún thêm 0.014 × độ đổ đó. Bước ngắn
+  thì nhấc chân thấp theo căn của (quãng / sải). Đo trên cảnh thử 192 khung: mắt cá chân trụ xê dịch 0.0000.
+- Chưa làm: xoay hông và ngực (rig 2D chỉ nghiêng vai), đổi tính cách bước đi, đi về phía trái, đi lên dốc.
 
 ## Kiểm tra trước khi coi là xong
 - [ ] Đặt một mốc trên đất, bước từng khung: bàn chân đang trụ không rời mốc từ lúc gót chạm tới lúc mũi rời.

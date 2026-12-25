@@ -16,9 +16,10 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
 | Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
 | Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1410 mục, 4653 cạnh: 940 quan sát, 26 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook, 5 hồ sơ diễn viên |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1411 mục, 4659 cạnh: 940 quan sát, 27 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook, 5 hồ sơ diễn viên |
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
-| Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Chưa có góc nghiêng, chưa đi và chạy, chưa dùng trong phim |
+| Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
+| Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`. Chưa có đi về phía trái, quay người, nhảy |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -123,9 +124,9 @@ kho mục lớn gấp ba và bộ đề khác. Chưa đo riêng 60 câu cũ trê
 hay do 60 câu mới khó hơn.
 
 Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (`memory/index/gnn_report.json`): vector chữ thuần
-MRR 0,236, hits@10 0,389; GNN MRR 0,329, hits@10 0,600; GNN khi không cho xem hàng xóm (cách
-mã hoá câu hỏi) MRR 0,253, hits@10 0,548. Con số này dao động giữa các lần học: bốn lần học trước đó
-trên đồ thị gần giống cho GNN MRR 0,303, 0,358, 0,308 và 0,292, hits@10 0,576, 0,621, 0,584 và 0,572.
+MRR 0,265, hits@10 0,419; GNN MRR 0,319, hits@10 0,624; GNN khi không cho xem hàng xóm (cách
+mã hoá câu hỏi) MRR 0,222, hits@10 0,505. Con số này dao động giữa các lần học: năm lần học trước đó
+trên đồ thị gần giống cho GNN MRR 0,303, 0,358, 0,308, 0,292 và 0,329, hits@10 0,576, 0,621, 0,584, 0,572 và 0,600.
 
 Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
 gì chắc chắn.
@@ -233,8 +234,34 @@ python cast.py sheet sao     # ba bảng: trang phục, biểu cảm, dáng kèm
   thân 1,36; người dùng chỉ ra, bản 2 của hồ sơ sửa còn 0,91 lần thân.
 - Đổi trang phục: `cast.load("sao", outfit="daily")`. Đổi biểu cảm: `ch.pose(emotion="worried")`.
 
-Giới hạn hiện tại: chỉ có góc nhìn thẳng hơi chếch; ba kiểu thân áo, hai kiểu giày, bốn kiểu đội đầu là mã vẽ sẵn,
+Giới hạn hiện tại: chỉ có góc nhìn thẳng và góc 3/4 về bên phải; ba kiểu thân áo, hai kiểu giày, bốn kiểu đội đầu là mã vẽ sẵn,
 hồ sơ trang phục chỉ chọn kiểu và màu chứ chưa tả được hình dáng mới; đoạn phim Giáng Sinh vẫn dùng `char.py` cũ.
+
+### Chuyển động: đi, chạy và đi trong cảnh (`studio/motion.py`)
+
+Hai điểm bị chê ở chuyển động: cứng như trượt giữa các dáng, và nhân vật chưa biết đi, chạy. Trong đoạn phim Giáng
+Sinh, nhân vật đổi chỗ bằng cú nhảy và mọi thứ là nội suy giữa các dáng chính. `motion.py` thay cách đó cho việc
+di chuyển:
+
+```bash
+python gait_test.py keys      # bốn dáng chính của một bước (chạm, xuống, qua, lên) kèm bộ xương
+python gait_test.py           # hai chu kỳ lặp: đi 12 khung mỗi bước, chạy 8 khung mỗi bước
+python gait_test.py scene     # cảnh thử 8 giây: đứng, lấy đà, đi, tăng tốc thành chạy, hãm, dừng, vẫy tay
+```
+
+- **Bước sinh từ pha.** Mỗi bàn chân có một pha trong vòng: phần đầu là trụ (gót chạm, bàn chân áp đất, gót nhấc,
+  mũi đạp), phần còn lại là vung. Thân tiến đúng bằng tốc độ bàn chân trụ lùi. Số liệu lấy từ playbook
+  `walk-cycle-contacts-to-loop` trong memory; số đã dùng được ghi ngược lại vào playbook đó.
+- **Chân khoá trong cảnh** (`motion.travel`): bàn chân nhớ chỗ nó đặt xuống và ở yên đó tới lúc nhấc, kể cả khi
+  nhân vật đang tăng tốc hay đổi từ đi sang chạy. Dừng lại thì chân sau bước thêm một bước ngắn về dưới thân.
+- **Sức nặng.** Thân chúi khi tăng tốc và ngả ra sau khi hãm (theo gia tốc), gối nhún theo; trước khi đi có nhịp
+  lấy đà, sau khi dừng có nhịp nhún. Cánh tay trễ sau chân 1,5 khung, cẳng tay trễ thêm 2 khung; khi vẫy, đầu
+  quay trước, cánh tay theo sau, cẳng tay sau nữa.
+- **Phép đo** (`motion.foot_slide`, có trong test): mắt cá của chân trụ xê dịch bao nhiêu trong một lần trụ. Chu
+  kỳ đi 0,005, chu kỳ chạy 0,003, cảnh thử 0,000 đơn vị (bàn chân dài khoảng 0,7). Độ dài xương không đổi.
+
+Chưa có: xoay hông và ngực, đi về phía trái hoặc quay người lại, nhảy, mang vác; tay khi chạy còn gần ngực vì tay
+nhân vật ngắn. Chưa ai xem clip khi đang phát: tôi chỉ soát từng khung và số đo.
 
 ## 4. Cài đặt
 

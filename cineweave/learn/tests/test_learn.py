@@ -135,5 +135,48 @@ class TestMemoryFiles(unittest.TestCase):
             self.assertEqual([u for u in r["used"] if u not in known and not u.startswith("pb:")], [], r["task"])
 
 
+class TestMotion(unittest.TestCase):
+    """Bước đi và chạy: chân trụ không trượt, xương không đổi độ dài, chạy có khung trên không."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import cast
+        import motion
+        cls.motion, cls.ch = motion, cast.load("sao")
+
+    def test_cycles_keep_feet_planted_and_bones_rigid(self):
+        m, ch = self.motion, self.ch
+        for kind, air_min in (("walk", 0), ("run", 4)):
+            T = m.GAITS[kind]["T"]
+            poses, st = [], []
+            for f in range(3 * T):
+                kw, info = m.gait(kind, f)
+                poses.append(ch.pose(kw, x=info["x"]))
+                st.append((info["stance_n"], info["stance_f"]))
+            self.assertLess(m.foot_slide(ch, poses, st)[0], 0.01, kind)
+            air = sum(1 for a, b in st[:T] if not a and not b)
+            self.assertGreaterEqual(air, air_min, kind)
+            if kind == "walk":
+                self.assertEqual(air, 0)
+            ref = ch.measure(poses[0])
+            for p in poses:
+                for k, v in ch.measure(p).items():
+                    self.assertAlmostEqual(v, ref[k], places=6, msg=k)
+
+    def test_travel_locks_feet_through_speed_changes(self):
+        m, ch = self.motion, self.ch
+        s = m._smooth
+        kws, infos = m.travel(160, lambda f: (s((f - 60) / 12) * (1 - s((f - 110) / 14)), s((f - 10) / 10) * (1 - s((f - 116) / 14))))
+        poses = [ch.pose(k) for k in kws]
+        slide, n = m.foot_slide(ch, poses, [(i["stance_n"], i["stance_f"]) for i in infos])
+        self.assertGreater(n, 10)
+        self.assertLess(slide, 0.005)
+        self.assertGreater(infos[-1]["x"], 5.0)
+        self.assertEqual(infos[-1]["v"], 0.0)
+        self.assertAlmostEqual(poses[-1]["foot_n"][0], 0.0, places=3)      # dừng hẳn: hai chân về dưới thân
+        self.assertAlmostEqual(poses[-1]["foot_f"][0], 0.0, places=3)
+
+
 if __name__ == "__main__":
     unittest.main()

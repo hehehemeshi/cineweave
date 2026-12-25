@@ -46,6 +46,8 @@ POSE = dict(
     foot_f=(0.0, 0.0, 0.0),     # bàn chân bên phải hình: (dời ngang, nhấc lên, chúc mũi chân độ)
     foot_n=(0.0, 0.0, 0.0),
     knees=None,                 # None: gối gập ra ngoài; -1 / +1: cả hai gối gập về một phía
+    turn=0.0,                   # 0: nhìn thẳng; 1: quay 3/4 về bên phải hình (đi, chạy ngang khung). Vai, hông và
+                                # thân hẹp lại theo phối cảnh, hai bàn chân về cùng một đường; độ dài xương không đổi
     eyes=1.0, happy=0.0, mouth=0.0, smile=1.0, brow=0.0, brow_tilt=0.0, eye_wide=0.0, blush=1.0, gaze=(0.0, 0.0),
     prop=None,                  # "star": cầm ngôi sao ở tay phải hình
     tail=None, pom=None,        # điểm đuôi khăn và quả bông từ mô phỏng; None = buông tự nhiên
@@ -113,6 +115,9 @@ class Character:
         """Vị trí các khớp trong toạ độ nhân vật (gốc ở mặt đất giữa hai bàn chân), chưa cộng (x, y)."""
         P = self.P
         lean = p["lean"]
+        turn = p.get("turn", 0.0)
+        sh_half, hip_half = P["shoulder_half"] * (1 - 0.55 * turn), P["hip_half"] * (1 - 0.6 * turn)
+        stance = P["stance_half"] * (1 - 0.72 * turn)       # quay 3/4: chân xa lệch về trước một chút
         org = np.array([p["hip_shift"], P["hip_h"] - p["crouch"]])
 
         def body(pt):
@@ -131,13 +136,13 @@ class Character:
 
         limbs = {}
         for key, side in (("n", -1), ("f", 1)):
-            s = chest((side * P["shoulder_half"], P["shoulder_y"]))
+            s = chest((side * sh_half, P["shoulder_y"]))
             a0, a1 = p["arm_" + key]
             e = s + d2(a0 + lean, P["upper_arm"])
             w = e + d2(a1 + lean, P["forearm"])
             dx, lift, toe = p["foot_" + key]
-            hip = body((side * P["hip_half"], P["hip_joint_y"]))
-            target = np.array([side * (P["stance_half"] + p["spread"]) + dx, P["ankle_h"] + lift])
+            hip = body((side * hip_half, P["hip_joint_y"]))
+            target = np.array([side * (stance + p["spread"]) + dx, P["ankle_h"] + lift])
             knee, ankle = ik(hip, target, P["thigh"], P["shin"], side if p["knees"] is None else p["knees"])
             limbs[key] = dict(shoulder=s, elbow=e, wrist=w, hand=w + unit(w - e) * P["hand_offset"], hip=hip, knee=knee,
                               ankle=ankle, toe=toe, side=side)
@@ -175,8 +180,17 @@ class Character:
     def _draw(self, pen, p):
         L, P, F, O = pen.light, self.P, self.F, self.outfit
         sk = self.skeleton(p)
-        body, chest, head, J = sk["body"], sk["chest"], sk["head"], sk["limbs"]
-        yaw, pitch = p["yaw"], p["pitch"]
+        head, J = sk["head"], sk["limbs"]
+        turn = p.get("turn", 0.0)
+        bw = np.array([1 - 0.18 * turn, 1.0])                 # quay 3/4: quần áo trên thân hẹp lại theo phối cảnh
+
+        def body(pt):
+            return sk["body"](np.asarray(pt, float) * bw)
+
+        def chest(pt):
+            return sk["chest"](np.asarray(pt, float) * bw)
+
+        yaw, pitch = min(1.0, p["yaw"] + 0.6 * turn), p["pitch"]
         gx = np.array([p["x"], p["y"]])
         old_xf = pen.xf
         pen.xf = lambda q: old_xf(np.asarray(q, float) + gx)
@@ -257,7 +271,7 @@ class Character:
             hand_f, dir_f = far_arm()
 
         # ---- chân: đùi và ống chân cứng, gối do IK đặt; rồi tất, giày
-        for key in ("n", "f"):
+        for key in ("f", "n"):                                  # chân xa vẽ trước, chân gần đè lên
             j = J[key]
             leg = limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
             pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
