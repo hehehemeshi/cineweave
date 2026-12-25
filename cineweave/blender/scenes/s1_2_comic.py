@@ -35,21 +35,16 @@ _flick = [(f, tuple(c * (1 + _rnd.uniform(-0.035, 0.035)) for c in (1.0, 0.97, 0
 GRADE = [(1, (1, 1, 1)), (96, (1, 1, 1))] + _flick + [(1633, (1, 1, 1))]   # lửa bếp và đuốc bập bùng từ sh2 tới sh10
 
 # ngọn lửa đuốc trong từng bản vẽ lính: (lệch ngang tính từ giữa hình, theo bề rộng hình; độ cao theo chiều cao hình)
-FLAME = {"soldier": (-0.30, 0.93), "soldier_b": (-0.30, 0.95)}
-STAND_IN = {"soldier": "gerwin_talk", "soldier_b": "gerwin_look", "soldier_c": "gerwin_stand", "decoy": "wife_stand",
-            "odric_mule": "wife_thanks", "ragnald_talk": "gerwin_talk", "ragnald_order": "gerwin_carve", "rider_ermyn": "carry",
-            "soldier_club": "gerwin_carve", "soldier_hit": "gerwin_look", "gerwin_guard": "gerwin_look", "gerwin_defy": "gerwin_talk",
-            "gerwin_strike": "gerwin_carve", "gerwin_down": "fell_lie", "fell_leap": "fell_stand", "fell_alert": "fell_sit",
-            "gerwin_sit": "gerwin_look", "ermyn_bed_sleep": "ermyn_bed", "ermyn_bed_plead": "ermyn_bed", "ragnald_cup": "gerwin_gifts"}
-
-
-def have(name):
-    return name if (ART / "ch" / f"{name}.png").exists() else STAND_IN.get(name, name)
+# (soldier_k, soldier_g, soldier_b_y, soldier_c_n: cùng bản vẽ, khác màu râu tóc; xem bảng TONE trong tools/comic_cutouts.py)
+FLAME = {n: (-0.415, 0.895) for n in ("soldier", "soldier_k", "soldier_g", "soldier_b", "soldier_b_y")}
+# phần chiều cao hình cắt mà thân người chiếm (từ gót tới đỉnh đầu): bản vẽ lính còn ngọn đuốc, mũi giáo cao quá đầu
+BODY = {"soldier": 0.950, "soldier_k": 0.950, "soldier_g": 0.950, "soldier_b": 0.941, "soldier_b_y": 0.941,
+        "soldier_c": 0.886, "soldier_c_n": 0.886}
 
 
 def lying(name, length):
     """Chiều cao của một hình nằm dài length (theo bề ngang phông)."""
-    w, h = Image.open(ART / "ch" / f"{have(name)}.png").size
+    w, h = Image.open(ART / "ch" / f"{name}.png").size
     return length * h / w
 
 
@@ -59,9 +54,9 @@ def build():
     C, hold, cam, eye, span = st.C, st.hold, st.cam, st.eye, st.span
     room, yard, door = st.plate("room"), st.plate("yard_night"), st.plate("door_night")
     room.veil(ART / "bg" / "room_shade.png")                             # nền nhà chìm dần vào bóng tối ở mép dưới
-    R = lambda name, h, **kw: C(have(name), h, room, FIRE, **kw)
-    Y = lambda name, h, tint=TORCH, **kw: C(have(name), h, yard, tint, **kw)
-    D = lambda name, h, **kw: C(have(name), h, door, TORCH, **kw)
+    R = lambda name, h, **kw: C(name, h, room, FIRE, **kw)
+    Y = lambda name, h, tint=TORCH, **kw: C(name, h, yard, tint, **kw)
+    D = lambda name, h, **kw: C(name, h, door, TORCH, **kw)
     l_g1, l_rag, l_g2, l_odr, l_g3, l_cmd = L[3], L[4], L[5], L[6], L[7], L[8]
 
     # ================= sh1 (8s): nửa đêm, sương giá: vầng trăng trên ngọn tháp Greyhallow, máy hạ xuống ngôi nhà, khe cửa hắt ánh bếp
@@ -81,7 +76,7 @@ def build():
     # ================= trong nhà (sh2, sh3, sh9): bếp bên trái, giường bên phải, cửa ở ngoài mép trái
     BED, SIT, DOG = (0.665, 0.905), (0.375, 0.955), (0.140, 0.965)
     asleep, plead = R("ermyn_bed_sleep", 0.218), R("ermyn_bed_plead", 0.218)
-    f_lie, f_alert = R("fell_lie", 0.070), R("fell_alert", 0.110)
+    f_lie, f_sit = R("fell_lie", 0.066), R("fell_sit", 0.128)
     g_sit, g_up = R("gerwin_sit", 0.250), R("gerwin_guard", 0.334)
     SAY = L[1]
     a, b = span(SAY)
@@ -98,7 +93,7 @@ def build():
     # sh3 (14s): có tiếng kêu ngoài cửa: Fell ngóc đầu, Gerwin nhìn ra; Ermyn gượng dậy bảo mở cửa; Gerwin cầm gươm đứng lên
     cam(241, room, 0.255, 0.985, 0.33)
     cam(a - 3, room, 0.250, 0.985, 0.31)
-    hold(f_alert, 249, 408, DOG[0], DOG[1], flip=True, sway=0.1)
+    hold(f_sit, 249, 408, DOG[0], DOG[1], flip=True, sway=0.1)
     cam(a - 2, room, 0.600, 0.905, 0.275, at=0.80)                       # Ermyn chống tay ngồi dậy, nói với Gerwin
     cam(b + 12, room, 0.600, 0.905, 0.262, at=0.80)
     hold(plead, a - 2, 408, *BED, talk=[SAY], sway=0.0, nod=0, breathe=0.0)
@@ -115,16 +110,16 @@ def build():
     eye(1393, room, 0.700, 0.560, 0.330, roll=-11, soft=0.35)
     eye(1446, room, 0.715, 0.520, 0.300, roll=-8, soft=0.35)
     eye(1500, room, 0.725, 0.500, 0.280, roll=-12, soft=0.35)
-    hold(cupman, 1393, 1500, 0.690, 0.945, sway=0.5)
+    hold(cupman, 1393, 1500, 0.690, 0.945, flip=True, sway=0.5)
 
     # ================= CỬA (phông door_night): Gerwin trên ngưỡng cửa, Fell bên chân; kẻ tấn công tới từ bên phải
     G, GH = (0.500, 0.935), 0.360                                         # chân Gerwin, chiều cao một người đứng ở cửa
-    club3 = D("soldier_club", GH * 1.04, key="club3")                     # kẻ vòng ra sau lưng (sh8)
-    g_guard, g_defy, g_strike = D("gerwin_guard", GH), D("gerwin_defy", GH), D("gerwin_strike", GH)
-    g_down = D("gerwin_down", lying("gerwin_down", GH * 0.98))
-    hurt, club1, club2 = D("soldier_hit", GH), D("soldier_club", GH * 1.04, key="club1"), D("soldier_club", GH * 1.04, key="club2")
-    f_stand, f_leap = D("fell_stand", GH * 0.40), D("fell_leap", GH * 0.40)
-    f_down = D("fell_lie", GH * 0.20)
+    club3 = D("soldier_club_g", GH * 1.12)                                # kẻ vòng ra sau lưng (sh8)
+    g_guard, g_defy, g_strike = D("gerwin_guard", GH), D("gerwin_defy", GH), D("gerwin_strike", GH * 1.04)
+    g_down = D("gerwin_down", lying("gerwin_down", GH * 1.10))
+    hurt, club1, club2 = D("soldier_hit", GH * 0.95), D("soldier_club", GH * 1.12), D("soldier_club_k", GH * 1.12)
+    f_stand, f_leap = D("fell_stand", GH * 0.40), D("fell_leap", GH * 0.26)
+    f_down = D("fell_down", GH * 0.20)                                    # cùng hình Fell nằm, mắt nhắm
     FELL = (G[0] - 0.105, G[1] + 0.022)
     a3 = span(l_g3)[0]
     hold(g_guard, 409, a3 - 3, *G, talk=[l_g1, l_g2], sway=0.15)
@@ -140,7 +135,7 @@ def build():
         """Một người trong đoàn: chỗ đứng ở ĐOÀN (lệch so với Ragnald, cỡ) và ở TOÀN (u, v)."""
 
         def __init__(self, key, name, tall, off, k2, far, beat, talk=()):
-            self.c, self.key, self.beat, self.talk = Y(name, H * tall, key=key), key, beat, list(talk)
+            self.c, self.key, self.beat, self.talk = Y(name, H * tall / BODY.get(name, 1.0), key=key), key, beat, list(talk)
             self.l2, self.k2, self.l1 = (A[0] + off[0], A[1] + off[1]), k2, far
             self.flame = FLAME.get(name)
             self.glows = []
@@ -171,24 +166,26 @@ def build():
 
     # hàng sau tạo trước (nằm sau). Tám người lính: bảy người đứng trong hàng, người thứ tám vòng ra sau nhà (sh8).
     # Ở TOÀN, đoàn người đứng thành một dải chéo từ sát tường nhà (xa, nhỏ) ra trước giếng (gần, to), chừa khoảng trống trước cửa.
-    host = [Man("s1", "soldier", 1.02, (-0.150, -0.045), 0.92, (0.366, 0.752), 13),
+    host = [Man("s1", "soldier", 1.00, (-0.150, -0.045), 0.92, (0.366, 0.752), 13),
             Man("s2", "soldier_b", 1.02, (-0.045, -0.050), 0.92, (0.404, 0.757), 9),
-            Man("s3", "soldier_c", 1.02, (0.060, -0.050), 0.92, (0.440, 0.766), 12),
-            Man("s4", "soldier", 1.02, (0.165, -0.045), 0.92, (0.436, 0.812), 10),
-            Man("decoy", "decoy", 0.93, (-0.105, -0.012), 0.96, (0.418, 0.790), 10)]
+            Man("s3", "soldier_c", 0.98, (0.060, -0.050), 0.92, (0.440, 0.766), 12),
+            Man("s4", "soldier_c_n", 1.03, (0.185, -0.045), 0.92, (0.436, 0.812), 10),   # cầm giáo: đuốc ở đây sẽ cháy sau đầu Odric
+            Man("decoy", "decoy", 0.91, (-0.105, -0.012), 0.96, (0.418, 0.790), 10)]
+    # Ragnald: đứng im (nhìn thẳng, miệng khép), lúc nói, lúc ra lệnh
+    rag_still = Man("rag_still", "ragnald", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13)
     rag_talk = Man("rag_talk", "ragnald_talk", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_rag])
-    rag_order = Man("rag_order", "ragnald_order", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_cmd])
-    odric = Man("odric", "odric_mule", 1.36, (0.110, 0.004), 1.0, (0.404, 0.872), 12, talk=[l_odr])
+    rag_order = Man("rag_order", "ragnald_order", 1.02, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_cmd])
+    odric = Man("odric", "odric_mule", 1.18, (0.110, 0.004), 1.0, (0.404, 0.872), 12, talk=[l_odr])
     host += [odric,
-             Man("s5", "soldier_b", 1.02, (0.222, -0.004), 1.0, (0.470, 0.912), 11),
-             Man("s6", "soldier_c", 1.02, (-0.190, -0.002), 1.0, (0.530, 0.928), 14),
-             Man("s7", "soldier", 1.02, (0.300, 0.004), 1.0, (0.592, 0.940), 12)]
-    rider = Y("rider_ermyn", H * 1.42)
+             Man("s5", "soldier_b_y", 0.99, (0.246, -0.004), 1.0, (0.470, 0.912), 11),
+             Man("s6", "soldier_g", 1.02, (-0.190, -0.002), 1.0, (0.530, 0.928), 14),
+             Man("s7", "soldier_k", 1.01, (0.330, 0.004), 1.0, (0.592, 0.940), 12)]
+    rider = Y("rider_ermyn", H * 1.40)
     g_far, f_far = Y("gerwin_guard", H, key="g_far"), Y("fell_stand", H * 0.40, key="f_far")
     lain = Y("gerwin_down", lying("gerwin_down", H * 0.98), tint=MOON, key="lain")
-    dog = Y("fell_lie", H * 0.20, tint=MOON, key="dog")
+    dog = Y("fell_down", H * 0.20, tint=MOON, key="dog")
 
-    def everyone(f0, f1, where, lord=rag_talk):
+    def everyone(f0, f1, where, lord=rag_still):
         for m in host + [lord]:
             m.stand(f0, f1, where)
 
@@ -206,7 +203,8 @@ def build():
     cam(456, door, G[0], 0.940, 0.30, at=0.73)
     a, b = span(l_rag)
     TAB = b + 5                                                            # sau câu trả lời của Ragnald: hai bên đứng im nhìn nhau
-    everyone(409, TAB - 1, "doan")
+    everyone(409, a - 3, "doan")
+    everyone(a - 2, TAB - 1, "doan", lord=rag_talk)
     cam(457, yard, A[0] + 0.004, 0.975, 0.215, at=0.74)
     cam(476, yard, A[0] + 0.004, 0.975, 0.215, at=0.74)
     cam(532, yard, 0.622, 0.975, 0.42, at=0.74)
@@ -257,8 +255,11 @@ def build():
     club1.show(HIT1, False)
     g_strike.show(FIGHT + 10).cut(FIGHT + 10)
     g_strike.at(FIGHT + 10, G[0] - 0.012, G[1], tilt=3).at(HIT1 - 1, G[0] + 0.020, G[1], tilt=-3)
-    g_strike.at(HIT1 + 6, G[0] + 0.008, G[1], tilt=-1).at(BLOW - 1, G[0] + 0.008, G[1])
-    g_strike.show(BLOW, False)
+    g_strike.at(HIT1 + 6, G[0] + 0.008, G[1], tilt=-1).at(HIT1 + 13, G[0] + 0.008, G[1])
+    g_strike.show(HIT1 + 14, False)
+    hold(g_guard, HIT1 + 14, HIT2 - 1, G[0] + 0.004, G[1], sway=0.15)       # thu gươm về thế thủ
+    hold(g_defy, HIT2, BLOW - 1, G[0] + 0.004, G[1], sway=0.2, beat=5)      # Fell bị đánh: Gerwin thét lên
+    g_defy.face(HIT2, None)
     hurt.show(HIT1).cut(HIT1)
     hurt.at(HIT1, X1 + 0.015, 0.955, tilt=-4).at(HIT1 + 8, X1 + 0.075, 0.960, tilt=-9).at(HIT1 + 26, X1 + 0.200, 0.965, tilt=-6)
     hurt.show(HIT1 + 27, False)
@@ -269,10 +270,10 @@ def build():
     club2.walk(HIT1 + 14, HIT2 - 2, (0.840, 0.965), (G[0] + 0.215, 0.965), step=3, bob=0.006, rock=2.0)
     club2.at(HIT2, G[0] + 0.205, 0.965, tilt=8).at(HIT2 + 10, G[0] + 0.215, 0.965, tilt=0).at(1320, G[0] + 0.215, 0.965)
     club2.show(1321, False)
-    DOWN = (G[0] + 0.125, 0.985)                                           # Fell nằm gục trên ngưỡng cửa
-    hold(f_down, HIT2, 1392, *DOWN, sway=0.0, breathe=0.0)
-    cam(HIT2 + 6, door, G[0] + 0.060, 0.960, 0.300, at=0.74)                # Gerwin nhìn xuống Fell
-    cam(1320, door, G[0] + 0.064, 0.960, 0.285, at=0.74)
+    DOWN = (G[0] + 0.215, 0.988)                                           # Fell nằm gục bên ngưỡng cửa, đầu quay về phía chủ
+    hold(f_down, HIT2, 1392, *DOWN, flip=True, sway=0.0, breathe=0.0)
+    cam(HIT2 + 6, door, G[0] + 0.085, 0.960, 0.360, at=0.74)                # Gerwin và Fell nằm gục dưới chân
+    cam(1320, door, G[0] + 0.090, 0.960, 0.340, at=0.74)
 
     # sh8 (6s): một người lính vòng ra sau lưng, giáng gậy vào đầu Gerwin; anh ngã sấp xuống ngưỡng cửa bên cạnh Fell
     cam(1321, door, G[0] - 0.040, 0.945, 0.330, at=0.73)
@@ -281,22 +282,23 @@ def build():
     club3.at(1321, G[0] - 0.330, 0.962, flip=True, tilt=-4).at(BLOW - 4, G[0] - 0.160, 0.958, flip=True, tilt=-6)
     club3.at(BLOW, G[0] - 0.135, 0.958, flip=True, tilt=9).at(BLOW + 10, G[0] - 0.145, 0.958, flip=True, tilt=2)
     club3.at(1392, G[0] - 0.145, 0.958, flip=True).show(1393, False)
-    hold(g_down, BLOW, 1392, G[0] + 0.010, 0.962, sway=0.0, breathe=0.0)
-    cam(BLOW, door, G[0] + 0.040, 0.975, 0.360, at=0.68)
-    cam(1392, door, G[0] + 0.050, 0.975, 0.300, at=0.64)
+    hold(g_down, BLOW, 1392, G[0] - 0.055, 0.972, sway=0.0, breathe=0.0)   # ngã sấp, tay vươn về phía Fell
+    cam(BLOW, door, G[0] + 0.020, 0.975, 0.420, at=0.72)
+    cam(1392, door, G[0] + 0.040, 0.975, 0.360, at=0.675)
 
     # sh10 (11s): vẫn mắt Gerwin, nhìn ra sân: Ermyn quấn áo choàng xám của Odric, bị đặt lên ngựa trước một người lính;
     # cô ngoái lại nhìn về phía cửa; đoàn người quay đi, hình tối dần
     RID = (A[0] - 0.070, 0.990)
     for m in host:
         m.stand(1501, GO - 1, "doan", talk=False)
-    hold(rider, 1501, GO - 1, *RID, sway=0.25, beat=9)
-    HEAD = RID[1] - rider.h * 0.80 / yard.H
-    eye(1501, yard, RID[0] + 0.010, HEAD, 0.200, roll=9, soft=0.3)
-    eye(GO - 1, yard, RID[0] + 0.016, HEAD - 0.01, 0.172, roll=6, soft=0.3)
-    eye(GO, yard, RID[0] + 0.070, HEAD + 0.05, 0.260, roll=8, soft=0.3)
-    eye(1632, yard, RID[0] + 0.110, HEAD + 0.05, 0.275, roll=11, soft=0.3)
-    rider.show(GO).walk(GO, 1632, RID, (RID[0] + 0.30, RID[1] - 0.006), step=5, bob=0.004, rock=0.8)
+    hold(rider, 1501, GO - 1, *RID, flip=True, sway=0.25, beat=9)              # bản vẽ: ngựa quay sang trái
+    HEAD = RID[1] - rider.h * 0.90 / yard.H
+    FACE = RID[0] - 0.05 * rider.w                                         # gương mặt Ermyn (ngồi sau người lính)
+    eye(1501, yard, FACE + 0.010, HEAD, 0.200, roll=9, soft=0.3)
+    eye(GO - 1, yard, FACE + 0.016, HEAD - 0.01, 0.172, roll=6, soft=0.3)
+    eye(GO, yard, FACE + 0.070, HEAD + 0.05, 0.260, roll=8, soft=0.3)
+    eye(1632, yard, FACE + 0.110, HEAD + 0.05, 0.275, roll=11, soft=0.3)
+    rider.show(GO).walk(GO, 1632, RID, (RID[0] + 0.30, RID[1] - 0.006), step=5, bob=0.004, rock=0.8, flip=True)
     rider.show(1633, False)
     for i, m in enumerate(host):
         (u0, v0), k = m.l2, m.k2
@@ -340,7 +342,7 @@ def build():
             u, v = along(s)
             k = k1(v) * (m.k2 if m else 1.0)
             up = (n + i) % 2
-            c.at(f, u, v, k, tilt=0.8 if up else -0.8, lift=0.0015 * up, flip=bool(m))    # ngựa vốn đã quay sang phải
+            c.at(f, u, v, k, tilt=0.8 if up else -0.8, lift=0.0015 * up, flip=True)
             if m:
                 m.light(f, u, v, k, flip=True, cut=f == 1633)
             n += 1

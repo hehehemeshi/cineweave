@@ -1,6 +1,8 @@
 """Tách nền giấy kem của các bản vẽ truyện tranh thành hình cắt rời trong suốt (art/comic/ch).
 
 python tools/comic_cutouts.py [tên hình ...]     không nêu tên: làm lại tất cả     (phông nền: tools/comic_plates.py)
+
+Bảng TONE: các hình lính đổi màu râu tóc (đen, hoa râm, vàng rơm, nâu), làm từ hình cắt đã có. Bảng EYES: hình có mắt nhắm lại.
 """
 import json
 import sys
@@ -42,7 +44,7 @@ CH = {
     "gerwin_defy": ("comic-v7/gerwin_defy.png", []), "gerwin_strike": ("comic-v7/gerwin_strike.png", []),
     "gerwin_down": ("comic-v7/gerwin_down.png", []),
     "ermyn_bed_sleep": ("comic-v7/ermyn_bed_sleep.png", []), "ermyn_bed_plead": ("comic-v7/ermyn_bed_plead.png", []),
-    "fell_alert": ("comic-v7/fell_alert.png", []), "fell_leap": ("comic-v7/fell_leap.png", []),
+    "fell_leap": ("comic-v7/fell_leap.png", []),
 }
 
 
@@ -65,7 +67,7 @@ def shade(im, rects):
 
 
 FOOT = 0.14                                                    # phần dưới cùng của hình (theo chiều cao) có thể có bóng gạch dưới chân
-PLAIN = {"fell_sit", "fell_stand", "fell_lie", "fell_alert", "fell_leap"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
+PLAIN = {"fell_sit", "fell_stand", "fell_lie", "fell_leap"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
 
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
@@ -76,6 +78,58 @@ GLOW = {"soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 
 # tên hình -> các điểm (x, y) nằm trong mảng giấy bị nét mực vây kín (khoảng giữa bốn chân ngựa và bóng gạch dưới đất): mảng
 # giấy chứa điểm đó cũng là nền
 HOLES = {"rider_ermyn": [(0.48, 0.80), (0.635, 0.80)]}
+
+
+# hình mới -> (hình gốc, vùng đầu (x0, y0, x1, y1) theo tỉ lệ hình cắt, màu râu tóc mới). Cùng một bản vẽ, chỉ đổi màu râu
+# tóc: để một đoàn lính không toàn những người giống hệt nhau mà nét vẽ vẫn là một.
+TONE = {"soldier_k": ("soldier", (0.35, 0.03, 0.80, 0.215), "black"), "soldier_g": ("soldier", (0.35, 0.03, 0.80, 0.215), "grey"),
+        "soldier_b_y": ("soldier_b", (0.35, 0.03, 0.80, 0.22), "fair"), "soldier_c_n": ("soldier_c", (0.24, 0.207, 0.625, 0.285), "brown"),
+        "soldier_club_k": ("soldier_club", (0.35, 0.235, 0.56, 0.32), "black"),
+        "soldier_club_g": ("soldier_club", (0.35, 0.235, 0.56, 0.32), "grey")}
+
+
+# hình mới -> (hình gốc, các con mắt cần khép: (tâm, bán kính ngang dọc) tính bằng điểm ảnh của hình cắt)
+EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # Fell bị đánh gục: mắt nhắm
+
+
+def shut_eyes(im, eyes):
+    """Khép các con mắt trong hình cắt im (BGRA): phủ lông quanh mắt lên con ngươi rồi kẻ một nét mi cong."""
+    for (cx, cy), (rx, ry) in eyes:
+        ring = np.zeros(im.shape[:2], np.uint8)
+        cv2.ellipse(ring, (cx, cy + ry), (rx + 8, ry + 8), 0, 0, 180, 255, -1)       # lấy màu lông ngay dưới mắt
+        cv2.ellipse(ring, (cx, cy), (rx, ry), 0, 0, 360, 0, -1)
+        px = im[..., :3][ring > 0]
+        fur = np.median(px[px.sum(1) > 150], axis=0)
+        m = np.zeros(im.shape[:2], np.float32)
+        cv2.ellipse(m, (cx, cy), (rx, ry), 0, 0, 360, 1.0, -1)
+        m = cv2.GaussianBlur(m, (0, 0), 1.6)[..., None]
+        im[..., :3] = (im[..., :3] * (1 - m) + fur * m).astype(np.uint8)
+        cv2.ellipse(im, (cx, cy - ry // 3), (rx - 2, ry - 2), 0, 12, 168, (18, 14, 14, 255), 4, cv2.LINE_AA)
+    return im
+
+
+def tone(im, box, how):
+    """Đổi màu râu tóc trong vùng đầu box của hình cắt im (BGRA): nâu sang đen, hoa râm hoặc vàng rơm; hoa râm sang nâu.
+    Nét mực giữ nguyên."""
+    h, w = im.shape[:2]
+    x0, y0, x1, y1 = int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)
+    roi = im[y0:y1, x0:x1, :3]
+    H, S, V = cv2.split(cv2.cvtColor(roi, cv2.COLOR_BGR2HSV).astype(np.float32))
+    hair = (H >= 2) & (H <= 17) & (S > 95) & (V > 45) & (V < 190)     # nâu, nâu đỏ: da thì sáng hơn, mực thì tối hơn
+    if how == "brown":                                                # râu hoa râm -> nâu
+        hair = (S < 62) & (V > 75) & (V < 228)
+    m = cv2.GaussianBlur(cv2.medianBlur(hair.astype(np.uint8), 5).astype(np.float32), (0, 0), 0.8)[..., None]
+    if how == "brown":
+        H, S, V = np.full_like(H, 9.0), np.full_like(S, 150.0), V * 0.62
+    elif how == "black":
+        S, V = S * 0.30, V * 0.40
+    elif how == "grey":
+        S, V = S * 0.10, np.clip(V * 1.12, 0, 255)
+    else:
+        H, S, V = np.full_like(H, 21.0), S * 0.80, np.clip(V * 1.45 + 12, 0, 255)
+    new = cv2.cvtColor(cv2.merge([H, S, V]).astype(np.uint8), cv2.COLOR_HSV2BGR)
+    roi[:] = (roi * (1 - m) + new * m).astype(np.uint8)
+    return im
 
 
 def flood(im, erase=(), glow=(), holes=()):
@@ -165,9 +219,16 @@ def main():
     only = sys.argv[1:]
     known = OUT / "ch" / "boxes.json"
     boxes = json.loads(known.read_text()) if only and known.exists() else {}
-    for name in only or CH:
-        src, erase = CH[name]
-        im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN, GLOW.get(name, ()), HOLES.get(name, ()))
+    for name in only or list(CH) + list(TONE) + list(EYES):
+        if name in TONE:                                                    # biến thể màu râu tóc của một hình cắt đã có
+            base, box, how = TONE[name]
+            im, boxes[name] = tone(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), box, how), boxes[base]
+        elif name in EYES:                                                  # cùng hình, mắt nhắm
+            base, eyes = EYES[name]
+            im, boxes[name] = shut_eyes(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), eyes), boxes[base]
+        else:
+            src, erase = CH[name]
+            im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN, GLOW.get(name, ()), HOLES.get(name, ()))
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng

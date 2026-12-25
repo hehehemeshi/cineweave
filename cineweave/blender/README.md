@@ -1,24 +1,29 @@
-# CineWeave × Blender (thử nghiệm, cảnh s1-1)
+# CineWeave × Blender (thử nghiệm, cảnh s1-1 và s1-2)
 
 Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
 Blender lo bố cục, máy quay và ghép lớp.
 
 ## Hướng hiện tại: truyện tranh động, khung dọc 9:16
 
-Phim mẫu: `samples/s1-1_truyen-tranh.mp4` (cả cảnh s1-1: 144 giây, 10 shot, 1080×1920, có giọng đọc, phụ đề, nhép miệng).
+Phim mẫu, đều 1080×1920, có giọng đọc, phụ đề, nhép miệng:
+- `samples/s1-1_truyen-tranh.mp4`: cả cảnh s1-1 (ban ngày, 144 giây, 10 shot).
+- `samples/s1-2_truyen-tranh.mp4`: cả cảnh s1-2 (nửa đêm, 148 giây, 11 shot, 13 người và 3 con vật).
 
 | Phần | Cách làm |
 |---|---|
-| Tranh | Phông nền và nhân vật cùng một nét truyện tranh (mực đen, màu phẳng), vẽ một lần bằng Qwen-Image-Edit-2509 trên GPU của Kaggle (`design/colab/cell.py`, `design/colab/run.py`). Bản vẽ gốc: `samples/thiet-ke/comic-v*/`. Mỗi dáng là một bản vẽ riêng, vẽ theo tấm chuẩn của nhân vật để giữ mặt, tóc, trang phục |
+| Tranh | Phông nền và nhân vật cùng một nét truyện tranh (mực đen, màu phẳng), vẽ một lần bằng Qwen-Image-Edit-2509 trên GPU của Kaggle (`design/colab/cell.py`; danh sách bản vẽ của từng đợt khai trong `tools/comic_jobs.py`, ghép thành `design/colab/run.py`). Bản vẽ gốc: `samples/thiet-ke/comic-v*/`. Mỗi dáng là một bản vẽ riêng, vẽ theo tấm chuẩn của nhân vật để giữ mặt, tóc, trang phục |
 | Làm nét | `tools/upscale4x.py`: Real-ESRGAN bản anime, chạy CPU |
-| Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/` |
-| Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/` |
-| Nhép miệng | `tools/comic_mouths.py` ghép ba khẩu hình khép/hé/mở vào từng bản vẽ có thoại; khẩu hình còn thiếu do model vẽ lại trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo từng âm tiết của giọng đọc |
-| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/s1-1.wav` + `.json` |
-| Dựng | `scenes/s1_1_comic.py` trên `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+| Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/`. Từ một hình cắt còn làm ra hình khác mà không vẽ lại: lính đổi màu râu tóc để một đoàn người không lặp mặt (bảng `TONE`), con vật nhắm mắt (bảng `EYES`) |
+| Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/`. Phông đêm (`yard_night`, `door_night`) là chính phông ban ngày nhuộm ánh trăng, thêm sao và trăng bằng mã. Đạo cụ nhỏ vẽ bằng mã: `tools/comic_props.py` (cánh cửa đóng) |
+| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại, theo một trong ba cách: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc bẻ chính bản vẽ: xoay hàm dưới quanh khoé miệng (mặt nghiêng), hạ môi dưới giữa hai khoé miệng (mặt có râu). Hai cách sau chạy tại chỗ, không cần GPU (dùng ở s1-2). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo từng âm tiết của giọng đọc |
+| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json` |
+| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+| Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
-- Có khẩu hình cho 6 bản vẽ; dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
+- Có khẩu hình cho 12 bản vẽ (mỗi cảnh 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
+- Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh; Ermyn lúc ngủ vẫn chống tay (chưa có bản vẽ nằm hẳn xuống).
+- Bảy người lính trong đoàn dùng ba bản vẽ, khác nhau ở màu râu tóc.
 - Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng.
 - Chưa có nhạc và tiếng động.
 
@@ -55,8 +60,15 @@ Cần Python 3.13 và `pip install bpy` (Blender 5.3 dạng module, render bằn
 python tools/comic_cutouts.py                  # hình cắt rời -> art/comic/ch/
 python tools/comic_plates.py                   # phông nền dọc -> art/comic/bg/
 python tools/comic_mouths.py --sheet m.png     # khẩu hình -> art/comic/ch/<hình>__open|half|shut.png, kèm bảng kiểm tra
+python tools/comic_props.py                    # đạo cụ vẽ bằng mã (cánh cửa đóng của s1-2) -> art/comic/ch/
 python render_flat.py s1_1_comic --still 760   # xem thử một khung -> out/s1-1-comic/still_0760.png
 python render_flat.py s1_1_comic               # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
+# máy 4 nhân: chia hai nửa cho hai tiến trình chạy song song (mỗi tiến trình 2 luồng), xong thì ghép phim
+python render_flat.py s1_2_comic --frames --threads 2 --only 1 888 &
+python render_flat.py s1_2_comic --frames --threads 2 --only 889 1776 &
+wait; python render_flat.py s1_2_comic --encode  # -> out/s1-2-comic/s1-2-comic.mp4
+# vẽ thêm bản vẽ mới trên Kaggle: khai trong tools/comic_jobs.py rồi ghép thành file chạy
+python tools/comic_jobs.py s1-2-poses --kaggle kaggle_run.py
 
 # các hướng trước
 python build_assets.py              # dựng lại thư viện khối 3D + ảnh xem trước library/preview/
@@ -78,7 +90,7 @@ python render_flat.py s1_1_flat                           # ghép và render -> 
 
 - `elements.json`: thông số dựng khối của từng Element (id khớp `07-san-xuat/generations.json`).
 - `cwb/`: thư viện (vật liệu, nhân vật khớp, bối cảnh, sân khấu, máy quay).
-- `scenes/s1_1.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
+- `scenes/s1_1.py` (bản dựng khối), `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
 - `layout/s1-1/<shot>/`: `bg_line` (nét), `bg_depth` (độ sâu), `blockout` (tham khảo), `figures.json` (khung bao nhân vật).
 - `ART.md`: quy cách tranh và prompt cho bước 4.
 
