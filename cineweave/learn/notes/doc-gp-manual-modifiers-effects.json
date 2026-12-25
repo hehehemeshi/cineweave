@@ -1,0 +1,1400 @@
+{
+ "source": {
+  "id": "doc:gp-manual-modifiers-effects",
+  "kind": "doc",
+  "title": "Blender Manual - Grease Pencil: modifiers, visual effects and animation tools",
+  "channel": "Blender Manual",
+  "url": "https://docs.blender.org/manual/en/latest/grease_pencil/index.html",
+  "area": "blender-gp",
+  "software_seen": "Blender 5.3 Manual (docs.blender.org/manual/en/latest, read 2026-12-25)",
+  "pages": [
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/smooth.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/thickness.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/offset.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/lattice.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/armature.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/weight_paint/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/hook.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/opacity.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/hue_saturation.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/outline.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/envelope.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/mirror.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/array.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/dash.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/subdivide.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/simplify.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/multiple_strokes.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/length.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/texture_mapping.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/blur.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/colorize.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/glow.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/rim.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/shadow.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/pixelate.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/swirl.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/wave_distortion.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/flip.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/multiframe.html"
+  ]
+ },
+ "summary": "Reference notes from the Blender 5.3 manual on what can be layered on top of finished Grease Pencil strokes. Modifiers come in four groups (Edit, Generate, Deform, Color), stack non-destructively and are scoped by shared Influence filters (layer, material, pass index, vertex group, curve along stroke). The ones that matter most for 2D character work are Noise with Randomize (line boil), Build (draw-on reveals driven by stored point order), Time Offset (loops and Fixed Frame pose switching), Armature/Lattice/Hook (cut-out deformation), and Opacity/Tint/Hue-Saturation for grading. Visual Effects (Blur, Colorize, Glow, Rim, Shadow, Pixelate, Swirl, Wave Distortion, Flip) filter the whole object as an image with pixel-based sizes and cannot be limited to layers or applied. The animation tools cover Interpolate / Interpolate Sequence for breakdowns, blank/duplicate/delete keyframe operators, Multiframe editing and baking object transforms. The manual documents option meanings but almost no default values.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Grease Pencil has its own modifier set in four groups: Edit (change other data such as vertex groups or timing rather than shape), Generate (add or rebuild geometry), Deform (reshape without adding points) and Color (change output colour). They are non-destructive, stack in order, and custom ones can be built with Geometry Nodes.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A modifier can be applied with 'Apply (Active Keyframe)' (Ctrl-A, current keyframe only) or 'Apply (All Keyframes)'. Applying one that is not first in the stack ignores stack order (it is evaluated as if it were first) and can give a different result from what was displayed.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Most modifiers share Influence filters: Layer / Group, Layer Pass, Material, Material Pass, Vertex Group, and Custom Curve (a falloff curve varying the effect from stroke start to stroke end). Each filter has an Invert toggle; which filters exist depends on the modifier.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Type anchors found on the modifier pages (lower-cased, to be verified against bpy): greasepencilnoisemodifier, greasepencilsmoothmodifier, greasepencilthickmodifierdata, greasepenciloffsetmodifier, greasepencilopacitymodifier, greasepenciltintmodifier, greasepencilcolormodifier (Hue/Saturation), greasepencilbuildmodifier, greasepenciltimemodifier, greasepencillatticemodifier, greasepencilarmaturemodifier, greasepencilhookmodifier, greasepenciloutlinemodifier, greasepencilenvelopemodifier, greasepencilmirrormodifier, greasepencilarraymodifier, greasepencildashmodifierdata, greasepencillineartmodifier, greasepencilsubdivmodifier, greasepencilsimplifymodifier, greasepencilmultiplymodifier (Multiple Strokes), greasepencillengthmodifier, greasepenciltexturemodifier.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Noise modifier: four independent amounts - Position (point location), Strength (point opacity), Thickness (point thickness) and UV (UV rotation) - plus Noise Scale (frequency of the noise along the stroke), Noise Offset (slides the noise pattern along strokes) and Seed.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Noise > Randomize makes the noise change over time. Mode 'Steps' picks a new random value every 'Step' frames; Mode 'Keyframes' changes it only when a new Grease Pencil keyframe is reached. This implies the pattern does not change over time while Randomize is off.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Smooth modifier: 'Affect' selects any combination of Position, Strength, Thickness and UV; 'Factor' is the smoothing strength; 'Repeat' is the number of iterations (high values lower playback FPS); 'Keep Shape' tries to preserve the overall form; 'Smooth Ends' also smooths the stroke ends.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/smooth.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Thickness modifier: with 'Uniform Thickness' on, 'Thickness' sets one absolute thickness for all points of the affected strokes; with it off, 'Thickness Factor' adjusts the existing per-point thickness up or down.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/thickness.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Offset modifier, General: Location, Rotation and Scale (X, Y, Z) applied to the strokes relative to the object origin.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/offset.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Offset modifier, Advanced: Mode Random (random per-stroke values, with Seed and Uniform Scale), Layer, Stroke (by draw order) or Material; per-element Offset, Rotation and Scale; and for the three non-random modes a Step (how many elements are grouped together) and an Offset (which element the progression starts at).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/offset.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lattice modifier: 'Object' is the Lattice that deforms the strokes and 'Strength' blends between original and deformed positions. Selecting the Grease Pencil objects, then the lattice last, and using Ctrl-P > Lattice Deform adds the modifier and parents in one go.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/lattice.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Armature modifier: 'Object' is the armature; 'Bind to' offers Vertex Groups (a bone deforms the points of the vertex group with the same name, weighted per point; precise but slower to set up) and Bone Envelopes (bones deform points within their envelope radius and distance). The modifier's own Vertex Group field only matters when two or more Armature modifiers are mixed.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/armature.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Point weights exist mainly for rigging strokes in cut-out animation: vertex groups define how strongly each bone influences each point. In Weight Paint mode blue means weight 0 and red means fully weighted; painting creates the active vertex group if needed.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/weight_paint/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hook modifier: an 'Object' (empty, bone or any object) pulls stroke points with it; 'Strength' runs from 0 (no effect) to 1 (points follow fully); Falloff has a Type, a Radius and 'Uniform Falloff' for non-uniformly scaled objects. It records original point indices, so modifiers that generate points must come after it in the stack.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/hook.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Opacity modifier: alpha is stored per point. Mode is Stroke & Fill, Stroke, Fill or Hardness (affects transparency from stroke centre to border). 'Uniform Opacity' replaces all point alphas with the absolute 'Strength'; otherwise 'Opacity Factor' scales them: 1.0 keeps the original alpha, below 1 is more transparent, above 1 more opaque, and 2.0 makes points fully opaque.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/opacity.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Tint modifier: Mode Stroke & Fill, Stroke or Fill; 'Strength' 0 keeps the original colour and 1.0 replaces it completely with the tint, while values above 1 also raise point alpha (2.0 = fully opaque). Tint Type 'Uniform' uses one Color.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Tint Type 'Gradient' mixes in a Color Ramp positioned by an Object (usually an empty; its position and rotation define the centre) and a Radius giving the reach of the effect. The manual's samples use Radius 1, 5 and 10 at Strength 1.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hue/Saturation modifier: Mode Stroke & Fill, Stroke or Fill. Hue maps the full 360 degree rotation onto 0-1, where 0 (-180 degrees) and 1 (+180 degrees) give the same result; Saturation 0 removes colour (greyscale) and values above 1 boost it; Value darkens or lightens.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/hue_saturation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Build modifier reveals or hides strokes over a frame range. Mode: Sequential (one stroke at a time, in order), Concurrent (several strokes at once) or Additive (only builds strokes that are new compared with the previous keyframe, assuming Additive Drawing was used). Transition (Sequential/Concurrent): Grow (points appear first to last), Shrink (points disappear from the end backwards) or Vanish (points disappear first to last).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Build > Timing: 'Natural Drawing Speed' replays the recorded stylus speed (Speed Factor, Maximum Gap in seconds; Sequential and Additive only); 'Number of Frames' gives a maximum 'Frames' length plus a 'Delay' in frames after each keyframe (cut short if another Grease Pencil keyframe arrives first); 'Percentage Factor' exposes a manual 'Factor' from 0 to 1. Concurrent mode adds Time Alignment: Align Start or Align End.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Build extras: Custom Range (Start, End frames) limits when the modifier acts; Fade (Factor, Thickness, Opacity, Weight Output) fades the tip of the stroke being built; 'Object' orders stroke appearance by distance to an object.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reversing a stroke with Switch Direction does not change how it looks but changes order-dependent behaviour such as the Build modifier, which follows the stored point order.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Outline modifier replaces each stroke by a new stroke tracing its perimeter. Options: Thickness (of the generated outline), Keep shape (keeps the perimeter inside the original stroke's extent), Subdivisions, Sample Length (accuracy of the conversion), Outline Material, and Target Object (controls where the generated cyclic strokes start).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/outline.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Envelope modifier joins every point to the point n positions further along with straight segments, forming an 'envelope'. Mode Deform replaces the stroke with the envelope shape, Segments adds the segments and keeps the original, Fill adds them without the original. Options: Spread Length (n), Thickness, Strength (opacity), Material Index, Skip Segments.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/envelope.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Mirror modifier mirrors strokes across the object origin along local X, Y and/or Z; the manual counts one axis as a single mirror, two axes as four mirrors and three as eight. An 'Object' (usually an empty) can supply the mirror centre and axes instead.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/mirror.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Array modifier: 'Count' is the total number of copies; 'Material Override' is a material index for the copies (0 keeps original materials). Offsets combine Relative Offset (multiples of the bounding-box size), Constant Offset (fixed distance) and Object Offset (transform taken from another object). Randomize adds per-copy Offset, Rotation and Scale with Uniform Scale and Seed. Stroke depth order affects how copies overlap.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/array.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Dot Dash modifier cuts strokes into a repeating pattern. 'Offset' shifts the pattern start; each Segment has Dash (number of consecutive original points kept), Gap (points skipped afterwards), Radius and Opacity (factors on the original point values), Material Index (-1 keeps the existing material) and Use Cyclic (close the piece).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/dash.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Line Art modifier generates strokes from 3D geometry (Source Type Scene, Collection or Object; Mesh, Text, Curve, Surface and Curves objects). It needs an active camera and only produces lines for parts visible from it. Output goes to a chosen Layer and Material with a Line Radius and Opacity; 'Fill Strokes' produces filled shapes instead of outlines.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Line Art edge types: Contour (or Silhouette / Individual Silhouette), Crease (with Crease Threshold), Intersections, Material Borders, Edge Marks, Loose, Light Contour and Cast Shadow (both from a reference Light Object). Each Line Art modifier recomputes occlusion for the whole scene, so several of them are slow unless later ones enable 'Use Cache'. Results can be baked; 'Clear Baked Line Art' also deletes hand-drawn strokes in the baked frame range.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Subdivide modifier inserts points between existing points. Subdivision Type 'Catmull-Clark' subdivides and smooths, 'Simple' only subdivides; 'Subdivisions' is the recursion level.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/subdivide.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Simplify modifier removes points: Fixed (drops every other point, 'Iterations' times), Adaptive (Ramer-Douglas-Peucker with a 'Factor'; samples shown at 0.1, 0.5 and 1), Sample (rebuilds the stroke with a fixed 'Length' between points and a 'Sharp Threshold' to keep corners) or Merge (merges points closer than 'Distance').",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/simplify.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Multiple Strokes modifier adds parallel copies around each stroke: Duplicates (number of extra strokes), Distance, Offset (bias towards inner or outer side), and an optional Fade (Center, Thickness, Opacity) so copies thin out or fade.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/multiple_strokes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Length modifier extends or shrinks stroke ends: Mode Absolute (geometry units) or Relative (ratio of stroke length); Start and End amounts (negative shrinks); optional Curvature so the extension follows the stroke's bend; Random Offsets with a Randomize 'Step' in frames.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/length.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Texture Mapping modifier moves texture UVs: for Stroke - Fit Method (Constant Length or Stroke Length), UV Offset, Rotation (limited to -90..90 degrees) and Scale; for Fill - Fill Rotation, Offset X/Y and Scale.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/texture_mapping.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Time Offset modifier shifts which Grease Pencil keyframe is shown. Mode: Regular (offset forward), Reverse (plays backwards), Fixed Frame (shows the frame number in 'Frame' regardless of the playhead; the value must be animated to change drawings), Ping Pong (forward then backward loop) and Chain (several mode segments played one after another, each with a Repeat count).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Time Offset options: Frame Offset (frames to shift by), Scale (playback speed; 1 equals the scene rate), Keep Loop (wraps the end back to the start so the animation cycles) and Custom Range (Frame Start / End restrict playback to a sub-range).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Uses the manual gives for Time Offset: de-synchronising duplicated objects so copies do not move in unison, looping a short range of drawings (walks, smoke, rain), and switching between pre-drawn poses such as mouth shapes with Fixed Frame.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Visual Effects (Properties > Visual Effects) treat the whole Grease Pencil object as an image: they cannot be limited to a layer, material or vertex group, and cannot be applied. They are real-time viewport effects that can be used in final renders, but the manual recommends the Compositor when precision matters.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blur effect: Gaussian blur with Samples (0 turns it off), Size X/Y in pixels, Rotation, and 'Use Depth of Field' (blur amount from the camera's focal distance; camera view only). The manual's samples use Samples 8 with sizes 10, 50 and 100.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/blur.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colorize effect: Mode Grayscale, Sepia, Duotone (Low Color and High Color), Transparent, or Custom (one tint Color), with a Factor controlling the mix.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/colorize.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Glow effect: Mode Luminance (glow from the whole object, limited by Threshold; 1 means nothing glows) or Color (glow only from one 'Select Color'); Glow Color, Blend Mode, Opacity, Size X/Y in pixels, Rotation, Samples (0 disables the blur) and 'Glow Under' (the glow affects only alpha areas, read here as: around rather than over the drawing).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/glow.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rim effect fakes a rim light by offsetting a masked colour silhouette of the object: Rim Color, Mask Color (a colour left untouched), Blend Mode, Offset X/Y in pixels, and Blur X/Y with Samples (0 = no blur). The sample images use blend mode Add and a black Mask Color.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/rim.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shadow effect draws a coloured silhouette of the object behind it: Shadow Color, Offset X/Y in pixels, Scale X/Y, Rotation (around the object centre, or around another object with 'Object Pivot'), Blur X/Z with Samples (0 = hard shadow), and an optional Wave Effect (Orientation, Amplitude, Period, Phase).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/shadow.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pixelate effect: Size X/Y of the resulting blocks and an Anti-aliasing toggle; samples shown at 20, 100 and 200 px.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/pixelate.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Swirl effect twists the image around an 'Object' used as centre, with Radius and Angle (0 = no swirl); samples use Radius 100 px at 15, 45 and 90 degrees.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/swirl.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wave Distortion effect: Orientation (horizontal or vertical), Amplitude, Period and Phase (shifts the wave across the object); samples use Amplitude 10 and 30.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/wave_distortion.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Flip effect displays the object mirrored on the Horizontal and/or Vertical axis without changing its data.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/flip.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Type anchors on the effect pages (lower-cased, to be verified against bpy): shaderfxblur, shaderfxcolorize, shaderfxflip, shaderfxglow, shaderfxpixel, shaderfxrim, shaderfxshadow, shaderfxswirl, shaderfxwave.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Interpolate tool (Draw/Edit Mode, Ctrl-E): with the playhead between two Grease Pencil keyframes, click-dragging left to right sets an interpolation factor and creates one new breakdown keyframe whose strokes are blended between the two neighbours. Settings: Layer (Active or All), Only Selected (Edit Mode), Exclude Breakdowns, Flip Mode (Automatic tries to pair stroke directions), Smooth and Iterations.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When the two source strokes have different curve types the result type follows a priority: NURBS, then Bezier, then Catmull-Rom, then Polyline.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Interpolate Sequence (Shift-Ctrl-E) fills the whole gap between the previous and next keyframe with breakdown keyframes. 'Step' is the number of frames between generated frames; other options are Layer, Only Selected, Exclude Breakdowns, Flip Mode, Smooth, Iterations and Type (the interpolation method).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Animation > Insert Blank Keyframe (Shift-I) adds an empty keyframe on the active layer at the current frame, or on the next frame if the current one already has a key; an 'All Layers' option does it for every layer.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Duplicate Active Keyframe copies the strokes of the most recent keyframe to the current frame (Active layer or All). Delete Active Keyframe (Alt-I) removes the current or most recent keyframe; the all-layers variant is Shift-Delete.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Object > Animation > Bake Object Transform to Grease Pencil converts object-level transform animation over a frame range into Grease Pencil keyframes (options Start/End Frame, Step, Only Selected Keyframes, Target Frame, Projection Type).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Operator anchors on the animation tools page (to be verified against bpy): grease-pencil insert-blank-frame, frame-duplicate, delete-frame, interpolate-sequence, bake-grease-pencil-animation.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Multiframe (toggle next to the mode selector) makes drawing, editing, sculpting and weight painting act on all selected keyframes at once; new strokes, including Fill tool results, are added to every selected keyframe. 'Use Falloff' fades the effect away from the current frame with a curve. Not every operator supports it.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/multiframe.html"
+  }
+ ],
+ "skills": [
+  {
+   "name": "gp-modifier-stack-and-influence-filters",
+   "title": "Scope and order Grease Pencil modifiers with Influence filters",
+   "vi": "Giới hạn phạm vi và sắp thứ tự modifier Grease Pencil bằng bộ lọc Influence",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Make a modifier touch only the intended strokes (e.g. only ink lines) and keep the stack predictable.",
+   "steps": [
+    "Add the modifier in Properties > Modifiers; note which of the four groups it belongs to (Edit, Generate, Deform, Color).",
+    "Open its Influence panel and restrict by Layer / Group, Layer Pass, Material, Material Pass or Vertex Group.",
+    "Use the Invert toggle next to a filter to target everything except that item.",
+    "Enable Custom Curve when the effect should fade along each stroke from start to end.",
+    "Order the stack deliberately: deformers that depend on original point indices (Hook) before generators.",
+    "Leave modifiers live for animation; apply only when the result must become editable strokes."
+   ],
+   "why": "By default a modifier acts on every stroke of the object; the shared Influence filters are the only way to separate, say, wobbling outlines from steady fills inside one object.",
+   "pitfalls": [
+    "Applying a modifier that is not first in the stack evaluates it as if it were first.",
+    "'Apply (Active Keyframe)' bakes only the current keyframe; other drawings lose the effect once the modifier is gone.",
+    "Not every modifier has every filter."
+   ],
+   "tools": [
+    "Properties > Modifiers",
+    "Modifier > Influence: Layer / Group, Layer Pass, Material, Material Pass, Vertex Group, Custom Curve",
+    "Modifier header Specials: Apply (Active Keyframe) Ctrl-A, Apply (All Keyframes)"
+   ],
+   "params": {
+    "groups": "Edit | Generate | Deform | Color",
+    "filters": "Layer/Group, Layer Pass, Material, Material Pass, Vertex Group, Custom Curve"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "four modifier groups, non-destructive stack"
+    },
+    {
+     "obs": 2,
+     "what": "shared Influence filters with Invert"
+    },
+    {
+     "obs": 1,
+     "what": "apply variants and stack-order warning"
+    },
+    {
+     "obs": 13,
+     "what": "generators must come after Hook"
+    },
+    {
+     "obs": 3,
+     "what": "type anchors for the modifiers"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-noise-modifier-line-boil",
+   "title": "Automatic line boil with the Noise modifier",
+   "vi": "Tạo nét rung (line boil) tự động bằng modifier Noise",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Give held drawings a hand-drawn wobble without generating extra drawings.",
+   "steps": [
+    "Add a Noise modifier and restrict it to the line layer or ink material through Influence.",
+    "Set a small Position amount for the wobble; add a little Thickness for line-weight flicker; leave Strength and UV at 0 unless opacity or texture jitter is wanted.",
+    "Use Noise Scale to choose between broad, slow waves and fine jitter along the stroke.",
+    "Enable Randomize, Mode 'Steps', and set Step to the number of frames each wobble state lasts (2 matches drawings on twos).",
+    "Use Mode 'Keyframes' instead when the wobble should change only when the drawing changes.",
+    "Change Seed to get a different pattern on duplicated objects."
+   ],
+   "why": "The modifier offsets point attributes with a noise pattern; re-seeding it every few frames imitates retracing the same drawing, and holding each state for several frames keeps it from flickering on every frame.",
+   "pitfalls": [
+    "Without Randomize the noise is static and reads as a distorted line, not a boil.",
+    "The manual gives no recommended magnitudes; start very low and compare against stroke thickness.",
+    "Noise on a fill layer makes colour edges drift away from the outline; filter it to lines or apply the same modifier settings to both."
+   ],
+   "tools": [
+    "Modifiers > Deform > Noise",
+    "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Seed",
+    "Noise > Randomize: Mode (Steps | Keyframes), Step"
+   ],
+   "params": {
+    "randomize_mode": "Steps | Keyframes",
+    "step": "frames per random state; 2 = boil on twos (inferred)",
+    "channels": "Position, Strength, Thickness, UV"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "the four noise amounts, scale, offset, seed"
+    },
+    {
+     "obs": 5,
+     "what": "Randomize modes and Step in frames"
+    },
+    {
+     "obs": 2,
+     "what": "restrict to layer/material"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-subdivide-smooth-coded-strokes",
+   "title": "Soften sparse coded strokes with Subdivide, Smooth and Simplify",
+   "vi": "Làm mượt nét vẽ bằng mã có ít điểm với Subdivide, Smooth và Simplify",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Turn polygonal point lists into fluid lines, or thin out over-dense strokes for speed.",
+   "steps": [
+    "Add a Subdivide modifier (Catmull-Clark to add points and round, Simple to add points only) with a low Subdivisions level.",
+    "Add a Smooth modifier after it: tick Position (and Thickness to even out line weight), set Factor and a small Repeat.",
+    "Enable Keep Shape if the smoothed line shrinks away from the intended form; enable Smooth Ends only if tips may move.",
+    "For heavy strokes add Simplify: Adaptive with a small Factor, or Sample with a Length and a Sharp Threshold to protect corners."
+   ],
+   "why": "Deform modifiers cannot invent points, so smoothing a 6-point polygon changes little; subdividing first gives Smooth something to work on, and both stay non-destructive.",
+   "pitfalls": [
+    "High Smooth Repeat values reduce playback FPS.",
+    "Smoothing Position pulls corners in and shrinks shapes; closed fill outlines may stop matching their line art.",
+    "Simplify 'Fixed' deletes every other point blindly and can break sharp corners."
+   ],
+   "tools": [
+    "Modifiers > Generate > Subdivide (Subdivision Type, Subdivisions)",
+    "Modifiers > Deform > Smooth (Affect, Factor, Repeat, Keep Shape, Smooth Ends)",
+    "Modifiers > Generate > Simplify (Fixed | Adaptive | Sample | Merge)"
+   ],
+   "params": {
+    "subdivision_type": "Catmull-Clark | Simple",
+    "smooth_affect": "Position, Strength, Thickness, UV",
+    "simplify_adaptive_samples": "Factor 0.1, 0.5, 1"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "subdivision types"
+    },
+    {
+     "obs": 6,
+     "what": "Smooth options and FPS warning"
+    },
+    {
+     "obs": 30,
+     "what": "Simplify modes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-thickness-opacity-modifiers",
+   "title": "Rescale line weight and opacity with Thickness and Opacity modifiers",
+   "vi": "Chỉnh độ dày nét và độ mờ bằng modifier Thickness và Opacity",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Change the weight or transparency of a whole pass (or animate it) without rewriting point data.",
+   "steps": [
+    "Thickness modifier: enable Uniform Thickness and set Thickness for a constant-width line, or leave it off and use Thickness Factor to raise or lower the existing per-point thickness while keeping the taper.",
+    "Opacity modifier: choose Mode (Stroke & Fill, Stroke, Fill, Hardness).",
+    "Use Opacity Factor below 1 to fade, 1 to leave unchanged, up to 2 to force full opacity; or enable Uniform Opacity and set Strength for one absolute value.",
+    "Filter by layer or material in Influence; keyframe the factor for fades."
+   ],
+   "why": "Thickness and alpha are stored per point; these modifiers remap those stored values at evaluation time, so a fade-in or a bolder silhouette line is one animated number.",
+   "pitfalls": [
+    "Uniform Thickness discards the tapering written into the points.",
+    "Opacity Factor above 1 raises alpha rather than brightness; 2.0 removes all transparency variation."
+   ],
+   "tools": [
+    "Modifiers > Deform > Thickness (Uniform Thickness, Thickness, Thickness Factor)",
+    "Modifiers > Color > Opacity (Mode, Uniform Opacity, Strength, Opacity Factor)"
+   ],
+   "params": {
+    "opacity_factor": "1.0 = original, <1 more transparent, 2.0 = fully opaque",
+    "opacity_mode": "Stroke & Fill | Stroke | Fill | Hardness"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "uniform vs factor"
+    },
+    {
+     "obs": 14,
+     "what": "modes and factor scale"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-tint-hue-saturation-recolour",
+   "title": "Recolour passes with Tint and Hue/Saturation modifiers",
+   "vi": "Đổi màu cả lớp bằng modifier Tint và Hue/Saturation",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Derive shadow tones, night versions or warm light spill from the base palette without new materials.",
+   "steps": [
+    "Tint modifier: pick Mode (Stroke & Fill, Stroke, Fill), a Color and a Strength between 0 (unchanged) and 1 (fully replaced).",
+    "For a local light or shadow pool use Tint Type 'Gradient': set a Color Ramp, an Object (empty) as centre and a Radius.",
+    "Hue/Saturation modifier: shift Hue (0-1 scale covering 360 degrees), lower Saturation towards 0 for grey or raise it above 1, adjust Value for brightness.",
+    "Limit each modifier to the relevant layers or materials through Influence."
+   ],
+   "why": "Colour modifiers act on the output colour of the selected strokes or fills, so one palette can be graded per layer, per material or around a movable empty.",
+   "pitfalls": [
+    "Tint Strength above 1 also pushes alpha towards opaque (2.0 = fully opaque).",
+    "Hue is not in degrees: 0 and 1 are both a half-turn shift, which implies the neutral setting is the midpoint (inferred, verify the default).",
+    "A gradient tint needs the control object; its position and rotation define the effect centre."
+   ],
+   "tools": [
+    "Modifiers > Color > Tint (Mode, Strength, Tint Type Uniform | Gradient, Color / Color Ramp, Object, Radius)",
+    "Modifiers > Color > Hue/Saturation (Mode, Hue, Saturation, Value)"
+   ],
+   "params": {
+    "tint_strength": "0 = original, 1 = replaced, >1 raises alpha",
+    "tint_gradient_radius_samples": "1, 5, 10",
+    "hue_scale": "0-1 = 360 degrees; 0 and 1 equal",
+    "saturation": "0 = greyscale, >1 = more saturated"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "tint strength scale and modes"
+    },
+    {
+     "obs": 16,
+     "what": "gradient tint with object and radius"
+    },
+    {
+     "obs": 17,
+     "what": "Hue/Saturation scales"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-offset-modifier-variation",
+   "title": "Move, stagger or scatter strokes with the Offset modifier",
+   "vi": "Dịch, so le hoặc rải nét bằng modifier Offset",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Shift a set of strokes as a block, or give each stroke/layer/material a progressive or random offset (snow, confetti, exploded layers).",
+   "steps": [
+    "Use General Location / Rotation / Scale to transform all affected strokes about the object origin.",
+    "Open Advanced and choose Mode: Random, Layer, Stroke or Material.",
+    "Set the per-element Offset, Rotation and Scale.",
+    "In Random mode set Seed (and Uniform Scale for equal scaling on all axes); in the other modes set Step and Offset to control grouping and starting element.",
+    "Restrict with Influence filters."
+   ],
+   "why": "It transforms strokes after the fact relative to the object origin, so one drawn element can be repositioned or varied without touching its points, and the values can be keyframed.",
+   "pitfalls": [
+    "Everything pivots on the object origin, not on each stroke's own centre in the General section.",
+    "Stroke mode follows stroke draw order, so reordering strokes changes the result."
+   ],
+   "tools": [
+    "Modifiers > Deform > Offset: General (Location, Rotation, Scale)",
+    "Offset > Advanced: Mode (Random | Layer | Stroke | Material), Offset, Rotation, Scale, Seed, Step"
+   ],
+   "params": {
+    "advanced_mode": "Random | Layer | Stroke | Material"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "general transform from object origin"
+    },
+    {
+     "obs": 9,
+     "what": "advanced modes and options"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-build-modifier-draw-on",
+   "title": "Draw-on and wipe-off reveals with the Build modifier",
+   "vi": "Hiệu ứng vẽ dần và xoá dần bằng modifier Build",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make lines appear as if being drawn (titles, sketch-in of a character, a ribbon unrolling) or get erased.",
+   "steps": [
+    "Write strokes in the order and direction they should appear.",
+    "Add a Build modifier; choose Mode Sequential (one after another) or Concurrent (together).",
+    "Choose Transition: Grow to draw on, Shrink to un-draw from the end, Vanish to erase from the start.",
+    "Set Timing: 'Number of Frames' with Frames (and Delay) for a fixed duration, or 'Percentage Factor' and keyframe Factor from 0 to 1 for full control.",
+    "In Concurrent mode pick Align Start or Align End; optionally enable Custom Range and Fade (Thickness / Opacity) for a soft tip.",
+    "Filter to the line layer so fills do not build."
+   ],
+   "why": "Build shows points in stored order, so the reveal follows exactly the stroke order and direction that the code wrote; a manual factor decouples the reveal from keyframe spacing.",
+   "pitfalls": [
+    "'Natural Drawing Speed' relies on recorded stylus timing, which coded strokes do not have.",
+    "In 'Number of Frames' timing the build is cut short if the next Grease Pencil keyframe arrives first.",
+    "A stroke stored in the wrong direction builds backwards; reverse it (Switch Direction) rather than fighting the modifier.",
+    "Additive mode assumes drawings were made with Additive Drawing so shared strokes are identical."
+   ],
+   "tools": [
+    "Modifiers > Generate > Build: Mode, Transition, Timing, Frames, Delay, Factor, Time Alignment",
+    "Build > Custom Range, Fade",
+    "Edit Mode: Stroke > Switch Direction"
+   ],
+   "params": {
+    "mode": "Sequential | Concurrent | Additive",
+    "transition": "Grow | Shrink | Vanish",
+    "timing": "Natural Drawing Speed | Number of Frames | Percentage Factor",
+    "factor": "0 to 1"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "modes and transitions"
+    },
+    {
+     "obs": 19,
+     "what": "timing options"
+    },
+    {
+     "obs": 20,
+     "what": "custom range, fade, object"
+    },
+    {
+     "obs": 21,
+     "what": "point order drives Build"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-time-offset-loops-and-pose-switching",
+   "title": "Loop, retime and switch drawings with the Time Offset modifier",
+   "vi": "Lặp, đổi nhịp và chuyển hình bằng modifier Time Offset",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Reuse a few drawings as a cycle (snow, flame, walk), offset duplicates in time, or pick a drawing by number (mouth shapes, blinks).",
+   "steps": [
+    "Draw the cycle once on consecutive keyframes.",
+    "Add a Time Offset modifier; enable Custom Range and set Frame Start / End to the cycle, with Keep Loop on so it repeats.",
+    "Set Frame Offset differently on each duplicate object to de-synchronise them; use Scale to change speed.",
+    "Use Mode Ping Pong for back-and-forth motion or Reverse to play backwards; Chain to play several segments in sequence with Repeat counts.",
+    "For pose switching set Mode 'Fixed Frame' and keyframe 'Frame' to the number of the drawing to show.",
+    "Restrict to the relevant layers through Influence."
+   ],
+   "why": "The modifier remaps scene time to drawing time per object (or per filtered layer), so a library of drawings stored once on the timeline can be replayed, looped or indexed independently of the playhead.",
+   "pitfalls": [
+    "In Fixed Frame mode nothing changes during playback unless 'Frame' is animated.",
+    "Scale 1 means normal speed; the manual's wording on the sign of Scale is unclear, so test values other than 1.",
+    "The manual does not spell out the exact option combination for a seamless cycle; test Custom Range together with Keep Loop."
+   ],
+   "tools": [
+    "Modifiers > Edit > Time Offset: Mode, Frame, Frame Offset, Scale, Keep Loop",
+    "Time Offset > Custom Range: Frame Start / End"
+   ],
+   "params": {
+    "mode": "Regular | Reverse | Fixed Frame | Ping Pong | Chain",
+    "scale": "1 = scene rate"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "the five modes"
+    },
+    {
+     "obs": 35,
+     "what": "offset, scale, keep loop, custom range"
+    },
+    {
+     "obs": 36,
+     "what": "manual's use cases: desync, loops, mouth shapes"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-cutout-rig-armature-lattice-hook",
+   "title": "Deform a drawn character with Armature, Lattice or Hook modifiers",
+   "vi": "Biến dạng nhân vật đã vẽ bằng modifier Armature, Lattice hoặc Hook",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Pose and bend an existing drawing (cut-out animation) instead of redrawing it on every frame.",
+   "steps": [
+    "Decide per part: rigid swing (layer parent), bend (armature), overall squash/stretch (lattice) or a local pull (hook).",
+    "Armature: create bones, add vertex groups named exactly like the bones, assign point weights, add the Armature modifier with Bind to Vertex Groups.",
+    "Alternatively enable Bone Envelopes to let bones grab nearby points without weights.",
+    "Lattice: add a Lattice around the drawing, add the Lattice modifier (Object, Strength) and animate lattice points.",
+    "Hook: add an empty, add a Hook modifier with Strength 0-1 and a Falloff Radius, restricted to a vertex group.",
+    "Keep generating modifiers below the Hook in the stack."
+   ],
+   "why": "These deformers move stroke points from an external controller, so a pose change is a few object or bone keyframes and the drawing stays one keyframe.",
+   "pitfalls": [
+    "Vertex-group binding fails silently when group and bone names differ.",
+    "Hook stores original point indices; generated points are not influenced if a generator sits above it.",
+    "New strokes added later need weights too (the 'Add Weight Data' draw option exists for this in the UI)."
+   ],
+   "tools": [
+    "Modifiers > Deform > Armature (Object, Bind to: Vertex Groups, Bone Envelopes)",
+    "Modifiers > Deform > Lattice (Object, Strength); Ctrl-P > Lattice Deform",
+    "Modifiers > Deform > Hook (Object, Strength, Falloff Type, Radius, Uniform Falloff)",
+    "Weight Paint Mode"
+   ],
+   "params": {
+    "hook_strength": "0.0 to 1.0",
+    "weight_colours": "blue = 0, red = 1",
+    "bind": "Vertex Groups | Bone Envelopes"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "bind options and name matching"
+    },
+    {
+     "obs": 10,
+     "what": "lattice object and strength"
+    },
+    {
+     "obs": 13,
+     "what": "hook strength, falloff, index caveat"
+    },
+    {
+     "obs": 12,
+     "what": "weights for cut-out rigging"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-outline-envelope-multistroke-generators",
+   "title": "Generate outlines, envelopes and sketchy parallel lines from strokes",
+   "vi": "Sinh đường viền, envelope và nét song song kiểu phác thảo từ nét gốc",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Derive extra line work procedurally: a contour around thick strokes, a construction-line look, or doubled sketch lines.",
+   "steps": [
+    "Outline modifier: set Thickness, Outline Material and Sample Length; enable Keep shape to stay within the original stroke's extent.",
+    "Envelope modifier: pick Mode (Deform, Segments, Fill), set Spread Length (points skipped per segment), Thickness, Strength and Material Index; raise Skip Segments to lighten it.",
+    "Multiple Strokes modifier: set Duplicates and Distance, bias with Offset, and enable Fade (Thickness / Opacity) for a rough-pencil feel.",
+    "Length modifier: extend Start / End slightly (Relative mode) so lines overshoot corners like a quick sketch.",
+    "Filter each to the rough or line layer."
+   ],
+   "why": "Generate modifiers build new strokes from existing ones at evaluation time, so a clean coded line can be dressed as a sketch and switched back by disabling the modifier.",
+   "pitfalls": [
+    "Outline replaces the stroke with its perimeter, changing how fills and later modifiers see it.",
+    "Envelope and Multiple Strokes multiply stroke count; use Skip Segments / few Duplicates for performance.",
+    "Length with negative Start / End shrinks strokes."
+   ],
+   "tools": [
+    "Modifiers > Generate > Outline",
+    "Modifiers > Generate > Envelope",
+    "Modifiers > Generate > Multiple Strokes",
+    "Modifiers > Generate > Length"
+   ],
+   "params": {
+    "envelope_mode": "Deform | Segments | Fill",
+    "length_mode": "Absolute | Relative"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "Outline options"
+    },
+    {
+     "obs": 23,
+     "what": "Envelope modes and options"
+    },
+    {
+     "obs": 31,
+     "what": "Multiple Strokes options"
+    },
+    {
+     "obs": 32,
+     "what": "Length options"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-mirror-array-repetition",
+   "title": "Symmetry and repetition with Mirror and Array modifiers",
+   "vi": "Đối xứng và lặp lại bằng modifier Mirror và Array",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Draw half a symmetric design, or one element of a repeated pattern (snowflakes, garland bulbs, fence posts), and let modifiers produce the rest.",
+   "steps": [
+    "Mirror: place the object origin (or a helper empty set as 'Object') on the symmetry line and enable the axis perpendicular to the mirror plane.",
+    "Array: set Count to the total number of copies.",
+    "Choose offsets: Relative Offset in bounding-box multiples, Constant Offset as a fixed distance, or Object Offset taken from a helper object (the manual suggests an empty placed at or near the original).",
+    "Add Randomize Offset / Rotation / Scale with a Seed for natural variation; Uniform Scale keeps copies undistorted.",
+    "Use Material Override to give copies another material slot."
+   ],
+   "why": "Both modifiers instance strokes at evaluation time, so one edit to the source updates every copy and the copies stay light on data.",
+   "pitfalls": [
+    "Enabling extra mirror axes multiplies the copies quickly (the manual counts four with two axes, eight with three).",
+    "Stroke depth order decides how array copies overlap.",
+    "Material Override 0 means 'keep original', so slot numbering for overrides starts at 1."
+   ],
+   "tools": [
+    "Modifiers > Generate > Mirror (Axis, Object)",
+    "Modifiers > Generate > Array (Count, Relative / Constant / Object Offset, Randomize, Material Override)"
+   ],
+   "params": {
+    "array_material_override": "0 = original materials",
+    "mirror_axes": "X, Y, Z (any combination)"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "axes and object centre"
+    },
+    {
+     "obs": 25,
+     "what": "count, offsets, randomize, material override"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-dot-dash-pattern-lines",
+   "title": "Dashed and dotted lines with the Dot Dash modifier",
+   "vi": "Nét đứt và nét chấm bằng modifier Dot Dash",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Turn a continuous stroke into stitches, a dotted motion trail or a dashed guide line.",
+   "steps": [
+    "Give the stroke evenly spaced points (dash and gap lengths are counted in points).",
+    "Add a Dot Dash modifier and one Segment: set Dash (points kept) and Gap (points skipped).",
+    "Add more segments for dash-dot patterns; scale each segment's Radius and Opacity.",
+    "Leave Material Index at -1 to keep the stroke's material, or set a slot index for the pieces.",
+    "Use Offset to shift where the pattern starts (keyframing it should make the pattern travel; not stated in the manual)."
+   ],
+   "why": "The pattern is defined in point counts, so the visual dash length equals point spacing times Dash; even resampling makes the pattern regular.",
+   "pitfalls": [
+    "Uneven point spacing gives uneven dashes; resample first (e.g. Simplify in Sample mode above it).",
+    "Too few points on a stroke leaves no room for a full pattern cycle."
+   ],
+   "tools": [
+    "Modifiers > Generate > Dot Dash: Offset, Segment (Dash, Gap, Radius, Opacity, Material Index, Use Cyclic)"
+   ],
+   "params": {
+    "material_index": "-1 = existing material",
+    "dash_gap_unit": "points"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "segment options counted in points"
+    },
+    {
+     "obs": 30,
+     "what": "Sample mode gives a fixed point spacing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-line-art-from-3d",
+   "title": "Generate outlines from 3D objects with Line Art",
+   "vi": "Sinh nét viền từ vật thể 3D bằng Line Art",
+   "area": "scene",
+   "kind": "tool",
+   "goal": "Get consistent ink lines around 3D props or sets that share the shot with hand-coded 2D characters.",
+   "steps": [
+    "Add a Line Art primitive or modifier and choose Source Type (Scene, Collection, Object).",
+    "Make sure the scene has an active camera.",
+    "Pick the target Layer and Material, Line Radius and Opacity.",
+    "Enable only the needed edge types (Contour or Silhouette first; Crease, Intersections, Material Borders as needed).",
+    "With several Line Art modifiers enable Use Cache on the later ones; bake when the result is final."
+   ],
+   "why": "Line Art projects feature edges of the geometry visible from the camera into Grease Pencil strokes, so they inherit GP materials, modifiers and layer order like hand-made lines.",
+   "pitfalls": [
+    "No active camera means no lines.",
+    "Every Line Art modifier recomputes scene occlusion; several are slow.",
+    "'Clear Baked Line Art' also removes manual strokes in the baked frame range."
+   ],
+   "tools": [
+    "Add > Grease Pencil > Scene / Collection / Object Line Art",
+    "Modifiers > Generate > Line Art (Source Type, Layer, Material, Line Radius, Edge Types, Bake)"
+   ],
+   "params": {
+    "source_type": "Scene | Collection | Object",
+    "occlusion_level": "0 = visible lines"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "sources, camera requirement, output settings"
+    },
+    {
+     "obs": 28,
+     "what": "edge types, cache, bake warning"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-shadow-and-rim-effects",
+   "title": "Drop shadow and rim light on a whole character with Shadow and Rim effects",
+   "vi": "Bóng đổ và viền sáng cho cả nhân vật bằng hiệu ứng Shadow và Rim",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add a cast-shadow silhouette behind a character and a light edge on one side without drawing extra shapes.",
+   "steps": [
+    "Keep the character (or the part to shade) as its own Grease Pencil object, since effects apply to whole objects.",
+    "Shadow effect: set Shadow Color, Offset X/Y in pixels, Scale X/Y; leave Blur Samples at 0 for a hard comic shadow or raise Samples and Blur for a soft one.",
+    "For a ground shadow, enable Object Pivot with an empty at the feet and use Rotation and Scale to lay the silhouette down.",
+    "Rim effect: set Rim Color, a Blend Mode (the manual's samples use Add), Offset X/Y towards the light, and Mask Color for the colour that must stay untouched (black in the sample, protecting ink lines).",
+    "Keep rim Blur Samples at 0 for a crisp cel edge."
+   ],
+   "why": "Both effects reuse the object's own silhouette shifted in screen space, so they always match the pose on every frame for free.",
+   "pitfalls": [
+    "Offsets are in pixels, so they do not scale with camera distance or output resolution automatically.",
+    "Effects cannot be limited to a layer or material; split the object if only part should cast a shadow.",
+    "The manual advises the Compositor when precise control is needed."
+   ],
+   "tools": [
+    "Properties > Visual Effects > Shadow (Shadow Color, Offset, Scale, Rotation, Object Pivot, Blur, Samples, Wave Effect)",
+    "Properties > Visual Effects > Rim (Rim Color, Mask Color, Blend Mode, Offset, Blur, Samples)"
+   ],
+   "params": {
+    "hard_edge": "Samples 0",
+    "offset_unit": "pixels",
+    "rim_sample_setup": "Blend Mode Add, Mask Color black"
+   },
+   "requires": [
+    "gp-visual-effects-scope"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "Shadow options"
+    },
+    {
+     "obs": 41,
+     "what": "Rim options and sample setup"
+    },
+    {
+     "obs": 37,
+     "what": "effects act on whole objects"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-glow-and-blur-effects",
+   "title": "Glow for lights and Blur for depth",
+   "vi": "Glow cho nguồn sáng và Blur cho chiều sâu",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make lamps, stars or candle flames bloom and push background objects out of focus.",
+   "steps": [
+    "Put the glowing element in its own object.",
+    "Glow effect: Mode Luminance with a Threshold below 1 so that colours pass the threshold and glow, or Mode Color with Select Color to glow one colour only.",
+    "Set Glow Color, Blend Mode, Opacity, Size X/Y in pixels and Samples; enable Glow Under to keep the glow around rather than over the drawing.",
+    "Blur effect on background objects: Samples above 0 and Size X/Y in pixels (samples in the manual: 8 samples with 10-100 px).",
+    "Enable Use Depth of Field on Blur to drive it from the camera focus distance (camera view only)."
+   ],
+   "why": "Effects are image-space filters per object, so separating the scene into objects by depth and by light role gives selective bloom and focus.",
+   "pitfalls": [
+    "Threshold 1 means no colour glows.",
+    "Samples 0 disables the blur part of Glow and Blur.",
+    "Sizes are pixel values and need rescaling when output resolution changes."
+   ],
+   "tools": [
+    "Properties > Visual Effects > Glow (Mode, Threshold, Select Color, Glow Color, Blend Mode, Opacity, Size, Rotation, Samples, Glow Under)",
+    "Properties > Visual Effects > Blur (Samples, Use Depth of Field, Size, Rotation)"
+   ],
+   "params": {
+    "glow_mode": "Luminance | Color",
+    "glow_threshold": "1 = nothing affected",
+    "blur_samples_example": "8",
+    "blur_size_examples": "10, 50, 100 px"
+   },
+   "requires": [
+    "gp-visual-effects-scope"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "Glow options"
+    },
+    {
+     "obs": 38,
+     "what": "Blur options and sample values"
+    },
+    {
+     "obs": 37,
+     "what": "per-object image effects"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-visual-effects-scope",
+   "title": "Know what Visual Effects can and cannot do",
+   "vi": "Hiểu phạm vi của Visual Effects",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Choose between a visual effect, a modifier, or the compositor for a given look.",
+   "steps": [
+    "Use a Visual Effect when the whole object should be filtered as an image (blur, glow, shadow, rim, colorize, pixelate, swirl, wave, flip).",
+    "Use a modifier when only some layers/materials/points should change or when the result must be applied to strokes.",
+    "Split a drawing into several objects when different parts need different effects.",
+    "Colorize (Grayscale, Sepia, Duotone, Transparent, Custom + Factor) grades one object; Flip mirrors it for display; Pixelate, Swirl and Wave Distortion are stylised distortions.",
+    "Move to the Compositor when exact control over the result is required."
+   ],
+   "why": "Effects run on the rendered image of the object, after strokes and modifiers, which is why they have no influence filters and cannot be baked into geometry.",
+   "pitfalls": [
+    "Effects cannot be applied or limited to a layer, material or vertex group.",
+    "Swirl needs a centre object.",
+    "Most sizes are in pixels and therefore resolution dependent."
+   ],
+   "tools": [
+    "Properties > Visual Effects",
+    "Effects: Blur, Colorize, Flip, Glow, Pixelate, Rim, Shadow, Swirl, Wave Distortion"
+   ],
+   "params": {
+    "colorize_modes": "Grayscale | Sepia | Duotone | Transparent | Custom",
+    "wave": "Orientation, Amplitude (samples 10, 30), Period, Phase",
+    "swirl": "Object, Radius (sample 100 px), Angle (samples 15, 45, 90 degrees)",
+    "pixelate": "Size X/Y (samples 20, 100, 200 px), Anti-aliasing"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "whole-object scope, not applicable, compositor advice"
+    },
+    {
+     "obs": 39,
+     "what": "Colorize modes"
+    },
+    {
+     "obs": 43,
+     "what": "Pixelate options"
+    },
+    {
+     "obs": 44,
+     "what": "Swirl options"
+    },
+    {
+     "obs": 45,
+     "what": "Wave options"
+    },
+    {
+     "obs": 46,
+     "what": "Flip axes"
+    },
+    {
+     "obs": 47,
+     "what": "effect type anchors"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-interpolate-breakdowns",
+   "title": "Generate in-betweens with Interpolate and Interpolate Sequence",
+   "vi": "Sinh hình trung gian bằng Interpolate và Interpolate Sequence",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Fill the frames between two key drawings automatically when the shapes are simple and stroke structure matches.",
+   "steps": [
+    "Build both key drawings with the same strokes in the same order and direction (ideally the same point counts).",
+    "Place the playhead between the two keyframes.",
+    "Interpolate (Ctrl-E): choose a factor to create a single breakdown keyframe at that frame.",
+    "Interpolate Sequence (Shift-Ctrl-E): create breakdowns across the whole gap; set Step to 2 for drawings on twos, 1 for ones.",
+    "Choose Layer (Active or All), a Type (interpolation method), and add Smooth with Iterations if the result jitters.",
+    "Use Flip Mode when a stroke twists because its direction differs between keys; Exclude Breakdowns to interpolate between true keys only."
+   ],
+   "why": "The tool blends matching strokes of the previous and next keyframes; code that emits both keys from the same template gets clean pairs, and the generated frames are marked as breakdown keys.",
+   "pitfalls": [
+    "The manual says this suits simple shapes; mismatched stroke counts or orders give poor pairs.",
+    "Different curve types between the keys are resolved by priority NURBS > Bezier > Catmull-Rom > Polyline.",
+    "Heavy Smooth iterations reduce shape fidelity.",
+    "The same blend can be computed directly in code; the tools need the right mode and context to run headless."
+   ],
+   "tools": [
+    "Draw/Edit Mode: Interpolate tool (Ctrl-E)",
+    "Interpolate Sequence (Shift-Ctrl-E): Step, Layer, Exclude Breakdowns, Flip Mode, Smooth, Iterations, Type"
+   ],
+   "params": {
+    "step": "frames between generated breakdowns (2 = on twos)",
+    "layer": "Active | All"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "Interpolate tool behaviour and settings"
+    },
+    {
+     "obs": 50,
+     "what": "Interpolate Sequence and Step"
+    },
+    {
+     "obs": 49,
+     "what": "curve type priority"
+    },
+    {
+     "obs": 55,
+     "what": "multiframe selection order used for stroke pairing"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-keyframe-operators-and-multiframe",
+   "title": "Insert, duplicate, clear and batch-edit drawing keyframes",
+   "vi": "Chèn, nhân bản, xoá và sửa hàng loạt khung hình khoá bản vẽ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Manage the drawings on the timeline: start a new empty drawing, reuse the previous one, make a layer vanish, or change many drawings at once.",
+   "steps": [
+    "Insert Blank Keyframe (Shift-I) where a new empty drawing starts or where a layer must disappear; enable All Layers to cut every layer.",
+    "Duplicate Active Keyframe to copy the latest drawing to the current frame, then modify the copy (pose-to-pose with small changes).",
+    "Delete Active Keyframe (Alt-I) to remove a drawing; the previous one then holds longer.",
+    "Enable Multiframe, select several keyframes, and draw or edit once to affect all of them (e.g. add a prop or shift a part across every drawing).",
+    "Use Bake Object Transform to Grease Pencil when object-level motion must become per-keyframe stroke positions."
+   ],
+   "why": "Drawings are keyframes on layer channels; these operators are the editing verbs for that structure, and Multiframe removes the need to repeat an identical change frame by frame.",
+   "pitfalls": [
+    "Insert Blank on a frame that already has a key puts the blank on the next frame instead.",
+    "Not all operators honour Multiframe.",
+    "Multiframe 'Use Falloff' weakens the edit away from the current frame; leave it off for uniform changes."
+   ],
+   "tools": [
+    "Stroke > Animation > Insert Blank Keyframe (Shift-I), Duplicate Active Keyframe, Delete Active Keyframe (Alt-I / Shift-Delete)",
+    "Multiframe toggle next to the mode selector",
+    "Object > Animation > Bake Object Transform to Grease Pencil"
+   ],
+   "params": {
+    "insert_blank": "current frame, or next frame if a key exists",
+    "bake_options": "Start/End Frame, Step, Target Frame, Projection Type"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "Insert Blank Keyframe behaviour"
+    },
+    {
+     "obs": 52,
+     "what": "duplicate and delete keyframe"
+    },
+    {
+     "obs": 55,
+     "what": "Multiframe behaviour and falloff"
+    },
+    {
+     "obs": 53,
+     "what": "bake object transform"
+    },
+    {
+     "obs": 54,
+     "what": "operator anchors"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "gp-modifier",
+   "def": "A non-destructive operation in a per-object stack that changes how strokes are evaluated (Edit, Generate, Deform or Color group)."
+  },
+  {
+   "name": "influence-filter",
+   "def": "Shared modifier options that restrict the effect by layer, layer pass, material, material pass, vertex group or a curve along the stroke."
+  },
+  {
+   "name": "line-boil",
+   "def": "A deliberate frame-to-frame wobble of held lines; in Grease Pencil it can be produced by the Noise modifier with Randomize."
+  },
+  {
+   "name": "build-reveal",
+   "def": "Progressive showing or hiding of stroke points in stored order over time, done by the Build modifier."
+  },
+  {
+   "name": "time-offset",
+   "def": "Remapping of which drawing keyframe is displayed, used for loops, delays and Fixed Frame pose switching."
+  },
+  {
+   "name": "cut-out-rig",
+   "def": "Animating a drawing by deforming or parenting its parts (armature, lattice, hook, layer parent) rather than redrawing."
+  },
+  {
+   "name": "visual-effect",
+   "def": "A real-time image-space filter applied to a whole Grease Pencil object after strokes and modifiers."
+  },
+  {
+   "name": "breakdown-keyframe",
+   "def": "An in-between drawing keyframe, such as those created by the Interpolate tools, shown smaller in the Dope Sheet."
+  },
+  {
+   "name": "multiframe-editing",
+   "def": "Mode in which drawing and editing operations act on all selected keyframes simultaneously."
+  },
+  {
+   "name": "line-art",
+   "def": "Modifier that turns camera-visible feature edges of 3D geometry into Grease Pencil strokes."
+  }
+ ],
+ "apply_to_code": [
+  "Line boil for held poses: one Noise modifier per character object, filtered to the ink layer (or ink material pass), small Position and Thickness amounts, Randomize on, Mode 'Steps', Step = 2 so the wobble changes on twos; keep fills unfiltered and steady, or accept slight line/fill drift.",
+  "Write stroke points in the direction a pen would travel and strokes in the order they should appear; then a Build modifier (Sequential + Grow, Timing 'Percentage Factor', Factor keyed 0 to 1) gives a draw-on intro without extra drawings.",
+  "Generate coded outlines with enough points before smoothing: add Subdivide (1-2 levels) then Smooth (Position, low Repeat, Keep Shape) instead of emitting hundreds of points; do not smooth fill polygons unless their outline gets the identical stack.",
+  "Reusable cycles (falling snow, twinkling lights, flame): store the few drawings of the cycle once, then use Time Offset with Custom Range + Keep Loop, and give each duplicated object a different Frame Offset so copies are out of phase.",
+  "Mouth shapes / blinks: keep every variant as a drawing keyframe on a dedicated layer or object and select it with Time Offset in 'Fixed Frame' mode by keyframing the Frame value, rather than rebuilding strokes per frame.",
+  "Cel-shadow and light accents at object level: Shadow effect with Blur Samples 0 gives a hard offset silhouette; Rim effect with Add blending and Mask Color set to the ink colour gives a one-sided light edge. Both use pixel offsets, so scale them with the render resolution (e.g. define them as a fraction of frame height).",
+  "Split the scene into separate Grease Pencil objects by effect need (character, glowing lights, background) because Visual Effects cannot be limited to layers; use modifiers with Influence filters for anything that must be per layer or per material.",
+  "When both key poses are generated from the same stroke template (same stroke count, order, direction, point count), in-betweens can be produced either with Interpolate Sequence (Step 2 for twos) or by blending the point arrays directly in code; keep templates consistent so either route works."
+ ],
+ "open_questions": [
+  "Exact Blender 5.3 bpy modifier type identifiers and property names (the manual only exposes lower-cased type anchors such as greasepencilnoisemodifier, greasepencilbuildmodifier, greasepenciltimemodifier) and the property names for Noise Randomize Step, Build Factor, Time Offset Frame and the Influence filters.",
+  "Default values and numeric ranges of nearly every modifier and effect option (Noise Position/Thickness/Noise Scale, Smooth Factor/Repeat, Glow Threshold/Size, Shadow Offset, Rim Offset) are not given in the manual; they must be read from bpy defaults.",
+  "What unit is the Noise 'Position' amount in (object units, multiples of thickness)? What magnitudes give a subtle boil at a typical character scale?",
+  "Is the neutral Hue value of the Hue/Saturation modifier 0.5 (implied by 0 and 1 both meaning a half-turn)? And what are neutral Saturation and Value (1.0?)",
+  "Do Visual Effects render identically in a headless EEVEE render as in the viewport, and are pixel sizes relative to final render resolution or viewport resolution?",
+  "Can the Interpolate Sequence and Insert Blank Keyframe operators run headless without a 3D Viewport context, or should code create drawings/frames through the data API instead?",
+  "How does Time Offset 'Scale' behave for values other than 1 (the manual's wording about positive/negative values is ambiguous),",
+  "In which stack position should Noise sit relative to Armature/Lattice so the boil follows the deformed pose?",
+  "Which Blend Mode options do the Glow and Rim effects offer in 5.3 (the manual only links the glossary and shows Add in the Rim samples)?"
+ ]
+}

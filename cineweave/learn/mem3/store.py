@@ -187,6 +187,11 @@ def build(merge_at: float = 0.93, knn: int = 4, knn_min: float = 0.86) -> Memory
     for kid, s in skills.items():
         for e in s.get("evidence", []):
             t = e.get("t")
+            if t is None and e.get("obs") is not None:
+                # nguồn không có mốc giờ (tài liệu): bằng chứng chỉ thẳng tới số thứ tự của điều quan sát
+                eid = f"ep:{e['source'].split(':', 1)[-1]}:{int(e['obs']):03d}"
+                edges.append((eid, "evidence_of", kid))
+                continue
             cands = eps_by_src.get(e.get("source"), [])
             if t is None or not cands:
                 continue

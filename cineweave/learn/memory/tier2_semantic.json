@@ -14,6 +14,94 @@
     "clips": 2
    },
    "summary": "A 2D animator's bare-minimum tour of Blender Grease Pencil for frame-by-frame line animation: start from the 2D Animation template, set up a brush (radius, strength, stroke material), use the default Lines-over-Fills layer stack, transform and keyframe whole GP objects in Object Mode, then draw one keyframe per drawing on the timeline with auto-keying and onion skinning. The most reusable part is the Noise modifier recipe for an automatic line boil (Position about 0.10-0.15, small Thickness, very low Noise Scale, restricted to one layer through Influence). It closes with a rotoscoping exercise over Muybridge animal photos (simplify the silhouette, vary big/medium/small shapes, two-tone analogous blue palette) and a bonus on importing reference footage as an image plane and matching frame rate and frame range. The UI shown is an older Blender (pre-5.x: px brush radius, legacy Eevee panels), so property names must be re-checked against Blender 5.3."
+  },
+  {
+   "id": "doc:gp-manual-materials-layers",
+   "kind": "doc",
+   "title": "Blender Manual - Grease Pencil: structure, layers, materials, strokes and animation basics",
+   "channel": "Blender Manual",
+   "url": "https://docs.blender.org/manual/en/latest/grease_pencil/index.html",
+   "area": "blender-gp",
+   "software_seen": "Blender 5.3 Manual (docs.blender.org/manual/en/latest, read 2026-12-25)",
+   "pages": [
+    "https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/structure.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/data.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/object.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/curve_data.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tool_settings/color.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/vertex_paint/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_placement.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/drawing_planes.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/fill.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html",
+    "https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html",
+    "https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/grease_pencil.html",
+    "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html",
+    "https://docs.blender.org/manual/en/latest/render/eevee/render_settings/grease_pencil.html"
+   ],
+   "summary": "Reference notes from the Blender 5.3 manual on how a Grease Pencil drawing is stored and shaded: points carry location, thickness and alpha; strokes carry one material and can be typed stroke, fill or both; layers carry order, blend mode, opacity, tint, masks, transform and parent; keyframes hold a drawing until the next one. The material is a dedicated two-part shader (Stroke: Line/Dots/Squares, Solid/Texture; Fill: Solid/Gradient via Color Ramp/Texture) with Holdout and Pass Index, and fill only appears on closed strokes. For cel shading the most useful mechanisms are '2D Layers' depth ordering, layer masks to clip shadow shapes, and per-layer blend/opacity/tint. Animation basics cover auto-keying, Additive Drawing, onion skinning, the Dope Sheet's Grease Pencil mode and keyframe types. The manual gives very few numeric defaults, so those remain open questions for the API."
+  },
+  {
+   "id": "doc:gp-manual-modifiers-effects",
+   "kind": "doc",
+   "title": "Blender Manual - Grease Pencil: modifiers, visual effects and animation tools",
+   "channel": "Blender Manual",
+   "url": "https://docs.blender.org/manual/en/latest/grease_pencil/index.html",
+   "area": "blender-gp",
+   "software_seen": "Blender 5.3 Manual (docs.blender.org/manual/en/latest, read 2026-12-25)",
+   "pages": [
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/smooth.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/thickness.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/offset.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/lattice.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/armature.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/weight_paint/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/hook.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/opacity.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/hue_saturation.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/outline.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/envelope.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/mirror.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/array.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/dash.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/subdivide.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/simplify.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/multiple_strokes.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/length.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/texture_mapping.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/blur.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/colorize.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/glow.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/rim.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/shadow.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/pixelate.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/swirl.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/wave_distortion.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/flip.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/animation/tools.html",
+    "https://docs.blender.org/manual/en/latest/grease_pencil/multiframe.html"
+   ],
+   "summary": "Reference notes from the Blender 5.3 manual on what can be layered on top of finished Grease Pencil strokes. Modifiers come in four groups (Edit, Generate, Deform, Color), stack non-destructively and are scoped by shared Influence filters (layer, material, pass index, vertex group, curve along stroke). The ones that matter most for 2D character work are Noise with Randomize (line boil), Build (draw-on reveals driven by stored point order), Time Offset (loops and Fixed Frame pose switching), Armature/Lattice/Hook (cut-out deformation), and Opacity/Tint/Hue-Saturation for grading. Visual Effects (Blur, Colorize, Glow, Rim, Shadow, Pixelate, Swirl, Wave Distortion, Flip) filter the whole object as an image with pixel-based sizes and cannot be limited to layers or applied. The animation tools cover Interpolate / Interpolate Sequence for breakdowns, blank/duplicate/delete keyframe operators, Multiframe editing and baking object transforms. The manual documents option meanings but almost no default values."
   }
  ],
  "skills": [
@@ -336,26 +424,49 @@
     "Turn on auto-keying (record button) so drawing on a new frame starts a fresh blank drawing.",
     "Draw the first pose on frame 1 of the chosen layer.",
     "Step with the arrow keys to the next frame and draw the next pose; a diamond appears per drawing on that layer's row.",
-    "Press Space to play and judge the motion; retime by moving the diamonds."
+    "Press Space to play and judge the motion; retime by moving the diamonds.",
+    "Give each layer a keyframe at the first frame it should show something.",
+    "Add a new keyframe only on frames where the drawing changes; the previous drawing stays visible until then.",
+    "To animate 'on twos' place a drawing keyframe every second frame; 'on ones' places one on every frame.",
+    "Start from extremes, then a breakdown, then in-betweens (the manual's ball: keys at 1, 12, 24 in a 1-24 range).",
+    "Insert a blank keyframe where the layer should become empty.",
+    "Switch the Dope Sheet to Grease Pencil mode; each layer is a channel.",
+    "Move, copy or paste keyframes like any Dope Sheet keys (pasting targets the selected layers).",
+    "Mark key roles with keyframe types (Keyframe, Breakdown, Extreme, ...) so onion-skin 'Filter by Type' and interpolation options can use them.",
+    "Uncheck 'Show all keyframes' on a channel to freeze the layer on its current drawing.",
+    "Use the channel Opacity, Use Mask, Onion Skinning, visibility and Lock toggles without leaving the editor."
    ],
    "why": "A Grease Pencil layer shows its most recent keyframe until the next one, so spacing of keys on the timeline is the timing of the drawings (consecutive frames = on ones).",
    "pitfalls": [
     "With auto-key off, drawing on a later frame adds to the previous drawing instead of starting a new one.",
-    "Leaving End at the default 250 makes a 10-frame loop play with a long dead hold."
+    "Leaving End at the default 250 makes a 10-frame loop play with a long dead hold.",
+    "The manual does not use the phrase 'on twos'; it only states that a key covers a frame or a range and names the Jitter key type for keying on ones. The on-twos recipe is an inference from that.",
+    "With Auto keyframe off, new strokes land in the previous keyframe and change the earlier drawing.",
+    "With Additive Drawing on, a new key starts as a copy of the previous drawing rather than empty.",
+    "Layer groups cannot be created here, only in the Properties editor.",
+    "Paste goes to selected layers, not necessarily the source layer."
    ],
    "tools": [
     "Blender: Dope Sheet > Grease Pencil mode",
     "Auto Keying toggle",
     "Left/Right arrow (step frame)",
     "Space (play)",
-    "Timeline Start / End fields"
+    "Timeline Start / End fields",
+    "Timeline: Auto keyframe",
+    "Draw Mode option: Additive Drawing",
+    "Dope Sheet (Grease Pencil mode): I to insert a keyframe",
+    "Dope Sheet > Grease Pencil mode",
+    "Key menu: Copy / Paste",
+    "Channel toggles: Show all keyframes, Lock"
    ],
    "params": {
     "demo_spacing": "keys on frames 1,2,3...10 (on ones) at 24 fps",
     "roto_loop": "11 frames at 15 fps"
    },
    "requires": [
-    "gp-2d-scene-setup"
+    "gp-2d-scene-setup",
+    "gp-data-model-points-strokes-layers",
+    "gp-drawing-keyframes-and-holds"
    ],
    "evidence": [
     {
@@ -377,11 +488,74 @@
      "t": 375,
      "what": "shown: character keys on frames 1-10",
      "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "obs": 47,
+     "what": "a key holds strokes for a frame or frame range; auto-key behaviour",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 49,
+     "what": "bouncing ball keys at 1, 12, 24",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 48,
+     "what": "Additive Drawing copies previous strokes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 55,
+     "what": "I inserts copy or blank",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 56,
+     "what": "Jitter type described for keying on ones",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 54,
+     "what": "channels and their toggles",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 15,
+     "what": "Duplicate Empty Keyframes reuses timing for a fill pass",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 55,
+     "what": "insert, copy/paste, breakdown display",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 56,
+     "what": "keyframe type list",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 7,
+     "what": "groups not creatable from Dope Sheet",
+     "source": "doc:gp-manual-materials-layers"
     }
    ],
    "confidence": "high",
    "sources": [
+    "doc:gp-manual-materials-layers",
     "yt:ZkqZRe9IXQ8"
+   ],
+   "merged_from": [
+    {
+     "source": "doc:gp-manual-materials-layers",
+     "name": "gp-drawing-keyframes-and-holds",
+     "title": "Time drawings with Grease Pencil keyframes (holds, ones, twos)"
+    },
+    {
+     "source": "doc:gp-manual-materials-layers",
+     "name": "gp-dope-sheet-layer-timing",
+     "title": "Retime and freeze layers in the Dope Sheet's Grease Pencil mode"
+    }
    ],
    "practice": {
     "win": 0,
@@ -454,17 +628,29 @@
     "Add a little Thickness (about 0.08) for line-weight flicker; leave Strength and UV at 0.",
     "Keep Noise Scale very low (about 0.015); raising it toward 0.27 makes the outline crumple.",
     "Keep Randomize enabled so the offsets change over time.",
-    "Open Influence and set Layer (or Material) so only the intended line layer boils."
+    "Open Influence and set Layer (or Material) so only the intended line layer boils.",
+    "Add a Noise modifier and restrict it to the line layer or ink material through Influence.",
+    "Set a small Position amount for the wobble; add a little Thickness for line-weight flicker; leave Strength and UV at 0 unless opacity or texture jitter is wanted.",
+    "Use Noise Scale to choose between broad, slow waves and fine jitter along the stroke.",
+    "Enable Randomize, Mode 'Steps', and set Step to the number of frames each wobble state lasts (2 matches drawings on twos).",
+    "Use Mode 'Keyframes' instead when the wobble should change only when the drawing changes.",
+    "Change Seed to get a different pattern on duplicated objects."
    ],
    "why": "Traditional line boil comes from tiny differences between retraced drawings; random per-point offsets re-seeded over time imitate that, and a small amplitude keeps the shape readable.",
    "pitfalls": [
     "Default Position 0.50 is wildly unstable.",
     "Without an Influence filter the fills and background layers boil too, which can open gaps between line and fill.",
-    "High Noise Scale turns smooth curves into jagged wiggles."
+    "High Noise Scale turns smooth curves into jagged wiggles.",
+    "Without Randomize the noise is static and reads as a distorted line, not a boil.",
+    "The manual gives no recommended magnitudes; start very low and compare against stroke thickness.",
+    "Noise on a fill layer makes colour edges drift away from the outline; filter it to lines or apply the same modifier settings to both."
    ],
    "tools": [
     "Blender: Properties > Modifiers > Add Modifier > Noise",
-    "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Noise Seed, Randomize, Influence > Layer / Material"
+    "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Noise Seed, Randomize, Influence > Layer / Material",
+    "Modifiers > Deform > Noise",
+    "Noise: Position, Strength, Thickness, UV, Noise Scale, Noise Offset, Seed",
+    "Noise > Randomize: Mode (Steps | Keyframes), Step"
    ],
    "params": {
     "position": "0.10-0.15 (0.13 shown)",
@@ -477,7 +663,8 @@
     "hand_drawn_equivalent": "3-5 redrawn frames cycled"
    },
    "requires": [
-    "gp-frame-by-frame-keys"
+    "gp-frame-by-frame-keys",
+    "gp-modifier-stack-and-influence-filters"
    ],
    "evidence": [
     {
@@ -504,11 +691,34 @@
      "t": 397,
      "what": "shown: Influence > Layer dropdown listing the object's layers",
      "source": "yt:ZkqZRe9IXQ8"
+    },
+    {
+     "obs": 4,
+     "what": "the four noise amounts, scale, offset, seed",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 5,
+     "what": "Randomize modes and Step in frames",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 2,
+     "what": "restrict to layer/material",
+     "source": "doc:gp-manual-modifiers-effects"
     }
    ],
    "confidence": "high",
    "sources": [
+    "doc:gp-manual-modifiers-effects",
     "yt:ZkqZRe9IXQ8"
+   ],
+   "merged_from": [
+    {
+     "source": "doc:gp-manual-modifiers-effects",
+     "name": "gp-noise-modifier-line-boil",
+     "title": "Automatic line boil with the Noise modifier"
+    }
    ],
    "practice": {
     "win": 0,
@@ -764,6 +974,2033 @@
     "win": 0,
     "fail": 0
    }
+  },
+  {
+   "id": "sk:gp-data-model-points-strokes-layers",
+   "name": "gp-data-model-points-strokes-layers",
+   "title": "Model a drawing as points > strokes > layers > keyframes",
+   "vi": "Mô hình hoá bản vẽ: điểm > nét > lớp > khung hình khoá",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Decide where each piece of data goes when generating a drawing by code: per-point values, per-stroke material, per-layer order, per-keyframe drawing.",
+   "steps": [
+    "Create a Grease Pencil object (Add > Grease Pencil > Blank is the empty starting point).",
+    "Give it layers; every stroke will belong to exactly one layer.",
+    "Make sure the layer has a keyframe at the frame being drawn; strokes live inside keyframes.",
+    "Write each stroke as an ordered list of points with location, thickness and alpha per point.",
+    "Assign one material slot per stroke; the material decides outline/fill appearance."
+   ],
+   "why": "Thickness and alpha are point attributes while material is a stroke attribute and stacking is a layer attribute, so line-weight variation belongs in the point data, colour separation in materials, and overlap order in layers.",
+   "pitfalls": [
+    "Strokes cannot exist without a keyframe on the layer; drawing first and keying later is not how the data is stored.",
+    "Edit lines between points are straight and not rendered; a smooth look depends on the stroke's curve type and point density."
+   ],
+   "tools": [
+    "Blender: Add > Grease Pencil > Blank",
+    "Properties > Object Data > Layers",
+    "Edit Mode sidebar > Item > Curve Data"
+   ],
+   "params": {
+    "point_attributes": "location, thickness, alpha, weight, UV rotation",
+    "material_link": "one material per stroke",
+    "layer_membership": "one layer per stroke"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "object = strokes made of points in 3D; strokes need a keyframe",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 2,
+     "what": "per-point attributes listed",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 4,
+     "what": "material linked at stroke level",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 6,
+     "what": "one layer per stroke",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 5,
+     "what": "Blank primitive as empty start",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 3,
+     "what": "edit lines are not rendered",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-2d-template-scene-defaults",
+   "name": "gp-2d-template-scene-defaults",
+   "title": "Reproduce the 2D Animation template defaults in a scripted scene",
+   "vi": "Tái tạo thiết lập mặc định của mẫu 2D Animation khi dựng cảnh bằng mã",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Get the same flat-canvas behaviour as File > New > 2D Animation when the scene is built headless.",
+   "steps": [
+    "Set the World background colour to white (or the intended paper colour).",
+    "Set colour management View to 'Standard' so flat colours render as picked.",
+    "Draw on the Front (X-Z) plane with stroke placement at the object Origin.",
+    "Create a line layer above a fill layer and stroke/fill materials before drawing.",
+    "Look through the camera; the template works in camera view."
+   ],
+   "why": "The template is only a bundle of scene settings; without the Standard view transform and a camera-facing X-Z plane, scripted flat colours shift and the canvas is not flat to the camera.",
+   "pitfalls": [
+    "Stroke Placement and Drawing Plane only affect strokes drawn afterwards with tools; coded points must already be on the intended plane.",
+    "Leaving a non-Standard view transform changes the rendered colour of flat fills."
+   ],
+   "tools": [
+    "Blender: File > New > 2D Animation",
+    "World Properties > Surface > Color",
+    "Render Properties > Color Management > View",
+    "Draw Mode header: Stroke Placement, Drawing Plane"
+   ],
+   "params": {
+    "world_color": "white",
+    "view_transform": "Standard",
+    "drawing_plane": "Front (X-Z)",
+    "stroke_placement": "Origin",
+    "layers": "Line and Fill"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "list of template presets",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 43,
+     "what": "placement options, new strokes only",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 44,
+     "what": "drawing plane options",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-layer-stack-order-2d-layers",
+   "name": "gp-layer-stack-order-2d-layers",
+   "title": "Control overlap with layer order and '2D Layers' depth ordering",
+   "vi": "Điều khiển thứ tự che phủ bằng thứ tự lớp và chế độ '2D Layers'",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Make line art sit over colour and colour over shadow shapes regardless of where points are in depth.",
+   "steps": [
+    "Set Object Data > Settings > Stroke Depth Order to '2D Layers'.",
+    "Order layers top to bottom in the layer list as they should overlap (lines on top, shading, flats, background below).",
+    "Within a layer, later strokes sit over earlier ones; use Stroke > Arrange (or 'Draw on Back' while drawing) to reorder.",
+    "Keep each Grease Pencil object flat on its plane.",
+    "Separate elements that must pass in front of / behind each other into different objects and space those objects in depth."
+   ],
+   "why": "In '2D Layers' mode the stack order replaces 3D position inside an object, and the object as a whole is depth-sorted by a camera-facing plane through its bounding-box midpoint; a non-flat object gets a misleading midpoint.",
+   "pitfalls": [
+    "With '3D Location' ordering, co-planar strokes from different layers have no defined stacking from the layer list.",
+    "A tall or deep object in '2D Layers' mode may sort in front of or behind neighbours unexpectedly because only its bounding-box midpoint counts.",
+    "The setting applies to objects not shown In Front."
+   ],
+   "tools": [
+    "Properties > Object Data > Settings > Stroke Depth Order",
+    "Edit Mode: Stroke > Arrange",
+    "Draw Mode option: Draw on Back"
+   ],
+   "params": {
+    "stroke_depth_order": "2D Layers | 3D Location",
+    "layer_order": "top of list = drawn on top",
+    "object_depth": "bounding-box midpoint plane facing the camera"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "two depth order modes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 19,
+     "what": "object-level depth by bounding-box midpoint; keep flat",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 6,
+     "what": "list order = view order",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 38,
+     "what": "Arrange operators and Draw on Back",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-material-stroke-and-fill-components",
+   "name": "gp-material-stroke-and-fill-components",
+   "title": "Build line and flat-colour materials from the Stroke and Fill sections",
+   "vi": "Tạo vật liệu nét và vật liệu tô phẳng từ hai phần Stroke và Fill",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Have an ink material (outline only), flat colour materials (fill only) and optionally outline+fill materials for a cel-shaded character.",
+   "steps": [
+    "Add a material slot per colour role (ink, skin, skin shadow, cloth, ...).",
+    "For ink: enable Stroke, Line Type 'Line', Style 'Solid', set Base Color; disable Fill.",
+    "For flats: enable Fill, Style 'Solid', set the fill Base Color; disable Stroke (or keep it for a coloured edge).",
+    "Assign the slot to each stroke; the active slot is what new strokes receive.",
+    "Change a colour later by editing the material: all strokes using it update at once."
+   ],
+   "why": "Stroke and Fill are independent halves of one material and a stroke points to a single material, so separating roles into materials gives a palette that can be retuned globally.",
+   "pitfalls": [
+    "The material has no node tree; looking for it in the Shader Editor leads nowhere.",
+    "A fill-only material on an open stroke shows nothing: fill needs a closed stroke.",
+    "Locked or hidden material slots silently stop strokes from being edited or shown in the viewport.",
+    "A semi-transparent stroke that crosses itself is affected by the material's Self Overlap setting; check it before using translucent ink."
+   ],
+   "tools": [
+    "Properties > Material > Material Slots",
+    "Material > Surface > Stroke (Line Type, Style, Base Color)",
+    "Material > Surface > Fill (Style, Base Color)"
+   ],
+   "params": {
+    "line_type": "Line | Dots | Squares",
+    "stroke_style": "Solid | Texture",
+    "fill_style": "Solid | Gradient | Texture"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 21,
+     "what": "stroke and fill components, one material per stroke",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 23,
+     "what": "no Shader Editor nodes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 24,
+     "what": "material edits propagate to all strokes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 25,
+     "what": "slots, active material, toggles",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 26,
+     "what": "Line/Dots/Squares",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 30,
+     "what": "fill styles",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 33,
+     "what": "anchor names of material settings",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 29,
+     "what": "Self Overlap for semi-transparent strokes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 22,
+     "what": "fill needs closed strokes",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-closed-stroke-flat-fill",
+   "name": "gp-closed-stroke-flat-fill",
+   "title": "Make flat colour areas as closed (cyclic) fill strokes",
+   "vi": "Tạo mảng màu phẳng bằng nét khép kín (cyclic) có fill",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Colour a region without the interactive bucket tool by writing its boundary as one closed stroke.",
+   "steps": [
+    "List the boundary points of the colour region in order.",
+    "Mark the stroke Cyclic so the last point connects to the first.",
+    "Set the stroke's type to 'Fill' (colour only) or 'Both' (colour plus outline).",
+    "Assign a material whose Fill section is enabled.",
+    "Put it on the fill layer below the line layer; use Fill Opacity on the curve if the area must be translucent."
+   ],
+   "why": "Fill is only generated for closed strokes, and in 5.3 each stroke carries its own stroke/fill/both type, so a coded closed polygon is the direct equivalent of what the Fill tool would create.",
+   "pitfalls": [
+    "An open stroke with a fill material renders no fill.",
+    "The interactive Fill tool depends on viewport state and gap closure; it is not the route for headless code.",
+    "Round caps are the default on open strokes; switch to Flat where a line must end square."
+   ],
+   "tools": [
+    "Draw brush: Stroke Mode (Stroke | Fill | Both), Cyclic",
+    "Edit Mode: Stroke > Set Stroke Type, Stroke > Close (F)",
+    "Edit Mode sidebar > Item > Curve Data (Cyclic, Fill Opacity, Softness, caps)"
+   ],
+   "params": {
+    "stroke_type": "Stroke | Fill | Both",
+    "fill_opacity": "0 = transparent fill",
+    "caps": "Round (default) | Flat"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "fill only for closed strokes",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 34,
+     "what": "Stroke Mode and Cyclic on the brush",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 36,
+     "what": "Set Stroke Type converts existing curves",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 37,
+     "what": "Cyclic, Fill Opacity, Softness, caps",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 45,
+     "what": "what the Fill tool does interactively",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 39,
+     "what": "rounded caps are default",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-gradient-fill-color-ramp",
+   "name": "gp-gradient-fill-color-ramp",
+   "title": "Shade an area with a linear or radial gradient fill",
+   "vi": "Tô chuyển màu tuyến tính hoặc toả tròn bằng Color Ramp của fill",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add a soft tone change (sky, cheek blush, ground falloff) inside one fill without extra strokes.",
+   "steps": [
+    "In the material's Fill section set Style to 'Gradient'.",
+    "Pick Gradient Type 'Linear' (along one axis) or 'Radial' (from a centre).",
+    "Place colour stops on the Color Ramp; stops may carry opacity.",
+    "Adjust Location X/Y, Rotation and Scale X/Y to position the gradient over the shape.",
+    "Use Flip Color Ramp if the direction is reversed."
+   ],
+   "why": "The gradient is part of the fill shader, so it follows the shape and costs no extra geometry; a ramp with several stops can also fake a stepped (cel) transition.",
+   "pitfalls": [
+    "Mapping values are per material, so two shapes sharing the material share the same gradient placement settings.",
+    "Older tutorials describe a two-colour gradient with a mix factor; the 5.3 manual describes a Color Ramp instead."
+   ],
+   "tools": [
+    "Material > Surface > Fill > Style: Gradient",
+    "Gradient Type: Linear | Radial",
+    "Color Ramp, Flip Color Ramp",
+    "Location X/Y, Rotation, Scale X/Y"
+   ],
+   "params": {
+    "gradient_type": "Linear | Radial",
+    "stops": "multiple, with colour and opacity",
+    "mapping": "Location X/Y, Rotation, Scale X/Y"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "Gradient with Linear/Radial",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 31,
+     "what": "Color Ramp stops and mapping controls",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-holdout-cut-shapes",
+   "name": "gp-holdout-cut-shapes",
+   "title": "Cut holes or erase with Holdout materials",
+   "vi": "Khoét lỗ hoặc xoá bằng vật liệu Holdout",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Remove colour from what lies underneath (eye whites cut-outs, highlights cut into a shadow shape, see-through gaps) without editing the lower strokes.",
+   "steps": [
+    "Create a material and enable Holdout in its Stroke section, its Fill section, or both.",
+    "Draw the cut shape with that material above the strokes to be cut.",
+    "Start with the cut shape in the same object, stacked above the strokes to cut (behaviour across objects is not documented)."
+   ],
+   "why": "A holdout stroke or fill acts as a mask that subtracts colour from underlying strokes and fills, giving a non-destructive eraser.",
+   "pitfalls": [
+    "Holdout removes everything below it in that object, not just one colour; order the stack so only the intended strokes are underneath.",
+    "The manual does not say whether holdout reaches across layers or objects; test before relying on it."
+   ],
+   "tools": [
+    "Material > Surface > Stroke > Holdout",
+    "Material > Surface > Fill > Holdout"
+   ],
+   "params": {
+    "stroke_holdout": "on/off",
+    "fill_holdout": "on/off"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components",
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "holdout on stroke and on fill",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-layer-mask-clip-shading",
+   "name": "gp-layer-mask-clip-shading",
+   "title": "Clip cel shadows and highlights to a shape with layer masks",
+   "vi": "Cắt bóng cel và điểm sáng theo hình bằng mask giữa các lớp",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Draw shadow or highlight shapes loosely and have them show only inside the character's flat colour.",
+   "steps": [
+    "Put flat colours on one layer and shadow shapes on a layer above it.",
+    "On the shadow layer enable Use Mask and add the flat-colour layer to its Masks list (or use Layer Specials > Mask with Layer Below).",
+    "Leave Invert off to keep the shadow inside the flats; turn Invert on to keep only what falls outside.",
+    "If a dedicated mask-shape layer is used, set that layer's Opacity to 0 so it masks without being seen.",
+    "Keep 'Use Masks in Render' enabled so the final render honours the mask."
+   ],
+   "why": "Any layer can serve as a mask for another, so the silhouette already drawn for the flats doubles as the clipping shape and shadow strokes can overshoot the outline safely.",
+   "pitfalls": [
+    "A mask layer still renders with its own blend mode and opacity unless its opacity is 0.",
+    "Disabling 'Use Masks in Render' gives a viewport that looks right and a render that is unclipped.",
+    "The mask list belongs to the layer being clipped, not to the layer providing the shape."
+   ],
+   "tools": [
+    "Layers panel: Use Mask toggle",
+    "Masks panel (Invert, Hide)",
+    "Layer Specials > Mask with Layer Above/Below",
+    "Relations > Use Masks in Render"
+   ],
+   "params": {
+    "mask_layer_opacity_for_invisible_mask": "0",
+    "invert": "off = inside mask, on = outside"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "any layer can mask another; Invert/Hide per entry; opacity 0 for an invisible mask layer",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 11,
+     "what": "Mask with Layer Above/Below; Use Masks in Render",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 8,
+     "what": "Use Mask toggle per layer",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-layer-blend-opacity-tint",
+   "name": "gp-layer-blend-opacity-tint",
+   "title": "Grade a layer with Blend Mode, Opacity, Tint and Stroke Thickness",
+   "vi": "Chỉnh một lớp bằng Blend Mode, Opacity, Tint và Stroke Thickness",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Turn a layer of plain shapes into a shadow or light pass, or shift a whole layer's colour and line weight, without touching strokes.",
+   "steps": [
+    "Select the layer and set Blend Mode (the examples in the manual use Regular and Hard Light).",
+    "Lower Opacity for translucent shading passes or rough layers.",
+    "In Adjustments set Tint Color and Factor to push every material colour on the layer towards one hue (e.g. cool night tint).",
+    "Use Adjustments > Stroke Thickness to change line weight for the whole layer.",
+    "Uncheck Lights on layers that must keep flat, unlit colour."
+   ],
+   "why": "These are per-layer attributes evaluated after the materials, so one shadow layer can darken everything beneath it and one number can restyle a whole pass.",
+   "pitfalls": [
+    "The manual page does not list the available blend modes; check the enum in bpy before using names such as Multiply.",
+    "Tint affects all materials on the layer, including ink lines if they share it."
+   ],
+   "tools": [
+    "Layers panel: Blend Mode, Opacity, Lights",
+    "Layers > Adjustments: Tint Color, Factor, Stroke Thickness"
+   ],
+   "params": {
+    "blend_modes_named_in_manual": "Regular, Hard Light",
+    "tint": "Tint Color + Factor",
+    "lights": "per-layer checkbox"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "Blend Mode, Opacity, Lights; only Regular and Hard Light are named",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 13,
+     "what": "Tint Color, Factor, Stroke Thickness",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 16,
+     "what": "anchor names for these layer settings",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 17,
+     "what": "adjustments stored as layer attributes",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-layer-transform-and-parent-cutout",
+   "name": "gp-layer-transform-and-parent-cutout",
+   "title": "Move body parts as layers: layer Transform and layer Parent",
+   "vi": "Di chuyển bộ phận cơ thể theo lớp: Transform của lớp và Parent của lớp",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Animate a cut-out style character (head, arm, prop on separate layers) without redrawing strokes.",
+   "steps": [
+    "Put each rigid part on its own layer.",
+    "For simple moves use the layer's Transform panel (location, rotation, scale).",
+    "For rigged motion set Relations > Parent on the layer to an object (an empty or a bone's armature) so the layer follows it.",
+    "Animate the parent object or the layer transform instead of the stroke points."
+   ],
+   "why": "Layer transforms and layer parenting move all strokes of a layer together, which is exactly the inherited-animation route the manual recommends for cut-out work.",
+   "pitfalls": [
+    "The pivot of a layer transform is not described in the manual; verify where rotation is centred before animating joints.",
+    "Parts that must bend rather than swing need point deformation (armature/lattice/hook modifiers) instead."
+   ],
+   "tools": [
+    "Layers > Transform",
+    "Layers > Relations > Parent"
+   ],
+   "params": {
+    "layer_transform": "location, rotation, scale per layer",
+    "parent": "any object"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "per-layer transform",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 14,
+     "what": "layer Parent for cut-out rigging",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 46,
+     "what": "inherited animation listed as a way to animate",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-pass-index-targeting",
+   "name": "gp-pass-index-targeting",
+   "title": "Tag layers and materials with Pass Index for modifier targeting",
+   "vi": "Gắn Pass Index cho lớp và vật liệu để modifier chọn đúng đối tượng",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Let a modifier act on a group of layers or materials (e.g. every ink material) without naming each one.",
+   "steps": [
+    "Give the layers that belong together the same Relations > Pass Index.",
+    "Give the materials that belong together the same Material > Settings > Pass Index.",
+    "In a modifier's Influence panel filter by Layer Pass or Material Pass with that number."
+   ],
+   "why": "A modifier's layer or material filter takes one item, whereas a pass index can be shared by many, so it is the grouping mechanism for effects such as line boil on all outlines.",
+   "pitfalls": [
+    "Not every modifier offers every filter.",
+    "Material Pass Index is also read by compositing; avoid reusing numbers with a different meaning."
+   ],
+   "tools": [
+    "Layers > Relations > Pass Index",
+    "Material > Settings > Pass Index"
+   ],
+   "params": {
+    "type": "integer"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "material Pass Index for modifiers and compositing",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 14,
+     "what": "layer Pass Index for modifiers",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-dots-squares-texture-strokes",
+   "name": "gp-dots-squares-texture-strokes",
+   "title": "Textured or stippled lines with Dots/Squares and Texture stroke styles",
+   "vi": "Nét chấm, nét vuông và nét có texture",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Get snow specks, stipple shading or a dry-brush look from a stroke instead of a solid line.",
+   "steps": [
+    "Set the material's Stroke > Line Type to Dots or Squares.",
+    "Choose Placement: Count, Radius (with Spacing) or Density.",
+    "Pick Alignment (Path, Object, Fixed) and a Rotation within -90 to 90 degrees.",
+    "Add variation in the Randomize sub-panel (Size, Strength, Rotation, Hue, Saturation, Value, Noise Scale).",
+    "For a brush texture use Line Type 'Line' with Style 'Texture', an Image, Blend and UV Factor."
+   ],
+   "why": "Dots and Squares stamp a shape per point instead of connecting points, so density is controlled by the placement mode and the point spacing of the stroke.",
+   "pitfalls": [
+    "Rotation outside -90..90 degrees is not available.",
+    "In Radius placement thicker strokes spread the dots further apart."
+   ],
+   "tools": [
+    "Material > Surface > Stroke: Line Type, Style, Placement, Alignment, Rotation",
+    "Stroke > Randomize"
+   ],
+   "params": {
+    "placement": "Count | Radius (Spacing % of diameter) | Density",
+    "alignment": "Path | Object | Fixed",
+    "rotation_limit": "-90 to 90 degrees"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "Dots and Squares draw a shape per point; Texture style options",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 27,
+     "what": "placement, alignment, rotation limit, Randomize options",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-per-stroke-colour-override",
+   "name": "gp-per-stroke-colour-override",
+   "title": "Override material colour per stroke or per point (Color Attribute)",
+   "vi": "Ghi đè màu vật liệu theo từng nét hoặc từng điểm (Color Attribute)",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Vary colour without multiplying material slots, e.g. slightly different tones per shape or a colour change along a stroke.",
+   "steps": [
+    "Keep a base material for the role (fill or line).",
+    "Store a colour on the stroke/points (the UI route is Paint Mode 'Color Attribute' in Draw Mode, or Vertex Paint mode).",
+    "Choose whether the colour applies to Stroke, Fill or Stroke & Fill.",
+    "Set the mix amount between stored colour and the material's base colour."
+   ],
+   "why": "Point colour is mixed with the material base colour, so the material still supplies style (line type, fill style, holdout) while the attribute supplies the hue.",
+   "pitfalls": [
+    "A mix factor below full leaves some of the material base colour visible.",
+    "Vertex colour shows by default only in Material Preview / Rendered shading while in Draw Mode."
+   ],
+   "tools": [
+    "Draw Mode tool settings > Color: Paint Mode (Material | Color Attribute), Mode, Mix Factor",
+    "Vertex Paint Mode"
+   ],
+   "params": {
+    "paint_mode": "Material | Color Attribute",
+    "target": "Stroke | Fill | Stroke & Fill"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "Paint Mode and Mix Factor",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 42,
+     "what": "point colour mixes with base material colour",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 53,
+     "what": "where vertex colour is visible",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 24,
+     "what": "base colour can be overridden with vertex paint / tint tools",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-onion-skin-setup",
+   "name": "gp-onion-skin-setup",
+   "title": "Configure onion skinning for in-betweening and loops",
+   "vi": "Thiết lập onion skin để vẽ trung gian và vòng lặp",
+   "area": "animation",
+   "kind": "tool",
+   "goal": "See neighbouring drawings as ghosts while checking spacing (useful for preview renders of a scripted animation too).",
+   "steps": [
+    "Turn on Onion Skin in Viewport Overlays and the onion toggle of the layers to ghost.",
+    "Pick Mode: Keyframes, Frames or Selected.",
+    "Set Keyframes Before / After and ghost Opacity; enable Fade so distant ghosts are fainter.",
+    "Enable Custom Colors to tell before from after.",
+    "For a cycle enable Show Start Frame so the first drawing ghosts on the last frame."
+   ],
+   "why": "Ghosts expose the spacing between successive drawings, which is what determines perceived speed and arcs.",
+   "pitfalls": [
+    "Onion skin is per layer and also filtered per material (show in ghosts toggle), so a missing ghost is often a toggle rather than missing data.",
+    "The manual presents onion skin as a viewport overlay; whether it can appear in a final render is not stated."
+   ],
+   "tools": [
+    "Properties > Object Data > Onion Skinning",
+    "Viewport Overlays > Onion Skin",
+    "Layer row: Onion Skinning toggle",
+    "Material slot: Show in Ghosts"
+   ],
+   "params": {
+    "mode": "Keyframes | Frames | Selected",
+    "loop_aid": "Show Start Frame",
+    "filter": "Filter by Type (keyframe type)"
+   },
+   "requires": [
+    "gp-drawing-keyframes-and-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "modes, opacity, filter, before/after, custom colours, fade, show start frame",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 52,
+     "what": "overlay switch and related overlays",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 25,
+     "what": "per-material ghost toggle",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 8,
+     "what": "per-layer onion toggle",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 51,
+     "what": "anchor names of onion settings",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-flat-unlit-render-and-antialiasing",
+   "name": "gp-flat-unlit-render-and-antialiasing",
+   "title": "Render flat, unlit, clean-edged Grease Pencil lines",
+   "vi": "Kết xuất nét Grease Pencil phẳng, không chịu ánh sáng, mép sạch",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep palette colours exactly as chosen and avoid jagged or over-blurred line edges in the final frames.",
+   "steps": [
+    "Disable Use Light on the object (Object Properties > Visibility) or Lights on individual layers when no scene lighting is wanted.",
+    "In Render > Grease Pencil raise SSAA Samples for smoother final lines.",
+    "Keep SMAA Threshold moderate; high values smear fine detail.",
+    "Set Motion Blur Steps to 0 if Grease Pencil must stay crisp while other objects blur."
+   ],
+   "why": "Lights modulate Grease Pencil colours unless switched off, and line quality in the render is governed by the dedicated SMAA/SSAA settings rather than by the general sampling settings.",
+   "pitfalls": [
+    "The manual does not describe how a light-enabled layer looks in a scene without lights; test before leaving Lights on.",
+    "More SSAA samples increase render time."
+   ],
+   "tools": [
+    "Object Properties > Visibility > Use Light",
+    "Layers panel: Lights",
+    "Render Properties > Grease Pencil: SMAA Threshold, SSAA Samples, Motion Blur Steps"
+   ],
+   "params": {
+    "motion_blur_steps": "0 disables GP motion blur",
+    "ssaa_samples": "higher = smoother, slower"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "object-level Use Light",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 9,
+     "what": "per-layer Lights",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 57,
+     "what": "SMAA, SSAA, motion blur steps",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-stroke-shape-controls",
+   "name": "gp-stroke-shape-controls",
+   "title": "Choose curve type, caps and direction for coded strokes",
+   "vi": "Chọn kiểu đường cong, đầu nét và chiều nét cho nét vẽ bằng mã",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Get smooth outlines from few points and predictable stroke ends and ordering.",
+   "steps": [
+    "Pick the curve type per stroke: Poly for straight-segment shapes, Catmull Rom for a smooth curve through every listed point, Bezier/NURBS when handles or control polygons are wanted.",
+    "Raise curve Resolution for smoother evaluation of non-poly curves.",
+    "Set Start Cap / End Cap to Round or Flat as the line end requires.",
+    "Write points in the direction the stroke should 'draw'; reverse with Switch Direction if a reveal runs backwards.",
+    "For cyclic strokes choose the start point deliberately (Set Start Point)."
+   ],
+   "why": "Curve type decides how the sparse points of a coded stroke are interpolated, and point order is data that later tools (Build reveal, interpolation matching) read.",
+   "pitfalls": [
+    "NURBS to Bezier conversion needs at least six points.",
+    "Higher Resolution costs performance."
+   ],
+   "tools": [
+    "Edit Mode: Stroke > Set Curve Type (V), Set Resolution, Set Caps, Switch Direction, Set Start Point",
+    "Curve Data panel"
+   ],
+   "params": {
+    "curve_types": "Catmull Rom | Poly | Bezier | NURBS",
+    "caps": "Round (default) | Flat",
+    "nurbs_order": "typically 2-6"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "curve types and what they do",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 37,
+     "what": "Resolution, caps, NURBS order",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 39,
+     "what": "caps default, Switch Direction, Set Start Point",
+     "source": "doc:gp-manual-materials-layers"
+    },
+    {
+     "obs": 40,
+     "what": "Set Curve Type and NURBS-to-Bezier limit",
+     "source": "doc:gp-manual-materials-layers"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-modifier-stack-and-influence-filters",
+   "name": "gp-modifier-stack-and-influence-filters",
+   "title": "Scope and order Grease Pencil modifiers with Influence filters",
+   "vi": "Giới hạn phạm vi và sắp thứ tự modifier Grease Pencil bằng bộ lọc Influence",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Make a modifier touch only the intended strokes (e.g. only ink lines) and keep the stack predictable.",
+   "steps": [
+    "Add the modifier in Properties > Modifiers; note which of the four groups it belongs to (Edit, Generate, Deform, Color).",
+    "Open its Influence panel and restrict by Layer / Group, Layer Pass, Material, Material Pass or Vertex Group.",
+    "Use the Invert toggle next to a filter to target everything except that item.",
+    "Enable Custom Curve when the effect should fade along each stroke from start to end.",
+    "Order the stack deliberately: deformers that depend on original point indices (Hook) before generators.",
+    "Leave modifiers live for animation; apply only when the result must become editable strokes."
+   ],
+   "why": "By default a modifier acts on every stroke of the object; the shared Influence filters are the only way to separate, say, wobbling outlines from steady fills inside one object.",
+   "pitfalls": [
+    "Applying a modifier that is not first in the stack evaluates it as if it were first.",
+    "'Apply (Active Keyframe)' bakes only the current keyframe; other drawings lose the effect once the modifier is gone.",
+    "Not every modifier has every filter."
+   ],
+   "tools": [
+    "Properties > Modifiers",
+    "Modifier > Influence: Layer / Group, Layer Pass, Material, Material Pass, Vertex Group, Custom Curve",
+    "Modifier header Specials: Apply (Active Keyframe) Ctrl-A, Apply (All Keyframes)"
+   ],
+   "params": {
+    "groups": "Edit | Generate | Deform | Color",
+    "filters": "Layer/Group, Layer Pass, Material, Material Pass, Vertex Group, Custom Curve"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "four modifier groups, non-destructive stack",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 2,
+     "what": "shared Influence filters with Invert",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 1,
+     "what": "apply variants and stack-order warning",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 13,
+     "what": "generators must come after Hook",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 3,
+     "what": "type anchors for the modifiers",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-subdivide-smooth-coded-strokes",
+   "name": "gp-subdivide-smooth-coded-strokes",
+   "title": "Soften sparse coded strokes with Subdivide, Smooth and Simplify",
+   "vi": "Làm mượt nét vẽ bằng mã có ít điểm với Subdivide, Smooth và Simplify",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Turn polygonal point lists into fluid lines, or thin out over-dense strokes for speed.",
+   "steps": [
+    "Add a Subdivide modifier (Catmull-Clark to add points and round, Simple to add points only) with a low Subdivisions level.",
+    "Add a Smooth modifier after it: tick Position (and Thickness to even out line weight), set Factor and a small Repeat.",
+    "Enable Keep Shape if the smoothed line shrinks away from the intended form; enable Smooth Ends only if tips may move.",
+    "For heavy strokes add Simplify: Adaptive with a small Factor, or Sample with a Length and a Sharp Threshold to protect corners."
+   ],
+   "why": "Deform modifiers cannot invent points, so smoothing a 6-point polygon changes little; subdividing first gives Smooth something to work on, and both stay non-destructive.",
+   "pitfalls": [
+    "High Smooth Repeat values reduce playback FPS.",
+    "Smoothing Position pulls corners in and shrinks shapes; closed fill outlines may stop matching their line art.",
+    "Simplify 'Fixed' deletes every other point blindly and can break sharp corners."
+   ],
+   "tools": [
+    "Modifiers > Generate > Subdivide (Subdivision Type, Subdivisions)",
+    "Modifiers > Deform > Smooth (Affect, Factor, Repeat, Keep Shape, Smooth Ends)",
+    "Modifiers > Generate > Simplify (Fixed | Adaptive | Sample | Merge)"
+   ],
+   "params": {
+    "subdivision_type": "Catmull-Clark | Simple",
+    "smooth_affect": "Position, Strength, Thickness, UV",
+    "simplify_adaptive_samples": "Factor 0.1, 0.5, 1"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "subdivision types",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 6,
+     "what": "Smooth options and FPS warning",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 30,
+     "what": "Simplify modes",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-thickness-opacity-modifiers",
+   "name": "gp-thickness-opacity-modifiers",
+   "title": "Rescale line weight and opacity with Thickness and Opacity modifiers",
+   "vi": "Chỉnh độ dày nét và độ mờ bằng modifier Thickness và Opacity",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Change the weight or transparency of a whole pass (or animate it) without rewriting point data.",
+   "steps": [
+    "Thickness modifier: enable Uniform Thickness and set Thickness for a constant-width line, or leave it off and use Thickness Factor to raise or lower the existing per-point thickness while keeping the taper.",
+    "Opacity modifier: choose Mode (Stroke & Fill, Stroke, Fill, Hardness).",
+    "Use Opacity Factor below 1 to fade, 1 to leave unchanged, up to 2 to force full opacity; or enable Uniform Opacity and set Strength for one absolute value.",
+    "Filter by layer or material in Influence; keyframe the factor for fades."
+   ],
+   "why": "Thickness and alpha are stored per point; these modifiers remap those stored values at evaluation time, so a fade-in or a bolder silhouette line is one animated number.",
+   "pitfalls": [
+    "Uniform Thickness discards the tapering written into the points.",
+    "Opacity Factor above 1 raises alpha rather than brightness; 2.0 removes all transparency variation."
+   ],
+   "tools": [
+    "Modifiers > Deform > Thickness (Uniform Thickness, Thickness, Thickness Factor)",
+    "Modifiers > Color > Opacity (Mode, Uniform Opacity, Strength, Opacity Factor)"
+   ],
+   "params": {
+    "opacity_factor": "1.0 = original, <1 more transparent, 2.0 = fully opaque",
+    "opacity_mode": "Stroke & Fill | Stroke | Fill | Hardness"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "uniform vs factor",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 14,
+     "what": "modes and factor scale",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-tint-hue-saturation-recolour",
+   "name": "gp-tint-hue-saturation-recolour",
+   "title": "Recolour passes with Tint and Hue/Saturation modifiers",
+   "vi": "Đổi màu cả lớp bằng modifier Tint và Hue/Saturation",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Derive shadow tones, night versions or warm light spill from the base palette without new materials.",
+   "steps": [
+    "Tint modifier: pick Mode (Stroke & Fill, Stroke, Fill), a Color and a Strength between 0 (unchanged) and 1 (fully replaced).",
+    "For a local light or shadow pool use Tint Type 'Gradient': set a Color Ramp, an Object (empty) as centre and a Radius.",
+    "Hue/Saturation modifier: shift Hue (0-1 scale covering 360 degrees), lower Saturation towards 0 for grey or raise it above 1, adjust Value for brightness.",
+    "Limit each modifier to the relevant layers or materials through Influence."
+   ],
+   "why": "Colour modifiers act on the output colour of the selected strokes or fills, so one palette can be graded per layer, per material or around a movable empty.",
+   "pitfalls": [
+    "Tint Strength above 1 also pushes alpha towards opaque (2.0 = fully opaque).",
+    "Hue is not in degrees: 0 and 1 are both a half-turn shift, which implies the neutral setting is the midpoint (inferred, verify the default).",
+    "A gradient tint needs the control object; its position and rotation define the effect centre."
+   ],
+   "tools": [
+    "Modifiers > Color > Tint (Mode, Strength, Tint Type Uniform | Gradient, Color / Color Ramp, Object, Radius)",
+    "Modifiers > Color > Hue/Saturation (Mode, Hue, Saturation, Value)"
+   ],
+   "params": {
+    "tint_strength": "0 = original, 1 = replaced, >1 raises alpha",
+    "tint_gradient_radius_samples": "1, 5, 10",
+    "hue_scale": "0-1 = 360 degrees; 0 and 1 equal",
+    "saturation": "0 = greyscale, >1 = more saturated"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "tint strength scale and modes",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 16,
+     "what": "gradient tint with object and radius",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 17,
+     "what": "Hue/Saturation scales",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-offset-modifier-variation",
+   "name": "gp-offset-modifier-variation",
+   "title": "Move, stagger or scatter strokes with the Offset modifier",
+   "vi": "Dịch, so le hoặc rải nét bằng modifier Offset",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Shift a set of strokes as a block, or give each stroke/layer/material a progressive or random offset (snow, confetti, exploded layers).",
+   "steps": [
+    "Use General Location / Rotation / Scale to transform all affected strokes about the object origin.",
+    "Open Advanced and choose Mode: Random, Layer, Stroke or Material.",
+    "Set the per-element Offset, Rotation and Scale.",
+    "In Random mode set Seed (and Uniform Scale for equal scaling on all axes); in the other modes set Step and Offset to control grouping and starting element.",
+    "Restrict with Influence filters."
+   ],
+   "why": "It transforms strokes after the fact relative to the object origin, so one drawn element can be repositioned or varied without touching its points, and the values can be keyframed.",
+   "pitfalls": [
+    "Everything pivots on the object origin, not on each stroke's own centre in the General section.",
+    "Stroke mode follows stroke draw order, so reordering strokes changes the result."
+   ],
+   "tools": [
+    "Modifiers > Deform > Offset: General (Location, Rotation, Scale)",
+    "Offset > Advanced: Mode (Random | Layer | Stroke | Material), Offset, Rotation, Scale, Seed, Step"
+   ],
+   "params": {
+    "advanced_mode": "Random | Layer | Stroke | Material"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "general transform from object origin",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 9,
+     "what": "advanced modes and options",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-build-modifier-draw-on",
+   "name": "gp-build-modifier-draw-on",
+   "title": "Draw-on and wipe-off reveals with the Build modifier",
+   "vi": "Hiệu ứng vẽ dần và xoá dần bằng modifier Build",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make lines appear as if being drawn (titles, sketch-in of a character, a ribbon unrolling) or get erased.",
+   "steps": [
+    "Write strokes in the order and direction they should appear.",
+    "Add a Build modifier; choose Mode Sequential (one after another) or Concurrent (together).",
+    "Choose Transition: Grow to draw on, Shrink to un-draw from the end, Vanish to erase from the start.",
+    "Set Timing: 'Number of Frames' with Frames (and Delay) for a fixed duration, or 'Percentage Factor' and keyframe Factor from 0 to 1 for full control.",
+    "In Concurrent mode pick Align Start or Align End; optionally enable Custom Range and Fade (Thickness / Opacity) for a soft tip.",
+    "Filter to the line layer so fills do not build."
+   ],
+   "why": "Build shows points in stored order, so the reveal follows exactly the stroke order and direction that the code wrote; a manual factor decouples the reveal from keyframe spacing.",
+   "pitfalls": [
+    "'Natural Drawing Speed' relies on recorded stylus timing, which coded strokes do not have.",
+    "In 'Number of Frames' timing the build is cut short if the next Grease Pencil keyframe arrives first.",
+    "A stroke stored in the wrong direction builds backwards; reverse it (Switch Direction) rather than fighting the modifier.",
+    "Additive mode assumes drawings were made with Additive Drawing so shared strokes are identical."
+   ],
+   "tools": [
+    "Modifiers > Generate > Build: Mode, Transition, Timing, Frames, Delay, Factor, Time Alignment",
+    "Build > Custom Range, Fade",
+    "Edit Mode: Stroke > Switch Direction"
+   ],
+   "params": {
+    "mode": "Sequential | Concurrent | Additive",
+    "transition": "Grow | Shrink | Vanish",
+    "timing": "Natural Drawing Speed | Number of Frames | Percentage Factor",
+    "factor": "0 to 1"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "modes and transitions",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 19,
+     "what": "timing options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 20,
+     "what": "custom range, fade, object",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 21,
+     "what": "point order drives Build",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-time-offset-loops-and-pose-switching",
+   "name": "gp-time-offset-loops-and-pose-switching",
+   "title": "Loop, retime and switch drawings with the Time Offset modifier",
+   "vi": "Lặp, đổi nhịp và chuyển hình bằng modifier Time Offset",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Reuse a few drawings as a cycle (snow, flame, walk), offset duplicates in time, or pick a drawing by number (mouth shapes, blinks).",
+   "steps": [
+    "Draw the cycle once on consecutive keyframes.",
+    "Add a Time Offset modifier; enable Custom Range and set Frame Start / End to the cycle, with Keep Loop on so it repeats.",
+    "Set Frame Offset differently on each duplicate object to de-synchronise them; use Scale to change speed.",
+    "Use Mode Ping Pong for back-and-forth motion or Reverse to play backwards; Chain to play several segments in sequence with Repeat counts.",
+    "For pose switching set Mode 'Fixed Frame' and keyframe 'Frame' to the number of the drawing to show.",
+    "Restrict to the relevant layers through Influence."
+   ],
+   "why": "The modifier remaps scene time to drawing time per object (or per filtered layer), so a library of drawings stored once on the timeline can be replayed, looped or indexed independently of the playhead.",
+   "pitfalls": [
+    "In Fixed Frame mode nothing changes during playback unless 'Frame' is animated.",
+    "Scale 1 means normal speed; the manual's wording on the sign of Scale is unclear, so test values other than 1.",
+    "The manual does not spell out the exact option combination for a seamless cycle; test Custom Range together with Keep Loop."
+   ],
+   "tools": [
+    "Modifiers > Edit > Time Offset: Mode, Frame, Frame Offset, Scale, Keep Loop",
+    "Time Offset > Custom Range: Frame Start / End"
+   ],
+   "params": {
+    "mode": "Regular | Reverse | Fixed Frame | Ping Pong | Chain",
+    "scale": "1 = scene rate"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "the five modes",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 35,
+     "what": "offset, scale, keep loop, custom range",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 36,
+     "what": "manual's use cases: desync, loops, mouth shapes",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-cutout-rig-armature-lattice-hook",
+   "name": "gp-cutout-rig-armature-lattice-hook",
+   "title": "Deform a drawn character with Armature, Lattice or Hook modifiers",
+   "vi": "Biến dạng nhân vật đã vẽ bằng modifier Armature, Lattice hoặc Hook",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Pose and bend an existing drawing (cut-out animation) instead of redrawing it on every frame.",
+   "steps": [
+    "Decide per part: rigid swing (layer parent), bend (armature), overall squash/stretch (lattice) or a local pull (hook).",
+    "Armature: create bones, add vertex groups named exactly like the bones, assign point weights, add the Armature modifier with Bind to Vertex Groups.",
+    "Alternatively enable Bone Envelopes to let bones grab nearby points without weights.",
+    "Lattice: add a Lattice around the drawing, add the Lattice modifier (Object, Strength) and animate lattice points.",
+    "Hook: add an empty, add a Hook modifier with Strength 0-1 and a Falloff Radius, restricted to a vertex group.",
+    "Keep generating modifiers below the Hook in the stack."
+   ],
+   "why": "These deformers move stroke points from an external controller, so a pose change is a few object or bone keyframes and the drawing stays one keyframe.",
+   "pitfalls": [
+    "Vertex-group binding fails silently when group and bone names differ.",
+    "Hook stores original point indices; generated points are not influenced if a generator sits above it.",
+    "New strokes added later need weights too (the 'Add Weight Data' draw option exists for this in the UI)."
+   ],
+   "tools": [
+    "Modifiers > Deform > Armature (Object, Bind to: Vertex Groups, Bone Envelopes)",
+    "Modifiers > Deform > Lattice (Object, Strength); Ctrl-P > Lattice Deform",
+    "Modifiers > Deform > Hook (Object, Strength, Falloff Type, Radius, Uniform Falloff)",
+    "Weight Paint Mode"
+   ],
+   "params": {
+    "hook_strength": "0.0 to 1.0",
+    "weight_colours": "blue = 0, red = 1",
+    "bind": "Vertex Groups | Bone Envelopes"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "bind options and name matching",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 10,
+     "what": "lattice object and strength",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 13,
+     "what": "hook strength, falloff, index caveat",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 12,
+     "what": "weights for cut-out rigging",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-outline-envelope-multistroke-generators",
+   "name": "gp-outline-envelope-multistroke-generators",
+   "title": "Generate outlines, envelopes and sketchy parallel lines from strokes",
+   "vi": "Sinh đường viền, envelope và nét song song kiểu phác thảo từ nét gốc",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Derive extra line work procedurally: a contour around thick strokes, a construction-line look, or doubled sketch lines.",
+   "steps": [
+    "Outline modifier: set Thickness, Outline Material and Sample Length; enable Keep shape to stay within the original stroke's extent.",
+    "Envelope modifier: pick Mode (Deform, Segments, Fill), set Spread Length (points skipped per segment), Thickness, Strength and Material Index; raise Skip Segments to lighten it.",
+    "Multiple Strokes modifier: set Duplicates and Distance, bias with Offset, and enable Fade (Thickness / Opacity) for a rough-pencil feel.",
+    "Length modifier: extend Start / End slightly (Relative mode) so lines overshoot corners like a quick sketch.",
+    "Filter each to the rough or line layer."
+   ],
+   "why": "Generate modifiers build new strokes from existing ones at evaluation time, so a clean coded line can be dressed as a sketch and switched back by disabling the modifier.",
+   "pitfalls": [
+    "Outline replaces the stroke with its perimeter, changing how fills and later modifiers see it.",
+    "Envelope and Multiple Strokes multiply stroke count; use Skip Segments / few Duplicates for performance.",
+    "Length with negative Start / End shrinks strokes."
+   ],
+   "tools": [
+    "Modifiers > Generate > Outline",
+    "Modifiers > Generate > Envelope",
+    "Modifiers > Generate > Multiple Strokes",
+    "Modifiers > Generate > Length"
+   ],
+   "params": {
+    "envelope_mode": "Deform | Segments | Fill",
+    "length_mode": "Absolute | Relative"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "Outline options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 23,
+     "what": "Envelope modes and options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 31,
+     "what": "Multiple Strokes options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 32,
+     "what": "Length options",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-mirror-array-repetition",
+   "name": "gp-mirror-array-repetition",
+   "title": "Symmetry and repetition with Mirror and Array modifiers",
+   "vi": "Đối xứng và lặp lại bằng modifier Mirror và Array",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Draw half a symmetric design, or one element of a repeated pattern (snowflakes, garland bulbs, fence posts), and let modifiers produce the rest.",
+   "steps": [
+    "Mirror: place the object origin (or a helper empty set as 'Object') on the symmetry line and enable the axis perpendicular to the mirror plane.",
+    "Array: set Count to the total number of copies.",
+    "Choose offsets: Relative Offset in bounding-box multiples, Constant Offset as a fixed distance, or Object Offset taken from a helper object (the manual suggests an empty placed at or near the original).",
+    "Add Randomize Offset / Rotation / Scale with a Seed for natural variation; Uniform Scale keeps copies undistorted.",
+    "Use Material Override to give copies another material slot."
+   ],
+   "why": "Both modifiers instance strokes at evaluation time, so one edit to the source updates every copy and the copies stay light on data.",
+   "pitfalls": [
+    "Enabling extra mirror axes multiplies the copies quickly (the manual counts four with two axes, eight with three).",
+    "Stroke depth order decides how array copies overlap.",
+    "Material Override 0 means 'keep original', so slot numbering for overrides starts at 1."
+   ],
+   "tools": [
+    "Modifiers > Generate > Mirror (Axis, Object)",
+    "Modifiers > Generate > Array (Count, Relative / Constant / Object Offset, Randomize, Material Override)"
+   ],
+   "params": {
+    "array_material_override": "0 = original materials",
+    "mirror_axes": "X, Y, Z (any combination)"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "axes and object centre",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 25,
+     "what": "count, offsets, randomize, material override",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-dot-dash-pattern-lines",
+   "name": "gp-dot-dash-pattern-lines",
+   "title": "Dashed and dotted lines with the Dot Dash modifier",
+   "vi": "Nét đứt và nét chấm bằng modifier Dot Dash",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Turn a continuous stroke into stitches, a dotted motion trail or a dashed guide line.",
+   "steps": [
+    "Give the stroke evenly spaced points (dash and gap lengths are counted in points).",
+    "Add a Dot Dash modifier and one Segment: set Dash (points kept) and Gap (points skipped).",
+    "Add more segments for dash-dot patterns; scale each segment's Radius and Opacity.",
+    "Leave Material Index at -1 to keep the stroke's material, or set a slot index for the pieces.",
+    "Use Offset to shift where the pattern starts (keyframing it should make the pattern travel; not stated in the manual)."
+   ],
+   "why": "The pattern is defined in point counts, so the visual dash length equals point spacing times Dash; even resampling makes the pattern regular.",
+   "pitfalls": [
+    "Uneven point spacing gives uneven dashes; resample first (e.g. Simplify in Sample mode above it).",
+    "Too few points on a stroke leaves no room for a full pattern cycle."
+   ],
+   "tools": [
+    "Modifiers > Generate > Dot Dash: Offset, Segment (Dash, Gap, Radius, Opacity, Material Index, Use Cyclic)"
+   ],
+   "params": {
+    "material_index": "-1 = existing material",
+    "dash_gap_unit": "points"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "segment options counted in points",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 30,
+     "what": "Sample mode gives a fixed point spacing",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-line-art-from-3d",
+   "name": "gp-line-art-from-3d",
+   "title": "Generate outlines from 3D objects with Line Art",
+   "vi": "Sinh nét viền từ vật thể 3D bằng Line Art",
+   "area": "scene",
+   "kind": "tool",
+   "goal": "Get consistent ink lines around 3D props or sets that share the shot with hand-coded 2D characters.",
+   "steps": [
+    "Add a Line Art primitive or modifier and choose Source Type (Scene, Collection, Object).",
+    "Make sure the scene has an active camera.",
+    "Pick the target Layer and Material, Line Radius and Opacity.",
+    "Enable only the needed edge types (Contour or Silhouette first; Crease, Intersections, Material Borders as needed).",
+    "With several Line Art modifiers enable Use Cache on the later ones; bake when the result is final."
+   ],
+   "why": "Line Art projects feature edges of the geometry visible from the camera into Grease Pencil strokes, so they inherit GP materials, modifiers and layer order like hand-made lines.",
+   "pitfalls": [
+    "No active camera means no lines.",
+    "Every Line Art modifier recomputes scene occlusion; several are slow.",
+    "'Clear Baked Line Art' also removes manual strokes in the baked frame range."
+   ],
+   "tools": [
+    "Add > Grease Pencil > Scene / Collection / Object Line Art",
+    "Modifiers > Generate > Line Art (Source Type, Layer, Material, Line Radius, Edge Types, Bake)"
+   ],
+   "params": {
+    "source_type": "Scene | Collection | Object",
+    "occlusion_level": "0 = visible lines"
+   },
+   "requires": [
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "sources, camera requirement, output settings",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 28,
+     "what": "edge types, cache, bake warning",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-shadow-and-rim-effects",
+   "name": "gp-shadow-and-rim-effects",
+   "title": "Drop shadow and rim light on a whole character with Shadow and Rim effects",
+   "vi": "Bóng đổ và viền sáng cho cả nhân vật bằng hiệu ứng Shadow và Rim",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add a cast-shadow silhouette behind a character and a light edge on one side without drawing extra shapes.",
+   "steps": [
+    "Keep the character (or the part to shade) as its own Grease Pencil object, since effects apply to whole objects.",
+    "Shadow effect: set Shadow Color, Offset X/Y in pixels, Scale X/Y; leave Blur Samples at 0 for a hard comic shadow or raise Samples and Blur for a soft one.",
+    "For a ground shadow, enable Object Pivot with an empty at the feet and use Rotation and Scale to lay the silhouette down.",
+    "Rim effect: set Rim Color, a Blend Mode (the manual's samples use Add), Offset X/Y towards the light, and Mask Color for the colour that must stay untouched (black in the sample, protecting ink lines).",
+    "Keep rim Blur Samples at 0 for a crisp cel edge."
+   ],
+   "why": "Both effects reuse the object's own silhouette shifted in screen space, so they always match the pose on every frame for free.",
+   "pitfalls": [
+    "Offsets are in pixels, so they do not scale with camera distance or output resolution automatically.",
+    "Effects cannot be limited to a layer or material; split the object if only part should cast a shadow.",
+    "The manual advises the Compositor when precise control is needed."
+   ],
+   "tools": [
+    "Properties > Visual Effects > Shadow (Shadow Color, Offset, Scale, Rotation, Object Pivot, Blur, Samples, Wave Effect)",
+    "Properties > Visual Effects > Rim (Rim Color, Mask Color, Blend Mode, Offset, Blur, Samples)"
+   ],
+   "params": {
+    "hard_edge": "Samples 0",
+    "offset_unit": "pixels",
+    "rim_sample_setup": "Blend Mode Add, Mask Color black"
+   },
+   "requires": [
+    "gp-visual-effects-scope"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "Shadow options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 41,
+     "what": "Rim options and sample setup",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 37,
+     "what": "effects act on whole objects",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-glow-and-blur-effects",
+   "name": "gp-glow-and-blur-effects",
+   "title": "Glow for lights and Blur for depth",
+   "vi": "Glow cho nguồn sáng và Blur cho chiều sâu",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make lamps, stars or candle flames bloom and push background objects out of focus.",
+   "steps": [
+    "Put the glowing element in its own object.",
+    "Glow effect: Mode Luminance with a Threshold below 1 so that colours pass the threshold and glow, or Mode Color with Select Color to glow one colour only.",
+    "Set Glow Color, Blend Mode, Opacity, Size X/Y in pixels and Samples; enable Glow Under to keep the glow around rather than over the drawing.",
+    "Blur effect on background objects: Samples above 0 and Size X/Y in pixels (samples in the manual: 8 samples with 10-100 px).",
+    "Enable Use Depth of Field on Blur to drive it from the camera focus distance (camera view only)."
+   ],
+   "why": "Effects are image-space filters per object, so separating the scene into objects by depth and by light role gives selective bloom and focus.",
+   "pitfalls": [
+    "Threshold 1 means no colour glows.",
+    "Samples 0 disables the blur part of Glow and Blur.",
+    "Sizes are pixel values and need rescaling when output resolution changes."
+   ],
+   "tools": [
+    "Properties > Visual Effects > Glow (Mode, Threshold, Select Color, Glow Color, Blend Mode, Opacity, Size, Rotation, Samples, Glow Under)",
+    "Properties > Visual Effects > Blur (Samples, Use Depth of Field, Size, Rotation)"
+   ],
+   "params": {
+    "glow_mode": "Luminance | Color",
+    "glow_threshold": "1 = nothing affected",
+    "blur_samples_example": "8",
+    "blur_size_examples": "10, 50, 100 px"
+   },
+   "requires": [
+    "gp-visual-effects-scope"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "Glow options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 38,
+     "what": "Blur options and sample values",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 37,
+     "what": "per-object image effects",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-visual-effects-scope",
+   "name": "gp-visual-effects-scope",
+   "title": "Know what Visual Effects can and cannot do",
+   "vi": "Hiểu phạm vi của Visual Effects",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Choose between a visual effect, a modifier, or the compositor for a given look.",
+   "steps": [
+    "Use a Visual Effect when the whole object should be filtered as an image (blur, glow, shadow, rim, colorize, pixelate, swirl, wave, flip).",
+    "Use a modifier when only some layers/materials/points should change or when the result must be applied to strokes.",
+    "Split a drawing into several objects when different parts need different effects.",
+    "Colorize (Grayscale, Sepia, Duotone, Transparent, Custom + Factor) grades one object; Flip mirrors it for display; Pixelate, Swirl and Wave Distortion are stylised distortions.",
+    "Move to the Compositor when exact control over the result is required."
+   ],
+   "why": "Effects run on the rendered image of the object, after strokes and modifiers, which is why they have no influence filters and cannot be baked into geometry.",
+   "pitfalls": [
+    "Effects cannot be applied or limited to a layer, material or vertex group.",
+    "Swirl needs a centre object.",
+    "Most sizes are in pixels and therefore resolution dependent."
+   ],
+   "tools": [
+    "Properties > Visual Effects",
+    "Effects: Blur, Colorize, Flip, Glow, Pixelate, Rim, Shadow, Swirl, Wave Distortion"
+   ],
+   "params": {
+    "colorize_modes": "Grayscale | Sepia | Duotone | Transparent | Custom",
+    "wave": "Orientation, Amplitude (samples 10, 30), Period, Phase",
+    "swirl": "Object, Radius (sample 100 px), Angle (samples 15, 45, 90 degrees)",
+    "pixelate": "Size X/Y (samples 20, 100, 200 px), Anti-aliasing"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "whole-object scope, not applicable, compositor advice",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 39,
+     "what": "Colorize modes",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 43,
+     "what": "Pixelate options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 44,
+     "what": "Swirl options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 45,
+     "what": "Wave options",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 46,
+     "what": "Flip axes",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 47,
+     "what": "effect type anchors",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-interpolate-breakdowns",
+   "name": "gp-interpolate-breakdowns",
+   "title": "Generate in-betweens with Interpolate and Interpolate Sequence",
+   "vi": "Sinh hình trung gian bằng Interpolate và Interpolate Sequence",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Fill the frames between two key drawings automatically when the shapes are simple and stroke structure matches.",
+   "steps": [
+    "Build both key drawings with the same strokes in the same order and direction (ideally the same point counts).",
+    "Place the playhead between the two keyframes.",
+    "Interpolate (Ctrl-E): choose a factor to create a single breakdown keyframe at that frame.",
+    "Interpolate Sequence (Shift-Ctrl-E): create breakdowns across the whole gap; set Step to 2 for drawings on twos, 1 for ones.",
+    "Choose Layer (Active or All), a Type (interpolation method), and add Smooth with Iterations if the result jitters.",
+    "Use Flip Mode when a stroke twists because its direction differs between keys; Exclude Breakdowns to interpolate between true keys only."
+   ],
+   "why": "The tool blends matching strokes of the previous and next keyframes; code that emits both keys from the same template gets clean pairs, and the generated frames are marked as breakdown keys.",
+   "pitfalls": [
+    "The manual says this suits simple shapes; mismatched stroke counts or orders give poor pairs.",
+    "Different curve types between the keys are resolved by priority NURBS > Bezier > Catmull-Rom > Polyline.",
+    "Heavy Smooth iterations reduce shape fidelity.",
+    "The same blend can be computed directly in code; the tools need the right mode and context to run headless."
+   ],
+   "tools": [
+    "Draw/Edit Mode: Interpolate tool (Ctrl-E)",
+    "Interpolate Sequence (Shift-Ctrl-E): Step, Layer, Exclude Breakdowns, Flip Mode, Smooth, Iterations, Type"
+   ],
+   "params": {
+    "step": "frames between generated breakdowns (2 = on twos)",
+    "layer": "Active | All"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "Interpolate tool behaviour and settings",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 50,
+     "what": "Interpolate Sequence and Step",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 49,
+     "what": "curve type priority",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 55,
+     "what": "multiframe selection order used for stroke pairing",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "medium",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
+  },
+  {
+   "id": "sk:gp-keyframe-operators-and-multiframe",
+   "name": "gp-keyframe-operators-and-multiframe",
+   "title": "Insert, duplicate, clear and batch-edit drawing keyframes",
+   "vi": "Chèn, nhân bản, xoá và sửa hàng loạt khung hình khoá bản vẽ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Manage the drawings on the timeline: start a new empty drawing, reuse the previous one, make a layer vanish, or change many drawings at once.",
+   "steps": [
+    "Insert Blank Keyframe (Shift-I) where a new empty drawing starts or where a layer must disappear; enable All Layers to cut every layer.",
+    "Duplicate Active Keyframe to copy the latest drawing to the current frame, then modify the copy (pose-to-pose with small changes).",
+    "Delete Active Keyframe (Alt-I) to remove a drawing; the previous one then holds longer.",
+    "Enable Multiframe, select several keyframes, and draw or edit once to affect all of them (e.g. add a prop or shift a part across every drawing).",
+    "Use Bake Object Transform to Grease Pencil when object-level motion must become per-keyframe stroke positions."
+   ],
+   "why": "Drawings are keyframes on layer channels; these operators are the editing verbs for that structure, and Multiframe removes the need to repeat an identical change frame by frame.",
+   "pitfalls": [
+    "Insert Blank on a frame that already has a key puts the blank on the next frame instead.",
+    "Not all operators honour Multiframe.",
+    "Multiframe 'Use Falloff' weakens the edit away from the current frame; leave it off for uniform changes."
+   ],
+   "tools": [
+    "Stroke > Animation > Insert Blank Keyframe (Shift-I), Duplicate Active Keyframe, Delete Active Keyframe (Alt-I / Shift-Delete)",
+    "Multiframe toggle next to the mode selector",
+    "Object > Animation > Bake Object Transform to Grease Pencil"
+   ],
+   "params": {
+    "insert_blank": "current frame, or next frame if a key exists",
+    "bake_options": "Start/End Frame, Step, Target Frame, Projection Type"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "Insert Blank Keyframe behaviour",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 52,
+     "what": "duplicate and delete keyframe",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 55,
+     "what": "Multiframe behaviour and falloff",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 53,
+     "what": "bake object transform",
+     "source": "doc:gp-manual-modifiers-effects"
+    },
+    {
+     "obs": 54,
+     "what": "operator anchors",
+     "source": "doc:gp-manual-modifiers-effects"
+    }
+   ],
+   "confidence": "high",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ],
+   "practice": {
+    "win": 0,
+    "fail": 0
+   }
   }
  ],
  "concepts": [
@@ -812,7 +3049,8 @@
    "name": "onion-skinning",
    "def": "Semi-transparent ghosts of neighbouring keyframes shown while drawing to judge spacing.",
    "sources": [
-    "yt:ZkqZRe9IXQ8"
+    "yt:ZkqZRe9IXQ8",
+    "doc:gp-manual-materials-layers"
    ]
   },
   {
@@ -820,7 +3058,8 @@
    "name": "line-boil",
    "def": "Deliberate frame-to-frame wobble of an otherwise held line drawing that keeps it feeling hand-drawn.",
    "sources": [
-    "yt:ZkqZRe9IXQ8"
+    "yt:ZkqZRe9IXQ8",
+    "doc:gp-manual-modifiers-effects"
    ]
   },
   {
@@ -846,9 +3085,819 @@
    "sources": [
     "yt:ZkqZRe9IXQ8"
    ]
+  },
+  {
+   "id": "co:gp-point",
+   "name": "gp-point",
+   "def": "The smallest Grease Pencil element; stores location, thickness, alpha, weight and UV rotation.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:edit-line",
+   "name": "edit-line",
+   "def": "The straight, non-rendered connection between consecutive points, visible only when editing.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:gp-stroke",
+   "name": "gp-stroke",
+   "def": "An ordered run of points rendered through one material, optionally closed (cyclic) and typed as stroke, fill or both.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:layer-tree",
+   "name": "layer-tree",
+   "def": "The ordered tree of layers and layer groups of a Grease Pencil object; list order is draw order in 2D Layers mode.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:stroke-depth-order",
+   "name": "stroke-depth-order",
+   "def": "Object setting choosing whether strokes stack by layer order (2D Layers) or by position in space (3D Location).",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:layer-mask",
+   "name": "layer-mask",
+   "def": "Use of one ordinary layer's shape to clip another layer, optionally inverted.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:holdout",
+   "name": "holdout",
+   "def": "Material option making a stroke or fill subtract colour from whatever is underneath it.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:pass-index",
+   "name": "pass-index",
+   "def": "Integer tag on a layer or material that modifiers and compositing can filter by.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:gp-keyframe",
+   "name": "gp-keyframe",
+   "def": "A stored drawing on a layer that stays visible from its frame until the next keyframe on that layer.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:additive-drawing",
+   "name": "additive-drawing",
+   "def": "Option that seeds each new keyframe with the strokes of the previous one.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:color-ramp-gradient-fill",
+   "name": "color-ramp-gradient-fill",
+   "def": "Fill style whose colours come from a multi-stop ramp mapped linearly or radially over the shape.",
+   "sources": [
+    "doc:gp-manual-materials-layers"
+   ]
+  },
+  {
+   "id": "co:gp-modifier",
+   "name": "gp-modifier",
+   "def": "A non-destructive operation in a per-object stack that changes how strokes are evaluated (Edit, Generate, Deform or Color group).",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:influence-filter",
+   "name": "influence-filter",
+   "def": "Shared modifier options that restrict the effect by layer, layer pass, material, material pass, vertex group or a curve along the stroke.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:build-reveal",
+   "name": "build-reveal",
+   "def": "Progressive showing or hiding of stroke points in stored order over time, done by the Build modifier.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:time-offset",
+   "name": "time-offset",
+   "def": "Remapping of which drawing keyframe is displayed, used for loops, delays and Fixed Frame pose switching.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:cut-out-rig",
+   "name": "cut-out-rig",
+   "def": "Animating a drawing by deforming or parenting its parts (armature, lattice, hook, layer parent) rather than redrawing.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:visual-effect",
+   "name": "visual-effect",
+   "def": "A real-time image-space filter applied to a whole Grease Pencil object after strokes and modifiers.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:breakdown-keyframe",
+   "name": "breakdown-keyframe",
+   "def": "An in-between drawing keyframe, such as those created by the Interpolate tools, shown smaller in the Dope Sheet.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:multiframe-editing",
+   "name": "multiframe-editing",
+   "def": "Mode in which drawing and editing operations act on all selected keyframes simultaneously.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
+  },
+  {
+   "id": "co:line-art",
+   "name": "line-art",
+   "def": "Modifier that turns camera-visible feature edges of 3D geometry into Grease Pencil strokes.",
+   "sources": [
+    "doc:gp-manual-modifiers-effects"
+   ]
   }
  ],
  "edges": [
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:000"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:001"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:002"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:003"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:004"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:005"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:006"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:007"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:008"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:009"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:010"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:011"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:012"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:013"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:014"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:015"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:016"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:017"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:018"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:019"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:020"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:021"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:022"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:023"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:024"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:025"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:026"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:027"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:028"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:029"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:030"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:031"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:032"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:033"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:034"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:035"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:036"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:037"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:038"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:039"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:040"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:041"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:042"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:043"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:044"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:045"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:046"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:047"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:048"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:049"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:050"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:051"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:052"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:053"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:054"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:055"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:056"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:057"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code00"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code01"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code02"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code03"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code04"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code05"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code06"
+  ],
+  [
+   "doc:gp-manual-materials-layers",
+   "has_episode",
+   "ep:gp-manual-materials-layers:code07"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:000"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:001"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:002"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:003"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:004"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:005"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:006"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:007"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:008"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:009"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:010"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:011"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:012"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:013"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:014"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:015"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:016"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:017"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:018"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:019"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:020"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:021"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:022"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:023"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:024"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:025"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:026"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:027"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:028"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:029"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:030"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:031"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:032"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:033"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:034"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:035"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:036"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:037"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:038"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:039"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:040"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:041"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:042"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:043"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:044"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:045"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:046"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:047"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:048"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:049"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:050"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:051"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:052"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:053"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:054"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:055"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code00"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code01"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code02"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code03"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code04"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code05"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code06"
+  ],
+  [
+   "doc:gp-manual-modifiers-effects",
+   "has_episode",
+   "ep:gp-manual-modifiers-effects:code07"
+  ],
   [
    "ep:ZkqZRe9IXQ8:000",
    "evidence_of",
@@ -1275,6 +4324,1216 @@
    "sk:gp-reference-image-plane"
   ],
   [
+   "ep:gp-manual-materials-layers:000",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:000",
+   "next",
+   "ep:gp-manual-materials-layers:001"
+  ],
+  [
+   "ep:gp-manual-materials-layers:001",
+   "evidence_of",
+   "sk:gp-2d-template-scene-defaults"
+  ],
+  [
+   "ep:gp-manual-materials-layers:001",
+   "next",
+   "ep:gp-manual-materials-layers:002"
+  ],
+  [
+   "ep:gp-manual-materials-layers:002",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:002",
+   "next",
+   "ep:gp-manual-materials-layers:003"
+  ],
+  [
+   "ep:gp-manual-materials-layers:003",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:003",
+   "next",
+   "ep:gp-manual-materials-layers:004"
+  ],
+  [
+   "ep:gp-manual-materials-layers:004",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:004",
+   "next",
+   "ep:gp-manual-materials-layers:005"
+  ],
+  [
+   "ep:gp-manual-materials-layers:005",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:005",
+   "next",
+   "ep:gp-manual-materials-layers:006"
+  ],
+  [
+   "ep:gp-manual-materials-layers:006",
+   "evidence_of",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:006",
+   "evidence_of",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:006",
+   "next",
+   "ep:gp-manual-materials-layers:007"
+  ],
+  [
+   "ep:gp-manual-materials-layers:007",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:007",
+   "next",
+   "ep:gp-manual-materials-layers:008"
+  ],
+  [
+   "ep:gp-manual-materials-layers:008",
+   "evidence_of",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "ep:gp-manual-materials-layers:008",
+   "evidence_of",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "ep:gp-manual-materials-layers:008",
+   "next",
+   "ep:gp-manual-materials-layers:009"
+  ],
+  [
+   "ep:gp-manual-materials-layers:009",
+   "evidence_of",
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  [
+   "ep:gp-manual-materials-layers:009",
+   "evidence_of",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "ep:gp-manual-materials-layers:009",
+   "next",
+   "ep:gp-manual-materials-layers:010"
+  ],
+  [
+   "ep:gp-manual-materials-layers:010",
+   "evidence_of",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "ep:gp-manual-materials-layers:010",
+   "next",
+   "ep:gp-manual-materials-layers:011"
+  ],
+  [
+   "ep:gp-manual-materials-layers:011",
+   "evidence_of",
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "ep:gp-manual-materials-layers:011",
+   "next",
+   "ep:gp-manual-materials-layers:012"
+  ],
+  [
+   "ep:gp-manual-materials-layers:012",
+   "evidence_of",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "ep:gp-manual-materials-layers:012",
+   "next",
+   "ep:gp-manual-materials-layers:013"
+  ],
+  [
+   "ep:gp-manual-materials-layers:013",
+   "evidence_of",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "ep:gp-manual-materials-layers:013",
+   "next",
+   "ep:gp-manual-materials-layers:014"
+  ],
+  [
+   "ep:gp-manual-materials-layers:014",
+   "evidence_of",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "ep:gp-manual-materials-layers:014",
+   "evidence_of",
+   "sk:gp-pass-index-targeting"
+  ],
+  [
+   "ep:gp-manual-materials-layers:014",
+   "next",
+   "ep:gp-manual-materials-layers:015"
+  ],
+  [
+   "ep:gp-manual-materials-layers:015",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:015",
+   "next",
+   "ep:gp-manual-materials-layers:016"
+  ],
+  [
+   "ep:gp-manual-materials-layers:016",
+   "evidence_of",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "ep:gp-manual-materials-layers:016",
+   "next",
+   "ep:gp-manual-materials-layers:017"
+  ],
+  [
+   "ep:gp-manual-materials-layers:017",
+   "evidence_of",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "ep:gp-manual-materials-layers:017",
+   "next",
+   "ep:gp-manual-materials-layers:018"
+  ],
+  [
+   "ep:gp-manual-materials-layers:018",
+   "evidence_of",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:018",
+   "next",
+   "ep:gp-manual-materials-layers:019"
+  ],
+  [
+   "ep:gp-manual-materials-layers:019",
+   "evidence_of",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:019",
+   "next",
+   "ep:gp-manual-materials-layers:020"
+  ],
+  [
+   "ep:gp-manual-materials-layers:020",
+   "evidence_of",
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  [
+   "ep:gp-manual-materials-layers:020",
+   "next",
+   "ep:gp-manual-materials-layers:021"
+  ],
+  [
+   "ep:gp-manual-materials-layers:021",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:021",
+   "next",
+   "ep:gp-manual-materials-layers:022"
+  ],
+  [
+   "ep:gp-manual-materials-layers:022",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:022",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:022",
+   "next",
+   "ep:gp-manual-materials-layers:023"
+  ],
+  [
+   "ep:gp-manual-materials-layers:023",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:023",
+   "next",
+   "ep:gp-manual-materials-layers:024"
+  ],
+  [
+   "ep:gp-manual-materials-layers:024",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:024",
+   "evidence_of",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "ep:gp-manual-materials-layers:024",
+   "next",
+   "ep:gp-manual-materials-layers:025"
+  ],
+  [
+   "ep:gp-manual-materials-layers:025",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:025",
+   "evidence_of",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "ep:gp-manual-materials-layers:025",
+   "next",
+   "ep:gp-manual-materials-layers:026"
+  ],
+  [
+   "ep:gp-manual-materials-layers:026",
+   "evidence_of",
+   "sk:gp-dots-squares-texture-strokes"
+  ],
+  [
+   "ep:gp-manual-materials-layers:026",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:026",
+   "next",
+   "ep:gp-manual-materials-layers:027"
+  ],
+  [
+   "ep:gp-manual-materials-layers:027",
+   "evidence_of",
+   "sk:gp-dots-squares-texture-strokes"
+  ],
+  [
+   "ep:gp-manual-materials-layers:027",
+   "next",
+   "ep:gp-manual-materials-layers:028"
+  ],
+  [
+   "ep:gp-manual-materials-layers:028",
+   "evidence_of",
+   "sk:gp-holdout-cut-shapes"
+  ],
+  [
+   "ep:gp-manual-materials-layers:028",
+   "next",
+   "ep:gp-manual-materials-layers:029"
+  ],
+  [
+   "ep:gp-manual-materials-layers:029",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:029",
+   "next",
+   "ep:gp-manual-materials-layers:030"
+  ],
+  [
+   "ep:gp-manual-materials-layers:030",
+   "evidence_of",
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  [
+   "ep:gp-manual-materials-layers:030",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:030",
+   "next",
+   "ep:gp-manual-materials-layers:031"
+  ],
+  [
+   "ep:gp-manual-materials-layers:031",
+   "evidence_of",
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  [
+   "ep:gp-manual-materials-layers:031",
+   "next",
+   "ep:gp-manual-materials-layers:032"
+  ],
+  [
+   "ep:gp-manual-materials-layers:032",
+   "evidence_of",
+   "sk:gp-pass-index-targeting"
+  ],
+  [
+   "ep:gp-manual-materials-layers:032",
+   "next",
+   "ep:gp-manual-materials-layers:033"
+  ],
+  [
+   "ep:gp-manual-materials-layers:033",
+   "evidence_of",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "ep:gp-manual-materials-layers:033",
+   "next",
+   "ep:gp-manual-materials-layers:034"
+  ],
+  [
+   "ep:gp-manual-materials-layers:034",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:034",
+   "next",
+   "ep:gp-manual-materials-layers:035"
+  ],
+  [
+   "ep:gp-manual-materials-layers:035",
+   "evidence_of",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "ep:gp-manual-materials-layers:035",
+   "next",
+   "ep:gp-manual-materials-layers:036"
+  ],
+  [
+   "ep:gp-manual-materials-layers:036",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:036",
+   "next",
+   "ep:gp-manual-materials-layers:037"
+  ],
+  [
+   "ep:gp-manual-materials-layers:037",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:037",
+   "evidence_of",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "ep:gp-manual-materials-layers:037",
+   "next",
+   "ep:gp-manual-materials-layers:038"
+  ],
+  [
+   "ep:gp-manual-materials-layers:038",
+   "evidence_of",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "ep:gp-manual-materials-layers:038",
+   "next",
+   "ep:gp-manual-materials-layers:039"
+  ],
+  [
+   "ep:gp-manual-materials-layers:039",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:039",
+   "evidence_of",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "ep:gp-manual-materials-layers:039",
+   "next",
+   "ep:gp-manual-materials-layers:040"
+  ],
+  [
+   "ep:gp-manual-materials-layers:040",
+   "evidence_of",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "ep:gp-manual-materials-layers:040",
+   "next",
+   "ep:gp-manual-materials-layers:041"
+  ],
+  [
+   "ep:gp-manual-materials-layers:041",
+   "evidence_of",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "ep:gp-manual-materials-layers:041",
+   "next",
+   "ep:gp-manual-materials-layers:042"
+  ],
+  [
+   "ep:gp-manual-materials-layers:042",
+   "evidence_of",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "ep:gp-manual-materials-layers:042",
+   "next",
+   "ep:gp-manual-materials-layers:043"
+  ],
+  [
+   "ep:gp-manual-materials-layers:043",
+   "evidence_of",
+   "sk:gp-2d-template-scene-defaults"
+  ],
+  [
+   "ep:gp-manual-materials-layers:043",
+   "next",
+   "ep:gp-manual-materials-layers:044"
+  ],
+  [
+   "ep:gp-manual-materials-layers:044",
+   "evidence_of",
+   "sk:gp-2d-template-scene-defaults"
+  ],
+  [
+   "ep:gp-manual-materials-layers:044",
+   "next",
+   "ep:gp-manual-materials-layers:045"
+  ],
+  [
+   "ep:gp-manual-materials-layers:045",
+   "evidence_of",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "ep:gp-manual-materials-layers:045",
+   "next",
+   "ep:gp-manual-materials-layers:046"
+  ],
+  [
+   "ep:gp-manual-materials-layers:046",
+   "evidence_of",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "ep:gp-manual-materials-layers:046",
+   "next",
+   "ep:gp-manual-materials-layers:047"
+  ],
+  [
+   "ep:gp-manual-materials-layers:047",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:047",
+   "next",
+   "ep:gp-manual-materials-layers:048"
+  ],
+  [
+   "ep:gp-manual-materials-layers:048",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:048",
+   "next",
+   "ep:gp-manual-materials-layers:049"
+  ],
+  [
+   "ep:gp-manual-materials-layers:049",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:049",
+   "next",
+   "ep:gp-manual-materials-layers:050"
+  ],
+  [
+   "ep:gp-manual-materials-layers:050",
+   "evidence_of",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "ep:gp-manual-materials-layers:050",
+   "next",
+   "ep:gp-manual-materials-layers:051"
+  ],
+  [
+   "ep:gp-manual-materials-layers:051",
+   "evidence_of",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "ep:gp-manual-materials-layers:051",
+   "next",
+   "ep:gp-manual-materials-layers:052"
+  ],
+  [
+   "ep:gp-manual-materials-layers:052",
+   "evidence_of",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "ep:gp-manual-materials-layers:052",
+   "next",
+   "ep:gp-manual-materials-layers:053"
+  ],
+  [
+   "ep:gp-manual-materials-layers:053",
+   "evidence_of",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "ep:gp-manual-materials-layers:053",
+   "next",
+   "ep:gp-manual-materials-layers:054"
+  ],
+  [
+   "ep:gp-manual-materials-layers:054",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:054",
+   "next",
+   "ep:gp-manual-materials-layers:055"
+  ],
+  [
+   "ep:gp-manual-materials-layers:055",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:055",
+   "next",
+   "ep:gp-manual-materials-layers:056"
+  ],
+  [
+   "ep:gp-manual-materials-layers:056",
+   "evidence_of",
+   "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "ep:gp-manual-materials-layers:056",
+   "next",
+   "ep:gp-manual-materials-layers:057"
+  ],
+  [
+   "ep:gp-manual-materials-layers:057",
+   "evidence_of",
+   "sk:gp-flat-unlit-render-and-antialiasing"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:000",
+   "evidence_of",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:000",
+   "next",
+   "ep:gp-manual-modifiers-effects:001"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:001",
+   "evidence_of",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:001",
+   "next",
+   "ep:gp-manual-modifiers-effects:002"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:002",
+   "evidence_of",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:002",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:002",
+   "next",
+   "ep:gp-manual-modifiers-effects:003"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:003",
+   "evidence_of",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:003",
+   "next",
+   "ep:gp-manual-modifiers-effects:004"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:004",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:004",
+   "next",
+   "ep:gp-manual-modifiers-effects:005"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:005",
+   "evidence_of",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:005",
+   "next",
+   "ep:gp-manual-modifiers-effects:006"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:006",
+   "evidence_of",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:006",
+   "next",
+   "ep:gp-manual-modifiers-effects:007"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:007",
+   "evidence_of",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:007",
+   "next",
+   "ep:gp-manual-modifiers-effects:008"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:008",
+   "evidence_of",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:008",
+   "next",
+   "ep:gp-manual-modifiers-effects:009"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:009",
+   "evidence_of",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:009",
+   "next",
+   "ep:gp-manual-modifiers-effects:010"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:010",
+   "evidence_of",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:010",
+   "next",
+   "ep:gp-manual-modifiers-effects:011"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:011",
+   "evidence_of",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:011",
+   "next",
+   "ep:gp-manual-modifiers-effects:012"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:012",
+   "evidence_of",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:012",
+   "next",
+   "ep:gp-manual-modifiers-effects:013"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:013",
+   "evidence_of",
+   "sk:gp-cutout-rig-armature-lattice-hook"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:013",
+   "evidence_of",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:013",
+   "next",
+   "ep:gp-manual-modifiers-effects:014"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:014",
+   "evidence_of",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:014",
+   "next",
+   "ep:gp-manual-modifiers-effects:015"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:015",
+   "evidence_of",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:015",
+   "next",
+   "ep:gp-manual-modifiers-effects:016"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:016",
+   "evidence_of",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:016",
+   "next",
+   "ep:gp-manual-modifiers-effects:017"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:017",
+   "evidence_of",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:017",
+   "next",
+   "ep:gp-manual-modifiers-effects:018"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:018",
+   "evidence_of",
+   "sk:gp-build-modifier-draw-on"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:018",
+   "next",
+   "ep:gp-manual-modifiers-effects:019"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:019",
+   "evidence_of",
+   "sk:gp-build-modifier-draw-on"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:019",
+   "next",
+   "ep:gp-manual-modifiers-effects:020"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:020",
+   "evidence_of",
+   "sk:gp-build-modifier-draw-on"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:020",
+   "next",
+   "ep:gp-manual-modifiers-effects:021"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:021",
+   "evidence_of",
+   "sk:gp-build-modifier-draw-on"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:021",
+   "next",
+   "ep:gp-manual-modifiers-effects:022"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:022",
+   "evidence_of",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:022",
+   "next",
+   "ep:gp-manual-modifiers-effects:023"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:023",
+   "evidence_of",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:023",
+   "next",
+   "ep:gp-manual-modifiers-effects:024"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:024",
+   "evidence_of",
+   "sk:gp-mirror-array-repetition"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:024",
+   "next",
+   "ep:gp-manual-modifiers-effects:025"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:025",
+   "evidence_of",
+   "sk:gp-mirror-array-repetition"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:025",
+   "next",
+   "ep:gp-manual-modifiers-effects:026"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:026",
+   "evidence_of",
+   "sk:gp-dot-dash-pattern-lines"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:026",
+   "next",
+   "ep:gp-manual-modifiers-effects:027"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:027",
+   "evidence_of",
+   "sk:gp-line-art-from-3d"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:027",
+   "next",
+   "ep:gp-manual-modifiers-effects:028"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:028",
+   "evidence_of",
+   "sk:gp-line-art-from-3d"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:028",
+   "next",
+   "ep:gp-manual-modifiers-effects:029"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:029",
+   "evidence_of",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:029",
+   "next",
+   "ep:gp-manual-modifiers-effects:030"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:030",
+   "evidence_of",
+   "sk:gp-dot-dash-pattern-lines"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:030",
+   "evidence_of",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:030",
+   "next",
+   "ep:gp-manual-modifiers-effects:031"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:031",
+   "evidence_of",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:031",
+   "next",
+   "ep:gp-manual-modifiers-effects:032"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:032",
+   "evidence_of",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:032",
+   "next",
+   "ep:gp-manual-modifiers-effects:033"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:033",
+   "next",
+   "ep:gp-manual-modifiers-effects:034"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:034",
+   "evidence_of",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:034",
+   "next",
+   "ep:gp-manual-modifiers-effects:035"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:035",
+   "evidence_of",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:035",
+   "next",
+   "ep:gp-manual-modifiers-effects:036"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:036",
+   "evidence_of",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:036",
+   "next",
+   "ep:gp-manual-modifiers-effects:037"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:037",
+   "evidence_of",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:037",
+   "evidence_of",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:037",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:037",
+   "next",
+   "ep:gp-manual-modifiers-effects:038"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:038",
+   "evidence_of",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:038",
+   "next",
+   "ep:gp-manual-modifiers-effects:039"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:039",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:039",
+   "next",
+   "ep:gp-manual-modifiers-effects:040"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:040",
+   "evidence_of",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:040",
+   "next",
+   "ep:gp-manual-modifiers-effects:041"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:041",
+   "evidence_of",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:041",
+   "next",
+   "ep:gp-manual-modifiers-effects:042"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:042",
+   "evidence_of",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:042",
+   "next",
+   "ep:gp-manual-modifiers-effects:043"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:043",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:043",
+   "next",
+   "ep:gp-manual-modifiers-effects:044"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:044",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:044",
+   "next",
+   "ep:gp-manual-modifiers-effects:045"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:045",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:045",
+   "next",
+   "ep:gp-manual-modifiers-effects:046"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:046",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:046",
+   "next",
+   "ep:gp-manual-modifiers-effects:047"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:047",
+   "evidence_of",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:047",
+   "next",
+   "ep:gp-manual-modifiers-effects:048"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:048",
+   "evidence_of",
+   "sk:gp-interpolate-breakdowns"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:048",
+   "next",
+   "ep:gp-manual-modifiers-effects:049"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:049",
+   "evidence_of",
+   "sk:gp-interpolate-breakdowns"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:049",
+   "next",
+   "ep:gp-manual-modifiers-effects:050"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:050",
+   "evidence_of",
+   "sk:gp-interpolate-breakdowns"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:050",
+   "next",
+   "ep:gp-manual-modifiers-effects:051"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:051",
+   "evidence_of",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:051",
+   "next",
+   "ep:gp-manual-modifiers-effects:052"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:052",
+   "evidence_of",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:052",
+   "next",
+   "ep:gp-manual-modifiers-effects:053"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:053",
+   "evidence_of",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:053",
+   "next",
+   "ep:gp-manual-modifiers-effects:054"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:054",
+   "evidence_of",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:054",
+   "next",
+   "ep:gp-manual-modifiers-effects:055"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:055",
+   "evidence_of",
+   "sk:gp-interpolate-breakdowns"
+  ],
+  [
+   "ep:gp-manual-modifiers-effects:055",
+   "evidence_of",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
    "sk:gp-2d-scene-setup",
    "mentions",
    "co:grease-pencil-object"
@@ -1282,12 +5541,17 @@
   [
    "sk:gp-2d-scene-setup",
    "similar",
-   "sk:gp-export-png-sequence-alpha"
+   "sk:gp-2d-template-scene-defaults"
   ],
   [
    "sk:gp-2d-scene-setup",
    "similar",
-   "sk:gp-frame-by-frame-keys"
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-2d-scene-setup",
+   "similar",
+   "sk:gp-layer-stack-order-2d-layers"
   ],
   [
    "sk:gp-2d-scene-setup",
@@ -1295,9 +5559,29 @@
    "sk:gp-object-transform-keyframes"
   ],
   [
-   "sk:gp-2d-scene-setup",
+   "sk:gp-2d-template-scene-defaults",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-2d-template-scene-defaults",
+   "similar",
+   "sk:gp-closed-stroke-flat-fill"
+  ],
+  [
+   "sk:gp-2d-template-scene-defaults",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-2d-template-scene-defaults",
    "similar",
    "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-brush-radius-strength",
+   "mentions",
+   "co:line-art"
   ],
   [
    "sk:gp-brush-radius-strength",
@@ -1307,12 +5591,12 @@
   [
    "sk:gp-brush-radius-strength",
    "similar",
-   "sk:gp-line-over-fill-layers"
+   "sk:gp-dots-squares-texture-strokes"
   ],
   [
    "sk:gp-brush-radius-strength",
    "similar",
-   "sk:gp-object-transform-keyframes"
+   "sk:gp-layer-blend-opacity-tint"
   ],
   [
    "sk:gp-brush-radius-strength",
@@ -1325,14 +5609,164 @@
    "sk:rotoscope-simplify-silhouette"
   ],
   [
-   "sk:gp-export-png-sequence-alpha",
+   "sk:gp-build-modifier-draw-on",
+   "mentions",
+   "co:additive-drawing"
+  ],
+  [
+   "sk:gp-build-modifier-draw-on",
    "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-build-modifier-draw-on",
+   "similar",
    "sk:gp-frame-by-frame-keys"
   ],
   [
-   "sk:gp-export-png-sequence-alpha",
+   "sk:gp-build-modifier-draw-on",
+   "similar",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "sk:gp-build-modifier-draw-on",
+   "similar",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-build-modifier-draw-on",
+   "similar",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "sk:gp-closed-stroke-flat-fill",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-closed-stroke-flat-fill",
+   "similar",
+   "sk:gp-gradient-fill-color-ramp"
+  ],
+  [
+   "sk:gp-closed-stroke-flat-fill",
    "similar",
    "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "sk:gp-closed-stroke-flat-fill",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-closed-stroke-flat-fill",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-cutout-rig-armature-lattice-hook",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-cutout-rig-armature-lattice-hook",
+   "similar",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "sk:gp-cutout-rig-armature-lattice-hook",
+   "similar",
+   "sk:gp-layer-transform-and-parent-cutout"
+  ],
+  [
+   "sk:gp-cutout-rig-armature-lattice-hook",
+   "similar",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-cutout-rig-armature-lattice-hook",
+   "similar",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "mentions",
+   "co:edit-line"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "mentions",
+   "co:grease-pencil-object"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "similar",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "similar",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-data-model-points-strokes-layers",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-dot-dash-pattern-lines",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-dot-dash-pattern-lines",
+   "similar",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-dot-dash-pattern-lines",
+   "similar",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-dot-dash-pattern-lines",
+   "similar",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "sk:gp-dots-squares-texture-strokes",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-dots-squares-texture-strokes",
+   "similar",
+   "sk:gp-layer-blend-opacity-tint"
+  ],
+  [
+   "sk:gp-dots-squares-texture-strokes",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-dots-squares-texture-strokes",
+   "similar",
+   "sk:rotoscope-simplify-silhouette"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:gp-export-png-sequence-alpha",
+   "requires",
+   "sk:gp-frame-by-frame-keys"
   ],
   [
    "sk:gp-export-png-sequence-alpha",
@@ -1343,6 +5777,26 @@
    "sk:gp-export-png-sequence-alpha",
    "similar",
    "sk:gp-reference-image-plane"
+  ],
+  [
+   "sk:gp-flat-unlit-render-and-antialiasing",
+   "similar",
+   "sk:gp-glow-and-blur-effects"
+  ],
+  [
+   "sk:gp-flat-unlit-render-and-antialiasing",
+   "similar",
+   "sk:gp-line-art-from-3d"
+  ],
+  [
+   "sk:gp-flat-unlit-render-and-antialiasing",
+   "similar",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:additive-drawing"
   ],
   [
    "sk:gp-frame-by-frame-keys",
@@ -1351,23 +5805,243 @@
   ],
   [
    "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:gp-keyframe"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "mentions",
+   "co:onion-skinning"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "requires",
+   "co:gp-keyframe"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
    "requires",
    "sk:gp-2d-scene-setup"
   ],
   [
    "sk:gp-frame-by-frame-keys",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-keyframe-operators-and-multiframe"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-onion-skin-setup"
+  ],
+  [
+   "sk:gp-frame-by-frame-keys",
+   "similar",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "sk:gp-glow-and-blur-effects",
+   "mentions",
+   "co:visual-effect"
+  ],
+  [
+   "sk:gp-glow-and-blur-effects",
+   "requires",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "sk:gp-glow-and-blur-effects",
+   "similar",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "sk:gp-glow-and-blur-effects",
+   "similar",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "sk:gp-glow-and-blur-effects",
+   "similar",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "sk:gp-gradient-fill-color-ramp",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-gradient-fill-color-ramp",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-gradient-fill-color-ramp",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-gradient-fill-color-ramp",
+   "similar",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "mentions",
+   "co:holdout"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "requires",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "similar",
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "sk:gp-holdout-cut-shapes",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-interpolate-breakdowns",
+   "mentions",
+   "co:breakdown-keyframe"
+  ],
+  [
+   "sk:gp-interpolate-breakdowns",
+   "similar",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-interpolate-breakdowns",
+   "similar",
+   "sk:gp-stroke-shape-controls"
+  ],
+  [
+   "sk:gp-keyframe-operators-and-multiframe",
    "similar",
    "sk:gp-object-transform-keyframes"
   ],
   [
-   "sk:gp-frame-by-frame-keys",
-   "similar",
-   "sk:gp-onion-skinning"
+   "sk:gp-layer-blend-opacity-tint",
+   "requires",
+   "sk:gp-layer-stack-order-2d-layers"
   ],
   [
-   "sk:gp-frame-by-frame-keys",
+   "sk:gp-layer-blend-opacity-tint",
    "similar",
-   "sk:gp-reference-image-plane"
+   "sk:gp-layer-mask-clip-shading"
+  ],
+  [
+   "sk:gp-layer-blend-opacity-tint",
+   "similar",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "sk:gp-layer-blend-opacity-tint",
+   "similar",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:gp-layer-mask-clip-shading",
+   "mentions",
+   "co:layer-mask"
+  ],
+  [
+   "sk:gp-layer-mask-clip-shading",
+   "requires",
+   "sk:gp-layer-stack-order-2d-layers"
+  ],
+  [
+   "sk:gp-layer-mask-clip-shading",
+   "similar",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-layer-mask-clip-shading",
+   "similar",
+   "sk:gp-shadow-and-rim-effects"
+  ],
+  [
+   "sk:gp-layer-stack-order-2d-layers",
+   "mentions",
+   "co:grease-pencil-object"
+  ],
+  [
+   "sk:gp-layer-stack-order-2d-layers",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:gp-layer-stack-order-2d-layers",
+   "mentions",
+   "co:stroke-depth-order"
+  ],
+  [
+   "sk:gp-layer-stack-order-2d-layers",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-layer-stack-order-2d-layers",
+   "similar",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-layer-transform-and-parent-cutout",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-layer-transform-and-parent-cutout",
+   "similar",
+   "sk:gp-object-transform-keyframes"
+  ],
+  [
+   "sk:gp-layer-transform-and-parent-cutout",
+   "similar",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-line-art-from-3d",
+   "mentions",
+   "co:gp-material"
+  ],
+  [
+   "sk:gp-line-art-from-3d",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:gp-line-art-from-3d",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-line-art-from-3d",
+   "similar",
+   "sk:gp-line-over-fill-layers"
+  ],
+  [
+   "sk:gp-line-art-from-3d",
+   "similar",
+   "sk:gp-object-transform-keyframes"
   ],
   [
    "sk:gp-line-over-fill-layers",
@@ -1376,13 +6050,18 @@
   ],
   [
    "sk:gp-line-over-fill-layers",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:gp-line-over-fill-layers",
    "requires",
    "sk:gp-stroke-fill-materials"
   ],
   [
    "sk:gp-line-over-fill-layers",
    "similar",
-   "sk:gp-noise-line-boil"
+   "sk:gp-material-stroke-and-fill-components"
   ],
   [
    "sk:gp-line-over-fill-layers",
@@ -1390,9 +6069,64 @@
    "sk:gp-stroke-fill-materials"
   ],
   [
-   "sk:gp-line-over-fill-layers",
+   "sk:gp-material-stroke-and-fill-components",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-material-stroke-and-fill-components",
    "similar",
-   "sk:two-tone-analogous-palette"
+   "sk:gp-per-stroke-colour-override"
+  ],
+  [
+   "sk:gp-material-stroke-and-fill-components",
+   "similar",
+   "sk:gp-stroke-fill-materials"
+  ],
+  [
+   "sk:gp-mirror-array-repetition",
+   "mentions",
+   "co:stroke-depth-order"
+  ],
+  [
+   "sk:gp-mirror-array-repetition",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-mirror-array-repetition",
+   "similar",
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-mirror-array-repetition",
+   "similar",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "sk:gp-mirror-array-repetition",
+   "similar",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "sk:gp-modifier-stack-and-influence-filters",
+   "mentions",
+   "co:influence-filter"
+  ],
+  [
+   "sk:gp-modifier-stack-and-influence-filters",
+   "similar",
+   "sk:gp-noise-line-boil"
+  ],
+  [
+   "sk:gp-modifier-stack-and-influence-filters",
+   "similar",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "mentions",
+   "co:influence-filter"
   ],
   [
    "sk:gp-noise-line-boil",
@@ -1406,13 +6140,23 @@
   ],
   [
    "sk:gp-noise-line-boil",
-   "similar",
-   "sk:gp-object-transform-keyframes"
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
   ],
   [
    "sk:gp-noise-line-boil",
    "similar",
-   "sk:gp-onion-skinning"
+   "sk:gp-offset-modifier-variation"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "similar",
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-noise-line-boil",
+   "similar",
+   "sk:gp-thickness-opacity-modifiers"
   ],
   [
    "sk:gp-object-transform-keyframes",
@@ -1427,12 +6171,42 @@
   [
    "sk:gp-object-transform-keyframes",
    "similar",
-   "sk:gp-reference-image-plane"
+   "sk:gp-offset-modifier-variation"
   ],
   [
-   "sk:gp-object-transform-keyframes",
+   "sk:gp-offset-modifier-variation",
+   "mentions",
+   "co:influence-filter"
+  ],
+  [
+   "sk:gp-offset-modifier-variation",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-offset-modifier-variation",
    "similar",
-   "sk:rotoscope-simplify-silhouette"
+   "sk:gp-outline-envelope-multistroke-generators"
+  ],
+  [
+   "sk:gp-offset-modifier-variation",
+   "similar",
+   "sk:gp-time-offset-loops-and-pose-switching"
+  ],
+  [
+   "sk:gp-onion-skin-setup",
+   "mentions",
+   "co:onion-skinning"
+  ],
+  [
+   "sk:gp-onion-skin-setup",
+   "requires",
+   "co:gp-keyframe"
+  ],
+  [
+   "sk:gp-onion-skin-setup",
+   "similar",
+   "sk:gp-onion-skinning"
   ],
   [
    "sk:gp-onion-skinning",
@@ -1443,6 +6217,56 @@
    "sk:gp-onion-skinning",
    "requires",
    "sk:gp-frame-by-frame-keys"
+  ],
+  [
+   "sk:gp-outline-envelope-multistroke-generators",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-outline-envelope-multistroke-generators",
+   "similar",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "sk:gp-pass-index-targeting",
+   "mentions",
+   "co:line-boil"
+  ],
+  [
+   "sk:gp-pass-index-targeting",
+   "mentions",
+   "co:pass-index"
+  ],
+  [
+   "sk:gp-pass-index-targeting",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-pass-index-targeting",
+   "similar",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "sk:gp-per-stroke-colour-override",
+   "mentions",
+   "co:color-attribute"
+  ],
+  [
+   "sk:gp-per-stroke-colour-override",
+   "mentions",
+   "co:holdout"
+  ],
+  [
+   "sk:gp-per-stroke-colour-override",
+   "requires",
+   "sk:gp-material-stroke-and-fill-components"
+  ],
+  [
+   "sk:gp-per-stroke-colour-override",
+   "similar",
+   "sk:gp-stroke-fill-materials"
   ],
   [
    "sk:gp-reference-image-plane",
@@ -1465,6 +6289,26 @@
    "sk:rotoscope-simplify-silhouette"
   ],
   [
+   "sk:gp-shadow-and-rim-effects",
+   "mentions",
+   "co:grease-pencil-object"
+  ],
+  [
+   "sk:gp-shadow-and-rim-effects",
+   "mentions",
+   "co:visual-effect"
+  ],
+  [
+   "sk:gp-shadow-and-rim-effects",
+   "requires",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
+   "sk:gp-shadow-and-rim-effects",
+   "similar",
+   "sk:gp-visual-effects-scope"
+  ],
+  [
    "sk:gp-stroke-fill-materials",
    "mentions",
    "co:color-attribute"
@@ -1473,6 +6317,71 @@
    "sk:gp-stroke-fill-materials",
    "requires",
    "sk:gp-2d-scene-setup"
+  ],
+  [
+   "sk:gp-stroke-shape-controls",
+   "mentions",
+   "co:build-reveal"
+  ],
+  [
+   "sk:gp-stroke-shape-controls",
+   "requires",
+   "sk:gp-data-model-points-strokes-layers"
+  ],
+  [
+   "sk:gp-stroke-shape-controls",
+   "similar",
+   "sk:gp-subdivide-smooth-coded-strokes"
+  ],
+  [
+   "sk:gp-subdivide-smooth-coded-strokes",
+   "mentions",
+   "co:line-art"
+  ],
+  [
+   "sk:gp-subdivide-smooth-coded-strokes",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-subdivide-smooth-coded-strokes",
+   "similar",
+   "sk:gp-thickness-opacity-modifiers"
+  ],
+  [
+   "sk:gp-thickness-opacity-modifiers",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-thickness-opacity-modifiers",
+   "similar",
+   "sk:gp-tint-hue-saturation-recolour"
+  ],
+  [
+   "sk:gp-time-offset-loops-and-pose-switching",
+   "mentions",
+   "co:time-offset"
+  ],
+  [
+   "sk:gp-time-offset-loops-and-pose-switching",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-tint-hue-saturation-recolour",
+   "requires",
+   "sk:gp-modifier-stack-and-influence-filters"
+  ],
+  [
+   "sk:gp-visual-effects-scope",
+   "mentions",
+   "co:influence-filter"
+  ],
+  [
+   "sk:gp-visual-effects-scope",
+   "mentions",
+   "co:visual-effect"
   ],
   [
    "sk:rotoscope-simplify-silhouette",

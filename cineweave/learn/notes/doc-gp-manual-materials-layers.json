@@ -1,0 +1,1436 @@
+{
+ "source": {
+  "id": "doc:gp-manual-materials-layers",
+  "kind": "doc",
+  "title": "Blender Manual - Grease Pencil: structure, layers, materials, strokes and animation basics",
+  "channel": "Blender Manual",
+  "url": "https://docs.blender.org/manual/en/latest/grease_pencil/index.html",
+  "area": "blender-gp",
+  "software_seen": "Blender 5.3 Manual (docs.blender.org/manual/en/latest, read 2026-12-25)",
+  "pages": [
+   "https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/structure.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/data.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/object.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/curve_data.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tool_settings/color.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/vertex_paint/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_placement.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/drawing_planes.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/fill.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/introduction.html",
+   "https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html",
+   "https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html",
+   "https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/grease_pencil.html",
+   "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html",
+   "https://docs.blender.org/manual/en/latest/render/eevee/render_settings/grease_pencil.html"
+  ]
+ },
+ "summary": "Reference notes from the Blender 5.3 manual on how a Grease Pencil drawing is stored and shaded: points carry location, thickness and alpha; strokes carry one material and can be typed stroke, fill or both; layers carry order, blend mode, opacity, tint, masks, transform and parent; keyframes hold a drawing until the next one. The material is a dedicated two-part shader (Stroke: Line/Dots/Squares, Solid/Texture; Fill: Solid/Gradient via Color Ramp/Texture) with Holdout and Pass Index, and fill only appears on closed strokes. For cel shading the most useful mechanisms are '2D Layers' depth ordering, layer masks to clip shadow shapes, and per-layer blend/opacity/tint. Animation basics cover auto-keying, Additive Drawing, onion skinning, the Dope Sheet's Grease Pencil mode and keyframe types. The manual gives very few numeric defaults, so those remain open questions for the API.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Grease Pencil object is an ordinary Blender object whose content is strokes, each stroke being a set of points placed in 3D space. The manual lists traditional 2D animation, cut-out animation, motion graphics and storyboarding as its uses. New strokes are made in Draw Mode and need a keyframe on the timeline to live in; the quick-start order is Add > Grease Pencil > Blank in Object Mode, create a keyframe (or turn on Auto Key), switch to Draw Mode, draw. Edit and Sculpt Mode adjust existing strokes; materials, modifiers, lighting and visual effects come after.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "File > New > 2D Animation sets up: the '2D Animation' workspace, a white World background colour, colour management View 'Standard', drawing plane 'Front (X-Z)', ready-made Line and Fill layers with some stroke materials, and automatic keyframe creation when drawing on an empty frame. The animation chapter adds that onion skinning is on and the view is the camera view.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The point is the basic element. Every point carries its own location, thickness, alpha, weight and UV rotation (for textures), so line width and opacity can change point by point along one stroke. 'Point' and mesh 'vertex' are the same thing.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/structure.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Points are always joined by straight 'edit lines'. These are a construction aid seen in Edit Mode or wireframe view; they never appear in the render.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/structure.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A stroke is what gets rendered from the points and edit lines through one Grease Pencil material; the material link is stored per stroke, not per point or per layer.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/structure.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Add > Grease Pencil (Shift-A) offers Blank (no strokes), Stroke (one sample stroke) and Monkey (a 2D Suzanne test drawing), each with preset materials and layers, plus Scene / Collection / Object Line Art, which create an empty Grease Pencil object carrying a Line Art modifier that points at the scene, the active collection or the active object. The page anchor for the operator is 'bpy-ops-object-grease-pencil-add'.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layers form a tree (Object Data tab > Layers). A stroke belongs to exactly one layer, only one layer or group is active at a time, new strokes go to the active layer, and the layer list is the view order: top of the list is drawn on top.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layers can be put into Layer Groups (one group per layer, colour tags available). Groups can only be created from the Properties editor, not from the Dope Sheet. Each layer is one channel of the Dope Sheet in Grease Pencil mode.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Each layer row has four toggles: Use Mask, Onion Skinning, Hide (affects both viewport and render) and Lock (not editable).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Under the layer list sit three per-layer settings: Blend Mode, Opacity, and Lights (when enabled the layer reacts to scene lights). The page does not list the Blend Mode choices (it links the glossary term 'Color Blend Modes'); the only modes it names are 'Regular' and 'Hard Light' in the mask example captions.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "There is no special mask layer type: any layer can mask any other, in either direction of the stack. The masking layers are added to the Masks list of the layer being masked; each entry has an Invert toggle and a Hide toggle. A layer used as a mask still renders with its own blend mode and opacity, so a layer meant purely as an invisible mask shape needs its own Opacity set to 0 (the manual's tip for fully transparent masking).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layer Specials has 'Mask with Layer Above/Below', which adds the neighbouring layer as a mask of the active layer. In Relations, 'Use Masks in Render' decides whether the layer's masks are honoured in the view layer render.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Each layer has its own Transform panel: location, rotation and scale applied to everything on that layer.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Adjustments panel per layer: Tint Color (tints every material colour used on the layer), Factor (amount of tint), and Stroke Thickness (described as a value overriding stroke thickness on that layer; its page anchor is named 'radius-offset').",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Relations panel per layer: Parent (the layer inherits the transforms of another object; pointed out as useful for cut-out rigging), Pass Index (lets some modifiers target the layer), View Layer (limits the layer to one view layer for compositing; empty means all view layers).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layer Specials operators include Duplicate, Duplicate Empty Keyframes (a copy of the layer whose keyframes are empty, meant for clean-up or fill passes on the same timing), Merge Down (Shift-Ctrl-M; result keeps the lower layer's name), Merge Group, Merge All, Autolock Inactive Layer, and Copy Layer / Copy All Layers to Selected object.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anchors in the layer page (lower-cased, to be verified against bpy): type 'greasepencillayer' with blend-mode, opacity, use-lights, tint-color, tint-factor, radius-offset, translation, rotation, scale, parent, pass-index, viewlayer-render, use-viewlayer-masks, lock, ignore-locked-materials; type 'greasepenciltreenode' with hide, use-masks, use-onion-skinning, channel-color; operators grease-pencil layer-add, layer-group-add, layer-duplicate, layer-merge, layer-move, layer-remove, relative-layer-mask-add.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Layers can hold custom attributes on a 'Layer' domain, and the manual says the Layer Adjustments themselves are stored as layer attributes. The Object Data tab also holds Vertex Groups (used for weights) and Custom Properties.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/data.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Object Data > Settings > Stroke Depth Order has two choices: '2D Layers' (draw order follows the layer list from top to bottom and ignores where strokes sit in 3D) and '3D Location' (order comes from real position in space). It applies to objects that are not displayed In Front.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With '2D Layers' ordering, a whole Grease Pencil object is depth-sorted against other objects by a camera-facing plane through the midpoint of its bounding box, so the manual advises keeping such an object mostly flat.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Object Properties > Visibility > Use Light switches scene lighting for the whole Grease Pencil object; the per-layer Lights checkbox gives finer control. The anchor is 'bpy-types-object-use-grease-pencil-lights'.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/object.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A stroke can show a stroke (outline) component, a fill component, or both. It references one material data-block, and inside that material the Stroke and Fill sections are configured independently, each with an enable checkbox in its panel header.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Fill section only produces colour for regions bounded by closed strokes, i.e. strokes whose end point connects back to the start.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Grease Pencil shader is a dedicated one, not a BSDF: it is set up in the Material Properties panel (Surface) and has no node tree in the Shader Editor.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Materials stay linked: editing a material immediately changes every stroke that uses it. The base colour can still be overridden per point with Vertex Paint mode or the Draw/Tint tools. Different strokes of one object may use different materials, and a material can be shared by several objects.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/index.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Each stroke stores a reference to one of the object's material slots; the active slot is used for newly created strokes. Slot rows have three toggles: show/hide in onion-skin ghosts, hide/show the material's strokes in the viewport, and lock (no editing in Edit Mode). Specials include Lock Unused, Remove Unused Slots, Copy Material to Selected.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Line Type: 'Line' draws one continuous line through the points; 'Dots' draws a disc at every point and 'Squares' a square at every point, with no connection between points. Stroke > Style is 'Solid' (flat Base Color) or 'Texture' (an Image mapped along the stroke, with Blend mixing texture and Base Color and UV Factor scaling it along the length).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For Dots/Squares, Placement chooses how shapes are spread: Count (fixed number per stroke segment), Radius (Spacing as a percentage of dot diameter, so thicker strokes space wider) or Density (number along stroke length). Alignment is Path, Object or Fixed (screen space); Rotation is limited to -90 to 90 degrees. A Randomize sub-panel varies Size, Strength (opacity), Rotation, Hue, Saturation and Value per shape, with Noise Scale setting how quickly the variation changes along the stroke.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Holdout turns the stroke into a mask that removes colour from the strokes and fills underneath it; Fill > Holdout does the same for the filled area (removing colour from strokes below).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Self Overlap controls how a stroke blends with itself where it crosses over its own path, which mainly matters for semi-transparent materials.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fill > Style: 'Solid' (single Base Color), 'Gradient' (Gradient Type 'Linear' along one axis or 'Radial' from a centre) or 'Texture' (an Image; Blend mixes it with Base Color; Clip Image stops tiling).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In Blender 5.3 the gradient fill is defined by a Color Ramp with any number of colour stops (colour and opacity) and its interpolation setting; 'Flip Color Ramp' reverses it. Location X/Y, Rotation and Scale X/Y move, turn and scale the gradient (and texture) mapping.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Material > Settings > Pass Index is an integer tag used by Grease Pencil modifiers (Material Pass filter) and by compositing to single out a material.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anchors in the material page (to be verified against bpy): type 'materialgpencilstyle' with mode, stroke-style, color, fill-style, fill-color, gradient, gradient-type, mix-factor, texture-offset, texture-angle, texture-scale, texture-clamp, use-stroke-holdout, use-fill-holdout, use-overlap-strokes, alignment-mode, alignment-rotation, pass-index, ghost, hide, lock, placement-mode, placement-count, placement-density, placement-radius-spacing and random-*-factor.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Draw brush has a 'Stroke Mode' deciding which material component a new stroke gets: Stroke (outline only), Fill (fill only, no outline) or Both. 'Cyclic' joins the end to the start to make a closed shape, and 'Caps Type' is Round or Flat. Brush Size is measured in pixels; Strength caps the opacity a stroke can reach.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Strokes have a curve type: Catmull Rom (smooth curve passing through every point), Poly (straight segments), Bezier or NURBS. Brush post-processing options applied on release include Smooth, Iterations, Subdivisions, Simplify, Trim Strokes End and Outline (convert the new stroke to its outline with a chosen material and thickness).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Edit Mode > Stroke > Set Stroke Type converts existing curves to 'Stroke' (fill removed), 'Fill' (outline removed) or 'Both'. Stroke > Close (F) and Toggle Cyclic open or close strokes; Stroke > Assign Material changes a stroke's material; Stroke > Move to Layer (M) moves it to another layer.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Edit Mode sidebar > Item > Curve Data exposes per-curve settings: Cyclic, Fill Opacity (0 = fully transparent fill), Start Cap and End Cap (Round or Flat), Softness (softer falloff of the fill towards the stroke boundary), U Scale (texture repeat along the stroke), Aspect Ratio, and Resolution for NURBS / Bezier / Catmull Rom curves. NURBS Order is typically 2-6.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/curve_data.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Inside one layer strokes have a drawing order: Stroke > Arrange offers Bring to Front, Bring Forward, Send Backward, Send to Back. The Draw Mode option 'Draw on Back' puts new strokes underneath everything already on the layer (the manual's example: painting a fill below line strokes that share the layer).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Set Caps: rounded caps are the default; start and end caps can be toggled to flat separately. Switch Direction reverses the point order without changing the look, but it matters for order-dependent features such as the Build modifier; Set Start Point picks where a cyclic stroke begins.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Join Fills (Shift-J) merges several selected fill regions into one fill; Separate Fills (Alt-P) splits a combined fill back into one fill per boundary curve. Set Curve Type (V) converts between Bezier, NURBS, Poly and Catmull Rom (NURBS to Bezier needs at least six points).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/stroke_menu.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Draw tool colour source ('Paint Mode'): 'Material' uses the material's stroke/fill base colour, 'Color Attribute' stores the picked colour on the stroke. A Mode selector limits the colour to Stroke, Fill or Stroke & Fill, and Mix Factor blends the picked colour with the base material colour.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tool_settings/color.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Vertex Paint mode recolours individual points; the painted point colour is mixed with the base material colour rather than replacing the material.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/vertex_paint/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke Placement decides where new strokes land: Origin (at the object origin), 3D Cursor, Surface (stick to mesh surfaces, with Offset) or Stroke (stick to other strokes). It only affects strokes drawn afterwards.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_placement.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Drawing Plane decides the orientation of new strokes: View, Front (X-Z), Side (Y-Z), Top (X-Y) or Cursor. The Canvas overlay shows the plane as a grid; existing strokes are not changed.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/drawing_planes.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The interactive Fill tool builds a new closed, filled stroke from an enclosed region. Fill Solver 'Delaunay' computes the region from stroke geometry (independent of viewport resolution), 'Pixel' rasterises and flood-fills. Options include Dilate/Contract (grow or shrink the fill relative to the boundary), which Layers count as boundary (Visible, Active, Layer Above/Below, All Above/Below) and Gap Closure (Radius or Extend helper lines).",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/fill.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The manual names four ways to animate a Grease Pencil object: move/rotate/scale the whole object, draw frame by frame, deform its points, or inherit motion from something else (parent, hook, armature), the last being the basis of cut-out animation.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Grease Pencil keyframe holds the strokes for one frame or for a range of frames. With Auto keyframe on, drawing on a frame without a key creates a new keyframe on the active layer's channel; with it off, new strokes are added to the currently active (earlier) keyframe unless a key is inserted by hand.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Draw Mode options: 'Additive Drawing' starts each new keyframe with a copy of the previous/active frame's strokes; 'Draw on Back'; 'AutoMerge' (joins a new stroke to the start or end of earlier strokes on the active layer); 'Add Weight Data' (new strokes get weights for the active vertex group, handy for cut-out rigs); and 'Multiframe'.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Worked example (bouncing ball): set the range to 1-24, draw the ball top-left on frame 1 (extreme), a squashed ball bottom-centre on frame 12 (breakdown), the ball top-right on frame 24 (extreme), then fill in in-betweens using the onion-skin ghosts as reference.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Onion Skinning panel: Mode 'Keyframes' (ghosts of neighbouring keyframes), 'Frames' (neighbouring frames) or 'Selected' (only keyframes selected in the Dope Sheet); Opacity of ghosts; Filter by Type (which keyframe types count); Keyframes Before / After (how many). Display options: Custom Colors with separate Before and After colours, Fade (ghosts get fainter away from the current frame) and Show Start Frame (the first keyframe ghosts on the last frame, for loops). The master switch is in Viewport Overlays and each layer has its own onion toggle.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anchors in the onion-skin page (to be verified against bpy): type 'greasepencil' with onion-mode, onion-factor, onion-keyframe-type, ghost-before-range, ghost-after-range, before-color, after-color, use-onion-fade, use-onion-loop; the depth order anchor is 'greasepencil-stroke-depth-order'.",
+   "page": "https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Viewport Overlays for Grease Pencil: Onion Skin (with Multiframe on it shows the selected keyframes instead), Active Object Only, Fade Inactive Layers (slider), Fade Inactive Objects, Edit Lines, Stroke Direction (start point green, end point red), Material Name, and Canvas (grid on the drawing plane).",
+   "page": "https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Per the overlays page, vertex (point) colour is by default only visible in Material Preview and Rendered shading while in Draw Mode; Solid shading shows it only in Vertex Paint Mode or with the Color shading option set to Attribute.",
+   "page": "https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Dope Sheet's Grease Pencil mode shows the object in light blue with its layers as grey channels. Per channel: Opacity, Use Mask, Onion Skinning, visibility (Ctrl-LMB solos), 'Show all keyframes' (unchecked freezes the layer on its current drawing regardless of the playhead) and Lock.",
+   "page": "https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/grease_pencil.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pressing I over the Dope Sheet inserts a Grease Pencil keyframe: a copy of the active frame when Additive Drawing is on, otherwise a blank frame. Frames can be copied and pasted between layers or objects (they paste into the selected layers). Interpolated keyframes (breakdowns) show as smaller light-blue points.",
+   "page": "https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/grease_pencil.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Keyframe types available for marking keys: Keyframe (normal), Breakdown (transition between key poses), Moving Hold, Extreme, Jitter (described as a filler or baked key for keying on ones) and Generated (made by a tool, safe to regenerate).",
+   "page": "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Render tab > Grease Pencil panel: SMAA Threshold for the viewport and for the final render (higher values blur detail away), SSAA Samples (super-sampling for the final render; more samples give smoother lines and longer renders) and Motion Blur Steps (0 turns motion blur off for Grease Pencil objects).",
+   "page": "https://docs.blender.org/manual/en/latest/render/eevee/render_settings/grease_pencil.html"
+  }
+ ],
+ "skills": [
+  {
+   "name": "gp-data-model-points-strokes-layers",
+   "title": "Model a drawing as points > strokes > layers > keyframes",
+   "vi": "Mô hình hoá bản vẽ: điểm > nét > lớp > khung hình khoá",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Decide where each piece of data goes when generating a drawing by code: per-point values, per-stroke material, per-layer order, per-keyframe drawing.",
+   "steps": [
+    "Create a Grease Pencil object (Add > Grease Pencil > Blank is the empty starting point).",
+    "Give it layers; every stroke will belong to exactly one layer.",
+    "Make sure the layer has a keyframe at the frame being drawn; strokes live inside keyframes.",
+    "Write each stroke as an ordered list of points with location, thickness and alpha per point.",
+    "Assign one material slot per stroke; the material decides outline/fill appearance."
+   ],
+   "why": "Thickness and alpha are point attributes while material is a stroke attribute and stacking is a layer attribute, so line-weight variation belongs in the point data, colour separation in materials, and overlap order in layers.",
+   "pitfalls": [
+    "Strokes cannot exist without a keyframe on the layer; drawing first and keying later is not how the data is stored.",
+    "Edit lines between points are straight and not rendered; a smooth look depends on the stroke's curve type and point density."
+   ],
+   "tools": [
+    "Blender: Add > Grease Pencil > Blank",
+    "Properties > Object Data > Layers",
+    "Edit Mode sidebar > Item > Curve Data"
+   ],
+   "params": {
+    "point_attributes": "location, thickness, alpha, weight, UV rotation",
+    "material_link": "one material per stroke",
+    "layer_membership": "one layer per stroke"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "object = strokes made of points in 3D; strokes need a keyframe"
+    },
+    {
+     "obs": 2,
+     "what": "per-point attributes listed"
+    },
+    {
+     "obs": 4,
+     "what": "material linked at stroke level"
+    },
+    {
+     "obs": 6,
+     "what": "one layer per stroke"
+    },
+    {
+     "obs": 5,
+     "what": "Blank primitive as empty start"
+    },
+    {
+     "obs": 3,
+     "what": "edit lines are not rendered"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-2d-template-scene-defaults",
+   "title": "Reproduce the 2D Animation template defaults in a scripted scene",
+   "vi": "Tái tạo thiết lập mặc định của mẫu 2D Animation khi dựng cảnh bằng mã",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Get the same flat-canvas behaviour as File > New > 2D Animation when the scene is built headless.",
+   "steps": [
+    "Set the World background colour to white (or the intended paper colour).",
+    "Set colour management View to 'Standard' so flat colours render as picked.",
+    "Draw on the Front (X-Z) plane with stroke placement at the object Origin.",
+    "Create a line layer above a fill layer and stroke/fill materials before drawing.",
+    "Look through the camera; the template works in camera view."
+   ],
+   "why": "The template is only a bundle of scene settings; without the Standard view transform and a camera-facing X-Z plane, scripted flat colours shift and the canvas is not flat to the camera.",
+   "pitfalls": [
+    "Stroke Placement and Drawing Plane only affect strokes drawn afterwards with tools; coded points must already be on the intended plane.",
+    "Leaving a non-Standard view transform changes the rendered colour of flat fills."
+   ],
+   "tools": [
+    "Blender: File > New > 2D Animation",
+    "World Properties > Surface > Color",
+    "Render Properties > Color Management > View",
+    "Draw Mode header: Stroke Placement, Drawing Plane"
+   ],
+   "params": {
+    "world_color": "white",
+    "view_transform": "Standard",
+    "drawing_plane": "Front (X-Z)",
+    "stroke_placement": "Origin",
+    "layers": "Line and Fill"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "list of template presets"
+    },
+    {
+     "obs": 43,
+     "what": "placement options, new strokes only"
+    },
+    {
+     "obs": 44,
+     "what": "drawing plane options"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-layer-stack-order-2d-layers",
+   "title": "Control overlap with layer order and '2D Layers' depth ordering",
+   "vi": "Điều khiển thứ tự che phủ bằng thứ tự lớp và chế độ '2D Layers'",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Make line art sit over colour and colour over shadow shapes regardless of where points are in depth.",
+   "steps": [
+    "Set Object Data > Settings > Stroke Depth Order to '2D Layers'.",
+    "Order layers top to bottom in the layer list as they should overlap (lines on top, shading, flats, background below).",
+    "Within a layer, later strokes sit over earlier ones; use Stroke > Arrange (or 'Draw on Back' while drawing) to reorder.",
+    "Keep each Grease Pencil object flat on its plane.",
+    "Separate elements that must pass in front of / behind each other into different objects and space those objects in depth."
+   ],
+   "why": "In '2D Layers' mode the stack order replaces 3D position inside an object, and the object as a whole is depth-sorted by a camera-facing plane through its bounding-box midpoint; a non-flat object gets a misleading midpoint.",
+   "pitfalls": [
+    "With '3D Location' ordering, co-planar strokes from different layers have no defined stacking from the layer list.",
+    "A tall or deep object in '2D Layers' mode may sort in front of or behind neighbours unexpectedly because only its bounding-box midpoint counts.",
+    "The setting applies to objects not shown In Front."
+   ],
+   "tools": [
+    "Properties > Object Data > Settings > Stroke Depth Order",
+    "Edit Mode: Stroke > Arrange",
+    "Draw Mode option: Draw on Back"
+   ],
+   "params": {
+    "stroke_depth_order": "2D Layers | 3D Location",
+    "layer_order": "top of list = drawn on top",
+    "object_depth": "bounding-box midpoint plane facing the camera"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "two depth order modes"
+    },
+    {
+     "obs": 19,
+     "what": "object-level depth by bounding-box midpoint; keep flat"
+    },
+    {
+     "obs": 6,
+     "what": "list order = view order"
+    },
+    {
+     "obs": 38,
+     "what": "Arrange operators and Draw on Back"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-material-stroke-and-fill-components",
+   "title": "Build line and flat-colour materials from the Stroke and Fill sections",
+   "vi": "Tạo vật liệu nét và vật liệu tô phẳng từ hai phần Stroke và Fill",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Have an ink material (outline only), flat colour materials (fill only) and optionally outline+fill materials for a cel-shaded character.",
+   "steps": [
+    "Add a material slot per colour role (ink, skin, skin shadow, cloth, ...).",
+    "For ink: enable Stroke, Line Type 'Line', Style 'Solid', set Base Color; disable Fill.",
+    "For flats: enable Fill, Style 'Solid', set the fill Base Color; disable Stroke (or keep it for a coloured edge).",
+    "Assign the slot to each stroke; the active slot is what new strokes receive.",
+    "Change a colour later by editing the material: all strokes using it update at once."
+   ],
+   "why": "Stroke and Fill are independent halves of one material and a stroke points to a single material, so separating roles into materials gives a palette that can be retuned globally.",
+   "pitfalls": [
+    "The material has no node tree; looking for it in the Shader Editor leads nowhere.",
+    "A fill-only material on an open stroke shows nothing: fill needs a closed stroke.",
+    "Locked or hidden material slots silently stop strokes from being edited or shown in the viewport.",
+    "A semi-transparent stroke that crosses itself is affected by the material's Self Overlap setting; check it before using translucent ink."
+   ],
+   "tools": [
+    "Properties > Material > Material Slots",
+    "Material > Surface > Stroke (Line Type, Style, Base Color)",
+    "Material > Surface > Fill (Style, Base Color)"
+   ],
+   "params": {
+    "line_type": "Line | Dots | Squares",
+    "stroke_style": "Solid | Texture",
+    "fill_style": "Solid | Gradient | Texture"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 21,
+     "what": "stroke and fill components, one material per stroke"
+    },
+    {
+     "obs": 23,
+     "what": "no Shader Editor nodes"
+    },
+    {
+     "obs": 24,
+     "what": "material edits propagate to all strokes"
+    },
+    {
+     "obs": 25,
+     "what": "slots, active material, toggles"
+    },
+    {
+     "obs": 26,
+     "what": "Line/Dots/Squares"
+    },
+    {
+     "obs": 30,
+     "what": "fill styles"
+    },
+    {
+     "obs": 33,
+     "what": "anchor names of material settings"
+    },
+    {
+     "obs": 29,
+     "what": "Self Overlap for semi-transparent strokes"
+    },
+    {
+     "obs": 22,
+     "what": "fill needs closed strokes"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-closed-stroke-flat-fill",
+   "title": "Make flat colour areas as closed (cyclic) fill strokes",
+   "vi": "Tạo mảng màu phẳng bằng nét khép kín (cyclic) có fill",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Colour a region without the interactive bucket tool by writing its boundary as one closed stroke.",
+   "steps": [
+    "List the boundary points of the colour region in order.",
+    "Mark the stroke Cyclic so the last point connects to the first.",
+    "Set the stroke's type to 'Fill' (colour only) or 'Both' (colour plus outline).",
+    "Assign a material whose Fill section is enabled.",
+    "Put it on the fill layer below the line layer; use Fill Opacity on the curve if the area must be translucent."
+   ],
+   "why": "Fill is only generated for closed strokes, and in 5.3 each stroke carries its own stroke/fill/both type, so a coded closed polygon is the direct equivalent of what the Fill tool would create.",
+   "pitfalls": [
+    "An open stroke with a fill material renders no fill.",
+    "The interactive Fill tool depends on viewport state and gap closure; it is not the route for headless code.",
+    "Round caps are the default on open strokes; switch to Flat where a line must end square."
+   ],
+   "tools": [
+    "Draw brush: Stroke Mode (Stroke | Fill | Both), Cyclic",
+    "Edit Mode: Stroke > Set Stroke Type, Stroke > Close (F)",
+    "Edit Mode sidebar > Item > Curve Data (Cyclic, Fill Opacity, Softness, caps)"
+   ],
+   "params": {
+    "stroke_type": "Stroke | Fill | Both",
+    "fill_opacity": "0 = transparent fill",
+    "caps": "Round (default) | Flat"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "fill only for closed strokes"
+    },
+    {
+     "obs": 34,
+     "what": "Stroke Mode and Cyclic on the brush"
+    },
+    {
+     "obs": 36,
+     "what": "Set Stroke Type converts existing curves"
+    },
+    {
+     "obs": 37,
+     "what": "Cyclic, Fill Opacity, Softness, caps"
+    },
+    {
+     "obs": 45,
+     "what": "what the Fill tool does interactively"
+    },
+    {
+     "obs": 39,
+     "what": "rounded caps are default"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-gradient-fill-color-ramp",
+   "title": "Shade an area with a linear or radial gradient fill",
+   "vi": "Tô chuyển màu tuyến tính hoặc toả tròn bằng Color Ramp của fill",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add a soft tone change (sky, cheek blush, ground falloff) inside one fill without extra strokes.",
+   "steps": [
+    "In the material's Fill section set Style to 'Gradient'.",
+    "Pick Gradient Type 'Linear' (along one axis) or 'Radial' (from a centre).",
+    "Place colour stops on the Color Ramp; stops may carry opacity.",
+    "Adjust Location X/Y, Rotation and Scale X/Y to position the gradient over the shape.",
+    "Use Flip Color Ramp if the direction is reversed."
+   ],
+   "why": "The gradient is part of the fill shader, so it follows the shape and costs no extra geometry; a ramp with several stops can also fake a stepped (cel) transition.",
+   "pitfalls": [
+    "Mapping values are per material, so two shapes sharing the material share the same gradient placement settings.",
+    "Older tutorials describe a two-colour gradient with a mix factor; the 5.3 manual describes a Color Ramp instead."
+   ],
+   "tools": [
+    "Material > Surface > Fill > Style: Gradient",
+    "Gradient Type: Linear | Radial",
+    "Color Ramp, Flip Color Ramp",
+    "Location X/Y, Rotation, Scale X/Y"
+   ],
+   "params": {
+    "gradient_type": "Linear | Radial",
+    "stops": "multiple, with colour and opacity",
+    "mapping": "Location X/Y, Rotation, Scale X/Y"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "Gradient with Linear/Radial"
+    },
+    {
+     "obs": 31,
+     "what": "Color Ramp stops and mapping controls"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-holdout-cut-shapes",
+   "title": "Cut holes or erase with Holdout materials",
+   "vi": "Khoét lỗ hoặc xoá bằng vật liệu Holdout",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Remove colour from what lies underneath (eye whites cut-outs, highlights cut into a shadow shape, see-through gaps) without editing the lower strokes.",
+   "steps": [
+    "Create a material and enable Holdout in its Stroke section, its Fill section, or both.",
+    "Draw the cut shape with that material above the strokes to be cut.",
+    "Start with the cut shape in the same object, stacked above the strokes to cut (behaviour across objects is not documented)."
+   ],
+   "why": "A holdout stroke or fill acts as a mask that subtracts colour from underlying strokes and fills, giving a non-destructive eraser.",
+   "pitfalls": [
+    "Holdout removes everything below it in that object, not just one colour; order the stack so only the intended strokes are underneath.",
+    "The manual does not say whether holdout reaches across layers or objects; test before relying on it."
+   ],
+   "tools": [
+    "Material > Surface > Stroke > Holdout",
+    "Material > Surface > Fill > Holdout"
+   ],
+   "params": {
+    "stroke_holdout": "on/off",
+    "fill_holdout": "on/off"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components",
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "holdout on stroke and on fill"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-layer-mask-clip-shading",
+   "title": "Clip cel shadows and highlights to a shape with layer masks",
+   "vi": "Cắt bóng cel và điểm sáng theo hình bằng mask giữa các lớp",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Draw shadow or highlight shapes loosely and have them show only inside the character's flat colour.",
+   "steps": [
+    "Put flat colours on one layer and shadow shapes on a layer above it.",
+    "On the shadow layer enable Use Mask and add the flat-colour layer to its Masks list (or use Layer Specials > Mask with Layer Below).",
+    "Leave Invert off to keep the shadow inside the flats; turn Invert on to keep only what falls outside.",
+    "If a dedicated mask-shape layer is used, set that layer's Opacity to 0 so it masks without being seen.",
+    "Keep 'Use Masks in Render' enabled so the final render honours the mask."
+   ],
+   "why": "Any layer can serve as a mask for another, so the silhouette already drawn for the flats doubles as the clipping shape and shadow strokes can overshoot the outline safely.",
+   "pitfalls": [
+    "A mask layer still renders with its own blend mode and opacity unless its opacity is 0.",
+    "Disabling 'Use Masks in Render' gives a viewport that looks right and a render that is unclipped.",
+    "The mask list belongs to the layer being clipped, not to the layer providing the shape."
+   ],
+   "tools": [
+    "Layers panel: Use Mask toggle",
+    "Masks panel (Invert, Hide)",
+    "Layer Specials > Mask with Layer Above/Below",
+    "Relations > Use Masks in Render"
+   ],
+   "params": {
+    "mask_layer_opacity_for_invisible_mask": "0",
+    "invert": "off = inside mask, on = outside"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "any layer can mask another; Invert/Hide per entry; opacity 0 for an invisible mask layer"
+    },
+    {
+     "obs": 11,
+     "what": "Mask with Layer Above/Below; Use Masks in Render"
+    },
+    {
+     "obs": 8,
+     "what": "Use Mask toggle per layer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-layer-blend-opacity-tint",
+   "title": "Grade a layer with Blend Mode, Opacity, Tint and Stroke Thickness",
+   "vi": "Chỉnh một lớp bằng Blend Mode, Opacity, Tint và Stroke Thickness",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Turn a layer of plain shapes into a shadow or light pass, or shift a whole layer's colour and line weight, without touching strokes.",
+   "steps": [
+    "Select the layer and set Blend Mode (the examples in the manual use Regular and Hard Light).",
+    "Lower Opacity for translucent shading passes or rough layers.",
+    "In Adjustments set Tint Color and Factor to push every material colour on the layer towards one hue (e.g. cool night tint).",
+    "Use Adjustments > Stroke Thickness to change line weight for the whole layer.",
+    "Uncheck Lights on layers that must keep flat, unlit colour."
+   ],
+   "why": "These are per-layer attributes evaluated after the materials, so one shadow layer can darken everything beneath it and one number can restyle a whole pass.",
+   "pitfalls": [
+    "The manual page does not list the available blend modes; check the enum in bpy before using names such as Multiply.",
+    "Tint affects all materials on the layer, including ink lines if they share it."
+   ],
+   "tools": [
+    "Layers panel: Blend Mode, Opacity, Lights",
+    "Layers > Adjustments: Tint Color, Factor, Stroke Thickness"
+   ],
+   "params": {
+    "blend_modes_named_in_manual": "Regular, Hard Light",
+    "tint": "Tint Color + Factor",
+    "lights": "per-layer checkbox"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "Blend Mode, Opacity, Lights; only Regular and Hard Light are named"
+    },
+    {
+     "obs": 13,
+     "what": "Tint Color, Factor, Stroke Thickness"
+    },
+    {
+     "obs": 16,
+     "what": "anchor names for these layer settings"
+    },
+    {
+     "obs": 17,
+     "what": "adjustments stored as layer attributes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-layer-transform-and-parent-cutout",
+   "title": "Move body parts as layers: layer Transform and layer Parent",
+   "vi": "Di chuyển bộ phận cơ thể theo lớp: Transform của lớp và Parent của lớp",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Animate a cut-out style character (head, arm, prop on separate layers) without redrawing strokes.",
+   "steps": [
+    "Put each rigid part on its own layer.",
+    "For simple moves use the layer's Transform panel (location, rotation, scale).",
+    "For rigged motion set Relations > Parent on the layer to an object (an empty or a bone's armature) so the layer follows it.",
+    "Animate the parent object or the layer transform instead of the stroke points."
+   ],
+   "why": "Layer transforms and layer parenting move all strokes of a layer together, which is exactly the inherited-animation route the manual recommends for cut-out work.",
+   "pitfalls": [
+    "The pivot of a layer transform is not described in the manual; verify where rotation is centred before animating joints.",
+    "Parts that must bend rather than swing need point deformation (armature/lattice/hook modifiers) instead."
+   ],
+   "tools": [
+    "Layers > Transform",
+    "Layers > Relations > Parent"
+   ],
+   "params": {
+    "layer_transform": "location, rotation, scale per layer",
+    "parent": "any object"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "per-layer transform"
+    },
+    {
+     "obs": 14,
+     "what": "layer Parent for cut-out rigging"
+    },
+    {
+     "obs": 46,
+     "what": "inherited animation listed as a way to animate"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-pass-index-targeting",
+   "title": "Tag layers and materials with Pass Index for modifier targeting",
+   "vi": "Gắn Pass Index cho lớp và vật liệu để modifier chọn đúng đối tượng",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Let a modifier act on a group of layers or materials (e.g. every ink material) without naming each one.",
+   "steps": [
+    "Give the layers that belong together the same Relations > Pass Index.",
+    "Give the materials that belong together the same Material > Settings > Pass Index.",
+    "In a modifier's Influence panel filter by Layer Pass or Material Pass with that number."
+   ],
+   "why": "A modifier's layer or material filter takes one item, whereas a pass index can be shared by many, so it is the grouping mechanism for effects such as line boil on all outlines.",
+   "pitfalls": [
+    "Not every modifier offers every filter.",
+    "Material Pass Index is also read by compositing; avoid reusing numbers with a different meaning."
+   ],
+   "tools": [
+    "Layers > Relations > Pass Index",
+    "Material > Settings > Pass Index"
+   ],
+   "params": {
+    "type": "integer"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "material Pass Index for modifiers and compositing"
+    },
+    {
+     "obs": 14,
+     "what": "layer Pass Index for modifiers"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-dots-squares-texture-strokes",
+   "title": "Textured or stippled lines with Dots/Squares and Texture stroke styles",
+   "vi": "Nét chấm, nét vuông và nét có texture",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Get snow specks, stipple shading or a dry-brush look from a stroke instead of a solid line.",
+   "steps": [
+    "Set the material's Stroke > Line Type to Dots or Squares.",
+    "Choose Placement: Count, Radius (with Spacing) or Density.",
+    "Pick Alignment (Path, Object, Fixed) and a Rotation within -90 to 90 degrees.",
+    "Add variation in the Randomize sub-panel (Size, Strength, Rotation, Hue, Saturation, Value, Noise Scale).",
+    "For a brush texture use Line Type 'Line' with Style 'Texture', an Image, Blend and UV Factor."
+   ],
+   "why": "Dots and Squares stamp a shape per point instead of connecting points, so density is controlled by the placement mode and the point spacing of the stroke.",
+   "pitfalls": [
+    "Rotation outside -90..90 degrees is not available.",
+    "In Radius placement thicker strokes spread the dots further apart."
+   ],
+   "tools": [
+    "Material > Surface > Stroke: Line Type, Style, Placement, Alignment, Rotation",
+    "Stroke > Randomize"
+   ],
+   "params": {
+    "placement": "Count | Radius (Spacing % of diameter) | Density",
+    "alignment": "Path | Object | Fixed",
+    "rotation_limit": "-90 to 90 degrees"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "Dots and Squares draw a shape per point; Texture style options"
+    },
+    {
+     "obs": 27,
+     "what": "placement, alignment, rotation limit, Randomize options"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-per-stroke-colour-override",
+   "title": "Override material colour per stroke or per point (Color Attribute)",
+   "vi": "Ghi đè màu vật liệu theo từng nét hoặc từng điểm (Color Attribute)",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Vary colour without multiplying material slots, e.g. slightly different tones per shape or a colour change along a stroke.",
+   "steps": [
+    "Keep a base material for the role (fill or line).",
+    "Store a colour on the stroke/points (the UI route is Paint Mode 'Color Attribute' in Draw Mode, or Vertex Paint mode).",
+    "Choose whether the colour applies to Stroke, Fill or Stroke & Fill.",
+    "Set the mix amount between stored colour and the material's base colour."
+   ],
+   "why": "Point colour is mixed with the material base colour, so the material still supplies style (line type, fill style, holdout) while the attribute supplies the hue.",
+   "pitfalls": [
+    "A mix factor below full leaves some of the material base colour visible.",
+    "Vertex colour shows by default only in Material Preview / Rendered shading while in Draw Mode."
+   ],
+   "tools": [
+    "Draw Mode tool settings > Color: Paint Mode (Material | Color Attribute), Mode, Mix Factor",
+    "Vertex Paint Mode"
+   ],
+   "params": {
+    "paint_mode": "Material | Color Attribute",
+    "target": "Stroke | Fill | Stroke & Fill"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "Paint Mode and Mix Factor"
+    },
+    {
+     "obs": 42,
+     "what": "point colour mixes with base material colour"
+    },
+    {
+     "obs": 53,
+     "what": "where vertex colour is visible"
+    },
+    {
+     "obs": 24,
+     "what": "base colour can be overridden with vertex paint / tint tools"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-drawing-keyframes-and-holds",
+   "title": "Time drawings with Grease Pencil keyframes (holds, ones, twos)",
+   "vi": "Định thời gian bản vẽ bằng khung hình khoá Grease Pencil (giữ hình, mỗi 1 hoặc 2 khung)",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Decide on which frames each layer gets a new drawing and how long each drawing stays on screen.",
+   "steps": [
+    "Give each layer a keyframe at the first frame it should show something.",
+    "Add a new keyframe only on frames where the drawing changes; the previous drawing stays visible until then.",
+    "To animate 'on twos' place a drawing keyframe every second frame; 'on ones' places one on every frame.",
+    "Start from extremes, then a breakdown, then in-betweens (the manual's ball: keys at 1, 12, 24 in a 1-24 range).",
+    "Insert a blank keyframe where the layer should become empty."
+   ],
+   "why": "A Grease Pencil keyframe holds its strokes over a frame range, so spacing between keys is the exposure of each drawing; fewer keys mean fewer drawings to generate.",
+   "pitfalls": [
+    "The manual does not use the phrase 'on twos'; it only states that a key covers a frame or a range and names the Jitter key type for keying on ones. The on-twos recipe is an inference from that.",
+    "With Auto keyframe off, new strokes land in the previous keyframe and change the earlier drawing.",
+    "With Additive Drawing on, a new key starts as a copy of the previous drawing rather than empty."
+   ],
+   "tools": [
+    "Timeline: Auto keyframe",
+    "Draw Mode option: Additive Drawing",
+    "Dope Sheet (Grease Pencil mode): I to insert a keyframe"
+   ],
+   "params": {
+    "example_keys": "extreme 1, breakdown 12, extreme 24 (range 1-24)",
+    "on_twos": "one drawing key every 2 frames (inferred)"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 47,
+     "what": "a key holds strokes for a frame or frame range; auto-key behaviour"
+    },
+    {
+     "obs": 49,
+     "what": "bouncing ball keys at 1, 12, 24"
+    },
+    {
+     "obs": 48,
+     "what": "Additive Drawing copies previous strokes"
+    },
+    {
+     "obs": 55,
+     "what": "I inserts copy or blank"
+    },
+    {
+     "obs": 56,
+     "what": "Jitter type described for keying on ones"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-onion-skin-setup",
+   "title": "Configure onion skinning for in-betweening and loops",
+   "vi": "Thiết lập onion skin để vẽ trung gian và vòng lặp",
+   "area": "animation",
+   "kind": "tool",
+   "goal": "See neighbouring drawings as ghosts while checking spacing (useful for preview renders of a scripted animation too).",
+   "steps": [
+    "Turn on Onion Skin in Viewport Overlays and the onion toggle of the layers to ghost.",
+    "Pick Mode: Keyframes, Frames or Selected.",
+    "Set Keyframes Before / After and ghost Opacity; enable Fade so distant ghosts are fainter.",
+    "Enable Custom Colors to tell before from after.",
+    "For a cycle enable Show Start Frame so the first drawing ghosts on the last frame."
+   ],
+   "why": "Ghosts expose the spacing between successive drawings, which is what determines perceived speed and arcs.",
+   "pitfalls": [
+    "Onion skin is per layer and also filtered per material (show in ghosts toggle), so a missing ghost is often a toggle rather than missing data.",
+    "The manual presents onion skin as a viewport overlay; whether it can appear in a final render is not stated."
+   ],
+   "tools": [
+    "Properties > Object Data > Onion Skinning",
+    "Viewport Overlays > Onion Skin",
+    "Layer row: Onion Skinning toggle",
+    "Material slot: Show in Ghosts"
+   ],
+   "params": {
+    "mode": "Keyframes | Frames | Selected",
+    "loop_aid": "Show Start Frame",
+    "filter": "Filter by Type (keyframe type)"
+   },
+   "requires": [
+    "gp-drawing-keyframes-and-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "modes, opacity, filter, before/after, custom colours, fade, show start frame"
+    },
+    {
+     "obs": 52,
+     "what": "overlay switch and related overlays"
+    },
+    {
+     "obs": 25,
+     "what": "per-material ghost toggle"
+    },
+    {
+     "obs": 8,
+     "what": "per-layer onion toggle"
+    },
+    {
+     "obs": 51,
+     "what": "anchor names of onion settings"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-dope-sheet-layer-timing",
+   "title": "Retime and freeze layers in the Dope Sheet's Grease Pencil mode",
+   "vi": "Chỉnh thời gian và đóng băng lớp trong Dope Sheet chế độ Grease Pencil",
+   "area": "animation",
+   "kind": "tool",
+   "goal": "Adjust when drawings appear, reuse drawings across layers, and keep a layer static.",
+   "steps": [
+    "Switch the Dope Sheet to Grease Pencil mode; each layer is a channel.",
+    "Move, copy or paste keyframes like any Dope Sheet keys (pasting targets the selected layers).",
+    "Mark key roles with keyframe types (Keyframe, Breakdown, Extreme, ...) so onion-skin 'Filter by Type' and interpolation options can use them.",
+    "Uncheck 'Show all keyframes' on a channel to freeze the layer on its current drawing.",
+    "Use the channel Opacity, Use Mask, Onion Skinning, visibility and Lock toggles without leaving the editor."
+   ],
+   "why": "Timing lives in the keyframes of each layer channel, so retiming is a matter of sliding keys, and breakdown keys are displayed differently to keep the structure of the motion readable.",
+   "pitfalls": [
+    "Layer groups cannot be created here, only in the Properties editor.",
+    "Paste goes to selected layers, not necessarily the source layer."
+   ],
+   "tools": [
+    "Dope Sheet > Grease Pencil mode",
+    "Key menu: Copy / Paste",
+    "Channel toggles: Show all keyframes, Lock"
+   ],
+   "params": {
+    "keyframe_types": "Keyframe, Breakdown, Moving Hold, Extreme, Jitter, Generated"
+   },
+   "requires": [
+    "gp-drawing-keyframes-and-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 54,
+     "what": "channels and their toggles"
+    },
+    {
+     "obs": 15,
+     "what": "Duplicate Empty Keyframes reuses timing for a fill pass"
+    },
+    {
+     "obs": 55,
+     "what": "insert, copy/paste, breakdown display"
+    },
+    {
+     "obs": 56,
+     "what": "keyframe type list"
+    },
+    {
+     "obs": 7,
+     "what": "groups not creatable from Dope Sheet"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-flat-unlit-render-and-antialiasing",
+   "title": "Render flat, unlit, clean-edged Grease Pencil lines",
+   "vi": "Kết xuất nét Grease Pencil phẳng, không chịu ánh sáng, mép sạch",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep palette colours exactly as chosen and avoid jagged or over-blurred line edges in the final frames.",
+   "steps": [
+    "Disable Use Light on the object (Object Properties > Visibility) or Lights on individual layers when no scene lighting is wanted.",
+    "In Render > Grease Pencil raise SSAA Samples for smoother final lines.",
+    "Keep SMAA Threshold moderate; high values smear fine detail.",
+    "Set Motion Blur Steps to 0 if Grease Pencil must stay crisp while other objects blur."
+   ],
+   "why": "Lights modulate Grease Pencil colours unless switched off, and line quality in the render is governed by the dedicated SMAA/SSAA settings rather than by the general sampling settings.",
+   "pitfalls": [
+    "The manual does not describe how a light-enabled layer looks in a scene without lights; test before leaving Lights on.",
+    "More SSAA samples increase render time."
+   ],
+   "tools": [
+    "Object Properties > Visibility > Use Light",
+    "Layers panel: Lights",
+    "Render Properties > Grease Pencil: SMAA Threshold, SSAA Samples, Motion Blur Steps"
+   ],
+   "params": {
+    "motion_blur_steps": "0 disables GP motion blur",
+    "ssaa_samples": "higher = smoother, slower"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "object-level Use Light"
+    },
+    {
+     "obs": 9,
+     "what": "per-layer Lights"
+    },
+    {
+     "obs": 57,
+     "what": "SMAA, SSAA, motion blur steps"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-stroke-shape-controls",
+   "title": "Choose curve type, caps and direction for coded strokes",
+   "vi": "Chọn kiểu đường cong, đầu nét và chiều nét cho nét vẽ bằng mã",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Get smooth outlines from few points and predictable stroke ends and ordering.",
+   "steps": [
+    "Pick the curve type per stroke: Poly for straight-segment shapes, Catmull Rom for a smooth curve through every listed point, Bezier/NURBS when handles or control polygons are wanted.",
+    "Raise curve Resolution for smoother evaluation of non-poly curves.",
+    "Set Start Cap / End Cap to Round or Flat as the line end requires.",
+    "Write points in the direction the stroke should 'draw'; reverse with Switch Direction if a reveal runs backwards.",
+    "For cyclic strokes choose the start point deliberately (Set Start Point)."
+   ],
+   "why": "Curve type decides how the sparse points of a coded stroke are interpolated, and point order is data that later tools (Build reveal, interpolation matching) read.",
+   "pitfalls": [
+    "NURBS to Bezier conversion needs at least six points.",
+    "Higher Resolution costs performance."
+   ],
+   "tools": [
+    "Edit Mode: Stroke > Set Curve Type (V), Set Resolution, Set Caps, Switch Direction, Set Start Point",
+    "Curve Data panel"
+   ],
+   "params": {
+    "curve_types": "Catmull Rom | Poly | Bezier | NURBS",
+    "caps": "Round (default) | Flat",
+    "nurbs_order": "typically 2-6"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "curve types and what they do"
+    },
+    {
+     "obs": 37,
+     "what": "Resolution, caps, NURBS order"
+    },
+    {
+     "obs": 39,
+     "what": "caps default, Switch Direction, Set Start Point"
+    },
+    {
+     "obs": 40,
+     "what": "Set Curve Type and NURBS-to-Bezier limit"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "gp-point",
+   "def": "The smallest Grease Pencil element; stores location, thickness, alpha, weight and UV rotation."
+  },
+  {
+   "name": "edit-line",
+   "def": "The straight, non-rendered connection between consecutive points, visible only when editing."
+  },
+  {
+   "name": "gp-stroke",
+   "def": "An ordered run of points rendered through one material, optionally closed (cyclic) and typed as stroke, fill or both."
+  },
+  {
+   "name": "layer-tree",
+   "def": "The ordered tree of layers and layer groups of a Grease Pencil object; list order is draw order in 2D Layers mode."
+  },
+  {
+   "name": "stroke-depth-order",
+   "def": "Object setting choosing whether strokes stack by layer order (2D Layers) or by position in space (3D Location)."
+  },
+  {
+   "name": "layer-mask",
+   "def": "Use of one ordinary layer's shape to clip another layer, optionally inverted."
+  },
+  {
+   "name": "holdout",
+   "def": "Material option making a stroke or fill subtract colour from whatever is underneath it."
+  },
+  {
+   "name": "pass-index",
+   "def": "Integer tag on a layer or material that modifiers and compositing can filter by."
+  },
+  {
+   "name": "gp-keyframe",
+   "def": "A stored drawing on a layer that stays visible from its frame until the next keyframe on that layer."
+  },
+  {
+   "name": "onion-skinning",
+   "def": "Viewport ghosts of drawings before and after the current frame, per layer."
+  },
+  {
+   "name": "additive-drawing",
+   "def": "Option that seeds each new keyframe with the strokes of the previous one."
+  },
+  {
+   "name": "color-ramp-gradient-fill",
+   "def": "Fill style whose colours come from a multi-stop ramp mapped linearly or radially over the shape."
+  }
+ ],
+ "apply_to_code": [
+  "Build order per object: create layers bottom-to-top as background, flats, shadows/highlights, lines; set Stroke Depth Order to '2D Layers' so the layer list alone decides overlap, and keep all points of one object on one plane (Front X-Z) so its bounding-box midpoint gives a sane depth against other objects.",
+  "Every flat colour area = one closed (cyclic) stroke typed Fill (or Both when it should keep an outline) with a Solid fill material; never rely on the interactive Fill tool in headless code. Reuse the outline's point list for the fill so there are no gaps.",
+  "One material per colour role (ink, each flat colour, each shadow colour); ink = Stroke enabled / Fill disabled / Line Type 'Line' / Style 'Solid'; flats = Fill enabled. Change the palette by editing materials, not strokes.",
+  "Cel shadow recipe: put shadow shapes on a layer above the flats, enable Use Mask on it and add the flats layer to its mask list so shadows cannot spill outside the silhouette; overshoot the shadow polygons past the outline on purpose.",
+  "Line weight is per point: taper stroke ends and thicken overlaps by varying the point thickness along the stroke; use the layer's Stroke Thickness adjustment to rescale a whole pass instead of rewriting points.",
+  "A layer shows its last keyframe until the next one, so for a 5-6 s shot at 24 fps generate drawings on twos (a key every 2 frames, about 60-72 drawings for the moving layer) and a single key at frame 1 for static layers; insert an empty keyframe to make a layer disappear.",
+  "For unlit comic colour disable Use Light on the object (or Lights per layer), use the Standard view transform, and raise SSAA Samples in Render > Grease Pencil for clean edges.",
+  "Use the layer Transform or layer Parent to move rigid parts (head tilt, arm swing, prop) and keep redrawn keyframes for parts that change shape (mouth, eyes, cloth)."
+ ],
+ "open_questions": [
+  "Exact Blender 5.3 bpy names and casing for layer settings (the manual's anchors suggest greasepencillayer: blend-mode, opacity, tint-color, tint-factor, radius-offset, use-lights, pass-index, parent, translation/rotation/scale, viewlayer-render, use-viewlayer-masks) and how to add an entry to a layer's mask list from Python.",
+  "Which values does the layer Blend Mode enum accept in 5.3? The manual page names only Regular and Hard Light.",
+  "How are per-stroke type (Stroke / Fill / Both), Fill Opacity, Softness, caps and cyclic exposed in the 5.3 Python API (curve attributes on the drawing?), and what are their default values?",
+  "What unit is point thickness/radius in when written by code (the brush Size is in pixels in the UI), and how does the layer 'Stroke Thickness' adjustment combine with it (override or offset)?",
+  "How is the Gradient fill's Color Ramp reached from Python in 5.3 (the anchors show 'materialgpencilstyle-gradient' and 'gradient-type'), and in which space are Location/Rotation/Scale measured?",
+  "Does a Holdout stroke/fill cut only strokes of the same layer, of the same object, or everything behind it? The manual only says 'underlying strokes and fills'.",
+  "Where is the pivot of a layer's Transform (object origin?), and can layer transforms be keyframed directly?",
+  "The manual never defines 'animating on twos'; confirm in practice that a drawing keyframe is held until the next keyframe on the same layer when rendering headless.",
+  "Do fills made by joining several closed curves (Join Fills) produce holes (even-odd rule), e.g. for a ring or an eye cut-out? The manual only says they become a single fill."
+ ]
+}
