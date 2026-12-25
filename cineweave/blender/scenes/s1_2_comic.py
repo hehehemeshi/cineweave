@@ -249,16 +249,20 @@ def build():
     cam(804, yard, TABLEAU[0] + 0.003, TABLEAU[1], TABLEAU[2] - 0.012, at=0.80)
 
     # sh6 (33s): Gerwin: Chén vừa dùng hôm nay; Odric nói ngọt; Gerwin: người giữ giếng không thuộc lãnh chúa nào; Ragnald lặng im
-    everyone(805, 1200)
     a, b = span(l_g2)
     cam(805, door, G[0] + 0.010, EYE_G, near(HG, 0.15), at=0.28)
     cam(b + 2, door, G[0] + 0.010, EYE_G, near(HG, 0.165), at=0.28)
     a, b = span(l_odr)
     MID = (a + b) // 2
+    # cận cảnh Odric: ông nhìn sang trái nên đứng lệch phải trong khung (khoảng trống ở phía ông nhìn tới); người lính cầm
+    # giáo đứng cạnh con la lùi ra sau lưng Ragnald trong lúc đó, kẻo nửa cái mũ sắt của anh ta dính vào mép khung
+    everyone(805, MID)
+    everyone(MID + 1, b + 1, moves={"s3": (-0.036, 0.0)})
+    everyone(b + 2, 1200)
     cam(a - 2, yard, A[0] + 0.065, 0.975, 0.25, at=0.76)                   # Ragnald đứng im, Odric trên lưng la cất lời
     cam(MID, yard, A[0] + 0.068, 0.975, 0.24, at=0.76)
-    cam(MID + 1, yard, HEAD_O + 0.008, EYE_O, near(HR, 0.14), at=0.28)     # gần hơn: gương mặt hiền từ của Odric
-    cam(b + 1, yard, HEAD_O + 0.008, EYE_O, near(HR, 0.16), at=0.28)
+    cam(MID + 1, yard, HEAD_O - 0.008, EYE_O, near(HR, 0.14), at=0.28)     # gần hơn: gương mặt hiền từ của Odric
+    cam(b + 1, yard, HEAD_O - 0.008, EYE_O, near(HR, 0.16), at=0.28)
     a, b = span(l_g3)
     NO = a + (b - a) // 4
     cam(a - 2, door, G[0] - 0.060, 0.940, 0.345, at=0.74)

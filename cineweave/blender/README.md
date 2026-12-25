@@ -13,17 +13,18 @@ Phim mẫu, đều 1080×1920, có giọng đọc, phụ đề, nhép miệng:
 |---|---|
 | Tranh | Phông nền và nhân vật cùng một nét truyện tranh (mực đen, màu phẳng), vẽ một lần bằng Qwen-Image-Edit-2509 trên GPU của Kaggle (`design/colab/cell.py`; danh sách bản vẽ của từng đợt khai trong `tools/comic_jobs.py`, ghép thành `design/colab/run.py`). Bản vẽ gốc: `samples/thiet-ke/comic-v*/`. Mỗi dáng là một bản vẽ riêng, vẽ theo tấm chuẩn của nhân vật để giữ mặt, tóc, trang phục |
 | Làm nét | `tools/upscale4x.py`: Real-ESRGAN bản anime, chạy CPU |
-| Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/`. Từ một hình cắt còn làm ra hình khác mà không vẽ lại: lính đổi màu râu tóc để một đoàn người không lặp mặt (bảng `TONE`), con vật nhắm mắt (bảng `EYES`) |
+| Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/`. Điểm ảnh ở mép hình lấy lại màu nét mực (không thì trong cảnh đêm quanh tóc, áo đen có một viền xám lấm tấm màu giấy). Từ một hình cắt còn làm ra hình khác mà không vẽ lại: lính đổi màu râu tóc để một đoàn người không lặp mặt (bảng `TONE`), con vật nhắm mắt (bảng `EYES`) |
 | Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/`. Phông đêm (`yard_night`, `door_night`) là chính phông ban ngày nhuộm ánh trăng, thêm sao và trăng bằng mã. Đạo cụ nhỏ vẽ bằng mã: `tools/comic_props.py` (cánh cửa đóng) |
-| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại, theo một trong ba cách: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc bẻ chính bản vẽ: xoay hàm dưới quanh khoé miệng (mặt nghiêng), hạ môi dưới giữa hai khoé miệng (mặt có râu). Hai cách sau chạy tại chỗ, không cần GPU (dùng ở s1-2). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo từng âm tiết của giọng đọc |
-| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json` |
+| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên. Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 hình một giây |
+| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng |
 | Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
-- Có khẩu hình cho 12 bản vẽ (mỗi cảnh 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
-- Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh; Ermyn lúc ngủ vẫn chống tay (chưa có bản vẽ nằm hẳn xuống).
-- Bảy người lính trong đoàn dùng ba bản vẽ, khác nhau ở màu râu tóc.
+- Có khẩu hình cho 12 bản vẽ (mỗi cảnh 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói. Phim s1-1 dựng trước khi có mốc từng âm: miệng ở phim đó còn theo độ to của giọng (file `audio/s1-1.json` đã có mốc, render lại là dùng).
+- Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh.
+- Bảy người lính trong đoàn dùng bốn bản vẽ, số còn lại khác nhau ở màu râu tóc. Khung rộng nhất chỉ thấy năm, sáu người trong khi lời thoại nói "tám thanh gươm" (hai người đứng ngoài khung bên phải, một người vòng ra sau nhà).
+- Ở s1-2, lời dẫn nói Ermyn được đặt ngồi "trước một kỵ sĩ" nhưng bản vẽ có sẵn cho cô ngồi sau lưng người lính.
 - Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng.
 - Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản s1-2 ghi tiếng động cho từng shot (lửa, tiếng kêu ngoài cửa, tiếng đánh nhau) nên phim có những quãng không có tiếng: 19 giây đầu phim (giây 4 tới 23), 14 giây lúc đánh nhau (giây 102 tới 116).
 

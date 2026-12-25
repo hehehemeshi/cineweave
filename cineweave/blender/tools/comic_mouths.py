@@ -72,6 +72,9 @@ MOUTHS = SRC / "comic-mouths"
 # (mặt không râu: cằm và nét viền hàm phải lên theo, nếu không mặt dài ra); floor = mép dưới của hàm (nét đen dưới cằm):
 # dưới nó là cổ áo, đứng yên. Khoảng trống hàm bỏ lại tô màu fill trong đa giác neck (bóng dưới cằm), ngoài neck để trong suốt.
 # erase = các đa giác (thuộc mảng được nâng) tô màu fill khi miệng khép hẳn: nét lẻ của mép miệng há, khép rồi thì thành thừa.
+# Chiều ngược lại (bản gốc khép miệng, kind="open"), cũng trong lift: line = mép dưới của nét miệng; open = [(x, độ mở)] từ
+# khoé miệng (0) ra tới mép mặt; jaw = [(x, độ hạ của hàm)]; floor = mép dưới của hàm; neck = vùng khoang miệng (khe lộ ra
+# được tô fill trong vùng này, ngoài nó là nền); teeth = (x đầu, x cuối, độ dày) của hàm răng trên, ivory = màu răng.
 M = {
     "ermyn_walk_cup": dict(kind="open", head=(247, 100), pick="a", anchor=(340, 190, 422, 242), patch=(381, 259, 24, 17)),
     "ermyn_beckon": dict(kind="shut", head=(264, 112), pick="a", anchor=(358, 200, 440, 252), patch=(400, 273, 24, 19), tint=(110, 125, 222)),
@@ -88,8 +91,13 @@ M = {
     # cảnh s1-2
     "ermyn_bed_plead": dict(kind="shut", borrow=("ermyn_bed_sleep", (170, 110)), pick="a", anchor=(240, 296, 352, 340),
                             blend=(301, 290, 20, 13), patch=(300, 290, 19, 12), half="squash"),
-    "gerwin_guard": dict(kind="open", pivot=(404, 212.3), line=[(403.5, 212.0), (424.5, 207.2), (440, 203.5)],
-                         jaw=[(400, 200), (436, 196), (438, 244), (394, 246), (396, 222)], turn=14),
+    "gerwin_guard": dict(kind="open", patch=(412, 216, 20, 20), lift=dict(
+        line=[(340, 213.6), (405.0, 213.6), (410, 212.6), (416, 211.4), (421, 210.5), (424, 210.6), (427.5, 211.2), (440, 211.2)],
+        open=[(405, 0), (409, 2.0), (414, 4.6), (420, 7.0), (426, 8.6), (440, 8.6)],
+        jaw=[(368, 0), (385, 3.0), (400, 5.8), (412, 7.3), (424, 8.0), (440, 8.0)], fade=9,
+        floor=[(355, 206), (364, 214.3), (371, 220.5), (380, 226.0), (390, 234.0), (397, 241.5), (402, 236.9), (410, 236.9), (420.5, 236.6),
+               (422.5, 235.2), (424.5, 232), (440, 225)],
+        neck=[(398, 203), (426.3, 203), (426.0, 212), (425.2, 228), (398, 228)], fill=(10, 8, 12), teeth=(413.0, 423.6, 2.6))),
     "gerwin_defy": dict(kind="shut", patch=(412, 218, 20, 20), lift=dict(
         line=[(340, 224.6), (400.5, 224.6), (402.5, 224.0), (405, 222.9), (410, 222.6), (420.5, 222.4), (422.5, 221.6), (424.2, 220.6), (440, 220.6)],
         seam=[(340, 224.6), (392, 224.6), (398, 219.5), (402, 216.3), (405.5, 215.6), (407, 214.9), (410, 211.2), (412, 209.3), (414, 208.1),
@@ -367,15 +375,19 @@ def below(shape, pts, soft=1.2):
 
 
 def lift(cfg, S, A, part):
-    """Khép cái miệng đang há: nâng mảng môi dưới (và hàm) lên một phần part (0..1) của quãng cần để môi dưới chạm môi
-    trên; môi trên che lên trên. S: hình (đã phóng 2 lần), A: độ đậm 0..1. Trả về (hình, độ đậm). Xem bảng M.
+    """Dời mảng môi dưới (và hàm) theo chiều dọc, một phần part (0..1) của cả quãng. S: hình (đã phóng 2 lần), A: độ đậm
+    0..1. Trả về (hình, độ đậm). Xem bảng M.
 
-    Mỗi điểm của hình mới lấy màu từ đúng một điểm của hình cũ, cùng cột, ở thấp hơn; không vẽ thêm nét nào."""
+    Bản gốc há miệng (có seam): nâng lên cho tới khi môi dưới chạm môi trên; môi trên che lên trên. Bản gốc khép miệng
+    (có open): hạ xuống, khe hở lộ ra là khoang miệng (tô màu fill, thêm hàm răng trên nếu có teeth); cằm đè lên cổ áo.
+    Mỗi điểm của mảng được dời lấy màu từ đúng một điểm của hình cũ, cùng cột."""
     c = cfg["lift"]
     two = lambda pts: [(2 * x, 2 * y) for x, y in pts]
-    line, seam = sorted(two(c["line"])), sorted(two(c["seam"]))
+    down = "open" in c                                                             # hạ hàm (bản gốc khép miệng)
+    line = sorted(two(c["line"]))
+    seam = line if down else sorted(two(c["seam"]))
     floor = sorted(two(c["floor"])) if "floor" in c else None
-    most = max(y for _, y in line) - min(y for _, y in seam)                       # độ nâng lớn nhất (px đã phóng)
+    most = 2 * max(d for _, d in c["open"]) if down else max(y for _, y in line) - min(y for _, y in seam)   # quãng dời lớn nhất
     xs = [x for x, _ in line[1:-1] + seam[1:-1]] + [2 * x for x, _ in c.get("jaw", [])[:1]]
     ys = [y for _, y in line + seam + (floor or [])]
     m = 40
@@ -388,20 +400,26 @@ def lift(cfg, S, A, part):
     line, seam = loc(line), loc(seam)
     col = np.arange(w, dtype=np.float32)
     at = lambda pts: np.interp(col, [x for x, _ in pts], [y for _, y in pts]).astype(np.float32)
-    rise = np.maximum(at(line) - at(seam) + 0.4, 0.0)                                 # môi dưới: lên tới sát mép môi trên
-    rise[rise < 0.5] = 0.0
-    jaw = np.interp(col + x0, [2 * x for x, _ in c["jaw"]], [2 * d for _, d in c["jaw"]]).astype(np.float32) if "jaw" in c else 0 * col
+    span = lambda pts: np.interp(col + x0, [2 * x for x, _ in pts], [2 * d for _, d in pts]).astype(np.float32)
+    if down:
+        rise = -span(c["open"])                                                       # âm: đi xuống
+    else:
+        rise = np.maximum(at(line) - at(seam) + 0.4, 0.0)                             # môi dưới: lên tới sát mép môi trên
+        rise[rise < 0.5] = 0.0
+    jaw = (-1 if down else 1) * span(c["jaw"]) if "jaw" in c else 0 * col
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     t = (yy - (at(line) - part * rise)[None]) / 2                                     # dưới nét môi (sau khi nâng) bao nhiêu px gốc
     keep = np.clip(1 - (t - c.get("keep", 0)) / c.get("fade", 9), 0, 1)
-    qy = yy + part * (jaw[None] + (rise - jaw)[None] * keep)
+    move = part * (jaw[None] + (rise - jaw)[None] * keep)                             # dời bao nhiêu (px đã phóng), dương là đi lên
+    qy = yy + move
     piece = below((h, w), line)                                                       # mảng được nâng: dưới nét môi dưới...
     if floor is not None:
         piece = piece * (1 - below((h, w), loc(floor)))                               # ...và trên mép dưới của hàm
     up = 1 - below((h, w), seam)                                                      # môi trên, má: đứng yên, che lên trên
     re = lambda im, how: cv2.remap(im, xx, qy, how, borderMode=cv2.BORDER_REPLICATE)
     got = re(piece, cv2.INTER_LINEAR)                                                 # điểm nguồn thuộc mảng được nâng
-    gone = np.clip(piece - got, 0, 1)                                                 # chỗ hàm bỏ lại
+    # chỗ mảng ấy bỏ lại; nơi gần như không dời (má, sau khoé miệng) thì không có chỗ trống nào, kẻo thành một vệt mờ
+    gone = np.clip(piece - got, 0, 1) * np.clip((np.abs(move) - 0.6) / 0.8, 0, 1)
     neck = cv2.GaussianBlur(poly((h, w), loc(two(c["neck"]))).astype(np.float32), (0, 0), 0.7) if "neck" in c else 0 * got
     fill = np.float32(c.get("fill", (22, 16, 18)))
     src = s_
@@ -409,8 +427,23 @@ def lift(cfg, S, A, part):
         for pg in c["erase"]:
             k = cv2.GaussianBlur(poly((h, w), loc(two(pg))).astype(np.float32), (0, 0), 0.7)[..., None]
             src = src * (1 - k) + fill * k
-    low = re(src, cv2.INTER_CUBIC) * got[..., None] + (1 - got[..., None]) * (s_ * (1 - gone[..., None]) + fill * gone[..., None])
-    low_a = re(a_, cv2.INTER_LINEAR) * got + (1 - got) * (a_ * (1 - gone) + neck * gone)
+    mv, ma = re(src, cv2.INTER_CUBIC), re(a_, cv2.INTER_LINEAR)
+    # trong vùng mảng ấy quét qua (từ mép môi trên xuống mép dưới của hàm): nó thay hẳn chỗ cũ, kể cả chỗ nó trong suốt
+    # (khoang miệng, mép môi phía xa không còn); ngoài vùng ấy (cằm hạ xuống đè lên cổ áo): chồng lên theo độ đậm của nó
+    zone = 1 - up
+    if floor is not None:
+        zone = zone * (1 - below((h, w), loc(floor)))
+    k = got * (zone + (1 - zone) * ma)
+    low = mv * k[..., None] + (1 - k[..., None]) * (s_ * (1 - gone[..., None]) + fill * gone[..., None])
+    low_a = ma * k + (1 - k) * (a_ * (1 - gone) + neck * gone)
+    if "teeth" in c and part >= 0.75:                                                 # hàm răng trên: dải trắng ngay dưới nét môi trên
+        ta, tb, thick = 2 * c["teeth"][0], 2 * c["teeth"][1], 2 * c["teeth"][2]
+        top = at(line)[None] + 0.6
+        band = np.clip(yy - top + 0.5, 0, 1) * np.clip(top + thick - yy + 0.5, 0, 1)
+        ends = np.clip((xx + x0 - ta) / 2.0, 0, 1) * np.clip((tb - xx - x0) / 2.0, 0, 1)
+        room = np.clip((-part * rise[None] - thick - 3.0) / 2.0, 0, 1)                # chỉ chỗ khe đủ cao: dưới răng còn khoang miệng
+        tk = (band * ends * room * gone * neck)[..., None]
+        low = low * (1 - tk) + np.float32(c.get("ivory", (238, 246, 250))) * tk
     out, alpha = S.astype(np.float32), A.astype(np.float32).copy()
     out[y0:y1, x0:x1] = np.clip(s_ * up[..., None] + low * (1 - up[..., None]), 0, 255)
     alpha[y0:y1, x0:x1] = np.clip(a_ * up + low_a * (1 - up), 0, 1)
@@ -430,7 +463,8 @@ def build(name, cfg, S2, base, box, src):
         same = (S.astype(np.float32), alpha)
         trio = (same, mid, far) if cfg["kind"] == "open" else (far, mid, same)
         rgba = [np.dstack([im, al * 255.0]).astype(np.uint8) for im, al in trio]
-        how = "nâng hàm cho miệng khép hẳn" if "lift" in cfg else f"xoay hàm {cfg['turn']} độ" if "turn" in cfg else f"hạ môi dưới {cfg['drop']} px"
+        how = ("hạ hàm cho miệng mở" if "open" in cfg["lift"] else "nâng hàm cho miệng khép hẳn") if "lift" in cfg else \
+            f"xoay hàm {cfg['turn']} độ" if "turn" in cfg else f"hạ môi dưới {cfg['drop']} px"
         return rgba, how, {}
     if "borrow" in cfg:                                              # mượn miệng của một bản vẽ khác: ô cắt quanh đầu nó
         donor, (bx, by) = cfg["borrow"]

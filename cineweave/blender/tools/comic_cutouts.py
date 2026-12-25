@@ -198,6 +198,40 @@ def matte(im, erase=()):
     return hatch(im, like, bg, alpha)[0]
 
 
+# tóc đen dựng: giữa các ngọn tóc còn kẹt những đốm giấy nhỏ, lên phông đêm thành chấm sáng quanh đầu
+SPECKS = ("ragnald", "ragnald_talk", "ragnald_order", "ragnald_cup")
+
+
+def defringe(im, specks=False, reach=4):
+    """Điểm ảnh ở mép hình (bán trong suốt) là mực pha giấy: để nguyên thì lên phông tối thành một viền xám lấm tấm quanh
+    tóc, quanh áo đen. Cho chúng lấy lại màu của điểm đặc gần nhất (gần như luôn là nét mực viền hình); độ trong suốt giữ
+    nguyên. specks: đốm giấy nhỏ kẹt giữa các nét mực ngay sát mép hình mà nền không tràn vào được thì cho trong suốt (chỉ
+    bật cho hình trong SPECKS: với lông chó, râu tóc bạc thì những đốm ấy lại chính là lông, tóc). im: BGRA. Làm lại lần
+    nữa gần như không đổi gì thêm (có specks thì vài lần mới hết hẳn)."""
+    if specks:
+        f = im[..., :3].astype(np.int16)
+        # giấy, và giấy pha mực (xám nhạt, không có màu); da, vải thì có màu nên không dính
+        paper = ((f.mean(axis=2) > 110) & (f.max(axis=2) - f.min(axis=2) < 60) & (im[..., 3] >= 250)).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(paper, connectivity=8)
+        rim = cv2.dilate((im[..., 3] < 250).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        speck = (np.bincount(lab[rim], minlength=n) > 0) & (st[:, cv2.CC_STAT_AREA] <= 70)
+        speck[0] = False
+        if speck.any():
+            im = im.copy()
+            im[..., 3][speck[lab]] = 0
+    a = im[..., 3]
+    solid = a >= 250
+    if not solid.any():
+        return im
+    dist, lab = cv2.distanceTransformWithLabels((~solid).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    todo = (a > 0) & ~solid & (dist <= reach)
+    at = np.zeros(int(lab.max()) + 1, np.int64)
+    at[lab[solid]] = np.flatnonzero(solid)
+    out = im.copy()
+    out[..., :3][todo] = im[..., :3].reshape(-1, 3)[at[lab[todo]]]
+    return out
+
+
 def load2x(src):
     """Bản vẽ phóng 2 lần: làm nét 4 lần bằng Real-ESRGAN rồi thu còn một nửa, nét mực sắc hơn phóng thường."""
     return cv2.resize(up4(src), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
@@ -218,6 +252,15 @@ def cutout(src, erase, dark=(), feet=True, glow=(), holes=()):
 
 def main():
     (OUT / "ch").mkdir(parents=True, exist_ok=True)
+    if "--defringe" in sys.argv:                                            # sửa mép cho mọi hình đã có (kể cả các khẩu hình)
+        for f in sorted((OUT / "ch").glob("*.png")):
+            im = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
+            new = defringe(im, f.stem.split("__")[0] in SPECKS)
+            n = int((new != im).any(axis=2).sum())
+            if n:
+                cv2.imwrite(str(f), new)
+            print(f.name, n, flush=True)
+        return
     only = sys.argv[1:]
     known = OUT / "ch" / "boxes.json"
     boxes = json.loads(known.read_text()) if only and known.exists() else {}
@@ -231,7 +274,7 @@ def main():
         else:
             src, erase = CH[name]
             im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN, GLOW.get(name, ()), HOLES.get(name, ()))
-        cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
+        cv2.imwrite(str(OUT / "ch" / f"{name}.png"), defringe(im, name in SPECKS))
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng
 
