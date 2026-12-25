@@ -1,6 +1,6 @@
 """Đạo cụ nhỏ vẽ bằng mã, đặt lên phông như một hình cắt (art/comic/ch/<tên>.png, chỗ đặt ghi trong props.json).
 
-    python tools/comic_props.py [--sheet file.png]
+    python tools/comic_props.py [tên ...] [--sheet file.png]
 
 door_shut: cánh cửa gỗ đóng kín của ngôi nhà trên phông yard_night, ánh bếp hắt qua khe cửa (đầu cảnh s1-2: nửa đêm, cửa
 còn đóng). Hình cắt phủ đúng ô cửa tối của tranh: mặt nạ lấy từ chính phông ban ngày (các điểm đen trong ô cửa), nên nét
@@ -9,6 +9,8 @@ mực của khung cửa và phiến đá ngưỡng cửa giữ nguyên.
 bed_shade: bóng tối dưới gầm giường loang ra nền nhà phía trước cái giường của Ermyn (s1-2). Gầm giường trong hình cắt là
 một dải tối mép thẳng; ở cận cảnh, dải ấy trông như một thanh đen cắt ngang khung hình. Đặt dải bóng này ngay dưới hình cắt
 cái giường thì mép dưới của gầm giường tan dần vào nền nhà.
+
+mist_1..3: ba làn hơi nước bốc lên từ miệng giếng (s2-1: rạng đông sương giá).
 """
 import json
 import sys
@@ -130,14 +132,40 @@ def bed_shade(bed="ermyn_bed_plead", drop=0.30, lap=0.02, side=0.04):
     return rgba, dict(of=bed, h=drop, lap=lap)
 
 
-PROPS = {"door_shut": door_shut, "bed_shade": bed_shade}
+MIST = (252, 246, 240)                                                                   # BGR: hơi nước trong ánh sáng sớm
+
+
+def mist(seed=1, size=(360, 900)):
+    """Một làn hơi nước mỏng bốc lên từ miệng giếng trong buổi sáng sương giá (s2-1): mấy dải trắng mềm uốn lượn, đậm ở gần
+    gốc (đáy ảnh), loãng dần lên ngọn. Không có nét mực: đây là hơi nước, đặt lên phông như một lớp mờ (cwb.flat.Cutout,
+    cho bay lên và tan dần bằng fade())."""
+    w, h = size
+    rng = np.random.default_rng(seed)
+    t = 1 - np.arange(h, dtype=np.float32) / (h - 1)                                     # 0 ở gốc, 1 ở ngọn
+    x = np.arange(w, dtype=np.float32)[None]
+    a = np.zeros((h, w), np.float32)
+    for _ in range(3):
+        ph, amp, freq = rng.uniform(0, 6.28), rng.uniform(0.06, 0.13) * w, rng.uniform(0.7, 1.3)
+        cx = w / 2 + amp * t ** 0.8 * np.sin(freq * t * 2 * np.pi + ph) + rng.uniform(-0.05, 0.05) * w * t
+        wid = w * (0.07 + 0.15 * np.clip(np.sin(np.pi * np.clip(t * 1.1, 0, 1)), 0, 1) ** 0.8) * rng.uniform(0.7, 1.1)
+        dens = np.clip(t / 0.10, 0, 1) * np.clip((1 - t) / 0.65, 0, 1) ** 1.4 * rng.uniform(0.5, 0.9)
+        a += dens[:, None] * np.exp(-((x - cx[:, None]) / wid[:, None]) ** 2)
+    a = np.clip(cv2.GaussianBlur(a, (0, 0), 11) * 0.50, 0, 0.55)
+    rgba = np.dstack([np.full((h, w, 3), MIST, np.float32), a * 255]).astype(np.uint8)
+    return rgba, dict(seed=seed)
+
+
+PROPS = {"door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5)}
 
 
 def main():
     args = sys.argv[1:]
     sheet = args[args.index("--sheet") + 1] if "--sheet" in args else None
     meta = json.loads((OUT / "props.json").read_text()) if (OUT / "props.json").exists() else {}
+    only = [a for a in args if a in PROPS]
     for name, make in PROPS.items():
+        if only and name not in only:
+            continue
         rgba, meta[name] = make()
         print(name, rgba.shape[1], rgba.shape[0], meta[name])
         if sheet:

@@ -23,6 +23,8 @@ def new_scene(fps=12, res=(1280, 720), paper=(0.86, 0.82, 0.72), ortho=False, sa
     sc.cycles.samples, sc.cycles.use_denoising = samples, False
     sc.render.use_persistent_data = True          # giữ tranh trong bộ nhớ giữa các khung, khỏi nạp lại
     sc.cycles.transparent_max_bounces = layers
+    # không cắt ngẫu nhiên tia đi xuyên các lớp bán trong suốt: nếu không, lớp mờ (hơi nước, bóng tối phủ) lấm tấm hạt
+    sc.cycles.min_transparent_bounces = layers
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.fps = fps
     sc.view_settings.view_transform = "Standard"
@@ -229,6 +231,25 @@ class Cutout:
                 before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
                 if before:
                     fc.keyframe_points.insert(f - 1, max(before, key=lambda k: k.co[0]).co[1])
+        return self
+
+    def fade(self, f, k):
+        """Độ đậm của hình ở khung f (1 = như bản vẽ, 0 = trong suốt), đổi dần đều giữa các mốc: hơi nước bốc lên rồi tan.
+        Chỉ dùng cho hình không có biến thể (variant): face() ép mọi khoá trong vật liệu của hình về kiểu đổi tức thì."""
+        nt = self.mat.node_tree
+        if not hasattr(self, "_fade"):
+            alp = next(n for n in nt.nodes if n.type == "MIX_SHADER").inputs[0]
+            mul = nt.nodes.new("ShaderNodeMath")
+            mul.operation = "MULTIPLY"
+            self._fade = nt.nodes.new("ShaderNodeValue")
+            nt.links.new(alp.links[0].from_socket, mul.inputs[0])
+            nt.links.new(self._fade.outputs[0], mul.inputs[1])
+            nt.links.new(mul.outputs[0], alp)
+        self._fade.outputs[0].default_value = k
+        self._fade.outputs[0].keyframe_insert("default_value", frame=f)
+        for fc in fcurves(nt):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
         return self
 
     def variant(self, key, png_path):

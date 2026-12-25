@@ -3,7 +3,8 @@
     python tools/tts.py s1-1 --shots 4        ->  audio/s1-1.wav  và  audio/s1-1.json
 
 Đọc lời từ outputs/the-thirtieth-morning/07-san-xuat/dung-phim.csv: cột voice_over do người dẫn chuyện đọc,
-cột dialogue dạng "Tên: câu nói" do giọng của nhân vật đó đọc. Mỗi câu bắt đầu sau đầu shot 0.3 giây (LEADS: riêng từng shot);
+cột dialogue dạng "Tên: câu nói" do giọng của nhân vật đó đọc. Mỗi câu bắt đầu sau đầu shot 0.3 giây (LEADS: riêng từng shot),
+hai câu trong một shot cách nhau 0.4 giây (GAPS: riêng từng shot);
 lời dài hơn shot thì mọi câu trong shot đọc nhanh lên như nhau.
 audio/<cảnh>.json ghi từng câu (ai nói, bắt đầu, kết thúc), mốc thời gian của từng âm trong câu ("ph": [âm, bắt đầu, kết
 thúc], giây tính từ đầu cảnh) để khớp miệng, và độ to của giọng theo từng 1/24 giây.
@@ -31,7 +32,9 @@ VOICES = {"narrator": ("bm_george", 0.92), "Ermyn": ("bf_emma", 0.95), "Gerwin":
           "Ragnald": ("bm_daniel", 0.90), "Odric": ("bm_fable", 0.86)}
 ALIAS = {"Ragnald of Greyhallow": "Ragnald"}          # tên trong kịch bản -> tên ngắn (hiện trên phụ đề)
 SR, STEP, LEAD, GAP = 24000, 1000, 0.3, 0.4     # STEP mẫu = 1/24 giây; GAP: quãng nghỉ giữa hai câu trong một shot
-LEADS = {"s1-2-sh3": 3.0}            # shot mở đầu bằng một quãng diễn không lời: câu đầu vào muộn hơn (giây)
+# shot mở đầu bằng một quãng diễn không lời: câu đầu vào muộn hơn (giây)
+LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2-1-sh6": 0.6, "s2-1-sh7": 2.2, "s2-1-sh10": 0.5}
+GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
@@ -85,11 +88,11 @@ for r in rows:
     parts = [(ALIAS.get(who, who), text) for who, text in parts]
     say = lambda k: [speak(text, VOICES[who][0], VOICES[who][1] * k) for who, text in parts]
     wavs, k = say(1.0), 1.0
-    lead = LEADS.get(r["shot"], LEAD)
+    lead, gap = LEADS.get(r["shot"], LEAD), GAPS.get(r["shot"], GAP)
     room = s1 - 0.1 - (s0 + lead)
-    need = sum(len(w) for w, _ in wavs) / SR + GAP * (len(wavs) - 1)
+    need = sum(len(w) for w, _ in wavs) / SR + gap * (len(wavs) - 1)
     if parts and need > room:                                  # lời dài hơn shot: mọi câu trong shot đọc nhanh lên như nhau
-        k = (need - GAP * (len(wavs) - 1)) / max(room - GAP * (len(wavs) - 1), 1.0) * 1.03
+        k = (need - gap * (len(wavs) - 1)) / max(room - gap * (len(wavs) - 1), 1.0) * 1.03
         wavs = say(k)
     t = s0 + lead
     for (who, text), (wav, spoken) in zip(parts, wavs):
@@ -101,7 +104,7 @@ for r in rows:
         print(lines[-1])
         if spoken:
             lines[-1]["ph"] = [[p, round(i / SR + p0, 3), round(i / SR + p1, 3)] for p, p0, p1 in spoken]
-        t += len(wav) / SR + GAP
+        t += len(wav) / SR + gap
 
 track = np.clip(track / max(np.abs(track).max(), 1e-6) * 0.9, -1, 1)
 out = HERE / "audio" / f"{a.scene}.wav"

@@ -21,6 +21,17 @@ def log(*a):
         f.write(line + "\n")
 
 
+def dump(name, im):
+    """In ban ve vao nhat ky cua lan chay (JPEG, base64, moi dong 4000 ky tu) de tai ve bang lenh doc nhat ky
+    (tools/kaggle_art.py fetch): lenh liet ke tep ket qua cua Kaggle hay bi gioi han luot goi hang gio lien."""
+    buf = io.BytesIO()
+    im.convert("RGB").save(buf, "JPEG", quality=95, subsampling=0)
+    s = base64.b64encode(buf.getvalue()).decode()
+    for i in range(0, len(s), 4000):
+        print(f"IMG|{name}|{i // 4000:04d}|{s[i:i + 4000]}", flush=True)
+    print(f"END|{name}|{len(s)}", flush=True)
+
+
 open(OUT + "/log.txt", "w").write("")
 try:
     log("cai thu vien")
@@ -126,6 +137,8 @@ try:
                 log("  LOI khi ve", j["out"], traceback.format_exc()[-900:]); free(); continue
             made[j["out"]] = im
             im.save(f"{OUT}/{j['out']}.png")
+            if CFG.get("dump"):
+                dump(j["out"], im)
             log("  ve xong", j["out"], f"{time.time() - t:.0f}s", "vram dinh", [round(torch.cuda.max_memory_allocated(d) / 2**30, 1) for d in range(torch.cuda.device_count())], "GB")
         del pipe, tr; free()
 

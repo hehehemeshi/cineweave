@@ -27,7 +27,7 @@ OUT = HERE / "art" / "comic" / "bg"
 # donors: các ô (u0, v0, u1, v1) chỉ có cỏ, để lấy mẫu bụi cỏ. keep: khoảng u không xoá gì (bóng cây đổ dài ở mép phải).
 # like: dùng lại mọi thông số của một phông khác. night: nhuộm ánh trăng, trời thành trời sao. moon: trăng bán nguyệt
 # (u, v của tâm, bán kính; theo bề ngang tranh, v âm = phía trên mép tranh gốc). warm: ô cửa (u0, v0, u1, v1) hắt ánh bếp
-# (warm_open: cỡ ô lọc bỏ nét mực mảnh khỏi mảng tối của ô cửa, cho ô cửa nhỏ).
+# (warm_open: cỡ ô lọc bỏ nét mực mảnh khỏi mảng tối của ô cửa, cho ô cửa nhỏ). frost: phủ sương giá, tên kiểu ánh sáng trong FROSTS.
 P = {
     "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
                  tones=((157, 174, 103), (140, 155, 92)),
@@ -42,6 +42,10 @@ P = {
     # phông đêm: chính tranh ban ngày, nhuộm ánh trăng (night_grade) rồi nối trời sao; nét vẽ giữ nguyên nên cùng một nét với s1-1
     "yard_night": dict(like="yard", night=True, top=0.62, moon=(0.570, 0.065, 0.021), warm=(0.270, 0.585, 0.330, 0.725), warm_open=7),
     "door_night": dict(like="door", night=True, warm=(0.385, 0.24, 0.62, 0.80)),
+    # phông sương giá (s2-1): chính tranh ban ngày, cỏ và mái cỏ phủ sương muối (frost_grade), ánh rạng đông hoặc nắng sớm
+    "yard_dawn": dict(like="yard", frost="dawn"),
+    "yard_sun": dict(like="yard", frost="sun"),
+    "door_dawn": dict(like="door", frost="dawn"),
 }
 
 
@@ -273,6 +277,50 @@ def night_grade(im, p, h0):
     return np.clip(out, 0, 255).astype(np.uint8), sky
 
 
+# Sương giá. Mỗi kiểu ánh sáng: frost = hai sắc sương muối thay cho hai sắc cỏ (BGR: mảng sáng, mảng sẫm); tint = nhân màu
+# mọi thứ không phải trời (ánh sáng tuyến tính); colour = phần màu giữ lại; sky = nhân màu trời ở đỉnh trời và ở chân trời.
+FROSTS = {
+    "dawn": dict(frost=((240, 232, 222), (222, 204, 188)), tint=(0.90, 0.80, 0.72), colour=0.75,
+                 sky=((0.92, 0.80, 0.72), (0.84, 0.86, 1.0))),
+    "sun": dict(frost=((232, 240, 250), (232, 212, 196)), tint=(0.86, 0.96, 1.04), colour=1.0,
+                sky=((1.0, 0.95, 0.88), (0.80, 0.97, 1.08))),
+}
+
+
+def frost_grade(im, kind, p):
+    """Tranh ban ngày -> sáng sớm sương giá: mọi mảng ngả xanh lá (cỏ, mái cỏ) đổi sang hai sắc trắng của sương muối, theo
+    đúng mảng sáng/sẫm sẵn có của cỏ; nét mực và mọi thứ khác giữ nguyên, rồi nhuộm ánh sáng (FROSTS). Trời (mảng sáng nối
+    với mép trên) nhuộm riêng: đỉnh trời một màu, chân trời một màu."""
+    q = FROSTS[kind]
+    f = im.astype(np.float32)
+    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)
+    hue, sat, val = hsv[..., 0], hsv[..., 1] / 255, hsv[..., 2] / 255
+    green = np.clip((hue - 24) / 6, 0, 1) * np.clip((64 - hue) / 8, 0, 1) * np.clip((sat - 0.10) / 0.12, 0, 1)
+    green *= np.clip((val - 0.30) / 0.18, 0, 1)                                           # nét mực và ô cửa tối: không phải cỏ
+    light, dark = (np.array(t[::-1], np.float32) for t in p["tones"])
+    y = luma(im)
+    yl, yd = float(luma(light[None, None].astype(np.uint8))[0, 0]), float(luma(dark[None, None].astype(np.uint8))[0, 0])
+    t = np.clip((y - yd) / max(yl - yd, 1.0), -2.5, 1.5)[..., None]                       # 1 = mảng cỏ sáng, 0 = mảng sẫm, âm = mái cỏ, bóng
+    fl, fd = (np.array(c, np.float32) for c in q["frost"])
+    rime = np.where(t >= 0, fd + (fl - fd) * t, fd * (1 + 0.10 * t))                      # tối hơn mảng sẫm: cùng sắc, chỉ sẫm đi
+    a = (green * 0.90)[..., None]
+    f = f * (1 - a) + rime * a
+    h, w = im.shape[:2]
+    bright = (im.min(2) > 150).astype(np.uint8)
+    n, lab = cv2.connectedComponents(bright)
+    ids = np.unique(lab[0][bright[0] > 0])
+    sky = cv2.GaussianBlur(np.isin(lab, ids[ids > 0]).astype(np.float32), (0, 0), 0.8)[..., None] if bright[0].any() else np.zeros((h, w, 1), np.float32)
+    lin = (np.clip(f, 0, 255) / 255) ** 2.2
+    g = lin.mean(2, keepdims=True)
+    land = (lin * q["colour"] + g * (1 - q["colour"])) * np.array(q["tint"], np.float32)
+    rows = np.nonzero(sky[..., 0].max(1) > 0.5)[0]
+    if len(rows):
+        k = np.clip((np.arange(h, dtype=np.float32) - rows[0]) / max(rows[-1] - rows[0], 1), 0, 1)[:, None, None] ** 1.6
+        air = lin * (np.array(q["sky"][0], np.float32) * (1 - k) + np.array(q["sky"][1], np.float32) * k)
+        land = land * (1 - sky) + air * sky
+    return (np.clip(land, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
+
+
 def stars(shape, rng, p, mask=None):
     """Lớp sao (0..1): chấm sáng nhỏ, thưa, thỉnh thoảng một ngôi to hơn."""
     h, w = shape
@@ -334,6 +382,8 @@ def build(name):
             ext = moon(ext, u * w, top + v * w, r * w)
     elif top:
         ext = sky_above(ext, top, rng)
+    if p.get("frost"):
+        ext = frost_grade(ext, p["frost"], p)
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 
 

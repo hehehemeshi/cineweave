@@ -5,7 +5,8 @@
 Mỗi đợt vẽ là một mục trong RUNS: các vòng (round) chạy lần lượt; bản vẽ của vòng trước dùng làm ảnh mẫu cho vòng sau
 (tấm chuẩn của nhân vật mới -> các dáng của nhân vật đó). Ảnh mẫu lấy từ samples/thiet-ke; tên ảnh không có trong SRC thì
 phải là bản vẽ của một vòng trước trong cùng đợt.
---kaggle: ghi thêm bản chạy trên Kaggle (kết quả lưu vào /kaggle/working/out).
+--kaggle: ghi thêm bản chạy trên Kaggle (kết quả lưu vào /kaggle/working/out và in vào nhật ký của lần chạy; đẩy lên và
+tải về bằng tools/kaggle_art.py).
 """
 import base64
 import io
@@ -29,6 +30,8 @@ SRC = {
     "soldier": "comic-v7/soldier.png", "odric_mule": "comic-v7/odric_mule.png", "ragnald_talk": "comic-v7/ragnald_talk.png",
     "ragnald_order": "comic-v7/ragnald_order.png", "gerwin_guard": "comic-v7/gerwin_guard.png",
     "gerwin_defy": "comic-v7/gerwin_defy.png", "ermyn_bed_plead": "comic-v7/ermyn_bed_plead.png",
+    # cảnh s2-1: Gerwin sau đêm bị đánh (tấm mẫu gốc đã bỏ chuôi gươm, tóc dính máu khô; làm bằng mã, không đưa vào phim)
+    "gerwin_hurt": "comic-v8/gerwin_hurt.png", "fell_sit": "comic-v3/fell.png",
 }
 
 STYLE = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, "
@@ -46,6 +49,10 @@ SAME_F = (" Keep exactly the same dog: the same shaggy grey and white coat and r
 SAME_M = (" Keep exactly the same person: the same face, hair, beard, clothes and colours, and exactly the same drawing style, "
           "ink line work, hatching and colouring." + TWO + PAPER)
 NIGHT = (" Keep exactly the same realistic drawing style, ink line work and hatching. No people, no animals, no text.")
+# cảnh s2-1 (rạng đông hôm sau): Gerwin mất gươm, đầu bị đánh
+NOSWORD = " He has no sword: the brown leather scabbard hanging from his belt is empty."
+BLOOD = " A dark red-brown patch of dried blood mats his yellow hair above his left temple; there is no blood on his face."
+HURT = NOSWORD + BLOOD
 
 
 def job(out, images, prompt, w=768, h=1152, seed=7, **kw):
@@ -199,6 +206,109 @@ RUNS = {
                 "hand. No tears." + SAME_E, 1152, 768, seed=11),
         ],
     ],
+    # Cảnh s2-1 (rạng đông: Gerwin tỉnh dậy trên ngưỡng cửa, nhà trống, lên đường vào rừng). Một vòng: mọi dáng của Gerwin
+    # vẽ theo tấm mẫu gerwin_hurt. Ba bản khó (hai nhân vật chạm nhau, tay ôm đầu, tay cầm dao tì vào cột) vẽ thêm bản _b
+    # với hạt giống khác để chọn.
+    "s2-1-poses": [
+        [
+            job("gerwin_fell", ["gerwin_hurt", "fell_sit"], "Draw the man from Picture 1 crouching down on his heels beside the "
+                "dog from Picture 2, both seen from the side. The man is on the left and turned to the right; his right hand "
+                "rests on the back of the dog's neck with his fingers in its fur, and his left forearm rests on his knee. His "
+                "face is sad but gentle, his eyes lowered to the dog, his mouth slightly open as he speaks softly. The big "
+                "shaggy dog sits on the right, turned to the left, looking up into the man's face with its ears pricked; "
+                "sitting, its head is as high as the crouching man's shoulder." + HURT + " Keep both exactly as they are in the "
+                "pictures: the man's face, short yellow hair, clothes and colours, the dog's shaggy grey and white coat and red "
+                "collar, and exactly the same drawing style, ink line work, hatching and colouring. The man has exactly two "
+                "arms and two hands; the dog has exactly four legs and one tail. Plain cream paper background, both whole "
+                "figures visible, no text.", 1024, 768, ref_area=262144),
+            job("gerwin_wake", "gerwin_hurt", "Draw this same man sitting on the ground, seen from the side in three-quarter view "
+                "and turned to the right. He has just come to his senses after a blow on the head: he sits slumped, leaning "
+                "back as if against a wall behind him (do not draw the wall), one leg stretched out in front of him and the "
+                "other knee drawn up, one hand pressed to the side of his head above the ear, the other hand flat on the ground "
+                "beside him. His eyes are squeezed half shut and his teeth clenched in pain, his face pale and drawn, his mouth "
+                "closed." + HURT + SAME_G, 928, 928),
+            job("gerwin_gone", "gerwin_hurt", "Draw this same man standing in three-quarter view turned to the right, his shoulders "
+                "slumped and his head a little bowed, his right hand half raised in front of him, open and empty with the palm "
+                "up, his left arm hanging loosely at his side. His face is stricken and hollow, his brows drawn up in grief, "
+                "his eyes looking ahead to the right, his mouth slightly open as he speaks in a low broken voice." + HURT + SAME_G),
+            job("gerwin_notch", "gerwin_hurt", "Draw this same man standing seen from the side, turned to the left, cutting a notch "
+                "into a thick weathered wooden door-post that rises straight up at the left edge of the picture from the bottom "
+                "edge to the top edge. His right hand holds a small plain knife with its blade pressed against the post at the "
+                "height of his chest, and his left hand is laid flat on the post a little higher. Above the knife a long row of "
+                "small notches, one above another, is cut into the post. His head is slightly bowed, his eyes on the blade, his "
+                "jaw set hard, his mouth slightly open as he speaks low." + HURT + SAME_G),
+            job("gerwin_plan", "gerwin_hurt", "Draw this same man kneeling on one knee on the ground, seen from the side in "
+                "three-quarter view and turned to the right, holding a thin short stick in his right hand with its tip touching "
+                "the ground in front of him, his left hand resting on his raised knee. His head is lifted and he looks ahead to "
+                "the right into the distance, his jaw firm and his look resolved, his mouth slightly open as he speaks." + HURT
+                + SAME_G, 928, 928),
+            job("gerwin_kneel", "gerwin_hurt", "Draw this same man kneeling on one knee on the ground, seen from the side and turned "
+                "to the right, leaning forward and reaching down with his right hand to touch the ground in front of him with "
+                "two fingers, his left forearm resting on his raised knee. His head is bowed and he looks down at the ground "
+                "with a cold searching frown, his mouth closed." + HURT + SAME_G, 928, 928),
+            job("gerwin_axe_walk", "gerwin_hurt", "Draw this same man seen from the side, walking to the right with a long steady "
+                "stride, carrying a long-handled wood-axe on his right shoulder with his right hand holding the end of the "
+                "handle and the iron axe-head behind his shoulder; his left arm swings at his side and his blue cloak lifts a "
+                "little behind him. His jaw is set and he looks straight ahead to the right, his mouth closed." + HURT + SAME_G),
+            job("gerwin_axe", "gerwin_hurt", "Draw this same man standing in three-quarter view turned to the right, holding a "
+                "long-handled wood-axe across his body in both hands, one hand near the worn iron axe-head and the other near "
+                "the end of the handle, weighing it. He looks down at the axe with a grim, rueful face, his mouth closed." + HURT
+                + SAME_G),
+            job("fell_nuzzle", "fell_stand", "Draw this same dog standing, seen from the side and turned to the right, large in the "
+                "picture, but now with its head lowered right down to the ground, sniffing at the ground just in front of its "
+                "front paws, its tail hanging low." + SAME_F, 1152, 768),
+            job("fell_limp", "fell_stand", "Draw this same dog seen from the side, large in the picture, walking slowly to the "
+                "right and limping: it holds its left hind paw lifted off the ground, and its head, ears and tail hang low." + SAME_F,
+                1152, 768),
+            job("bg_room_cold", "bg_room", "Show this exact same room at cold grey dawn with the fire dead: the same stone walls, "
+                "roof beams, stone hearth, wooden bed, stool and stone floor in exactly the same positions. There is no fire, no "
+                "flame and no glow anywhere: the hearth holds only a low heap of cold grey ash and two burnt black logs, and the "
+                "inside of its arch is dark. The whole room is dim and cold, lit only by weak blue-grey daylight; no warm "
+                "light and no orange anywhere. The bed is empty, its grey blanket thrown back in a heap." + NIGHT, 1280, 720),
+            job("bg_tracks", "bg_door", "Draw a different view in the same place and the same drawing style: the ground in front of "
+                "this cottage at dawn on a frosty morning, seen from standing height looking forward and down, so that short "
+                "grass white with hoar frost fills the whole picture and there is no sky, no horizon and no building. The grass "
+                "is trampled and churned by many horses: a broad trail of deep crescent-shaped hoof-prints, dark against the "
+                "white frost, leads away from the lower left corner to the upper right corner of the picture. In the lower "
+                "left, on the trampled grass, lies a dark brown stain of dried blood the size of a hand. Cold blue-grey light." + NIGHT,
+                1280, 720),
+            job("bg_byre", "bg_door", "Draw the back of this same grey field-stone cottage at dawn on a frosty morning. Built against "
+                "its rough stone wall is a low lean-to byre with a grass turf roof and a rough plank door standing open on a "
+                "dark inside; beside the door stand a chopping block and a pile of split firewood. The byre is at the left side "
+                "of the picture and is cut off by the left edge. The right half of the picture is open flat ground, short grass "
+                "white with frost, with a dark wood far behind under a pale grey sky turning pink at the horizon. Cold blue-grey "
+                "light, no sun." + NIGHT, 1280, 720),
+            job("bg_wood", "bg_yard", "Draw a different view near this same place in the same drawing style: the edge of the "
+                "clearing at sunrise, where the wood begins. On the right half of the picture stand the first great beech trees "
+                "of the wood: tall smooth grey trunks close together with bare branches, a few dark holly bushes between them, "
+                "and deep shadow further in. The left half is open flat ground, short grass white with frost. The red-gold sun "
+                "has just risen behind the trees and its low light comes through the trunks from the right, throwing long blue "
+                "shadows of the trunks across the frosty grass toward the left; the sky is pale gold and pink. No cottage and "
+                "no well." + NIGHT, 1280, 720),
+            job("gerwin_fell_b", ["gerwin_hurt", "fell_sit"], "Draw the man from Picture 1 crouching down on his heels beside the "
+                "dog from Picture 2, both seen from the side. The man is on the left and turned to the right; his right hand "
+                "rests on the back of the dog's neck with his fingers in its fur, and his left forearm rests on his knee. His "
+                "face is sad but gentle, his eyes lowered to the dog, his mouth slightly open as he speaks softly. The big "
+                "shaggy dog sits on the right, turned to the left, looking up into the man's face with its ears pricked; "
+                "sitting, its head is as high as the crouching man's shoulder." + HURT + " Keep both exactly as they are in the "
+                "pictures: the man's face, short yellow hair, clothes and colours, the dog's shaggy grey and white coat and red "
+                "collar, and exactly the same drawing style, ink line work, hatching and colouring. The man has exactly two "
+                "arms and two hands; the dog has exactly four legs and one tail. Plain cream paper background, both whole "
+                "figures visible, no text.", 1024, 768, seed=11, ref_area=262144),
+            job("gerwin_wake_b", "gerwin_hurt", "Draw this same man sitting on the ground, seen from the side in three-quarter "
+                "view and turned to the right. He has just come to his senses after a blow on the head: he sits slumped, leaning "
+                "back as if against a wall behind him (do not draw the wall), one leg stretched out in front of him and the "
+                "other knee drawn up, one hand pressed to the side of his head above the ear, the other hand flat on the ground "
+                "beside him. His eyes are squeezed half shut and his teeth clenched in pain, his face pale and drawn, his mouth "
+                "closed." + HURT + SAME_G, 928, 928, seed=11),
+            job("gerwin_notch_b", "gerwin_hurt", "Draw this same man standing seen from the side, turned to the left, cutting a "
+                "notch into a thick weathered wooden door-post that rises straight up at the left edge of the picture from the "
+                "bottom edge to the top edge. His right hand holds a small plain knife with its blade pressed against the post "
+                "at the height of his chest, and his left hand is laid flat on the post a little higher. Above the knife a long "
+                "row of small notches, one above another, is cut into the post. His head is slightly bowed, his eyes on the "
+                "blade, his jaw set hard, his mouth slightly open as he speaks low." + HURT + SAME_G, seed=11),
+        ],
+    ],
 }
 
 
@@ -250,6 +360,7 @@ def main():
         lines = cell.split("\n")
         i = next(k for k, ln in enumerate(lines) if ln.startswith("OUT = "))
         lines[i] = 'OUT = "/kaggle/working/out"'
+        head = head.replace(f"CFG = {json.dumps(CFG)}", f"CFG = {json.dumps({**CFG, 'dump': 1})}", 1)   # in tranh vào nhật ký
         Path(sys.argv[sys.argv.index("--kaggle") + 1]).write_text(head + "\n".join(lines))
 
 

@@ -3,6 +3,7 @@
 python tools/comic_cutouts.py [tên hình ...]     không nêu tên: làm lại tất cả     (phông nền: tools/comic_plates.py)
 
 Bảng TONE: các hình lính đổi màu râu tóc (đen, hoa râm, vàng rơm, nâu), làm từ hình cắt đã có. Bảng EYES: hình có mắt nhắm lại.
+Bảng BLOOD: hình có mảng tóc dính máu khô.
 """
 import json
 import sys
@@ -92,6 +93,31 @@ TONE = {"soldier_k": ("soldier", (0.35, 0.03, 0.80, 0.215), "black"), "soldier_g
 
 # hình mới -> (hình gốc, các con mắt cần khép: (tâm, bán kính ngang dọc) tính bằng điểm ảnh của hình cắt)
 EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # Fell bị đánh gục: mắt nhắm
+
+
+# hình mới -> (hình gốc, đa giác [(x, y), ...] theo điểm ảnh của hình cắt): mảng tóc vàng trong đa giác dính máu đã khô
+# (s2-1: Gerwin nằm trên ngưỡng cửa sau đêm bị đánh; các dáng mới của cảnh ấy thì model vẽ sẵn vết máu theo tấm mẫu)
+BLOOD = {"gerwin_down_hurt": ("gerwin_down", [(1716, 136), (1760, 130), (1796, 158), (1812, 196), (1800, 236), (1778, 226),
+                                              (1772, 204), (1744, 206), (1722, 180)])}
+GORE = (22, 30, 92)                                                         # BGR: máu khô, nâu đỏ sẫm
+
+
+def bleed(im, poly, seed=3):
+    """Nhuộm màu máu khô lên tóc vàng trong đa giác poly của hình cắt im (BGRA). Chỉ đổi màu các điểm là tóc vàng: nét mực,
+    da mặt giữ nguyên; mép mảng máu lởm chởm theo một lớp nhiễu mềm, không theo cạnh đa giác."""
+    h, w = im.shape[:2]
+    m = np.zeros((h, w), np.float32)
+    cv2.fillPoly(m, [np.array(poly, np.int32)], 1.0)
+    rng = np.random.default_rng(seed)
+    noise = cv2.resize(rng.standard_normal((h // 14 + 2, w // 14 + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    m = np.clip((cv2.GaussianBlur(m, (0, 0), 6) + 0.22 * noise - 0.45) / 0.12, 0, 1)
+    f = im[..., :3].astype(np.float32)
+    b, g, r = f[..., 0], f[..., 1], f[..., 2]
+    hair = cv2.GaussianBlur(((r > 150) & (g > 120) & (b < 150) & (r - b > 60)).astype(np.float32), (0, 0), 0.7)
+    a = (m * hair)[..., None]
+    lum = np.clip(f.mean(2, keepdims=True) / 200.0, 0.6, 1.1)
+    im[..., :3] = np.clip(f * (1 - a) + np.array(GORE, np.float32) * lum * a, 0, 255).astype(np.uint8)
+    return im
 
 
 def shut_eyes(im, eyes):
@@ -264,10 +290,13 @@ def main():
     only = sys.argv[1:]
     known = OUT / "ch" / "boxes.json"
     boxes = json.loads(known.read_text()) if only and known.exists() else {}
-    for name in only or list(CH) + list(TONE) + list(EYES):
+    for name in only or list(CH) + list(TONE) + list(EYES) + list(BLOOD):
         if name in TONE:                                                    # biến thể màu râu tóc của một hình cắt đã có
             base, box, how = TONE[name]
             im, boxes[name] = tone(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), box, how), boxes[base]
+        elif name in BLOOD:                                                 # cùng hình, tóc dính máu khô
+            base, poly = BLOOD[name]
+            im, boxes[name] = bleed(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), poly), boxes[base]
         elif name in EYES:                                                  # cùng hình, mắt nhắm
             base, eyes = EYES[name]
             im, boxes[name] = shut_eyes(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), eyes), boxes[base]
