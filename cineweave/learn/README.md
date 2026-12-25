@@ -98,30 +98,35 @@ Mục đi lên tầng trên thế nào:
 
 ### Đo thử
 
-**Bảng dưới đây đo trên memory cũ (5 nguồn, 60 câu hỏi); memory hiện tại (15 nguồn, 120 câu hỏi) đang được đo lại.**
-
-Bộ câu hỏi `memory/evalset.json`: 60 câu (30 tiếng Việt, 30 tiếng Anh), đáp án là id mục tầng 2. Người viết bộ này
-chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại chữ trong tên thẻ. `python -m mem3 eval`:
+Bộ câu hỏi `memory/evalset.json`: 120 câu (60 tiếng Việt, 60 tiếng Anh; 50 hỏi một kỹ năng bằng lời khác, 40 hỏi
+một việc cần 2–4 kỹ năng, 30 hỏi kèm kỹ năng phải biết trước), đáp án là id mục tầng 2. 60 câu sau được viết thêm khi
+có 10 nguồn mới, mỗi nguồn 6 câu. Người viết bộ này chỉ đọc thẻ kỹ năng, không chạy tìm kiếm, và tránh dùng lại chữ
+trong tên thẻ. `python -m mem3 eval` trên memory hiện tại (424 mục tầng 2–3):
 
 | Cấu hình | recall@5 | recall@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
-| embedder | 0,399 | 0,589 | 0,364 | 0,391 |
-| BM25 | 0,374 | 0,429 | 0,436 | 0,385 |
-| embedder + BM25 | 0,386 | 0,557 | 0,455 | 0,429 |
-| embedder + BM25 + GNN | 0,372 | 0,603 | 0,389 | 0,402 |
-| embedder + BM25 + reranker | 0,553 | 0,643 | 0,604 | 0,542 |
-| embedder + BM25 + GNN + reranker | **0,578** | **0,688** | **0,618** | **0,570** |
+| embedder | 0,319 | 0,437 | 0,304 | 0,294 |
+| BM25 | 0,331 | 0,374 | 0,379 | 0,333 |
+| embedder + BM25 | 0,312 | 0,457 | 0,358 | 0,340 |
+| embedder + BM25 + GNN | 0,369 | 0,523 | 0,367 | 0,369 |
+| embedder + BM25 + reranker | 0,478 | 0,565 | 0,553 | 0,485 |
+| embedder + BM25 + GNN + reranker | **0,507** | **0,605** | **0,568** | **0,505** |
 
-Đọc bảng: reranker là thứ giúp nhiều nhất. GNN kéo thêm được mục đúng vào 10 kết quả đầu (recall@10 tăng) nhưng
-nếu không có reranker xếp lại thì nó làm thứ hạng mục đúng đầu tiên kém đi.
+Đọc bảng: reranker vẫn là thứ giúp nhiều nhất. Lần này GNN giúp ở cả hai chỗ: không có reranker nó nâng recall@10
+từ 0,457 lên 0,523, có reranker từ 0,565 lên 0,605.
+
+Lần đo trước, khi memory mới có 5 nguồn (142 mục tầng 2–3) và 60 câu hỏi, cấu hình đủ bốn chặng đạt recall@5 0,578,
+recall@10 0,688, MRR@10 0,618, nDCG@10 0,570. Số lần này thấp hơn ở mọi cấu hình. Hai lần đo không so thẳng được:
+kho mục lớn gấp ba và bộ đề khác. Chưa đo riêng 60 câu cũ trên memory mới, nên chưa biết phần giảm là do kho lớn hơn
+hay do 60 câu mới khó hơn.
 
 Dự đoán cạnh bị giấu khi học GNN trên memory hiện tại (461 cạnh, `memory/index/gnn_report.json`): vector chữ thuần
 MRR 0,251, hits@10 0,401; GNN MRR 0,308, hits@10 0,584; GNN khi không cho xem hàng xóm (cách
 mã hoá câu hỏi) MRR 0,231, hits@10 0,499. Con số này dao động giữa các lần học: hai lần học trước đó
 trên đồ thị gần giống (trước khi thêm 11 playbook) cho GNN MRR 0,303 và 0,358, hits@10 0,576 và 0,621.
 
-Memory còn nhỏ (5 nguồn) và bộ câu hỏi chỉ 60 câu, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được gì
-chắc chắn.
+Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
+gì chắc chắn.
 
 ## 3. Vẽ: `studio/`
 
