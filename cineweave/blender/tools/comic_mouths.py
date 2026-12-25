@@ -71,7 +71,11 @@ MOUTHS = SRC / "comic-mouths"
 # nâng giảm dần (chỉ đặt trong vùng một màu: râu đen, da phẳng). jaw = [(x, độ nâng)]: cả hàm dưới cũng đi lên chừng ấy
 # (mặt không râu: cằm và nét viền hàm phải lên theo, nếu không mặt dài ra); floor = mép dưới của hàm (nét đen dưới cằm):
 # dưới nó là cổ áo, đứng yên. Khoảng trống hàm bỏ lại tô màu fill trong đa giác neck (bóng dưới cằm), ngoài neck để trong suốt.
+# sink (thay cho floor và neck) = mép dưới của hàm khi ngay dưới hàm là cổ, cổ áo (không phải nền, cũng không phải một mảng
+# bóng đen): hàm vẫn đi lên theo jaw, còn phía dưới đường sink thì độ dời giảm dần về 0 trong ebb px, tức vùng cổ giãn ra
+# lấp chỗ hàm bỏ lại, không có mép cắt nào và không phải tô gì.
 # erase = các đa giác (thuộc mảng được nâng) tô màu fill khi miệng khép hẳn: nét lẻ của mép miệng há, khép rồi thì thành thừa.
+# ink = các đa giác tô màu fill ở mọi khẩu hình khác bản gốc: đốm sáng nằm trong nét miệng, miệng mở ra thì thành một sọc lạ.
 # Chiều ngược lại (bản gốc khép miệng, kind="open"), cũng trong lift: line = mép dưới của nét miệng; open = [(x, độ mở)] từ
 # khoé miệng (0) ra tới mép mặt; jaw = [(x, độ hạ của hàm)]; floor = mép dưới của hàm; neck = vùng khoang miệng (khe lộ ra
 # được tô fill trong vùng này, ngoài nó là nền); teeth = (x đầu, x cuối, độ dày) của hàm răng trên, ivory = màu răng.
@@ -118,6 +122,44 @@ M = {
         keep=10, fade=24, fill=(1, 1, 1), erase=[[(413.0, 217.8), (416, 217.8), (416, 224.5), (413.0, 224.5)]])),
     "odric_mule": dict(kind="open", line=[(411.5, 296.8), (407, 300.2), (400, 301.2), (394, 300.6), (389.5, 299.4)],
                        jaw=[(414, 294), (386, 295), (384, 322), (408, 324), (416, 306)], drop=4.5, patch=(400, 300, 20, 20)),
+    # cảnh s2-1 (các bản vẽ Gerwin bị thương; mặt quay sang trái thì mép mặt ở phía x nhỏ)
+    # Gerwin đứng trong nhà, mặt quay 3/4 sang trái, miệng hé thấy răng. Miệng mở có 5 px nên cằm đứng yên, chỉ mảng môi dưới
+    # trượt lên (cho hàm lên theo thì nét viền cằm phải tách khỏi cổ áo xanh ngay dưới nó, lộ một vệt tô).
+    "gerwin_gone": dict(kind="shut", patch=(358, 262, 20, 20), lift=dict(
+        line=[(330, 261.2), (345, 261.2), (346.5, 261.0), (352, 260.6), (358, 260.3), (364, 260.0), (368.3, 259.7), (400, 259.7)],
+        seam=[(330, 261.2), (345, 261.2), (346.5, 256.6), (350, 255.7), (355, 255.4), (358, 255.7), (362, 257.0), (365, 258.4),
+              (367, 259.2), (368.3, 259.7), (400, 259.7)],
+        keep=7, fade=10, fill=(8, 6, 10))),
+    # Gerwin khía cột, mặt nghiêng hẳn sang trái, nhe răng. Khép miệng: môi dưới và cằm trượt lên chui dưới môi trên; dưới cằm
+    # là nền nên chỗ cằm bỏ lại để trong suốt (không cần neck).
+    "gerwin_notch": dict(kind="shut", patch=(383, 287, 20, 20), lift=dict(
+        line=[(350, 284.3), (374.5, 284.3), (376, 284.3), (378, 283.9), (380, 283.4), (382, 282.8), (384, 282.0), (386, 281.3),
+              (388, 280.6), (390.5, 279.6), (420, 279.6)],
+        seam=[(350, 284.3), (374.5, 284.3), (376, 277.3), (378, 276.6), (380, 276.1), (382, 276.1), (384, 276.5), (386, 277.2),
+              (388, 278.1), (390.5, 279.6), (420, 279.6)],
+        keep=5, fade=8, jaw=[(370, 5.8), (388, 5.8), (396, 3.8), (404, 1.6), (410, 0)],
+        floor=[(370, 309), (384, 309), (386, 310.6), (389, 311.8), (393, 312.0), (397, 311.1), (400, 309.2), (403, 306.3), (406, 303.3),
+               (410, 299.3), (420, 289.8)], fill=(8, 6, 10))),      # mép dưới của hàm đặt hẳn trong vùng nền, kẻo sót một vệt mờ
+    # Gerwin quỳ vạch đường đi, mặt nghiêng sang trái, miệng há rộng (thấy răng trên, lưỡi, răng dưới). line đặt ở mép DƯỚI của
+    # nét đen dưới hàm răng dưới: nét ấy bị mảng da môi dưới che đi khi khép, nét miệng khép chỉ còn nét môi trên. Cả hàm đi
+    # lên gần bằng độ há (10 px); dưới hàm là cổ và cổ áo nên dùng sink: vùng cổ giãn ra lấp chỗ hàm bỏ lại.
+    "gerwin_plan": dict(kind="shut", patch=(422, 224, 20, 20), lift=dict(
+        line=[(380, 222.3), (407, 222.3), (414, 222.2), (420, 222.1), (426, 222.0), (432, 221.9), (434.5, 221.9), (480, 221.9)],
+        seam=[(380, 222.3), (407, 222.3), (408, 210.6), (412, 210.0), (416, 209.8), (420, 210.0), (424, 211.5), (426, 212.8),
+              (428, 214.6), (430, 216.8), (432, 219.4), (433.5, 221.2), (434.5, 221.9), (480, 221.9)],
+        keep=9, fade=8, jaw=[(400, 10.0), (414, 10.0), (426, 9.5), (436, 7.5), (446, 5.0), (456, 2.5), (466, 0)],
+        sink=[(400, 245), (412, 245), (415.5, 247.8), (420, 249.2), (426, 249.6), (431, 248.8), (434, 249.2), (437, 248.6),
+              (440, 247.5), (445, 244.5), (450, 241.5), (455, 238.8), (460, 236), (466, 232.5), (480, 225)], ebb=12,
+        fill=(8, 6, 10))),
+    # Gerwin quỳ vuốt Fell, mặt nghiêng sang phải, cúi xuống, miệng khép. Mở miệng: môi dưới và cằm hạ xuống; dưới cằm là nền.
+    "gerwin_pat": dict(kind="open", patch=(402, 226, 20, 20), lift=dict(
+        line=[(340, 224.0), (391.8, 224.0), (393.5, 223.1), (395, 222.65), (398, 222.6), (402, 222.55), (404, 222.75), (405, 223.1),
+              (408.5, 223.3), (440, 223.3)],
+        open=[(391.8, 0), (396, 1.8), (400, 3.4), (404, 4.8), (408, 5.5), (440, 5.5)],
+        jaw=[(364, 0), (374, 1.0), (384, 2.6), (394, 4.2), (402, 5.0), (440, 5.0)], fade=9,
+        floor=[(350, 230), (366, 233), (372, 237), (380, 243), (388, 247.5), (394, 249), (400, 248), (404, 243), (408, 237), (440, 237)],
+        neck=[(388, 216), (408.4, 216), (408.4, 231), (388, 231)], fill=(10, 8, 12), teeth=(400.5, 405.4, 2.0),
+        ink=[[(403.6, 221.7), (408.3, 221.9), (408.3, 223.3), (403.6, 223.0)]])),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -388,7 +430,7 @@ def lift(cfg, S, A, part):
     seam = line if down else sorted(two(c["seam"]))
     floor = sorted(two(c["floor"])) if "floor" in c else None
     most = 2 * max(d for _, d in c["open"]) if down else max(y for _, y in line) - min(y for _, y in seam)   # quãng dời lớn nhất
-    xs = [x for x, _ in line[1:-1] + seam[1:-1]] + [2 * x for x, _ in c.get("jaw", [])[:1]]
+    xs = [x for x, _ in line[1:-1] + seam[1:-1]] + [2 * x for x, _ in c.get("jaw", [])]   # cả quãng hàm còn dời, kẻo cắt ngang nó
     ys = [y for _, y in line + seam + (floor or [])]
     m = 40
     x0, x1 = max(int(min(xs)) - m, 0), min(int(max(xs)) + m, S.shape[1])
@@ -397,6 +439,9 @@ def lift(cfg, S, A, part):
     s_, a_ = S[y0:y1, x0:x1].astype(np.float32), A[y0:y1, x0:x1].astype(np.float32)
     h, w = s_.shape[:2]
     loc = lambda pts: [(x - x0, y - y0) for x, y in pts]
+    for pg in c.get("ink", ()) if part > 0 else ():                                   # đốm sáng trong nét miệng: tô kín trước khi dời
+        k = cv2.GaussianBlur(poly((h, w), loc(two(pg))).astype(np.float32), (0, 0), 0.7)[..., None]
+        s_ = s_ * (1 - k) + np.float32(c.get("fill", (22, 16, 18))) * k
     line, seam = loc(line), loc(seam)
     col = np.arange(w, dtype=np.float32)
     at = lambda pts: np.interp(col, [x for x, _ in pts], [y for _, y in pts]).astype(np.float32)
@@ -411,6 +456,11 @@ def lift(cfg, S, A, part):
     t = (yy - (at(line) - part * rise)[None]) / 2                                     # dưới nét môi (sau khi nâng) bao nhiêu px gốc
     keep = np.clip(1 - (t - c.get("keep", 0)) / c.get("fade", 9), 0, 1)
     move = part * (jaw[None] + (rise - jaw)[None] * keep)                             # dời bao nhiêu (px đã phóng), dương là đi lên
+    if "sink" in c:                                                                   # dưới hàm không cắt: giãn dần cho tới chỗ đứng yên
+        low_y = at(loc(sorted(two(c["sink"]))))[None]                                  # mép dưới của hàm, trước khi dời
+        far, ebb = part * jaw[None], 2.0 * c.get("ebb", 12)
+        ease = np.clip(1 - (yy - (low_y - far)) / np.maximum(ebb + far, 1.0), 0, 1)
+        move = np.where(yy > low_y - far, far * ease, move)
     qy = yy + move
     piece = below((h, w), line)                                                       # mảng được nâng: dưới nét môi dưới...
     if floor is not None:

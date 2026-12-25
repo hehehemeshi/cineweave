@@ -23,7 +23,10 @@ CRF = 27
 END = 1212
 # nhân màu hình cắt (ánh sáng tuyến tính): rạng đông lạnh trước lúc mặt trời mọc, nắng sớm
 DAWN, SUN = (0.72, 0.80, 0.90), (1.04, 0.96, 0.86)
-TALL = {"gerwin_down_hurt": 0.313, "fell_stand": 0.40, "fell_sit": 0.37, "fell_lie": 0.163, "fell_down": 0.163}
+# chiều cao hình cắt tính theo một Gerwin đứng thẳng (gerwin_guard = 1.00); đo trên từng bản vẽ: mắt-cằm, đầu, giáp vai, bàn chân
+TALL = {"gerwin_down_hurt": 0.313, "fell_stand": 0.40, "fell_sit": 0.37, "fell_lie": 0.163, "fell_down": 0.163,
+        "gerwin_wake": 0.57, "gerwin_gone": 1.00, "gerwin_notch": 1.00, "gerwin_kneel": 0.60, "gerwin_pat": 0.69,
+        "gerwin_plan": 0.76, "gerwin_axe_walk": 1.01}
 WELL = (0.595, 0.772)                                                     # giữa miệng giếng trên phông sân
 
 
@@ -69,22 +72,84 @@ def build():
     G = (0.500, 0.935)                                                    # chỗ Gerwin đứng đêm qua
     D = lambda name, **kw: C(name, GH * TALL[name], door, DAWN, **kw)
 
-    # sh2 (11s): Gerwin nằm sấp trên ngưỡng cửa, tóc bết máu khô; Fell khập khiễng tới liếm mặt chủ; anh gượng ngồi dậy tựa cột cửa
+    # cột vết khía trên cột cửa bên trái (ba mươi vết của s1-1); ở sh4 Gerwin gọt đi một vết (PARE)
+    PARE = 398
+    n30, n29 = (C(k, props[k]["h"], door, DAWN) for k in ("notches_30", "notches_29"))
+    for c in (n30, n29):
+        c.at(1, props["notches_30"]["u"], props["notches_30"]["v"])
+    n30.show(73).show(PARE, False)
+    n29.show(PARE).show(493, False)
+
+    # sh2 (11s): Gerwin nằm sấp trên ngưỡng cửa, tóc bết máu khô; Fell khập khiễng tới liếm mặt chủ; anh gượng ngồi dậy tựa
+    # cột cửa, tay ôm đầu
     g_down, f_nose = D("gerwin_down_hurt"), D("fell_stand", key="f_nose")
-    cam(73, door, 0.520, 0.985, 0.400, at=0.70)
-    cam(130, door, 0.535, 0.985, 0.370, at=0.70)
+    cam(73, door, 0.520, 0.985, 0.400, at=0.71)
+    cam(130, door, 0.535, 0.985, 0.370, at=0.71)
     hold(g_down, 73, 130, G[0] - 0.055, 0.972, sway=0.0, breathe=0.004, beat=14)
     hold(f_nose, 73, 130, G[0] + 0.215, 0.990, flip=True, sway=0.6, beat=5)
+    g_wake, f_wait = D("gerwin_wake"), D("fell_sit", key="f_wait")
+    cam(131, door, 0.530, 0.985, 0.310, at=0.72)
+    cam(168, door, 0.535, 0.985, 0.298, at=0.72)
+    eye(169, door, 0.561, 0.690, 0.165, soft=0.5)                         # cận cảnh: mặt nhăn vì đau, tay ôm đầu
+    eye(204, door, 0.563, 0.680, 0.152, soft=0.5)
+    hold(g_wake, 131, 204, 0.572, 0.955, sway=0.35, breathe=0.006, beat=9)
+    hold(f_wait, 131, 168, 0.428, 0.972, sway=0.4, beat=7)
+
+    # sh4 (10s): trở ra cửa, Gerwin lấy dao gọt đi một vết khía: còn hai mươi chín. Mũi dao đặt đúng vào vết bị gọt
+    # (props.json: pared_v): trên bản vẽ, mũi dao cao hơn bàn chân 0.732 chiều cao hình và lệch trái 0.230 chiều cao hình
+    g_notch = D("gerwin_notch")
+    NU = props["notches_29"]["u"] + 0.012 + 0.2303 * GH                   # mũi dao chạm đầu bên phải của vết khía
+    NV = props["notches_29"]["pared_v"] + 0.7320 * GH / door.H
+    cam(373, door, 0.445, NV, 0.300, at=0.74)
+    cam(406, door, 0.443, NV, 0.288, at=0.74)
+    eye(407, door, 0.408, 0.490, 0.182, soft=0.35)                        # vào gần cho câu thoại: cột khía, con dao, mặt Gerwin
+    eye(492, door, 0.406, 0.480, 0.166, soft=0.35)
+    hold(g_notch, 373, 492, NU, NV, talk=[L[2]], sway=0.12, breathe=0.004)
+    g_notch.at(PARE - 5, NU + 0.004, NV, tilt=0.5).at(PARE - 1, NU + 0.005, NV, tilt=0.7)   # lấy đà
+    g_notch.at(PARE + 1, NU - 0.004, NV, tilt=-0.6).at(PARE + 6, NU, NV)                  # đẩy lưỡi dao qua vết khía
+
+    # ================= SÂN (phông yard_dawn), quãng trống giữa nhà và giếng: Gerwin quỳ xem dấu vết, Fell ngồi bên phải anh
+    KY = (0.430, 0.930)                                                   # chỗ Gerwin quỳ
+    FY = (0.516, 0.932)                                                   # chỗ Fell ngồi
+    Y = lambda name, **kw: C(name, H * TALL[name], yard, DAWN, **kw)
+
+    def fell(f0, f1, u=FY[0], v=FY[1], **kw):
+        c = Y("fell_sit", key=f"fell{f0}")
+        return hold(c, f0, f1, u, v, scale=far(v), flip=True, **{"sway": 0.4, "beat": 7, **kw})
+
+    # sh5, đoạn đầu (2.5s): Gerwin quỳ một gối, chạm tay xuống nền sương (bản vẽ lật ngang: giáp vai về đúng vai trái)
+    g_kneel = Y("gerwin_kneel")
+    cam(493, yard, 0.455, KY[1], 0.250, at=0.72, soft=0.45)
+    cam(522, yard, 0.450, KY[1], 0.235, at=0.72, soft=0.45)
+    hold(g_kneel, 493, 522, KY[0], KY[1], scale=far(KY[1]), flip=True, sway=0.15)
+    fell(493, 522)
 
     # ================= sh5 (7s): khung chèn, nhìn chếch xuống nền sương: vệt máu khô của Gerwin, dấu vó ngựa giẫm qua sương
     # dẫn đi xa; máy ngước dần theo lối ngựa đi (phông tracks vẽ bằng mã: tools/comic_ground.py)
     tracks = st.plate("tracks")
-    eye(493, tracks, 0.450, 0.640, 0.90)
+    eye(523, tracks, 0.450, 0.640, 0.90)
     eye(576, tracks, 0.550, 0.365, 0.90)
+
+    # ================= sh6 (13s): Gerwin quay sang Fell, chìa tay vuốt nó: lời dẫn (Ragnald là kẻ cứng rắn nhưng không dối trá),
+    # rồi anh nói với con chó về lão Odric
+    g_pat = Y("gerwin_pat")
+    cam(577, yard, 0.468, KY[1], 0.215, at=0.72, soft=0.45)
+    cam(630, yard, 0.470, KY[1], 0.206, at=0.72, soft=0.45)
+    eye(631, yard, 0.464, 0.812, 0.138, soft=0.6)                         # vào gần cho câu thoại: Gerwin và con chó
+    eye(732, yard, 0.466, 0.806, 0.126, soft=0.6)
+    hold(g_pat, 577, 732, KY[0], KY[1], scale=far(KY[1]), talk=[L[4]], sway=0.15)
+    fell(577, 732, u=0.5025, v=0.913, sway=0.7, beat=6)                  # dụi đầu vào bàn tay chủ (đầu chó che các đầu ngón tay)
 
     # ================= sh7 (14s): Gerwin quỳ vạch đường đi lên sương. Hai khung chèn nhìn thẳng xuống tấm bản đồ (phông map):
     # lúc lời dẫn nói đường cái vòng quanh rừng mất hai ngày ngựa, que vạch con đường vòng; sau câu "We go through the wood"
     # que vạch một nét thẳng xuyên rừng tới toà tháp.
+    cam(733, yard, 0.440, KY[1], 0.240, at=0.72, soft=0.45)
+    cam(758, yard, 0.438, KY[1], 0.232, at=0.72, soft=0.45)
+    eye(801, yard, 0.428, 0.812, 0.150, soft=0.6)                         # câu thoại: vào gần Gerwin, tay còn chống que
+    eye(860, yard, 0.427, 0.804, 0.138, soft=0.6)
+    for f0, f1, talk in ((733, 758, ()), (801, 860, (L[6],))):
+        fell(f0, f1, u=0.512, v=0.934)                                    # ngồi sau lưng chủ (tạo trước Gerwin: nằm sau vạt áo choàng)
+        hold(Y("gerwin_plan", key=f"plan{f0}"), f0, f1, 0.440, KY[1], scale=far(KY[1]), talk=talk, sway=0.15)
     mp = st.plate("map")
     ROAD, WAY = (762, 792), (866, 888)                                    # que vạch con đường vòng; vạch lối xuyên rừng
     MAPS = ((759, 800), (861, 900))                                       # hai lần máy nhìn xuống tấm bản đồ
