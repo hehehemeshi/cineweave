@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 BOOK = Path(__file__).resolve().parent.parent / "runs/pipe-unpaid-loaf-2/book"
 W, H, FPS, FADE, SR = 1080, 1920, 24, .6, 44100
 PX, PY, PW, PH = 40, 210, 1000, 750  # the window the picture is seen through
-TEMPO = {"vi": 1.36, "en": 1.0}  # the teller quicker, as asked three times: 1.07 (about 187 syllables a minute) and 1.22 (213) were found too slow; 1.36 gives about 238
+TEMPO = {"vi": 1.36, "en": 1.0}  # the teller quicker: 1.07 (about 187 syllables a minute) and 1.22 (213) were found too slow; of two samples the user chose 1.36 (about 238) over 1.5
 WARM = "bass=g=3:f=180:w=0.7,equalizer=f=320:t=q:w=1:g=1.5,treble=g=-2.5:f=6000"
 SERIF, BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 EPISODES = (("p00", "p09"), ("p10", "p15"), ("p16", "p24"), ("p25", "p31"), ("p32", "p99"))
