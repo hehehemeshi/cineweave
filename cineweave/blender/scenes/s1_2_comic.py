@@ -163,25 +163,26 @@ def build():
                     g.at(f, fu, fv + dv, k)
 
         def stand(self, f0, f1, where, talk=True):
-            (u, v), k = (self.l2, self.k2) if where == "doan" else (self.l1, k1(self.l1[1]) * self.k2)
+            (u, v), k = (self.l2, self.k2) if where == "doan" else (self.l1, k1(self.l1[1]))
             hold(self.c, f0, f1, u, v, scale=k, talk=self.talk if talk else (), sway=0.25, beat=self.beat)
             self.light(f0, u, v, k, cut=True)
             for g in self.glows:
                 g.show(f0).show(f1 + 1, False)
 
     # hàng sau tạo trước (nằm sau). Tám người lính: bảy người đứng trong hàng, người thứ tám vòng ra sau nhà (sh8).
-    host = [Man("s1", "soldier", 1.02, (-0.150, -0.045), 0.92, (0.352, 0.750), 13),
-            Man("s2", "soldier_b", 1.02, (-0.045, -0.050), 0.92, (0.388, 0.752), 9),
-            Man("s3", "soldier_c", 1.02, (0.060, -0.050), 0.92, (0.428, 0.762), 12),
-            Man("s4", "soldier", 1.02, (0.165, -0.045), 0.92, (0.447, 0.772), 10),
-            Man("decoy", "decoy", 0.93, (-0.105, -0.012), 0.96, (0.340, 0.758), 10)]
-    rag_talk = Man("rag_talk", "ragnald_talk", 1.07, (0.0, 0.0), 1.0, (0.372, 0.772), 13, talk=[l_rag])
-    rag_order = Man("rag_order", "ragnald_order", 1.07, (0.0, 0.0), 1.0, (0.372, 0.772), 13, talk=[l_cmd])
-    odric = Man("odric", "odric_mule", 1.36, (0.110, 0.004), 1.0, (0.418, 0.790), 12, talk=[l_odr])
+    # Ở TOÀN, đoàn người đứng thành một dải chéo từ sát tường nhà (xa, nhỏ) ra trước giếng (gần, to), chừa khoảng trống trước cửa.
+    host = [Man("s1", "soldier", 1.02, (-0.150, -0.045), 0.92, (0.366, 0.752), 13),
+            Man("s2", "soldier_b", 1.02, (-0.045, -0.050), 0.92, (0.404, 0.757), 9),
+            Man("s3", "soldier_c", 1.02, (0.060, -0.050), 0.92, (0.440, 0.766), 12),
+            Man("s4", "soldier", 1.02, (0.165, -0.045), 0.92, (0.436, 0.812), 10),
+            Man("decoy", "decoy", 0.93, (-0.105, -0.012), 0.96, (0.418, 0.790), 10)]
+    rag_talk = Man("rag_talk", "ragnald_talk", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_rag])
+    rag_order = Man("rag_order", "ragnald_order", 1.07, (0.0, 0.0), 1.0, (0.386, 0.806), 13, talk=[l_cmd])
+    odric = Man("odric", "odric_mule", 1.36, (0.110, 0.004), 1.0, (0.404, 0.872), 12, talk=[l_odr])
     host += [odric,
-             Man("s5", "soldier_b", 1.02, (0.222, -0.004), 1.0, (0.440, 0.835), 11),
-             Man("s6", "soldier_c", 1.02, (-0.190, -0.002), 1.0, (0.352, 0.822), 14),
-             Man("s7", "soldier", 1.02, (0.300, 0.004), 1.0, (0.396, 0.845), 12)]
+             Man("s5", "soldier_b", 1.02, (0.222, -0.004), 1.0, (0.470, 0.912), 11),
+             Man("s6", "soldier_c", 1.02, (-0.190, -0.002), 1.0, (0.530, 0.928), 14),
+             Man("s7", "soldier", 1.02, (0.300, 0.004), 1.0, (0.592, 0.940), 12)]
     rider = Y("rider_ermyn", H * 1.42)
     g_far, f_far = Y("gerwin_guard", H, key="g_far"), Y("fell_stand", H * 0.40, key="f_far")
     lain = Y("gerwin_down", lying("gerwin_down", H * 0.98), tint=MOON, key="lain")
@@ -218,8 +219,8 @@ def build():
     eye(TAB - 1, yard, A[0] - 0.004, 0.705, 0.150)
     tableau(TAB, 804)
     doorglow.show(TAB).show(805, False)
-    cam(TAB, yard, 0.385, 0.800, 0.270, at=0.70)
-    cam(804, yard, 0.385, 0.800, 0.250, at=0.70)
+    cam(TAB, yard, 0.412, 0.845, 0.335, at=0.70)
+    cam(804, yard, 0.408, 0.845, 0.315, at=0.70)
 
     # sh6 (33s): Gerwin: Chén vừa dùng hôm nay; Odric nói ngọt; Gerwin: người giữ giếng không thuộc lãnh chúa nào; Ragnald lặng im
     everyone(805, 1200, "doan")
