@@ -42,6 +42,7 @@ POSE = dict(
     arm_f=(-70.0, -95.0),       # tay bên phải hình: hướng cánh tay, hướng cẳng tay (độ, 0 = sang phải, 90 = lên)
     arm_n=(-110.0, -80.0),      # tay bên trái hình
     front=0.0,                  # 1: tay phải hình vẽ trước thân
+    near_mid=0.0,               # 1: tay trái hình vẽ trước thân nhưng sau khăn và sau đầu (giơ lên không che mặt)
     spread=0.0,                 # hai bàn chân dang ra
     foot_f=(0.0, 0.0, 0.0),     # bàn chân bên phải hình: (dời ngang, nhấc lên, chúc mũi chân độ)
     foot_n=(0.0, 0.0, 0.0),
@@ -351,6 +352,9 @@ class Character:
                 tri = [(sgn * 0.34 + bx * 0.5, 1.33), (sgn * 0.03 + bx, 1.30), (sgn * 0.17 + bx, 1.10)]
                 pen.shape(gk.smooth(chest(tri), closed=True, step=0.03), torso["collar"], shade_w=0.0, lw=0.8)
 
+        if p["near_mid"] >= 0.5:
+            arm("n")
+
         # ---- khăn quàng
         if neck.get("type") == "scarf":
             wrap_pts = gk.smooth(chest([(-0.56, 1.30), (-0.44, 1.12), (0.0, 1.04), (0.46, 1.12), (0.58, 1.32), (0.40, 1.50),
@@ -477,7 +481,8 @@ class Character:
         # ---- tay trước thân
         if p["front"] >= 0.5:
             hand_f, dir_f = far_arm()
-        arm("n")
+        if p["near_mid"] < 0.5:
+            arm("n")
         pen.xf = old_xf
         return {"hand_f": hand_f + gx, "dir_f": dir_f, "head_c": sk["head_c"] + gx, "skeleton": sk}
 

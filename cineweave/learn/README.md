@@ -285,13 +285,17 @@ python short.py render                  # bản nét 1080x1920; tự chia đoạ
 - **Diễn xuất**: đi và chạy bằng `motion.travel`; hành động tay (đưa tay lên khăn, thắt khăn, chắp tay, vẫy) đặt
   bằng điểm đích của bàn tay rồi giải ngược ra góc khuỷu, xương không đổi dài; biểu cảm pha dần giữa các bộ tham số
   trong `emotions.json` và đi kèm chớp mắt.
+- **Tay ở góc nhìn 3/4** (sửa sau khi người dùng chỉ ra lỗi hai cánh tay ở bản nháp đầu): tay xa luôn vẽ sau thân,
+  tay gần vẽ sau khăn và sau đầu (`near_mid`), bàn tay đặt bằng điểm đích (`reach`, khuỷu chúc xuống), tay giơ cao thì
+  dang ra ngoài vành tóc. Lúc tháo khăn, chiếc khăn rời cổ thành một dải mềm bị bàn tay kéo đi (các đốt giữ nguyên
+  độ dài). `python short.py review a b bước` render các khung với máy bám sát nhân vật để soát tay chân ở cỡ lớn.
 - **Cảnh nền** theo playbook `night-snow-background-depth-planes`: trời, sao, trăng, đồi xa, làng có cửa sổ sáng,
   đồi giữa, mặt tuyết, ụ tuyết tiền cảnh; mỗi lớp trôi theo máy quay với một hệ số riêng (0 tới 1,35). Ba lớp tuyết
   rơi. Sao ấm dần khi tới gần cột đèn (`relight-moon-night-to-warm-lamp`), bóng trên tuyết đổi theo.
 - **Máy quay** theo `camera-plan-vertical-short-shot`: mỗi cảnh một cỡ khung chọn theo thứ cần đọc (nơi chốn, cả
   người, nét mặt); cắt thì đổi ít nhất một bậc cỡ cảnh; hướng màn hình giữ nguyên qua mọi chỗ cắt.
 - Test (`TestShortFilm`): các cảnh liền nhau, Sao có dáng ở mọi khung cần có, xương không đổi dài trong cả phim,
-  trang phục đổi đúng ở khung 421, bàn chân không lún dưới mặt tuyết.
+  trang phục đổi đúng ở khung khăn rời cổ, tay xa không vẽ đè lên thân, dải khăn cầm tay không co giãn, bàn chân không lún dưới mặt tuyết.
 
 ## 4. Cài đặt
 

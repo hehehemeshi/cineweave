@@ -57,15 +57,18 @@ def shot_at(f):
 
 
 # ------------------------------------------------------------------ diễn xuất của Sao
-def reach(ch, kw, key, target, bend):
-    """Góc (cánh tay, cẳng tay) để cổ tay của tay `key` tới điểm `target` (toạ độ thế giới); xương không đổi dài."""
+def reach(ch, kw, key, target, bend="down"):
+    """Góc (cánh tay, cẳng tay) để TÂM BÀN TAY của tay `key` tới điểm `target` (toạ độ thế giới); xương không đổi dài.
+    bend: "down" khuỷu chúc xuống (tay với ra trước), "up" khuỷu hướng lên."""
     p = ch.pose(kw)
     s = ch.skeleton(p)["limbs"][key]["shoulder"]
     tgt = np.asarray(target, float) - np.array([p["x"], p["y"]])
-    v = tgt - s
-    d = float(np.linalg.norm(v)) + 1e-9
-    tgt = s + v * max(d - ch.P["hand_offset"], 0.05) / d
-    el, wr = cast.ik(s, tgt, ch.P["upper_arm"], ch.P["forearm"], bend)
+    l1, l2, off = ch.P["upper_arm"], ch.P["forearm"], ch.P["hand_offset"]
+    fore = cast.unit(tgt - s)
+    for _ in range(4):                                     # bàn tay nằm ngoài cổ tay một đoạn theo hướng cẳng tay
+        sols = [cast.ik(s, tgt - fore * off, l1, l2, side) for side in (1, -1)]
+        el, wr = (min if bend == "down" else max)(sols, key=lambda q: q[0][1])
+        fore = cast.unit(wr - el)
     ang = lambda a, b: math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) - p["lean"]
     return ang(s, el), ang(el, wr)
 
@@ -96,8 +99,17 @@ def face_track(keys, blinks=()):
     return at
 
 
+SCARF_OFF = 361 + 36                  # khung Sao kéo khăn ra khỏi cổ: từ đây cô mặc bộ không khăn
+CHEST_N, CHEST_F = (0.42, 2.05), (0.62, 2.18)      # hai bàn tay chụm trước ngực (so với chỗ đứng), nhìn 3/4
+NECK_GRIP = (0.38, 2.36)                           # bàn tay nắm vòng khăn ở trước cổ
+
+
 def sao_tracks():
-    """Mọi dáng của Sao theo khung: {khung: (dáng đã có phần mềm bám theo, tên trang phục)}, và danh sách dấu chân."""
+    """Mọi dáng của Sao theo khung: {khung: (dáng đã có phần mềm bám theo, tên trang phục)}, và danh sách dấu chân.
+
+    Quy ước tay ở góc nhìn 3/4 (quay mặt sang phải hình): tay xa luôn vẽ SAU thân, chỉ ló ra ngoài mép thân; tay gần
+    vẽ trước thân nhưng sau đầu (near_mid), trừ lúc bàn tay cầm khăn trước cổ. Dáng tay đặt bằng điểm đích của bàn
+    tay, khuỷu chúc xuống; tay giơ cao thì dang ra ngoài để bàn tay nằm ngoài vành tóc."""
     ch = cast.load("sao", "winter")
     E = ch.emotions["presets"]
 
@@ -111,12 +123,9 @@ def sao_tracks():
     kind = face("determined", eyes=1.0, mouth=0.12, smile=0.8, brow=0.25, brow_tilt=-0.25, blush=1.1)
     out, prints = {}, []
 
-    def emit(name, kws, infos, faces, pre, outfit="winter", tail_fn=None):
+    def emit(name, kws, infos, faces, pre, outfit="winter", post=None):
         start = dict((s[0], s[1]) for s in SHOTS)[name]
-        poses = []
-        for i, kw in enumerate(kws):
-            poses.append(ch.pose(kw, **faces(i - pre)))
-        poses = motion.soften(ch, poses)
+        poses = motion.soften(ch, [ch.pose(kw, **faces(i - pre)) for i, kw in enumerate(kws)])
         for key, side in (("n", -1), ("f", 1)):            # dấu chân: chỗ mỗi bàn chân đặt xuống
             was = True
             for i, (p, info) in enumerate(zip(poses, infos)):
@@ -126,10 +135,10 @@ def sao_tracks():
                     prints.append((fr, p["x"] + p["foot_" + key][0] + side * 0.076, ground_y(fr)))
                 was = on
         for i in range(pre, len(poses)):
-            p = poses[i]
-            if tail_fn:
-                p = tail_fn(i - pre, p)
-            out[start + i - pre] = (p, outfit)
+            t, p = i - pre, poses[i]
+            if post:
+                p = post(t, p)
+            out[start + t] = (p, outfit(t) if callable(outfit) else outfit)
         return poses[-1]
 
     def shifted(kws, x_at, index):
@@ -138,12 +147,25 @@ def sao_tracks():
             kw["x"] += dx
         return kws
 
+    def hand(kw, key, dx, dy, bend="down"):
+        return reach(ch, kw, key, (kw["x"] + dx, kw.get("y", 0.0) + dy), bend)
+
+    def look_down(kw, w):
+        kw["head_tilt"] += -3.0 * w
+        kw["pitch"] = -0.45 * w
+        kw["gaze"] = (0.8, -0.3 - 0.5 * w)
+
+    def standing(n_, pre_=24):
+        ks, inf = motion.travel(pre_ + n_, lambda f: (0.0, 0.0))
+        shifted(ks, SAO_X, 0)
+        return ks, inf, pre_
+
     # ---- cảnh 1: đi vào khung, vui vẻ
     pre, n = 48, 108
     kws, infos = motion.travel(pre + n, lambda f: (0.0, 1.0))
     shifted(kws, -11.0, pre)
     for kw in kws:
-        kw.update(gaze=(0.3, 0.5), head_tilt=kw["head_tilt"] - 2.0)
+        kw.update(gaze=(0.3, 0.5), head_tilt=kw["head_tilt"] - 2.0, near_mid=1.0)
     end1 = emit("s1", kws, infos, face_track([(0, 0, happy)], blinks=(50,)), pre)
 
     # ---- cảnh 2: đi tiếp, chậm lại, đứng sững vì thấy người tuyết
@@ -156,99 +178,87 @@ def sao_tracks():
         kw["crouch"] += 0.07 * bump((t - 57) / 9)                       # lấy đà: nhún xuống, chớp mắt
         kw["head_tilt"] += 4.0 * bump((t - 57) / 8) - 3.0 * pop
         kw["lean"] += -3.5 * pop + 1.5 * bump((t - 66) / 10)            # bật lên, vươn về phía trước, rồi lắng
-        up = 0.8 * pop * (1 - 0.5 * ramp(t, 84, 96))
-        kw["arm_f"] = mix_arm(kw["arm_f"], (-62.0, 28.0), up)           # hai tay co lên trước ngực
-        kw["arm_n"] = mix_arm(kw["arm_n"], (-104.0, 18.0), up * _s((t - 65) / 5))
+        up = pop * (1 - 0.3 * ramp(t, 84, 96))
+        if up > 0:                                                      # hai tay co lên trước ngực
+            kw["arm_n"] = mix_arm(kw["arm_n"], hand(kw, "n", *CHEST_N), up * _s((t - 64) / 5))
+            kw["arm_f"] = mix_arm(kw["arm_f"], hand(kw, "f", *CHEST_F), up)
         kw["gaze"] = (0.3 + 0.7 * pop, 0.5 - 1.0 * pop)
-        kw["front"] = 1.0
-    stop2 = emit("s2", kws, infos, face_track([(0, 0, happy), (63, 3, oh), (86, 8, worried)], blinks=(60, 84)), pre)
+        kw["near_mid"] = 1.0
+    emit("s2", kws, infos, face_track([(0, 0, happy), (63, 3, oh), (86, 8, worried)], blinks=(60, 84)), pre)
 
-    # ---- cảnh 4: bước lại gần, lo lắng; tay đưa lên chiếc khăn
+    # ---- cảnh 4: bước lại gần, lo lắng; bàn tay gần đưa lên nắm vòng khăn trước cổ
     n = 84
     kws, infos = motion.travel(pre + n, lambda f: (0.0, 1.0 - ramp(f - pre, 38, 52)))
     shifted(kws, SAO_X, len(kws) - 1)
-
-    def look_down(kw, w):
-        kw["head_tilt"] += -3.0 * w
-        kw["pitch"] = -0.45 * w
-        kw["gaze"] = (0.8, -0.3 - 0.5 * w)
-
-    def knot_of(kw):
-        p = ch.pose(kw)
-        return ch.skeleton(p)["knot"] + np.array([p["x"], p["y"]])
-
     for i, kw in enumerate(kws):
         t = i - pre
         look_down(kw, ramp(t, 54, 66))
         w = ramp(t, 66, 80)
+        kw["near_mid"] = 0.0 if t >= 64 else 1.0
         if w > 0:
-            kw["arm_n"] = mix_arm(kw["arm_n"], reach(ch, kw, "n", knot_of(kw) + (-0.10, -0.02), +1), w)
-        kw["front"] = 1.0
+            kw["arm_n"] = mix_arm(kw["arm_n"], hand(kw, "n", *NECK_GRIP), w)
     emit("s4", kws, infos, face_track([(0, 0, worried)], blinks=(30, 70)), pre)
-    stand = dict(kws[-1])                                               # dáng đứng cạnh người tuyết, chưa có tay
 
-    def standing(n_, pre_=24):
-        ks, inf = motion.travel(pre_ + n_, lambda f: (0.0, 0.0))
-        shifted(ks, SAO_X, 0)
-        for kw in ks:
-            kw["front"] = 1.0
-        return ks, inf, pre_
-
-    # ---- cảnh 5: cận mặt; nghĩ một nhịp, rồi quyết định, kéo đầu khăn
+    # ---- cảnh 5: cận mặt; nghĩ một nhịp, quyết định, kéo khăn khỏi cổ và chìa về phía người tuyết
     kws, infos, pre5 = standing(60)
-    hands = {}
     for i, kw in enumerate(kws):
         t = i - pre5
         look_down(kw, 1.0 - 0.6 * ramp(t, 14, 22))
         kw["pitch"] = kw["pitch"] - 0.5 * bump((t - 24) / 10)           # gật đầu
         kw["head_tilt"] += 3.0 * bump((t - 24) / 10)
         pull = ramp(t, 34, 46)
-        tgt = knot_of(kw) + np.array([-0.10, -0.02]) + pull * np.array([-0.30, 0.34])
-        kw["arm_n"] = reach(ch, kw, "n", tgt, +1)
-        hands[t] = (tgt, knot_of(kw), pull)
+        kw["lean"] += 2.0 * bump((t - 31) / 8) - 5.0 * pull             # ngả nhẹ ra sau lấy đà rồi đưa người tới
+        kw["arm_n"] = hand(kw, "n", NECK_GRIP[0] + 0.46 * pull, NECK_GRIP[1] - 0.14 * pull + 0.10 * bump(pull))
+        kw["near_mid"] = 0.0
+    rope = {}
 
-    def tail5(t, p):
-        tgt, knot, pull = hands[t]
-        w = ramp(t, 34, 40)
-        if w <= 0:
+    def scarf_in_hand(t, p):
+        """Từ lúc khăn rời cổ: chiếc khăn là một dải mềm bị bàn tay kéo đi (mỗi đốt giữ nguyên độ dài, có quán tính)."""
+        if t < SCARF_OFF - 361:
             return p
         g = np.array([p["x"], p["y"]])
-        tail = np.asarray(p["tail"], float)
-        held = np.array([knot - g + (tgt - knot) * (i / 3.0) + np.array([0.0, -0.06 * math.sin(math.pi * i / 3.0)])
-                         for i in range(4)])
-        return dict(p, tail=tail * (1 - w) + held * w)
+        sk = ch.skeleton(p)
+        h = sk["limbs"]["n"]["hand"] + g
+        if not rope:
+            k = sk["knot"] + g
+            pts = np.array([h, g + (0.05, 2.34), g + (-0.30, 2.40), k, k + (-0.05, -0.30), k + (-0.08, -0.60), k + (-0.06, -0.88)])
+            rope.update(pts=pts, prev=pts.copy(), seg=np.linalg.norm(np.diff(pts, axis=0), axis=1))
+        pts, prev = rope["pts"], rope["prev"]
+        new = pts + (pts - prev) * 0.55 + np.array([0.0, -0.035])
+        for _ in range(3):
+            new[0] = h
+            for i in range(1, len(new)):
+                new[i] = new[i - 1] + cast.unit(new[i] - new[i - 1]) * rope["seg"][i - 1]
+        rope["prev"], rope["pts"] = pts, new
+        return dict(p, ribbon=new.copy())
 
-    emit("s5", kws, infos, face_track([(0, 0, worried), (15, 5, kind)], blinks=(13,)), pre5, tail_fn=tail5)
+    emit("s5", kws, infos, face_track([(0, 0, worried), (15, 5, kind)], blinks=(13,)), pre5,
+         outfit=lambda t: "winter" if t < SCARF_OFF - 361 else "winter_noscarf", post=scarf_in_hand)
 
-    # ---- cảnh 6: thắt khăn cho người tuyết, lùi tay, chắp tay nhìn nó cười
+    # ---- cảnh 6: thắt khăn cho người tuyết, lùi tay, chụm tay nhìn nó cười
     kws, infos, pre6 = standing(120)
     neck = np.array([SNOW_X, SNOW_Y + PROP["proportions"]["neck_y"]])
     for i, kw in enumerate(kws):
         t = i - pre6
         tie = 1.0 - ramp(t, 20, 34)                                     # 1: đang cúi thắt khăn
-        kw["lean"] += -20.0 * tie + 2.5 * bump((t - 30) / 14)
-        kw["crouch"] += 0.10 * tie
+        kw["lean"] += -15.0 * tie + 2.5 * bump((t - 30) / 14)
+        kw["crouch"] += 0.14 * tie + 0.05 * bump((t - 84) / 8)
         look_down(kw, 0.4 + 0.6 * tie)
+        kw["y"] = 0.04 * bump((t - 88) / 10)                            # nhún một cái khi bật cười
         tug = 0.05 * math.sin(2 * math.pi * t / 8.0) * (1 - ramp(t, 14, 20))
-        a_n = reach(ch, kw, "n", neck + (-0.86, 0.10 + tug), -1)
-        a_f = reach(ch, kw, "f", neck + (-0.60, -0.04 - tug), -1)
-        g = np.array([kw["x"], 0.0])
-        clasp = ramp(t, 26, 40)
-        c_n = reach(ch, kw, "n", g + (0.42, 2.02), -1)
-        c_f = reach(ch, kw, "f", g + (0.50, 1.92), -1)
-        hop = 0.04 * bump((t - 88) / 10)                                # nhún một cái khi bật cười
-        kw["crouch"] += 0.05 * bump((t - 84) / 8)
-        kw["y"] = hop
-        kw["arm_n"] = mix_arm(a_n, c_n, clasp)
-        kw["arm_f"] = mix_arm(a_f, c_f, clasp)
+        a_n = reach(ch, kw, "n", neck + (-0.90, -0.10 + tug))             # tay gần kéo đuôi khăn
+        a_f = reach(ch, kw, "f", neck + (-0.64, 0.10 - tug))              # tay xa giữ nút khăn
+        clasp = ramp(t, 24, 40)
+        kw["arm_n"] = mix_arm(a_n, hand(kw, "n", *CHEST_N), clasp)
+        kw["arm_f"] = mix_arm(a_f, hand(kw, "f", *CHEST_F), clasp)
+        kw["near_mid"] = 1.0
     emit("s6", kws, infos, face_track([(0, 0, kind), (24, 6, happy), (60, 3, oh), (88, 4, laugh)], blinks=(22, 58)), pre6,
          outfit="winter_noscarf")
 
-    # ---- cảnh 7: nhảy lên reo
+    # ---- cảnh 7: nhảy lên reo, hai tay dang ra ngoài
     kws, infos, pre7 = standing(72)
     for i, kw in enumerate(kws):
         t = i - pre7
-        g = np.array([kw["x"], 0.0])
         u = (t - 8) / 12.0
         air = 4 * u * (1 - u) if 0 < u < 1 else 0.0
         kw["y"] = 0.75 * air
@@ -258,31 +268,48 @@ def sao_tracks():
         kw["head_tilt"] += 3.0 * math.sin(2 * math.pi * t / 14.0) * ramp(t, 38, 46)
         kw["foot_n"] = (0.0, 0.0, 26.0 * air)
         kw["foot_f"] = (0.0, 0.0, 30.0 * air)
-        c_n = reach(ch, kw, "n", g + (0.42, 2.02 + kw["y"]), -1)
-        c_f = reach(ch, kw, "f", g + (0.50, 1.92 + kw["y"]), -1)
         up = ramp(t, 5, 13) * (1 - ramp(t, 26, 40))
         down = bump(t / 8.0) * 0.8
-        kw["arm_n"] = mix_arm(mix_arm(c_n, (-128.0, -112.0), down), (168.0, 125.0), up)      # chữ V, bàn tay ở ngoài mặt
-        kw["arm_f"] = mix_arm(mix_arm(c_f, (-58.0, -70.0), down), (12.0, 55.0), up)
+        wob = 6.0 * math.sin(2 * math.pi * (t - 13) / 9.0) * ramp(t, 13, 16)       # tay rung nhẹ khi đang giơ
+        kw["arm_n"] = mix_arm(mix_arm(hand(kw, "n", *CHEST_N), (-128.0, -112.0), down), (160.0 - wob, 150.0 - wob), up)
+        kw["arm_f"] = mix_arm(mix_arm(hand(kw, "f", *CHEST_F), (-58.0, -70.0), down), (20.0 + wob, 30.0 + wob), up)
         kw["gaze"] = (0.6, -0.2)
+        kw["near_mid"] = 1.0
     emit("s7", kws, infos, face_track([(0, 0, laugh)]), pre7, outfit="winter_noscarf")
 
-    # ---- cảnh 8: vẫy chào người tuyết, lấy đà rồi chạy về nhà
+    # ---- cảnh 8: vẫy chào người tuyết bằng tay xa, lấy đà rồi chạy về nhà
     pre8, n = 24, 132
     kws, infos = motion.travel(pre8 + n, lambda f: (ramp(f - pre8, 40, 46), ramp(f - pre8, 46, 56)))
     shifted(kws, SAO_X, 0)
     for i, kw in enumerate(kws):
         t = i - pre8
         w = ramp(t, 2, 10) * (1 - ramp(t, 32, 42))
-        wave = (12.0 + 6.0 * bump((t - 6) / 8), 48.0 + 18.0 * math.sin(2 * math.pi * (t - 8) / 10.0) * ramp(t, 6, 12))
+        wave = (4.0 + 6.0 * bump((t - 6) / 8), 36.0 + 18.0 * math.sin(2 * math.pi * (t - 8) / 10.0) * ramp(t, 6, 12))
         kw["arm_f"] = mix_arm(kw["arm_f"], wave, w)
         kw["shoulder_tilt"] += 4.0 * w
         kw["crouch"] += 0.16 * bump((t - 37) / 11)                      # lấy đà trước khi chạy
         kw["lean"] += 3.5 * bump((t - 36) / 9)
         kw["gaze"] = (0.8, -0.4 * (1 - ramp(t, 40, 46)))
-        kw["front"] = 1.0
+        kw["near_mid"] = 1.0
     emit("s8", kws, infos, face_track([(0, 0, happy), (42, 4, laugh)], blinks=(36,)), pre8, outfit="winter_noscarf")
     return out, prints
+
+
+def draw_ribbon(pen, pts, pal):
+    """Chiếc khăn cầm trong tay: dải mềm có sọc và tua, rồi ngón cái đè lên chỗ nắm."""
+    L = pen.light
+    pts = np.asarray(pts, float)
+    pen.shape(char.tube(pts, [0.10, 0.13, 0.14, 0.15, 0.15, 0.16, 0.17]), pal["scarf"], shade_w=0.08)
+    for i in (2, 4):
+        e = cast.unit(pts[i + 1] - pts[i - 1])
+        nrm = np.array([-e[1], e[0]])
+        pen.line_open([pts[i] - nrm * 0.13, pts[i] + nrm * 0.13], lw=2.0, taper=(0.9, 0.9), color=L.lit(pal["scarf2"]))
+    e = cast.unit(pts[-1] - pts[-2])
+    nrm = np.array([-e[1], e[0]])
+    for o in (-0.10, 0.0, 0.10):
+        a = pts[-1] + nrm * o + e * 0.10
+        pen.line_open([a, a + e * 0.13], lw=1.5, taper=(0.9, 0.2), color=L.lit(pal["scarf"]))
+    pen.shape(gk.ellipse(pts[0][0] + 0.02, pts[0][1] + 0.01, 0.12, 0.10, n=20), pal["mitt"], shade_w=0.0, lw=0.8)
 
 
 # ------------------------------------------------------------------ người tuyết
@@ -634,12 +661,14 @@ def draw_snow(d, mat, f, cam, k, n, size, speed, seed, opacity=1.0):
 TEXTS = [("Chiếc khăn ấm", 10, 84, 0.31, 96), ("Giáng Sinh an lành", 781, 864, 0.17, 84)]
 
 
-def build(frames, res=(1080, 1920), samples=8):
+def build(frames, res=(1080, 1920), samples=8, tight=False):
     import bpy
     frames = list(frames)
     gk.setup_scene(res[0], res[1], fps=FPS, frames=(min(frames), max(frames)), frame_width=9.0, bg="#0b1030", samples=samples)
     sao, prints = sao_tracks()
     cams = camera_plan(sao)
+    if tight:                                               # bản soát diễn xuất: máy bám sát nhân vật ở mọi khung
+        cams = {f: ((sao[f][0]["x"] + 0.45, 2.3 + ground_y(f), 5.6) if f in sao else (SNOW_X - 0.3, 2.0, 5.6)) for f in cams}
     cam = bpy.context.scene.camera
     layers = build_background()
     for f in frames:
@@ -668,7 +697,7 @@ def build(frames, res=(1080, 1920), samples=8):
     for f in frames:
         name, t, n = shot_at(f)
         cx, cy, h = cams[f]
-        hw = h * 9.0 / 16.0 / 2.0
+        hw = h * res[0] / res[1] / 2.0
         draw_snow(gk.frame(snow_far, f), mat, f, cams[f], 0.5, 90, 0.035, 1.3, 5, 0.8)
         draw_snow(gk.frame(snow_mid, f), mat, f, cams[f], 1.0, 60, 0.055, 1.9, 6)
         draw_snow(gk.frame(snow_near, f), mat, f, cams[f], 1.5, 16, 0.11, 2.8, 7, 0.9)
@@ -721,6 +750,8 @@ def build(frames, res=(1080, 1920), samples=8):
                 pen = ch.pen(gk.frame(sal, f), Lg, lambda q: np.asarray(q, float) + np.array([0.0, gy]), seed=f)
                 pen.sil = []
                 ch.draw(pen, p)
+                if "ribbon" in p:
+                    draw_ribbon(pen, p["ribbon"], ch.palette)
                 k = 1.0 / (1.0 + 0.5 * p["y"])
                 fill_geom(ds, ground_shadow(pen.sil, MOON_L, gy), mat, "#7f8fcb", 0.62 * (1 - 0.75 * w) * k)
                 if w > 0.02:
@@ -823,6 +854,13 @@ if __name__ == "__main__":
         print(path)
     elif cmd == "board":
         print(board())
+    elif cmd == "review":                                   # khung soát: python short.py review a b bước
+        a, b, step = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+        fs = list(range(a, b + 1, step))
+        build(fs, (450, 600), 2, tight=True)
+        os.makedirs("out/short_review", exist_ok=True)
+        for f in fs:
+            gk.render_still(f"out/short_review/f{f:04d}.png", f)
     elif cmd == "chunk":
         render_range(int(sys.argv[2]), int(sys.argv[3]), draft)
     elif cmd == "render":

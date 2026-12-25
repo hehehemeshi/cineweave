@@ -207,7 +207,20 @@ class TestShortFilm(unittest.TestCase):
         for f, (p, outfit) in self.sao.items():
             for k, v in self.ch.measure(p).items():
                 self.assertAlmostEqual(v, ref[k], places=6, msg=f"{k} @ {f}")
-            self.assertEqual(outfit, "winter" if f < 421 else "winter_noscarf")
+            self.assertEqual(outfit, "winter" if f < self.short.SCARF_OFF else "winter_noscarf")
+
+    def test_arm_layers_in_three_quarter_view(self):
+        """Tay xa không bao giờ vẽ đè lên thân; tay gần chỉ ra trước đầu ở đoạn nắm và tháo khăn."""
+        for f, (p, _) in self.sao.items():
+            self.assertLess(p["front"], 0.5, f)
+            if p["near_mid"] < 0.5:
+                self.assertTrue(277 + 64 <= f <= 420, f)
+
+    def test_scarf_in_hand_keeps_its_length(self):
+        ribbons = [np.asarray(p["ribbon"]) for f, (p, _) in sorted(self.sao.items()) if "ribbon" in p]
+        self.assertEqual(len(ribbons), 421 - self.short.SCARF_OFF)
+        seg = [np.linalg.norm(np.diff(r, axis=0), axis=1) for r in ribbons]
+        self.assertLess(float(np.abs(np.array(seg) - seg[0]).max()), 1e-6)
 
     def test_ground_contact(self):
         for f, (p, _) in self.sao.items():
