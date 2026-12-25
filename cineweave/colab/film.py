@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 BOOK = Path(__file__).resolve().parent.parent / "runs/pipe-unpaid-loaf-2/book"
 W, H, FPS, FADE, SR = 1080, 1920, 24, .6, 44100
 PX, PY, PW, PH = 40, 210, 1000, 750  # the window the picture is seen through
-TEMPO = {"vi": 1.07, "en": 1.0}  # the teller a little quicker, as asked
+TEMPO = {"vi": 1.36, "en": 1.0}  # the teller quicker, as asked three times: 1.07 (about 187 syllables a minute) and 1.22 (213) were found too slow; 1.36 gives about 238
 WARM = "bass=g=3:f=180:w=0.7,equalizer=f=320:t=q:w=1:g=1.5,treble=g=-2.5:f=6000"
 SERIF, BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 EPISODES = (("p00", "p09"), ("p10", "p15"), ("p16", "p24"), ("p25", "p31"), ("p32", "p99"))
@@ -103,7 +103,7 @@ def voice(lang, ep, folder):
             both = [sound(f"{folder}/{lang}_{p}_{i:02}{'.' + w if '+' in x['who'] else ''}.ogg") for w in x["who"].split("+")]  # two who speak together are laid one over the other
             a = sum(np.pad(b, (0, max(map(len, both)) - len(b))) for b in both) / len(both) ** .5
             last = i == len(heard[p]) - 1; turn = not last and heard[p][i + 1]["who"] != x["who"]
-            z = np.zeros(int(PAUSE.get((p, i), 1.1 if last else .5 if turn else .36) * tempo * SR), "float32"); track += [a, z]
+            z = np.zeros(int(PAUSE.get((p, i), .95 if last else .42 if turn else .3) * tempo * SR), "float32"); track += [a, z]
             cut = pieces(x[lang]); n = sum(map(len, cut)); t = at
             for k, c in enumerate(cut):
                 d = len(a) * len(c) / n; caps.append((t / SR / tempo, (t + d + (min(len(z), int(.35 * SR)) if k == len(cut) - 1 else 0)) / SR / tempo, x["who"], c)); t += d
