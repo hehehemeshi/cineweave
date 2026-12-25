@@ -503,6 +503,15 @@ class Glow:
         self.ob.keyframe_insert("hide_render", frame=f)
         return self
 
+    def cut(self, f):
+        """Gọi trước at(f, ...) ở chỗ cắt cảnh: giữ vị trí cũ tới khung f-1 (như Cutout.cut)."""
+        for fc in fcurves(self.ob):
+            if fc.data_path in ("location", "scale"):
+                before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
+                if before:
+                    fc.keyframe_points.insert(f - 1, max(before, key=lambda k: k.co[0]).co[1])
+        return self
+
     def level(self, f, k=1.0):
         self.val.outputs[0].default_value = self.strength * k
         self.val.outputs[0].keyframe_insert("default_value", frame=f)

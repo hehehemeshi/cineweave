@@ -24,6 +24,8 @@ OUT = HERE / "art" / "comic" / "bg"
 # top, bottom: phần nối thêm, tính theo bề ngang tranh. clean: dải sát mép dưới (px) trong đó xoá các bụi cỏ bị cắt ngang.
 # tones: hai sắc nền đất (RGB: mảng sáng, mảng sẫm). ink: nét mực là các điểm tối hơn mức này.
 # donors: các ô (u0, v0, u1, v1) chỉ có cỏ, để lấy mẫu bụi cỏ. keep: khoảng u không xoá gì (bóng cây đổ dài ở mép phải).
+# like: dùng lại mọi thông số của một phông khác. night: nhuộm ánh trăng, trời thành trời sao. moon: trăng bán nguyệt
+# (u, v của tâm, bán kính; theo bề ngang tranh, v âm = phía trên mép tranh gốc). warm: ô cửa (u0, v0, u1, v1) hắt ánh bếp.
 P = {
     "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
                  tones=((157, 174, 103), (140, 155, 92)),
@@ -35,6 +37,9 @@ P = {
                  tones=((164, 184, 107), (145, 161, 97)),
                  donors=[(0.0, 0.905, 0.38, 0.975), (0.64, 0.905, 1.0, 0.975)]),
     "room": dict(src="comic-v4/bg_room.png", top=0.0, bottom=0.20, ground="dark"),
+    # phông đêm: chính tranh ban ngày, nhuộm ánh trăng (night_grade) rồi nối trời sao; nét vẽ giữ nguyên nên cùng một nét với s1-1
+    "yard_night": dict(like="yard", night=True, top=0.62, moon=(0.570, 0.065, 0.021)),
+    "door_night": dict(like="door", night=True, warm=(0.385, 0.24, 0.62, 0.80)),
 }
 
 
@@ -202,8 +207,96 @@ def sky_above(im, px, rng):
     return np.vstack([np.clip(sky, 0, 255).astype(np.uint8), im])
 
 
+def night_above(im, px, rng, p):
+    """Nối px dòng trời đêm phía trên: màu trời ở mép trên kéo lên, sẫm dần về đỉnh trời (zenith = độ sẫm), rải sao
+    (stars = số sao mỗi điểm ảnh)."""
+    h, w = im.shape[:2]
+    f = im.astype(np.float32)
+    edge = cv2.GaussianBlur(f[1:9].mean(0)[None], (0, 0), 60)[0]
+    zen = edge.mean(0) * p.get("zenith", 0.7)
+    d = np.arange(px, 0, -1, dtype=np.float32)[:, None, None]
+    t = np.clip(d / px, 0, 1) ** 0.85
+    sky = edge[None] * (1 - t) + zen[None, None] * t
+    lay = stars((px, w), rng, p)[..., None]
+    sky = sky * (1 - lay) + np.array(STAR, np.float32) * lay
+    return np.vstack([np.clip(sky, 0, 255).astype(np.uint8), im])
+
+
+SKY = (74, 40, 24)                                                                       # BGR: trời đêm sát chân trời
+MOONLIGHT = (0.62, 0.36, 0.24)                                                           # BGR: nhân màu dưới trăng (ánh sáng tuyến tính)
+
+
+def night_grade(im, p, h0):
+    """Tranh ban ngày -> đêm trăng: bớt màu, nhân sắc xanh lam trong ánh sáng tuyến tính; nét mực giữ nguyên. Trời (mảng
+    sáng nối với mép trên) thành màu trời đêm phẳng. h0: chiều cao tranh gốc (im đã nối thêm nền đất). Trả về (tranh, mặt nạ trời)."""
+    f = (im.astype(np.float32) / 255) ** 2.2
+    g = f.mean(2, keepdims=True)
+    k = p.get("colour", 0.5)
+    out = np.clip((f * k + g * (1 - k)) * np.array(MOONLIGHT, np.float32) * p.get("gain", 1.0), 0, 1) ** (1 / 2.2) * 255
+    h, w = im.shape[:2]
+    sky = np.zeros((h, w), np.uint8)
+    if p.get("top"):
+        bright = (im.min(2) > 150).astype(np.uint8)                                      # trời xanh nhạt và mây
+        n, lab = cv2.connectedComponents(bright)
+        ids = np.unique(lab[0][bright[0] > 0])
+        sky = cv2.dilate(np.isin(lab, ids[ids > 0]).astype(np.uint8), np.ones((3, 3), np.uint8))
+        a = cv2.GaussianBlur(sky.astype(np.float32), (0, 0), 0.7)[..., None]
+        out = out * (1 - a) + np.array(SKY, np.float32) * a
+    if p.get("warm"):                                                                    # ô cửa mở: trong nhà hắt ánh bếp
+        u0, v0, u1, v1 = p["warm"]
+        x0, y0, x1, y1 = int(u0 * w), int(v0 * h0), int(u1 * w), int(v1 * h0)
+        hole = np.zeros((h, w), np.float32)
+        hole[y0:y1, x0:x1] = (luma(im)[y0:y1, x0:x1] < 14)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        d = np.hypot((xx - (x0 + x1) / 2) / (x1 - x0), (yy - (y0 * 0.25 + y1 * 0.75)) / (y1 - y0))
+        t = np.clip(1 - d / 0.75, 0, 1)[..., None]
+        glow = np.array((14, 30, 62), np.float32) * (1 - t) + np.array((40, 96, 176), np.float32) * t
+        a = cv2.GaussianBlur(hole, (0, 0), 0.8)[..., None]
+        out = out * (1 - a) + glow * a
+    return np.clip(out, 0, 255).astype(np.uint8), sky
+
+
+def stars(shape, rng, p, mask=None):
+    """Lớp sao (0..1): chấm sáng nhỏ, thưa, thỉnh thoảng một ngôi to hơn."""
+    h, w = shape
+    lay = np.zeros((h, w), np.float32)
+    sizes, odds = (0.55, 0.8, 1.05, 1.5, 2.1), (0.34, 0.30, 0.2, 0.12, 0.04)
+    for _ in range(int(p.get("stars", 3.5e-4) * h * w)):
+        x, y = rng.uniform(2, w - 2), rng.uniform(2, h - 3)
+        r = sizes[int(rng.choice(len(sizes), p=odds))]
+        cv2.circle(lay, (int(x * 16), int(y * 16)), int(r * 16), float(rng.uniform(0.5, 1.0)), -1, cv2.LINE_AA, shift=4)
+    return lay if mask is None else lay * (cv2.erode(mask, np.ones((9, 9), np.uint8)) > 0)
+
+
+STAR = (250, 242, 238)                                                                   # BGR
+
+
+def moon(im, cx, cy, r):
+    """Trăng bán nguyệt kiểu truyện tranh: nửa đĩa màu kem, viền mực xanh sẫm, quầng sáng mờ."""
+    f = im.astype(np.float32)
+    h, w = im.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.hypot(xx - cx, yy - cy)
+    halo = np.clip(1 - d / (r * 4.5), 0, 1)[..., None] ** 2 * 0.22
+    f = f * (1 - halo) + np.array((150, 120, 96), np.float32) * halo
+    S = 8                                                                                # vẽ ở cỡ lớn rồi thu lại cho mượt
+    x0, y0, n = int(cx - r * 1.5), int(cy - r * 1.5), int(r * 3)
+    big = np.zeros((n * S, n * S), np.uint8)
+    c = (n * S // 2, n * S // 2)
+    cv2.ellipse(big, c, (int(r * S), int(r * S)), -22, -90, 90, 255, -1, cv2.LINE_AA)      # nửa đĩa, nghiêng nhẹ
+    line = cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(1.6 * S) | 1, int(1.6 * S) | 1)))
+    disc = cv2.resize(big, (n, n), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    line = cv2.resize(line, (n, n), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    roi = f[y0:y0 + n, x0:x0 + n]
+    roi[:] = roi * (1 - line) + np.array((58, 30, 20), np.float32) * line
+    roi[:] = roi * (1 - disc) + np.array((206, 232, 240), np.float32) * disc
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
 def build(name):
     p = P[name]
+    if p.get("like"):
+        p = {**P[p["like"]], **{k: v for k, v in p.items() if k != "like"}}
     im = cv2.imread(str(SRC / p["src"]))
     h, w = im.shape[:2]
     rng = np.random.default_rng(p.get("seed", 1))
@@ -213,7 +306,16 @@ def build(name):
     else:
         ext = dark_below(im, bottom)
         cv2.imwrite(str(OUT / f"{name}_shade.png"), shade(h, w, bottom))
-    if top:
+    if p.get("night"):
+        ext, sky = night_grade(ext, p, h)
+        lay = stars(sky.shape, rng, p, sky)[..., None]
+        ext = (ext * (1 - lay) + np.array(STAR, np.float32) * lay).astype(np.uint8)
+        if top:
+            ext = night_above(ext, top, rng, p)
+        if p.get("moon"):
+            u, v, r = p["moon"]
+            ext = moon(ext, u * w, top + v * w, r * w)
+    elif top:
         ext = sky_above(ext, top, rng)
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 

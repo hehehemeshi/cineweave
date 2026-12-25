@@ -1,6 +1,6 @@
 """Tách nền giấy kem của các bản vẽ truyện tranh thành hình cắt rời trong suốt (art/comic/ch).
 
-python tools/comic_cutouts.py          (phông nền: tools/comic_plates.py)
+python tools/comic_cutouts.py [tên hình ...]     không nêu tên: làm lại tất cả     (phông nền: tools/comic_plates.py)
 """
 import json
 import sys
@@ -135,11 +135,15 @@ def cutout(src, erase, dark=(), feet=True):
 
 def main():
     (OUT / "ch").mkdir(parents=True, exist_ok=True)
-    boxes = {}
-    for name, (src, erase) in CH.items():
+    only = sys.argv[1:]
+    known = OUT / "ch" / "boxes.json"
+    boxes = json.loads(known.read_text()) if only and known.exists() else {}
+    for name in only or CH:
+        src, erase = CH[name]
         im, boxes[name] = cutout(SRC / src, erase, SHADE.get(name, ()), name not in PLAIN)
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), im)
-    (OUT / "ch" / "boxes.json").write_text(json.dumps(boxes, indent=0))     # tools/comic_mouths.py cần khung cắt để ghép miệng
+        print(name, im.shape[1], im.shape[0], flush=True)
+    known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng
 
 
 if __name__ == "__main__":

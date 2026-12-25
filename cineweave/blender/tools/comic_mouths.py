@@ -11,7 +11,7 @@ design/colab/run.py). Model không giữ nguyên tỉ lệ khuôn mặt, nên �
 Hàm, cằm và đường viền mặt giữ nguyên, nên khi đổi khẩu hình chỉ có cái miệng động. Khẩu hình hé = miệng mở ép dẹt lại.
 Mặt nghiêng thì miệng dính vào đường viền mặt, bước 2 không tách tự động được: khoanh tay hai đa giác (xem bảng M).
 
-    python tools/comic_mouths.py [--sheet bảng_kiểm_tra.png] [--src thư_mục_ảnh_model]
+    python tools/comic_mouths.py [tên hình ...] [--sheet bảng_kiểm_tra.png] [--src thư_mục_ảnh_model]
     python tools/comic_mouths.py --grid <hình> lưới.png     # vùng miệng phóng to kèm lưới toạ độ, để khoanh đa giác
 
 Ghi art/comic/ch/<hình>__open.png + __half.png (bản gốc khép miệng) hoặc __shut.png + __half.png (bản gốc mở miệng).
@@ -31,7 +31,7 @@ from upscale4x import up4  # noqa: E402
 
 MOUTHS = SRC / "comic-mouths"
 # Toạ độ tính theo ảnh gốc (chưa phóng). kind: khẩu hình model vẽ (bản gốc là khẩu hình ngược lại).
-# head: góc trên-trái ô cắt 256 px đã đưa cho model (bản a; bản b là ô 384 px cùng tâm). pick: dùng bản a hay b.
+# head: góc trên-trái ô cắt đã đưa cho model (bản a, cạnh crop = 256 px; bản b là ô 384 px cùng tâm). pick: dùng bản a hay b.
 # anchor: vùng mắt-mũi để so khớp. patch: elip (tâm x, tâm y, bán kính x, bán kính y) quanh cái miệng của bản gốc.
 # reach: cửa sổ tìm miệng trong bản model vẽ rộng/cao gấp mấy lần patch (miệng mở thì thấp hơn miệng khép).
 # size: thu/phóng thêm cái miệng lấy về. drop: dời xuống (phần của chiều cao patch). seek: dời cửa sổ tìm (theo patch).
@@ -65,7 +65,7 @@ def crop_of(name, pick, shape):
     """Ô cắt (x0, y0, cạnh) đã đưa cho model, theo ảnh gốc."""
     x0, y0 = M[name]["head"]
     if pick == "a":
-        return x0, y0, 256
+        return x0, y0, M[name].get("crop", 256)
     h, w = shape[0] // 2, shape[1] // 2
     return min(max(x0 - 64, 0), w - 384), min(max(y0 - 64, 0), h - 384), 384
 
@@ -214,6 +214,27 @@ def fit(face, spr, at, skin, sy=1.0):
     return out, s
 
 
+def blend(cfg, S, V):
+    """Cách ghép thứ hai, cho mặt có râu (miệng lẫn trong râu, không tách riêng được) hoặc khi cách tách miệng không ăn:
+    lấy nguyên vùng miệng của bản model vẽ trong elip blend = (tâm x, tâm y, bán kính x, bán kính y), mép hoà dần ra ngoài
+    (feather). Khẩu hình hé: phần dưới đường môi trên (lip = y) của bản mở miệng ép dẹt lại (half = tỉ lệ), đặt lên bản khép.
+    Trả về (khép, hé, mở)."""
+    cx, cy, rx, ry = (2 * t for t in cfg["blend"])
+    m = cv2.GaussianBlur(oval(S.shape, cx, cy, rx, ry).astype(np.float32), (0, 0), cfg.get("feather", 2.5))[..., None]
+    base = S.astype(np.float32)
+    other = base * (1 - m) + V.astype(np.float32) * m
+    shut, wide = (base, other) if cfg["kind"] == "open" else (other, base)
+    lip, k = 2 * cfg.get("lip", cfg["blend"][1] - 0.35 * cfg["blend"][3]), cfg.get("half", 0.55)
+    x0, x1, y0, y1 = int(cx - rx - 10), int(cx + rx + 11), int(cy - ry - 10), int(cy + ry + 11)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    src_y = np.where(yy > lip, lip + (yy - lip) / k, yy)                 # hàng nguồn của từng hàng đích: phía dưới môi trên thì dồn lên
+    grab = lambda im: cv2.remap(np.ascontiguousarray(im), xx, src_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mm = grab(m[..., 0])[..., None] * (src_y < y1 - 1)[..., None]
+    half = shut.copy()
+    half[y0:y1, x0:x1] = shut[y0:y1, x0:x1] * (1 - mm) + grab(wide) * mm
+    return shut, half, wide
+
+
 def build(name, cfg, S2, base, box, src):
     """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
     x0, y0, x1, y1 = box
@@ -229,6 +250,9 @@ def build(name, cfg, S2, base, box, src):
     if cfg["pick"] not in drawn:
         return None, "chưa có ảnh model vẽ", drawn
     V, how = drawn[cfg["pick"]]
+    if "blend" in cfg:
+        rgba = [np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in blend(cfg, S, V)]
+        return rgba, f"bản {cfg['pick']} phóng/khớp {how}, ghép cả vùng miệng", drawn
     cx, cy, rx, ry = (2 * t for t in cfg["patch"])
     if "take" in cfg:                                                # mặt nghiêng: vùng miệng khoanh tay
         zone = poly(S.shape, cfg["wipe"])
@@ -299,7 +323,11 @@ def main():
     sheet = Path(sys.argv[sys.argv.index("--sheet") + 1]) if "--sheet" in sys.argv else None
     boxes = json.loads((OUT / "ch" / "boxes.json").read_text())
     rows = []
+    only = [a for a in sys.argv[1:] if a in M]
     for name, cfg in M.items():
+        if only and name not in only:
+            continue
+        cfg.setdefault("patch", cfg.get("blend"))
         S2 = load2x(SRC / CH[name][0])
         x0, y0, x1, y1 = boxes[name]
         base = cv2.imread(str(OUT / "ch" / f"{name}.png"), cv2.IMREAD_UNCHANGED)

@@ -48,6 +48,21 @@ def job(out, images, prompt, w=768, h=1152, seed=7, **kw):
     return dict(out=out, images=images if isinstance(images, list) else [images], prompt=prompt, w=w, h=h, seed=seed, **kw)
 
 
+KEEP = (" Change only the mouth. Keep everything else exactly the same: the same head position and angle, the same eyes, "
+        "eyebrows, nose, hair{beard}, clothes and framing, and exactly the same drawing style, ink line work and flat colours.")
+
+
+def mouth(name, kind, head, who, mood="", size=256, beard=False, seed=11):
+    """Vẽ lại ô vuông quanh đầu (góc trên-trái head, cạnh size, theo ảnh gốc) với khẩu hình ngược lại của bản vẽ:
+    kind = "open" (bản gốc khép miệng) hoặc "shut" (bản gốc đang mở miệng). tools/comic_mouths.py ghép cái miệng đó vào hình."""
+    his = "her" if "woman" in who else "his"
+    say = {"open": f"Make this {who} speak: {his} mouth is open in the middle of a word, lips parted, showing the dark inside "
+                   "of the mouth and a hint of the upper teeth.",
+           "shut": f"Make this {who} close {his} mouth: the lips are together in a firm closed line and no teeth are showing."}[kind]
+    keep = KEEP.format(beard=", beard and moustache" if beard else "")
+    return job(f"{name}__{kind}_a", name, say + (" " + mood if mood else "") + keep, 768, 768, seed, crop=[head[0], head[1], size])
+
+
 RUNS = {
     # Cảnh s1-2 (nửa đêm, Ragnald tới bắt người giữ giếng): nhân vật mới, phông đêm, các dáng mới
     "s1-2-poses": [
@@ -158,21 +173,24 @@ RUNS = {
 }
 
 
-def encode(path, full=False):
+def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
-    (Kaggle chỉ nhận mã nguồn dưới 1 MB). full: giữ nguyên cỡ, cho các bản vẽ lại một vùng nhỏ (job có "crop")."""
+    (Kaggle chỉ nhận mã nguồn dưới 1 MB). box = (x0, y0, x1, y1): chỉ gửi vùng đó, giữ nguyên cỡ (cho các bản vẽ lại một
+    vùng nhỏ, job có "crop")."""
     im = Image.open(path).convert("RGB")
     k = (AREA / (im.width * im.height)) ** 0.5
-    if k < 1 and not full:
+    if box:
+        im = im.crop(box)
+    elif k < 1:
         im = im.resize((round(im.width * k / 16) * 16, round(im.height * k / 16) * 16), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=90)
+    im.save(buf, "JPEG", quality=95 if box else 90)
     return base64.b64encode(buf.getvalue()).decode()
 
 
 def main():
     name = sys.argv[1]
-    rounds = RUNS[name]
+    rounds = json.loads(json.dumps(RUNS[name]))
     made, need = set(), []
     for rnd in rounds:
         for j in rnd:
@@ -181,8 +199,20 @@ def main():
                     assert n in SRC, f"{j['out']}: không có ảnh mẫu {n}"
                     need.append(n)
         made |= {j["out"] for j in rnd}
-    crops = {j["images"][0] for rnd in rounds for j in rnd if "crop" in j}
-    inputs = {n: encode(SRC_DIR / SRC[n], n in crops) for n in need}
+    # ảnh mẫu chỉ dùng để vẽ lại một vùng: chỉ gửi phần bao các vùng đó, toạ độ crop tính lại theo phần đã cắt
+    jobs = [j for rnd in rounds for j in rnd]
+    boxes = {}
+    for n in need:
+        using = [j for j in jobs if n in j["images"]]
+        if using and all("crop" in j for j in using):
+            w, h = Image.open(SRC_DIR / SRC[n]).size
+            x0, y0 = min(j["crop"][0] for j in using), min(j["crop"][1] for j in using)
+            x1, y1 = max(j["crop"][0] + j["crop"][2] for j in using), max(j["crop"][1] + j["crop"][2] for j in using)
+            assert x0 >= 0 and y0 >= 0 and x1 <= w and y1 <= h, f"{n}: ô cắt ra ngoài ảnh {w}x{h}"
+            boxes[n] = (x0, y0, x1, y1)
+            for j in using:
+                j["crop"] = [j["crop"][0] - x0, j["crop"][1] - y0, j["crop"][2]]
+    inputs = {n: encode(SRC_DIR / SRC[n], boxes.get(n)) for n in need}
     cell = (HERE / "design" / "colab" / "cell.py").read_text()
     head = f"CFG = {json.dumps(CFG)}\nROUNDS = {json.dumps(rounds)}\nINPUTS = {json.dumps(inputs)}\n"
     (HERE / "design" / "colab" / "run.py").write_text(head + cell)
