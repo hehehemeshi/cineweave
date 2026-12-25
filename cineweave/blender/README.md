@@ -25,7 +25,7 @@ Giới hạn hiện nay:
 - Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh; Ermyn lúc ngủ vẫn chống tay (chưa có bản vẽ nằm hẳn xuống).
 - Bảy người lính trong đoàn dùng ba bản vẽ, khác nhau ở màu râu tóc.
 - Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng.
-- Chưa có nhạc và tiếng động.
+- Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản s1-2 ghi tiếng động cho từng shot (lửa, tiếng kêu ngoài cửa, tiếng đánh nhau) nên phim có những quãng không có tiếng: 19 giây đầu phim (giây 4 tới 23), 14 giây lúc đánh nhau (giây 102 tới 116).
 
 ## Hướng trước: sách tranh (giữ lại để tham khảo)
 
