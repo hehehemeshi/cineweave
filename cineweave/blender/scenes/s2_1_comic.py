@@ -108,7 +108,7 @@ def build():
     g_notch.at(PARE - 5, NU + 0.004, NV, tilt=0.5).at(PARE - 1, NU + 0.005, NV, tilt=0.7)   # lấy đà
     g_notch.at(PARE + 1, NU - 0.004, NV, tilt=-0.6).at(PARE + 6, NU, NV)                  # đẩy lưỡi dao qua vết khía
 
-    # ================= SÂN (phông yard_dawn), quãng trống giữa nhà và giếng: Gerwin quỳ xem dấu vết, Fell ngồi bên phải anh
+    # ================= SÂN (phông yard_dawn), quãng trống giữa nhà và giếng: Gerwin quỳ xem dấu vết, Fell ngồi cạnh
     KY = (0.430, 0.930)                                                   # chỗ Gerwin quỳ
     FY = (0.516, 0.932)                                                   # chỗ Fell ngồi
     Y = lambda name, **kw: C(name, H * TALL[name], yard, DAWN, **kw)
@@ -143,12 +143,12 @@ def build():
     # ================= sh7 (14s): Gerwin quỳ vạch đường đi lên sương. Hai khung chèn nhìn thẳng xuống tấm bản đồ (phông map):
     # lúc lời dẫn nói đường cái vòng quanh rừng mất hai ngày ngựa, que vạch con đường vòng; sau câu "We go through the wood"
     # que vạch một nét thẳng xuyên rừng tới toà tháp.
-    cam(733, yard, 0.440, KY[1], 0.240, at=0.72, soft=0.45)
-    cam(758, yard, 0.438, KY[1], 0.232, at=0.72, soft=0.45)
-    eye(801, yard, 0.428, 0.812, 0.150, soft=0.6)                         # câu thoại: vào gần Gerwin, tay còn chống que
-    eye(860, yard, 0.427, 0.804, 0.138, soft=0.6)
+    cam(733, yard, 0.415, KY[1], 0.240, at=0.72, soft=0.45)
+    cam(758, yard, 0.413, KY[1], 0.232, at=0.72, soft=0.45)
+    eye(801, yard, 0.404, 0.815, 0.168, soft=0.6)                         # câu thoại: vào gần, Gerwin nói với con chó
+    eye(860, yard, 0.406, 0.810, 0.160, soft=0.6)
     for f0, f1, talk in ((733, 758, ()), (801, 860, (L[6],))):
-        fell(f0, f1, u=0.512, v=0.934)                                    # ngồi sau lưng chủ (tạo trước Gerwin: nằm sau vạt áo choàng)
+        hold(Y("fell_sit", key=f"fell{f0}"), f0, f1, 0.350, 0.945, scale=far(0.945), sway=0.4, beat=7)   # ngồi trước cây que, nhìn chủ
         hold(Y("gerwin_plan", key=f"plan{f0}"), f0, f1, 0.440, KY[1], scale=far(KY[1]), talk=talk, sway=0.15)
     mp = st.plate("map")
     ROAD, WAY = (762, 792), (866, 888)                                    # que vạch con đường vòng; vạch lối xuyên rừng

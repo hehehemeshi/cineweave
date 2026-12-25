@@ -97,7 +97,8 @@ PLAIN = {"fell_sit", "fell_stand", "fell_lie", "fell_leap"}                 # l�
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
 # ngả cam cũng tính là nền (ngọn lửa có viền mực kín nên không bị ăn vào). Quầng sáng thật do flat.Glow thêm lúc dựng.
-GLOW = {"soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 0.27)]}
+GLOW = {"gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                             # giấy ngả vàng sau lọn tóc trước trán
+        "soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 0.27)]}
 
 
 # tên hình -> các điểm (x, y) nằm trong mảng giấy bị nét mực vây kín (khoảng giữa bốn chân ngựa và bóng gạch dưới đất): mảng
@@ -105,7 +106,7 @@ GLOW = {"soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 
 HOLES = {"rider_ermyn": [(0.48, 0.80), (0.635, 0.80)],
          "gerwin_plan": [(0.4364, 0.7543)],                                  # giấy kẹt giữa ống giày chân trước và vạt áo choàng
          "gerwin_wake": [(0.3987, 0.6897)],                                  # giấy kẹt dưới khoeo chân co
-         "gerwin_notch": [(0.3854, 0.3872)],                                 # giấy kẹt giữa chắn dao và ngón cái
+         "gerwin_notch": [(0.3854, 0.3872), (0.4453, 0.1953)],               # giấy kẹt giữa chắn dao và ngón cái; sau lọn tóc trước trán
          "gerwin_axe_walk": [(0.638, 0.334)]}                                # giấy kẹt giữa cán rìu, vai và cánh tay
 
 
