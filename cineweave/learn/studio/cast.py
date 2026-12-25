@@ -51,6 +51,8 @@ POSE = dict(
     eyes=1.0, happy=0.0, mouth=0.0, smile=1.0, brow=0.0, brow_tilt=0.0, eye_wide=0.0, blush=1.0, gaze=(0.0, 0.0),
     prop=None,                  # "star": cầm ngôi sao ở tay phải hình
     tail=None, pom=None,        # điểm đuôi khăn và quả bông từ mô phỏng; None = buông tự nhiên
+    drag_hair=(0.0, 0.0),       # độ trễ của đuôi tóc so với đầu (từ mô phỏng): ngọn tóc lệch nhiều nhất, chân tóc không lệch
+    drag_hem=(0.0, 0.0),        # độ trễ của gấu áo, gấu váy so với hông
 )
 FACE_KEYS = ("eyes", "happy", "mouth", "smile", "brow", "brow_tilt", "eye_wide", "blush", "head_tilt", "pitch")
 
@@ -197,8 +199,15 @@ class Character:
         torso, sleeves, hands, legs, feet, neck, headwear = (O.get(k) or {} for k in
                                                              ("torso", "sleeves", "hands", "legs", "feet", "neck", "head"))
 
+        dh, dm = np.asarray(p.get("drag_hair", (0, 0)), float), np.asarray(p.get("drag_hem", (0, 0)), float)
+
+        def hem(pts):                         # vải quanh hông: càng xuống gần gấu càng trễ theo drag_hem
+            pts = np.atleast_2d(np.asarray(pts, float))
+            w = np.clip((0.40 - pts[:, 1]) / 0.74, 0.0, 1.0) ** 1.5
+            return np.array([body(q) for q in pts]) + w[:, None] * dm
+
         def upper(pts):                       # thân trên: phần vai theo đường vai, phần dưới theo hông
-            return gk.smooth([chest(q) if q[1] > 1.0 else body(q) for q in pts], closed=True)
+            return gk.smooth([chest(q) if q[1] > 1.0 else hem(q)[0] for q in pts], closed=True)
 
         # ---- đường bao tính trước: vừa để vẽ, vừa làm vật chắn / vật nhận của bóng đổ
         bell = [(-0.40, 1.26), (-0.52, 0.72), (-0.70, 0.20), (-0.84, -0.14), (-0.45, -0.24), (0.0, -0.27), (0.45, -0.24),
@@ -206,12 +215,12 @@ class Character:
         if torso.get("type") == "top_skirt":
             top_pts = upper([(-0.40, 1.26), (-0.50, 0.80), (-0.50, 0.40), (0.0, 0.34), (0.50, 0.40), (0.50, 0.80), (0.40, 1.26),
                              (0.0, 1.38)])
-            skirt_pts = gk.smooth(body([(-0.46, 0.50), (-0.64, 0.12), (-0.86, -0.20), (-0.45, -0.31), (0.0, -0.34),
+            skirt_pts = gk.smooth(hem([(-0.46, 0.50), (-0.64, 0.12), (-0.86, -0.20), (-0.45, -0.31), (0.0, -0.34),
                                         (0.45, -0.31), (0.86, -0.20), (0.64, 0.12), (0.46, 0.50), (0.0, 0.54)]), closed=True)
             tpts, low_pts = top_pts, skirt_pts
         else:
             tpts = upper(bell)
-            low_pts = gk.smooth(body([(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04),
+            low_pts = gk.smooth(hem([(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04),
                                       (0.42, -0.06), (0.0, -0.09), (-0.42, -0.06), (-0.80, 0.04)]), closed=True)
         th = np.linspace(0, 2 * math.pi, 72, endpoint=False)
         deg = np.degrees(th)
@@ -228,7 +237,9 @@ class Character:
         arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
 
         # ---- tóc phía sau
-        pen.shape(gk.smooth(head(self.H["back"]), closed=True), "hair", shade_w=0.14, rim=0.05)
+        back = np.array(self.H["back"], float)
+        wb = np.clip(-(back[:, 1] - 0.1) / 1.1, 0.0, 1.0) ** 1.5              # ngọn tóc (dưới) trễ, đỉnh đầu không
+        pen.shape(gk.smooth(head(back) + wb[:, None] * dh, closed=True), "hair", shade_w=0.14, rim=0.05)
 
         # ---- tay: hai khúc cứng, có khuỷu
         def arm(key):
@@ -306,10 +317,10 @@ class Character:
         if kind == "top_skirt":
             pen.shape(skirt_pts, torso["skirt"], shade_w=0.20, round_=True, flat=0.25)
             for fx_ in (-0.42, -0.14, 0.16, 0.44):                      # nếp váy
-                pen.line_open(body([(fx_ * 0.75, 0.30), (fx_ * 1.25, -0.24)]), lw=0.7, taper=(0.3, 0.5),
+                pen.line_open(hem([(fx_ * 0.75, 0.30), (fx_ * 1.25, -0.24)]), lw=0.7, taper=(0.3, 0.5),
                               color=L.shade(torso["skirt"]))
             pen.shape(top_pts, col, shade_w=0.22, rim=0.06, round_=True, flat=0.15)
-            rib = gk.smooth(body([(-0.52, 0.50), (0.0, 0.44), (0.52, 0.50), (0.51, 0.36), (0.0, 0.29), (-0.51, 0.36)]),
+            rib = gk.smooth(hem([(-0.52, 0.50), (0.0, 0.44), (0.52, 0.50), (0.51, 0.36), (0.0, 0.29), (-0.51, 0.36)]),
                             closed=True, step=0.03)
             pen.shape(rib, torso["rib"], shade_w=0.05, lw=0.9)
         else:
@@ -320,12 +331,12 @@ class Character:
             pen.cast(arm_poly["f"], tpts, GAPS["arm_body"], col)
         if kind == "bell_coat":
             pen.shape(low_pts, torso["trim"], shade_w=0.07)
-            pen.line_open(body([(bx, 1.05), (bx + 0.02, 0.5), (bx + 0.03, -0.05)]), lw=0.7, taper=(0.4, 0.3), color=L.shade(col))
+            pen.line_open(hem([(bx, 1.05), (bx + 0.02, 0.5), (bx + 0.03, -0.05)]), lw=0.7, taper=(0.4, 0.3), color=L.shade(col))
             for by in (0.78, 0.38)[:torso.get("buttons", 2)]:
                 b = body((bx + 0.11, by))
                 pen.shape(gk.ellipse(b[0], b[1], 0.065, n=20), torso["trim"], shade_w=0.0, lw=0.7)
         elif kind == "dress":
-            pen.line_open(gk.smooth(body([(-0.80, -0.05), (-0.42, -0.15), (0.0, -0.18), (0.42, -0.15), (0.80, -0.05)]), step=0.03),
+            pen.line_open(gk.smooth(hem([(-0.80, -0.05), (-0.42, -0.15), (0.0, -0.18), (0.42, -0.15), (0.80, -0.05)]), step=0.03),
                           lw=1.5, taper=(0.9, 0.9), color=L.lit(torso["ribbon"]))               # viền gấu váy
             belt = gk.smooth(body([(-0.56, 0.72), (0.0, 0.66), (0.56, 0.72), (0.58, 0.58), (0.0, 0.52), (-0.58, 0.58)]),
                              closed=True, step=0.03)

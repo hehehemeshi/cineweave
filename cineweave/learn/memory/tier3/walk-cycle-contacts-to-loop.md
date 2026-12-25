@@ -132,10 +132,17 @@ trượt, tay vung, rồi khép vòng và cho vòng chạy tại chỗ hoặc ti
   (heuristic layout, not from source).
 - **Đã làm trong `studio/motion.py`** (bộ xương cứng của `cast.py`, góc 3/4): bước sinh từ pha, không vẽ tay từng dáng.
   Đi: vòng 24 khung, chân trụ 60% vòng, sải 0.70, hông hạ 0.10 ± 0.04 (thấp nhất ở pha 0.25 của bước), nhấc chân
-  0.15, thân đổ 3°, tay quét ±28° quanh −92°, khuỷu 10–38°. Chạy: vòng 16 khung, chân trụ 32% vòng (4 khung trên
-  không mỗi vòng), sải 0.78, hông hạ 0.17 ± 0.07, nhấc chân 0.42, thân đổ 11°, tay quét ±46°, khuỷu 60–92°. Cánh
+  0.15, thân đổ 3°, tay quét ±28° quanh −92°, khuỷu 10–38°. Chạy (bản 2, sau khi bản 16 khung bị người dùng
+  chê chân sai, máy móc, chậm): vòng 12 khung, chân trụ 30% vòng (4 khung trên không mỗi vòng), sải 0.84, thân đổ
+  14°, tay quét ±46° quanh −96°, khuỷu 60–78°. Hông không đi theo sóng sin mà theo đường đạn đạo: nén nửa sóng sin
+  lúc có chân chạm đất, bay theo parabol cao 0.04, biên độ nén chọn để vận tốc liền nhau ở lúc rời và lúc chạm.
+  Bàn chân vung đi theo đường cong S trong toạ độ thế giới (rời đất và chạm đất không có bước nhảy vận tốc); gót
+  đá cao 0.42 khi chân còn ở sau (đỉnh ở 27% pha vung), mũi chân chúc tới 67°, rồi gối đưa lên trước. Nhấc chân
+  cao hơn 0.5 hoặc đỉnh muộn hơn 40% pha vung thì đùi bật 50–88° trong một khung và trông giật. Cánh
   tay trễ 1.5 khung sau chân, cẳng tay trễ 3.5 khung, vai nghiêng trễ 2 khung. Tốc độ thân = sải / (phần trụ × số
-  khung một vòng): 0.049 và 0.152 đơn vị mỗi khung.
+  khung một vòng): 0.049 và 0.233 đơn vị mỗi khung.
+- **Vật mềm bám theo** (`motion.soften`): đuôi tóc bám theo đầu, gấu váy và gấu áo bám theo hông bằng lò xo có giảm
+  chấn (0.72 / 0.32), độ trễ bão hoà ở 0.17 và 0.13; thiếu nó thì người chạy mà tóc váy đứng im, trông máy móc.
 - **Đi trong cảnh** (`motion.travel`): mỗi bàn chân nhớ chỗ đặt xuống trong toạ độ thế giới và ở yên đó suốt pha
   trụ, kể cả khi đang đổi tốc độ hoặc đổi từ đi sang chạy; chân vung đi từ chỗ nhấc tới chỗ sẽ đặt (thân lúc chạm
   + nửa sải). Thân đổ thêm −700 × gia tốc (độ, chặn ±9, lọc 0.7/0.3), gối nhún thêm 0.014 × độ đổ đó. Bước ngắn

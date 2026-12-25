@@ -20,7 +20,8 @@ import motion
 
 BG, GROUND_COL, TICK = "#f3ead8", "#e3d6bd", "#c9b996"
 FW = 6.6                                    # bề ngang khung tính bằng đơn vị nhân vật
-ROWS = (("walk", "winter", 0.75, "ĐI · 12 khung mỗi bước"), ("run", "daily", -5.05, "CHẠY · 8 khung mỗi bước"))
+ROWS = (("walk", "winter", 0.75, "ĐI · 12 khung mỗi bước"), ("run", "daily", -5.05, "CHẠY · 6 khung mỗi bước"))
+KEY_NAMES = {"walk": ("chạm", "xuống", "qua", "lên"), "run": ("chạm", "nén", "đạp", "bay")}
 END = 96
 
 
@@ -101,14 +102,13 @@ def keys():
     d = gk.frame(gk.layer(gk.gp_object("keys"), "keys"), 1)
     mat = gk.material("flat", stroke=None, fill="#ffffff")
     light = char.Light(1.0)
-    names = ("chạm", "xuống", "qua", "lên")
     xs = np.linspace(-7.2, 7.2, 4)
     marks = []
     for (kind, outfit, _, label), y in zip(ROWS, (1.2, -6.3)):
         ch = cast.load("sao", outfit)
         T = motion.GAITS[kind]["T"]
         gk.stroke(d, [(-10, y), (10, y), (10, y - 0.25), (-10, y - 0.25)], material=mat, cyclic=True, fill_color=GROUND_COL)
-        for name, x, psi in zip(names, xs, (0.0, 0.25, 0.5, 0.75)):
+        for name, x, psi in zip(KEY_NAMES[kind], xs, (0.0, 0.25, 0.5, 0.75)):
             frames = np.arange(-2 * T, psi * T / 2 + 1e-6, 1.0) if psi else np.arange(-2 * T, 1.0, 1.0)
             frames = list(frames[:-1]) + [psi * T / 2]
             poses, infos = cycle(ch, kind, frames)
@@ -148,7 +148,7 @@ BEATS = ((1, "đứng"), (13, "vào bước"), (24, "đi"), (71, "tăng tốc"),
 
 def scene_plan(f):
     s = motion._smooth
-    return s((f - 70) / 12) * (1 - s((f - 124) / 14)), s((f - 12) / 10) * (1 - s((f - 130) / 14))
+    return s((f - 70) / 10) * (1 - s((f - 124) / 14)), s((f - 12) / 10) * (1 - s((f - 130) / 14))
 
 
 def bump(u):
@@ -175,8 +175,7 @@ def scene_poses(ch):
             kw["yaw"] = -0.5 * s((f - 150) / 7)                                     # đầu quay trước, tay theo sau
             kw["head_tilt"] = kw.get("head_tilt", 0.0) + 5.0 * w + 2.0 * fl * math.sin((f - 162) * 2 * math.pi / 10)
             kw["shoulder_tilt"] = kw.get("shoulder_tilt", 0.0) - 4.0 * w
-        emo = "laugh" if 78 <= f < 132 else "happy"
-        poses.append(ch.pose(kw, emotion=emo))
+        poses.append(ch.pose(kw, emotion="happy"))                  # giữ một biểu cảm: đổi mặt giữa chừng trông như giật hình
     return motion.soften(ch, poses), infos
 
 
@@ -192,7 +191,7 @@ def scene(draft=False):
     poses, infos = scene_poses(ch)
     gy, hw, hh = -2.1, fw / 2 + 0.6, fw / 2 * h / w
     rng = np.random.default_rng(3)
-    pebbles = [(x, gy - 0.35 - 2.0 * rng.random(), 0.05 + 0.05 * rng.random()) for x in np.arange(-6, 22, 0.37)]
+    pebbles = [(x, gy - 0.35 - 2.0 * rng.random(), 0.05 + 0.05 * rng.random()) for x in np.arange(-6, 40, 0.37)]
     cam = 0.0
 
     def fill(d, pts, col):
@@ -202,17 +201,17 @@ def scene(draft=False):
         d = gk.frame(lay, f)
         p, info = poses[f], infos[f]
         cam += (p["x"] + info["v"] * 6 - cam) * 0.14                # máy quay đi theo, hơi nhìn về phía trước
-        for k in range(-2, 9):                                      # đồi xa trôi chậm, cây trôi vừa: thấy được chiều sâu
+        for k in range(-2, 16):                                      # đồi xa trôi chậm, cây trôi vừa: thấy được chiều sâu
             x = k * 4.2 - cam * 0.25
             if abs(x) < hw + 3:
                 fill(d, gk.ellipse(x, gy + 0.2, 3.0, 1.5 + 0.4 * (k % 3), n=40), HILL)
-        for k in range(-2, 14):
+        for k in range(-2, 24):
             x = k * 2.6 + 0.8 - cam * 0.55
             if abs(x) < hw + 1:
                 fill(d, [(x - 0.07, gy), (x + 0.07, gy), (x + 0.07, gy + 1.5), (x - 0.07, gy + 1.5)], TRUNK)
                 fill(d, gk.ellipse(x, gy + 2.2 + 0.2 * (k % 2), 0.75, 1.0, n=28), TREE)
         fill(d, [(-hw, gy), (hw, gy), (hw, -hh - 0.2), (-hw, -hh - 0.2)], PATH)
-        for k in range(-8, 26):                                     # cọc mốc cách nhau 1 đơn vị, cùng mặt phẳng với chân
+        for k in range(-8, 44):                                     # cọc mốc cách nhau 1 đơn vị, cùng mặt phẳng với chân
             x = k - cam
             if abs(x) < hw:
                 fill(d, [(x - 0.035, gy), (x + 0.035, gy), (x + 0.035, gy - 0.26), (x - 0.035, gy - 0.26)], TICK)
