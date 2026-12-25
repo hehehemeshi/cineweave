@@ -10,6 +10,7 @@ Khung hình 12 fps. sh1 1-72 | sh2 73-204 | sh3 205-372 | sh4 373-492 | sh5 493-
 sh8 901-984 | sh9 985-1116 | sh10 1117-1212.
 """
 import json
+import math
 
 from cwb import flat, post
 from cwb.comic import ART, Stage
@@ -74,6 +75,54 @@ def build():
     cam(130, door, 0.535, 0.985, 0.370, at=0.70)
     hold(g_down, 73, 130, G[0] - 0.055, 0.972, sway=0.0, breathe=0.004, beat=14)
     hold(f_nose, 73, 130, G[0] + 0.215, 0.990, flip=True, sway=0.6, beat=5)
+
+    # ================= sh5 (7s): khung chèn, nhìn chếch xuống nền sương: vệt máu khô của Gerwin, dấu vó ngựa giẫm qua sương
+    # dẫn đi xa; máy ngước dần theo lối ngựa đi (phông tracks vẽ bằng mã: tools/comic_ground.py)
+    tracks = st.plate("tracks")
+    eye(493, tracks, 0.450, 0.640, 0.90)
+    eye(576, tracks, 0.550, 0.365, 0.90)
+
+    # ================= sh7 (14s): Gerwin quỳ vạch đường đi lên sương. Hai khung chèn nhìn thẳng xuống tấm bản đồ (phông map):
+    # lúc lời dẫn nói đường cái vòng quanh rừng mất hai ngày ngựa, que vạch con đường vòng; sau câu "We go through the wood"
+    # que vạch một nét thẳng xuyên rừng tới toà tháp.
+    mp = st.plate("map")
+    ROAD, WAY = (762, 792), (866, 888)                                    # que vạch con đường vòng; vạch lối xuyên rừng
+    MAPS = ((759, 800), (861, 900))                                       # hai lần máy nhìn xuống tấm bản đồ
+    eye(759, mp, 0.500, 0.500, 1.00)
+    eye(800, mp, 0.500, 0.485, 0.95)
+    eye(861, mp, 0.505, 0.480, 0.94)
+    eye(900, mp, 0.510, 0.455, 0.88)
+
+    def scratch(name, f0, f1):
+        """Nét vạch name (các đoạn rời name_1..n) hiện dần từ f0 tới f1: đầu que đi hết đoạn nào thì đoạn ấy hiện ra.
+        -> [(khung, (u, v) của đầu que lúc ấy)]."""
+        m = props[name]
+        when = [f0 + round(i * (f1 - f0) / m["n"]) for i in range(m["n"] + 1)]
+        for i in range(m["n"]):
+            q = props[f"{name}_{i + 1}"]
+            c = C(f"{name}_{i + 1}", q["h"], mp)
+            c.at(1, q["u"], q["v"])
+            for a, b in MAPS:
+                if b >= when[i + 1]:
+                    c.show(max(a, when[i + 1])).show(b + 1, False)
+        return list(zip(when, [m["start"]] + m["ends"]))
+
+    stick = None
+    for name, (f0, f1) in (("map_road", ROAD), ("map_way", WAY)):
+        tips = scratch(name, f0, f1)
+        stick = stick or C("map_stick", props["map_stick"]["h"], mp)       # tạo sau các nét của đường vòng: nằm trên chúng
+        a, b = next(m for m in MAPS if m[0] <= f0 <= m[1])
+        hand = (1.22, 1.10)                                               # bàn tay cầm que: ngoài khung, góc dưới bên phải
+        lean = lambda u, v: math.degrees(math.atan2(hand[0] - u, (v - hand[1]) * mp.H))
+        u0, v0 = tips[0][1]
+        stick.show(a).cut(a)
+        stick.at(a, u0 + 0.30, v0 + 0.16, tilt=lean(u0 + 0.30, v0 + 0.16))  # que đưa vào từ góc dưới bên phải
+        for f, (u, v) in tips:
+            stick.at(f, u, v, tilt=lean(u, v))
+        u1, v1 = tips[-1][1]
+        stick.at(f1 + 3, u1, v1, tilt=lean(u1, v1))
+        stick.at(min(b, f1 + 10), u1 + 0.20, v1 + 0.10, tilt=lean(u1 + 0.20, v1 + 0.10))   # nhấc que ra
+        stick.show(b + 1, False)
 
     # ================= sh10 (8s): cái giếng một mình trong nắng sớm, không còn ai canh
     eye(1117, sun, 0.512, 0.580, 0.480)

@@ -50,8 +50,9 @@ def status(api, version=None):
 def quota(api):
     o = api.get_accelerator_quota_statistics(ApiGetAcceleratorQuotaStatisticsRequest())
     q = o.gpu_quota
-    cut = lambda t: "%d giờ %02d phút" % divmod(int(t.total_seconds()) // 60, 60)
-    print("GPU: đã dùng", cut(q.time_used), "trên", cut(q.total_time_allowed), "| còn", cut(q.total_time_allowed - q.time_used),
+    cut = lambda t: "%d giờ %02d phút" % divmod(int(abs(t.total_seconds())) // 60, 60)
+    left = q.total_time_allowed - q.time_used
+    print("GPU: đã dùng", cut(q.time_used), "trên", cut(q.total_time_allowed), "| còn" if left.total_seconds() >= 0 else "| đã vượt", cut(left),
           "| các phiên đang chạy còn được chạy tối đa", cut(q.time_reserved), "| cấp lại lúc", o.quota_refresh_time, "UTC")
     return 0
 
