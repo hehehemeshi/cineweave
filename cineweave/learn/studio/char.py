@@ -241,6 +241,10 @@ REST = dict(
     happy=0.0,               # 1: mắt cười hình cung
     mouth=0.0,               # 0 mỉm cười ... 1 há to
     brow=0.0,                # nhướn mày
+    brow_tilt=0.0,           # -1: đầu mày trong chúc xuống (quyết tâm) ... +1: đầu mày trong nhướn lên (ngỡ ngàng, lo)
+    eye_wide=0.0,            # 0..1: mắt mở to hơn (ngạc nhiên)
+    hip_shift=0.0,           # hông lệch ngang so với hai bàn chân (dồn trọng tâm lên một chân)
+    shoulder_tilt=0.0,       # nghiêng đường vai quanh ngực (độ); ngược dấu với hip_shift cho dáng đứng tự nhiên
     star=1.0,                # 1: đang cầm ngôi sao ở tay xa
     front=0.0,               # 1: tay xa vẽ phía trước thân (hai tay ôm ngôi sao trước ngực)
     tail=None, pom=None,     # điểm đuôi khăn và quả bông (từ mô phỏng); None = tư thế nghỉ
@@ -258,12 +262,19 @@ def _skeleton(p):
     hip_y = 1.04 - p["crouch"]
     lean = p["lean"]
 
+    hip_dx = p.get("hip_shift", 0.0)
+
     def body(pt):                       # điểm trên thân (gốc ở hông) -> toạ độ nhân vật
         q = rot(np.asarray(pt, float), lean)
-        return np.stack([q[..., 0] * sx, (q[..., 1] + hip_y) * sy], axis=-1)
+        return np.stack([q[..., 0] * sx + hip_dx, (q[..., 1] + hip_y) * sy], axis=-1)
 
-    neck = body((0.0, 1.36))
-    head_c = body(rot((0.0, 0.74), p["head_tilt"] * 0.5) + np.array([0.0, 1.36]))
+    cpiv = np.array([0.0, 0.95])        # tâm ngực: đường vai, cổ và đầu quay quanh đây
+
+    def chest(pt):                      # điểm thuộc phần vai/cổ: nghiêng thêm theo shoulder_tilt
+        return body(rot(np.asarray(pt, float) - cpiv, p.get("shoulder_tilt", 0.0)) + cpiv)
+
+    neck = chest((0.0, 1.36))
+    head_c = chest(rot((0.0, 0.74), p["head_tilt"] * 0.5) + np.array([0.0, 1.36]))
     hs = (1 + (sx - 1) * 0.45, 1 + (sy - 1) * 0.45)      # đầu ép-giãn ít hơn thân
     ht = lean + p["head_tilt"]
 
@@ -271,8 +282,8 @@ def _skeleton(p):
         q = np.asarray(pt, float) * np.array(hs)
         return rot(q, ht) + head_c
 
-    return dict(sx=sx, sy=sy, hip_y=hip_y, body=body, head=head, neck=neck, head_c=head_c,
-                knot=body((-0.40, 1.30)), tip=head((-0.52, 1.02)))
+    return dict(sx=sx, sy=sy, hip_y=hip_y, body=body, chest=chest, head=head, neck=neck, head_c=head_c,
+                hip_dx=hip_dx, knot=chest((-0.40, 1.30)), tip=head((-0.52, 1.02)))
 
 
 def draw_girl(pen: Pen, p: dict):
@@ -293,7 +304,7 @@ def draw_girl(pen: Pen, p: dict):
 
     # ---- tay xa (sau thân)
     def arm(sh, angles, near):
-        s = body(sh)
+        s = sk["chest"](sh)
         e_ = s + d2(angles[0] + p["lean"], 0.60) * np.array([sx, sy])
         h = e_ + d2(angles[1] + p["lean"], 0.56) * np.array([sx, sy])
         hose = gk.bezier(s, s + (e_ - s) * 0.9, h + (e_ - h) * 0.9, h, n=20)
@@ -312,7 +323,7 @@ def draw_girl(pen: Pen, p: dict):
         return m, dirv
 
     def mitt_at(sh, angles):                 # tâm bao tay, tính trước khi vẽ
-        s_ = body(sh)
+        s_ = sk["chest"](sh)
         e_ = s_ + d2(angles[0] + p["lean"], 0.60) * np.array([sx, sy])
         h_ = e_ + d2(angles[1] + p["lean"], 0.56) * np.array([sx, sy])
         return h_ + (h_ - e_) / (np.linalg.norm(h_ - e_) + 1e-9) * 0.24
@@ -332,7 +343,7 @@ def draw_girl(pen: Pen, p: dict):
 
     # ---- chân và giày
     for side in (-1, 1):
-        hip = np.array([side * 0.24 * sx, hip_y * sy + 0.05])
+        hip = np.array([side * 0.24 * sx + sk["hip_dx"], hip_y * sy + 0.05])
         foot = np.array([side * (0.27 + p["spread"]), 0.36])
         knee = (hip + foot) / 2 + np.array([side * 0.10 + 0.22 * p["crouch"] / 0.4, 0.0])
         pen.shape(tube([hip, knee, foot], [0.19, 0.17, 0.16]), "legs", shade_w=0.07)
@@ -347,7 +358,7 @@ def draw_girl(pen: Pen, p: dict):
     # ---- áo khoác hình chuông
     coat = [(-0.40, 1.26), (-0.52, 0.72), (-0.70, 0.20), (-0.84, -0.14), (-0.45, -0.24), (0.0, -0.27), (0.45, -0.24),
             (0.84, -0.14), (0.70, 0.20), (0.52, 0.72), (0.40, 1.26), (0.0, 1.38)]
-    cpts = gk.smooth(body(coat), closed=True)
+    cpts = gk.smooth([sk["chest"](q) if q[1] > 1.0 else body(q) for q in coat], closed=True)
     pen.shape(cpts, "coat", shade_w=0.24, rim=0.06)
     hem = [(-0.86, -0.16), (-0.45, -0.27), (0.0, -0.30), (0.45, -0.27), (0.86, -0.16), (0.80, 0.04), (0.42, -0.06),
            (0.0, -0.09), (-0.42, -0.06), (-0.80, 0.04)]
@@ -360,9 +371,9 @@ def draw_girl(pen: Pen, p: dict):
 
     # ---- khăn quấn cổ
     wrap = [(-0.56, 1.30), (-0.44, 1.12), (0.0, 1.04), (0.46, 1.12), (0.58, 1.32), (0.40, 1.50), (0.0, 1.56), (-0.40, 1.50)]
-    pen.shape(gk.smooth(body(wrap), closed=True), "scarf", shade_w=0.10)
+    pen.shape(gk.smooth(sk["chest"](wrap), closed=True), "scarf", shade_w=0.10)
     for sxp in (-0.22, 0.06, 0.32):                      # sọc
-        pen.line_open(body([(sxp, 1.10), (sxp + 0.03, 1.50)]), lw=2.0, taper=(0.9, 0.9), color=L.lit("scarf2"))
+        pen.line_open(sk["chest"]([(sxp, 1.10), (sxp + 0.03, 1.50)]), lw=2.0, taper=(0.9, 0.9), color=L.lit("scarf2"))
     # ---- đuôi khăn (thả trước áo, bên trái)
     tail = p["tail"]
     if tail is None:
@@ -379,7 +390,7 @@ def draw_girl(pen: Pen, p: dict):
     mid = (tail[1] + tail[2]) / 2                        # một sọc sáng trên khăn
     pen.line_open([mid - nrm * 0.11, mid + nrm * 0.11], lw=2.2, taper=(0.9, 0.9), color=L.lit("scarf2"))
 
-    kn = body([(-0.52, 1.36), (-0.50, 1.16), (-0.30, 1.12), (-0.26, 1.34), (-0.38, 1.44)])
+    kn = sk["chest"]([(-0.52, 1.36), (-0.50, 1.16), (-0.30, 1.12), (-0.26, 1.34), (-0.38, 1.44)])
     pen.shape(gk.smooth(kn, closed=True, step=0.03), "scarf", shade_w=0.05)
 
     # ---- đầu
@@ -405,8 +416,9 @@ def draw_girl(pen: Pen, p: dict):
     for side in (-1, 1):
         ex = side * 0.335 + fx
         ey = -0.20 + fy
-        rx = 0.15 * (1 - 0.28 * yaw * side)
-        ry = 0.215
+        wide = 1 + 0.14 * p.get("eye_wide", 0.0)
+        rx = 0.15 * (1 - 0.28 * yaw * side) * (1 + 0.05 * p.get("eye_wide", 0.0))
+        ry = 0.215 * wide
         if p["happy"] > 0.5 or p["eyes"] < 0.15:
             up = 1 if p["happy"] > 0.5 else -1               # mắt cười cong lên, mắt nhắm cong xuống
             arc = [(ex - rx * 1.15, ey - 0.02 * up), (ex, ey + 0.11 * up), (ex + rx * 1.15, ey - 0.02 * up)]
@@ -450,7 +462,10 @@ def draw_girl(pen: Pen, p: dict):
     for side in (-1, 1):                                     # mày vẽ sau tóc mái, nét mảnh
         ex = side * 0.335 + fx
         by = 0.155 + fy + 0.05 * p["brow"]
-        brow = [(ex - 0.12, by - 0.015), (ex, by + 0.025), (ex + 0.12, by - 0.01)]
+        bt = p.get("brow_tilt", 0.0)
+        inner, outer = -side * 0.12, side * 0.12             # đầu mày trong nằm về phía giữa mặt
+        brow = [(ex + inner, by - 0.012 + 0.055 * bt), (ex, by + 0.025 + 0.01 * abs(bt)), (ex + outer, by - 0.012 - 0.035 * bt)]
+        brow.sort()
         pen.line_open(gk.smooth(head(brow), step=0.02), lw=0.9, taper=(0.3, 0.3), color=L.lit("#8a5a45"))
 
     # ---- mũ len
@@ -483,7 +498,7 @@ def star_rel(p):
     """Tâm ngôi sao so với gốc nhân vật khi cầm ở tay xa (front = 0): để đặt cú nhảy sao cho sao chạm đúng đỉnh cây."""
     sk = _skeleton(p)
     sc = np.array([sk["sx"], sk["sy"]])
-    s_ = sk["body"]((0.36, 1.16))
+    s_ = sk["chest"]((0.36, 1.16))
     e_ = s_ + d2(p["arm_f"][0] + p["lean"], 0.60) * sc
     h_ = e_ + d2(p["arm_f"][1] + p["lean"], 0.56) * sc
     dirv = (h_ - e_) / (np.linalg.norm(h_ - e_) + 1e-9)
