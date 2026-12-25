@@ -85,8 +85,8 @@ def build():
     # cột cửa, tay ôm đầu
     NOSE = (0.672, 0.968)                                                 # chó đứng bên phải, mõm chạm tóc chủ
     g_down, f_nose = D("gerwin_down_hurt"), D("fell_nuzzle", key="f_nose")
-    cam(73, door, 0.548, 0.985, 0.424, at=0.71)
-    cam(100, door, 0.549, 0.985, 0.415, at=0.71)
+    cam(73, door, 0.548, 0.985, 0.418, at=0.742)
+    cam(100, door, 0.549, 0.985, 0.410, at=0.742)
     cam(101, door, 0.570, 0.985, 0.235, at=0.70, soft=0.4)                # vào gần: mõm chó dụi vào mái tóc bết máu
     cam(130, door, 0.572, 0.985, 0.222, at=0.70, soft=0.4)
     hold(g_down, 73, 130, G[0] - 0.055, 0.972, sway=0.0, breathe=0.004, beat=14)
