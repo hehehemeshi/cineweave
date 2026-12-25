@@ -253,6 +253,15 @@ EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{MEND} {what}")]) for
     ("p06g", 2, 1, "E_p06", "the fair-haired man's hands are empty and hang at his sides; the round brown loaf lies on the wooden board beside the lantern. The woman's bare forearms are white with flour up to the elbows."),
 )})
 
+# part 5: three mends, and two pages made out of a page that passed (the same people in the same place at a new deed)
+EDIT.update({k: (people, loaves, 1280, 704, 2, [([base], f"{lead} {what}")]) for k, people, loaves, base, lead, what in (
+    ("p34e", 2, 0, "E_p34", MEND, "the black-haired woman wears no cloak and no hood: she wears only her plain long dark-blue gown with long sleeves. The only cloak in the picture is the grey cloak round the man's shoulders."),
+    ("p37e", 2, 1, "E_p37", MEND, "the black-haired woman has turned towards the man and holds the other side of the round loaf with both her hands, so that the two of them hold the one loaf between them over the board, and they look at each other."),
+    ("p40e", 1, 0, "E_p40", MEND, "the very small handprint low down at the left is gone: the snow is smooth and white there. The child's grey cloak is plain grey cloth, with no marks and no spots on it."),
+    ("p32k", 3, 2, "E_p32", KEEP + " Change only this:", "the small black iron pot now stands on the snow between them, with no glow. The man's coat is unbuttoned; he has just broken a small round brown loaf in two: he holds out one half to the woman with one hand and holds the other half in his other hand, near his mouth, and looks at her, at peace. The woman takes her half with both hands, her eyes wide. There are exactly two halves of bread in the picture."),
+    ("p35k", 2, 0, "E_p34", KEEP + " Change only this:", "the black-haired woman wears no cloak and no hood, only her plain long dark-blue gown with long sleeves. The man, still wrapped in the long grey cloak, holds her right hand in both of his hands and presses her fingers shut over something small, speaking to her, urgent; she looks down at their hands, moved. Low golden light of sunrise lies just above the ground behind them."),
+)})
+
 ASK = ("Look at this picture-book illustration very carefully, limb by limb. Answer with one JSON object and nothing else: "
        '{"people": number of people, "hands": [number of visible hands of each person], "legs": [number of visible legs of each person], '
        '"stray_limb": true if any arm, hand or leg belongs to nobody or grows from a wrong place, "merged": true if two bodies run into each other, '
