@@ -73,8 +73,8 @@ def build():
     Q = fig(post_, 0.62, SHADE)
     hold(Q("gateward"), 241, 360, 0.690, 0.900, sway=0.15, beat=13)
     hold(Q("gerwin_bow"), 241, 360, 0.330, 0.925, sway=0.12)
-    eye(241, post_, 0.500, 0.600, 0.900)
-    eye(290, post_, 0.500, 0.620, 0.800)
+    eye(241, post_, 0.500, 0.550, 0.900)
+    eye(290, post_, 0.500, 0.595, 0.800)
     eye(291, post_, 0.520, 0.640, 0.560, soft=0.3)
     eye(360, post_, 0.520, 0.635, 0.480, soft=0.3)
 
@@ -88,7 +88,7 @@ def build():
     sh = st.C(have("gerwin_climb"), 0.96, stair, (0.0, 0.0, 0.0), key="climb_shadow")
     sh.show(421).walk(421, 516, (0.500, 0.850), (0.640, 0.740), step=7, bob=0.004, rock=0.8).fade(421, 0.42).show(517, False)
     T("gerwin_climb").show(421).walk(421, 516, (0.560, 0.930), (0.740, 0.800), step=7, bob=0.004, rock=1.0).show(517, False)
-    eye(421, stair, 0.520, 0.580, 0.900)
+    eye(421, stair, 0.520, 0.550, 0.900)
     eye(516, stair, 0.600, 0.520, 0.700)
 
     # ================= BUỒNG THÁP, hướng cửa (phông bowerdoor)
@@ -175,7 +175,7 @@ def build():
         for f, u, v, a in ((1277, x0 - 0.045, y1 - 0.016, -200), (1279, x0 - 0.06, y1, -262), (1284, x0 - 0.085, y1 + 0.002, -275), (1290, x0 - 0.09, y1 + 0.002, -268)):
             cup.at(f, u, v, tilt=a)
         cup.show(1345, False)
-    eye(1233, door, 0.520, 0.560, 0.920, soft=0.0)
+    eye(1233, door, 0.520, 0.540, 0.920, soft=0.0)
     eye(1266, door, 0.530, 0.560, 0.860, soft=0.0)
     eye(1267, door, 0.640, 0.640, 0.560, soft=0.2)
     eye(1288, door, 0.640, 0.660, 0.540, soft=0.2)
@@ -203,13 +203,13 @@ def build():
     eye(1345, door, 0.500, 0.520, 0.920, soft=0.0)
     eye(1385, door, 0.520, 0.510, 0.840, soft=0.0)
     hold(H("wulfric_cry"), 1386, a9 - 4, BD[0], BD[1], shiver=True)
-    eye(1386, door, 0.300, 0.780, 0.480, soft=0.4)
+    eye(1386, door, 0.300, 0.760, 0.480, soft=0.4)
     eye(a9 - 4, door, 0.290, 0.775, 0.400, soft=0.4)
     hold(H("ermyn_beg"), a9 - 3, b9 + 3, 0.200, 0.850, talk=[L[9]], sway=0.2)
     eye(a9 - 3, door, 0.250, 0.545, 0.420, soft=0.4)
     eye(b9 + 3, door, 0.250, 0.535, 0.360, soft=0.4)
     hold(H("gerwin_laydown"), b9 + 4, 1515, G9[0], G9[1] + 0.02, sway=0.08)
-    eye(b9 + 4, door, 0.480, 0.640, 0.760, soft=0.0)
+    eye(b9 + 4, door, 0.480, 0.620, 0.760, soft=0.0)
     eye(1515, door, 0.470, 0.680, 0.620, soft=0.0)
 
     # Gerwin giữa hai người lính, tay bị giữ; Ermyn bên trái; Ragnald, Odric bên phải
@@ -225,15 +225,16 @@ def build():
     # ================= sh10 (38s): bản án của Ragnald
     (a10, b10), (a11, b11), (a12, b12) = (span(L[i]) for i in (10, 11, 12))
     OUTF = b11 + 8                                                         # hết lời Ragnald: lính lôi Gerwin ra
-    RG, OG = (0.800, 0.850), (0.905, 0.835)
+    RG, OG = (0.740, 0.850), (0.900, 0.835)
     hold(H("odric_murmur"), 1561, OUTF, *OG, talk=[L[10]], sway=0.15)
-    hold(H("ragnald_sword"), 1561, OUTF, *RG, talk=[L[11]], sway=0.12)
-    seized(1561, OUTF, 0.440, 0.850, dx=0.125)
-    hold(H("ermyn_grief", key="grief_w"), 1561, OUTF, 0.110, 0.870, sway=0.12)
+    hold(H("ragnald_sword", key="rag_a"), 1561, a10 - 3, *RG, sway=0.12)   # lúc cận cảnh Odric thì Ragnald (đứng trước) tránh ra
+    hold(H("ragnald_sword"), b10 + 6, OUTF, *RG, talk=[L[11]], sway=0.12)
+    seized(1561, OUTF, 0.400, 0.850, dx=0.125)
+    hold(H("ermyn_grief", key="grief_w"), 1561, OUTF, 0.080, 0.870, sway=0.12)
     wide = lambda f0, f1, w0=0.96, w1=0.92: (eye(f0, door, 0.510, 0.520, w0, soft=0.0), eye(f1, door, 0.520, 0.520, w1, soft=0.0))
     wide(1561, a10 - 3)
-    eye(a10 - 2, door, OG[0] - 0.045, 0.500, 0.330, soft=0.4)
-    eye(b10 + 5, door, OG[0] - 0.045, 0.495, 0.290, soft=0.4)
+    eye(a10 - 2, door, 0.832, 0.500, 0.330, soft=0.4)
+    eye(b10 + 5, door, 0.850, 0.495, 0.290, soft=0.4)
     c1, c2 = a11 + 34, a11 + 84
     eye(b10 + 6, door, RG[0] - 0.060, 0.460, 0.420, soft=0.4)
     eye(c1, door, RG[0] - 0.060, 0.455, 0.370, soft=0.4)

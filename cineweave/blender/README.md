@@ -5,7 +5,7 @@ Blender lo bố cục, máy quay và ghép lớp.
 
 ## Hướng hiện tại: truyện tranh động, khung dọc 9:16
 
-Phim mẫu, đều 1080×1920, có giọng đọc, phụ đề, nhép miệng:
+Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, nhép miệng:
 - `samples/s1-1_truyen-tranh.mp4`: cả cảnh s1-1 (ban ngày, 144 giây, 10 shot).
 - `samples/s1-2_truyen-tranh.mp4`: cả cảnh s1-2 (nửa đêm, 148 giây, 11 shot, 13 người và 3 con vật).
 - `samples/s2-1_truyen-tranh.mp4`: cả cảnh s2-1 (rạng đông sương giá, 101 giây, 10 shot).
@@ -17,13 +17,15 @@ Phim mẫu, đều 1080×1920, có giọng đọc, phụ đề, nhép miệng:
 | Làm nét | `tools/upscale4x.py`: Real-ESRGAN bản anime, chạy CPU |
 | Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/`. Điểm ảnh ở mép hình lấy lại màu nét mực (không thì trong cảnh đêm quanh tóc, áo đen có một viền xám lấm tấm màu giấy). Từ một hình cắt còn làm ra hình khác mà không vẽ lại: lính đổi màu râu tóc để một đoàn người không lặp mặt (bảng `TONE`), con vật nhắm mắt (bảng `EYES`). Vật vẽ kèm trong bản vẽ mà phông đã có (mảng cột gỗ trước mũi dao) thì bỏ đi, giữ tay và dao (bảng `STRIP`); bóng gạch dưới chân (`CLEAR`), mắt bị bỏ trắng (`FILL`), màu lông chó (`FUR`) cũng chỉnh ở bước này |
 | Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/`. Phông đêm (`yard_night`, `door_night`) là chính phông ban ngày nhuộm ánh trăng, thêm sao và trăng bằng mã. Phông sương giá của s2-1 (`yard_dawn`, `yard_sun`, `door_dawn`) cũng là phông ban ngày: cỏ và mái cỏ đổi sang màu sương muối, nhuộm ánh rạng đông hoặc nắng sớm (bảng `FROSTS`). Chuồng bò và bìa rừng là tranh mới, đổi bảng màu (`palette`) cho khớp các phông đó. Hai khung chèn (dấu vó ngựa, tấm bản đồ vạch trên sương) vẽ bằng mã: `tools/comic_ground.py`. Buồng tháp của s2-2 có hai phông, hai hướng máy (`bower` nhìn về cửa sổ và giường, `bowerdoor` nhìn ra cửa), bản khuya `bower_night`; bước này dịu ánh than đỏ gắt về cam (`ember`), nâng các khoảng đen kịt lên màu tối để tóc đen, áo đen đứng trước vẫn thấy hình (`lift`). Đạo cụ nhỏ vẽ bằng mã: `tools/comic_props.py` (cánh cửa đóng; bóng gầm giường loang ra nền nhà, để gầm giường không thành một thanh đen cắt ngang khung cận cảnh; hơi nước trên miệng giếng; cột vết khía ba mươi và hai mươi chín) |
-| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên; hàm nhô ra trước cổ thì da cổ giãn theo khi hàm nâng lên (`sink`), nét mực bị đứt thì vá lại (`ink`); bản vẽ chỉ hé miệng thì nắn cả hai chiều, khép và mở (`wider`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 hình một giây |
+| Soát hình | Model vẽ ảnh hay thêm tay, vẽ tay lơ lửng, chừa giấy trắng trong khe. Mỗi hình cắt phải soát tận mắt ở cỡ lớn rồi mới ghi vào sổ duyệt `art/comic/reviewed.json` (`tools/comic_review.py`); `render_flat.py` không render phim khi cảnh còn hình chưa duyệt hoặc đã đổi sau khi duyệt. Lỗi nào xoá hay ghép lại được từ chính bản vẽ thì sửa trong `tools/comic_retouch.py` (`comic_cutouts.py` tự gọi), không thì vẽ lại |
+| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên; hàm nhô ra trước cổ thì da cổ giãn theo khi hàm nâng lên (`sink`), nét mực bị đứt thì vá lại (`ink`); bản vẽ chỉ hé miệng thì nắn cả hai chiều, khép và mở (`wider`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 lần đổi một giây |
+| Chuyển động mềm | Diễn xuất khai theo khung 12 hình/giây; `flat.smooth` nội suy mềm giữa các mốc (không nội suy qua chỗ cắt cảnh) và phim render đủ 60 hình khác nhau mỗi giây. `cwb/fast.py` ghép lớp bằng OpenCV thay cho Cycles, nhanh gấp nhiều lần (`--cycles` để dùng lại Cycles) |
 | Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng. Giọng cậu bé Wulfric là một giọng nữ nhẹ nâng cao độ (`PITCH`) |
 | Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
-- Có khẩu hình cho 16 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4, s2-2 thêm 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói. Phim s1-1 dựng trước khi có mốc từng âm: miệng ở phim đó còn theo độ to của giọng (file `audio/s1-1.json` đã có mốc, render lại là dùng).
+- Có khẩu hình cho 16 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4, s2-2 thêm 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
 - Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh.
 - Bảy người lính trong đoàn dùng bốn bản vẽ, số còn lại khác nhau ở màu râu tóc. Khung rộng nhất chỉ thấy năm, sáu người trong khi lời thoại nói "tám thanh gươm" (hai người đứng ngoài khung bên phải, một người vòng ra sau nhà).
 - Ở s1-2, lời dẫn nói Ermyn được đặt ngồi "trước một kỵ sĩ" nhưng bản vẽ có sẵn cho cô ngồi sau lưng người lính.
@@ -67,11 +69,11 @@ python tools/comic_plates.py                   # phông nền dọc -> art/comic
 python tools/comic_mouths.py --sheet m.png     # khẩu hình -> art/comic/ch/<hình>__open|half|shut.png, kèm bảng kiểm tra
 python tools/comic_props.py                    # đạo cụ vẽ bằng mã (cánh cửa đóng, bóng gầm giường của s1-2) -> art/comic/ch/
 python render_flat.py s1_1_comic --still 760   # xem thử một khung -> out/s1-1-comic/still_0760.png
-python render_flat.py s1_1_comic               # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
-# máy 4 nhân: chia hai nửa cho hai tiến trình chạy song song (mỗi tiến trình 2 luồng), xong thì ghép phim
-python render_flat.py s1_2_comic --frames --threads 2 --only 1 888 &
-python render_flat.py s1_2_comic --frames --threads 2 --only 889 1776 &
-wait; python render_flat.py s1_2_comic --encode  # -> out/s1-2-comic/s1-2-comic.mp4
+python tools/comic_review.py --todo            # hình chưa duyệt; --sheet bảng.png tên... để soát, --ok tên... khi đạt
+python render_flat.py s1_1_comic --fps 60      # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
+# máy 4 nhân: chia đoạn cho ba tiến trình chạy song song (--only tính theo khung 12 hình/giây), xong thì ghép phim
+seq 1 200 1776 | xargs -P 3 -I{} sh -c 'python render_flat.py s1_2_comic --fps 60 --frames --threads 1 --only {} $(({} + 199))'
+python render_flat.py s1_2_comic --fps 60 --encode  # -> out/s1-2-comic/s1-2-comic.mp4
 python tools/comic_ground.py                   # khung chèn của s2-1 (dấu vó ngựa, bản đồ) -> art/comic/bg/, art/comic/ch/
 # vẽ thêm bản vẽ mới trên Kaggle: khai trong tools/comic_jobs.py, ghép thành file chạy, đẩy lên rồi lấy tranh về
 python tools/comic_jobs.py s2-1-poses --kaggle kaggle_run.py
