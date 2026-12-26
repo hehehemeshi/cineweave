@@ -421,7 +421,8 @@ python turn.py render --pass colour --jobs 4 --force
   sau tai nên tai bên gần thấy được khi nhìn ngang và 3/4, nhìn từ sau thì tóc che. Thêm xoáy tóc (`hair.crown`,
   `_crown`) với các nét chia lọn toả ra, dải bóng lọn sau bắt đầu cao hơn. Đã xuất lại `anime_turn_film.mp4`,
   `anime_turn_sketch.mp4` và `anime_turn_sketch_wipe_film.mp4`. Chưa làm: sợi tóc vắt qua đỉnh vành tai, bóng tai đổ
-  lên tóc, mảng bóng lớn cho tóc sau đầu (hai cách thử đều xấu, đã bỏ). Chưa được duyệt.
+  lên tóc, mảng bóng lớn cho tóc sau đầu (hai cách thử đều xấu, đã bỏ). Người dùng xem bốn khung cận đầu và hai
+  video rồi trả lời "Tai tóc đúng rồi": tai và tóc của bản này đã được duyệt (bàn tay, quần áo, cả cảnh thì chưa).
 - **Video 10 giây lớp phim (2026-12-26)**: người dùng chọn phương án A (tỉ lệ bản 3f) trên bảng bốn phương án rồi yêu cầu xuất
   video. `samples/anime_turn_film.mp4` (240 khung, 1080x1920, 24 hình/giây), bảng 24 khung `samples/anime_turn_film_frames.jpg`.
   Hai lỗi tìm ra khi soát trước và sau khi xuất, đã sửa: gai dài ở đuôi khăn (khung 1 và 5) và mẩu da nhọn sau hàm lộ dưới chân
