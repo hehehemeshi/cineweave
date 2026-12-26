@@ -363,7 +363,7 @@ def strokes_colour(art, pal, mats, u, skip=()):
 
 
 PAPER, GRAPHITE, BLUE, RED = "#f3eee2", "#35353f", "#6f9fe0", "#e07a66"
-DARK_FILL = {"lash", "pupil"}
+DARK_FILL = {"lash", "pupil", "brow"}        # hình tô đặc bằng chì: hàng mi, con ngươi, lông mày
 
 
 def _wobble(p, rng, amp, closed=False):
@@ -465,6 +465,8 @@ def strokes_sketch(art, mats, u, seed):
                     a = c + (dx * w - 0.012, -0.018)
                     pencil(np.array([a, a + (0.024, 0.036)]), 0.8, col=RED, op=0.7, twice=False, amp=0.3)
         elif k == "shade":
+            if it["col"] in ("iris", "white"):              # các lớp tô trong mắt không phải nét phác: vẽ viền chúng thành vòng đồng tâm rối
+                continue
             hi = it["tone"] == "hi"
             col = RED if hi else BLUE
             pencil(it["pts"], 0.7, closed=True, col=col, op=0.75, twice=False, amp=0.8)
