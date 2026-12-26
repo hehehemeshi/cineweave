@@ -210,6 +210,8 @@ def main():
         sys.exit(f"thiếu {len(missing)} khung hình (từ khung {missing[0]}): chưa ghép phim")
     srt = out / "sub.srt"
     wav = HERE / "audio" / f"{mod.NAME}.wav"
+    if (HERE / "audio" / f"{mod.NAME}-film.wav").exists():   # lời dẫn viết lại cho dễ hiểu (tools/narrate.py); thoại không đổi
+        wav = HERE / "audio" / f"{mod.NAME}-film.wav"
     size = (sc.render.resolution_x, sc.render.resolution_y)
     if wav.exists() and size[1] > size[0]:        # khung dọc: phụ đề ngắn, chữ to, nằm trên vùng nút bấm của ứng dụng xem
         portrait_subtitles(json.loads(wav.with_suffix(".json").read_text()), out / "sub.ass", size, getattr(mod, "SUB", None))

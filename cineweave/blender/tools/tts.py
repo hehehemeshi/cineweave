@@ -43,23 +43,12 @@ LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2
 GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6, "s2-3-sh6": 1.4, "s2-3-sh7": 1.6, "s2-3-sh10": 1.3, "s3-1-sh5": 1.2, "s3-1-sh8": 1.4, "s3-1-sh9": 1.2}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
 VO_LAST = {"s2-2-sh7", "s2-3-sh10"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
 
-# đoạn mở đầu giới thiệu bối cảnh (<cảnh>-intro): mỗi câu một shot, lời viết riêng theo truyện; các câu cách nhau INTRO_GAP giây
-INTROS = {"s3-1-intro": [
-    "This is the dale of the Elder Well. Its Cup can heal any hurt, but only once in thirty days.",
-    "Beyond the wood stands Greyhallow, the tower of Lord Ragnald.",
-    "His son Wulfric is wasting to death.",
-    "So by night he carried off Ermyn, the keeper of the Cup, to heal the boy on the thirtieth day.",
-    "Gerwin came to free her, and now he lies in irons. If she fails, he hangs.",
-    "But someone in this house is poisoning the child, a little every night."]}
-INTRO_LEAD, INTRO_GAP, INTRO_TAIL = 1.6, 0.75, 1.5
-
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
 ap.add_argument("--shots", type=int, default=0, help="chỉ lấy N dòng đầu của cảnh")
 a = ap.parse_args()
 
-rows = [{"shot": f"{a.scene}{i + 1}", "voice_over": x, "dialogue": "", "start_s": 0, "end_s": 60} for i, x in enumerate(INTROS[a.scene])] \
-    if a.scene in INTROS else [r for r in csv.DictReader(open(CSV, encoding="utf-8")) if r["scene"] == a.scene]
+rows = [r for r in csv.DictReader(open(CSV, encoding="utf-8")) if r["scene"] == a.scene]
 rows = rows[:a.shots] if a.shots else rows
 t0 = float(rows[0]["start_s"])
 voices_npz = HERE / "audio" / "voices.npz"
@@ -100,11 +89,8 @@ def speak(text, voice, speed, pitch=1.0):
 
 track = np.zeros(int((float(rows[-1]["end_s"]) - t0) * SR), np.float32)
 lines = []
-t = 0.0
 for r in rows:
     s0 = float(r["start_s"]) - t0
-    if a.scene in INTROS:                                      # nối tiếp nhau: câu sau bắt đầu khi câu trước dứt
-        s0 = (t + INTRO_GAP - GAP if lines else INTRO_LEAD) - LEAD
     s1 = max(float(x["end_s"]) for x in rows if x["shot"] == r["shot"]) - t0   # shot chia nhiều phần: câu được trải hết shot
     parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
@@ -131,8 +117,6 @@ for r in rows:
             lines[-1]["ph"] = [[p, round(i / SR + p0, 3), round(i / SR + p1, 3)] for p, p0, p1 in spoken]
         t += len(wav) / SR + gap
 
-if a.scene in INTROS:
-    track = track[:int((lines[-1]["end"] + INTRO_TAIL) * SR)]
 track = np.clip(track / max(np.abs(track).max(), 1e-6) * 0.9, -1, 1)
 out = HERE / "audio" / f"{a.scene}.wav"
 sf.write(out, track, SR)
