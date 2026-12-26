@@ -195,6 +195,24 @@ M = {
         line=[(310, 255.6), (334.5, 255.6), (337, 254.6), (340, 252.4), (344, 251.0), (350, 250.2), (380, 250.2)],
         open=[(334.5, 0), (337.5, 1.6), (341, 4.0), (345, 5.2), (348, 4.0), (350.3, 0)], keep=8, fade=10,
         neck=[(332, 246), (350.6, 246), (350.6, 264), (332, 264)], fill=(24, 16, 44))),
+    # cảnh s2-3
+    "gerwin_urge": dict(kind="shut", patch=(358, 262, 20, 20), lift=dict(
+        line=[(320, 264.6), (346.2, 264.6), (349, 267.0), (355, 266.2), (360, 265.0), (365, 263.7), (370.5, 262.0), (400, 262.0)],
+        seam=[(320, 256.8), (346.2, 256.8), (349, 255.6), (352, 254.7), (356, 254.4), (360, 255.4), (363, 256.9), (366, 259.0), (369, 261.2),
+              (370.5, 262.0), (400, 262.0)], keep=6, fade=20, fill=(8, 6, 10))),
+    "gerwin_bitter": dict(kind="shut", patch=(362, 262, 20, 20), lift=dict(
+        line=[(320, 264.6), (346.6, 264.6), (349, 266.4), (352, 266.2), (360, 265.9), (368, 266.0), (373, 266.6), (376.8, 266.8), (400, 266.8)],
+        seam=[(320, 257.4), (346.6, 257.4), (349, 254.7), (353, 253.3), (358, 252.6), (363, 253.0), (367, 254.7), (371, 258.4), (374, 262.6),
+              (376.8, 266.8), (400, 266.8)], keep=5, fade=16, fill=(8, 6, 10))),
+    # Gerwin quỳ dặn Fell, mặt cúi nghiêng sang phải, miệng khép: chỉ môi dưới hạ xuống
+    "gerwin_crouch": dict(kind="open", patch=(606, 324, 20, 20), lift=dict(
+        line=[(560, 319.0), (591, 319.0), (597, 320.4), (603, 323.0), (608, 325.6), (613, 328.0), (618, 328.8), (640, 328.8)],
+        open=[(592, 0), (597, 2.6), (603, 5.4), (609, 7.0), (613, 7.2), (640, 7.2)], keep=4, fade=12,
+        neck=[(588, 314), (612.5, 322), (612.5, 340), (588, 340)], fill=(10, 8, 12))),
+    # Ermyn van xin: miệng há to nên khẩu hình khép ghép cái miệng khép của ermyn_grief (cùng nét, cùng góc mặt) và nâng cằm lên
+    "ermyn_beg": dict(kind="shut", patch=(437, 284, 17, 19), graft=dict(old=[(423.3, 285), (427, 276.5), (433, 269.5), (437, 266.7), (447, 266.7), (452, 273), (451.5, 281), (447.3, 294),
+                                                                         (443.5, 300.3), (438, 300), (430.5, 301.3), (424, 296)], donor="ermyn_grief", box=(404, 217, 430, 234), at=(438.5, 280),
+                                                                    chin=(289, 301, 313, 338), across=(396, 424, 446, 464), up=9)),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -535,6 +553,32 @@ def lift(cfg, S, A, part):
     return out, alpha
 
 
+def graft(cfg, S, alpha):
+    """Miệng há to không khép lại bằng cách nâng hàm được: xoá miệng, đặt cái miệng khép của bản vẽ donor (ô box) vào tâm at, rồi
+    nâng cằm lên up px. chin = (hết đứng yên, dời đủ, vẫn dời đủ, lại đứng yên) theo chiều dọc; across: như thế theo chiều ngang."""
+    c = cfg["graft"]
+    old = poly(S.shape, [(2 * x, 2 * y) for x, y in c["old"]]) > 0
+    f, lum = S.astype(np.float32), S.astype(np.float32) @ np.float32([0.114, 0.587, 0.299])
+    skin = np.median(f[2 * 262:2 * 300, 2 * 424:2 * 432][lum[2 * 262:2 * 300, 2 * 424:2 * 432] > 170], axis=0)
+    face = old
+    clean = wipe(S, face, skin, grow=0, soft=0.8)
+    D = load2x(SRC / CH[c["donor"]][0])
+    x0, y0, x1, y1 = (2 * t for t in c["box"])
+    piece = D[y0:y1, x0:x1].astype(np.float32)
+    tone = np.median(piece[(piece @ np.float32([0.114, 0.587, 0.299])) > 170], axis=0)
+    mask = np.zeros(D.shape[:2], bool)
+    mask[y0:y1, x0:x1] = np.abs(piece - tone).max(axis=2) > 24
+    shut, _ = place(clean, sprite(D, mask, tone, skin), (2 * c["at"][0], 2 * (c["at"][1] - (y1 - y0) / 4)))
+    ys, xs = np.where(face)
+    half, _ = place(clean, sprite(S, face, skin, skin), ((xs.min() + xs.max()) / 2, ys.min()), 0.94, 0.5)
+    yy, xx = np.mgrid[0:S.shape[0], 0:S.shape[1]].astype(np.float32) / 2
+    ease = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
+    (a, b, d, e), (l, m, n, r) = c["chin"], c["across"]
+    w = ease(yy, a, b) * (1 - ease(yy, d, e)) * ease(xx, l, m) * (1 - ease(xx, n, r))
+    lifted = lambda im, k: cv2.remap(im, 2 * xx, 2 * (yy + k * c["up"] * w), cv2.INTER_CUBIC)
+    return [np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in (lifted(shut, 1.0), lifted(half, 0.5), f)]
+
+
 def build(name, cfg, S2, base, box, src):
     """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
     x0, y0, x1, y1 = box
@@ -542,6 +586,8 @@ def build(name, cfg, S2, base, box, src):
     alpha[y0:y1, x0:x1] = base[..., 3] / 255.0
     S = S2.copy()
     S[y0:y1, x0:x1] = base[..., :3]                                  # màu lấy từ hình cắt đã xử lý, để ngoài miệng không đổi gì
+    if "graft" in cfg:
+        return graft(cfg, S, alpha), f"ghép miệng khép của {cfg['graft']['donor']}", {}
     if "turn" in cfg or "drop" in cfg or "lift" in cfg:              # nắn hàm dưới trên chính bản gốc
         warp = lift if "lift" in cfg else turn
         far, mid = warp(cfg, S, alpha, 1.0), warp(cfg, S, alpha, cfg.get("half", 0.5))

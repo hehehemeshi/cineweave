@@ -17,13 +17,13 @@ END = 2016
 # nhân màu hình cắt (ánh sáng tuyến tính): đêm không trăng; ánh than; ánh đèn sừng; ánh đuốc; khuya; bóng người ngoài cổng
 MURK, COAL, LAMP, TORCH, NIGHT, SHADE = (0.20, 0.20, 0.30), (0.74, 0.58, 0.52), (0.84, 0.70, 0.56), (0.92, 0.70, 0.50), (0.62, 0.42, 0.36), (0.13, 0.14, 0.21)
 # chiều cao hình cắt tính theo một người đứng thẳng (gerwin_guard = 1.00, như các cảnh trước)
-TALL = {"gerwin_urge": 1.0, "gerwin_bitter": 1.0, "gerwin_baffled": 0.99, "gerwin_crouch": 0.72, "gerwin_bow": 0.97, "gerwin_climb": 1.0,
+TALL = {"fell_sit": 0.37, "gerwin_urge": 1.0, "gerwin_bitter": 1.0, "gerwin_baffled": 0.99, "gerwin_crouch": 0.72, "gerwin_bow": 0.97, "gerwin_climb": 1.0,
         "gerwin_freeze": 1.0, "gerwin_hold": 0.98, "gerwin_laydown": 0.62, "gerwin_held": 1.0, "gerwin_axe_walk": 1.0, "embrace": 1.0,
         "ermyn_glad": 0.90, "ermyn_beg": 0.92, "ermyn_grief": 0.95, "ermyn_tell": 0.95, "ermyn_stool": 0.83, "ermyn_touch": 0.70,
         "odric_cry": 0.99, "odric_murmur": 0.96, "odric_lamp": 0.91, "odric_stair": 0.99, "ragnald_sword": 1.075, "gateward": 0.86,
         "soldier": 1.011, "soldier_b": 1.02, "soldier_d": 1.012, "soldier_k": 1.011, "soldier_g": 1.011, "soldier_b_y": 1.02, "soldier_c": 1.127, "soldier_c_n": 1.127,
         "soldier_grip": 0.97, "wulfric_cry": 0.565, "wulfric_sleep": 0.42, "wulfric_bed": 0.565}
-LANTERN = {"odric_lamp": (0.103, 0.240), "odric_stair": (0.117, 0.221), "odric_cry": (0.8, 0.15)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
+LANTERN = {"odric_lamp": (0.103, 0.240), "odric_stair": (0.117, 0.221), "odric_cry": (0.095, 0.142)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
 FLAME = {"soldier": (0.10, 0.09), "soldier_b": (0.10, 0.09), "soldier_d": (0.10, 0.09)}
 SUB = {"gerwin_urge": "gerwin_gone", "gerwin_bitter": "gerwin_gone", "gerwin_baffled": "gerwin_gone", "gerwin_crouch": "gerwin_kneel", "gerwin_bow": "gerwin_axe_walk",
        "gerwin_climb": "gerwin_axe_walk", "gerwin_freeze": "gerwin_axe_walk", "gerwin_hold": "gerwin_axe_walk", "gerwin_laydown": "gerwin_kneel",
@@ -60,13 +60,14 @@ def build():
     K = fig(wood, 0.40, MURK)
     G2 = (0.590, 0.940)
     a1, b1 = span(L[1])
-    eye(85, wood, 0.600, 0.640, 0.440, soft=0.0)
-    eye(a1 - 4, wood, 0.600, 0.660, 0.380, soft=0.0)
-    eye(a1 - 3, wood, 0.610, 0.615, 0.170, soft=0.5)
-    eye(b1 + 6, wood, 0.612, 0.610, 0.150, soft=0.5)
-    eye(b1 + 7, wood, 0.600, 0.660, 0.380, soft=0.0)
-    eye(240, wood, 0.600, 0.650, 0.420, soft=0.0)
+    eye(85, wood, 0.640, 0.640, 0.440, soft=0.0)
+    eye(a1 - 4, wood, 0.645, 0.660, 0.380, soft=0.0)
+    eye(a1 - 3, wood, 0.690, 0.606, 0.205, soft=0.5)
+    eye(b1 + 6, wood, 0.690, 0.602, 0.185, soft=0.5)
+    eye(b1 + 7, wood, 0.645, 0.660, 0.380, soft=0.0)
+    eye(240, wood, 0.640, 0.650, 0.420, soft=0.0)
     hold(K("gerwin_crouch"), 85, 240, *G2, talk=[L[1]], sway=0.12)
+    hold(K("fell_sit"), 85, 240, 0.785, 0.952, flip=True, sway=0.10, beat=9)
 
     # ================= sh3 (10s): ông lão gác cổng mở cửa con cho Gerwin
     post_ = plate("postern", "gate_night")
@@ -113,7 +114,7 @@ def build():
 
     # sh6 (32s): "Come, Ermyn" - "I cannot, Gerwin"
     (a4, b4), (a5, b5), (a6, b6) = (span(L[i]) for i in (4, 5, 6))
-    GC, EC = (R[0] - 0.075, 0.470), (E[0] + 0.035, 0.535)                  # tâm cận cảnh của hai người
+    GC, EC = (R[0] - 0.040, 0.470), (E[0] + 0.035, 0.535)                  # tâm cận cảnh của hai người
     def close_g(f0, f1, w0=0.40, w1=0.35):
         eye(f0, door, GC[0], GC[1], w0, soft=0.4)
         eye(f1, door, GC[0], GC[1] - 0.004, w1, soft=0.4)

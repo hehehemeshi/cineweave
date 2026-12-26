@@ -216,6 +216,6 @@ def retouch(name, im, box):
         im[..., 3] = np.where(hole > 0, 0, im[..., 3])
     if name in FIX:
         out, (px, py) = FIX[name](im.astype(np.float32).copy())
-        box = [box[0] - px, box[1] - py, *box[2:]]
+        box = [box[0] - px, box[1] - py, box[0] - px + out.shape[1], box[1] - py + out.shape[0]]
         im = np.clip(np.round(out), 0, 255).astype(np.uint8)
     return im, box
