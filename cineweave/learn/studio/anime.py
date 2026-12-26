@@ -451,7 +451,7 @@ EAR_TRAGUS = ((0.05, 0.54), (0.20, 0.47), (0.17, 0.35))
 EAR_CONCHA = ((0.20, 0.61), (0.40, 0.61), (0.52, 0.46), (0.44, 0.30), (0.28, 0.24), (0.17, 0.36), (0.21, 0.47))
 
 
-EAR_SHOW = 0.25          # mặt ngoài vành tai phải quay về máy quay chừng này thì tai mới ló ra trên tóc; nhìn từ sau thì tóc che
+EAR_SHOW = 0.55          # mặt ngoài vành tai phải quay về máy quay chừng này thì tai mới ló ra trên tóc; nhìn từ sau thì tóc che
 
 
 def _loop(pts, n=48):
