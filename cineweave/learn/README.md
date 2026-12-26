@@ -407,6 +407,10 @@ python turn.py render --pass colour --jobs 4 --force
   đường giữa về phía mặt xa; miệng uốn quanh cung hàm (`face.mouth.wrap`) nên nửa xa ngắn hơn; đỉnh vòm mí dịch theo
   hướng mặt quay và hướng liếc; mày hạ sát mặt (trước nhô 0,05 nên trượt khỏi mắt); sọ có hõm hốc mắt và gò má
   (`head.relief`). So sánh và ảnh đường dựng: `samples/anime_turn_face_construction_v3b.jpg`. Chưa được duyệt.
+- **Bản 3c (2026-12-26), tóc**: mỗi lọn sau tách thành hai lọn con toả chữ V hai bên ngọn lọn mẹ, dài ngắn khác nhau
+  (`anime.lock_children`); dưới mỗi lọn có một lọn trong tông sẫm lộ ra ở khe và ở chân tóc; lọn nằm trên đổ bóng lên
+  lọn dưới; mảng tóc đổ bóng lên áo và khăn; lọn mọc từ đầu rời khỏi đầu dần theo từng đốt nên mép tóc không còn bậc.
+  So sánh bốn khung: `samples/anime_turn_compare_v3c.jpg`. Chưa được duyệt.
 - **Bản 3 (2026-12-26), sau khi học chi tiết mắt–mặt, tóc, bàn tay–cổ–vai, chất liệu và lớp hoàn thiện phim**:
   - Mỗi màu có bốn tông `[nền, bóng, sáng, bóng sâu]` (`anime.tones`); bóng sâu chỉ ở chỗ vừa khuất đèn vừa bị che.
   - Mắt là chồng mảng phẳng: dải bóng mí, đáy tròng sáng hai lớp, vân tròng, quầng con ngươi, viền tròng, ba đốm

@@ -383,6 +383,19 @@ class TestAnimeRig(unittest.TestCase):
         self.assertGreater(x_at(peak(0.7)), x_at(peak(0.0)))              # đỉnh mí dịch về phía mặt hướng tới
         self.assertLess(x_at(peak(-0.7)), x_at(peak(0.0)))
 
+    def test_back_locks_fork_into_child_locks_over_a_dark_inner_layer(self):
+        import numpy as np
+        l = next(x for x in self.C.locks if x["kind"] == "back")
+        sp = np.stack([np.zeros(34), np.linspace(0, -l["len"], 34), np.zeros(34)], axis=1)
+        kids, under = self.an.lock_children(sp, l, 0)
+        self.assertEqual(len(kids), 2)
+        self.assertFalse(under.is_empty)
+        tips = [k[1][-1] for k in kids]
+        self.assertGreater(abs(tips[0][0] - tips[1][0]), 0.2 * l["w"])    # hai ngọn con toả ra hai bên
+        self.assertNotAlmostEqual(tips[0][1], tips[1][1], places=2)        # dài ngắn khác nhau
+        for g, lf, rt, sgn in kids:
+            self.assertLess(np.linalg.norm(lf[0] - rt[0]), 0.01)           # lọn con mọc ra từ một điểm, không có mép vuông
+
     def test_film_finish_keeps_size_and_leaves_the_face_readable(self):
         import finish
         from PIL import Image, ImageDraw

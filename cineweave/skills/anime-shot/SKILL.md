@@ -147,6 +147,15 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
 - Brows sit on the face surface (`BROW_LIFT`); lifted forward they slide off the eyes when the head turns.
 - The far outline dips at the eye socket and fills at the cheek (`head.relief`).
 
+## 5e. Long hair as parent and child locks
+
+- Each back lock keeps its body; in the lower half two child locks grow out of it and fan in a V beside the parent
+  tip, with different lengths (`anime.lock_children`). The hem reads as staggered tips, not one wedge.
+- A dark inner lock is drawn under each parent first and shows only in the gaps between tips.
+- An upper lock casts a narrow shadow on the locks under it; the hair mass casts a shadow on coat and scarf.
+- Every added shape (child lock, inner lock, shadow) must start tapered from zero. A square start shows up as a
+  staircase on the outline. Check the hair edge in a Blender still, not only in the preview.
+
 ## 6. Drawing rules learned the hard way
 
 - **Hair cap and free locks must read as one mass.** Fill the gap between the cap silhouette and the lock roots
@@ -192,16 +201,16 @@ python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:charac
 
 ## Limits today
 
-- The user has not approved any version; her stated target is anime feature-film finish and version 3 is not there.
+- The user has not approved any version; her stated target is anime feature-film finish and version 3c is not there.
 - No legs or feet in the anime rig (shots are framed from the thigh up). No ears, no fingers.
-- Hair is still stiff ribbons with detail added on top: no parent mass with forking child clumps, no dark inner
-  layer showing through gaps.
+- Hair: back locks now fork into child locks over a dark inner layer, but the crown is still one flat mass with a
+  few streaks, bangs are not grouped into three masses round a parting, and locks do not twist.
 - Shadows are computed from the solids, not designed shapes; shadow colours are not hue-shifted per base colour.
 - The painted background is noise and primitives that only hold up out of focus.
 - Compositing is done in sRGB, with a single-stage rim and no lens fringe.
 - Lines: no ink pools at junctions, no broken (lost-and-found) contour on the lit side yet.
 - No deltoid or trapezius mass (the scarf hides it); the clasped hands have no gripping and held roles.
-- Version 3 exists as four key stills and a face crop; the 10 s shot has not been re-rendered or checked for flicker.
+- Version 3c exists as four key stills; the 10 s shot has not been re-rendered or checked for flicker.
 - The result is generated Grease Pencil, not a hand-posable `.blend` rig.
 - Video lessons cannot be downloaded from a cloud session (YouTube asks for a sign-in). Learn from written sources
   through the reader brief (`briefs/reader.md`), or have the user supply transcripts.

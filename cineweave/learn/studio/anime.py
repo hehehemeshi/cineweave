@@ -471,6 +471,50 @@ def lock_width(n, w0, kind="hair"):
     return np.full(n, w0)                              # dải khăn: rộng đều
 
 
+def lock_children(sp, l, li):
+    """Lọn mẹ -> hai lọn con toả chữ V ở nửa dưới (ngọn lọn mẹ là ngạnh giữa) và một lọn trong nằm dưới.
+    Trả về (children, under): children = [(polygon, mép trái, mép phải, chỉ số bắt đầu tách)], under = polygon."""
+    p = P2(sp)
+    N = len(p)
+    tg = np.gradient(p, axis=0)
+    tg = tg / np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+    nr = np.stack([-tg[:, 1], tg[:, 0]], axis=1)
+    idx = np.arange(N, dtype=float)
+    w0 = l["w"]
+    t0 = 0.44 + 0.07 * (li % 3)
+    lens = ((0.90, 0.83), (0.81, 0.93), (0.95, 0.86))[li % 3]
+
+    def path(t, off):
+        q = np.stack([np.interp(t * (N - 1), idx, p[:, k]) for k in (0, 1)], axis=1)
+        n_ = np.stack([np.interp(t * (N - 1), idx, nr[:, k]) for k in (0, 1)], axis=1)
+        n_ = n_ / np.maximum(np.linalg.norm(n_, axis=1, keepdims=True), 1e-9)
+        return q + n_ * off[:, None]
+
+    def body(t):                                       # bề rộng thân lọn mẹ khi chưa thuôn ngọn
+        root = np.clip(t / 0.24, 0, 1)
+        return w0 * (0.85 + 0.25 * np.sin(t * math.pi * 0.7)) * (0.15 + 0.85 * root * root * (3 - 2 * root))
+
+    kids = []
+    s_ = np.linspace(0, 1, N)
+    for sgn, Lk in zip((1.0, -1.0), lens):
+        t = s_ * Lk
+        u = np.clip((t - t0) / (1 - t0), 0, 1)
+        off = sgn * (body(t) * 0.30 * (1 - 0.40 * u) + w0 * 0.13 * u ** 1.6)
+        grow = np.clip((t - (t0 - 0.10)) / 0.16, 0, 1) ** 0.7       # lọn con mọc ra từ trong lọn mẹ, không bắt đầu bằng mép vuông
+        wc = body(t) * 0.42 * grow * (1 - s_ ** 2.6) ** 0.8 + 0.002
+        off = off * (0.80 + 0.20 * grow)
+        a0 = int(np.searchsorted(t, t0 - 0.10))
+        g, lf, rt = ribbon(path(t, off)[a0:], wc[a0:])
+        kids.append((g, lf, rt, sgn))
+    # lọn trong: nằm dưới lọn mẹ, chỉ lệch dần ra ở nửa dưới nên phần trên giấu hẳn trong mảng tóc; hai đầu đều thuôn
+    t = np.linspace(0.42, 0.97, N)
+    q = np.linspace(0, 1, N)
+    sg = 1.0 if li % 2 else -1.0
+    under = ribbon(path(t, sg * body(t) * (0.10 + 0.30 * q ** 1.3)),
+                   body(t) * 0.50 * np.clip(q / 0.35, 0, 1) ** 0.8 * (1 - q ** 2.4) ** 0.8 + 0.002)[0]
+    return kids, under
+
+
 # ====================================================================== vẽ đầu
 
 def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None, cap=None, cover_up=None, behind=None):
@@ -1116,21 +1160,40 @@ class Character:
                     g, left, right = ribbon(sp, w)
                     if name == "C":                      # phần lọn còn ôm vỏ tóc không được lòi ra ngoài mảng tóc trên đầu
                         m = 12 if l["kind"] == "back" else 7
-                        parts, i0 = [], 0
-                        for i1, grow in ((m - 6, 0.004), (m - 5, 0.012), (m - 4, 0.025), (m - 3, 0.045), (m - 2, 0.07), (m - 1, 0.10)):
-                            if i1 - i0 >= 1:                 # lọn rời dần khỏi mảng tóc trên đầu, không bật ra thành bậc
-                                parts.append(ribbon(sp[max(i0 - 1, 0):i1 + 1], w[max(i0 - 1, 0):i1 + 1])[0].intersection(capC.buffer(grow)))
-                                i0 = i1
-                        parts.append(ribbon(sp[i0 - 1:], w[i0 - 1:])[0])
-                        g = unary_union(parts).buffer(0.002).buffer(-0.002)
+                        parts = []
+                        reach = float(np.linalg.norm(np.diff(P2(sp)[:m + 5], axis=0), axis=1).sum())      # tới đốt m + 4 thì lọn không thể xa đầu hơn chừng này
+                        for i1 in range(1, m + 5):           # lọn rời dần khỏi mảng tóc trên đầu: nới từng đốt một, không thành bậc
+                            grow = 0.004 + reach * float(np.clip((i1 - (m - 7)) / 11.0, 0, 1)) ** 2.6
+                            parts.append(ribbon(sp[max(i1 - 2, 0):i1 + 1], w[max(i1 - 2, 0):i1 + 1])[0].intersection(capC.buffer(grow)))
+                        parts.append(ribbon(sp[m + 3:], w[m + 3:])[0])
+                        g = unary_union(parts).buffer(0.014).buffer(-0.014)
                         ups.append(ribbon(sp[:17], w[:17])[0].intersection(g))
                     else:                                # lọn mọc sau đầu: phần gốc cũng nối liền vào mảng tóc trên đầu
                         backs.append(ribbon(sp[:12], w[:12])[0])
                     geo[name].append((kind, l, sp, g, left, right))
         cover = unary_union([x[3] for x in geo["C"] if x[3] is not None]) if geo["C"] else None
 
+        drawn = {"hair": Polygon(), "over": Polygon()}
+
         def draw_slot(name):
             tails = [x for x in geo[name] if x[0] == "tail"]
+            forks = {}
+            for kind, l, sp, g, left, right in geo[name]:
+                if kind != "tail" and l["kind"] == "back":
+                    forks[id(l)] = lock_children(sp, l, self.locks.index(l))
+            mass = [x[3] for x in geo[name] if x[0] != "tail"] + [k[0] for f in forks.values() for k in f[0]]
+            if mass and name in ("B", "C"):
+                # bóng của mảng tóc đổ lên áo và khăn: tóc là lớp nằm trên, phải tách khỏi vải bên dưới
+                U = unary_union(mass).buffer(0.0)
+                off = cast2 * 0.055
+                cast_ = affinity.translate(U, off[0], off[1]).difference(U).difference(drawn["hair"]).difference(drawn["over"])
+                art.shade(cast_.intersection(torso).difference(scarf), "coat", within=torso)
+                art.shade(cast_.intersection(scarf), "scarf", within=scarf)
+            for f in forks.values():                         # lớp tóc trong: sẫm, lộ ra ở khe giữa các lọn và các ngọn
+                gu = f[1].difference(drawn["over"])
+                art.fill(gu, "hair", line=False)
+                art.shade(gu, "hair", within=gu)
+                art.shade(gu, "hair", within=gu, tone="sh2")
             for i, (kind, l, sp, g, left, right) in enumerate(geo[name]):
                 if kind == "tail":
                     self._tail(art, sp, l, L, st.get("t", 0.0), self.tails.index(l))
@@ -1140,26 +1203,25 @@ class Character:
                         art.fill(kp, "scarf", lw=0.9)
                         art.shade(so.smooth(kn.dark(L, 0.0), 0.03), "scarf", within=kp)
                     continue
-                if l["kind"] == "back":                # ngọn lọn tách đôi: một nhánh mảnh rẽ khỏi lọn ở phần ba cuối
-                    li = self.locks.index(l)
-                    a0 = int(len(sp) * (0.52 + 0.06 * (li % 3)))
-                    sgn = 1.0 if li % 2 else -1.0
-                    t_ = np.linspace(0, 1, len(sp) - a0)
-                    nr = np.gradient(P2(sp), axis=0)[a0:]
-                    nr = np.stack([-nr[:, 1], nr[:, 0]], axis=1)
-                    nr = nr / np.maximum(np.linalg.norm(nr, axis=1, keepdims=True), 1e-9)
-                    off = sgn * (w[a0:] * 0.30 + l["w"] * 0.26 * t_ ** 1.6)
-                    sub = P2(sp)[a0:] + nr * off[:, None]
-                    keep_ = max(4, int(len(sub) * (0.80 + 0.05 * (li % 4))))
-                    sub = sub[:keep_]
-                    ws = l["w"] * 0.24 * (1 - np.linspace(0, 1, keep_) ** 1.8) + 0.003
-                    gs, sl, sr = ribbon(sub, ws)
-                    art.fill(gs, "hair", line=False)
-                    outer = sl if sgn > 0 else sr
-                    art.line(outer[2:], lw=LW["form"], col="line_hair", taper=(0.3, 0.2), zone=(0.1, 0.2))
-                    inner_ = sr if sgn > 0 else sl
-                    art.line(inner_[len(inner_) // 2:], lw=LW["form"], col="line_hair", clip=gs.difference(g.buffer(0.002)).buffer(0.004),
-                             taper=(0.3, 0.2), zone=(0.1, 0.2))
+                if id(l) in forks:                     # hai lọn con toả chữ V hai bên ngọn lọn mẹ
+                    for gc, lf, rt, sgn in forks[id(l)][0]:
+                        gc = gc.difference(drawn["over"])
+                        art.fill(gc, "hair", line=False)
+                        dark = lf if (lf[len(lf) // 2] - rt[len(rt) // 2]) @ L[:2] < 0 else rt
+                        lite = rt if dark is lf else lf
+                        art.shade(so.poly(np.vstack([dark, (dark + (lite - dark) * 0.42)[::-1]])), "hair", within=gc)
+                        # ngọn lọn mẹ nằm trên lọn con: đổ một dải bóng hẹp xuống lọn con
+                        art.shade(affinity.translate(g, cast2[0] * 0.022, cast2[1] * 0.022).intersection(gc).difference(g), "hair",
+                                  within=gc, tone="sh2")
+                        clipc = gc.difference(g.buffer(-0.002)).buffer(0.004)
+                        for edge in (lf, rt):
+                            art.line(edge[3:], lw=LW["form"], col="line_hair", clip=clipc, taper=(0.3, 0.2), zone=(0.1, 0.2))
+                if not drawn["hair"].is_empty:             # lọn nằm trên đổ bóng lên các lọn đã vẽ bên dưới
+                    rmp = np.clip((np.arange(len(left)) - 17) / 8.0, 0, 1)[17:, None] ** 0.8   # chỉ phần lọn đã rời khỏi đầu mới đổ bóng
+                    mid_, half_ = (left[17:] + right[17:]) / 2, (left[17:] - right[17:]) / 2 * rmp
+                    free = so.poly(np.vstack([mid_ + half_, (mid_ - half_)[::-1]]))
+                    art.shade(affinity.translate(free, cast2[0] * 0.040, cast2[1] * 0.040).difference(g).intersection(drawn["hair"]),
+                              "hair", within=drawn["hair"])
                 art.fill(g, "hair", line=False)
                 k = (12 + (i * 5) % 7) if l["kind"] == "back" else 8
                 far = left if (left[k] - right[k]) @ L[:2] < 0 else right
@@ -1184,6 +1246,7 @@ class Character:
                     ctr = P2(sp)[c0_:c1_]
                     tt_ = np.linspace(0, 1, c1_ - c0_)[:, None]
                     art.line(sd[c0_:c1_] + (sd[c0_:c1_] - ctr) * (0.9 * tt_ ** 1.4), lw=0.42, col="line_hair", taper=(0.1, 0.1), zone=(0.2, 0.5))
+                drawn["hair"] = unary_union([drawn["hair"], g] + ([k[0] for k in forks[id(l)][0]] if id(l) in forks else [])).buffer(0.0)
 
         draw_slot("A")
         # nét dựng: trục thân, đường vai, xương tay và khớp
@@ -1242,6 +1305,7 @@ class Character:
         # đầu
         o = draw_head(art, H, Xh, e, L, {"bang": st.get("bang")}, cover=cover, cap=capC, cover_up=unary_union(ups) if ups else None,
                       behind=unary_union(backs) if backs else None)
+        drawn["over"] = o["head"]
         draw_slot("C")
         if o["facing"] > 0.12:
             draw_brows(art, H, Xh, e, o["head"])

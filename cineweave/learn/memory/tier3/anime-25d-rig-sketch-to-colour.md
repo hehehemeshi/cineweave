@@ -172,6 +172,11 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     chính diện, 25 độ, 43 độ trước khi xuất khung.
     (sk:head-three-quarter-far-side-compression, sk:head-ball-brow-and-centre-lines,
     sk:face-nose-dot-mouth-line-by-view)
+39. **Tóc dài là lọn mẹ tách thành lọn con**: mỗi lọn sau giữ nguyên thân, tới nửa dưới thì hai lọn con mọc ra từ
+    trong thân và toả chữ V hai bên ngọn lọn mẹ, dài ngắn khác nhau, để chân tóc là hàng ngọn so le chứ không phải
+    một mũi nhọn. Vẽ trước một lớp lọn trong tông sẫm, chỉ lộ ở khe giữa các ngọn. Lọn nằm trên đổ một dải bóng
+    hẹp lên lọn dưới; cả mảng tóc đổ bóng lên áo và khăn. Mọi hình phụ (lọn con, lọn trong, bóng) phải bắt đầu
+    thuôn từ số không: mép cắt vuông sẽ hiện thành bậc thang ở đường bao.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
@@ -233,18 +238,18 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
 - [ ] Bản phim: mặt không cháy sáng, viền sáng chỉ ở phía mặt trời, không có quầng trắng quanh cả người, phông nhoè
       hơn nhân vật, hạt và tuyết giống hệt khi ghép lại cùng một khung.
 
-## Chưa làm được ở bản 3
-- Người dùng chưa duyệt bản 3 (2026-12-26); đích cô ấy nêu là mức anime điện ảnh, bản 3 chưa tới đó.
-- Tóc vẫn là các dải cứng mang thêm chi tiết: chưa đổi sang "khối mẹ sinh 2–4 lọn con mở chữ V", chưa có lớp tóc
-  trong sẫm lộ qua khe, tóc mái chưa gom thành ba khối theo đường ngôi.
+## Chưa làm được ở bản 3c
+- Người dùng chưa duyệt bản nào (2026-12-26); đích cô ấy nêu là mức anime điện ảnh, bản 3c chưa tới đó.
+- Tóc: lọn sau đã có lọn con và lớp tóc trong, nhưng mảng tóc trên đỉnh đầu vẫn phẳng, tóc mái chưa gom thành ba
+  khối theo đường ngôi, lọn chưa xoắn.
 - Chưa có tai, ngón tay, chân; vai chưa có khối cơ delta và cơ thang (khăn đang che); hai bàn tay chắp sau lưng
   chưa phân vai tay nắm – tay được nắm.
-- Đường bao mặt chưa có chỗ lõm ở ngang mắt và chỗ phồng má ở phía xa; chưa chọn mức chi tiết theo cỡ mắt trên khung.
+- Chưa chọn mức chi tiết theo cỡ mắt trên khung.
 - Bóng vẫn là hình tính từ khối, chưa "thiết kế" thành mảng có đảo sáng; màu bóng chưa xoay sắc độ theo từng màu.
 - Phông vẽ bằng nhiễu và hình cơ bản, nhoè mạnh để che: chưa chịu được khi đứng nét. Chưa tính ghép trong không
   gian tuyến tính, chưa có viền sáng hai tầng, chưa có lệch màu ở rìa ống kính.
 - Chưa có chỗ nét tụ mực ở góc khuất và nét bao phía sáng đứt quãng.
-- Chưa xuất lại cả 10 giây ở bản 3: mới có bốn khung chính và một ô cận mặt; chưa soát nhấp nháy khi chuyển động.
+- Chưa xuất lại cả 10 giây ở bản 3c: mới có bốn khung chính; chưa soát nhấp nháy khi chuyển động.
 
 ## Chỗ các nguồn nói khác nhau
 - **Số đầu của thiếu nữ**: 6 (justcolor), 5–6 (MediBang), 6,5 (painterartist). Hồ sơ đang dùng 6.
