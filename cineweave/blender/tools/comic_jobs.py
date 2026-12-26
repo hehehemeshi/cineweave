@@ -58,6 +58,11 @@ HURT = NOSWORD + BLOOD
 
 
 def job(out, images, prompt, w=768, h=1152, seed=7, **kw):
+    """Hai ảnh mẫu thì mỗi ảnh phải nhỏ lại (ref_area) và tranh ra không quá 1056x704, kẻo card 16 GB hết bộ nhớ."""
+    if isinstance(images, list) and len(images) > 1:
+        kw.setdefault("ref_area", 262144)
+        k = min(1.0, (1056 * 704 / (w * h)) ** 0.5)
+        w, h = round(w * k / 32) * 32, round(h * k / 32) * 32
     return dict(out=out, images=images if isinstance(images, list) else [images], prompt=prompt, w=w, h=h, seed=seed, **kw)
 
 
@@ -545,6 +550,12 @@ RUNS["s2-2-bower2"] = [
             "visible; the boy holds the cup with his own right hand." + SAME_WB, 1152, 768),
     ],
 ]
+# s2-2-pairs: các tấm có hai ảnh mẫu của ba đợt trên bị hết bộ nhớ card, vẽ lại với ảnh mẫu nhỏ hơn; kèm vòng khuôn mặt Wulfric.
+_find = lambda run, name: next(j for rnd in RUNS[run] for j in rnd if j["out"] == name)
+RUNS["s2-2-pairs"] = [[_find("s2-2-bower2", n) for n in ("wulfric_bed", "wulfric_sleep", "wulfric_bed_b")]
+                      + [_find("s2-2-house", n) for n in ("ragnald_ride", "soldier_ride")],
+                      RUNS["s2-2-bower2"][1]]
+
 
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
