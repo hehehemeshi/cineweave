@@ -422,7 +422,8 @@ python turn.py render --pass colour --jobs 4 --force
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.
   Ba video mẫu và hai bảng khung đã xuất lại (240 khung mỗi lớp, không có khung nhảy); bảng trước và sau:
   `samples/anime_turn_headturn_v6.jpg`. Còn lại: một bậc nhỏ trên đường bao tóc bên trái ở khung 66–75 (có từ trước).
-  Chưa được duyệt. Chưa sửa: khối sọ phía sau-dưới vẫn là một mặt chéo từ chẩm tới cằm (không có góc hàm và gáy riêng),
+  Người dùng trả lời "Quay đầu đúng rồi": đoạn quay đầu đã được nhận; chuyển động của cả cảnh thì chưa được xét.
+  Chưa sửa: khối sọ phía sau-dưới vẫn là một mặt chéo từ chẩm tới cằm (không có góc hàm và gáy riêng),
   tóc che nên không thấy.
 - **Găng tay và tay áo (2026-12-26)**: người dùng chọn sửa tay và quần áo. Găng tay thành thân tròn có vòm đầu găng và
   múi ngón cái ngắn (trước là khối hộp với ngón cái dài như ngón tay đang chỉ); dải bóng dọc tay áo thuôn ở vai, khuỷu,
