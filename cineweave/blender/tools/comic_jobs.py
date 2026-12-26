@@ -32,6 +32,7 @@ SRC = {
     "gerwin_defy": "comic-v7/gerwin_defy.png", "ermyn_bed_plead": "comic-v7/ermyn_bed_plead.png",
     # cảnh s2-1: Gerwin sau đêm bị đánh (tấm mẫu gốc đã bỏ chuôi gươm, tóc dính máu khô; làm bằng mã, không đưa vào phim)
     "gerwin_hurt": "comic-v8/gerwin_hurt.png", "fell_sit": "comic-v3/fell.png",
+    "child": "comic-v6/child.png", "ermyn_stool": "comic-v10/ermyn_stool.jpg", "ermyn_walk": "comic-v10/ermyn_walk.jpg",
     "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
 }
 
@@ -487,6 +488,63 @@ RUNS["s2-2-bower"] = [
 RUNS["s2-2-house"][1] += [again("s2-2-house", n) for n in ("ragnald_ride", "odric_offer", "bg_bower")]
 RUNS["s2-2-bower"].append([again("s2-2-bower", n) for n in ("touch_awake", "touch_sleep", "posset", "ermyn_walk")])
 
+
+# s2-2-bower2: vẽ lại sau khi soát đợt s2-2-bower. Wulfric của đợt trước mặt trắng như giấy, nét khác các bản vẽ khác, nên vẽ lại từ
+# chính đứa trẻ của s1-1 (cùng một nét); Ermyn đứng nói vẽ từ tấm ngồi ghế (tấm đạt nhất: mặt tĩnh, không nước mắt), vì từ tấm
+# khoác áo thì ra mặt khóc và thừa tay. Các cảnh chạm tay, cho uống vẽ rời từng người rồi mới ghép lúc dựng: bản vẽ đôi hay sai người.
+SAME_C = (" Keep exactly the drawing style of the pictures: the same fine ink lines, the same naturalistic face with small "
+          "realistic eyes, hatching and flat colouring. His skin is pale but a natural warm flesh colour, not white paper. The boy "
+          "has exactly two arms and two hands. Plain cream paper background, no text.")
+SAME_WB = (" Keep exactly the same boy with the same face and hair, the same pillow, coverlet and bed, and exactly the same drawing "
+           "style, ink line work, hatching and colouring. He has exactly two arms and two hands. Plain cream paper background, no "
+           "text.")
+INBED = ("Put the boy from Picture 1 into the bed of Picture 2 instead of the woman. The woman is gone. He is a thin sickly boy of "
+         "eight with the same face as in Picture 1, but his hair is pale flaxen blond and there are faint shadows under his eyes. He "
+         "wears the same cream linen shirt. ")
+RUNS["s2-2-bower2"] = [
+    [
+        job("wulfric_bed", ["child", "ermyn_bed"], INBED + "He half sits, half lies in the bed with his back against the big white "
+            "pillow, facing right in three-quarter view, and a thick brown fur coverlet instead of the grey blanket covers him up to "
+            "the waist; his two thin hands lie on the fur. His mouth is closed and he looks to the right, weak but curious." + SAME_C,
+            1152, 768),
+        job("wulfric_bed_b", ["child", "ermyn_bed"], INBED + "He half sits, half lies in the bed with his back against the big white "
+            "pillow, facing right in three-quarter view, and a thick brown fur coverlet instead of the grey blanket covers him up to "
+            "the waist; his two thin hands lie on the fur. His mouth is closed and he looks to the right, weak but curious." + SAME_C,
+            1152, 768, seed=23),
+        job("wulfric_sleep", ["child", "ermyn_bed"], INBED + "He lies asleep on his back, his head sunk in the middle of the big white "
+            "pillow, his face turned up and a little toward the viewer, his eyes closed, his lips slightly parted. A thick brown fur "
+            "coverlet instead of the grey blanket covers him up to the ribs; one small hand lies loose on the fur." + SAME_C, 1152, 768),
+        job("ermyn_tell", "ermyn_stool", "Draw this same young woman standing up straight instead of sitting, seen in the same "
+            "three-quarter view turned to the right; there is no stool. Her two arms hang down and her two hands are folded together in "
+            "front of her belt. Her face is grave, cold and steady, her chin raised, her mouth open as she speaks, looking to the "
+            "right. No tears and no sweat." + SAME_K),
+        job("ermyn_cold", "ermyn_stool", "Draw this same young woman standing up straight instead of sitting, seen in the same "
+            "three-quarter view turned to the right; there is no stool. The grey cloak is closed all round her body and hides her left "
+            "arm; only her right hand is visible, holding the edges of the cloak together at her breast. Her face is proud and cold, "
+            "her chin raised, her mouth open as she speaks, looking to the right. No tears and no sweat." + SAME_K),
+        job("ermyn_touch", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view, but leaning forward "
+            "to the right, her head bowed, and stretching her right arm out in front of her to the right and a little down, the palm "
+            "of the hand flat and turned down as if it lay on something low; her other hand rests in her lap. Her eyes are lowered to "
+            "her outstretched hand, her brow is puzzled as if she listens, her mouth closed. No tears and no sweat." + SAME_K),
+        job("ermyn_smell", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view, but leaning a little "
+            "forward with her head tilted, her eyes narrowed, suspicious and unsure, looking down to the right, her nostrils flared, "
+            "her mouth closed, both hands in her lap. No tears and no sweat." + SAME_K),
+        job("ermyn_know", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view, but leaning forward "
+            "to the right and stretching her right arm out in front of her to the right and a little down, the palm of the hand flat "
+            "and turned down as if it lay on something low; her other hand grips the edge of her cloak. Her head is up, her face hard "
+            "and shocked, her eyes wide and fixed, her lips pressed thin. No tears and no sweat." + SAME_K),
+    ],
+    [
+        job("wulfric_ask", "wulfric_bed", "Change only the boy's face: he looks up to the right at someone standing beside the bed, "
+            "with a small worried frown, his mouth open as he asks a question." + SAME_WB, 1152, 768),
+        job("wulfric_up", "wulfric_bed", "Change only the boy's face and position a little: he lies back with his head on the pillow, "
+            "his face turned up to the right, his eyes wide open and curious, his mouth closed, and both hands lie on the fur "
+            "coverlet." + SAME_WB, 1152, 768),
+        job("wulfric_drink", "wulfric_bed", "Change only the boy's face: he drinks from a small plain cup made of yellow cow horn that "
+            "is held to his lips, the rim of the cup at his mouth, his eyes lowered to the cup. No other person and no other hand is "
+            "visible; the boy holds the cup with his own right hand." + SAME_WB, 1152, 768),
+    ],
+]
 
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
