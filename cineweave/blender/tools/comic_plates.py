@@ -63,7 +63,18 @@ P = {
                  palette=[((8, 8, 10), (8, 8, 10)), ((253, 253, 253), (246, 228, 204)), ((67, 108, 177), (168, 180, 193)),
                           ((255, 249, 220), (238, 232, 210)), ((245, 180, 180), (243, 202, 176)), ((250, 70, 80), (243, 128, 88)),
                           ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (142, 145, 153))]),
+    # s2-2: căn buồng trên tháp Greyhallow lúc chập tối; ánh than đỏ gắt được kéo về cam ấm cho hợp ánh bếp ở các cảnh trước
+    "bower": dict(src="comic-v10/bg_bower.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.55),
 }
+
+
+def ember(im, k):
+    """Ánh than đỏ rực -> cam ấm và dịu bớt: đổi màu các vùng đỏ no, k = mức đổi (0..1). Nét mực và vùng tối giữ nguyên."""
+    f = im.astype(np.float32)
+    b, g, r = f[..., 0], f[..., 1], f[..., 2]
+    red = np.clip((r - np.maximum(g, b)) / 120.0, 0, 1) * k
+    out = np.dstack([b * (1 - 0.10 * red), g + 0.42 * (r - g) * red, r * (1 - 0.16 * red)])
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def luma(im):
@@ -471,6 +482,14 @@ def build(name):
         ext = frost_grade(ext, p["frost"], p)
     if p.get("palette"):
         ext = repaint(ext, p["palette"])
+    if p.get("ember"):
+        ext = ember(ext, p["ember"])
+        # phần nền nối thêm (gương của nền gốc) soi lại vệt sáng của lò than và cọng cói: đưa về màu đá trong bóng tối
+        low = ext[h + top - 12:].astype(np.float32)
+        warm = np.clip((low[..., 2] - low[..., 0] + 6) / 8.0, 0, 1)
+        warm = np.clip(cv2.GaussianBlur(cv2.dilate(warm, np.ones((9, 9))), (0, 0), 2), 0, 1)[..., None]
+        stone = np.clip(low.mean(2, keepdims=True) / 62.0, 0, 1) * np.array((45, 32, 31), np.float32)
+        ext[h + top - 12:] = low * (1 - warm) + stone * warm
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 
 
