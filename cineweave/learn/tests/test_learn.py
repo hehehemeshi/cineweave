@@ -457,6 +457,35 @@ class TestAnimeRig(unittest.TestCase):
         starts = np.array([min(np.linalg.norm(np.asarray(it["pts"])[[0, -1]] - W, axis=1)) for it in lines])
         self.assertLess(np.median(starts), 0.22)                                    # các nét xuất phát quanh xoáy tóc
 
+    def test_skin_under_the_ear_runs_into_the_neck_when_the_head_is_in_profile(self):
+        """Đi thẳng xuống từ dái tai lúc đầu quay ngang: da hàm rồi cổ rồi khăn, không có mảng tóc chen vào giữa (tóc chen
+        vào thì góc hàm thành một cục da lơ lửng dưới tai)."""
+        from shapely.geometry import Point
+        an_, H = self.an, self.C.H
+        for f in (72, 73, 74):
+            art, info = self.turn.art_at(f)
+            er = max((an_.ear_shapes(H, info["Xh"], sd) for sd in (-1, 1)), key=lambda e: e["side_z"])
+            xy = np.asarray(er["poly"].exterior.coords)
+            lobe = xy[np.argmin(xy[:, 1])]
+            fills = [(it["col"], self.so.poly(np.asarray(it["pts"])[:, :2])) for it in art.items if it.get("k") == "fill"]
+            seen = []
+            for dy in np.arange(0.02, 0.30, 0.01):
+                pt, top = Point(lobe[0] + 0.01, lobe[1] - dy), None
+                for col, g in fills:
+                    if g.is_valid and g.contains(pt):
+                        top = col
+                seen.append(top)
+            self.assertEqual(seen[0], "skin", f)
+            self.assertNotIn("hair", seen, f)
+
+    def test_eyes_open_in_two_frames_with_the_brows_already_lifting(self):
+        """Khung mở mắt nửa chừng mà mày còn hạ thì đọc thành cái lườm; mày nhấc trước, mí mở trong hai khung."""
+        e77, e78, e79 = (self.turn.pose_at(f)[1] for f in (77, 78, 79))
+        self.assertEqual(e77["open"], 0)
+        self.assertGreaterEqual(e78["open"], 0.5)
+        self.assertEqual(e79["open"], 1)
+        self.assertGreaterEqual(e78["brow"], 0.4)
+
     def test_sleeve_shadow_tapers_to_nothing_at_both_ends(self):
         """Dải bóng của một khúc tay cắt ngang ở hai đầu đọc thành miếng chữ nhật dán lên tay áo; có taper thì hai đầu nhọn."""
         from shapely.geometry import Point

@@ -452,6 +452,8 @@ EAR_CONCHA = ((0.20, 0.61), (0.40, 0.61), (0.52, 0.46), (0.44, 0.30), (0.28, 0.2
 
 
 EAR_SHOW = 0.55          # mặt ngoài vành tai phải quay về máy quay chừng này thì tai mới ló ra trên tóc; nhìn từ sau thì tóc che
+SKIN_ISLAND = 0.005   # đảo da sau tai, dưới dái tai, nhỏ hơn chừng này (đơn vị đầu vuông) thì phủ tóc
+GAP_FILL = 0.018      # phần tô lấp khe giữa mảng tóc trên đầu và gốc lọn tóc chỉ được lấn ra chừng này quanh mép vỏ tóc
 
 
 def _loop(pts, n=48):
@@ -614,10 +616,10 @@ def lock_children(sp, l, li):
 
 # ====================================================================== vẽ đầu
 
-def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None, cap=None, cover_up=None, behind=None):
+def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None, cap=None, cover_up=None, behind=None, keep=None):
     """Vẽ đầu: da mặt, mắt mũi miệng, vỏ tóc, tóc mái. xf: toạ độ đầu -> toạ độ nhân vật.
     e: biểu cảm (open, joy, squint, gaze, smile, mouth, brow, brow_tilt, blush). st: trạng thái tóc mái
-    {'bang': [(dlon, dy)...]}. Trả về dict các hình đã dựng (head, cap, bangs) để phần khác dùng làm vật chắn."""
+    {'bang': [(dlon, dy)...]}. keep: vùng da ngoài khối đầu (cổ sát hàm) mà phần tô lấp khe tóc không được lấn lên. Trả về dict các hình đã dựng (head, cap, bangs) để phần khác dùng làm vật chắn."""
     F, HR = H.face, H.hair
     st = st or {}
     L = np.asarray(light, float)
@@ -627,8 +629,8 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
     fwd = xf.dir((0, 0, 1))
     facing = float(fwd[2])
     H.fcurve = F["curve"] + F.get("curve_side", 2.2) * (1 - max(facing, 0.0)) ** 2
-    out = {"head": head, "facing": facing}
     centre = xf((0, 0.56 - H.PIV, -0.03))
+    out = {"head": head, "facing": facing}
     ears = [ear_shapes(H, xf, sd) for sd in (-1, 1)] if "ear" in H.s else []
     out["ears"] = ears
 
@@ -705,6 +707,7 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
         mass = cap
         cl = lambda g: g.buffer(0.07, join_style=1).buffer(-0.07, join_style=1)
         front = cover_up if cover_up is not None else cover
+        skin_all = head if keep is None or keep.is_empty else unary_union([head, keep])
         pieces = [cap]
         if front is not None and not front.is_empty:
             pieces.append(cl(unary_union([cap, front])))
@@ -712,6 +715,33 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
             jb = unary_union([cap, behind])
             pieces.append(jb.buffer(0.11, join_style=1).buffer(-0.11, join_style=1).difference(behind.buffer(-0.003)).difference(head.buffer(0.012)))
         mass = unary_union(pieces).buffer(0.002).buffer(-0.002)
+        if front is not None and not front.is_empty:
+            # Phép khép kín ở trên lấp khe giữa mép vỏ tóc và gốc lọn (không lấp thì đường bao tóc thành bậc thang). Nhưng trên DA nó
+            # còn bắc cầu giữa lọn tóc bên và các lọn sau ở dưới hàm, thành một mảng tóc che cổ ngay dưới tai (cục da tròn lơ lửng
+            # dưới tai khi đầu quay ngang). Nên trên da mặt và trên cổ sát hàm chỉ lấp sát mép vỏ tóc, rồi bo mép cho hết răng cưa;
+            # ngoài vùng da thì giữ nguyên mảng đã khép kín.
+            both = unary_union([cap, front])
+            on = unary_union([cap, cl(both).difference(both).intersection(cap.buffer(GAP_FILL))])
+            on = unary_union([on, unary_union([on, front]).buffer(0.022, join_style=1).buffer(-0.022, join_style=1).difference(front)])
+            on = on.buffer(-0.010, join_style=1).buffer(0.010, join_style=1).union(cap.buffer(-0.018, join_style=1).buffer(0.016, join_style=1))
+            zone = skin_all.buffer(0.01)
+            mass = unary_union([mass.difference(zone), on.intersection(zone)]).buffer(0.0015).buffer(-0.0015)
+        # đảo da nhỏ lọt giữa các lọn tóc ở quanh và sau tai, dưới dái tai (mặt dưới của khối sọ, chỗ thật ra là gáy): phủ tóc. Mảng da lớn
+        # dưới tai (hàm nối xuống cổ khi đầu quay ngang) thì giữ.
+        fw2 = np.asarray(fwd[:2], float)
+        if np.linalg.norm(fw2) > 0.15:
+            fw2 = fw2 / np.linalg.norm(fw2)
+            low = float(xf((0, 0.30 - H.PIV, 0.0))[1])
+            hide = [mass] + ([cover] if cover is not None and not cover.is_empty else []) + [er["poly"] for er in ears]
+            for pc in so.polys(head.difference(unary_union(hide).buffer(0.003)), 1e-6):
+                c = np.asarray(pc.centroid.coords[0])
+                if pc.area < SKIN_ISLAND and (c - centre[:2]) @ fw2 < 0.06 and c[1] < low:
+                    mass = mass.union(pc.buffer(0.008, join_style=1))
+        # mảnh vụn rời khỏi mảng chính mà nằm trên da (mẩu vỏ tóc thừa dưới chân tóc sau tai) thành một đốm sẫm cạnh góc hàm: bỏ.
+        # Mảnh rời nằm ngoài da (lấp góc lõm trên đường bao tóc) thì giữ.
+        big = [q for q in so.polys(mass, 1e-6) if q.area > 0.004 or not q.intersects(skin_all)]
+        if big:
+            mass = unary_union(big)
         art.fill(mass, "hair", line=False)
         dk = so.close(shell.dark(L, k=-0.05), 0.03)
         if cover is not None and not cover.is_empty:
@@ -1320,7 +1350,7 @@ class Character:
                     geo[name].append((kind, l, sp, g, left, right))
         cover = unary_union([x[3] for x in geo["C"] if x[3] is not None]) if geo["C"] else None
 
-        drawn = {"hair": Polygon(), "over": Polygon()}
+        drawn = {"hair": Polygon(), "over": Polygon(), "neck_top": Polygon()}
 
         def draw_slot(name):
             tails = [x for x in geo[name] if x[0] == "tail"]
@@ -1337,7 +1367,9 @@ class Character:
                 art.shade(cast_.intersection(torso).difference(scarf), "coat", within=torso)
                 art.shade(cast_.intersection(scarf), "scarf", within=scarf)
             for f in forks.values():                         # lớp tóc trong: sẫm, lộ ra ở khe giữa các lọn và các ngọn
-                gu = f[1].difference(drawn["over"])
+                # lớp tóc trong không được ló ra trên phần cổ sát dưới hàm: ở đó lọn mẹ còn ôm đầu (bị cắt theo vỏ tóc) nên
+                # không che được nó, thành một đốm sẫm cạnh góc hàm
+                gu = f[1].difference(drawn["over"]).difference(drawn["neck_top"])
                 art.fill(gu, "hair", line=False)
                 art.shade(gu, "hair", within=gu)
                 art.shade(gu, "hair", within=gu, tone="sh2")
@@ -1444,6 +1476,7 @@ class Character:
         # bóng tầng hai sát dưới hàm: chỗ cổ gặp cằm khuất hẳn, tối hơn phần cổ còn lại
         jaw = so.soften(H.skull.moved(Xh).outline(), 0.004)
         art.shade(affinity.translate(jaw, -L[0] * 0.02, -0.075).intersection(neck), "skin", within=neck, tone="sh2")
+        drawn["neck_top"] = neck.intersection(jaw.buffer(0.12))
         # khăn quàng: vòng quanh cổ
         art.fill(scarf, "scarf", lw=1.05)
         art.shade(unary_union(so.polys(so.smooth(ring.dark(L, 0.0), 0.035), 0.012)), "scarf", within=scarf)
@@ -1451,7 +1484,7 @@ class Character:
         draw_slot("B")
         # đầu
         o = draw_head(art, H, Xh, e, L, {"bang": st.get("bang")}, cover=cover, cap=capC, cover_up=unary_union(ups) if ups else None,
-                      behind=unary_union(backs) if backs else None)
+                      behind=unary_union(backs) if backs else None, keep=drawn["neck_top"])
         drawn["over"] = o["head"]
         draw_slot("C")
         # tai bên gần, nhìn từ trước hoặc ngang: tóc sau vén ra sau tai nên tai nằm trên các lọn tóc sau; lọn tóc bên và tóc
