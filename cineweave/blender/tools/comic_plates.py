@@ -70,6 +70,14 @@ P = {
     "bowerdoor": dict(src="comic-v10/bg_bowerdoor.jpg", top=0.0, bottom=0.0, ground=None, ember=0.55, straw=True, lift=1.4, deep=(64, 58, 56), dim=(0.62, 0.50, 0.47)),
     "stair": dict(src="comic-v10/bg_stair.jpg", top=0.0, bottom=0.0, ground=None, dim=(0.62, 0.58, 0.55)),
     "gate": dict(src="comic-v10/bg_gate.jpg", top=0.0, bottom=0.0, ground=None, ember=0.35),
+    # s2-3: nửa đêm không trăng (murk): sân thành (cổng khép: khoảng trời trong vòm cổng tô tối, close), bìa rừng; hai phông vẽ riêng
+    "gate_night": dict(src="comic-v10/bg_gate.jpg", top=0.0, bottom=0.0, ground=None, murk=(0.27, 0.165, 0.125), close=(0.66, 0.50, 0.90, 0.705)),
+    "wood_night": dict(like="wood", bottom=0.55, murk=(0.115, 0.066, 0.050), nosun=(0.710, 0.285, 0.125),
+                       palette=[((8, 8, 10), (8, 8, 10)), ((253, 253, 253), (214, 214, 210)), ((67, 108, 177), (206, 208, 208)),
+                                ((255, 249, 220), (168, 168, 172)), ((245, 180, 180), (168, 168, 172)), ((250, 70, 80), (168, 168, 172)),
+                                ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (120, 124, 134))]),
+    "postern": dict(src="comic-v11/bg_postern.jpg", top=0.0, bottom=0.0, ground=None, murk=(0.60, 0.48, 0.42)),
+    "stair_torch": dict(src="comic-v11/bg_stair_torch.jpg", top=0.0, bottom=0.0, ground=None, ember=0.40),
 }
 
 
@@ -455,6 +463,27 @@ def moon(im, cx, cy, r):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
+def murk(ext, p):
+    """Đêm không trăng: bớt màu, nhân sắc xanh tối; cửa sổ đỏ của tháp vẫn sáng. Làm sau khi phóng to: phóng một bức tranh đã
+    tối thì model phóng ảnh tự bày ra các vệt đen loang trong mảng tối."""
+    H, W = ext.shape[:2]
+    f = (ext.astype(np.float32) / 255) ** 2.2
+    red = np.clip((ext[..., 2].astype(np.float32) - np.maximum(ext[..., 0], ext[..., 1]) - 95) / 40, 0, 1)
+    red[int(0.30 * H):] = 0
+    red = np.clip(cv2.GaussianBlur(cv2.morphologyEx(red, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), W / 720), 0, 1)[..., None]
+    g = f.mean(2, keepdims=True)
+    dark = (f * 0.35 + g * 0.65) * np.array(p["murk"], np.float32)
+    if p.get("close"):
+        u0, v0, u1, v1 = p["close"]
+        hole = np.zeros((H, W), np.float32)
+        sl = np.s_[int(v0 * H):int(v1 * H), int(u0 * W):int(u1 * W)]
+        e = ext[sl].astype(np.float32)
+        hole[sl] = (e[..., 2] - e[..., 0] > 26)
+        hole = cv2.GaussianBlur(cv2.dilate(hole, np.ones((3, 3))), (0, 0), W / 1000)[..., None]
+        dark = dark * (1 - hole) + np.array((0.0045, 0.0032, 0.0030), np.float32) * hole
+    return (np.clip(dark * (1 - red) + f * red, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
+
+
 def build(name):
     p = P[name]
     if p.get("like"):
@@ -489,6 +518,29 @@ def build(name):
         ext = repaint(ext, p["palette"])
     if p.get("ember"):
         ext = ember(ext, p["ember"])
+    if p.get("murk"):
+        H, W = ext.shape[:2]
+        if p.get("nosun"):                                                 # mặt trời và quầng hồng (u, v, bán kính; theo bề ngang) -> màu trời cùng dòng
+            u, v, rad = (x * W for x in p["nosun"])
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            y = luma(ext)
+            col = np.median(ext[:, int(0.10 * W):int(0.30 * W)].astype(np.float32), axis=1)[:, None]
+            near = np.clip((rad * 1.6 - np.hypot(xx - u, yy - v)) / (0.03 * W), 0, 1)
+            a = near * np.clip((y - 112) / 14, 0, 1)
+            a[int(0.345 * W):] = 0
+            ext = ext * (1 - a[..., None]) + col * a[..., None]
+            ext = ext * (1 - near[..., None]) + ext.mean(2, keepdims=True) * near[..., None]          # hết sắc nắng trên thân cây
+            firs, rng2 = np.zeros((H, W), np.uint8), np.random.default_rng(4)    # hàng linh sam đen che chỗ mặt trời, nối với rừng ở bên phải
+            base = int(0.372 * W)
+            for k, uu in enumerate(np.arange(0.655, 0.80, 0.0135)):
+                top, x = int((0.292 - 0.040 * k / 10 + rng2.uniform(-0.016, 0.012)) * W), int(uu * W)
+                n = 9
+                for q in range(n):                                          # từng tầng cành: răng cưa như hàng cây vẽ sẵn
+                    y0, y1 = top + (base - top) * q / n, top + (base - top) * (q + 1.35) / n
+                    hw = 0.0022 * W + 0.0125 * W * (q + 1) / n
+                    cv2.fillPoly(firs, [np.array([[x, y0], [x + hw, y1], [x + hw * .4, y1 - 2], [x - hw * .4, y1 - 2], [x - hw, y1]], np.int32)], 255, cv2.LINE_AA)
+            m = (firs / 255.0) * np.clip((y - 100) / 20, 0, 1)
+            ext = (ext * (1 - m[..., None]) + np.array((26, 22, 20), np.float32) * m[..., None]).astype(np.uint8)
     if p.get("roof"):                                                      # model vẽ sao lên khoảng tối giữa các xà nhà: tô lại đen
         up = ext[:round(p["roof"] * w)]
         star = (up.min(2) > 62).astype(np.uint8)
@@ -536,9 +588,11 @@ def main():
             print(name, "chưa có bản vẽ gốc", src, "nên bỏ qua")
             continue
         ext, meta[name] = build(name)
-        small.append(ext)
+        dark = {**P[P[name].get("like", name)], **P[name]}
+        small.append(murk(ext, dark) if dark.get("murk") else ext)
         if not sheet:
             big = enlarge_cached(ext)
+            big = murk(big, dark) if dark.get("murk") else big
             cv2.imwrite(str(OUT / f"{name}.jpg"), big, [cv2.IMWRITE_JPEG_QUALITY, 90])
             # bản mờ (cỡ một nửa): hậu cảnh mất nét cho các cận cảnh, nơi nét vẽ của phông bị phóng to hơn nét nhân vật
             soft = cv2.GaussianBlur(cv2.resize(big, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), (0, 0), SOFT * big.shape[1] / 2)
