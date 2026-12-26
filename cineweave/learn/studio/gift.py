@@ -53,7 +53,7 @@ BOARD = [(50, "1 · Toàn cảnh (3,3 s)", "Đêm Giáng Sinh. Sao đi về\ntro
          (700, "9 · Kết (3,3 s)", "Tạo dáng, vẫy chào.\nChữ: Merry Christmas.")]
 
 DOWN_F, DOWN_N = (-70.0, -95.0), (-110.0, -80.0)          # hai tay buông (nhìn thẳng)
-UP_F, UP_N = (48.0, 72.0), (132.0, 108.0)                 # hai tay giơ chữ V
+UP_F, UP_N = (38.0, 58.0), (142.0, 122.0)                 # hai tay giơ chữ V
 OUT_F, OUT_N = (-28.0, -18.0), (-152.0, -162.0)           # hai tay dang ngang, hơi chúc xuống
 
 
@@ -71,7 +71,7 @@ def jump(t, t0, dur=20, height=0.55):
     if not 0 <= u <= 1.15:
         return 0.0, 0.0
     air = 4 * (u - 0.25) / 0.5 * (1 - (u - 0.25) / 0.5) if 0.25 < u < 0.75 else 0.0
-    crouch = 0.22 * bump(u / 0.3) * (u < 0.3) + 0.20 * bump((u - 0.72) / 0.43) * (u >= 0.72)
+    crouch = 0.13 * bump(u / 0.3) * (u < 0.3) + 0.12 * bump((u - 0.72) / 0.43) * (u >= 0.72)
     return height * air, crouch
 
 
@@ -100,7 +100,7 @@ def tracks():
             kw["arm_n"] = mix_arm(kw["arm_n"], acting.reach(win, kw, "n", (kw["x"] + 0.42, 2.05)), pop)
             kw["arm_f"] = mix_arm(kw["arm_f"], acting.reach(win, kw, "f", (kw["x"] + 0.62, 2.18)), pop)
         bend = ramp(t, 208, 224) * (1 - ramp(t, 262, 270))          # cúi xuống hộp quà, rồi bật dậy khi ánh sáng tràn ra
-        back = ramp(t, 262, 272)
+        back = ramp(t, 260, 267)
         kw["lean"] += -13.0 * bend + 5.0 * back * (1 - ramp(t, 284, 294))
         kw["crouch"] += 0.20 * bend
         kw["head_tilt"] += -3.0 * bend
@@ -133,8 +133,8 @@ def tracks():
             a = ramp(t, 0, 6) * (1 - ramp(t, 16, 22))               # tay bên trái hình đưa lên ngắm
             b = ramp(t, 16, 22) * (1 - ramp(t, 30, 36))             # tay bên phải hình
             c = ramp(t, 28, 34) * (1 - ramp(t, 40, 46))             # nhấc chân xem giày
-            kw["arm_n"] = mix_arm(mix_arm(DOWN_N, OUT_N, 0.6), (165.0, 100.0), a)
-            kw["arm_f"] = mix_arm(mix_arm(DOWN_F, OUT_F, 0.6), (15.0, 80.0), b)
+            kw["arm_n"] = mix_arm(mix_arm(DOWN_N, OUT_N, 0.6), (-168.0, 148.0), a)   # tay duỗi ra bên, bàn tay ngang vai: ngắm tay áo
+            kw["arm_f"] = mix_arm(mix_arm(DOWN_F, OUT_F, 0.6), (-12.0, 32.0), b)
             kw["head_tilt"] = 7.0 * a - 7.0 * b
             kw["gaze"] = (-0.8 * a + 0.8 * b - 0.5 * c, 0.2 * (a + b) - 0.9 * c)
             kw["pitch"] = -0.5 * c
@@ -196,7 +196,7 @@ def tracks():
         kws.append(kw)
     faces = acting.face_track([(0, 0, awe), (24, 6, curious), (64, 4, laugh), (96, 8, happy), (141, 4, laugh), (181, 6, happy),
                                (221, 4, laugh), (262, 6, happy), (300, 4, laugh), (345, 6, happy), (370, 6, laugh)],
-                              blinks=(40, 90, 176, 256, 330, 392))
+                              blinks=(10, 90, 176, 256, 330, 392))
     poses = motion.soften(elf, [elf.pose(kw, **faces(i)) for i, kw in enumerate(kws)])
     for i, p in enumerate(poses):
         out[SWAP + i] = (p, "elf")
