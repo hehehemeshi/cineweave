@@ -417,6 +417,10 @@ python turn.py render --pass colour --jobs 4 --force
   cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
   (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
   So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
+- **Video 10 giây lớp phim (2026-12-26)**: người dùng chọn phương án A (tỉ lệ bản 3f) trên bảng bốn phương án rồi yêu cầu xuất
+  video. `samples/anime_turn_film.mp4` (240 khung, 1080x1920, 24 hình/giây), bảng 24 khung `samples/anime_turn_film_frames.jpg`.
+  Hai lỗi tìm ra khi soát trước và sau khi xuất, đã sửa: gai dài ở đuôi khăn (khung 1 và 5) và mẩu da nhọn sau hàm lộ dưới chân
+  tóc (khung 76-77). Bản phác (`anime_turn_sketch.mp4`) và bản màu cũ chưa xuất lại với nhân vật mới. Chưa được duyệt.
 - **Bản 3f (2026-12-26), tỉ lệ khuôn mặt**, sau khi người dùng trả lời "mắt đúng nhưng tỉ lệ mặt sai" và chọn "mặt quá
   bè ngang", "nửa dưới mặt quá dài": bề ngang đầu từ 0,80 xuống 0,73 chiều cao đầu, hàm cong dáng trứng, chân mũi và
   miệng hạ xuống (chân mũi tới cằm từ 1,9 xuống 1,4 lần mắt tới chân mũi), mặt trước phẳng hơn để mắt xa nằm trong
