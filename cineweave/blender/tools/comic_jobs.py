@@ -34,6 +34,10 @@ SRC = {
     "gerwin_hurt": "comic-v8/gerwin_hurt.png", "fell_sit": "comic-v3/fell.png",
     "child": "comic-v6/child.png", "ermyn_stool": "comic-v10/ermyn_stool.jpg", "ermyn_walk": "comic-v10/ermyn_walk.jpg",
     "ermyn_touch": "comic-v10/ermyn_touch.jpg", "odric_offer": "comic-v10/odric_offer.jpg",
+    # cảnh s2-3: Gerwin với rìu, Ermyn đứng, Wulfric trong giường, cầu thang
+    "gerwin_gone": "comic-v9/gerwin_gone.jpg", "gerwin_axe_walk": "comic-v9/gerwin_axe_walk.jpg", "gerwin_kneel": "comic-v9/gerwin_kneel.jpg",
+    "ermyn_tell": "comic-v10/ermyn_tell.jpg", "wulfric_bed": "comic-v10/wulfric_bed.jpg", "bg_stair": "comic-v10/bg_stair.jpg",
+    "bg_gate": "comic-v10/bg_gate.jpg",
     "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
 }
 
@@ -571,6 +575,100 @@ RUNS["s2-2-last"] = [[
         "thong, the thumb resting on its lid; the iron keys hang beside it, and behind is only the grey wool of his gown. One single "
         "hand with exactly five fingers. No head, no cup, no other hand. Keep exactly the same drawing style, ink line work, hatching "
         "and colouring, no text.", 768, 1024),
+]]
+
+
+# Cảnh s2-3 (nửa đêm, thành Greyhallow: Gerwin lẻn vào buồng tháp, Ermyn không chịu bỏ đứa bé, Gerwin bị bắt). Hai đợt chạy song song.
+# s2-3-gerwin: Gerwin mang rìu một lưỡi. s2-3-house: hai phông, người gác cổng, Ermyn, Odric, Ragnald, lính, Wulfric khóc.
+# Ermyn luôn ở bên trái nhìn sang phải, Gerwin bên phải nhìn sang trái (trừ khi quay ra phía cửa ở bên phải).
+AXE = " The axe is the same plain wood-axe in every picture: a long wooden handle with one single steel blade on one side."
+SAME_H = (" Keep exactly the same person: the same face, the same short yellow hair with the dark patch of dried blood, the same blue "
+          "cloak, clothes and colours, and exactly the same drawing style, ink line work, hatching and colouring. No sword." + TWO + PAPER)
+RUNS["s2-3-gerwin"] = [[
+    job("gerwin_urge", "gerwin_gone", "Draw this same man standing in the same three-quarter view turned to the left, holding out his "
+        "open left hand to someone at the left, his other hand holding a wood-axe low at his side with the blade down. His eyes are "
+        "urgent and hopeful, his mouth open as he speaks, looking to the left." + AXE + SAME_H),
+    job("gerwin_bitter", "gerwin_gone", "Draw this same man standing stiffly in the same three-quarter view turned to the left, both arms "
+        "hanging down, one hand holding a wood-axe low at his side with the blade down. His face is bitter and pained: brows drawn "
+        "together, eyes hard, his mouth open as he speaks, looking to the left." + AXE + SAME_H),
+    job("gerwin_baffled", "gerwin_gone", "Draw this same man standing in the same three-quarter view turned to the left, his shoulders "
+        "dropped, both arms hanging down, one hand holding a wood-axe loosely at his side with the blade down. His face is sad and at "
+        "a loss: brows raised in the middle, his mouth closed, looking to the left and a little down." + AXE + SAME_H),
+    job("gerwin_crouch", "gerwin_kneel", "Draw this same man crouching on one knee, his body upright, seen in three-quarter view turned "
+        "to the right, a wood-axe lying across his raised knee with one hand on its handle, his other hand stretched out low to the "
+        "right as if resting on the head of a dog that is not in the picture. His face is tired and tender, his mouth open as he speaks "
+        "softly, looking down to the right. No dog." + AXE + SAME_H, 928, 928),
+    job("gerwin_bow", "gerwin_axe_walk", "Draw this same man standing still in three-quarter view turned to the right, holding the "
+        "wood-axe low at his side with the blade down in one hand, his other hand laid on his own breast, his head bowed respectfully to "
+        "someone smaller at the right, his mouth closed, his eyes warm." + AXE + SAME_H),
+    job("gerwin_climb", "gerwin_axe_walk", "Draw this same man climbing stairs, seen from behind in three-quarter back view, going up to "
+        "the right with one foot on a higher step, holding the wood-axe low in one hand and stretching his other hand out to the side "
+        "against a wall; his long blue cloak hangs down his back and he looks up to the right, so that only the edge of his cheek is "
+        "seen. Do not draw the wall or the steps." + AXE + SAME_H),
+    job("gerwin_freeze", "gerwin_axe_walk", "Draw this same man standing motionless in three-quarter view turned to the right, holding "
+        "the wood-axe low at his side with the blade down in one hand, his other arm hanging. His face is startled: eyes wide open, "
+        "mouth closed, looking to the right." + AXE + SAME_H),
+    job("gerwin_hold", "gerwin_axe_walk", "Draw this same man standing with his feet apart in three-quarter view turned to the right, "
+        "holding the wood-axe with both hands across his chest like a bar, ready to block a door. His jaw is set, his eyes blazing, "
+        "his mouth closed, looking to the right." + AXE + SAME_H),
+    job("gerwin_laydown", "gerwin_kneel", "Draw this same man on one knee, seen in three-quarter view turned to the right, bending down and "
+        "laying a wood-axe flat on the ground in front of him at the right with one hand, his other hand open and raised a little to show "
+        "it is empty. His head is lowered, his mouth pressed tight, his eyes down." + AXE + SAME_H, 928, 928),
+    job("gerwin_held", "gerwin_gone", "Draw this same man standing upright facing the viewer and turned a little to the left, his two arms "
+        "held behind his back so that his hands cannot be seen, his chest pushed forward, iron chain fetters round his arms. His face is "
+        "proud and desperate, his hair tumbled over his forehead, his mouth closed, looking to the left." + SAME_H),
+    job("embrace", ["gerwin_gone", "ermyn_tell"], "Draw the man from Picture 1 and the woman from Picture 2 embracing each other, both "
+        "standing, seen from the side, the woman at the left and the man at the right. Her arms are round his neck and her face is "
+        "pressed against his shoulder; he holds her tight with his arms round her back, his head bent down to her hair, his eyes closed. "
+        "Her grey hood has fallen back and her long black braid hangs down her back; she is barefoot, a head shorter than he is. Keep "
+        "both faces, the hair, the clothes and the colours exactly as in the pictures." + PAIR, 768, 1024),
+    job("embrace_b", ["gerwin_gone", "ermyn_tell"], "Draw the man from Picture 1 and the woman from Picture 2 embracing each other, both "
+        "standing, seen from the side, the woman at the left and the man at the right. Her arms are round his neck and her face is "
+        "pressed against his shoulder; he holds her tight with his arms round her back, his head bent down to her hair, his eyes closed. "
+        "Her grey hood has fallen back and her long black braid hangs down her back; she is barefoot, a head shorter than he is. Keep "
+        "both faces, the hair, the clothes and the colours exactly as in the pictures." + PAIR, 768, 1024, seed=23),
+]]
+RUNS["s2-3-house"] = [[
+    job("ermyn_glad", "ermyn_tell", "Draw this same young woman running barefoot to the right, seen in three-quarter view turned to the "
+        "right, both arms stretched out in front of her to embrace someone, her grey cloak and long braid flying behind her, her hood "
+        "fallen back from her head. Her face is overjoyed: a wide trembling smile, shining eyes, looking to the right." + SAME_K),
+    job("ermyn_beg", "ermyn_tell", "Draw this same young woman standing barefoot in the same three-quarter view turned to the right, "
+        "leaning forward and stretching both her open hands out to the right, begging. Her face is frightened and pleading: brows raised, "
+        "eyes wide, her mouth open as she cries out, looking to the right." + SAME_K),
+    job("ermyn_grief", "ermyn_tell", "Draw this same young woman standing in the same three-quarter view turned to the right, both her "
+        "hands clasped tightly together against her breast. Her face is stricken: brows raised in pain, wide wet eyes, one tear on her "
+        "cheek, her mouth closed, looking to the right." + SAME_K),
+    job("odric_cry", "odric_offer", "Draw this same old man standing upright in three-quarter view turned to the left, starting back in "
+        "alarm, holding up a small round horn lantern with a warm yellow light in one raised hand; his other hand is open and empty, "
+        "fingers spread, stretched out in front of him to the left. His eyes are wide open, his brows high, his mouth wide open in a "
+        "shout. No cup. The keys and the little black horn box hang at his girdle." + SAME_M),
+    job("odric_murmur", "odric_offer", "Draw this same old man standing upright in three-quarter view turned to the left, a little stooped, "
+        "his two hands folded humbly together in front of his breast. His face is sad and mild with lowered eyelids, his mouth a little "
+        "open as he murmurs, looking to the left. No cup. The keys and the little black horn box hang at his girdle." + SAME_M),
+    job("ragnald_sword", "ragnald_order", "Draw this same man standing in the same three-quarter view turned to the left, holding a drawn "
+        "long sword in one hand low in front of him with the point toward the ground, his other arm hanging at his side, the scabbard "
+        "empty. His black hair is loose and tumbled as if roused from sleep. His face is dark with cold fury, his mouth open as he "
+        "speaks, looking to the left." + SAME_M),
+    job("soldier_grip", "soldier", "Draw this same soldier without any torch, standing in three-quarter view turned to the left, leaning "
+        "forward and reaching out to the left with both arms, both his hands closed as if he grips a man by the arm; the man is not in "
+        "the picture. His face is grim, his mouth closed, looking to the left. His sword stays in its scabbard at his belt." + SAME_M),
+    job("wulfric_cry", "wulfric_bed", "Change only the boy: he sits up straight in the bed away from the pillow, frightened and crying, his "
+        "brows raised, tears on his cheeks, his mouth open in a cry, looking to the right, both his hands clutching the fur coverlet in "
+        "front of him." + SAME_WB, 1056, 704),
+    job("gateward", "odric", "Using exactly the drawing style of this picture, draw a completely different old man: a small, bent castle "
+        "gate-keeper of seventy with a bald head, a thin short grey beard and a kind wrinkled weathered face. He wears a patched brown "
+        "wool cloak with a hood lying on his shoulders over a dark tunic, a leather belt and old boots. No keys and no horn box. He stands in "
+        "three-quarter view turned to the left, looking up to the left at someone taller, touched and afraid, his mouth closed, one hand "
+        "stretched out to the left in welcome and the other hand holding a small wooden staff." + TWO + PAPER),
+    job("bg_postern", "bg_gate", "Draw a closer place in the same castle in the same drawing style, as a tall upright picture: a high wall "
+        "of big grey stones at night with a small low arched doorway in the middle of the right half of the picture; its narrow plank "
+        "door stands open inward and behind it is a dark yard. At the right edge of the picture is part of a great shut oak gate. Above "
+        "the wall in the upper half of the picture the square tower stands black against the overcast night sky with two narrow windows "
+        "glowing red. The bottom third of the picture is trodden earth and a few stones. Dark blue-grey night, no moon, no lamp." + NIGHT,
+        720, 1280),
+    job("bg_stair_torch", "bg_stair", "Show this exact same stone stair in exactly the same view, but a burning pine torch with an orange "
+        "flame is now fixed in an iron ring on the curved wall in the upper right part of the picture. The torch lights the wall around it "
+        "and the edges of the steps with warm orange light; the rest stays in dark blue-grey shadow." + NIGHT, 720, 1280),
 ]]
 
 

@@ -36,9 +36,10 @@ SR, STEP, LEAD, GAP = 24000, 1000, 0.3, 0.4     # STEP mẫu = 1/24 giây; GAP: 
 # shot mở đầu bằng một quãng diễn không lời: câu đầu vào muộn hơn (giây)
 LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2-1-sh6": 0.6, "s2-1-sh7": 2.2, "s2-1-sh10": 0.5,
          "s2-2-sh1": 1.0, "s2-2-sh2": 1.5, "s2-2-sh3": 2.0, "s2-2-sh4": 2.0, "s2-2-sh5": 3.6, "s2-2-sh6": 1.6, "s2-2-sh7": 1.2,
-         "s2-2-sh8": 2.2, "s2-2-sh9": 3.0, "s2-2-sh10": 1.8}
-GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
-VO_LAST = {"s2-2-sh7"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
+         "s2-2-sh8": 2.2, "s2-2-sh9": 3.0, "s2-2-sh10": 1.8,
+         "s2-3-sh1": 1.2, "s2-3-sh2": 2.6, "s2-3-sh3": 2.4, "s2-3-sh4": 2.0, "s2-3-sh6": 1.5, "s2-3-sh7": 1.2, "s2-3-sh9": 6.5, "s2-3-sh10": 2.0}
+GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6, "s2-3-sh6": 1.4, "s2-3-sh7": 1.6, "s2-3-sh10": 1.3}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
+VO_LAST = {"s2-2-sh7", "s2-3-sh10"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
