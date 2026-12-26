@@ -1,0 +1,24 @@
+{
+ "id": "winter_night",
+ "kind": "set",
+ "name": "Đêm tuyết ven làng",
+ "summary": "Bối cảnh đêm Giáng Sinh ngoài trời, khung dọc 9:16: trời đêm chuyển sắc, sao, trăng tròn bên trái, đồi xa có rừng thông, làng nhỏ với cửa sổ sáng đèn, hàng thông gần, mặt tuyết có gợn, ụ tuyết tiền cảnh, tuyết rơi ba lớp. Có thể đặt một cột đèn đường với quầng sáng ấm trên tuyết. Ánh sáng là ánh trăng pha với đèn đường theo khoảng cách tới cột đèn.",
+ "keywords": "bối cảnh, nền, set, background, đêm tuyết, làng, rừng thông, trăng, cột đèn, tuyết rơi, thị sai, parallax, Giáng Sinh, winter night",
+ "units": "cùng đơn vị với nhân vật; mặt đất nhân vật đứng ở y = 0; khung rộng 9 đơn vị ở cỡ toàn thân",
+ "seed": 11,
+ "sky": ["#4a61a8", "#2b3d7c", "#161f4d", "#0b1030"],
+ "moon_at": [-2.7, 11.4],
+ "houses": [[-7.2, 1.0], [-3.4, 1.25], [3.5, 0.9], [7.2, 1.15], [10.8, 1.0]],
+ "pines": [[-13.5, 2.6], [-9.6, 3.4], [-8.3, 2.2], [-2.6, 3.0], [5.9, 3.6], [7.2, 2.4], [12.0, 3.1]],
+ "lamp": [5.0, 0.45],
+ "snow": "#eef3ff",
+ "snow_shade": "#c2cdee",
+ "light": {
+  "moon": {"lit": [0.95, 0.94, 1.0], "shade": [0.64, 0.63, 0.9], "dir": 122.0, "front": 0.62},
+  "warm": {"lit": [1.0, 0.97, 0.9], "shade": [0.72, 0.56, 0.68], "front": 0.42},
+  "pool": [3.6, 6.5],
+  "shadow_h": 10.0
+ },
+ "layers": {"sky": 0.0, "stars": 0.03, "moon": 0.03, "far": 0.15, "town": 0.3, "windows": 0.3, "mid": 0.6, "ground": 1.0, "pool": 1.0, "lamp": 1.0, "lampglow": 1.0, "foreground": 1.35},
+ "rules": ["Hệ số thị sai: 1.0 là mặt phẳng nhân vật, 0 là dính vào máy quay; lớp càng xa càng đi theo máy quay", "Trong quầng đèn (cách cột đèn dưới 3,6 đơn vị) chỉ có bóng của đèn, ngoài 6,5 đơn vị chỉ có bóng trăng; không bao giờ có hai bóng ngược hướng", "Bóng đèn đổ ra xa cột đèn và về phía máy quay; bóng trăng ngả sang phải", "Bóng trên tuyết dùng màu xanh trời đêm, không ngả tím hồng", "Nhà trong làng đặt tránh nằm ngay sau đầu nhân vật ở các cảnh trung và cận", "Chữ trên phim đặt tránh cột đèn"]
+}

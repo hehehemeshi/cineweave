@@ -16,11 +16,12 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
 | Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được |
 | Nguồn đã học (`notes/`) | 15 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 11 bộ từ bài viết trên web (nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1412 mục, 4664 cạnh: 940 quan sát, 28 lần luyện tập, 229 kỹ năng, 174 khái niệm, 21 playbook, 5 hồ sơ diễn viên |
+| Memory 3 tầng (`mem3/`, `memory/`) | 1421 mục, 4698 cạnh: 940 quan sát, 32 lần luyện tập, 229 kỹ năng, 174 khái niệm, 22 playbook, 9 hồ sơ asset (nhân vật, trang phục, biểu cảm, bối cảnh, đạo cụ) |
 | Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
 | Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
 | Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`, 12 khung của một vòng chạy `samples/motion_run_12_frames.jpg`. Chưa có đi về phía trái, quay người, nhảy |
 | Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`, đổ bóng trước và sau khi sửa `samples/short_shading_before_after.jpg`, `samples/short_ground_shadow_before_after.jpg`, cận mặt `samples/short_shading_closeup.jpg`. Bản nét 1080x1920: `samples/short.mp4` |
+| Asset, quy trình, skill | Bối cảnh `winter_night` và đạo cụ (`snowman`, `street_lamp`) có hồ sơ trong `memory/cast/`; `studio/sets.py`, `props.py`, `acting.py`; quy trình chung `studio/film.py` và khung mẫu `film_template.py`; skill `cineweave/skills/gp-short-film`; bảng asset `samples/assets_sheet.jpg`, bảng phân cảnh của phim mẫu `samples/film_template_board.jpg` |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -312,6 +313,34 @@ python short.py render                  # bản nét 1080x1920; tự chia đoạ
 - Test (`TestShortFilm`): các cảnh liền nhau, Sao có dáng ở mọi khung cần có, xương không đổi dài trong cả phim,
   trang phục đổi đúng ở khung khăn rời cổ, tay xa không vẽ đè lên thân, dải khăn cầm tay không co giãn, bàn chân không lún dưới mặt tuyết, hướng sáng theo đúng
   vị trí cột đèn, da trong bóng không ngả xám, bóng trên tuyết ngả đúng phía và dính vào chân.
+
+### Asset, quy trình và skill dùng lại
+
+Sau phim đầu, phần dùng chung được tách khỏi file phim để phim sau chỉ còn viết phần riêng của nó.
+
+| Thứ | Hồ sơ trong memory | Mã | Gọi |
+|---|---|---|---|
+| Nhân vật, trang phục, biểu cảm | `memory/cast/characters`, `outfits`, `emotions.json` | `studio/cast.py`, `studio/acting.py` | `cast.load("sao", "winter")`, `acting.face(ch, "happy")` |
+| Bối cảnh | `memory/cast/sets/winter_night.json` | `studio/sets.py` | `sets.load("winter_night", lamp=(x, y))`, `lamp=None` là không có cột đèn |
+| Đạo cụ | `memory/cast/props/snowman.json`, `street_lamp.json` | `studio/props.py` | `props.draw_snowman(pen, props.snowman_state(mood=1), f)` |
+| Sân khấu | (dùng hồ sơ bối cảnh) | `film.Stage` trong `studio/film.py` | `st.begin(f, cam)`, `st.prop(...)`, `st.actor(ch, pose)`: tự lo thị sai, tuyết rơi, ánh sáng theo chỗ đứng, bóng tiếp đất và bóng đổ |
+
+```bash
+python assets.py list                    # mọi asset và cách gọi
+python assets.py sheet                   # bảng hình bối cảnh và đạo cụ -> samples/assets_sheet.jpg
+python film.py new <tên>                 # file phim mới từ khung mẫu film_template.py (5 giây, chạy được ngay)
+python film.py <tên> all --draft         # kiểm tra -> bảng phân cảnh -> bản nháp -> bảng khung trích từ file mp4
+python film.py <tên> render              # bản nét; chạy lại chỉ render đoạn còn thiếu
+```
+
+- **Quy trình** (`studio/film.py`): `check`, `still`, `board`, `review`, `render [--draft] [--jobs n]`, `encode`,
+  `sheet`, `all`. `short.py` nay chỉ còn danh sách cảnh, diễn xuất, máy quay, chữ và bảng phân cảnh; `python short.py
+  <lệnh>` vẫn chạy như trước. Khi tách, 7 khung của phim được render lại và so với khung đã duyệt: sai khác 0 điểm ảnh.
+- **Skill** `cineweave/skills/gp-short-film/SKILL.md`: bảng asset, 9 bước từ kịch bản tới bản nét, cách thêm asset,
+  và các quy tắc rút từ những lần người dùng trả bài.
+- **Playbook** `memory/tier3/short-film-flow-script-to-final.md`: cùng quy trình, nằm trong memory để truy hồi.
+- Mới có một bối cảnh và hai đạo cụ. Phim ở bối cảnh khác cần thêm asset trước (cách thêm ghi trong skill).
+- Test: bối cảnh và đạo cụ có hồ sơ, file phim không tự vẽ nền hay đạo cụ, quy trình bắt được lỗi nối cảnh.
 
 ## 4. Cài đặt
 

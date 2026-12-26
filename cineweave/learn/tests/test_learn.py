@@ -256,6 +256,36 @@ class TestShortFilm(unittest.TestCase):
         lifted = s.shadow_on_snow([box(1.5)[0] + [0.0, 0.7]], 0.0, "lamp")   # nhảy lên: bóng rời khỏi vạch chân
         self.assertLess(lifted.bounds[3], -0.05)
 
+    def test_sets_and_props_have_records(self):
+        """Bối cảnh và đạo cụ là asset có hồ sơ: phim chỉ gọi tên, không vẽ lại nền hay đạo cụ trong file phim."""
+        import inspect
+        import props
+        import sets
+        from mem3 import store
+        kinds = {(d["kind"], d["id"]) for d in store.read_assets()}
+        for want in (("set", "winter_night"), ("prop", "snowman"), ("prop", "street_lamp")):
+            self.assertIn(want, kinds)
+        S = sets.load("winter_night")
+        self.assertEqual(tuple(S.lamp), (self.short.LAMP_X, self.short.LAMP_Y))
+        self.assertAlmostEqual(S.lamp_top[1] - S.lamp[1], props.LAMP["proportions"]["bulb_h"])
+        self.assertEqual(sets.load("winter_night", lamp=None).light(0.0).w, 0.0)   # không cột đèn: chỉ còn ánh trăng
+        src = inspect.getsource(self.short)
+        for word in ("gp_object(", "gradient_rect(", "def draw_snowman", "def build_background"):
+            self.assertNotIn(word, src)
+
+    def test_film_flow_checks_a_film(self):
+        """Quy trình chung (film.py): phim hiện có và khung mẫu đều qua bước kiểm tra; lỗi nối cảnh bị bắt."""
+        import types
+        import film
+        import film_template
+        self.assertEqual(film.check(self.short), [])
+        self.assertEqual(film.check(film_template), [])
+        bad = types.SimpleNamespace(NAME="bad", FPS=24, SHOTS=[("a", 1, 10), ("b", 12, 20)], END=20, BOARD=[(30, "x", "")],
+                                    TEXTS=[("t", 5, 40, 0.5, 60, 0.5)])
+        self.assertEqual(len(film.check(bad)), 3)
+        self.assertEqual(film.shot_at(self.short.SHOTS, 109), ("s2", 0, 108))
+        self.assertTrue(film.out(self.short, "mp4", True).endswith("short_draft.mp4"))
+
     def test_contact_shadows_are_thin(self):
         import cast
         self.assertLess(cast.GAPS["arm_body"], cast.GAPS["head_body"])

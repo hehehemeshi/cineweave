@@ -1,0 +1,78 @@
+---
+name: gp-short-film
+description: Make or change a code-drawn 2D short film (Blender Grease Pencil, vertical 9:16) in cineweave/learn - from a script to a storyboard, a draft, a self-review and the full-quality mp4 - using the persisted cast (character Sao, outfits, emotions), reusable sets and props, and the shared pipeline in studio/film.py. Use when the user asks for a new short film, clip or scene with the existing character, a new outfit / emotion / prop / background ("asset"), a fix to drawing, shading or motion in a film, or says "phim ngắn", "dựng phim", "vẽ hoạt hình", "animation", "nhân vật Sao", "bối cảnh", "đạo cụ", "bảng phân cảnh", "render bản nét".
+---
+
+# Code-drawn 2D short film (cineweave/learn)
+
+Everything is drawn by Python code in Blender Grease Pencil and rendered headless. The character, her outfits, the
+set and the props are **assets with a record in memory**; a film file only says who is where, doing what, in which
+frame. Never redraw an asset inside a film file: load it by name, or add a new asset first.
+
+Run from `cineweave/learn/studio` with the repo venv: `../../../.venv/bin/python <file> ...`.
+
+## The assets
+
+| Kind | Record (`cineweave/learn/memory/cast/`) | Code | Use |
+|---|---|---|---|
+| Character | `characters/sao.json` (bone lengths, face, hair, palette, drawing rules) | `cast.py` | `cast.load("sao", "winter")` |
+| Outfit | `outfits/<id>.json` | `cast.py` | second argument of `cast.load` |
+| Emotion | `emotions.json` (named presets) | `acting.py` | `acting.face(ch, "happy")`, `acting.face_track(...)` |
+| Set | `sets/winter_night.json` (layers, parallax, light, rules) | `sets.py` | `sets.load("winter_night", lamp=(x, y))` or `lamp=None` |
+| Prop | `props/snowman.json`, `props/street_lamp.json` | `props.py` | `props.draw_snowman(pen, props.snowman_state(mood=1), f)` |
+| Walk / run | (parameters in `motion.py`) | `motion.py` | `motion.travel(n, lambda f: (run, walk))`, feet stay planted |
+
+`python assets.py list` prints every asset; `python assets.py sheet` renders the sets and props; `python cast.py
+sheet sao` renders the character sheets. Read the record's `rules` before drawing with an asset: they hold the
+corrections the user already asked for (proportions, arm layering, shading).
+
+## The flow
+
+1. **Recall.** From `cineweave/learn`: `python -m mem3 query "<what the film needs>"` and read the playbooks it
+   returns (`memory/tier3/*.md`); `short-film-flow-script-to-final` is the one for this flow.
+2. **Script.** A short table like `studio/short_script.md`: shot, frames (24 per second), camera, action, emotion.
+   30 to 60 seconds is 720 to 1440 frames; one idea per shot.
+3. **Film file.** `python film.py new <name>` copies `film_template.py`. Fill in `SHOTS`, `tracks()` (poses per
+   frame), `camera()`, `build()` (put set, props and actors on `film.Stage`), `TEXTS`, `BOARD`. `studio/short.py`
+   is the full example (9 shots, two characters, a hand-held prop, an outfit change).
+4. **Check without rendering.** `python film.py <name> check` (shots contiguous, texts and board inside the film,
+   the film's own `check()`), and `python -m unittest discover -s tests` from `cineweave/learn`.
+5. **Storyboard.** `python film.py <name> board` → `out/<name>_board.jpg`. Look at it at full size. Send it to
+   the user when the staging is new.
+6. **Draft.** `python film.py <name> render --draft` (540x960, about 1 minute per second of film), then
+   `python film.py <name> sheet --draft`. Close frames for acting: `python film.py <name> review a b step`.
+7. **Self-review, then the user's verdict.** Open every sheet and several frames at full size. Look for: body
+   proportions and arm layering, a face that goes grey or half dark, cast shadows that point the wrong way or float,
+   feet sliding, text touching a prop. Fix and re-render before sending. The user approves each version herself;
+   do not start the full render before she has approved the draft.
+8. **Final.** `python film.py <name> render` (1080x1920, about 4 frames a minute with two jobs: a 36 s film takes
+   3.5 to 4 hours; run it in the background, a re-run renders only the missing chunks), then `sheet`, check the
+   printed size, frame count and duration, review the frames taken from the mp4 itself, copy the mp4 to
+   `cineweave/learn/samples/`, commit and send.
+9. **Learn.** Log the result: `PYTHONPATH=. python -c "from mem3 import consolidate as c; c.practice(task, ids,
+   outcome, note, sample)"` with the `pb:` and `as:` ids used, then `python -m mem3 build` and
+   `python -m mem3 train --epochs 300`. A correction from the user goes into the asset record's `rules` and, when
+   it is a method, into a playbook.
+
+Changing only the on-screen text needs no render: edit `TEXTS` and run `encode` (text is composited at encode time).
+
+## Adding an asset
+
+- **Outfit or emotion:** add the JSON record (copy a sibling), then `python cast.py sheet sao` and look at it.
+- **Prop:** a record in `memory/cast/props/` (proportions, palette, states, rules) and a `draw_<prop>(pen, state, f)`
+  function in `props.py` that draws around the origin with the pen's light. Put it on stage with
+  `st.prop(x, y, lambda pen: props.draw_<prop>(pen, state, f))`: contact shadow and cast shadow come from the stage.
+- **Set:** a record in `memory/cast/sets/` and a class in `sets.py` with `build_background()` (layers with a
+  parallax factor), `light(x, y)` and `shadow_on_snow(...)` or its equivalent for that ground.
+- Add the new id to `PANELS` in `assets.py` when it should appear on the asset sheet, run the tests, rebuild memory.
+
+## Rules that came from the user's reviews
+
+- One uniform comic style; check every drawing at full size before showing it.
+- Same character in every shot: only outfit and emotion change. Bones never stretch (`cast.py check sao`).
+- Arms: shoulder to fingertip is shorter than hip to neck; in three-quarter view the far arm is drawn behind the body.
+- Light has a place: inside the lamp's pool the shade and the ground shadow come from the lamp only, outside it from
+  the moon only; skin in shade stays skin-coloured; contact shadows are thin bands.
+- Films are vertical 9:16.
+- A refactor of shared drawing code must leave approved films unchanged: re-render a few frames and compare them
+  with the stored frames pixel for pixel.
