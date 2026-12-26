@@ -194,6 +194,11 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
   fill; near ear seen from behind goes under the hair; near ear seen from the front or side goes after the back
   locks (hair tucked behind it) minus the side lock and temple bangs, which grow in front of it. With long hair
   falling over the ear, a profile is only a slab of hair with the jaw sticking out.
+- **Mittens are a round body with a short thumb lobe.** Narrow at the wrist, widest at the knuckles, domed tip built
+  from enough slices that the outline does not facet; thumb about a quarter of the body length, joined by a web. A
+  long straight thumb reads as a pointing finger.
+- **Taper the shadow band along a limb at every end** (shoulder, elbow, wrist). Cut square, it reads as a rectangle
+  pasted on the sleeve.
 - **Hair on the skull needs a crown.** Parting lines start around one whorl point at the top back, ease onto their
   meridians, run in groups of uneven length and never meet. Hair shadows follow each lock; a big shadow shape cut
   across the locks reads as a black block.

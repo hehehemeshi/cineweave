@@ -208,6 +208,13 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     từng lọn tóc sau bắt đầu từ ngang ụ chẩm và mở rất chậm. Đã thử và bỏ: một mảng bóng lớn dưới gáy cắt ngang các
     lọn (thành một khối đen chữ nhật, viền răng cưa thì giống con sâu) và các mảng bóng hình nêm ở đỉnh đầu (thành
     vết đen lốm đốm cạnh vệt sáng). Bóng trên tóc phải đi theo từng lọn, không cắt ngang chúng.
+45. **Găng tay liền ngón là một thân tròn với một múi ngón cái ngắn**: thân hẹp ở cổ tay, rộng nhất ở hàng khớp, đầu găng
+    là một vòm tròn dựng bằng nhiều lát (ít lát thì đường bao gãy thành lục giác); tiết diện gần ê-líp. Ngón cái mọc từ
+    mép lòng bàn tay gần cổ tay, chếch khoảng 30 độ, dài chừng một phần tư thân găng, nối với thân bằng một màng cong.
+    Ngón cái dài và thẳng đọc thành ngón tay đang chỉ.
+46. **Dải bóng dọc ống tay phải thuôn ở các đầu**: bóng của một khúc tay là dải dọc mép khuất sáng; để nó cắt ngang ở
+    khuỷu hay cổ tay thì thành một miếng chữ nhật dán lên tay áo. Cho dải thuôn về không ở vai, khuỷu và cổ tay
+    (`solid.tube_dark(..., taper=(đầu, cuối))`).
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
