@@ -356,7 +356,8 @@ quy trình trên; phần mới:
   khung nên động tác đặt thẳng theo số khung. File phim có hàm `audio(path)` thì `film.py encode` tự ghép nhạc.
 - **Lớp riêng của phim**: `st.extra(tên, độ sâu, glow=...)` và `st.prop(..., layer=...)` cho hiệu ứng, đạo cụ đứng
   trước nhân vật.
-- Hiện có bản nháp `samples/gift_draft.mp4` (540x960, có nhạc) và `samples/gift_board.jpg`; chưa render bản nét.
+- Bản nét `samples/gift.mp4` (1080x1920, 720 khung, 30 giây, có nhạc), bản nháp `samples/gift_draft.mp4` (540x960) và `samples/gift_board.jpg`.
+- Bản nét mất khoảng 4 giờ trên máy 4 nhân không GPU (chừng 3 khung/phút). `render` chạy lại sẽ tiếp tục từ khung còn thiếu.
 
 ## 4. Cài đặt
 
