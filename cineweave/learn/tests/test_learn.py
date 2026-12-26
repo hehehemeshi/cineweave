@@ -386,7 +386,7 @@ class TestAnimeRig(unittest.TestCase):
     def test_back_locks_fork_into_child_locks_over_a_dark_inner_layer(self):
         import numpy as np
         l = next(x for x in self.C.locks if x["kind"] == "back")
-        sp = np.stack([np.zeros(34), np.linspace(0, -l["len"], 34), np.zeros(34)], axis=1)
+        sp = np.stack([np.zeros(34), np.linspace(0, -1.4, 34), np.zeros(34)], axis=1)
         kids, under = self.an.lock_children(sp, l, 0)
         self.assertEqual(len(kids), 2)
         self.assertFalse(under.is_empty)
