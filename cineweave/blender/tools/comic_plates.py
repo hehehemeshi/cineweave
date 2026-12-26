@@ -64,10 +64,10 @@ P = {
                           ((255, 249, 220), (238, 232, 210)), ((245, 180, 180), (243, 202, 176)), ((250, 70, 80), (243, 128, 88)),
                           ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (142, 145, 153))]),
     # s2-2: căn buồng trên tháp Greyhallow lúc chập tối; ánh than đỏ gắt được kéo về cam ấm cho hợp ánh bếp ở các cảnh trước
-    "bower": dict(src="comic-v10/bg_bower.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.55),
-    "bower_night": dict(src="comic-v10/bg_bower_night.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.45, roof=0.1075),
+    "bower": dict(src="comic-v10/bg_bower.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.55, lift=0.13),
+    "bower_night": dict(src="comic-v10/bg_bower_night.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.45, roof=0.1075, lift=0.13),
     # ba phông khổ dọc vẽ sẵn đủ cao, không nối thêm: cửa buồng tháp nhìn từ trong, cầu thang xoáy, sân thành trước cổng
-    "bowerdoor": dict(src="comic-v10/bg_bowerdoor.jpg", top=0.0, bottom=0.0, ground=None, ember=0.55, straw=True, dim=(0.62, 0.50, 0.47)),
+    "bowerdoor": dict(src="comic-v10/bg_bowerdoor.jpg", top=0.0, bottom=0.0, ground=None, ember=0.55, straw=True, lift=1.4, deep=(64, 58, 56), dim=(0.62, 0.50, 0.47)),
     "stair": dict(src="comic-v10/bg_stair.jpg", top=0.0, bottom=0.0, ground=None, dim=(0.62, 0.58, 0.55)),
     "gate": dict(src="comic-v10/bg_gate.jpg", top=0.0, bottom=0.0, ground=None, ember=0.35),
 }
@@ -498,6 +498,16 @@ def build(name):
         green = np.clip((f[..., 1] - np.maximum(f[..., 0], f[..., 2]) + 2) / 10.0, 0, 1) * (np.abs(f[..., 1] - f[..., 0]) > 12)
         dry = np.dstack([f[..., 1] * 0.42, f[..., 1] * 0.86, f[..., 1] * 1.12])
         ext = np.clip(f * (1 - green[..., None]) + dry * green[..., None], 0, 255).astype(np.uint8)
+    if p.get("lift"):                                                      # khoảng đen kịt lớn (giữa các xà nhà, lòng cửa): nâng lên màu
+        f = ext.astype(np.float32)                                         # đá trong bóng tối, để tóc đen, áo choàng đen đứng trước đó vẫn thấy hình
+        black = (ext.max(2) < 30).astype(np.uint8)
+        gap = cv2.dilate(cv2.morphologyEx(black, cv2.MORPH_OPEN, np.ones((23, 23), np.uint8)), np.ones((41, 41), np.uint8))
+        gap &= cv2.erode(black, np.ones((7, 7), np.uint8))                  # chừa lại nét mực viền quanh khoảng ấy
+        gap[int(p["lift"] * w):] = 0
+        if p["ground"] == "floor":                                         # nóc giường chạm trổ ở bên phải: không đụng tới
+            gap[int(0.097 * w):, int(0.755 * w):] = 0
+        g = cv2.GaussianBlur(gap.astype(np.float32), (0, 0), 1.0)[..., None]
+        ext = np.clip(f * (1 - g) + np.array(p.get("deep", (40, 30, 28)), np.float32) * g, 0, 255).astype(np.uint8)
     if p.get("dim"):                                                       # nhân màu (BGR): phông vẽ sáng quá so với căn buồng tối
         f = ext.astype(np.float32)
         warm = np.clip((f[..., 2] - f[..., 0]) / 60.0, 0, 1)[..., None]    # chỗ hắt ánh than thì giữ sáng hơn

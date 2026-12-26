@@ -143,7 +143,7 @@ def build():
     eye(a6 - 3, door, 0.250, 0.700, 0.400, soft=0.5)
     eye(a7 - 6, door, 0.250, 0.700, 0.370, soft=0.5)
     hold(D("wulfric_bed", key="wul5"), 733, a6 - 4, *BD, sway=0.0, nod=0, breathe=0.003)
-    hold(D("wulfric_ask"), a6 - 3, a7 - 6, *BD, talk=[L[6]], sway=0.0, nod=0, breathe=0.003)
+    hold(D("wulfric_bed", key="ask5"), a6 - 3, a7 - 6, *BD, talk=[L[6]], sway=0.0, nod=0, breathe=0.003)
     OF = (0.640, 1.010)
     eye(a7 - 5, door, 0.555, 0.605, 0.460, soft=0.4)
     eye(912, door, 0.550, 0.605, 0.420, soft=0.4)

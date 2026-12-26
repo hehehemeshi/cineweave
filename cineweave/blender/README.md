@@ -1,4 +1,4 @@
-# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2 và s2-1)
+# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2, s2-1 và s2-2)
 
 Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
 Blender lo bố cục, máy quay và ghép lớp.
@@ -9,24 +9,25 @@ Phim mẫu, đều 1080×1920, có giọng đọc, phụ đề, nhép miệng:
 - `samples/s1-1_truyen-tranh.mp4`: cả cảnh s1-1 (ban ngày, 144 giây, 10 shot).
 - `samples/s1-2_truyen-tranh.mp4`: cả cảnh s1-2 (nửa đêm, 148 giây, 11 shot, 13 người và 3 con vật).
 - `samples/s2-1_truyen-tranh.mp4`: cả cảnh s2-1 (rạng đông sương giá, 101 giây, 10 shot).
+- `samples/s2-2_truyen-tranh.mp4`: cả cảnh s2-2 (thành Greyhallow, buồng trên tháp, 175 giây, 10 shot).
 
 | Phần | Cách làm |
 |---|---|
 | Tranh | Phông nền và nhân vật cùng một nét truyện tranh (mực đen, màu phẳng), vẽ một lần bằng Qwen-Image-Edit-2509 trên GPU của Kaggle (`design/colab/cell.py`; danh sách bản vẽ của từng đợt khai trong `tools/comic_jobs.py`, ghép thành `design/colab/run.py`). Bản vẽ gốc: `samples/thiet-ke/comic-v*/`. Mỗi dáng là một bản vẽ riêng, vẽ theo tấm chuẩn của nhân vật để giữ mặt, tóc, trang phục |
 | Làm nét | `tools/upscale4x.py`: Real-ESRGAN bản anime, chạy CPU |
 | Hình cắt rời | `tools/comic_cutouts.py` tách nền giấy → `art/comic/ch/`. Điểm ảnh ở mép hình lấy lại màu nét mực (không thì trong cảnh đêm quanh tóc, áo đen có một viền xám lấm tấm màu giấy). Từ một hình cắt còn làm ra hình khác mà không vẽ lại: lính đổi màu râu tóc để một đoàn người không lặp mặt (bảng `TONE`), con vật nhắm mắt (bảng `EYES`). Vật vẽ kèm trong bản vẽ mà phông đã có (mảng cột gỗ trước mũi dao) thì bỏ đi, giữ tay và dao (bảng `STRIP`); bóng gạch dưới chân (`CLEAR`), mắt bị bỏ trắng (`FILL`), màu lông chó (`FUR`) cũng chỉnh ở bước này |
-| Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/`. Phông đêm (`yard_night`, `door_night`) là chính phông ban ngày nhuộm ánh trăng, thêm sao và trăng bằng mã. Phông sương giá của s2-1 (`yard_dawn`, `yard_sun`, `door_dawn`) cũng là phông ban ngày: cỏ và mái cỏ đổi sang màu sương muối, nhuộm ánh rạng đông hoặc nắng sớm (bảng `FROSTS`). Chuồng bò và bìa rừng là tranh mới, đổi bảng màu (`palette`) cho khớp các phông đó. Hai khung chèn (dấu vó ngựa, tấm bản đồ vạch trên sương) vẽ bằng mã: `tools/comic_ground.py`. Đạo cụ nhỏ vẽ bằng mã: `tools/comic_props.py` (cánh cửa đóng; bóng gầm giường loang ra nền nhà, để gầm giường không thành một thanh đen cắt ngang khung cận cảnh; hơi nước trên miệng giếng; cột vết khía ba mươi và hai mươi chín) |
-| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên; hàm nhô ra trước cổ thì da cổ giãn theo khi hàm nâng lên (`sink`), nét mực bị đứt thì vá lại (`ink`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 hình một giây |
-| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng |
-| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+| Phông nền dọc | `tools/comic_plates.py` nối thêm trời và đất vào tranh 16:9, kèm bản mờ `*_soft.jpg` cho cận cảnh → `art/comic/bg/`. Phông đêm (`yard_night`, `door_night`) là chính phông ban ngày nhuộm ánh trăng, thêm sao và trăng bằng mã. Phông sương giá của s2-1 (`yard_dawn`, `yard_sun`, `door_dawn`) cũng là phông ban ngày: cỏ và mái cỏ đổi sang màu sương muối, nhuộm ánh rạng đông hoặc nắng sớm (bảng `FROSTS`). Chuồng bò và bìa rừng là tranh mới, đổi bảng màu (`palette`) cho khớp các phông đó. Hai khung chèn (dấu vó ngựa, tấm bản đồ vạch trên sương) vẽ bằng mã: `tools/comic_ground.py`. Buồng tháp của s2-2 có hai phông, hai hướng máy (`bower` nhìn về cửa sổ và giường, `bowerdoor` nhìn ra cửa), bản khuya `bower_night`; bước này dịu ánh than đỏ gắt về cam (`ember`), nâng các khoảng đen kịt lên màu tối để tóc đen, áo đen đứng trước vẫn thấy hình (`lift`). Đạo cụ nhỏ vẽ bằng mã: `tools/comic_props.py` (cánh cửa đóng; bóng gầm giường loang ra nền nhà, để gầm giường không thành một thanh đen cắt ngang khung cận cảnh; hơi nước trên miệng giếng; cột vết khía ba mươi và hai mươi chín) |
+| Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên; hàm nhô ra trước cổ thì da cổ giãn theo khi hàm nâng lên (`sink`), nét mực bị đứt thì vá lại (`ink`); bản vẽ chỉ hé miệng thì nắn cả hai chiều, khép và mở (`wider`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 hình một giây |
+| Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng. Giọng cậu bé Wulfric là một giọng nữ nhẹ nâng cao độ (`PITCH`) |
+| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
-- Có khẩu hình cho 16 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói. Phim s1-1 dựng trước khi có mốc từng âm: miệng ở phim đó còn theo độ to của giọng (file `audio/s1-1.json` đã có mốc, render lại là dùng).
+- Có khẩu hình cho 16 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4, s2-2 thêm 6); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói. Phim s1-1 dựng trước khi có mốc từng âm: miệng ở phim đó còn theo độ to của giọng (file `audio/s1-1.json` đã có mốc, render lại là dùng).
 - Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh.
 - Bảy người lính trong đoàn dùng bốn bản vẽ, số còn lại khác nhau ở màu râu tóc. Khung rộng nhất chỉ thấy năm, sáu người trong khi lời thoại nói "tám thanh gươm" (hai người đứng ngoài khung bên phải, một người vòng ra sau nhà).
 - Ở s1-2, lời dẫn nói Ermyn được đặt ngồi "trước một kỵ sĩ" nhưng bản vẽ có sẵn cho cô ngồi sau lưng người lính.
-- Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng.
+- Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng. Bản vẽ theo hai ảnh mẫu phải thu nhỏ ảnh mẫu và khổ ra, không thì tràn bộ nhớ GPU (`job()` tự lo).
 - Ở s2-1 người và chó đi bằng cách trượt và nhún một bản vẽ đứng yên, chân không bước. Vết máu trên tóc Gerwin khác hình dạng đôi chút giữa các dáng.
 - Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản s1-2 ghi tiếng động cho từng shot (lửa, tiếng kêu ngoài cửa, tiếng đánh nhau) nên phim có những quãng không có tiếng: 19 giây đầu phim (giây 4 tới 23), 14 giây lúc đánh nhau (giây 102 tới 116). Ở s2-1, quãng lặng dài nhất là 22 giây (giây 71 tới 93).
 
@@ -96,7 +97,7 @@ python render_flat.py s1_1_flat                           # ghép và render -> 
 
 - `elements.json`: thông số dựng khối của từng Element (id khớp `07-san-xuat/generations.json`).
 - `cwb/`: thư viện (vật liệu, nhân vật khớp, bối cảnh, sân khấu, máy quay).
-- `scenes/s1_1.py` (bản dựng khối), `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
+- `scenes/s1_1.py` (bản dựng khối), `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
 - `layout/s1-1/<shot>/`: `bg_line` (nét), `bg_depth` (độ sâu), `blockout` (tham khảo), `figures.json` (khung bao nhân vật).
 - `ART.md`: quy cách tranh và prompt cho bước 4.
 
