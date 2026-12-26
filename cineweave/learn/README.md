@@ -407,6 +407,11 @@ python turn.py render --pass colour --jobs 4 --force
   đường giữa về phía mặt xa; miệng uốn quanh cung hàm (`face.mouth.wrap`) nên nửa xa ngắn hơn; đỉnh vòm mí dịch theo
   hướng mặt quay và hướng liếc; mày hạ sát mặt (trước nhô 0,05 nên trượt khỏi mắt); sọ có hõm hốc mắt và gò má
   (`head.relief`). So sánh và ảnh đường dựng: `samples/anime_turn_face_construction_v3b.jpg`. Chưa được duyệt.
+- **Bản 3d (2026-12-26), mắt và mày**, sau khi người dùng trả lời mặt còn lệch ở mắt và lông mày, kiểu lỗi là "hình vẽ
+  chưa đúng": con mắt đổi từ bầu dục hai đầu tù sang hạnh nhân có khoé (`anime.LID_UP`, `LID_LO`), mí trên che một
+  phần đỉnh tròng, hàng mi là một nét dày dần có đuôi thay cho ba gai, mí dưới là nét nêm ở phần ba ngoài, lông mày
+  mảnh có vòm. Cằm đưa về đường giữa mặt, mặt nạ bộ phận phẳng hơn để mắt xa giữ khoảng 0,7 bề ngang mắt gần.
+  So sánh: `samples/anime_turn_eyes_v3d.jpg`. Chưa được duyệt.
 - **Bản 3c (2026-12-26), tóc**: mỗi lọn sau tách thành hai lọn con toả chữ V hai bên ngọn lọn mẹ, dài ngắn khác nhau
   (`anime.lock_children`); dưới mỗi lọn có một lọn trong tông sẫm lộ ra ở khe và ở chân tóc; lọn nằm trên đổ bóng lên
   lọn dưới; mảng tóc đổ bóng lên áo và khăn; lọn mọc từ đầu rời khỏi đầu dần theo từng đốt nên mép tóc không còn bậc.

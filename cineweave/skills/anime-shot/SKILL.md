@@ -147,6 +147,13 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
 - Brows sit on the face surface (`BROW_LIFT`); lifted forward they slide off the eyes when the head turns.
 - The far outline dips at the eye socket and fills at the cheek (`head.relief`).
 
+- Eye shape (the user's second review: "the eyes and brows are not drawn right"): the open eye is an almond whose
+  upper and lower lids are separate curves meeting at both corners (`LID_UP`, `LID_LO`), not an oval with blunt
+  ends. The upper lash line is one solid stroke, thin at the inner corner, thickest in the outer third, ending in
+  a tapered wing with at most two small lashes; the lower lid is a wedge on the outer third only. Brows are thin
+  arched strokes, peak at about 60% of their length.
+- Measure before sending (`far/near eye width` about 0.7 at 40 degrees; chin on the centre line).
+
 ## 5e. Long hair as parent and child locks
 
 - Each back lock keeps its body; in the lower half two child locks grow out of it and fan in a V beside the parent

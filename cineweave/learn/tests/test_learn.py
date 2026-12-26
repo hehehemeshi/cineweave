@@ -396,6 +396,18 @@ class TestAnimeRig(unittest.TestCase):
         for g, lf, rt, sgn in kids:
             self.assertLess(np.linalg.norm(lf[0] - rt[0]), 0.01)           # lọn con mọc ra từ một điểm, không có mép vuông
 
+    def test_open_eye_is_an_almond_with_corners(self):
+        S = self.an.eye_shapes(self.C.H.face, dict(self.an.EXPR))
+        up, lo = S["upper"], S["lower"]
+        hh = self.C.H.face["eye"]["hh"]
+        self.assertLess(abs(up[0, 1] - lo[0, 1]), 0.02 * hh)               # hai mí gặp nhau ở khoé trong
+        self.assertLess(abs(up[-1, 1] - lo[-1, 1]), 0.02 * hh)             # và ở khoé ngoài
+        self.assertGreater(up[-1, 1], up[0, 1])                            # khoé ngoài cao hơn khoé trong
+        self.assertGreater(up[:, 1].max(), -lo[:, 1].min())                # mí trên vồng hơn mí dưới
+        top_of_iris = S["c"][1] + S["ry"]
+        self.assertGreater(top_of_iris, up[:, 1].max())                    # mí trên che một phần đỉnh tròng
+        self.assertIn("lower_lash", S)
+
     def test_film_finish_keeps_size_and_leaves_the_face_readable(self):
         import finish
         from PIL import Image, ImageDraw

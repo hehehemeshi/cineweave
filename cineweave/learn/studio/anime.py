@@ -286,6 +286,17 @@ def _spline(pts, n=24):
     return np.stack([PchipInterpolator(t, a[:, 0])(tt), PchipInterpolator(t, a[:, 1])(tt)], axis=1)
 
 
+# Dáng mí mắt mở, tính theo nửa bề cao mắt (x: -1 = khoé trong, +1 = khoé ngoài). Hai mí gặp nhau ở hai khoé nên con
+# mắt là hình hạnh nhân có khoé nhọn, không phải bầu dục hai đầu tù. Mí trên vồng hơn mí dưới; khoé ngoài cao hơn khoé trong.
+LID_UP = ((-1.0, -0.14), (-0.84, 0.36), (-0.52, 0.82), (-0.06, 1.02), (0.42, 0.94), (0.78, 0.60), (1.0, 0.08))
+LID_LO = ((-1.0, -0.14), (-0.72, -0.48), (-0.28, -0.84), (0.24, -0.92), (0.68, -0.66), (1.0, 0.08))
+
+
+def _lid(pts, x):
+    px, py = zip(*pts)
+    return PchipInterpolator(px, py)(np.clip(x, -1, 1))
+
+
 def eye_shapes(F, e):
     """Hình một con mắt trong toạ độ riêng (x ra phía thái dương, y lên; tâm ở giữa mắt).
     e: open 0..1, joy 0..1 (nhắm cười cong lên), squint, gaze (gx, gy), wide."""
@@ -306,9 +317,9 @@ def eye_shapes(F, e):
     xl = x - 0.10 * e.get("gaze", (0.0, 0.0))[0] * arch       # điểm thấp nhất của mí dưới nằm dưới tròng mắt
     au, al = np.clip(1 - xu * xu, 0, 1), np.clip(1 - xl * xl, 0, 1)
     tilt = E.get("tilt", 0.05)                      # đuôi mắt cao hơn đầu mắt: tilt * hh ở mỗi đầu
-    # mí trên lúc mở: đỉnh lệch nhẹ về phía trong; mí dưới nông hơn mí trên
-    up_open = hh * (0.14 + 0.94 * au ** 0.58 * (1 - 0.07 * x)) + tilt * hh * x
-    lo_open = -hh * (0.10 + 0.90 * al ** 0.78) + tilt * hh * x + sq * 0.30 * hh * arch
+    # mí trên và mí dưới lúc mở: hai đường cong riêng, gặp nhau ở hai khoé
+    up_open = hh * _lid(LID_UP, xu) + tilt * hh * x
+    lo_open = hh * _lid(LID_LO, xl) + tilt * hh * x + sq * 0.30 * hh * arch
     # nhắm: chớp mắt = đường võng xuống; nhắm cười = vòm cong lên
     blink = -hh * (0.30 + 0.32 * arch) + tilt * hh * x
     smile = hh * (-0.28 + 0.52 * arch) + 0.6 * tilt * hh * x
@@ -323,9 +334,10 @@ def eye_shapes(F, e):
     out["lower"] = np.stack([X, lo], axis=1)
     if o > 0.04:
         opening = so.poly(np.vstack([out["upper"], out["lower"][::-1]]))
+        opening = opening.buffer(-0.0055).buffer(0.0055)           # hai khoé hơi tròn lại, không nhọn như mũi dao
         out["opening"] = opening
         gx, gy = e.get("gaze", (0.0, 0.0))
-        c = (gx * hw * 0.36, -0.03 * hh + gy * hh * 0.25)
+        c = (gx * hw * 0.30, 0.05 * hh + gy * hh * 0.25)      # tròng hơi cao: mí trên che một phần đỉnh tròng
         rx, ry = E["iris_rx"], E["iris_ry"] * (1 + 0.05 * e.get("wide", 0.0))
         iris = so.poly(so.ellipse2(c, rx, ry, 48))
         out["iris"] = iris.intersection(opening)
@@ -358,27 +370,32 @@ def eye_shapes(F, e):
             d = np.array([math.cos(a) * rx, math.sin(a) * ry])
             rays.append(np.array([c + d * r0, c + d * r1]))
         out["iris_rays"] = rays
-    # hàng mi trên: mảng đặc, dày nhất ở hai phần ba ngoài, có đuôi
-    th = E["lash"] * (0.35 + 0.65 * np.clip((x + 1) / 1.2, 0, 1) ** 0.8) * (0.55 + 0.45 * o) * (1 - 0.35 * joy)
+    # hàng mi trên: một nét đặc mảnh ở khoé trong, dày dần ra ngoài, kết bằng một đuôi mi thuôn chìa khỏi khoé ngoài
+    th = E["lash"] * (0.32 + 0.68 * np.clip((x + 1) / 1.35, 0, 1) ** 1.1) * (0.55 + 0.45 * o) * (1 - 0.35 * joy)
     top = np.stack([X, up + th], axis=1)
-    tail = np.array([[hw * (1.07 + 0.03 * o), up[-1] + th[-1] * 0.85 + 0.008 * o], [hw * 1.0, up[-1] - 0.008]])
-    lash = so.poly(np.vstack([out["upper"], tail[::-1][:1], tail[:1], top[::-1]]))
-    # chùm mi ở đuôi mắt: ba gai nhỏ vểnh ra ngoài, dài dần về phía đuôi; mắt nhắm cười thì cụp xuống
+    wing = np.array([hw * (1.15 + 0.03 * o), up[-1] + th[-1] * 0.55 + 0.010 * o - 0.012 * joy])
+    lash = so.poly(np.vstack([out["upper"], [[hw * 1.0, up[-1] - 0.004]], [wing], top[::-1]]))
+    # hai sợi mi nhỏ ở phần ba ngoài (không phải hàng gai): một sợi vểnh lên, một sợi ngả ra ngoài dưới đuôi mi
     flick = []
-    for fx, ln, tilt in ((0.50, 0.42, 0.50), (0.72, 0.60, 0.80), (0.90, 0.75, 1.15)):
+    for fx, ln, ang in ((0.66, 0.30, 0.70), (0.90, 0.40, 1.75)):
         k = int(round((fx + 1) / 2 * 32))
-        base = np.array([X[k], up[k] + th[k] * 0.55])
-        w = hw * 0.085
-        dirv = np.array([math.sin(tilt), math.cos(tilt) * (1 - 1.7 * joy)])
-        tip = base + dirv / np.linalg.norm(dirv) * E["lash"] * 1.55 * ln * (0.45 + 0.55 * max(o, joy))
-        flick.append(so.poly(np.array([base + (-w, 0), tip, base + (w, -0.004)])))
-    out["lash"] = unary_union([lash] + flick).buffer(0.0012).buffer(-0.0012)
+        base = np.array([X[k], up[k] + th[k] * 0.5])
+        w = hw * 0.050
+        dirv = np.array([math.sin(ang), math.cos(ang) * (1 - 1.7 * joy)])
+        tip = base + dirv / np.linalg.norm(dirv) * E["lash"] * 1.5 * ln * (0.45 + 0.55 * max(o, joy))
+        flick.append(so.poly(np.array([base + (-w, 0), tip, base + (w, -0.003)])))
+    out["lash"] = unary_union([lash] + flick).buffer(0.0010).buffer(-0.0010)
+    # mí dưới: một nét nêm, dày ở phần ba ngoài, tắt dần về giữa mắt; không nối tới khoé trong
+    if o > 0.5:
+        ks = slice(18, 32)
+        tl = hh * 0.060 * np.clip((x[ks] - x[18]) / 0.55, 0, 1) ** 1.2 * np.clip((1.0 - x[ks]) / 0.12, 0, 1) ** 0.5
+        out["lower_lash"] = so.poly(np.vstack([np.stack([X[ks], lo[ks]], axis=1), np.stack([X[ks], lo[ks] - tl], axis=1)[::-1]]))
     # hai đầu hàng mi ngả nâu đỏ (nét màu): đầu mắt và đuôi mắt
     out["lash_end"] = unary_union([out["lash"].intersection(so.poly(np.array([[-hw * 1.2, -1], [-hw * 0.66, -1], [-hw * 0.66, 1], [-hw * 1.2, 1]]))),
                                    out["lash"].intersection(so.poly(np.array([[hw * 0.97, -1], [hw * 1.4, -1], [hw * 1.4, 1], [hw * 0.97, 1]])))])
-    out["lower_ticks"] = [np.array([[X[k], lo[k]], [X[k] + hw * 0.045, lo[k] - hh * 0.10]]) for k in (25, 28)] if o > 0.5 else []
-    out["crease"] = np.stack([X[6:25], up[6:25] + th[6:25] + hh * (0.16 + 0.06 * o)], axis=1)
-    out["lower_line"] = out["lower"][15:31]
+    out["lower_ticks"] = [np.array([[X[k], lo[k] - hh * 0.03], [X[k] + hw * 0.05, lo[k] - hh * 0.13]]) for k in (27,)] if o > 0.5 else []
+    out["crease"] = np.stack([X[5:27], up[5:27] + th[5:27] + hh * (0.15 + 0.06 * o)], axis=1)
+    out["lower_line"] = out["lower"][12:31]
     return out
 
 
@@ -386,7 +403,8 @@ def brow_curve(F, e, side):
     B = F["brow"]
     x = np.linspace(0, 1, 15)
     u = B["u0"] + (B["u1"] - B["u0"]) * x
-    v = B["v"] + B["arch"] * np.sin(x * math.pi * 0.9) + e.get("brow", 0.0) * 0.03 \
+    v = B["v"] + B["arch"] * (np.sin(np.clip(x / 0.62, 0, 1) * math.pi / 2) - 0.55 * np.clip((x - 0.62) / 0.38, 0, 1) ** 1.6) \
+        + e.get("brow", 0.0) * 0.03 \
         + e.get("brow_tilt", 0.0) * 0.03 * (1 - 2 * x)
     return np.stack([side * u, v], axis=1)
 
@@ -747,7 +765,9 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
                 art.line(fmap(np.stack([side * (c[0] + tk[:, 0]), c[1] + tk[:, 1]], axis=1)), lw=0.4, col="lash", clip=clipf,
                          taper=(1.0, 0.2), zone=(0.1, 0.6))
             art.line(fmap(np.stack([side * (c[0] + S["lower_line"][:, 0]), c[1] + S["lower_line"][:, 1]], axis=1)),
-                     lw=0.5, col="lash", clip=clipf, taper=(0.2, 0.9))
+                     lw=0.4, col="lash", clip=clipf, taper=(0.1, 0.9))
+            if "lower_lash" in S:
+                art.fill(fpoly(S["lower_lash"], side, c), "lash", line=False)
         art.fill(fpoly(S["lash"], side, c), "lash", line=False)
         art.fill(fpoly(S["lash_end"], side, c), "lash_end", line=False)
         if S["open"] > 0.5:
@@ -822,7 +842,7 @@ def draw_brows(art, H, xf, e, head):
             continue
         uv = brow_curve(F, e, side)
         t = np.linspace(0, 1, len(uv))
-        th = 0.0105 * (0.55 + 0.45 * np.sin(np.clip(t / 0.22, 0, 1) * math.pi / 2)) * (1 - t ** 1.6 * 0.86)
+        th = 0.0076 * (0.50 + 0.50 * np.sin(np.clip(t / 0.25, 0, 1) * math.pi / 2)) * (1 - t ** 1.8 * 0.88)
         top = P2(xf(H.feat(uv[:, 0], uv[:, 1] + th, BROW_LIFT)))
         bot = P2(xf(H.feat(uv[:, 0], uv[:, 1] - th, BROW_LIFT)))
         g = so.poly(np.vstack([top, bot[::-1]])).intersection(head)

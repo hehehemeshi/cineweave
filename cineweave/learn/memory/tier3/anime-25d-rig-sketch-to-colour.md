@@ -177,6 +177,12 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     một mũi nhọn. Vẽ trước một lớp lọn trong tông sẫm, chỉ lộ ở khe giữa các ngọn. Lọn nằm trên đổ một dải bóng
     hẹp lên lọn dưới; cả mảng tóc đổ bóng lên áo và khăn. Mọi hình phụ (lọn con, lọn trong, bóng) phải bắt đầu
     thuôn từ số không: mép cắt vuông sẽ hiện thành bậc thang ở đường bao.
+40. **Con mắt là hình hạnh nhân có khoé, không phải bầu dục**: mí trên và mí dưới là hai đường cong riêng gặp nhau ở
+    khoé trong và khoé ngoài (mí trên vồng hơn, khoé ngoài hơi cao hơn); mí trên che một phần đỉnh tròng. Hàng mi
+    trên là một nét đặc mảnh ở khoé trong, dày dần ra ngoài, kết bằng một đuôi mi thuôn và nhiều nhất hai sợi mi
+    nhỏ; mí dưới là một nét nêm chỉ ở phần ba ngoài. Lông mày là nét mảnh có vòm, đỉnh vòm ở khoảng 60% bề dài,
+    đầu mày hơi dày, đuôi mày thuôn. Cằm nằm trên đường giữa mặt; mắt xa giữ khoảng 0,7 bề ngang mắt gần.
+    (sk:head-three-quarter-far-side-compression)
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
