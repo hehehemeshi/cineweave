@@ -13,7 +13,9 @@ PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], 
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
          "odric_lamp": [(93, 216), (925, 1589)], "odric_mule": [(515, 657), (228, 839), (266, 880)],
          "rider_ermyn": [(725, 139), (590, 468), (523, 473), (206, 510)], "wife_away": [(115, 555), (75, 669), (709, 1285)],
-         "fell_sit": [(646, 956), (648, 1115)]}
+         "fell_sit": [(646, 956), (648, 1115)],
+         "gerwin_bitter": [(199, 1437)], "gerwin_baffled": [(208, 1409)], "gerwin_crouch": [(1303, 949), (1242, 1120)], "ermyn_glad": [(1240, 408)],
+         "ermyn_beg": [(316, 1587), (306, 1601)], "ermyn_grief": [(512, 1766)]}
 
 
 def poly(shape, pts):
@@ -168,7 +170,37 @@ def gerwin_talk__shut(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def gerwin_crouch(im):
+    """Model vẽ ba tay: tay chạm đất, tay chống gối, và một tay nữa vươn ra trên lưỡi rìu. Bỏ tay thứ ba; mép vát của lưỡi rìu bị tách nhầm thành nền: trả lại."""
+    knee = [(1250, 588), (1294, 611), (1301, 650), (1311, 697), (1292, 737), (1294, 758), (1288, 780)]
+    wipe(im, [(1274, 540), (1271, 556), (1256, 580), (1252, 586), *[(x + 3, y - 1) for x, y in knee[1:]], (1300, 800), (1360, 930), (1373, 930),
+              (1440, 932), (1509, 950), (1515, 960), (1586, 975), (1586, 560), (1400, 540)])
+    stroke(im, knee, 7)
+    stroke(im, [(1372, 932), (1440, 935), (1510, 953)], 7)
+    blade = poly(im.shape, [(1291, 1148), (1250, 1192), (1308, 1235), (1360, 1254), (1418, 1265), (1425, 1200), (1432, 1148)]) * (1 - im[..., 3:] / 255)
+    im[..., :3] = im[..., :3] * (1 - blade) + np.array((232, 236, 238), np.float32) * blade
+    im[..., 3:] = np.maximum(im[..., 3:], 255 * blade + im[..., 3:] * (1 - blade))
+    return im[:, :1518], (0, 0)
+
+
+def odric_cry(im):
+    """Quầng sáng vẽ liền trên giấy quanh đèn: bỏ (quầng sáng thật do flat.Glow thêm lúc dựng)."""
+    lit = ((im[..., :3].max(axis=2) > 120) & (im[..., 3] > 0)).astype(np.uint8)
+    lab = cv2.connectedComponents(lit, connectivity=4)[1]
+    for x, y in ((12, 240), (70, 145), (170, 140), (90, 110), (190, 290)):
+        if lab[y, x]:
+            im[..., 3] = np.where(cv2.dilate((lab == lab[y, x]).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=2) > 0, 0, im[..., 3])
+    return im, (0, 0)
+
+
+def ermyn_glad(im):
+    """Bỏ bóng gạch dưới đất: hình này chạy và nhún, bóng vẽ liền sẽ nhún theo."""
+    wipe(im, [(0, 1380), (862, 1380), (899, 1452), (908, 1505), (910, 1531), (922, 1549), (940, 1553), (959, 1549), (1004, 1518), (1032, 1513), (1062, 1489),
+              (1092, 1456), (1160, 1456), (1160, 1600), (0, 1600)])
+    return im[:1556], (0, 0)
+
+
+FIX = {f.__name__: f for f in (gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 def retouch(name, im, box):
