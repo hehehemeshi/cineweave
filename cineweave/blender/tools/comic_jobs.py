@@ -38,6 +38,9 @@ SRC = {
     "gerwin_gone": "comic-v9/gerwin_gone.jpg", "gerwin_axe_walk": "comic-v9/gerwin_axe_walk.jpg", "gerwin_kneel": "comic-v9/gerwin_kneel.jpg",
     "ermyn_tell": "comic-v10/ermyn_tell.jpg", "wulfric_bed": "comic-v10/wulfric_bed.jpg", "bg_stair": "comic-v10/bg_stair.jpg",
     "bg_gate": "comic-v10/bg_gate.jpg",
+    "bg_bowerdoor": "comic-v10/bg_bowerdoor.jpg", "ragnald_bag": "comic-v10/ragnald_bag.jpg", "ragnald_cup": "comic-v7/ragnald_cup.png",
+    "ragnald_hope": "comic-v10/ragnald_hope.jpg", "odric_lamp": "comic-v10/odric_lamp.jpg", "wulfric_sleep": "comic-v10/wulfric_sleep.jpg",
+    "fell_leap": "comic-v7/fell_leap.png",
     "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
 }
 
@@ -669,6 +672,99 @@ RUNS["s2-3-house"] = [[
     job("bg_stair_torch", "bg_stair", "Show this exact same stone stair in exactly the same view, but a burning pine torch with an orange "
         "flame is now fixed in an iron ring on the curved wall in the upper right part of the picture. The torch lights the wall around it "
         "and the edges of the steps with warm orange light; the rest stays in dark blue-grey shadow." + NIGHT, 720, 1280),
+]]
+
+# Cảnh s3-1 (đêm cuối trong buồng tháp: Ragnald trao Chén cho Ermyn, Odric bỏ thuốc, có người đứng nấp sau tấm rèm). Hai đợt chạy song song.
+# Ermyn, cậu bé nhìn sang phải; Ragnald, Odric nhìn sang trái. Chén là cái chén vàng có chân của s1-1; chén sừng vàng của Odric không chân.
+GOB = " a small plain gold goblet with a stem and a round foot"
+HORN = " a small plain yellow horn cup without a stem"
+RUNS["s3-1-house"] = [[
+    job("ragnald_give", "ragnald_cup", "Draw this same man in three-quarter view turned to the left, bending forward from the waist and "
+        "holding out" + GOB + " with both his hands together, low in front of him to the left, as if giving it to a woman who sits lower "
+        "down and is not in the picture. His face is grim and torn: brows knit, his mouth a little open as he speaks low, looking down to "
+        "the left. His sword hangs in its scabbard at his belt. Only one goblet." + SAME_M),
+    job("ragnald_torn", "ragnald_bag", "Draw this same man standing rigid in the same three-quarter view turned to the left, both his fists "
+        "gripping the buckle of his sword-belt, his sword in its scabbard, no leather bag. His head is bent a little, his face pained and "
+        "unwilling: brows drawn together and raised in the middle, tired eyes lowered, his mouth open as he speaks, looking down to the "
+        "left." + SAME_M),
+    job("ragnald_go", "ragnald", "Draw this same man walking away to the right, seen from behind in three-quarter back view, his long black "
+        "cloak hanging from his shoulders down to his calves and hiding his arms, his head turned a little so that only the edge of his "
+        "cheek and black beard is seen. No hands are visible." + SAME_M.replace(TWO, "")),
+    job("odric_powder", "odric_offer", "Draw this same old man standing and stooping in three-quarter view turned to the left, his head bowed "
+        "over his hands: in one hand he holds" + HORN + " in front of his breast, and with the other hand he holds a little black horn box "
+        "upside down just above the cup and shakes grey powder from it into the cup. His face is calm and busy, his mouth closed, his "
+        "eyes on the cup. The bunch of keys hangs at his girdle. Only one cup and one box." + SAME_M),
+    job("odric_leave", "odric_lamp", "Draw this same old man walking away to the right in three-quarter view turned to the right, carrying "
+        "his round horn lantern low in one hand, the thumb of his other hand resting on the little black horn box that hangs at his "
+        "girdle beside the keys. No cup. His face is easy and content, a small closed-mouth smile, looking to the right." + SAME_M),
+    job("hands_powder", "odric_offer", "Draw a large close-up of this old man's two wrinkled hands, filling the picture, both coming from "
+        "grey wool sleeves: the hand at the left holds" + HORN + " upright, and the hand at the right holds a little black horn box "
+        "tilted over it, shaking out a stream of grey powder that falls into the cup. Exactly two hands, each with five fingers. No head, no "
+        "face, nothing else. Keep exactly the same drawing style, ink line work, hatching and colouring. Plain cream paper background, no "
+        "text.", 768, 768),
+    job("hands_powder_b", "odric_offer", "Draw a large close-up of this old man's two wrinkled hands, filling the picture, both coming from "
+        "grey wool sleeves: the hand at the left holds" + HORN + " upright, and the hand at the right holds a little black horn box "
+        "tilted over it, shaking out a stream of grey powder that falls into the cup. Exactly two hands, each with five fingers. No head, no "
+        "face, nothing else. Keep exactly the same drawing style, ink line work, hatching and colouring. Plain cream paper background, no "
+        "text.", 768, 768, seed=23),
+    job("lantern", "odric_lamp", "Draw only this old man's round horn lantern by itself, standing upright on its flat base, large in the "
+        "middle of the picture, with its warm yellow light and its ring on top. The man is gone, there is no hand and no other object. Keep "
+        "exactly the same drawing style, ink line work and colouring. Plain cream paper background, no text.", 640, 768),
+    job("hanging", "bg_bowerdoor", "Using exactly the drawing style of this picture, draw only one object on a plain cream paper background: a "
+        "long heavy curtain of worn dark green wool hanging from a short iron rod at the top of the picture straight down to the bottom, "
+        "falling in deep vertical folds with black shadows between them, closed, seen from the front, much taller than it is wide. No room, "
+        "no wall, no floor, no door, no people, no text.", 640, 1152),
+    job("bg_bowerdoor_shut", "bg_bowerdoor", "Show this exact same stone chamber in exactly the same view, but the heavy iron-bound oak door "
+        "in the pointed stone archway is now shut: the closed door of dark oak planks with iron bands and an iron ring fills the whole "
+        "archway, and the stair behind it cannot be seen. Keep every stone, the wall, the floor and the light exactly as they are." + NIGHT,
+        720, 1280),
+    job("bg_gallows", "bg_gate", "Draw a different view in the same castle in the same drawing style, as a tall upright picture: the paved "
+        "castle yard at dusk seen from above, looking down from a high tower window. In the middle of the yard, close by the great gate in "
+        "the grey stone wall, stands a new gallows of raw pale yellow timber: two upright posts, one cross-beam and one empty rope noose, "
+        "with a few sawn planks and shavings on the ground beside it. Behind the wall are dark bare woods and a low grey-red dusk sky. Dim "
+        "failing light." + NIGHT, 720, 1280),
+]]
+RUNS["s3-1-bed"] = [[
+    # hai tranh toàn cảnh cho đoạn mở đầu giới thiệu bối cảnh
+    job("bg_greyhallow", "bg_gate", "Draw a different picture in the same drawing style, as a tall upright picture: the whole castle of "
+        "Greyhallow seen from far off at dusk: one tall round grey stone tower with a few small glowing orange windows and a low walled "
+        "yard with a gatehouse at its foot, standing on a bare dark hill; a narrow road winds up the hill to the gate, black bare woods "
+        "stand at both sides, and there is a wide dusky red and grey-blue evening sky with long clouds above. No people." + NIGHT, 720, 1280),
+    job("bg_dale", "bg_yard", "Draw a different picture in the same drawing style, as a tall upright picture: a wide green dale seen from "
+        "high above on a clear spring evening: in the foreground a little clearing with one low stone house with a grass roof, an old elder "
+        "tree and a small round stone well; behind it a dark wood; then a road and a thin river winding away through the hills; and far "
+        "away at the top, small on a grey hill, one tall round stone tower. No people, no animals, no text, no letters.", 720, 1280),
+    job("ermyn_cup", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view turned to the right, holding"
+        + GOB + " in her lap with both her hands. Her face is desperate and urgent: brows drawn together, wide bright eyes, her mouth open "
+        "as she speaks, looking up to the right." + SAME_K),
+    job("ermyn_doze", "ermyn_stool", "Draw this same young woman sitting slumped on the same stool in the same view turned to the right, "
+        "holding" + GOB + " in her lap with both her hands, pretending to be asleep: her head sinks forward, her eyes are almost shut, only "
+        "a thin slit of her eyes shows under her lashes, her mouth closed." + SAME_K),
+    job("ermyn_fright", "ermyn_stool", "Draw this same young woman sitting very straight and stiff on the same stool in the same view turned "
+        "to the right, holding" + GOB + " tightly in her lap with both her hands. Her face is frozen with fright: wide open eyes, raised "
+        "brows, her mouth closed, looking to the right." + SAME_K),
+    job("ermyn_hide", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view turned to the right, hiding" + HORN
+        + " inside her grey cloak: one hand holds the cup close against her side, the other hand draws the edge of the cloak over it. Her "
+        "face is composed and hard, her mouth closed, her eyes looking down to the right." + SAME_K),
+    job("ermyn_verdict", "ermyn_touch", "Draw this same young woman sitting on the same stool in the same pose, one arm stretched out to the "
+        "right with the palm held flat down, but her head is now raised: she looks straight to the right with a cold, certain face, wide "
+        "steady eyes, her mouth open as she speaks low." + SAME_K),
+    job("ermyn_window", "ermyn_tell", "Draw this same young woman standing barefoot at a window that is not in the picture, seen from the side "
+        "in profile turned to the right, one hand lifted and laid flat on something in front of her at breast height, her other arm holding"
+        + GOB + " against her breast. Her grey hood lies back on her shoulders. Her face has gone white and still: eyes fixed, lips pressed "
+        "together, looking down to the right." + SAME_K),
+    job("wulfric_weak", "wulfric_sleep", "Change only the boy: he is awake but too weak to lift his head from the pillow, his great dark eyes "
+        "half open, faint shadows under his eyes, his lips a little parted, his face white and thin, looking up." + SAME_WB, 1056, 704),
+    job("wulfric_sour", "wulfric_bed", "Change only the boy: he turns his face away with a bitter taste in his mouth, his nose wrinkled, his "
+        "brows drawn together, his eyes narrowed, his mouth open as he speaks faintly; one hand pushes something away in front of him, "
+        "the other lies on the fur." + SAME_WB, 1056, 704),
+    job("fell_howl", "fell_sit", "Draw this same dog sitting on its haunches seen from the side turned to the right, its head thrown back and "
+        "its muzzle pointing straight up at the sky, howling with its mouth open and its ears laid back." + SAME_F, 768, 896),
+    job("fell_growl", "fell_lie", "Draw this same dog turned to the right, half risen: its hind legs still lying, its front legs pushed up "
+        "straight, its head low and stretched forward, its lips drawn back from its teeth in a growl, its brows angry, its hair bristling "
+        "on its neck, looking to the right." + SAME_F, 1024, 768),
+    job("fell_head", "fell_lie", "Draw this same dog lying down in the same view turned to the right, its front paws stretched out in front of "
+        "it, but with its head raised high and alert, ears lifted, mouth closed, looking to the right." + SAME_F, 1024, 768),
 ]]
 
 

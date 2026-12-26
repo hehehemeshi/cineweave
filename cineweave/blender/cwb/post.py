@@ -62,3 +62,33 @@ def shake(im, dx, dy):
     h, w = im.shape[:2]
     m = np.float32([[1, 0, dx * w / 1000.0], [0, 1, dy * w / 1000.0]])
     return cv2.warpAffine(im, m, (w, h), borderMode=cv2.BORDER_REFLECT)
+
+
+_FONTS = "/usr/share/fonts/truetype/liberation/LiberationSerif-{}.ttf"
+
+
+def caption(im, k, head, sub="", y=0.13, size=0.062, box=True):
+    """Ô chữ kiểu truyện tranh (giấy kem, viền mực) ở giữa khung, tâm cao y: tên người hoặc nơi chốn, kèm một dòng giải thích.
+    k: độ hiện (0..1). box=False: chữ kem to không có ô (tên phim)."""
+    if k <= 0.01:
+        return im
+    from PIL import Image, ImageDraw, ImageFont
+    h, w = im.shape[:2]
+    f1 = ImageFont.truetype(_FONTS.format("Bold"), int(size * w))
+    f2 = ImageFont.truetype(_FONTS.format("Italic"), int(size * 0.66 * w))
+    pic = Image.fromarray(im[..., ::-1])
+    d = ImageDraw.Draw(pic)
+    b1 = d.textbbox((0, 0), head, font=f1)
+    b2 = d.textbbox((0, 0), sub, font=f2) if sub else (0, 0, 0, 0)
+    gap = int(size * 0.35 * w) if sub else 0
+    bw, bh = max(b1[2] - b1[0], b2[2] - b2[0]), (b1[3] - b1[1]) + gap + (b2[3] - b2[1])
+    x0, y0, pad = (w - bw) / 2, y * h - bh / 2, size * 0.5 * w
+    ink, cream = (24, 20, 18), (242, 230, 204)
+    if box:
+        d.rectangle((x0 - pad, y0 - pad * 0.8, x0 + bw + pad, y0 + bh + pad * 0.8), fill=cream, outline=ink, width=max(int(w * 0.005), 1))
+    color, edge = (ink, dict()) if box else (cream, dict(stroke_width=max(int(w * 0.006), 1), stroke_fill=ink))
+    d.text(((w - (b1[2] - b1[0])) / 2 - b1[0], y0 - b1[1]), head, font=f1, fill=color, **edge)
+    if sub:
+        d.text(((w - (b2[2] - b2[0])) / 2 - b2[0], y0 + (b1[3] - b1[1]) + gap - b2[1]), sub, font=f2, fill=color, **edge)
+    out = np.asarray(pic)[..., ::-1]
+    return out.copy() if k >= 0.99 else cv2.addWeighted(out, k, im, 1 - k, 0)
