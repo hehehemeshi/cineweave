@@ -82,8 +82,9 @@ def build():
     BED = (0.640, 1.030)                                                  # giữa chân giường
     CHEST = (BED[0] + 0.138 * U3 / 0.56, 0)
     eye(171, bower, 0.645, 0.590, 0.360)
-    eye(190, bower, 0.645, 0.590, 0.360)
-    eye(276, bower, 0.725, 0.690, 0.240)
+    eye(209, bower, 0.650, 0.585, 0.345)
+    eye(210, bower, 0.768, 0.690, 0.205, soft=0.5)                        # cắt gần vào mặt cậu bé, không để khung hình xén mất đầu Ragnald
+    eye(276, bower, 0.772, 0.685, 0.178, soft=0.5)
     hold(M("ragnald", k=0.92, key="rag_bed"), 171, 276, 0.555, 1.000, sway=0.12)
     hold(M("wulfric_bed", key="wul2"), 171, 276, *BED, flip=True, sway=0.0, nod=0, breathe=0.003, beat=14)
 
