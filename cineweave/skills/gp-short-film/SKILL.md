@@ -87,3 +87,16 @@ Changing only the on-screen text needs no render: edit `TEXTS` and run `encode` 
 - Đổi đồ trên màn hình: hai đoạn diễn xuất, mỗi đoạn một `cast.load`; đổi ở một khung rơi đúng phách, dưới một chớp
   sáng che kín cả mũ lẫn giày (soát khung đổi ở cỡ thật), nhân vật không đổi chỗ đứng.
 - Sau khi sửa `cast.py`, render lại một khung của phim cũ và so với khung đã duyệt: phải sai khác 0.
+
+## Kiểm tra tay trên bộ xương (bắt buộc trước khi gửi bản nháp)
+
+Đo độ dài xương là chưa đủ: dáng có xương đúng vẫn vẽ ra tay sai. `cast.pose_issues(ch, pose, prev)` bắt các lỗi người
+xem thấy, và `check()` của file phim phải chạy nó trên **mọi khung** (xem `gift.check`):
+
+- nhìn thẳng mà hai tay ở hai lớp khác nhau (một tay sau thân, một tay trước đầu): đặt `far_mid=1, near_mid=1`;
+- khuỷu vắt sang bên kia thân (tay bắt chéo qua ngực) và khuỷu lật chiều gập giữa hai khung: khi cần đưa bàn tay tới
+  một điểm, dùng cách giải giữ khuỷu ở phía ngoài (`gift.reach_bent`), không để bộ giải tự chọn nghiệm;
+- bàn tay vẽ đè lên mặt, bàn tay khuất sau thân;
+- tay giật quá 45 độ trong một khung: làm mượt góc tay trong từng đoạn giữa hai lần cắt cảnh.
+
+Phép kiểm tra này chỉ thấy bộ xương. Sau khi nó đạt vẫn phải soi khung hình ở cỡ thật quanh mọi đoạn đổi động tác.
