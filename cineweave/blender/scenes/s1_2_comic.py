@@ -327,8 +327,7 @@ def build():
     # cô ngoái lại nhìn về phía cửa; đoàn người quay đi, hình tối dần
     RID = (A[0] - 0.070, 0.990)
     crowd = [m for m in host if m.key != "decoy"]                         # váy của cô gái giả lộ ra giữa bốn chân ngựa
-    for m in crowd:
-        m.stand(1501, GO - 1, talk=False)
+    # cận cảnh (tới GO) không cho lính đứng sau: chỉ lọt vào khung vài bàn tay ở mép, trông như tay thừa
     hold(rider, 1501, GO - 1, *RID, flip=True, sway=0.25, beat=9)          # bản vẽ: ngựa quay sang trái
     HEAD = RID[1] - rider.h * 0.90 / yard.H
     FACE = RID[0] - 0.105 * rider.w                                       # gương mặt Ermyn (ngồi sau người lính)
