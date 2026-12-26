@@ -664,6 +664,10 @@ def smooth(sc):
         x, y = [k.co[0] for k in ks], [k.co[1] for k in ks]
         n = len(ks)
         hop = [x[i + 1] - x[i] <= 1.01 if cuts is None else (x[i + 1] - x[i] <= 1.01 and round(x[i + 1]) in cuts) for i in range(n - 1)]
+        for i in range(n - 1):                                            # chuyển động đi tới sát cú cắt, không khựng ở khung cuối của shot
+            if hop[i]:
+                x[i] = x[i + 1] - 0.02
+                ks[i].co[0] = x[i]
         d = [0.0 if hop[i] else (y[i + 1] - y[i]) / max(x[i + 1] - x[i], 1e-6) for i in range(n - 1)]
         for i in range(n):
             le = i > 0 and not hop[i - 1]
