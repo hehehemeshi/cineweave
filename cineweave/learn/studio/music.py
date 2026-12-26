@@ -1,0 +1,148 @@
+"""Nhạc nền tổng hợp bằng code (numpy), không dùng bản thu có sẵn. Giai điệu lấy từ các bài đã thuộc phạm vi công cộng.
+
+    import music
+    path = music.jingle_bells("out/gift.wav", fps=24, frames_per_beat=10)
+
+Nhịp đặt theo KHUNG phim: một phách = `frames_per_beat` khung, nên động tác đặt đúng phách chỉ cần đếm khung.
+jingle_bells: 18 ô nhịp 4/4 = 72 phách.
+    ô 1-8    đoạn "Dashing through the snow" bằng hộp nhạc, nhẹ; hai ô cuối có tiếng chuông gió dâng lên
+    ô 9-16   điệp khúc "Jingle bells" đủ bè: chuông, hộp nhạc, bass, lục lạc
+    ô 17-18  hợp âm kết ngân dài
+
+    python music.py [đường_dẫn.wav]
+"""
+import math
+import sys
+import wave
+
+import numpy as np
+
+SR = 44100
+NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def hz(name):
+    """'E5', 'F#4', 'Bb3' -> tần số (A4 = 440)."""
+    semi = NOTE[name[0]] + {"#": 1, "b": -1}.get(name[1], 0) if len(name) > 2 else NOTE[name[0]]
+    return 440.0 * 2 ** ((semi - 9) / 12.0 + int(name[-1]) - 4)
+
+
+def tone(freq, dur, partials, decay, attack=0.004):
+    """Một nốt gõ: tổng các hoạ âm (bội số, biên độ, hệ số tắt riêng), tắt dần theo hàm mũ."""
+    t = np.arange(int(SR * dur)) / SR
+    out = np.zeros_like(t)
+    for mult, amp, dk in partials:
+        out += amp * np.sin(2 * math.pi * freq * mult * t) * np.exp(-t * decay * dk)
+    return out * np.minimum(t / attack, 1.0) * np.minimum((dur - t) / 0.02, 1.0)
+
+
+BOX = [(1, 1.0, 1.0), (2, 0.35, 1.6), (3, 0.12, 2.4), (4.2, 0.06, 4.0)]            # hộp nhạc
+BELL = [(1, 1.0, 1.0), (2.76, 0.45, 1.8), (5.4, 0.22, 3.0), (8.9, 0.08, 5.0)]      # chuông thanh (glockenspiel)
+BASS = [(1, 1.0, 1.0), (2, 0.5, 1.5), (3, 0.2, 2.5)]
+
+
+def shaker(dur, level=1.0, seed=0):
+    """Lục lạc xe trượt tuyết: tạp âm lọc lấy phần cao, tắt nhanh."""
+    r = np.random.default_rng(seed)
+    n = int(SR * dur)
+    x = np.diff(r.standard_normal(n + 1))                       # vi phân: bỏ phần trầm
+    ring = np.sin(2 * math.pi * 6200 * np.arange(n) / SR) * 0.6 + np.sin(2 * math.pi * 8100 * np.arange(n) / SR) * 0.4
+    return level * (0.5 * x + 0.5 * x * ring) * np.exp(-np.arange(n) / SR * 38.0)
+
+
+class Mix:
+    def __init__(self, seconds):
+        self.buf = np.zeros((int(SR * seconds) + SR, 2))
+
+    def add(self, t, sig, gain=1.0, pan=0.0):
+        i = int(t * SR)
+        n = min(len(sig), len(self.buf) - i)
+        if n > 0:
+            self.buf[i:i + n, 0] += sig[:n] * gain * (1 - max(pan, 0))
+            self.buf[i:i + n, 1] += sig[:n] * gain * (1 + min(pan, 0))
+
+    def render(self, path, seconds):
+        x = self.buf.copy()
+        for delay, g in ((0.089, 0.22), (0.151, 0.16), (0.233, 0.11), (0.347, 0.07)):       # vang phòng nhỏ
+            d = int(delay * SR)
+            x[d:] += self.buf[:-d][:, ::-1] * g
+        x = x[:int(SR * seconds)]
+        fade = int(SR * 1.2)
+        x[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
+        x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.4) / np.tanh(1.4) * 0.89
+        with wave.open(path, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((x * 32767).astype("<i2").tobytes())
+        return path
+
+
+VERSE = [("G4", 1), ("E5", 1), ("D5", 1), ("C5", 1), ("G4", 3), ("G4", .5), ("G4", .5),
+         ("G4", 1), ("E5", 1), ("D5", 1), ("C5", 1), ("A4", 4),
+         ("A4", 1), ("F5", 1), ("E5", 1), ("D5", 1), ("B4", 4),
+         ("G5", 1), ("G5", 1), ("F5", 1), ("D5", 1), ("E5", 4)]
+CHORUS = [("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("E5", 1), ("E5", 2),
+          ("E5", 1), ("G5", 1), ("C5", 1.5), ("D5", .5), ("E5", 4),
+          ("F5", 1), ("F5", 1), ("F5", 1.5), ("F5", .5), ("F5", 1), ("E5", 1), ("E5", 1), ("E5", .5), ("E5", .5),
+          ("G5", 1), ("G5", 1), ("F5", 1), ("D5", 1), ("C5", 4)]
+VERSE_CH = ["C", "C", "C", "F", "F", "G", "G", "C"]
+CHORUS_CH = ["C", "C", "C", "C", "F", "C", "G", "C"]
+CHORD = {"C": ("C3", ["C4", "E4", "G4"]), "F": ("F2", ["C4", "F4", "A4"]), "G": ("G2", ["B3", "D4", "F4"])}
+BARS = 18
+
+
+def jingle_bells(path, fps=24, frames_per_beat=10):
+    beat = frames_per_beat / fps
+    total = BARS * 4 * beat
+    m = Mix(total)
+    # ---- ô 1-8: hộp nhạc nhẹ
+    t = 0.0
+    for name, d in VERSE:
+        m.add(t * beat, tone(hz(name), 1.6, BOX, 3.2), 0.20, pan=0.1)
+        t += d
+    for bar, ch in enumerate(VERSE_CH):
+        root, notes = CHORD[ch]
+        m.add(bar * 4 * beat, tone(hz(root) * 2, 2.2, BOX, 1.6), 0.10)
+        for i, nn in enumerate(notes + [notes[1]]):                                         # hợp âm rải
+            m.add((bar * 4 + i) * beat, tone(hz(nn), 1.4, BOX, 2.6), 0.065, pan=-0.3)
+        for b in (1, 3):                                                                    # lục lạc thưa, từ xa
+            m.add((bar * 4 + b) * beat, shaker(0.2, 1.0, bar * 4 + b), 0.035 + 0.01 * bar, pan=0.4)
+    # ---- ô 7-8: chuông gió dâng lên dẫn vào lúc biến hình (hết ô 8)
+    scale = ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6", "C7", "D7", "E7", "G7"]
+    t0, t1 = 6 * 4 * beat, 8 * 4 * beat - 1.5 * beat
+    for i, nn in enumerate(scale * 2):
+        u = i / (2 * len(scale) - 1.0)
+        m.add(t0 + (t1 - t0) * u ** 0.8, tone(hz(nn), 1.2, BELL, 4.0), 0.035 + 0.11 * u, pan=math.sin(i * 1.7) * 0.6)
+    hit = 8 * 4 * beat - 2 * beat                                                           # điểm biến hình: 2 phách trước ô 9
+    for nn in ("C6", "E6", "G6", "C7"):
+        m.add(hit, tone(hz(nn), 2.6, BELL, 1.6), 0.16)
+    m.add(hit, shaker(0.5, 1.0, 99), 0.22)
+    # ---- ô 9-16: điệp khúc
+    base = 8 * 4
+    t = 0.0
+    for name, d in CHORUS:
+        m.add((base + t) * beat, tone(hz(name) * 2, 1.4, BELL, 3.4), 0.26, pan=0.15)        # chuông, cao hơn một quãng tám
+        m.add((base + t) * beat, tone(hz(name), 1.0, BOX, 4.0), 0.22, pan=-0.15)
+        t += d
+    for bar, ch in enumerate(CHORUS_CH):
+        root, notes = CHORD[ch]
+        for b in range(4):
+            tb = (base + bar * 4 + b) * beat
+            if b % 2 == 0:                                                                  # bass phách 1 và 3, hợp âm phách 2 và 4
+                m.add(tb, tone(hz(root) * (1.0 if b == 0 else 1.5), 0.6, BASS, 5.0), 0.34)
+            else:
+                for nn in notes:
+                    m.add(tb, tone(hz(nn), 0.45, BOX, 7.0), 0.09, pan=-0.35)
+            m.add(tb, shaker(0.18, 1.0, bar * 8 + b), 0.11, pan=0.45)                       # lục lạc theo móc đơn
+            m.add(tb + beat / 2, shaker(0.14, 1.0, bar * 8 + b + 500), 0.06, pan=0.45)
+    # ---- ô 17-18: hợp âm kết
+    end = 16 * 4 * beat
+    for i, nn in enumerate(("C3", "G3", "C4", "E4", "G4", "C5", "E5", "G5", "C6")):
+        m.add(end + i * 0.045, tone(hz(nn), 3.4, BOX if i < 5 else BELL, 1.1), 0.20 if i else 0.34, pan=(i - 4) * 0.1)
+    m.add(end, shaker(0.6, 1.0, 7), 0.16)
+    return m.render(path, total)
+
+
+if __name__ == "__main__":
+    print(jingle_bells(sys.argv[1] if len(sys.argv) > 1 else "out/jingle_bells.wav"))

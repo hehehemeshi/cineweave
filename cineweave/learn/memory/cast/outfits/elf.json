@@ -1,0 +1,15 @@
+{
+ "id": "elf",
+ "kind": "outfit",
+ "name": "Yêu tinh Giáng Sinh",
+ "summary": "Bộ yêu tinh giúp việc của ông già Noel: váy liền xanh lá tay dài, cổ áo răng cưa đỏ có chuông vàng ở mỗi đỉnh, thắt lưng đỏ khoá vàng, mũ nhọn xanh lá vành đỏ với chóp rũ sang bên và quả chuông vàng, tất trắng sọc đỏ, giày đỏ mũi nhọn cong lên có chuông. Tay để trần. Dùng trong phim Món quà dưới cột đèn sau cảnh biến hình.",
+ "keywords": "trang phục yêu tinh, Giáng Sinh, elf outfit, Christmas elf, mũ nhọn, chuông, cổ răng cưa, tất sọc, giày mũi cong, váy xanh lá",
+ "palette": {"dress": "#3aa55d", "red": "#d8403a", "gold": "#f6c453", "sock": "#fbf7ef", "hat": "#3aa55d"},
+ "torso": {"type": "dress", "colour": "dress", "ribbon": "red", "buckle": "gold"},
+ "sleeves": {"length": "long", "colour": "dress", "cuff": "red"},
+ "hands": {"type": "bare"},
+ "legs": {"colour": "sock", "stripes": "red"},
+ "feet": {"type": "elf", "colour": "red", "cuff": "sock", "bell": "gold"},
+ "neck": {"type": "zigzag", "colour": "red", "bell": "gold"},
+ "head": {"type": "elf_hat", "colour": "hat", "trim": "red", "bell": "gold"}
+}

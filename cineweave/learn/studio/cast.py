@@ -303,12 +303,40 @@ class Character:
             pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
             pen.cast(low_pts, leg, GAPS["coat_legs"], legs.get("colour", "skin"))
             up = unit(j["knee"] - j["ankle"])
+            if legs.get("stripes"):                             # tất sọc ngang: sọc nằm trong đường bao, nhận cùng mảng bóng với chân
+                dark = [Polygon(q).buffer(0) for q in char.clip_shadow(low_pts, leg, L.cast_offset(GAPS["coat_legs"]))]
+                cres = char.crescent(leg, L.dir, 0.07 * (1.0 - L.front) / 0.5, 0.8)
+                if cres is not None:
+                    dark.append(Polygon(cres).buffer(0))
+                dark = unary_union(dark) if dark else None
+                for a, b, r0, r1, ts in ((j["hip"], j["knee"], P["leg_r"][0], P["leg_r"][1], (0.55, 0.92)),
+                                         (j["knee"], j["ankle"], P["leg_r"][1], P["leg_r"][2], (0.30, 0.66))):
+                    e_ = unit(b - a)
+                    n_ = np.array([-e_[1], e_[0]])
+                    for t_ in ts:
+                        c_, r_ = a + (b - a) * t_, (r0 + (r1 - r0) * t_) * 0.90
+                        quad = Polygon([c_ - n_ * r_ - e_ * 0.045, c_ + n_ * r_ - e_ * 0.045, c_ + n_ * r_ + e_ * 0.045,
+                                        c_ - n_ * r_ + e_ * 0.045])
+                        pen.fill(np.asarray(quad.exterior.coords)[:-1], L.lit(legs["stripes"]))
+                        if dark is not None and not dark.is_empty:
+                            cut = quad.intersection(dark)
+                            for g in ([cut] if cut.geom_type == "Polygon" else getattr(cut, "geoms", [])):
+                                if g.geom_type == "Polygon" and g.area > 1e-5:
+                                    pen.fill(np.asarray(g.exterior.coords)[:-1], L.shade(legs["stripes"]))
             if legs.get("sock"):
                 pen.shape(tube([j["ankle"] - up * 0.02, j["ankle"] + up * 0.10], [0.175, 0.182]), legs["sock"], shade_w=0.05,
                           lw=0.9)
             base = j["ankle"] + np.array([0.0, 0.34 - P["ankle_h"]])
             piv = np.array([0.0, 0.34])
-            if feet.get("type") == "shoe":
+            if feet.get("type") == "elf":                       # giày yêu tinh: mũi nhọn cong lên, có quả chuông nhỏ
+                shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.30, -0.02), (0.48, 0.01), (0.60, 0.10),
+                                 (0.63, 0.24), (0.56, 0.31), (0.51, 0.22), (0.40, 0.17), (0.22, 0.20), (0.18, 0.24)])
+                pen.shape(gk.smooth(rot(shoe - piv, -j["toe"]) + base, closed=True, step=0.03), feet["colour"], shade_w=0.06)
+                cf = np.array([(-0.22, 0.17), (0.20, 0.17), (0.21, 0.28), (-0.23, 0.28)])
+                pen.shape(gk.smooth(rot(cf - piv, -j["toe"]) + base, closed=True, step=0.03), feet["cuff"], shade_w=0.04, lw=0.9)
+                bell = rot(np.array([(0.58, 0.345)]) - piv, -j["toe"])[0] + base
+                pen.shape(gk.ellipse(bell[0], bell[1], 0.06, n=16), feet["bell"], shade_w=0.0, lw=0.8)
+            elif feet.get("type") == "shoe":
                 shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.32, -0.02), (0.45, 0.06), (0.41, 0.17),
                                  (0.22, 0.20), (0.18, 0.24)])
                 pen.shape(gk.smooth(rot(shoe - piv, -j["toe"]) + base, closed=True, step=0.03), feet["colour"], shade_w=0.06)
@@ -356,11 +384,16 @@ class Character:
             belt = gk.smooth(body([(-0.56, 0.72), (0.0, 0.66), (0.56, 0.72), (0.58, 0.58), (0.0, 0.52), (-0.58, 0.58)]),
                              closed=True, step=0.03)
             pen.shape(belt, torso["ribbon"], shade_w=0.05, lw=0.9)
-            kx = bx - 0.30
-            for sgn in (-1, 1):                                         # nơ thắt lưng
-                loop = rot(gk.ellipse(sgn * 0.13, 0.0, 0.13, 0.09, n=20), sgn * 18) + np.array([kx, 0.62])
-                pen.shape(body(loop), torso["ribbon"], shade_w=0.03, lw=0.8)
-            pen.shape(body(gk.ellipse(kx, 0.62, 0.055, n=14)), torso["ribbon"], shade_w=0.0, lw=0.8)
+            if torso.get("buckle"):                                     # khoá thắt lưng vuông
+                kx = bx + 0.02
+                pen.shape(body(gk.rect(kx - 0.13, 0.51, kx + 0.13, 0.73)), torso["buckle"], shade_w=0.0, lw=0.9)
+                pen.shape(body(gk.rect(kx - 0.06, 0.57, kx + 0.06, 0.67)), torso["ribbon"], shade_w=0.0, lw=0.7)
+            else:
+                kx = bx - 0.30
+                for sgn in (-1, 1):                                     # nơ thắt lưng
+                    loop = rot(gk.ellipse(sgn * 0.13, 0.0, 0.13, 0.09, n=20), sgn * 18) + np.array([kx, 0.62])
+                    pen.shape(body(loop), torso["ribbon"], shade_w=0.03, lw=0.8)
+                pen.shape(body(gk.ellipse(kx, 0.62, 0.055, n=14)), torso["ribbon"], shade_w=0.0, lw=0.8)
         if torso.get("collar"):
             for sgn in (-1, 1):
                 tri = [(sgn * 0.34 + bx * 0.5, 1.33), (sgn * 0.03 + bx, 1.30), (sgn * 0.17 + bx, 1.10)]
@@ -393,6 +426,16 @@ class Character:
             pen.line_open([mid - nrm * 0.11, mid + nrm * 0.11], lw=2.2, taper=(0.9, 0.9), color=L.lit(neck["stripe"]))
             kn = chest([(-0.52, 1.36), (-0.50, 1.16), (-0.30, 1.12), (-0.26, 1.34), (-0.38, 1.44)])
             pen.shape(gk.smooth(kn, closed=True, step=0.03), neck["colour"], shade_w=0.05)
+
+        if neck.get("type") == "zigzag":                                # cổ áo răng cưa của yêu tinh
+            zz = chest([(-0.50, 1.36), (-0.30, 1.46), (0.0, 1.49), (0.30, 1.46), (0.50, 1.36), (0.58, 1.10), (0.41, 1.24),
+                        (0.29, 1.02), (0.15, 1.20), (bx * 0.5, 0.97), (-0.15, 1.20), (-0.29, 1.02), (-0.41, 1.24), (-0.58, 1.10)])
+            pen.cast(zz, tpts, GAPS["scarf_coat"], col)
+            pen.shape(zz, neck["colour"], shade_w=0.06)
+            pen.cast(face, zz, GAPS["head_body"], neck["colour"])
+            for q in ((0.58, 1.10), (0.29, 1.02), (bx * 0.5, 0.97), (-0.29, 1.02), (-0.58, 1.10)):
+                b_ = chest(q)
+                pen.shape(gk.ellipse(b_[0], b_[1] - 0.03, 0.05, n=12), neck["bell"], shade_w=0.0, lw=0.7)
 
         # ---- đầu
         pen.shape(face, "skin", shade_w=0.20, round_=True, flat=0.62)
@@ -449,7 +492,7 @@ class Character:
         # ---- tóc mái (kèm chỏm tóc), rồi mày
         pen.shape(fringe_pts, "hair", shade_w=0.06, rim=0.05)
         hat = headwear.get("type")
-        if hat == "beanie":
+        if hat in ("beanie", "elf_hat"):
             pen.cast(brim_pts, fringe_pts, GAPS["brim_hair"], "hair", mul=0.82)
             under = [(-0.90, 0.33), (-0.50, 0.27), (0.0, 0.25), (0.50, 0.27), (0.90, 0.33), (0.89, 0.25), (0.50, 0.20), (0.0, 0.18),
                      (-0.50, 0.20), (-0.89, 0.25)]
@@ -479,6 +522,18 @@ class Character:
                 rr = 0.25 * (1 + 0.05 * np.cos(9 * a))
                 pen.shape(np.stack([pom[0] + rr * np.cos(a), pom[1] + rr * np.sin(a)], axis=1), headwear["trim"], shade_w=0.09,
                           round_=True)
+        elif hat == "elf_hat":                                          # mũ nhọn, chóp rũ sang bên, đầu chóp có chuông
+            sw = (np.asarray(p["pom"], float) - sk["tip"]) if p["pom"] is not None else np.zeros(2)
+            S_ = lambda x, y, k: head((x, y)) + sw * k
+            tip_ = S_(-1.12, 1.34, 1.3)
+            hat_pts = gk.smooth([head((-0.90, 0.44)), head((-0.86, 0.84)), head((-0.68, 1.14)), head((-0.52, 1.33)),
+                                 S_(-0.66, 1.45, 0.5), S_(-0.90, 1.43, 1.0), tip_, S_(-0.92, 1.57, 1.0), S_(-0.55, 1.73, 0.5),
+                                 head((-0.15, 1.72)), head((0.25, 1.50)), head((0.62, 1.12)), head((0.86, 0.78)),
+                                 head((0.90, 0.50)), head((0.0, 0.40))], closed=True, step=0.03)
+            pen.shape(hat_pts, headwear["colour"], shade_w=0.16, rim=0.06)
+            pen.shape(brim_pts, headwear["trim"], shade_w=0.07)
+            pen.shape(gk.ellipse(tip_[0] - 0.03, tip_[1] - 0.07, 0.13, n=24), headwear["bell"], shade_w=0.05, round_=True)
+            pen.line_open([tip_ + (-0.10, -0.10), tip_ + (0.04, -0.10)], lw=0.8, taper=(0.6, 0.6))
         elif hat == "band":
             band = [(-0.93, 0.34), (-0.66, 0.78), (0.0, 0.99), (0.66, 0.78), (0.93, 0.34), (0.85, 0.28), (0.60, 0.67), (0.0, 0.86),
                     (-0.60, 0.67), (-0.85, 0.28)]
@@ -577,6 +632,7 @@ def sheet(char_id="sao"):
     emo = read("emotions")
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 26)
+    tiny = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 19)
     BG = "#f3ead8"
     out = []
 
@@ -603,8 +659,9 @@ def sheet(char_id="sao"):
     for o, x in zip(spec["outfits"], xs):
         name = read("outfits", o)["name"]
         px, py = _to_px((x, -2.6), im.size, FW)
-        dr.text((px, py + 40), f"{o}: {name}", fill="#3a2030", font=small, anchor="ma")
-    dr.text((W / 2, 40), f"{spec['name']} - một nhân vật, ba bộ trang phục (cùng bộ xương, cùng khuôn mặt)", fill="#3a2030",
+        dr.text((px, py + 30), o, fill="#3a2030", font=small, anchor="ma")
+        dr.text((px, py + 62), name, fill="#5a4a50", font=tiny, anchor="ma")
+    dr.text((W / 2, 40), f"{spec['name']} - một nhân vật, {len(spec['outfits'])} bộ trang phục (cùng bộ xương, cùng khuôn mặt)", fill="#3a2030",
             font=font, anchor="ma")
     im.save(path)
     out.append(path)

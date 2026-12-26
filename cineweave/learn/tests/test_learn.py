@@ -286,6 +286,43 @@ class TestShortFilm(unittest.TestCase):
         self.assertEqual(film.shot_at(self.short.SHOTS, 109), ("s2", 0, 108))
         self.assertTrue(film.out(self.short, "mp4", True).endswith("short_draft.mp4"))
 
+    def test_gift_film_swaps_outfit_on_the_beat(self):
+        """Phim thứ hai: đổi trang phục đúng khung chớp sáng, không đổi chỗ đứng, xương vẫn cứng ở cả hai bộ."""
+        import cast
+        import film
+        import gift
+        self.assertEqual(film.check(gift), [])
+        sao, prints = gift.tracks()
+        self.assertEqual({sao[f][1] for f in range(1, gift.SWAP)}, {"winter"})
+        self.assertEqual({sao[f][1] for f in range(gift.SWAP, gift.END + 1)}, {"elf"})
+        self.assertEqual(gift.SWAP % gift.BEAT, 0)                           # chớp sáng rơi đúng phách
+        self.assertEqual(gift.END, 18 * gift.BAR)                            # phim dài đúng 18 ô nhịp của bản nhạc
+        elf = cast.load("sao", "elf")
+        want = elf.P
+        for f in (300, 352, 378, 424, 464, 596, 700):
+            m = elf.measure(sao[f][0])
+            for k, v in m.items():
+                base = k.rsplit("_", 1)[0]
+                if base in ("upper_arm", "forearm", "thigh", "shin"):
+                    self.assertAlmostEqual(v, want[base], places=6, msg=f"{k} ở khung {f}")
+            for key in "nf":
+                self.assertGreaterEqual(sao[f][0]["foot_" + key][1], -1e-9)
+
+    def test_music_is_as_long_as_the_film(self):
+        import os
+        import tempfile
+        import wave
+        import gift
+        import music
+        self.assertAlmostEqual(music.hz("A4"), 440.0)
+        self.assertAlmostEqual(music.hz("C5"), 523.251, places=2)
+        for part in (music.VERSE, music.CHORUS):                             # mỗi đoạn giai điệu dài đúng 8 ô nhịp
+            self.assertEqual(sum(d for _, d in part), 32)
+        with tempfile.TemporaryDirectory() as d:
+            path = gift.audio(os.path.join(d, "a.wav"))
+            w = wave.open(path)
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), gift.END / gift.FPS, places=2)
+
     def test_contact_shadows_are_thin(self):
         import cast
         self.assertLess(cast.GAPS["arm_body"], cast.GAPS["head_body"])

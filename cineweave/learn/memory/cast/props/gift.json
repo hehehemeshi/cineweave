@@ -1,0 +1,12 @@
+{
+ "id": "gift",
+ "kind": "prop",
+ "name": "Hộp quà Giáng Sinh",
+ "summary": "Hộp quà vuông màu đỏ thắt ruy băng vàng, nắp rời rộng hơn thân một chút, trên nắp có nơ vàng hai cánh. Mở được: nắp nhấc lên và nghiêng ra sau, bên trong hắt ánh sáng vàng. Cao tới khoảng đầu gối của Sao.",
+ "keywords": "hộp quà, gift box, present, quà Giáng Sinh, ruy băng, nơ, đạo cụ, mở nắp, phát sáng",
+ "units": "cùng đơn vị với nhân vật; gốc ở mặt đất giữa đáy hộp",
+ "proportions": {"half_w": 0.46, "height": 0.66, "lid_half_w": 0.52, "lid_h": 0.20, "ribbon_half_w": 0.075, "bow_r": 0.17},
+ "palette": {"box": "#d8403a", "lid": "#e2564a", "ribbon": "#f6c453", "inside": "#fff3c4"},
+ "states": {"open": "0 đóng .. 1 nắp bật lên 0,55 và nghiêng 28 độ .. 2 nắp rơi xuống nằm trên tuyết bên phải hộp", "glow": "0..1 ánh sáng hắt ra từ miệng hộp", "wiggle": "độ, hộp lắc nhẹ trước khi mở"},
+ "rules": ["Luôn thấp hơn đầu gối váy của Sao để không che người", "Ruy băng và nơ dùng cùng màu vàng với chuông của bộ yêu tinh", "Ánh sáng từ hộp vẽ trên lớp hiệu ứng có quầng sáng, không tô thẳng lên hộp"]
+}

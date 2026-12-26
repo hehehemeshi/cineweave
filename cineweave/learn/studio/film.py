@@ -52,6 +52,7 @@ class Stage:
             st.prop(x, y, lambda pen: ...)         # đạo cụ đứng trên đất, có bóng tiếp đất và bóng đổ
             st.actor(ch, pose, gy)                 # nhân vật (cast.Character), tự lấy ánh sáng theo chỗ đứng
             st.fx / st.props / st.mat              # nét vẽ của khung hiện tại để vẽ thêm hiệu ứng
+            st.extra("flash", -1, glow=...)        # lớp riêng của phim, ở độ sâu tuỳ chọn (âm = trước nhân vật)
 
     Thứ tự lớp từ xa tới gần: tuyết xa, dấu chân, bóng, đạo cụ, hiệu ứng (có quầng sáng), nhân vật, tuyết giữa, tuyết gần."""
 
@@ -74,6 +75,7 @@ class Stage:
         near_ob = gk.gp_object("snow_near", depth=-5)
         self._snow_near = gk.layer(near_ob, "snow_near")
         gk.blur(near_ob, 0.06)
+        self._extra = {}
 
     def begin(self, f, cam):
         gk = self.gk
@@ -94,6 +96,18 @@ class Stage:
             self.set.draw_snow(near, self.mat, f, cam, 1.5, 16, 0.11, 2.8, 7, 0.9, fps=self.fps)
         self.prints, self.shadows = gk.frame(self._prints, f), gk.frame(self._shadows, f)
         self.props, self.fx, self.actors = gk.frame(self._props, f), gk.frame(self._fx, f), gk.frame(self._actors, f)
+        for lay in self._extra.values():                    # lớp riêng của phim: khung trống, để nét của khung trước không lưu lại
+            gk.frame(lay, f)
+
+    def extra(self, name, depth, glow=None):
+        """Nét vẽ của khung hiện tại trên một lớp riêng của phim; lớp được tạo ở lần gọi đầu."""
+        gk = self.gk
+        if name not in self._extra:
+            ob = gk.gp_object(name, depth=depth)
+            if glow:
+                gk.glow(ob, **glow)
+            self._extra[name] = gk.layer(ob, name)
+        return gk.frame(self._extra[name], self.f)
 
     def visible(self, x, margin=1.5):
         return abs(x - self.cam[0]) < self.hw + margin
@@ -114,15 +128,16 @@ class Stage:
         if w > 0.02:
             sets.fill_geom(self.shadows, self.set.shadow_on_snow(sil, y0, "lamp"), self.mat, "#6f7ec4", lamp_op)
 
-    def prop(self, x, y, draw, contact=(-0.05, 0.98, 0.13), light_h=1.4, opacity=0.55):
+    def prop(self, x, y, draw, contact=(-0.05, 0.98, 0.13), light_h=1.4, opacity=0.55, layer=None):
         """Đạo cụ đứng trên đất ở (x, y). draw(pen) vẽ nó quanh gốc toạ độ. contact: (lệch x, bán kính x, bán kính y) của
-        bóng tiếp đất."""
+        bóng tiếp đất. layer: tên một lớp riêng nằm TRƯỚC nhân vật (đạo cụ đứng gần máy quay hơn); mặc định là sau."""
         import char
         gk = self.gk
         L = self.set.light(x, y + light_h)
         gk.stroke(self.shadows, gk.ellipse(x + contact[0], y - 0.02, contact[1], contact[2], n=28), material=self.mat,
                   cyclic=True, fill_color="#6f7ec4", fill_opacity=0.5)
-        pen = char.Pen(self.props, L, lambda q: np.asarray(q, float) + np.array([x, y]), seed=self.f, boil_amp=0.0015, line=0.02)
+        d = self.extra(layer, -0.5) if layer else self.props
+        pen = char.Pen(d, L, lambda q: np.asarray(q, float) + np.array([x, y]), seed=self.f, boil_amp=0.0015, line=0.02)
         pen.sil = []
         draw(pen)
         self._cast(pen.sil, y, L.w, opacity * L.w, opacity * (1 - L.w) ** 1.5)
@@ -199,7 +214,15 @@ def encode(film, draft, a=1, b=None):
     os.makedirs(dst, exist_ok=True)
     for f in range(a, b + 1):
         overlay(film, Image.open(frame_path(film, f, draft)), f).save(os.path.join(dst, f"f{f:04d}.png"))
-    return gk.encode_frames(dst, out(film, "mp4", draft), film.FPS, a, b)
+    mp4 = gk.encode_frames(dst, out(film, "mp4", draft), film.FPS, a, b)
+    if hasattr(film, "audio") and a == 1 and b == film.END:      # nhạc nền: file wav do film.audio() tạo, dài đúng bằng phim
+        wav = film.audio(os.path.join(HERE, "out", f"{film.NAME}.wav"))
+        tmp = mp4[:-4] + "_silent.mp4"
+        os.replace(mp4, tmp)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", mp4], check=True)
+        os.remove(tmp)
+    return mp4
 
 
 def _self(film, *args):

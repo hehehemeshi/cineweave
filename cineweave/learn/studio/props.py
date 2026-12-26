@@ -5,6 +5,7 @@ bối cảnh.
     snowman   draw_snowman(pen, snowman_state(mood=1, scarf=1), f)
     lamp      draw_lamp(d, d_glow, x, y, mat, ink)      (bối cảnh winter_night tự gọi)
     ribbon    draw_ribbon(pen, pts, palette)            chiếc khăn cầm trong tay
+    gift      draw_gift(pen, gift_state(open=1, glow=1))   hộp quà mở được
 
     python props.py                                     # liệt kê các đạo cụ đã có
 """
@@ -16,6 +17,7 @@ import gpkit as gk
 
 SNOWMAN = cast.read("props", "snowman")
 LAMP = cast.read("props", "street_lamp")
+GIFT = cast.read("props", "gift")
 
 
 def snowman_state(**kw):
@@ -159,6 +161,42 @@ def draw_ribbon(pen, pts, pal):
         a = pts[-1] + nrm * o + e * 0.10
         pen.line_open([a, a + e * 0.13], lw=1.5, taper=(0.9, 0.2), color=L.lit(pal["scarf"]))
     pen.shape(gk.ellipse(pts[0][0] + 0.02, pts[0][1] + 0.01, 0.12, 0.10, n=20), pal["mitt"], shade_w=0.0, lw=0.8)
+
+
+def gift_state(**kw):
+    st = dict(open=0.0, glow=0.0, wiggle=0.0)
+    st.update(kw)
+    return st
+
+
+def draw_gift(pen, st):
+    """Hộp quà ở gốc toạ độ của bút. Trả về điểm giữa miệng hộp (toạ độ của bút) để phim đặt hiệu ứng ánh sáng."""
+    P, C = GIFT["proportions"], GIFT["palette"]
+    L = pen.light
+    w, h, lw_, lh, rb = P["half_w"], P["height"], P["lid_half_w"], P["lid_h"], P["ribbon_half_w"]
+    W = lambda pts: char.rot(np.asarray(pts, float), st["wiggle"])
+    if st["open"] > 0.02:                                      # lòng hộp sáng
+        pen.fill(W([(-w * 0.9, h - 0.02), (w * 0.9, h - 0.02), (w * 0.8, h + 0.07), (-w * 0.8, h + 0.07)]),
+                 char._hex(char._rgb(L.lit(C["inside"])) * (0.75 + 0.25 * st["glow"])))
+    box = gk.rect(-w, 0.0, w, h)
+    pen.shape(W(box), C["box"], shade_w=0.10)
+    pen.shape(W(gk.rect(-rb, 0.0, rb, h)), C["ribbon"], shade_w=0.0, lw=0.8)
+    o = st["open"]
+    piv = np.array([w, h])                                     # nắp bật lên và ngả về bên phải hình
+    o1, o2 = min(o, 1.0), min(max(o - 1.0, 0.0), 1.0)          # 0..1 bật lên; 1..2 rơi xuống nằm trên tuyết bên phải hộp
+    off = np.array([0.10 * o1 + 1.08 * o2, 0.55 * o1 - (0.55 + h - 0.05) * o2 + 0.30 * np.sin(np.pi * o2)])
+    lid_xf = lambda pts: W(char.rot(np.asarray(pts, float) - piv, -28.0 * o1 + 22.0 * o2) + piv + off)
+    lid = gk.rect(-lw_, h - 0.03, lw_, h - 0.03 + lh)
+    if o < 0.02:
+        pen.cast(lid_xf(lid), W(box), 0.05, C["box"])
+    pen.shape(lid_xf(lid), C["lid"], shade_w=0.06)
+    pen.shape(lid_xf(gk.rect(-rb, h - 0.03, rb, h - 0.03 + lh)), C["ribbon"], shade_w=0.0, lw=0.8)
+    top = h - 0.03 + lh
+    for sgn in (-1, 1):                                        # nơ hai cánh
+        loop = char.rot(gk.ellipse(sgn * P["bow_r"], 0.0, P["bow_r"], P["bow_r"] * 0.62, n=24), sgn * 24.0) + np.array([0.0, top + 0.09])
+        pen.shape(lid_xf(loop), C["ribbon"], shade_w=0.04, lw=0.9)
+    pen.shape(lid_xf(gk.ellipse(0.0, top + 0.07, 0.07, n=16)), C["ribbon"], shade_w=0.0, lw=0.9)
+    return W([(0.0, h + 0.05)])[0]
 
 
 if __name__ == "__main__":
