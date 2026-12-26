@@ -223,6 +223,11 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     từng lớp tóc (vẽ trước đầu, trên đầu, sau đầu) và bằng cách ẩn hẳn tóc để nhìn khối đầu và cổ.
 48. **Khung mở mắt nửa chừng không được đọc thành cái lườm**: mày nhấc và mắt mở to bắt đầu TRƯỚC khi mí nhấc; mí mở
     trong hai khung (0 → ~0,6 → 1), không kéo dài bốn khung với mày còn hạ.
+49. **Một khúc tay vắt từ sau thân ra trước thân thì cắt theo từng điểm, không xếp cả khúc theo điểm giữa**: hai tay chắp
+    sau lưng, thân xoay ngang, cẳng tay bên xa có khuỷu sau trục thân và cổ tay trước trục thân. Xếp cả khúc theo điểm
+    giữa thì cẳng tay lẫn bàn tay nhảy ra sau thân trong MỘT khung. Cắt khúc tay tại chỗ nó đi qua mặt phẳng trục thân:
+    phần gần cổ tay vẫn vẽ trước thân và ngắn dần; bàn tay theo cổ tay; mép cắt không viền nét. Soát chuyển động: đo phần
+    nhìn thấy của từng bộ phận (sau khi các hình vẽ sau che) qua từng khung, chỗ tụt đột ngột là chỗ nhảy lớp.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

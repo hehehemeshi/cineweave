@@ -417,6 +417,10 @@ python turn.py render --pass colour --jobs 4 --force
   cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
   (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
   So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
+- **Soát chuyển động cả cảnh (2026-12-26)**: người dùng chọn xem xét chuyển động cả cảnh. Tìm thấy và sửa một chỗ
+  nhảy lớp: giữa khung 77 và 78 cẳng tay và găng bên xa (hai tay chắp sau lưng) nhảy ra sau thân trong một khung; giờ
+  cẳng tay được cắt tại mặt phẳng trục thân nên khuất dần. Từ khung 73 trở đi găng bên xa còn ló một phần sau găng bên
+  gần (trước đây biến mất hẳn). Chưa được duyệt.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

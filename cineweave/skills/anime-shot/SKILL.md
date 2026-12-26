@@ -202,6 +202,10 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
 - **Under the ear, skin runs from the jaw into the neck.** Keep the hairline at ear-lobe height until well behind the
   ear, and never let a hair gap-fill (a morphological closing) bridge across skin: on skin, fill only at the edge of
   the hair cap. Check a head turn frame by frame with each hair layer in its own colour and once with hair hidden.
+- **A limb that passes from behind the body to in front is split per point, not ordered whole.** Ordering a whole
+  forearm by its midpoint makes forearm and hand jump behind the torso in a single frame of a turn. Cut it where it
+  crosses the body-axis plane, keep the hand with the wrist, and leave the cut edge without an outline. To find such
+  layer jumps, measure each part's visible area (after later shapes cover it) frame by frame and look for sudden drops.
 - **Half-open eye frames need the brows already lifting**, and the lids should open in about two frames; a half-lidded
   eye under a low brow reads as a glare.
 - **Hair on the skull needs a crown.** Parting lines start around one whorl point at the top back, ease onto their
