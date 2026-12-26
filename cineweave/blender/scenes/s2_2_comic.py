@@ -26,7 +26,7 @@ TALL = {"ermyn_walk": 0.90, "ermyn_cold": 0.93, "ermyn_tell": 0.95, "ermyn_stool
         "soldier_ride": 1.55, "rider_ermyn": 1.48, "odric_mule": 1.04, "odric_lamp": 0.91, "odric_offer": 0.87, "odric_stair": 0.99,
         "odric_proud": 0.97, "wulfric_bed": 0.565, "wulfric_sleep": 0.42, }
 LANTERN = {"odric_lamp": (0.103, 0.240), "odric_stair": (0.117, 0.221)}    # tâm cái đèn trong hình cắt (phần rộng, phần cao tính từ trên)
-SUB = {"odric_proud": "odric_offer", "ermyn_know": "ermyn_stool"}
+SUB = {"odric_proud": "odric_offer", "ermyn_know": "ermyn_smell"}
 
 
 def build():
@@ -165,12 +165,12 @@ def build():
     a9, b9 = span(L[9])
     P7 = (0.620, 0.990)
     CUT7 = a9 + 78                                                         # giữa câu: Ermyn nghe
-    eye(1081, door, 0.580, 0.560, 0.500, soft=0.4)
-    eye(CUT7 - 1, door, 0.580, 0.545, 0.420, soft=0.4)
+    eye(1081, door, 0.550, 0.655, 0.500, soft=0.4)
+    eye(CUT7 - 1, door, 0.540, 0.646, 0.430, soft=0.4)
     eye(CUT7, bower, 0.478, 0.560, 0.190, soft=0.6)
     eye(CUT7 + 26, bower, 0.480, 0.557, 0.180, soft=0.6)
-    eye(CUT7 + 27, door, 0.575, 0.530, 0.400, soft=0.4)
-    eye(b9 + 8, door, 0.575, 0.525, 0.360, soft=0.4)
+    eye(CUT7 + 27, door, 0.540, 0.642, 0.420, soft=0.4)
+    eye(b9 + 8, door, 0.540, 0.636, 0.390, soft=0.4)
     eye(b9 + 9, bower, 0.478, 0.560, 0.200, soft=0.6)
     eye(1380, bower, 0.482, 0.545, 0.145, soft=0.6)
     hold(D("odric_proud"), 1081, b9 + 8, *P7, talk=[L[9]], sway=0.2)
