@@ -332,7 +332,8 @@ class TestShortFilm(unittest.TestCase):
         import film
         self.assertEqual(film.check(dance), [])
         self.assertEqual(dance.END, sum(n * fpb for n, fpb in dance.SEGS))    # chậm + trống chuyển + cao trào
-        self.assertLess(dance.SEGS[-1][1], dance.SEGS[0][1])                 # cao trào nhanh hơn đoạn chậm
+        self.assertLess(dance.SEGS[2][1], dance.SEGS[0][1])                  # cao trào nhanh hơn đoạn chậm
+        self.assertEqual(dance.SEGS[-1][1], dance.SEGS[0][1])                # ô kết về lại nhịp chậm của đầu vòng
         self.assertEqual(dance.beat_frame(0), 1)
         self.assertAlmostEqual(dance.unit_at(dance.beat_frame(dance.C0)), dance.C0 * 10.0)
         keys = dance.beat_keys()
