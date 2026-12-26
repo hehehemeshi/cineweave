@@ -420,7 +420,8 @@ python turn.py render --pass colour --jobs 4 --force
 - **Găng tay và tay áo (2026-12-26)**: người dùng chọn sửa tay và quần áo. Găng tay thành thân tròn có vòm đầu găng và
   múi ngón cái ngắn (trước là khối hộp với ngón cái dài như ngón tay đang chỉ); dải bóng dọc tay áo thuôn ở vai, khuỷu,
   cổ tay (`solid.tube_dark(taper=...)`, trước bị cắt vuông thành miếng chữ nhật). Thân áo, đai, khăn chưa đổi. Đã xuất
-  lại ba video. Chưa được duyệt.
+  lại ba video. Người dùng xem bảng trước/sau `samples/anime_turn_hands_v5.jpg` và hai video rồi trả lời "Tay áo đúng rồi":
+  tay và quần áo của bản này đã được duyệt (cả cảnh và chuyển động thì chưa).
 - **Tai và tóc (2026-12-26)**: người dùng chọn sửa tai và tóc. Thêm tai (`head.ear`, `ear_shapes`, `draw_ear`): tóc vén
   sau tai nên tai bên gần thấy được khi nhìn ngang và 3/4, nhìn từ sau thì tóc che. Thêm xoáy tóc (`hair.crown`,
   `_crown`) với các nét chia lọn toả ra, dải bóng lọn sau bắt đầu cao hơn. Đã xuất lại `anime_turn_film.mp4`,
