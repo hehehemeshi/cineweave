@@ -420,6 +420,8 @@ python turn.py render --pass colour --jobs 4 --force
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.
+  Ba video mẫu và hai bảng khung đã xuất lại (240 khung mỗi lớp, không có khung nhảy); bảng trước và sau:
+  `samples/anime_turn_headturn_v6.jpg`. Còn lại: một bậc nhỏ trên đường bao tóc bên trái ở khung 66–75 (có từ trước).
   Chưa được duyệt. Chưa sửa: khối sọ phía sau-dưới vẫn là một mặt chéo từ chẩm tới cằm (không có góc hàm và gáy riêng),
   tóc che nên không thấy.
 - **Găng tay và tay áo (2026-12-26)**: người dùng chọn sửa tay và quần áo. Găng tay thành thân tròn có vòm đầu găng và
