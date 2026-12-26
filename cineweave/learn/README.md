@@ -342,6 +342,22 @@ python film.py <tên> render              # bản nét; chạy lại chỉ rende
 - Mới có một bối cảnh và hai đạo cụ. Phim ở bối cảnh khác cần thêm asset trước (cách thêm ghi trong skill).
 - Test: bối cảnh và đạo cụ có hồ sơ, file phim không tự vẽ nền hay đạo cụ, quy trình bắt được lỗi nối cảnh.
 
+### Phim thứ hai: đổi trang phục trên màn hình, có nhạc
+
+`studio/gift.py` ("The Christmas Gift", 30 giây, kịch bản `studio/gift_script.md`) dùng lại nhân vật, bối cảnh và
+quy trình trên; phần mới:
+
+- **Trang phục `elf`** (`memory/cast/outfits/elf.json`): váy xanh, cổ răng cưa đỏ gắn chuông, thắt lưng khoá vàng, mũ
+  chóp nhọn có chuông, tất sọc đỏ trắng, giày mũi cong. `cast.py` thêm các kiểu `elf_hat`, cổ `zigzag`, giày `elf`,
+  tất `stripes`, khoá `buckle`; bộ xương và tỷ lệ không đổi. Bảng 5 bộ: `samples/cast_sao_outfits.jpg`.
+- **Đổi đồ**: file phim giữ `{khung: (dáng, tên trang phục)}`; đổi ở khung 300, đúng đỉnh chớp sáng che kín người.
+- **Đạo cụ `gift`** (`props.draw_gift`): hộp quà mở nắp được, nắp rơi xuống tuyết.
+- **Nhạc** (`studio/music.py`): Jingle Bells (phạm vi công cộng) tổng hợp bằng numpy, không tải file nào. 1 phách = 10
+  khung nên động tác đặt thẳng theo số khung. File phim có hàm `audio(path)` thì `film.py encode` tự ghép nhạc.
+- **Lớp riêng của phim**: `st.extra(tên, độ sâu, glow=...)` và `st.prop(..., layer=...)` cho hiệu ứng, đạo cụ đứng
+  trước nhân vật.
+- Hiện có bản nháp `samples/gift_draft.mp4` (540x960, có nhạc) và `samples/gift_board.jpg`; chưa render bản nét.
+
 ## 4. Cài đặt
 
 ```bash

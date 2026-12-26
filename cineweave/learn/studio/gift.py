@@ -295,13 +295,11 @@ def draw_fx(st, f, sao_p):
             star(front if math.sin(th) < 0 else st.fx, c, (0.10 + 0.07 * (i % 3)) * sw, 25.0 * i + 6.0 * f)
     a = ramp(f, 288, SWAP) * (1 - ramp(f, SWAP, 320))     # chớp sáng: che kín Sao đúng khung đổi đồ
     if a > 0.01 and sao_p is not None:
-        c = (sao_p["x"], 2.25)
+        c = (sao_p["x"], 2.5)
         cam = st.cam
-        gk.stroke(flash, gk.rect(cam[0] - st.hw - 1, cam[1] - cam[2], cam[0] + st.hw + 1, cam[1] + cam[2]), material=mat, cyclic=True,
-                  fill_color="#fff6d8", fill_opacity=0.22 * a)
-        for k_ in (1.5, 1.35, 1.2, 1.08, 0.97, 0.87, 0.78, 0.70):       # nhiều vòng mờ dần ra ngoài: mép chớp sáng mềm
-            gk.stroke(flash, gk.ellipse(c[0], c[1], 2.0 * k_ * (0.6 + 0.4 * a), 2.9 * k_ * (0.6 + 0.4 * a), n=48), material=mat, cyclic=True,
-                      fill_color="#fffdf2", fill_opacity=min(1.0, (0.16 if k_ > 0.8 else 1.0) * a * 1.25))
+        for k_ in (1.5, 1.42, 1.34, 1.26, 1.18, 1.11, 1.04, 0.97, 0.91, 0.85, 0.78, 0.70):       # nhiều vòng mờ dần ra ngoài: mép chớp sáng mềm
+            gk.stroke(flash, gk.ellipse(c[0], c[1], 2.0 * k_ * (0.6 + 0.4 * a), 3.5 * k_ * (0.6 + 0.4 * a), n=48), material=mat, cyclic=True,
+                      fill_color="#ffe08a" if k_ > 0.8 else "#fffdf2", fill_opacity=min(1.0, (0.12 if k_ > 0.8 else 1.0) * a * 1.25))
     if f > SWAP + 8:                                      # lấp lánh theo nhịp quanh Sao trong điệp khúc và đoạn kết
         beat_i, tb = divmod(f - 321, BEAT)
         if f >= 321 and beat_i % 2 == 0 and tb < 8:

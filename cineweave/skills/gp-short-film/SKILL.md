@@ -76,3 +76,14 @@ Changing only the on-screen text needs no render: edit `TEXTS` and run `encode` 
 - Films are vertical 9:16.
 - A refactor of shared drawing code must leave approved films unchanged: re-render a few frames and compare them
   with the stored frames pixel for pixel.
+
+## Nhạc và đổi trang phục (từ phim `gift.py`)
+
+- Nhạc: viết giai điệu phạm vi công cộng trong `studio/music.py` (tổng hợp bằng numpy, không tải file). Chọn nhịp sao
+  cho 1 phách là số khung nguyên (144 phách/phút = 10 khung ở 24 khung/giây) rồi đặt động tác theo phách. File phim
+  khai `audio(path)`; `encode` tự ghép và phim phải dài đúng bằng bản nhạc.
+- Trang phục mới: thêm hồ sơ `memory/cast/outfits/<tên>.json`, ghi tên vào `outfits` của nhân vật, chỉ thêm kiểu vẽ
+  mới trong `cast.py` khi chưa có; không đổi bộ xương. Xem `python cast.py sheet` ở cỡ thật trước khi dùng.
+- Đổi đồ trên màn hình: hai đoạn diễn xuất, mỗi đoạn một `cast.load`; đổi ở một khung rơi đúng phách, dưới một chớp
+  sáng che kín cả mũ lẫn giày (soát khung đổi ở cỡ thật), nhân vật không đổi chỗ đứng.
+- Sau khi sửa `cast.py`, render lại một khung của phim cũ và so với khung đã duyệt: phải sai khác 0.
