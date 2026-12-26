@@ -65,8 +65,9 @@ CH = {
     "fell_nuzzle": ("comic-v9/fell_nuzzle.jpg", []), "fell_limp": ("comic-v9/fell_limp.jpg", []),
     # cảnh s2-2 (chập tối, thành Greyhallow, buồng trên tháp): Ermyn khoác áo xám của Odric; Ragnald đeo túi da đựng Chén
     **{n: (f"comic-v10/{n}.jpg", []) for n in ("ermyn_walk", "ermyn_cold", "ermyn_tell", "ermyn_stool", "ermyn_smell", "ermyn_touch",
-                                              "ragnald_bag", "ragnald_hope", "odric_lamp", "odric_offer", "odric_stair", "wulfric_bed", "wulfric_sleep", "wulfric_ask", "wulfric_up",
-                                              "wulfric_drink", "ragnald_ride", "soldier_ride", "odric_proud", "odric_box", "ermyn_know")},
+                                              "ragnald_bag", "ragnald_hope", "odric_lamp", "odric_offer", "odric_stair", "wulfric_bed", "wulfric_sleep",
+                                              "soldier_ride", "odric_proud", "odric_box", "ermyn_know")},
+    "ragnald_ride": ("comic-v10/ragnald_ride.jpg", [(0.745, 0.745, 0.85, 0.856)]),      # đám bụi nhỏ sau vó ngựa: bỏ
 }
 
 
@@ -155,7 +156,8 @@ GLOW = {"odric_lamp": [(0.0, 0.12, 0.42, 0.45)], "odric_stair": [(0.0, 0.06, 0.5
 
 # tên hình -> các điểm (x, y) nằm trong mảng giấy bị nét mực vây kín (khoảng giữa bốn chân ngựa và bóng gạch dưới đất): mảng
 # giấy chứa điểm đó cũng là nền
-HOLES = {"ermyn_walk": [(0.5221, 0.8294)], "ermyn_stool": [(0.4915, 0.8355)], "ermyn_smell": [(0.4922, 0.8372)],
+HOLES = {"ragnald_ride": [(0.330, 0.74), (0.476, 0.74), (0.647, 0.768), (0.2355, 0.4465), (0.6094, 0.4333), (0.4029, 0.4153), (0.6652, 0.4513), (0.4012, 0.4069), (0.4096, 0.4159), (0.433, 0.4147), (0.4475, 0.4062), (0.7121, 0.4597)], "soldier_ride": [(0.357, 0.768), (0.489, 0.768), (0.667, 0.768), (0.2656, 0.4681), (0.4442, 0.387), (0.4554, 0.4321), (0.4213, 0.4333), (0.4275, 0.4435), (0.4676, 0.4333)],
+         "ermyn_walk": [(0.5221, 0.8294)], "ermyn_stool": [(0.4915, 0.8355)], "ermyn_smell": [(0.4922, 0.8372)],
          "ermyn_touch": [(0.4837, 0.8077)],                                  # giấy kẹt dưới gấu váy
          "fell_nuzzle": [(0.3056, 0.690), (0.4167, 0.651), (0.6076, 0.703)], "fell_limp": [(0.3299, 0.677), (0.4600, 0.677)],
          "rider_ermyn": [(0.48, 0.80), (0.635, 0.80)],
@@ -182,7 +184,10 @@ EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # F
 BLOOD = {"gerwin_down_hurt": ("gerwin_down", [(1716, 136), (1760, 130), (1796, 158), (1812, 196), (1800, 236), (1778, 226),
                                               (1772, 204), (1744, 206), (1722, 180)])}
 # tên hình -> [(màu BGR, đa giác theo điểm ảnh của hình cắt)]: tô lại một mảng nhỏ model bỏ trắng, nét mực giữ nguyên
-FILL = {"ragnald_bag": [((1, 1, 1), [(218, 254), (231, 254), (231, 281), (219, 281)], True)],                      # vệt da dưới mép trái: trông như răng nanh
+FILL = {"ragnald_ride": [((22, 22, 24), [(449, 414), (505, 376), (508, 384), (456, 416)]), ((22, 22, 24), [(512, 412), (545, 388), (545, 430), (522, 430)]),
+                          ((22, 22, 24), [(1018, 468), (1050, 468), (1050, 492), (1018, 492)])],      # khe giấy hẹp giữa dây cương, dưới gấu áo choàng
+        "soldier_ride": [((22, 22, 24), [(446, 615), (474, 595), (476, 601), (450, 618)])],
+        "ragnald_bag": [((1, 1, 1), [(218, 254), (231, 254), (231, 281), (219, 281)], True)],                      # vệt da dưới mép trái: trông như răng nanh
         "odric_stair": [((138, 206, 249), [(154, 235), (191, 243), (193, 278), (154, 257)], True),   # cái tù và lạ cắt ngang cổ tay
                          ((8, 8, 10), [(191, 239), (194, 239), (197, 280), (193, 280)], True)],
         "gerwin_axe": [((6, 8, 10), [(1277, 1128), (1285, 1130), (1285, 1194), (1277, 1190)], True),
@@ -215,6 +220,8 @@ def hair(im, box, where, k):
     x0, y0, x1, y1 = (round(where[0] * w) - box[0], round(where[1] * h) - box[1], round(where[2] * w) - box[0], round(where[3] * h) - box[1])
     roi = im[max(y0, 0):y1, max(x0, 0):x1, :3].astype(np.float32)
     a = np.clip((0.70 - roi[..., 0] / np.maximum(roi[..., 2], 1)) / 0.05, 0, 1)
+    tone = cv2.medianBlur(np.clip(255 * roi[..., 1] / np.maximum(roi[..., 2], 1), 0, 255).astype(np.uint8), 5) / 255.0
+    a *= np.clip((tone - 0.832) / 0.025, 0, 1)                              # da mặt đỏ hơn tóc (lục/đỏ 0,82 so với 0,84 trở lên): chừa ra
     a = cv2.GaussianBlur(cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)[..., None]
     im[max(y0, 0):y1, max(x0, 0):x1, :3] = np.clip(roi * (1 - a) + roi * np.array(k, np.float32) * a, 0, 255)
     return im

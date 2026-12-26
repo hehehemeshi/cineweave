@@ -24,11 +24,9 @@ DUSK, COAL, LAMP, NIGHT, STAIR = (0.60, 0.54, 0.60), (0.74, 0.58, 0.52), (0.84, 
 TALL = {"ermyn_walk": 0.90, "ermyn_cold": 0.93, "ermyn_tell": 0.95, "ermyn_stool": 0.83, "ermyn_smell": 0.86, "ermyn_touch": 0.70,
         "ermyn_know": 0.80, "ragnald": 1.07, "ragnald_bag": 1.07, "ragnald_hope": 1.07, "ragnald_order": 1.075, "ragnald_ride": 1.55,
         "soldier_ride": 1.55, "rider_ermyn": 1.48, "odric_mule": 1.04, "odric_lamp": 0.91, "odric_offer": 0.87, "odric_stair": 0.99,
-        "odric_proud": 0.97, "wulfric_bed": 0.565, "wulfric_sleep": 0.42, "wulfric_ask": 0.565, "wulfric_up": 0.565,
-        "wulfric_drink": 0.565}
+        "odric_proud": 0.97, "wulfric_bed": 0.565, "wulfric_sleep": 0.42, }
 LANTERN = {"odric_lamp": (0.103, 0.240), "odric_stair": (0.117, 0.221)}    # tâm cái đèn trong hình cắt (phần rộng, phần cao tính từ trên)
-SUB = {"wulfric_ask": "wulfric_bed", "wulfric_up": "wulfric_bed", "wulfric_drink": "wulfric_bed", "wulfric_sleep": "wulfric_bed",
-       "odric_proud": "odric_offer", "ermyn_know": "ermyn_stool", "ragnald_ride": "rider_ermyn", "soldier_ride": "rider_ermyn"}
+SUB = {"odric_proud": "odric_offer", "ermyn_know": "ermyn_stool"}
 
 
 def build():
@@ -54,10 +52,10 @@ def build():
     G = fig(gate, afar(0.80), DUSK)
     eye(1, gate, 0.560, 0.400, 0.780)
     eye(22, gate, 0.560, 0.400, 0.780)
-    eye(72, gate, 0.520, 0.585, 0.800)
-    eye(96, gate, 0.515, 0.590, 0.800)
-    for i, (name, a, b, va, vb) in enumerate((("soldier_ride", 0.790, 0.700, 0.704, 0.722), ("odric_mule", 0.775, 0.600, 0.712, 0.745),
-                                              ("rider_ermyn", 0.750, 0.470, 0.722, 0.775), ("ragnald_ride", 0.640, 0.250, 0.735, 0.815))):
+    eye(72, gate, 0.470, 0.585, 0.800)
+    eye(96, gate, 0.425, 0.590, 0.800)
+    for i, (name, a, b, va, vb) in enumerate((("soldier_ride", 0.790, 0.715, 0.704, 0.722), ("odric_mule", 0.775, 0.640, 0.712, 0.745),
+                                              ("rider_ermyn", 0.750, 0.540, 0.722, 0.775), ("ragnald_ride", 0.640, 0.330, 0.735, 0.815))):
         c = G(name, key=f"ride{i}")
         c.show(1).cut(1).walk(1, 96, (a, va), (b, vb), scale=(afar(va) / afar(0.80), afar(vb) / afar(0.80)), step=5, bob=0.003, rock=0.6)
         c.show(97, False)
@@ -140,20 +138,20 @@ def build():
     od.show(733).cut(733).walk(733, a6 - 4, (0.900, 0.880), (0.730, 0.930), step=6, bob=0.004, rock=0.8)
     hold(od, a6 - 3, a7 - 6, 0.730, 0.930, sway=0.15)
     lamp(od, "odric_lamp", door, a6 - 3, a7 - 6, 0.730, 0.930)
-    eye(a6 - 3, door, 0.250, 0.700, 0.400, soft=0.5)
-    eye(a7 - 6, door, 0.250, 0.700, 0.370, soft=0.5)
+    eye(a6 - 3, door, 0.265, 0.765, 0.400, soft=0.5)
+    eye(a7 - 6, door, 0.265, 0.765, 0.360, soft=0.5)
     hold(D("wulfric_bed", key="wul5"), 733, a6 - 4, *BD, sway=0.0, nod=0, breathe=0.003)
     hold(D("wulfric_bed", key="ask5"), a6 - 3, a7 - 6, *BD, talk=[L[6]], sway=0.0, nod=0, breathe=0.003)
     OF = (0.640, 1.010)
-    eye(a7 - 5, door, 0.555, 0.605, 0.460, soft=0.4)
-    eye(912, door, 0.550, 0.605, 0.420, soft=0.4)
+    eye(a7 - 5, door, 0.555, 0.680, 0.460, soft=0.4)
+    eye(912, door, 0.550, 0.678, 0.410, soft=0.4)
     hold(D("wulfric_bed", key="wul5b"), a7 - 5, 912, *BD, sway=0.0, nod=0, breathe=0.003)
     hold(D("odric_offer", key="off5"), a7 - 5, 912, *OF, talk=[L[7]], sway=0.2)
 
     # sh6 (14s): Odric kề chén lên môi cậu bé; Ermyn ngửi thấy vị đắng; cận cảnh bàn tay Odric trên hộp sừng đen
     eye(913, door, 0.330, 0.650, 0.560, soft=0.3)
     eye(968, door, 0.300, 0.660, 0.500, soft=0.3)
-    hold(D("wulfric_drink"), 913, 968, *BD, sway=0.0, nod=0, breathe=0.003)
+    hold(D("wulfric_bed", key="wul6"), 913, 968, *BD, sway=0.0, nod=0, breathe=0.003)
     hold(D("odric_offer", key="off6"), 913, 968, 0.478, 1.040, sway=0.15)
     SIT = (0.440, 1.080)
     eye(969, bower, 0.478, 0.560, 0.200, soft=0.6)
@@ -207,8 +205,8 @@ def build():
     eye(MID, door, 0.520, 0.560, 0.740, soft=0.0)
     eye(MID + 1, door, 0.310, 0.540, 0.340, soft=0.5)
     eye(m2, door, 0.312, 0.520, 0.290, soft=0.5)
-    eye(m2 + 1, door, 0.690, 0.460, 0.420, soft=0.4)
-    eye(b14 + 6, door, 0.690, 0.455, 0.380, soft=0.4)
+    eye(m2 + 1, door, 0.650, 0.480, 0.440, soft=0.4)
+    eye(b14 + 6, door, 0.650, 0.475, 0.410, soft=0.4)
     eye(b14 + 7, door, 0.500, 0.530, 0.880)
     eye(2004, door, 0.500, 0.520, 0.920)
     hold(W("ragnald", key="rag9"), 1621, m2, *R9, sway=0.12)
