@@ -417,6 +417,11 @@ python turn.py render --pass colour --jobs 4 --force
   cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
   (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
   So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
+- **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
+  da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
+  hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.
+  Chưa được duyệt. Chưa sửa: khối sọ phía sau-dưới vẫn là một mặt chéo từ chẩm tới cằm (không có góc hàm và gáy riêng),
+  tóc che nên không thấy.
 - **Găng tay và tay áo (2026-12-26)**: người dùng chọn sửa tay và quần áo. Găng tay thành thân tròn có vòm đầu găng và
   múi ngón cái ngắn (trước là khối hộp với ngón cái dài như ngón tay đang chỉ); dải bóng dọc tay áo thuôn ở vai, khuỷu,
   cổ tay (`solid.tube_dark(taper=...)`, trước bị cắt vuông thành miếng chữ nhật). Thân áo, đai, khăn chưa đổi. Đã xuất

@@ -215,6 +215,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
 46. **Dải bóng dọc ống tay phải thuôn ở các đầu**: bóng của một khúc tay là dải dọc mép khuất sáng; để nó cắt ngang ở
     khuỷu hay cổ tay thì thành một miếng chữ nhật dán lên tay áo. Cho dải thuôn về không ở vai, khuỷu và cổ tay
     (`solid.tube_dark(..., taper=(đầu, cuối))`).
+47. **Da dưới tai phải liền từ hàm xuống cổ khi đầu quay ngang**: chân tóc sau tai giữ ngang dái tai tới kinh độ ~125 rồi
+    mới hạ xuống gáy (hạ sớm thì tóc mọc vòng xuống dưới hàm). Phép khép kín lấp khe giữa vỏ tóc và gốc lọn chỉ dùng
+    nguyên vẹn ở ngoài vùng da (giữ đường bao tóc mượt); trên da mặt và trên cổ sát hàm chỉ lấp sát mép vỏ tóc
+    (`GAP_FILL`), nếu không nó bắc cầu giữa lọn tóc bên và các lọn sau, che cổ, và góc hàm thành một cục da lơ lửng dưới
+    tai. Mảnh tóc vụn rời nằm trên da thì bỏ; đảo da nhỏ sau tai (`SKIN_ISLAND`) thì phủ tóc. Soát bằng cách tô khác màu
+    từng lớp tóc (vẽ trước đầu, trên đầu, sau đầu) và bằng cách ẩn hẳn tóc để nhìn khối đầu và cổ.
+48. **Khung mở mắt nửa chừng không được đọc thành cái lườm**: mày nhấc và mắt mở to bắt đầu TRƯỚC khi mí nhấc; mí mở
+    trong hai khung (0 → ~0,6 → 1), không kéo dài bốn khung với mày còn hạ.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

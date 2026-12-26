@@ -199,6 +199,11 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
   long straight thumb reads as a pointing finger.
 - **Taper the shadow band along a limb at every end** (shoulder, elbow, wrist). Cut square, it reads as a rectangle
   pasted on the sleeve.
+- **Under the ear, skin runs from the jaw into the neck.** Keep the hairline at ear-lobe height until well behind the
+  ear, and never let a hair gap-fill (a morphological closing) bridge across skin: on skin, fill only at the edge of
+  the hair cap. Check a head turn frame by frame with each hair layer in its own colour and once with hair hidden.
+- **Half-open eye frames need the brows already lifting**, and the lids should open in about two frames; a half-lidded
+  eye under a low brow reads as a glare.
 - **Hair on the skull needs a crown.** Parting lines start around one whorl point at the top back, ease onto their
   meridians, run in groups of uneven length and never meet. Hair shadows follow each lock; a big shadow shape cut
   across the locks reads as a black block.
