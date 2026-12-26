@@ -308,6 +308,21 @@ class TestShortFilm(unittest.TestCase):
             for key in "nf":
                 self.assertGreaterEqual(sao[f][0]["foot_" + key][1], -1e-9)
 
+    def test_pose_issues_catch_visible_arm_faults(self):
+        """Độ dài xương đúng chưa đủ: phép kiểm tra dáng phải bắt được các lỗi tay mà người xem thấy."""
+        import cast
+        elf = cast.load("sao", "elf")
+        base = dict(turn=0.0, knees=None, far_mid=1.0, near_mid=1.0)
+        self.assertEqual(cast.pose_issues(elf, elf.pose(base)), [])
+        found = lambda **kw: " | ".join(cast.pose_issues(elf, elf.pose(dict(base, **kw))))
+        self.assertIn("khác lớp", found(far_mid=0.0))                         # một tay sau thân, một tay trước thân
+        self.assertIn("vắt sang bên kia", found(arm_f=(-176.0, -56.0)))      # tay bắt chéo qua ngực
+        flip = cast.pose_issues(elf, elf.pose(dict(base, arm_f=(-60.0, 0.0))), prev=elf.pose(dict(base, arm_f=(-60.0, -120.0))))
+        self.assertTrue(any("lật chiều" in m for m in flip))
+        self.assertIn("đè lên mặt", found(far_mid=0.0, near_mid=0.0, front=1.0, arm_n=(120.0, 60.0)))
+        jerk = cast.pose_issues(elf, elf.pose(dict(base, arm_f=(40.0, 60.0))), prev=elf.pose(base))
+        self.assertTrue(any("giật" in m for m in jerk))
+
     def test_music_is_as_long_as_the_film(self):
         import os
         import tempfile

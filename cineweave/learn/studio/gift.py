@@ -65,6 +65,21 @@ def audio(path):
     return music.jingle_bells(path, FPS, BEAT)
 
 
+def reach_bent(ch, kw, key, target):
+    """Góc tay để cổ tay tới target, luôn chọn nghiệm khuỷu gập đúng chiều (khuỷu chĩa ra ngoài, không lật qua lại)."""
+    P = ch.P
+    s_ = ch.skeleton(ch.pose(kw))["limbs"][key]["shoulder"]
+    v = np.asarray(target, float) - np.array([kw.get("x", 0.0), kw.get("y", 0.0)]) - s_      # bộ xương ở toạ độ riêng của nhân vật
+    l1, l2 = P["upper_arm"], P["forearm"]
+    d = float(np.clip(np.linalg.norm(v), abs(l1 - l2) + 1e-3, (l1 + l2) * 0.999))
+    base = math.degrees(math.atan2(v[1], v[0]))
+    a = math.degrees(math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))
+    b = math.degrees(math.acos((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)))
+    sg = 1.0 if key == "f" else -1.0                       # khuỷu nằm phía ngoài thân: tay phải hình lệch ngược chiều kim đồng hồ
+    a0 = base + sg * a - kw.get("lean", 0.0)
+    return a0, a0 - sg * (180.0 - b)
+
+
 def jump(t, t0, dur=20, height=0.55):
     """Một cú bật nhảy bắt đầu ở t0: (độ cao, độ nhún). Nhún lấy đà 1/4 đầu, bay 1/2 giữa, tiếp đất và lắng 1/4 cuối."""
     u = (t - t0) / float(dur)
@@ -124,7 +139,8 @@ def tracks():
     kws = []
     for f in range(SWAP, END + 1):
         kw = dict(x=SAO_X, y=0.0, turn=0.0, knees=None, crouch=0.0, lean=0.0, hip_shift=0.0, shoulder_tilt=0.0, head_tilt=0.0,
-                  arm_f=DOWN_F, arm_n=DOWN_N, foot_f=(0.0, 0.0, 0.0), foot_n=(0.0, 0.0, 0.0), gaze=(0.0, 0.0), pitch=0.0)
+                  arm_f=DOWN_F, arm_n=DOWN_N, foot_f=(0.0, 0.0, 0.0), foot_n=(0.0, 0.0, 0.0), gaze=(0.0, 0.0), pitch=0.0,
+                  far_mid=1.0, near_mid=1.0)                        # nhìn thẳng: hai tay cùng một lớp, trước thân và sau đầu
         name, t, _ = shot_at(f)
         kw["x"] = SAO_X - 0.32 * ramp(f, 371, 383)                  # cú nhảy reo đáp lùi ra xa hộp quà, lấy chỗ để nhảy
         if name == "s5":                                            # vừa biến hình: đứng ngây, hai tay hơi dang
@@ -179,10 +195,10 @@ def tracks():
             kw["crouch"] = 0.04 * clap
             kw["head_tilt"] = 6.0 * math.sin(math.pi * ph)
             kw["shoulder_tilt"] = 3.0 * math.sin(math.pi * ph)
-            sep = 0.07 + 0.26 * (1 - clap)
-            kw["arm_f"] = acting.reach(elf, kw, "f", (kw["x"] + sep, 1.86), bend="down")
-            kw["arm_n"] = acting.reach(elf, kw, "n", (kw["x"] - sep, 1.86), bend="down")
-            kw["front"] = 1.0
+            sep = 0.13 + 0.24 * (1 - clap)
+            kw["arm_f"] = reach_bent(elf, kw, "f", (kw["x"] + sep, 1.9))
+            kw["arm_n"] = reach_bent(elf, kw, "n", (kw["x"] - sep, 1.9))
+            kw["front"], kw["far_mid"], kw["near_mid"] = 1.0, 0.0, 0.0  # hai tay trước ngực, trên cổ áo
         else:                                                       # kết: nhún, bật nhẹ, hai tay giơ cao; tay phải hình vẫy
             y, cr = jump(t, 0, 20, 0.35)
             up = ramp(t, 4, 14)
@@ -194,6 +210,13 @@ def tracks():
             kw["head_tilt"] = 4.0 * wave
             kw["hip_shift"] = -0.05 * wave
         kws.append(kw)
+    for i0, i1 in ((0, 561 - SWAP), (561 - SWAP, 641 - SWAP), (641 - SWAP, len(kws))):   # mỗi đoạn giữa hai lần cắt cảnh
+        for key in ("arm_f", "arm_n"):                              # làm mượt góc tay qua 5 khung: không giật ở chỗ nối động tác
+            a = np.unwrap(np.radians([kw[key] for kw in kws[i0:i1]]), axis=0)
+            pad = np.concatenate([a[:1]] * 2 + [a] + [a[-1:]] * 2)
+            sm = sum(pad[i:i + len(a)] * w for i, w in enumerate((0.1, 0.2, 0.4, 0.2, 0.1)))
+            for kw, v in zip(kws[i0:i1], np.degrees(sm)):
+                kw[key] = (float(v[0]), float(v[1]))
     faces = acting.face_track([(0, 0, awe), (24, 6, curious), (64, 4, laugh), (96, 8, happy), (141, 4, laugh), (181, 6, happy),
                                (221, 4, laugh), (262, 6, happy), (300, 4, laugh), (345, 6, happy), (370, 6, laugh)],
                               blinks=(10, 90, 176, 256, 330, 392))
@@ -335,6 +358,14 @@ def check():
     for f in (SWAP - 1, SWAP):
         if sao[f][1] != ("winter" if f < SWAP else "elf"):
             errs.append(f"trang phục sai ở khung {f}")
+    chars = {o: cast.load("sao", o) for o in ("winter", "elf")}
+    seen = {}
+    for f in range(1, END + 1):                               # lỗi tay đo trên bộ xương, mọi khung
+        p, o = sao[f]
+        prev = sao[f - 1][0] if f > 1 and f != SWAP and shot_at(f)[1] > 0 else None
+        for m in cast.pose_issues(chars[o], p, prev):
+            seen.setdefault(m.split(" độ")[0].rstrip("0123456789. "), []).append(f)
+    errs += [f"{k}: {len(v)} khung, từ khung {v[0]}" for k, v in seen.items()]
     if abs(sao[SWAP - 1][0]["x"] - sao[SWAP][0]["x"]) > 1e-6:
         errs.append("Sao đổi chỗ đứng ở khung đổi đồ")
     return errs

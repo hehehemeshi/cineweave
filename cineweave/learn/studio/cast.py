@@ -46,6 +46,7 @@ POSE = dict(
     arm_f=(-70.0, -95.0),       # tay bên phải hình: hướng cánh tay, hướng cẳng tay (độ, 0 = sang phải, 90 = lên)
     arm_n=(-110.0, -80.0),      # tay bên trái hình
     front=0.0,                  # 1: tay phải hình vẽ trước thân
+    far_mid=0.0,                # 1: tay phải hình cũng vẽ trước thân nhưng sau đầu (nhìn thẳng: hai tay phải cùng một lớp)
     near_mid=0.0,               # 1: tay trái hình vẽ trước thân nhưng sau khăn và sau đầu (giơ lên không che mặt)
     spread=0.0,                 # hai bàn chân dang ra
     foot_f=(0.0, 0.0, 0.0),     # bàn chân bên phải hình: (dời ngang, nhấc lên, chúc mũi chân độ)
@@ -287,13 +288,13 @@ class Character:
             return m, dirv
 
         def far_arm():
-            hand, dirv = arm("f", under=tpts if p["front"] < 0.5 else None)
+            hand, dirv = arm("f", under=tpts if p["front"] < 0.5 and p["far_mid"] < 0.5 else None)
             if p["prop"] == "star":
                 c = hand + dirv * 0.30 if p["front"] < 0.5 else (hand + J["n"]["hand"]) / 2 + np.array([0.0, 0.20])
                 char.draw_star(pen, c, 0.40, 90 + p["lean"])
             return hand, dirv
 
-        if p["front"] < 0.5:
+        if p["front"] < 0.5 and p["far_mid"] < 0.5:
             hand_f, dir_f = far_arm()
 
         # ---- chân: đùi và ống chân cứng, gối do IK đặt; rồi tất, giày
@@ -403,6 +404,8 @@ class Character:
                 tri = [(sgn * 0.34 + bx * 0.5, 1.33), (sgn * 0.03 + bx, 1.30), (sgn * 0.17 + bx, 1.10)]
                 pen.shape(gk.smooth(chest(tri), closed=True, step=0.03), torso["collar"], shade_w=0.0, lw=0.8)
 
+        if p["far_mid"] >= 0.5 and p["front"] < 0.5:
+            hand_f, dir_f = far_arm()
         if p["near_mid"] >= 0.5:
             arm("n")
 
@@ -597,6 +600,48 @@ def check(char_id="sao", n=400, seed=0):
             base = k.rsplit("_", 1)[0] if k.rsplit("_", 1)[0] in want else k
             worst[base] = max(worst[base], abs(v - want[base]))
     return len(poses), want, worst
+
+
+def _wrap(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def pose_issues(ch, p, prev=None):
+    """Lỗi tay nhìn thấy được ở một dáng, đo trên bộ xương (độ dài xương đúng vẫn có thể vẽ sai). Trả về danh sách chữ.
+    Bắt: khuỷu vắt sang bên kia thân; khuỷu lật chiều gập giữa hai khung; nhìn thẳng mà hai tay nằm ở hai lớp khác nhau; bàn tay vẽ đè lên mặt; bàn tay khuất sau thân;
+    tay giật quá nhanh giữa hai khung liền nhau (prev = dáng khung trước)."""
+    out = []
+    P, sk = ch.P, ch.skeleton(p)
+    front_view = p.get("turn", 0.0) < 0.5
+    layer = {"f": 2 if p["front"] >= 0.5 else (1 if p["far_mid"] >= 0.5 else 0), "n": 1 if p["near_mid"] >= 0.5 else 2}
+    if front_view and layer["f"] != layer["n"]:
+        out.append(f"nhìn thẳng mà hai tay khác lớp (phải hình {layer['f']}, trái hình {layer['n']})")
+    hip, neck = sk["body"]((0.0, 0.0)), sk["neck"]
+    ax = (neck - hip) / (np.linalg.norm(neck - hip) + 1e-9)
+    for key, sign in (("f", 1.0), ("n", -1.0)):
+        a0, a1 = p["arm_" + key]
+        bend = _wrap(a1 - a0)
+        hand, elbow = sk["limbs"][key]["hand"], sk["limbs"][key]["elbow"]
+        ev = elbow - hip
+        if front_view and (ax[0] * ev[1] - ax[1] * ev[0]) * sign > 0.05:      # khuỷu ở sai phía của trục thân
+            out.append(f"khuỷu tay {key} vắt sang bên kia thân")
+        if prev is not None:
+            b0 = _wrap(prev["arm_" + key][1] - prev["arm_" + key][0])
+            if bend * b0 < 0 and min(abs(bend), abs(b0)) > 25.0:
+                out.append(f"khuỷu tay {key} lật chiều gập")
+        d = (hand - sk["head_c"]) / np.array([P["head_rx"], P["head_ry"]])
+        if layer[key] == 2 and float(np.hypot(*d)) < 0.8:
+            out.append(f"bàn tay {key} đè lên mặt")
+        t = float(np.dot(hand - hip, ax)) / (np.linalg.norm(neck - hip) + 1e-9)
+        hv = hand - hip
+        side = abs(float(ax[0] * hv[1] - ax[1] * hv[0]))
+        if front_view and layer[key] == 0 and 0.1 < t < 0.95 and side < P["shoulder_half"] * 0.8:
+            out.append(f"bàn tay {key} khuất sau thân")
+        if prev is not None:
+            jump = max(abs(_wrap(u - v)) for u, v in zip(p["arm_" + key], prev["arm_" + key]))
+            if jump > 45.0:
+                out.append(f"tay {key} giật {jump:.0f} độ trong một khung")
+    return out
 
 
 def proportions(char_id="sao"):
