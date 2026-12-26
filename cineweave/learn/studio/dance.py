@@ -26,9 +26,10 @@ from dance_idea import FRONT, HIPS, POINT, SHAKE, SHAKE_F, SHAKE_N, STAR, mirror
 NAME = "dance"
 TITLE = "JINGLE LOOP"
 FPS = 60
-SEGS = [(16, 30), (4, 25), (32, 22)]       # (số phách, khung mỗi phách): 4 ô chậm 120, 1 ô trống chuyển 144, 8 ô cao trào 164 phách/phút
-NB = sum(n for n, _ in SEGS)               # 52 phách
-A_END, C0 = 16, 20                         # phách hết đoạn chậm, phách đầu cao trào
+# (số phách, khung mỗi phách): 4 ô chậm 120 phách/phút, 1 ô trống chuyển 144, 12 ô cao trào 164, 2 ô đi xuống 138 rồi 120, 1 ô kết
+SEGS = [(16, 30), (4, 25), (48, 22), (4, 26), (4, 30), (4, 30)]
+NB = sum(n for n, _ in SEGS)               # 80 phách
+A_END, C0, C1, D_END = 16, 20, 68, 76      # phách hết đoạn chậm, đầu cao trào, hết cao trào, hết đoạn đi xuống
 BEAT_T, SECONDS, END = music.tempo_map(FPS, SEGS)
 SHOTS = [("loop", 1, END)]
 FINE = 5                                   # lưới tính dáng: 5 mẫu mỗi đơn vị (1 phách = 10 đơn vị)
@@ -55,13 +56,14 @@ SET = sets.load("winter_night", lamp=LAMP)
 CAM = (0.0, 2.75, 5.0 * 16.0 / 9.0)         # máy đứng yên: (tâm x, tâm y, chiều cao khung)
 TEXTS = []
 BOARD = [(beat_frame(b), title, t) for b, title, t in (
-    (0, "Chậm 1", "Đung đưa nhẹ, tay buông"), (4, "Chậm 2", "Đung đưa, tay khẽ lắc chuông"), (8, "Chậm 3", "Vẫy tay chậm, từng bên"),
-    (12, "Chậm 4", "Chống hông, nghiêng đầu"), (17, "Trống chuyển", "Thu người lấy đà"), (19.5, "Bật vào cao trào", "Bật lên đúng nhịp vào"),
-    (20, "Cao trào 1-2", "Lắc chuông nhanh"), (28, "Cao trào 3-4", "Vung tay, gõ gót"), (36, "Cao trào 5-6", "Đá chân sang bên"),
-    (45, "Cao trào 7", "Bật sao hai lần"), (48, "Cao trào 8", "Chống hông"), (51, "Về đầu vòng", "Dịu lại, nối về đoạn chậm"))]
+    (0, "Chậm 1-2", "Đung đưa nhẹ, khẽ lắc chuông"), (8, "Chậm 3-4", "Vẫy tay chậm, chống hông"), (17, "Trống chuyển", "Thu người lấy đà"),
+    (19.5, "Bật vào cao trào", "Bật lên đúng nhịp vào"), (20, "Cao trào 1-4", "Lắc chuông nhanh, vung tay"),
+    (36, "Cao trào 5-6", "Đá chân sang bên"), (45, "Cao trào 7-8", "Bật sao, lắc chuông"), (52, "Cao trào 9-10", "Đá chân đổi bên từng nhịp"),
+    (61, "Cao trào 11-12", "Bật sao, chống hông"), (68, "Đi xuống", "Chậm dần: chống hông, đung đưa"),
+    (76, "Kết", "Dang tay chào"), (78, "Nhún chào", "Nhún chào, rồi về đầu vòng"))]
 
 BASE = dict(FRONT, x=SAO_X, y=0.0, crouch=0.0, lean=0.0, hip_shift=0.0, shoulder_tilt=0.0, head_tilt=0.0, spread=0.0,
-            arm_f=(-70.0, -95.0), arm_n=(-110.0, -80.0), foot_f=(0.0, 0.0, 0.0), foot_n=(0.0, 0.0, 0.0), bounce=1.0)
+            arm_f=(-70.0, -95.0), arm_n=(-110.0, -80.0), foot_f=(0.0, 0.0, 0.0), foot_n=(0.0, 0.0, 0.0), bounce=1.0, pitch=0.0)
 READY = dict(FRONT, arm_f=(-40.0, 40.0), arm_n=(-140.0, 140.0), bounce=0.0)
 
 
@@ -75,7 +77,7 @@ def K(kw, **over):
 
 
 def beat_keys(ch=None):
-    """52 dáng chính, mỗi phách một dáng: 16 phách chậm, 4 phách trống chuyển, 32 phách cao trào."""
+    """80 dáng chính, mỗi phách một dáng: 16 phách chậm, 4 trống chuyển, 48 cao trào, 8 đi xuống, 4 kết."""
     low = lambda kw: dict(kw, arm_f=(kw["arm_f"][0] - 8.0, kw["arm_f"][1] - 26.0), arm_n=(kw["arm_n"][0] + 8.0, kw["arm_n"][1] + 26.0),
                           head_tilt=-0.4 * kw.get("head_tilt", 0.0), hip_shift=0.4 * kw.get("hip_shift", 0.0))
     def point_low(kw, key):                                      # tay vung hạ xuống ngang vai, chân thu về
@@ -94,6 +96,10 @@ def beat_keys(ch=None):
             [kick, together, kick, together],
             [mirror(kick), together, mirror(kick), together],
             [READY, star, READY, star],
+            [SHAKE, low(mirror(SHAKE)), mirror(SHAKE), low(SHAKE)],
+            [kick, together, mirror(kick), together],
+            [kick, together, mirror(kick), together],
+            [READY, star, READY, star],
             [HIPS, hips2, HIPS, hips2]]
     calm = dict(FRONT, bounce=0.5)
     sway = dict(calm, lean=4, hip_shift=-0.06, head_tilt=-6, arm_f=(-62.0, -84.0), arm_n=(-128.0, -108.0))
@@ -108,7 +114,11 @@ def beat_keys(ch=None):
     tuck = dict(FRONT, arm_f=(-60.0, 70.0), arm_n=(-120.0, 110.0), bounce=0.0)                                # thu người lấy đà, sâu dần
     fill = [dict(tuck, crouch=0.08), dict(tuck, crouch=0.14, head_tilt=-4), dict(tuck, crouch=0.20, head_tilt=4),
             dict(tuck, crouch=0.10, arm_f=(-40.0, 40.0), arm_n=(-140.0, 140.0))]
-    return [K(kw) for bar in slow + [fill] + bars for kw in bar]
+    down = [[hip_l, hip_r, hip_l, hip_r], [sway, mirror(sway), sway, mirror(sway)]]
+    tada = dict(FRONT, arm_f=(-24.0, -12.0), arm_n=(-156.0, -168.0), bounce=0.0)                               # dang tay chào
+    bow = dict(FRONT, arm_f=(-36.0, -28.0), arm_n=(-144.0, -152.0), crouch=0.14, pitch=-0.5, head_tilt=-4, bounce=0.0)
+    end = [tada, dict(tada, head_tilt=6), bow, dict(calm, bounce=0.0)]
+    return [K(kw) for bar in slow + [fill] + bars + down + [end] for kw in bar]
 
 
 def mix_pose(a, b, w):
@@ -183,9 +193,12 @@ def tracks():
             dx = abs(c[key][0] - a[key][0])
             fx, fy, fr = kw[key]
             kw[key] = (fx, fy + 0.3 * dx * math.sin(math.pi * w), fr)
-        tj = (t - (C0 + 24) * 10.0) % NU                             # ô 7 cao trào: hai cú bật, đỉnh rơi vào phách 2 và 4 của ô
-        y0, c0 = jump(tj, 0, 20)
-        y1, c1 = jump(tj, 20, 20)
+        y0 = c0 = y1 = c1 = 0.0
+        for bar in (6, 10):                                          # ô 7 và ô 11 cao trào: hai cú bật, đỉnh rơi vào phách 2 và 4 của ô
+            tj = (t - (C0 + bar * 4) * 10.0) % NU
+            ya, ca = jump(tj, 0, 20)
+            yb, cb = jump(tj, 20, 20)
+            y0, c0, y1, c1 = y0 + ya, c0 + ca, y1 + yb, c1 + cb
         y2, c2 = jump((t - (C0 - 1.25) * 10.0) % NU, 0, 20, 0.6)     # cú bật vào cao trào: đáp xuống ngay sau phách đầu
         kw["y"] = y0 + y1 + y2
         kw["crouch"] += c0 + c1 + c2
@@ -207,7 +220,9 @@ def tracks():
     calm, happy, laugh, awe = F("happy", mouth=0.15, smile=0.8), F("happy"), F("laugh"), F("awe", smile=0.5)
     U = lambda beat: beat * 10.0
     faces = acting.face_track([(0, 0, calm), (U(16), 6, awe), (U(19.2), 4, laugh), (U(24), 6, happy), (U(28), 5, laugh), (U(36), 6, happy),
-                               (U(44), 4, laugh), (U(50), 14, calm)], blinks=(U(3), U(9.5), U(14), U(23), U(34), U(49)))
+                               (U(44), 4, laugh), (U(48), 6, happy), (U(60), 4, laugh), (U(68), 12, happy), (U(72), 12, calm),
+                               (U(76), 5, laugh), (U(78), 6, happy), (U(79), 8, calm)],
+                              blinks=(U(3), U(9.5), U(14), U(23), U(34), U(49), U(58), U(70), U(74.5), U(78.2)))
     pose_at = lambda u: elf.pose(kws[int(round(u * FINE)) % (NU * FINE)], **faces(u % NU))
     sim = [pose_at(unit_at(f)) for f in range(1, END + 1, 2)]        # phần mềm mô phỏng theo thời gian thật, 30 mẫu/giây
     soft = motion.soften(elf, sim * 3)[2 * len(sim):]                # chạy ba vòng, lấy vòng cuối (đã tuần hoàn)
@@ -224,7 +239,7 @@ def tracks():
 
 
 def audio(path):
-    return music.jingle_build(path, FPS, *(fpb for _, fpb in SEGS))
+    return music.jingle_build(path, FPS, SEGS)
 
 
 def loop_snow(d, mat, f, n, size, wraps, seed, opacity=1.0):
@@ -249,7 +264,7 @@ def draw_fx(st, f):
                                        fill_color="#fff3c4", fill_opacity=1.0)
     beat_i, tb = divmod(unit_at(f), 10.0)
     beat_i = int(beat_i)
-    every = 4 if beat_i < A_END else 2
+    every = 2 if C0 <= beat_i < C1 else 4
     if beat_i % every == 0 and tb < 8 and not A_END <= beat_i < C0:
         r = np.random.default_rng(100 + beat_i)
         for side in (-1.0, 1.0):

@@ -234,13 +234,15 @@ def snare(dur=0.14, seed=0):
     return (0.7 * np.diff(r.standard_normal(n + 1)) * 0.5 + 0.5 * np.sin(2 * math.pi * 190 * t)) * np.exp(-t * 30.0)
 
 
-def jingle_build(path, fps=60, slow=30, fill=25, fast=22):
-    """Bản lặp vòng có cao trào: 4 ô chậm (hộp nhạc, câu đầu của bài), 1 ô trống chuyển dồn dập, rồi điệp khúc 8 ô nhanh
-    và nhộn nhịp. Cuối điệp khúc nối về đầu đoạn chậm; đuôi vang quấn vòng. Đơn vị: khung mỗi phách của từng đoạn."""
-    at, total, _ = tempo_map(fps, [(16, slow), (4, fill), (32, fast)])
+def jingle_build(path, fps, segs):
+    """Bản lặp vòng có cao trào. segs = [(phách, khung mỗi phách)] cho 6 đoạn: chậm 16 phách (hộp nhạc, câu đầu của bài),
+    trống chuyển 4, cao trào 48 (điệp khúc nhanh, 12 ô: 4 ô đầu chơi hai lần, lần hai dày hơn), đi xuống 4 + 4 (chậm
+    dần, thưa dần), kết 4 (hợp âm kết ngân). Cuối bài nối về đầu đoạn chậm; đuôi vang quấn vòng."""
+    assert [n for n, _ in segs] == [16, 4, 48, 4, 4, 4]
+    at, total, _ = tempo_map(fps, segs)
     m = Mix(total + 3.0)
     # ---- đoạn chậm: hộp nhạc
-    t, sb = 0.0, slow / float(fps)
+    t = 0.0
     for name, d in VERSE:
         if t >= 16:
             break
@@ -263,17 +265,23 @@ def jingle_build(path, fps=60, slow=30, fill=25, fast=22):
     scale = ["C5", "E5", "G5", "C6", "E6", "G6", "C7", "E7"]
     for i, nn in enumerate(scale):
         m.add(at(18 + 2.0 * i / len(scale)), tone(hz(nn), 0.9, BELL, 4.0), 0.05 + 0.012 * i, pan=math.sin(i * 1.7) * 0.5)
-    # ---- cao trào: điệp khúc nhanh
+    # ---- cao trào: 12 ô
     base = 20
     m.add(at(base), shaker(0.6, 1.0, 77), 0.22)
     for nn in ("C6", "E6", "G6"):
         m.add(at(base), tone(hz(nn), 2.0, BELL, 2.0), 0.10)
-    t = 0.0
+    first, last, t = [], [], 0.0
     for name, d in CHORUS:
-        m.add(at(base + t), tone(hz(name) * 2, 1.3, BELL, 3.6), 0.26, pan=0.15)
-        m.add(at(base + t), tone(hz(name), 0.9, BOX, 4.2), 0.22, pan=-0.15)
+        (first if t < 16 else last).append((name, d, t if t < 16 else t - 16))
         t += d
-    for bar, ch in enumerate(CHORUS_CH):
+    for off, part, thick in ((0, first, False), (16, first, True), (32, last, True)):
+        for name, d, tt in part:
+            k = base + off + tt
+            m.add(at(k), tone(hz(name) * 2, 1.3, BELL, 3.6), 0.26, pan=0.15)
+            m.add(at(k), tone(hz(name), 0.9, BOX, 4.2), 0.22, pan=-0.15)
+            if thick:                                                                       # lần hai: thêm chuông cao một quãng tám
+                m.add(at(k), tone(hz(name) * 4, 0.9, BELL, 5.0), 0.08, pan=0.4)
+    for bar, ch in enumerate(CHORUS_CH[:4] + CHORUS_CH):
         root, notes = CHORD[ch]
         for b in range(4):
             k = base + bar * 4 + b
@@ -291,6 +299,24 @@ def jingle_build(path, fps=60, slow=30, fill=25, fast=22):
             m.add(at(k + 0.5), tone(hz(root) * 2, 0.25, BASS, 8.5), 0.12)
             for q in (0.25, 0.75):
                 m.add(at(k + q), shaker(0.08, 1.0, bar * 16 + b * 4 + int(q * 4) + 900), 0.04, pan=-0.45)
+        if bar == 7:                                                                        # trống dồn nửa ô, vào 4 ô cuối
+            for i in range(8):
+                m.add(at(base + bar * 4 + 2 + 0.25 * i), snare(seed=40 + i), 0.08 + 0.02 * i)
+    # ---- đi xuống: hai ô, chậm dần và thưa dần (Fa, Sol), không trống
+    down = base + 48
+    for bar, (ch, line) in enumerate((("F", ["A5", "F5", "C5", "A4"]), ("G", ["G5", "D5", "B4", "G4"]))):
+        root, notes = CHORD[ch]
+        g = 1.0 - 0.35 * bar
+        m.add(at(down + bar * 4), tone(hz(root) * 2, 2.2, BASS, 2.5), 0.22 * g)
+        for i, nn in enumerate(line):
+            m.add(at(down + bar * 4 + i), tone(hz(nn), 1.6, BOX, 2.6), 0.20 * g, pan=0.1)
+            m.add(at(down + bar * 4 + i), tone(hz(notes[i % 3]), 1.2, BOX, 3.0), 0.06 * g, pan=-0.3)
+            m.add(at(down + bar * 4 + i), shaker(0.18, 1.0, 300 + bar * 4 + i), 0.07 * g * (1 - i / 6.0), pan=0.4)
+    # ---- kết: hợp âm Đô rải lên, ngân
+    end = down + 8
+    for i, nn in enumerate(("C3", "G3", "C4", "E4", "G4", "C5", "E5", "G5", "C6")):
+        m.add(at(end) + i * 0.05, tone(hz(nn), 3.2, BOX if i < 5 else BELL, 1.2), 0.20 if i else 0.32, pan=(i - 4) * 0.1)
+    m.add(at(end), shaker(0.6, 1.0, 7), 0.12)
     x = m.buf.copy()
     for delay, g in ((0.089, 0.22), (0.151, 0.16), (0.233, 0.11), (0.347, 0.07)):
         d = int(delay * SR)
