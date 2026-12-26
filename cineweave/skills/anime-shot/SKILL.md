@@ -189,6 +189,14 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
   clip to the torso), or it reads as a seam. Split the limb's own shade at the elbow along the bisector, never with
   the round cap of a capsule.
 - **Profile needs a nose and a dip at the eyes** in the skull's front table; a flat front reads as a mask.
+- **Ears are a plate on the side of the skull, layered by view.** Top at the brow line, lobe at the nose base, about
+  half as wide as tall, attached just behind the middle of the head in profile. Far-side ear goes before the head
+  fill; near ear seen from behind goes under the hair; near ear seen from the front or side goes after the back
+  locks (hair tucked behind it) minus the side lock and temple bangs, which grow in front of it. With long hair
+  falling over the ear, a profile is only a slab of hair with the jaw sticking out.
+- **Hair on the skull needs a crown.** Parting lines start around one whorl point at the top back, ease onto their
+  meridians, run in groups of uneven length and never meet. Hair shadows follow each lock; a big shadow shape cut
+  across the locks reads as a black block.
 - **Leave room on the side the character faces** and check the widest frame (hair and scarf blown out) against the
   frame edge, not only the first frame.
 

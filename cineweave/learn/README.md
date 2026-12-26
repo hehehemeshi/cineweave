@@ -417,6 +417,11 @@ python turn.py render --pass colour --jobs 4 --force
   cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
   (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
   So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
+- **Tai và tóc (2026-12-26)**: người dùng chọn sửa tai và tóc. Thêm tai (`head.ear`, `ear_shapes`, `draw_ear`): tóc vén
+  sau tai nên tai bên gần thấy được khi nhìn ngang và 3/4, nhìn từ sau thì tóc che. Thêm xoáy tóc (`hair.crown`,
+  `_crown`) với các nét chia lọn toả ra, dải bóng lọn sau bắt đầu cao hơn. Đã xuất lại `anime_turn_film.mp4`,
+  `anime_turn_sketch.mp4` và `anime_turn_sketch_wipe_film.mp4`. Chưa làm: sợi tóc vắt qua đỉnh vành tai, bóng tai đổ
+  lên tóc, mảng bóng lớn cho tóc sau đầu (hai cách thử đều xấu, đã bỏ). Chưa được duyệt.
 - **Video 10 giây lớp phim (2026-12-26)**: người dùng chọn phương án A (tỉ lệ bản 3f) trên bảng bốn phương án rồi yêu cầu xuất
   video. `samples/anime_turn_film.mp4` (240 khung, 1080x1920, 24 hình/giây), bảng 24 khung `samples/anime_turn_film_frames.jpg`.
   Hai lỗi tìm ra khi soát trước và sau khi xuất, đã sửa: gai dài ở đuôi khăn (khung 1 và 5) và mẩu da nhọn sau hàm lộ dưới chân

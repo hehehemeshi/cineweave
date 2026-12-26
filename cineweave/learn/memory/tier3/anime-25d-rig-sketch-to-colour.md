@@ -196,6 +196,18 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     khe miệng ở một phần ba từ chân mũi xuống cằm. Đường hàm cong lồi dáng quả trứng (xuống gần thẳng tới góc hàm
     rồi mới thu vào cằm), không phải hai cạnh thẳng chụm thành chữ V. Mặt trước của mặt là một mặt phẳng bẻ gấp ở
     thái dương (`head.flat` 3,8) để khoé ngoài mắt xa nằm trong đường bao ở góc 3/4.
+43. **Tai là một tấm phẳng gắn vào mặt bên của sọ, xếp lớp theo hướng nhìn**: đỉnh ngang đường mày, dái ngang chân mũi,
+    bề ngang khoảng nửa bề cao, gắn ngay sau điểm giữa của đầu nhìn ngang (`head.ear`: kinh độ 88, vểnh 18 độ). Vành
+    ngoài rộng ở trên, thu về dái; bên trong chỉ cần vành trong, gờ đối vành, gờ bình tai và một mảng bóng ở hõm tai.
+    Thứ tự vẽ quyết định nó có giống tai không: tai ở mặt bên quay khỏi máy quay vẽ trước khối đầu; tai bên gần mà
+    nhìn từ sau thì vẽ dưới tóc; tai bên gần nhìn từ trước hoặc ngang (`front_z` trên `EAR_SHOW`) vẽ sau các lọn tóc
+    sau, tức tóc vén ra sau tai, nhưng trừ đi lọn tóc bên và tóc mái thái dương vì chúng mọc trước tai. Tóc dài mà để
+    lọn sau phủ qua tai thì tai không bao giờ thấy được và góc nhìn ngang chỉ còn một mảng tóc với cái hàm thò ra.
+44. **Tóc ôm đầu cần một xoáy tóc**: các nét chia lọn xuất phát quanh một điểm ở đỉnh sau đầu (`hair.crown`), rời xoáy
+    rồi nhập dần vào kinh tuyến của mình, đi thành nhóm, dài ngắn không đều và không chạm nhau ở xoáy. Dải bóng của
+    từng lọn tóc sau bắt đầu từ ngang ụ chẩm và mở rất chậm. Đã thử và bỏ: một mảng bóng lớn dưới gáy cắt ngang các
+    lọn (thành một khối đen chữ nhật, viền răng cưa thì giống con sâu) và các mảng bóng hình nêm ở đỉnh đầu (thành
+    vết đen lốm đốm cạnh vệt sáng). Bóng trên tóc phải đi theo từng lọn, không cắt ngang chúng.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
