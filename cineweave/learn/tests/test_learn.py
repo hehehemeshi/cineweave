@@ -412,6 +412,20 @@ class TestAnimeRig(unittest.TestCase):
         self.assertAlmostEqual(2 * (E["u"] - E["hw"]), 2 * E["hw"], delta=0.02)      # hai mắt cách nhau một con mắt
         self.assertAlmostEqual(S["rx"], S["ry"], delta=1e-6)               # nhìn thẳng: tròng mắt tròn
 
+    def test_face_shape_fits_the_feature_size(self):
+        H, F = self.C.H, self.C.H.face
+        E = F["eye"]
+        xs, ys = np.asarray(H.skull.outline().exterior.coords).T[:2]
+        self.assertLess((xs.max() - xs.min()) / (ys.max() - ys.min()), 0.76)        # đầu không bè ngang
+        eyes_wide = 2 * float(H.A(E["v"])) / (2 * E["hw"])
+        self.assertTrue(3.7 < eyes_wide < 4.5, eyes_wide)                           # mặt ngang mắt rộng khoảng 4 con mắt
+        lower = F["nose_v"] / (E["v"] - F["nose_v"])
+        self.assertTrue(1.25 < lower < 1.6, lower)                                  # chân mũi-cằm so với mắt-chân mũi
+        self.assertAlmostEqual(F["brow"]["v"] - F["nose_v"], F["nose_v"], delta=0.02)   # mày-chân mũi bằng chân mũi-cằm
+        A = H.A
+        slopes = [(A(b) - A(a)) / (b - a) for a, b in ((0.04, 0.08), (0.08, 0.14), (0.14, 0.20), (0.20, 0.27))]
+        self.assertEqual(slopes, sorted(slopes, reverse=True))                      # hàm cong lồi, không phải chữ V thẳng
+
     def test_iris_stays_round_on_screen_when_the_eyes_look_at_the_camera(self):
         wide = self.an.eye_shapes(self.C.H.face, dict(self.an.EXPR, iris_aspect=1.4))
         self.assertAlmostEqual(wide["rx"] / wide["ry"], 1.4, delta=1e-6)   # mặt co ngang 0,7 thì tròng nới ngang 1,4 lần trên mặt

@@ -417,6 +417,11 @@ python turn.py render --pass colour --jobs 4 --force
   cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
   (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
   So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
+- **Bản 3f (2026-12-26), tỉ lệ khuôn mặt**, sau khi người dùng trả lời "mắt đúng nhưng tỉ lệ mặt sai" và chọn "mặt quá
+  bè ngang", "nửa dưới mặt quá dài": bề ngang đầu từ 0,80 xuống 0,73 chiều cao đầu, hàm cong dáng trứng, chân mũi và
+  miệng hạ xuống (chân mũi tới cằm từ 1,9 xuống 1,4 lần mắt tới chân mũi), mặt trước phẳng hơn để mắt xa nằm trong
+  đường bao. So sánh: `samples/anime_turn_face_proportion_v3f.jpg`, `samples/anime_turn_face_construction_v3f.jpg`.
+  Chưa được duyệt.
 - **Bản 3c (2026-12-26), tóc**: mỗi lọn sau tách thành hai lọn con toả chữ V hai bên ngọn lọn mẹ, dài ngắn khác nhau
   (`anime.lock_children`); dưới mỗi lọn có một lọn trong tông sẫm lộ ra ở khe và ở chân tóc; lọn nằm trên đổ bóng lên
   lọn dưới; mảng tóc đổ bóng lên áo và khăn; lọn mọc từ đầu rời khỏi đầu dần theo từng đốt nên mép tóc không còn bậc.

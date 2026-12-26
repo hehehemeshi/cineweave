@@ -190,6 +190,12 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     cho độ co ngang của mặt ở chỗ mắt). Nét mi trên là nét đậm nhất của khuôn mặt; tối đa hai đốm sáng trong tròng.
     Mọi mảng của mắt cắt lùi vào trong đường bao mặt. Mảng bóng không được là hình có lỗ (vành tròng kín sẽ tô tối
     cả tròng): mở vành thành hình chữ C.
+42. **Khuôn mặt phải khớp với cỡ mắt mũi miệng**: thu mắt mà giữ khuôn mặt cũ thì mặt thành bè và nửa dưới dài. Số đo
+    đang dùng: bề ngang đầu khoảng 0,73 chiều cao đầu; mặt ở ngang mắt rộng khoảng 4 con mắt (mỗi bên mắt còn nửa con
+    mắt tới mép mặt); chân mũi tới cằm dài khoảng 1,4 lần mắt tới chân mũi; mày tới chân mũi bằng chân mũi tới cằm;
+    khe miệng ở một phần ba từ chân mũi xuống cằm. Đường hàm cong lồi dáng quả trứng (xuống gần thẳng tới góc hàm
+    rồi mới thu vào cằm), không phải hai cạnh thẳng chụm thành chữ V. Mặt trước của mặt là một mặt phẳng bẻ gấp ở
+    thái dương (`head.flat` 3,8) để khoé ngoài mắt xa nằm trong đường bao ở góc 3/4.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

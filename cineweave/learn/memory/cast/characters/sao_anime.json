@@ -2,7 +2,7 @@
  "id": "sao_anime",
  "kind": "character",
  "name": "Sao (tỉ lệ anime)",
- "version": 7,
+ "version": 8,
  "summary": "Sao lớn hơn, vẽ theo tỉ lệ thiếu nữ anime truyền hình: cao khoảng 6 đầu, tóc nâu dài ngang lưng có mái thưa, mắt nâu hổ phách to, áo khoác đỏ, khăn và găng xanh ngọc. Dựng bằng khối 2,5D (studio/anime.py) nên quay đầu, xoay vai ở góc nào cũng đúng một người.",
  "keywords": "Sao, anime, thiếu nữ, 6 đầu, tóc dài, quay đầu, turnaround, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, head turn, long hair, scarf",
  "units": "1 đơn vị = chiều cao đầu (cằm tới đỉnh sọ). Gốc toạ độ ở mặt đất giữa hai bàn chân; cằm ở y = 5,0, đỉnh sọ 6,0. Trong toạ độ đầu, y đo từ cằm (0) tới đỉnh sọ (1), z ra phía trước mặt.",
@@ -16,10 +16,11 @@
   "Tóc sau và đuôi khăn là chuỗi đốt có độ dài cố định, trễ theo chuyển động của đầu rồi lắng.",
   "Một nguồn sáng chính cho cả hình; mảng bóng là phần bề mặt khối quay khỏi nguồn sáng, một tông, mép sắc.",
   "Mắt là hình hạnh nhân có hai khoé (mí trên, mí dưới là hai đường cong riêng), mí trên che một phần đỉnh tròng; hàng mi là một nét dày dần ra ngoài có đuôi; lông mày là nét mảnh có vòm. Không vẽ mắt bầu dục hai đầu tù, không vẽ mi thành hàng gai.",
-  "Mắt theo tỉ lệ anime điện ảnh: khe mắt cao khoảng 0,57 bề ngang, hai mắt cách nhau một con mắt, tròng tròn khoảng 60% bề ngang, lòng trắng lộ hai bên tròng; mắt nhìn vào máy quay thì tròng tròn trên khung dù đầu quay 3/4. Không quay lại mắt to cao kiểu moe."
+  "Mắt theo tỉ lệ anime điện ảnh: khe mắt cao khoảng 0,57 bề ngang, hai mắt cách nhau một con mắt, tròng tròn khoảng 60% bề ngang, lòng trắng lộ hai bên tròng; mắt nhìn vào máy quay thì tròng tròn trên khung dù đầu quay 3/4. Không quay lại mắt to cao kiểu moe.",
+  "Khuôn mặt khớp cỡ mắt mũi miệng: đầu rộng khoảng 0,73 chiều cao, mặt ngang mắt rộng khoảng 4 con mắt, chân mũi tới cằm khoảng 1,4 lần mắt tới chân mũi, hàm cong dáng quả trứng. Đổi cỡ mắt thì phải soát lại bề ngang mặt và vị trí mũi miệng."
  ],
  "head": {
-  "flat": 3.0,
+  "flat": 3.8,
   "half_width": [
    [
     0.0,
@@ -27,63 +28,63 @@
    ],
    [
     0.015,
-    0.066
+    0.064
    ],
    [
     0.04,
-    0.106
+    0.108
    ],
    [
     0.08,
-    0.162
+    0.165
    ],
    [
     0.14,
-    0.232
+    0.228
    ],
    [
     0.2,
-    0.286
+    0.268
    ],
    [
     0.27,
-    0.33
+    0.298
    ],
    [
     0.35,
-    0.36
+    0.326
    ],
    [
     0.42,
-    0.38
+    0.346
    ],
    [
     0.5,
-    0.394
+    0.36
    ],
    [
     0.58,
-    0.4
+    0.366
    ],
    [
     0.7,
-    0.386
+    0.354
    ],
    [
     0.8,
-    0.348
+    0.32
    ],
    [
     0.88,
-    0.288
+    0.266
    ],
    [
     0.94,
-    0.21
+    0.195
    ],
    [
     0.98,
-    0.125
+    0.116
    ],
    [
     1.0,
@@ -227,18 +228,18 @@
    ]
   ],
   "nose": {
-   "y": 0.285,
+   "y": 0.262,
    "h": 0.078,
    "up": 0.085,
    "down": 0.024,
    "w": 0.042,
    "lips": [
     [
-     0.206,
+     0.2,
      0.006
     ],
     [
-     0.152,
+     0.146,
      0.005
     ]
    ]
@@ -246,8 +247,8 @@
   "relief": [
    [
     52,
-    0.45,
-    -0.022,
+    0.46,
+    -0.012,
     20,
     0.075
    ],
@@ -263,33 +264,33 @@
  "face": {
   "curve": 0.5,
   "eye": {
-   "u": 0.172,
-   "v": 0.432,
-   "hw": 0.088,
-   "hh": 0.052,
-   "iris_rx": 0.053,
-   "iris_ry": 0.053,
-   "lash": 0.021,
+   "u": 0.165,
+   "v": 0.445,
+   "hw": 0.085,
+   "hh": 0.05,
+   "iris_rx": 0.051,
+   "iris_ry": 0.051,
+   "lash": 0.02,
    "tilt": 0.02
   },
   "brow": {
-   "u0": 0.076,
-   "u1": 0.288,
-   "v": 0.544,
+   "u0": 0.072,
+   "u1": 0.278,
+   "v": 0.535,
    "arch": 0.026
   },
   "mouth": {
-   "v": 0.182,
+   "v": 0.176,
    "hw": 0.058,
    "rise": 0.03,
    "open": 0.065,
    "wrap": 3.6
   },
-  "nose_v": 0.285,
+  "nose_v": 0.262,
   "blush": {
-   "u": 0.24,
-   "v": 0.3,
-   "rx": 0.07,
+   "u": 0.215,
+   "v": 0.29,
+   "rx": 0.062,
    "ry": 0.034
   },
   "curve_side": 0.6

@@ -158,6 +158,10 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
   screen when the character looks at the camera from a three-quarter head. The upper lash line is the darkest
   stroke on the face; two highlights at most. Shade shapes must have no holes (`Art.shade` keeps the outer ring
   only, so a closed iris rim darkens the whole iris).
+- Face shape must fit the feature size (fourth review: "the eyes are right but the face proportions are wrong", she
+  picked "face too wide" and "lower face too long"). Head width about 0.73 of head height, face about four eyes
+  wide at eye level, nose base to chin about 1.4 times eye to nose base, brow to nose base equal to nose base to
+  chin, convex egg-shaped jaw instead of a straight V. Send a front and three-quarter construction overlay.
 - Measure before sending (`far/near eye width` about 0.7 at 40 degrees; chin on the centre line).
 
 ## 5e. Long hair as parent and child locks
