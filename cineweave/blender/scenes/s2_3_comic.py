@@ -153,9 +153,9 @@ def build():
     # ================= sh8 (12s): Odric xách đèn bưng chén lên, thấy Gerwin; chén rơi; lão tri hô
     S8 = fig(stair, 0.60, LAMP)
     od = S8("odric_lamp", key="climb8")
-    od.show(1201).walk(1201, 1232, (0.700, 0.880), (0.560, 0.830), step=6, bob=0.004, rock=0.8).show(1233, False)
-    eye(1201, stair, 0.560, 0.560, 0.740)
-    eye(1232, stair, 0.540, 0.550, 0.680)
+    od.show(1201).walk(1201, 1232, (0.560, 0.925), (0.690, 0.840), step=6, bob=0.004, rock=0.8, flip=True)   # đi lên.show(1233, False)
+    eye(1201, stair, 0.580, 0.570, 0.740)
+    eye(1232, stair, 0.640, 0.540, 0.680)
     OD, G8 = (0.760, 0.820), (0.350, 0.850)
     D = fig(door, 0.74, LAMP)
     hold(W("gerwin_freeze"), 1233, 1344, *G8, sway=0.08)
