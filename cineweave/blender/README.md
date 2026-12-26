@@ -29,6 +29,7 @@ Giới hạn hiện nay:
 - Ở s1-2, lời dẫn nói Ermyn được đặt ngồi "trước một kỵ sĩ" nhưng bản vẽ có sẵn cho cô ngồi sau lưng người lính.
 - Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng. Bản vẽ theo hai ảnh mẫu phải thu nhỏ ảnh mẫu và khổ ra, không thì tràn bộ nhớ GPU (`job()` tự lo).
 - Ở s2-1 người và chó đi bằng cách trượt và nhún một bản vẽ đứng yên, chân không bước. Vết máu trên tóc Gerwin khác hình dạng đôi chút giữa các dáng.
+- Ở s2-2, Odric kể công bằng chính bản vẽ đang bưng chén; cảnh cậu bé uống thuốc chỉ thấy chén kề môi, không có hình nuốt. Hai bản vẽ `odric_proud`, `ermyn_know` khai sẵn trong `tools/comic_jobs.py` (đợt `s2-2-last`), có ảnh thì cảnh tự dùng (bảng `SUB`); `odric_proud` còn cần khai khẩu hình.
 - Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản s1-2 ghi tiếng động cho từng shot (lửa, tiếng kêu ngoài cửa, tiếng đánh nhau) nên phim có những quãng không có tiếng: 19 giây đầu phim (giây 4 tới 23), 14 giây lúc đánh nhau (giây 102 tới 116). Ở s2-1, quãng lặng dài nhất là 22 giây (giây 71 tới 93).
 
 ## Hướng trước: sách tranh (giữ lại để tham khảo)
