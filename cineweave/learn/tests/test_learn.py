@@ -350,6 +350,39 @@ class TestAnimeRig(unittest.TestCase):
         self.assertGreater(shut["lash"].area, 0)
         self.assertNotIn("iris", shut)
 
+    def test_face_proportions_follow_classical_construction(self):
+        F = self.C.H.face
+        E, M = F["eye"], F["mouth"]
+        self.assertGreater(E["hw"], E["hh"])                              # mắt rộng hơn cao
+        gap = 2 * (E["u"] - E["hw"])
+        self.assertTrue(0.8 * 2 * E["hw"] <= gap <= 1.2 * 2 * E["hw"])    # giữa hai mắt vừa một con mắt
+        self.assertTrue(0.55 <= M["v"] / F["nose_v"] <= 0.72)             # khe miệng ở khoảng một phần ba từ mũi xuống cằm
+        self.assertGreater(F["brow"]["v"], E["v"] + E["hh"])              # mày nằm trên mí
+        self.assertLess(self.an.BROW_LIFT, 0.02)                          # mày không trượt khỏi mắt khi đầu quay
+
+    def test_three_quarter_view_shortens_the_far_side_and_projects_the_nose(self):
+        import numpy as np
+        art, info = self.turn.art_at(120)
+        H, Xh = self.C.H, info["Xh"]
+        F = H.face
+        fwd = Xh.dir((0, 0, 1))
+        far = 1.0 if fwd[0] >= 0 else -1.0
+        d = fwd[:2] / np.linalg.norm(fwd[:2])
+        hw, v, wrap = F["mouth"]["hw"], F["mouth"]["v"], F["mouth"]["wrap"]
+        pt = lambda u, lift: Xh(H.feat(np.array([u]), np.array([v]), lift))[0, :2]
+        mid = pt(0.0, 0.0)
+        far_half = np.linalg.norm(pt(far * hw, -wrap * hw * hw) - mid)
+        near_half = np.linalg.norm(pt(-far * hw, -wrap * hw * hw) - mid)
+        self.assertTrue(0.35 <= far_half / near_half <= 0.8, far_half / near_half)
+        nv = F["nose_v"]
+        tip = Xh(H.feat(np.array([0.0]), np.array([nv]), H._bump(np.array([0.0]), np.array([nv]))))[0, :2]
+        base = Xh(H.feat(np.array([0.0]), np.array([nv]), 0.0))[0, :2]
+        self.assertGreater((tip - base) @ d, 0.02)                        # đầu mũi vượt đường giữa về phía mặt xa
+        peak = lambda t: self.an.eye_shapes(F, dict(self.an.EXPR, turn=t))["upper"]
+        x_at = lambda up: up[np.argmax(up[:, 1]), 0]
+        self.assertGreater(x_at(peak(0.7)), x_at(peak(0.0)))              # đỉnh mí dịch về phía mặt hướng tới
+        self.assertLess(x_at(peak(-0.7)), x_at(peak(0.0)))
+
     def test_film_finish_keeps_size_and_leaves_the_face_readable(self):
         import finish
         from PIL import Image, ImageDraw

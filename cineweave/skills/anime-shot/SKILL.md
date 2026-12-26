@@ -133,6 +133,20 @@ character design stays original.
   size after any change to `finish.DEFAULT`; keep wrap near 0.10, diffusion near 0.09, bloom threshold at 0.93.
 - Grain and snow are seeded by frame number, so the same frame composites identically; do not add unseeded noise.
 
+## 5d. Face construction (from the user's 2026-12-26 review of version 3)
+
+The user checks the face against academic construction. Before adding detail to a face, overlay the construction
+lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and a 43 degree head and read them.
+
+- Brow, nose base and chin divide the face in thirds; the mouth slit sits one third of the way from nose to chin;
+  the eyes are wider than tall and one eye apart.
+- In three-quarter view every feature hangs on the centre line. The nose tip crosses the centre line toward the
+  far side and the nose line is the far edge of the bridge. The mouth wraps round the jaw arch
+  (`face.mouth.wrap`), so its far half is shorter than its near half; a mouth symmetric about the centre line is
+  wrong. The peak of each upper lid moves toward the facing direction and back toward the gaze.
+- Brows sit on the face surface (`BROW_LIFT`); lifted forward they slide off the eyes when the head turns.
+- The far outline dips at the eye socket and fills at the cheek (`head.relief`).
+
 ## 6. Drawing rules learned the hard way
 
 - **Hair cap and free locks must read as one mass.** Fill the gap between the cap silhouette and the lock roots

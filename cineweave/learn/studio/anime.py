@@ -223,9 +223,18 @@ class Head:
         e = np.where(c >= 0, 2.0 / p, 1.0)
         x = a * np.sign(s) * np.abs(s) ** e
         z = np.where(c >= 0, zm + (zf - zm) * np.abs(c) ** e, zm - (zm - zb) * np.abs(c))
+        r = self._relief(np.degrees(np.arctan2(np.abs(s), c)), y)
+        x, z = x * (1 + r), zm + (z - zm) * (1 + r)
         if nose:
             z = z + np.where(c > 0, self._bump(x, y), 0.0)
         return np.stack([x, y - self.PIV, z], axis=-1)
+
+    def _relief(self, alon, y):
+        """Gồ lõm của mặt bên khuôn mặt, tính theo tỉ lệ bán kính: mỗi dòng [kinh độ, y, độ sâu, bề rộng kinh độ, bề cao]."""
+        r = 0.0
+        for lon0, y0, d, dl, dy in self.s.get("relief", ()):
+            r = r + d * np.exp(-((alon - lon0) / dl) ** 2) * np.exp(-((y - y0) / dy) ** 2)
+        return r
 
     def _bump(self, x, y):
         nz = self.nose
@@ -287,12 +296,22 @@ def eye_shapes(F, e):
     sq = e.get("squint", 0.0)
     x = np.linspace(-1, 1, 33)
     arch = (1 - x * x)
-    # mí trên lúc mở: đỉnh lệch về phía trong; đuôi mắt cao hơn đầu mắt một chút
-    up_open = hh * (0.16 + 0.92 * arch ** 0.62 * (1 - 0.10 * x)) + 0.10 * hh * x
-    lo_open = -hh * (0.12 + 0.88 * arch ** 0.80) + 0.10 * hh * x + sq * 0.30 * hh * arch
+    # mặt quay nghiêng: đỉnh vòm mí dịch về phía mặt đang hướng tới (mí ôm nhãn cầu, không phải miếng dán phẳng).
+    # turn > 0: phía thái dương của mắt này là phía mặt hướng tới (mắt xa); turn < 0: mắt gần.
+    tn = float(np.clip(e.get("turn", 0.0), -1, 1))
+    # đỉnh vòm mí trên nằm trên chỗ giác mạc nhô ra: dịch theo hướng mặt quay, và dịch ngược lại theo hướng mắt liếc
+    # (đầu quay đi mà mắt nhìn lại máy quay thì hai độ dịch gần triệt nhau, con mắt trông gần như chính diện)
+    pk = float(np.clip(0.30 * tn + 0.20 * e.get("gaze", (0.0, 0.0))[0], -0.4, 0.4))
+    xu = x - pk * arch
+    xl = x - 0.10 * e.get("gaze", (0.0, 0.0))[0] * arch       # điểm thấp nhất của mí dưới nằm dưới tròng mắt
+    au, al = np.clip(1 - xu * xu, 0, 1), np.clip(1 - xl * xl, 0, 1)
+    tilt = E.get("tilt", 0.05)                      # đuôi mắt cao hơn đầu mắt: tilt * hh ở mỗi đầu
+    # mí trên lúc mở: đỉnh lệch nhẹ về phía trong; mí dưới nông hơn mí trên
+    up_open = hh * (0.14 + 0.94 * au ** 0.58 * (1 - 0.07 * x)) + tilt * hh * x
+    lo_open = -hh * (0.10 + 0.90 * al ** 0.78) + tilt * hh * x + sq * 0.30 * hh * arch
     # nhắm: chớp mắt = đường võng xuống; nhắm cười = vòm cong lên
-    blink = -hh * (0.30 + 0.32 * arch) + 0.10 * hh * x
-    smile = hh * (-0.28 + 0.52 * arch) + 0.06 * hh * x
+    blink = -hh * (0.30 + 0.32 * arch) + tilt * hh * x
+    smile = hh * (-0.28 + 0.52 * arch) + 0.6 * tilt * hh * x
     closed = blink * (1 - joy) + smile * joy
     up = closed + (up_open - closed) * o
     # mắt hé nửa chừng (đang chớp): mí trên gần thẳng mà đuôi mắt cao sẽ đọc thành lườm; hạ đuôi mí ở giữa hành trình
@@ -652,6 +671,7 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
         ee = dict(e)
         gx, gy = e.get("gaze", (0.0, 0.0))
         ee["gaze"] = (gx * side, gy)                      # gaze gx > 0 = nhìn về bên phải khung hình
+        ee["turn"] = side * float(xf.dir((0, 0, 1))[0])   # mắt xa > 0, mắt gần < 0: đỉnh mí dịch theo hướng mặt quay
         S = eye_shapes(F, ee)
         clipf = head.buffer(-0.006)
         if "opening" in S:
@@ -695,16 +715,38 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
     # mũi: vạch nhỏ ở đầu mũi; khi mặt quay nghiêng nhiều thì đường bao đã có mũi
     if facing > 0.45:
         nz = H.nose
-        tip = np.array([[0.0, F["nose_v"] + 0.022], [0.004, F["nose_v"] - 0.004]])
-        sxn = -1.0 if L[0] >= 0 else 1.0                      # bóng mũi nằm ở phía khuất sáng của sống mũi
-        wedge = np.array([[sxn * 0.002, F["nose_v"] + 0.034], [sxn * 0.017, F["nose_v"] - 0.004], [sxn * 0.003, F["nose_v"] - 0.012]])
-        art.shade(so.poly(P2(xf(H.feat(wedge[:, 0], wedge[:, 1], nz["h"] * np.array([0.25, 0.15, 0.8]))))), "skin", within=head)
-        art.line(P2(xf(H.feat(tip[:, 0], tip[:, 1], nz["h"] * 0.9))), lw=0.5, col="line_skin", taper=(0.3, 0.9), clip=head, zone=(0.30, 0.45))
+        nv = F["nose_v"]
+        # Mũi là một khối nhô khỏi mặt: ở góc 3/4 đầu mũi vượt qua đường giữa về phía mặt xa, nét mũi là mép khuất của
+        # sống mũi phía xa chạy xuống đầu mũi rồi móc vào chân mũi. Chính diện thì nét co lại thành một vạch nhỏ.
+        sgn = 1.0 if fwd[0] >= 0 else -1.0                    # phía mặt xa tính theo u
+        t = float(np.clip(abs(fwd[0]) / 0.70, 0, 1))          # 0 = chính diện, 1 = quay khoảng 45 độ trở lên
+        vv = np.concatenate([np.linspace(nv - 0.030, nv - 0.006, 6), np.linspace(nv, nv + 0.022 + 0.085 * t, 12)])
+        k = np.clip((vv - (nv - 0.030)) / 0.030, 0, 1)        # dưới đầu mũi: nét đi từ chân mũi (lệch về phía gần) ra đầu mũi
+        up_ = np.clip((vv - nv) / 0.12, 0, 1)
+        uu = sgn * nz["w"] * (-0.38 * t * (1 - k) ** 1.5 + (0.10 + 0.50 * t) * k * (1 - 0.35 * up_))
+        ridge = P2(xf(H.feat(uu, vv, H._bump(uu, vv) + 0.002)))
+        # mảng bóng mũi: mặt bên của sống mũi ở phía khuất sáng, từ sống mũi ra tới chân cánh mũi
+        sxn = -1.0 if (xf.dir((1, 0, 0))[:2] @ L[:2]) >= 0 else 1.0
+        wv = np.linspace(nv - 0.016, nv + 0.050 + 0.030 * t, 9)
+        wk = np.clip((wv - (nv - 0.016)) / 0.030, 0, 1) * np.clip(((nv + 0.050 + 0.030 * t) - wv) / 0.060, 0, 1) ** 0.8
+        u_in = sxn * nz["w"] * 0.06 * np.ones_like(wv)
+        u_out = sxn * nz["w"] * (0.06 + 0.66 * wk)
+        wedge = np.vstack([P2(xf(H.feat(u_in, wv, H._bump(u_in, wv)))), P2(xf(H.feat(u_out, wv, H._bump(u_out, wv))))[::-1]])
+        art.shade(so.poly(wedge), "skin", within=head)
+        fade = float(np.clip((facing - 0.47) / 0.14, 0, 1))   # quay quá 55 độ: mũi đã thành đường bao, nét trong mờ dần rồi tắt
+        if fade > 0.12:
+            art.line(ridge, lw=0.5 * fade, col="line_skin", taper=(0.35, 0.85), clip=head.buffer(-0.010), zone=(0.25, 0.55))
     # miệng (ở mặt nghiêng hẳn thì đường bao đã có môi)
     if facing < 0.18:
         return
     M = mouth_shapes(F, e)
     inside = head.buffer(-0.004)
+    wrap = F["mouth"].get("wrap", 4.5)
+    fmap_face = fmap
+
+    def fmap(uv, lift=0.0):                                 # riêng cho miệng: thêm độ cong của cung hàm
+        uv = np.asarray(uv, float)
+        return fmap_face(uv, lift - wrap * uv[:, 0] ** 2)
     if "open" in M:
         mo = so.poly(fmap(np.asarray(M["open"].exterior.coords)[:-1])).intersection(head)
         art.fill(mo, "mouth", lw=0.6, wt=0.5)
@@ -716,14 +758,15 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
                 art.fill(so.poly(fmap(np.asarray(p.exterior.coords)[:-1])).intersection(mo.buffer(-0.002)), "teeth", line=False)
         art.line(fmap(M["line"]), lw=0.6, col="line", taper=(0.5, 0.5), clip=inside)
     else:
-        art.line(fmap(M["line"]), lw=0.6, col="line", taper=(0.3, 0.3), clip=inside, zone=(0.30, 0.45))
-    # khoé miệng: hai chấm nhỏ làm nét miệng "đứng" lại; môi dưới: một nét ngắn màu da bên dưới
-    for end in (M["line"][0], M["line"][-1]):
-        art.fill(so.poly(fmap(so.ellipse2(end, 0.0026, 0.0026, 8))).intersection(inside), "line", line=False)
+        art.line(fmap(M["line"]), lw=0.6, col="line", taper=(0.6, 0.6), clip=inside, zone=(0.18, 0.30))
+    # môi dưới: một nét ngắn màu da bên dưới
     ll = M["lower"]
     lc = ll[len(ll) // 2]                                  # bóng dưới môi dưới: một vệt dẹt ngay dưới nét môi
     art.shade(so.poly(fmap(so.ellipse2((lc[0], lc[1] - 0.010), F["mouth"]["hw"] * 0.36, 0.0050, 16))), "skin", within=inside)
     art.line(fmap(ll), lw=LW["face"], col="line_skin", taper=(0.15, 0.15), clip=inside, zone=(0.4, 0.4))
+
+
+BROW_LIFT = 0.012                # gờ mày nhô khỏi mặt nạ rất ít: mày phải nằm ngay trên mắt ở mọi góc quay
 
 
 def draw_brows(art, H, xf, e, head):
@@ -736,8 +779,8 @@ def draw_brows(art, H, xf, e, head):
         uv = brow_curve(F, e, side)
         t = np.linspace(0, 1, len(uv))
         th = 0.0105 * (0.55 + 0.45 * np.sin(np.clip(t / 0.22, 0, 1) * math.pi / 2)) * (1 - t ** 1.6 * 0.86)
-        top = P2(xf(H.feat(uv[:, 0], uv[:, 1] + th, 0.05)))
-        bot = P2(xf(H.feat(uv[:, 0], uv[:, 1] - th, 0.05)))
+        top = P2(xf(H.feat(uv[:, 0], uv[:, 1] + th, BROW_LIFT)))
+        bot = P2(xf(H.feat(uv[:, 0], uv[:, 1] - th, BROW_LIFT)))
         g = so.poly(np.vstack([top, bot[::-1]])).intersection(head)
         art.fill(g, "brow", line=False)
 

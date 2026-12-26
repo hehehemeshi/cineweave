@@ -164,6 +164,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     trời, mây kéo ngang), rồi núi hai lớp, rặng thông xa, thông giữa có tuyết đọng trên tán, mặt tuyết có bóng
     xanh; mỗi lớp có hệ số thị sai và độ nhoè riêng theo khoảng cách, nhân vật là thứ duy nhất nét.
     (sk:scene-painted-background-base-coat-to-detail, sk:scene-snow-loaded-conifers-by-distance)
+38. **Dựng mặt theo đường giữa trước khi thêm chi tiết**: đặt mày, chân mũi, cằm thành ba phần đều, khe miệng ở
+    một phần ba từ mũi xuống cằm, mắt rộng hơn cao và cách nhau một con mắt. Ở góc 3/4 mọi bộ phận bám đường
+    giữa: đầu mũi vượt đường giữa về phía mặt xa và nét mũi là mép khuất của sống mũi; miệng uốn quanh cung hàm
+    nên nửa xa ngắn hơn nửa gần; đỉnh vòm mí dịch về phía mặt hướng tới, dịch ngược lại theo hướng liếc; mày nằm
+    sát mặt nạ để luôn ở ngay trên mắt; mặt bên có hõm hốc mắt và gò má. Soát bằng ảnh có vẽ đè đường dựng ở
+    chính diện, 25 độ, 43 độ trước khi xuất khung.
+    (sk:head-three-quarter-far-side-compression, sk:head-ball-brow-and-centre-lines,
+    sk:face-nose-dot-mouth-line-by-view)
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
@@ -220,6 +228,8 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
 - [ ] Mắt: mọi lớp trong tròng nằm trong tròng và trong khe mắt; đốm sáng lớn ở cùng một phía trên hai mắt; hai
       tròng bị mí cắt bằng nhau.
 - [ ] Bóng sâu chỉ chiếm phần nhỏ của mảng bóng; không mảng lớn nào trống trơn, mặt là chỗ yên nhất.
+- [ ] Mặt 3/4: miệng không đối xứng qua đường giữa (nửa xa ngắn hơn), đầu mũi nằm lệch về phía mặt xa, mày nằm
+      ngay trên mắt, hai mắt cùng một mức, khe miệng ở một phần ba mũi–cằm.
 - [ ] Bản phim: mặt không cháy sáng, viền sáng chỉ ở phía mặt trời, không có quầng trắng quanh cả người, phông nhoè
       hơn nhân vật, hạt và tuyết giống hệt khi ghép lại cùng một khung.
 
