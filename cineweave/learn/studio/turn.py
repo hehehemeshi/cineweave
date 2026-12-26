@@ -452,8 +452,10 @@ def strokes_sketch(art, mats, u, seed):
         k = it["k"]
         if k == "fill":
             dark = it["col"] in DARK_FILL
-            out.append(dict(pts=it["pts"], cyclic=True, fill=GRAPHITE if dark else PAPER, line=False, mat=mats["fill"],
-                            fill_opacity=0.88 if dark else 1.0))
+            if it["col"] == "iris":                         # tròng mắt: đánh một lớp chì nhạt, để trắng thì mắt trông như trợn
+                out.append(dict(pts=it["pts"], cyclic=True, fill=PAPER, line=False, mat=mats["fill"], fill_opacity=1.0))
+            out.append(dict(pts=it["pts"], cyclic=True, fill=GRAPHITE if dark or it["col"] == "iris" else PAPER, line=False,
+                            mat=mats["fill"], fill_opacity=0.88 if dark else 0.34 if it["col"] == "iris" else 1.0))
             if it["line"]:
                 contour(it["pts"], it["lw"], it.get("wt", 1.0))
             elif it["col"] in ("iris", "glint", "mouth"):
