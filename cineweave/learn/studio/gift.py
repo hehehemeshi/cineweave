@@ -126,6 +126,7 @@ def tracks():
         kw = dict(x=SAO_X, y=0.0, turn=0.0, knees=None, crouch=0.0, lean=0.0, hip_shift=0.0, shoulder_tilt=0.0, head_tilt=0.0,
                   arm_f=DOWN_F, arm_n=DOWN_N, foot_f=(0.0, 0.0, 0.0), foot_n=(0.0, 0.0, 0.0), gaze=(0.0, 0.0), pitch=0.0)
         name, t, _ = shot_at(f)
+        kw["x"] = SAO_X - 0.32 * ramp(f, 371, 383)                  # cú nhảy reo đáp lùi ra xa hộp quà, lấy chỗ để nhảy
         if name == "s5":                                            # vừa biến hình: đứng ngây, hai tay hơi dang
             kw["arm_f"], kw["arm_n"] = mix_arm(DOWN_F, OUT_F, 0.6), mix_arm(DOWN_N, OUT_N, 0.6)
         elif name == "s6":                                          # ngắm tay áo trái, tay áo phải, nhấc chân xem giày; rồi nhảy lên reo
@@ -135,18 +136,18 @@ def tracks():
             kw["arm_n"] = mix_arm(mix_arm(DOWN_N, OUT_N, 0.6), (165.0, 100.0), a)
             kw["arm_f"] = mix_arm(mix_arm(DOWN_F, OUT_F, 0.6), (15.0, 80.0), b)
             kw["head_tilt"] = 7.0 * a - 7.0 * b
-            kw["gaze"] = (-0.8 * a + 0.8 * b, 0.2 * (a + b) - 0.9 * c)
+            kw["gaze"] = (-0.8 * a + 0.8 * b - 0.5 * c, 0.2 * (a + b) - 0.9 * c)
             kw["pitch"] = -0.5 * c
-            kw["foot_f"] = (0.12 * c, 0.26 * c, -18.0 * c)
-            kw["hip_shift"] = -0.07 * c
-            kw["lean"] = 3.0 * c
+            kw["foot_n"] = (-0.14 * c, 0.26 * c, -18.0 * c)          # nhấc chân phía xa hộp quà
+            kw["hip_shift"] = 0.07 * c
+            kw["lean"] = -3.0 * c
             y, cr = jump(t, 44, 24, 0.7)
             up = ramp(t, 48, 56) * (1 - ramp(t, 68, 78))
             kw["y"], kw["crouch"] = y, cr
             kw["arm_f"], kw["arm_n"] = mix_arm(kw["arm_f"], UP_F, up), mix_arm(kw["arm_n"], UP_N, up)
             air = y / 0.7
-            kw["foot_f"] = (kw["foot_f"][0], kw["foot_f"][1], kw["foot_f"][2] + 24.0 * air)
-            kw["foot_n"] = (0.0, 0.0, 24.0 * air)
+            kw["foot_n"] = (kw["foot_n"][0], kw["foot_n"][1], kw["foot_n"][2] + 24.0 * air)
+            kw["foot_f"] = (0.0, 0.0, 24.0 * air)
         elif name == "s7":                                          # điệp khúc: 4 ô nhịp, mỗi ô một kiểu
             bar, tb = divmod(t, BAR)
             ph = tb / float(BEAT)                                   # phách trong ô, 0..4
@@ -179,8 +180,8 @@ def tracks():
             kw["head_tilt"] = 6.0 * math.sin(math.pi * ph)
             kw["shoulder_tilt"] = 3.0 * math.sin(math.pi * ph)
             sep = 0.07 + 0.26 * (1 - clap)
-            kw["arm_f"] = acting.reach(elf, kw, "f", (SAO_X + sep, 1.86), bend="down")
-            kw["arm_n"] = acting.reach(elf, kw, "n", (SAO_X - sep, 1.86), bend="down")
+            kw["arm_f"] = acting.reach(elf, kw, "f", (kw["x"] + sep, 1.86), bend="down")
+            kw["arm_n"] = acting.reach(elf, kw, "n", (kw["x"] - sep, 1.86), bend="down")
             kw["front"] = 1.0
         else:                                                       # kết: nhún, bật nhẹ, hai tay giơ cao; tay phải hình vẫy
             y, cr = jump(t, 0, 20, 0.35)
@@ -244,13 +245,13 @@ def camera_plan(sao):
             cx = SAO_X + 0.3
         elif name == "s7":                                # nhảy: rộng hơn để thấy cả cú bật, tiến chậm
             cy, h = frame(8.4 - 0.8 * _s(u), 0.28)
-            cx = SAO_X + 0.45
+            cx = SAO_X + 0.2
         elif name == "s8":                                # cận mặt và tay
             h = 3.1 * 16.0 / 9.0
-            cx, cy = SAO_X + 0.05, 3.15
+            cx, cy = SAO_X - 0.27, 3.15
         else:                                             # kết: lùi ra toàn cảnh
             cy, h = frame(8.0 + 1.6 * _s(u), 0.29)
-            cx = SAO_X + 0.6
+            cx = SAO_X + 0.3
         cams[f] = (cx, cy, h)
     return cams
 
@@ -305,8 +306,8 @@ def draw_fx(st, f, sao_p):
         if f >= 321 and beat_i % 2 == 0 and tb < 8:
             r = np.random.default_rng(beat_i)
             for _ in range(2):
-                c = (SAO_X + r.uniform(-1.9, 1.9), r.uniform(1.2, 4.6))
-                if abs(c[0] - SAO_X) > 1.0:
+                c = (SAO_X - 0.32 + r.uniform(-1.9, 1.9), r.uniform(1.2, 4.6))
+                if abs(c[0] - SAO_X + 0.32) > 1.0:
                     star(st.fx, c, r.uniform(0.10, 0.18) * bump(tb / 8.0), 20.0 * tb)
 
 

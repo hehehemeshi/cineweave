@@ -331,10 +331,14 @@ class Character:
             if feet.get("type") == "elf":                       # giày yêu tinh: mũi nhọn cong lên, có quả chuông nhỏ
                 shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.30, -0.02), (0.48, 0.01), (0.60, 0.10),
                                  (0.63, 0.24), (0.56, 0.31), (0.51, 0.22), (0.40, 0.17), (0.22, 0.20), (0.18, 0.24)])
-                pen.shape(gk.smooth(rot(shoe - piv, -j["toe"]) + base, closed=True, step=0.03), feet["colour"], shade_w=0.06)
+                # nhìn thẳng: hai mũi giày chĩa ra hai bên (giày dài, cùng chĩa một phía thì chồng thành một khối)
+                mir = key == "n" and turn < 0.5
+                place = (lambda q: rot((np.asarray(q, float) - piv)[::-1] * np.array([-1.0, 1.0]), j["toe"]) + base) if mir else \
+                        (lambda q: rot(np.asarray(q, float) - piv, -j["toe"]) + base)
+                pen.shape(gk.smooth(place(shoe), closed=True, step=0.03), feet["colour"], shade_w=0.06)
                 cf = np.array([(-0.22, 0.17), (0.20, 0.17), (0.21, 0.28), (-0.23, 0.28)])
-                pen.shape(gk.smooth(rot(cf - piv, -j["toe"]) + base, closed=True, step=0.03), feet["cuff"], shade_w=0.04, lw=0.9)
-                bell = rot(np.array([(0.58, 0.345)]) - piv, -j["toe"])[0] + base
+                pen.shape(gk.smooth(place(cf), closed=True, step=0.03), feet["cuff"], shade_w=0.04, lw=0.9)
+                bell = place(np.array([(0.58, 0.345)]))[0]
                 pen.shape(gk.ellipse(bell[0], bell[1], 0.06, n=16), feet["bell"], shade_w=0.0, lw=0.8)
             elif feet.get("type") == "shoe":
                 shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.32, -0.02), (0.45, 0.06), (0.41, 0.17),
