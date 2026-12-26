@@ -33,6 +33,7 @@ SRC = {
     # cảnh s2-1: Gerwin sau đêm bị đánh (tấm mẫu gốc đã bỏ chuôi gươm, tóc dính máu khô; làm bằng mã, không đưa vào phim)
     "gerwin_hurt": "comic-v8/gerwin_hurt.png", "fell_sit": "comic-v3/fell.png",
     "child": "comic-v6/child.png", "ermyn_stool": "comic-v10/ermyn_stool.jpg", "ermyn_walk": "comic-v10/ermyn_walk.jpg",
+    "ermyn_touch": "comic-v10/ermyn_touch.jpg", "odric_offer": "comic-v10/odric_offer.jpg",
     "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
 }
 
@@ -555,6 +556,22 @@ _find = lambda run, name: next(j for rnd in RUNS[run] for j in rnd if j["out"] =
 RUNS["s2-2-pairs"] = [[_find("s2-2-bower2", n) for n in ("wulfric_bed", "wulfric_sleep", "wulfric_bed_b")]
                       + [_find("s2-2-house", n) for n in ("ragnald_ride", "soldier_ride")],
                       RUNS["s2-2-bower2"][1]]
+
+# s2-2-last: ba tấm chưa đạt. Odric kể công mà mặt hốt hoảng; cận cảnh hộp sừng lại vẽ hai tay chắp; Ermyn vỡ lẽ mà há miệng kêu.
+RUNS["s2-2-last"] = [[
+    job("odric_proud", "odric_offer", "Draw this same old man standing upright and relaxed in three-quarter view turned to the left, with "
+        "no cup, one hand resting on the bunch of iron keys at his girdle, his other hand laid flat on his own breast. His face is calm, "
+        "warm and pleased: a gentle contented smile, soft half-closed eyes with smile wrinkles, smooth brow, his mouth only a "
+        "little open as he talks quietly, looking to the left." + SAME_M),
+    job("ermyn_know", "ermyn_touch", "Change only the woman's head: she has raised her head and looks straight ahead to the right with a "
+        "hard, cold, shocked face, her eyes wide open under drawn brows, her lips pressed firmly together, her mouth closed. Keep her "
+        "outstretched arm, her other hand, the cloak, the dress and the stool exactly as they are." + SAME_K),
+    job("odric_box", "odric_offer", "Draw a large close-up of this old man's left hand at his girdle, filling the picture: the wrinkled "
+        "hand comes from a grey wool sleeve at the right and holds a little black horn box that hangs from the brown leather girdle on a "
+        "thong, the thumb resting on its lid; the iron keys hang beside it, and behind is only the grey wool of his gown. One single "
+        "hand with exactly five fingers. No head, no cup, no other hand. Keep exactly the same drawing style, ink line work, hatching "
+        "and colouring, no text.", 768, 1024),
+]]
 
 
 def encode(path, box=None):

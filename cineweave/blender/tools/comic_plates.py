@@ -65,6 +65,11 @@ P = {
                           ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (142, 145, 153))]),
     # s2-2: căn buồng trên tháp Greyhallow lúc chập tối; ánh than đỏ gắt được kéo về cam ấm cho hợp ánh bếp ở các cảnh trước
     "bower": dict(src="comic-v10/bg_bower.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.55),
+    "bower_night": dict(src="comic-v10/bg_bower_night.jpg", top=0.0, bottom=0.20, ground="floor", ember=0.45, roof=0.1075),
+    # ba phông khổ dọc vẽ sẵn đủ cao, không nối thêm: cửa buồng tháp nhìn từ trong, cầu thang xoáy, sân thành trước cổng
+    "bowerdoor": dict(src="comic-v10/bg_bowerdoor.jpg", top=0.0, bottom=0.0, ground=None, ember=0.55, straw=True, dim=(0.62, 0.50, 0.47)),
+    "stair": dict(src="comic-v10/bg_stair.jpg", top=0.0, bottom=0.0, ground=None, dim=(0.62, 0.58, 0.55)),
+    "gate": dict(src="comic-v10/bg_gate.jpg", top=0.0, bottom=0.0, ground=None, ember=0.35),
 }
 
 
@@ -484,11 +489,26 @@ def build(name):
         ext = repaint(ext, p["palette"])
     if p.get("ember"):
         ext = ember(ext, p["ember"])
+    if p.get("roof"):                                                      # model vẽ sao lên khoảng tối giữa các xà nhà: tô lại đen
+        up = ext[:round(p["roof"] * w)]
+        star = (up.min(2) > 62).astype(np.uint8)
+        up[cv2.dilate(star, np.ones((7, 7), np.uint8)) > 0] = (6, 5, 5)
+    if p.get("straw"):                                                     # bụi cỏ xanh mọc trong nhà -> cói khô rải sàn
+        f = ext.astype(np.float32)
+        green = np.clip((f[..., 1] - np.maximum(f[..., 0], f[..., 2]) + 2) / 10.0, 0, 1) * (np.abs(f[..., 1] - f[..., 0]) > 12)
+        dry = np.dstack([f[..., 1] * 0.42, f[..., 1] * 0.86, f[..., 1] * 1.12])
+        ext = np.clip(f * (1 - green[..., None]) + dry * green[..., None], 0, 255).astype(np.uint8)
+    if p.get("dim"):                                                       # nhân màu (BGR): phông vẽ sáng quá so với căn buồng tối
+        f = ext.astype(np.float32)
+        warm = np.clip((f[..., 2] - f[..., 0]) / 60.0, 0, 1)[..., None]    # chỗ hắt ánh than thì giữ sáng hơn
+        ext = np.clip(f * (np.array(p["dim"], np.float32) * (1 - warm) + 0.80 * warm), 0, 255).astype(np.uint8)
+    if p.get("ember") and p["ground"] == "floor":
         # phần nền nối thêm (gương của nền gốc) soi lại vệt sáng của lò than và cọng cói: đưa về màu đá trong bóng tối
         low = ext[h + top - 12:].astype(np.float32)
         warm = np.clip((low[..., 2] - low[..., 0] + 6) / 8.0, 0, 1)
+        tone = np.median(low[(warm == 0) & (low.max(2) > 34)], axis=0)
         warm = np.clip(cv2.GaussianBlur(cv2.dilate(warm, np.ones((9, 9))), (0, 0), 2), 0, 1)[..., None]
-        stone = np.clip(low.mean(2, keepdims=True) / 62.0, 0, 1) * np.array((45, 32, 31), np.float32)
+        stone = np.clip(low.mean(2, keepdims=True) / 62.0, 0, 1) * tone
         ext[h + top - 12:] = low * (1 - warm) + stone * warm
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 

@@ -5,6 +5,7 @@ python tools/comic_cutouts.py [tên hình ...]     không nêu tên: làm lại 
 Bảng TONE: các hình lính đổi màu râu tóc (đen, hoa râm, vàng rơm, nâu), làm từ hình cắt đã có. Bảng EYES: hình có mắt nhắm lại.
 Bảng BLOOD: hình có mảng tóc dính máu khô.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -62,12 +63,17 @@ CH = {
     "gerwin_axe": ("comic-v9/gerwin_axe.jpg", [(0.8724, 0.50, 1.0, 0.70), (0.835, 0.50, 0.8724, 0.574),
                                                 (0.8620, 0.6125, 1.0, 0.70)]),   # lưỡi rìu thứ hai ở đuôi cán
     "fell_nuzzle": ("comic-v9/fell_nuzzle.jpg", []), "fell_limp": ("comic-v9/fell_limp.jpg", []),
+    # cảnh s2-2 (chập tối, thành Greyhallow, buồng trên tháp): Ermyn khoác áo xám của Odric; Ragnald đeo túi da đựng Chén
+    **{n: (f"comic-v10/{n}.jpg", []) for n in ("ermyn_walk", "ermyn_cold", "ermyn_tell", "ermyn_stool", "ermyn_smell", "ermyn_touch",
+                                              "ragnald_bag", "ragnald_hope", "odric_lamp", "odric_offer", "odric_stair", "wulfric_bed", "wulfric_sleep", "wulfric_ask", "wulfric_up",
+                                              "wulfric_drink", "ragnald_ride", "soldier_ride", "odric_proud", "odric_box", "ermyn_know")},
 }
 
 
 # tên hình -> (đa giác theo điểm ảnh bản vẽ gốc, cỡ bản vẽ): bóng gạch ngang dưới chân chó, bỏ hết (cạnh trên của đa giác men theo viền
 # ngoài các bàn chân và mõm)
-CLEAR = {"fell_nuzzle": ([(250, 570), (305, 570), (306, 576), (309, 582), (313, 588), (318, 592), (326, 595), (340, 597), (352, 595.5),
+CLEAR = {"odric_stair": ([(229, 233), (292, 236), (294, 273), (270, 269), (241, 256.5), (234, 253), (229.5, 250.5)], (768, 1152)),   # model vẽ thêm cái tù và ở tay cầm đèn
+         "fell_nuzzle": ([(250, 570), (305, 570), (306, 576), (309, 582), (313, 588), (318, 592), (326, 595), (340, 597), (352, 595.5),
                           (364, 594), (369, 591), (370, 584), (367, 576), (361, 570.5), (354, 567.5), (360, 564), (370, 563), (374, 570),
                           (380, 576), (395, 578), (412, 578), (425, 574.5), (431, 570), (431, 564), (470, 558), (540, 558), (555, 560),
                           (560, 569), (566, 573), (572, 573), (577, 580), (582, 587), (585, 592), (592, 599), (600, 603), (615, 604.5),
@@ -102,17 +108,34 @@ STRIP = {"gerwin_notch": ([(0.13, 0.085, 0.325, 0.95)],
 # tên hình -> các vùng (x0, y0, x1, y1) tô kín thành bóng tối: nét gạch chéo dưới gầm giường nhìn như mã vạch khi vào phim
 SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)], "ermyn_bed_sleep": [(0.113, 0.772, 0.893, 0.868)],
          "ermyn_bed_plead": [(0.108, 0.772, 0.893, 0.868)], "ermyn_bed_sleep2": [(0.119, 0.750, 0.893, 0.826)]}
+# giường của Wulfric nhìn chếch: mảng tối là hai đa giác (toạ độ ảnh gốc 1056x704), mép trên men theo mép chăn lông
+SHADE.update({f"wulfric_{n}": [[(104, 564), (283, 570), (286, 583), (436, 570), (566, 585), (666, 592), (766, 597), (806, 602), (806, 648.5),
+                                (110, 618.5)], [(858, 625), (866, 605), (885, 588), (975, 535), (972, 574), (858, 638)]]
+              for n in ("bed", "bed_b", "ask", "up", "drink")})
+SHADE["wulfric_sleep"] = [[(110, 553), (400, 553), (430, 574), (470, 572), (560, 549), (680, 562), (760, 546), (948, 557), (946, 603), (111, 606)]]
 DARK = (26, 20, 24)
 
 
 def shade(im, rects):
     h, w = im.shape[:2]
     paper = np.median(np.concatenate([im[:8].reshape(-1, 3), im[-8:].reshape(-1, 3)]), axis=0)
-    for x0, y0, x1, y1 in rects:
-        roi = im[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+    for box in rects:
+        inside = None
+        if len(box) > 4:                                                              # đa giác thay cho ô chữ nhật
+            inside = np.zeros((h, w), np.uint8)
+            cv2.fillPoly(inside, [np.round(np.array(box) * (w / 1056, h / 704)).astype(np.int32)], 1)
+            box = (min(x for x, _ in box) / 1056, min(y for _, y in box) / 704, max(x for x, _ in box) / 1056, max(y for _, y in box) / 704)
+        x0, y0, x1, y1 = box
+        sl = np.s_[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+        roi = im[sl]
         lum = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
         blank = (np.abs(roi.astype(np.float32) - paper).max(axis=2) < 46) | (lum < 105)     # giấy trắng và nét gạch
         blank = cv2.morphologyEx(blank.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) > 0
+        f = roi.astype(np.float32)
+        brown = (np.abs(f - paper).max(axis=2) >= 46) & (f[..., 2] - f[..., 0] > 26)          # gỗ, chăn lông nâu sẫm: giữ nguyên
+        blank &= ~cv2.erode(brown.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+        if inside is not None:
+            blank &= inside[sl] > 0
         roi[blank] = DARK
     return im
 
@@ -123,7 +146,8 @@ PLAIN = {"fell_nuzzle", "fell_limp", "fell_sit", "fell_stand", "fell_lie", "fell
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
 # ngả cam cũng tính là nền (ngọn lửa có viền mực kín nên không bị ăn vào). Quầng sáng thật do flat.Glow thêm lúc dựng.
-GLOW = {"gerwin_axe": [(0.6139, 0.1706, 0.6243, 0.1840)],
+GLOW = {"odric_lamp": [(0.0, 0.12, 0.42, 0.45)], "odric_stair": [(0.0, 0.06, 0.52, 0.45)],     # quầng sáng vẽ quanh đèn
+        "gerwin_axe": [(0.6139, 0.1706, 0.6243, 0.1840)],
         "gerwin_kneel": [(0.7252, 0.2915, 0.7333, 0.3039)],
         "gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                             # giấy ngả vàng sau lọn tóc trước trán
         "soldier": [(0.02, 0.02, 0.34, 0.27)], "soldier_b": [(0.02, 0.02, 0.34, 0.27)]}
@@ -131,7 +155,9 @@ GLOW = {"gerwin_axe": [(0.6139, 0.1706, 0.6243, 0.1840)],
 
 # tên hình -> các điểm (x, y) nằm trong mảng giấy bị nét mực vây kín (khoảng giữa bốn chân ngựa và bóng gạch dưới đất): mảng
 # giấy chứa điểm đó cũng là nền
-HOLES = {"fell_nuzzle": [(0.3056, 0.690), (0.4167, 0.651), (0.6076, 0.703)], "fell_limp": [(0.3299, 0.677), (0.4600, 0.677)],
+HOLES = {"ermyn_walk": [(0.5221, 0.8294)], "ermyn_stool": [(0.4915, 0.8355)], "ermyn_smell": [(0.4922, 0.8372)],
+         "ermyn_touch": [(0.4837, 0.8077)],                                  # giấy kẹt dưới gấu váy
+         "fell_nuzzle": [(0.3056, 0.690), (0.4167, 0.651), (0.6076, 0.703)], "fell_limp": [(0.3299, 0.677), (0.4600, 0.677)],
          "rider_ermyn": [(0.48, 0.80), (0.635, 0.80)],
          "gerwin_plan": [(0.4364, 0.7543)],                                  # giấy kẹt giữa ống giày chân trước và vạt áo choàng
          "gerwin_wake": [(0.3987, 0.6897), (0.4860, 0.2947)],                # giấy kẹt dưới khoeo chân co; giữa cánh tay ôm đầu và mặt
@@ -156,7 +182,9 @@ EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # F
 BLOOD = {"gerwin_down_hurt": ("gerwin_down", [(1716, 136), (1760, 130), (1796, 158), (1812, 196), (1800, 236), (1778, 226),
                                               (1772, 204), (1744, 206), (1722, 180)])}
 # tên hình -> [(màu BGR, đa giác theo điểm ảnh của hình cắt)]: tô lại một mảng nhỏ model bỏ trắng, nét mực giữ nguyên
-FILL = {"gerwin_axe": [((6, 8, 10), [(1277, 1128), (1285, 1130), (1285, 1194), (1277, 1190)], True),
+FILL = {"odric_stair": [((138, 206, 249), [(154, 235), (191, 243), (193, 278), (154, 257)], True),   # cái tù và lạ cắt ngang cổ tay
+                         ((8, 8, 10), [(191, 239), (194, 239), (197, 280), (193, 280)], True)],
+        "gerwin_axe": [((6, 8, 10), [(1277, 1128), (1285, 1130), (1285, 1194), (1277, 1190)], True),
                        ((8, 8, 10), [(791, 170), (803, 170), (803, 188), (793, 188)])],                 # con ngươi;     # viền mực đầu cán rìu
         "gerwin_kneel": [((8, 8, 10), [(1215, 251), (1224, 250), (1230, 262), (1222, 268)])],                    # con ngươi
         "gerwin_wake": [((8, 8, 10), [(883, 181), (893, 181), (895, 186), (892, 191), (883, 191)]),                # con ngươi
@@ -176,6 +204,21 @@ def fill(im, parts):
 
 
 # tên hình -> (tâm mắt, bán kính): lông trắng của Fell trong các bản vẽ mới trắng hơn bản Fell ngồi, mắt đỏ hơn; đưa về cùng màu
+# tên hình -> (ô quanh đầu theo tỉ lệ ảnh gốc, hệ số nhân màu BGR): tóc vàng vẽ tươi hơn bản wulfric_bed, đưa về cùng màu
+HAIR = {"wulfric_sleep": ((0.18, 0.31, 0.32, 0.48), (0.743, 0.768, 0.812))}
+
+
+def hair(im, box, where, k):
+    """Nhân màu k vào riêng tóc vàng (ít xanh lam hơn da) trong ô where; box: khung cắt của hình trong ảnh đã phóng 2 lần."""
+    w, h = 2112, 1408
+    x0, y0, x1, y1 = (round(where[0] * w) - box[0], round(where[1] * h) - box[1], round(where[2] * w) - box[0], round(where[3] * h) - box[1])
+    roi = im[max(y0, 0):y1, max(x0, 0):x1, :3].astype(np.float32)
+    a = np.clip((0.70 - roi[..., 0] / np.maximum(roi[..., 2], 1)) / 0.05, 0, 1)
+    a = cv2.GaussianBlur(cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)[..., None]
+    im[max(y0, 0):y1, max(x0, 0):x1, :3] = np.clip(roi * (1 - a) + roi * np.array(k, np.float32) * a, 0, 255)
+    return im
+
+
 FUR = {"fell_nuzzle": ((1160, 560), 34), "fell_limp": ((1228, 250), 34)}
 PALE = (178, 195, 199)                                                      # BGR: lông sáng của fell_sit
 
@@ -340,7 +383,7 @@ def matte(im, erase=()):
 
 
 # tóc đen dựng: giữa các ngọn tóc còn kẹt những đốm giấy nhỏ, lên phông đêm thành chấm sáng quanh đầu
-SPECKS = ("ragnald", "ragnald_talk", "ragnald_order", "ragnald_cup")
+SPECKS = ("ragnald", "ragnald_bag", "ragnald_hope", "ragnald_ride", "ragnald_talk", "ragnald_order", "ragnald_cup")
 
 
 def defringe(im, specks=False, reach=4):
@@ -374,8 +417,16 @@ def defringe(im, specks=False, reach=4):
 
 
 def load2x(src):
-    """Bản vẽ phóng 2 lần: làm nét 4 lần bằng Real-ESRGAN rồi thu còn một nửa, nét mực sắc hơn phóng thường."""
-    return cv2.resize(up4(src), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+    """Bản vẽ phóng 2 lần: làm nét 4 lần bằng Real-ESRGAN rồi thu còn một nửa, nét mực sắc hơn phóng thường. Bản đã phóng được
+    giữ ở out/.cache2x (gần một phút mỗi bản trên CPU), để sửa bảng rồi cắt lại thì không phải phóng lại."""
+    src = Path(src)
+    keep = HERE / "out" / ".cache2x" / f"{hashlib.md5(src.read_bytes()).hexdigest()}.png"
+    if keep.exists():
+        return cv2.imread(str(keep))
+    im = cv2.resize(up4(src), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(keep), im)
+    return im
 
 
 def cutout(src, erase, dark=(), feet=True, glow=(), holes=(), strip=(), clear=()):
@@ -421,6 +472,7 @@ def main():
                                     STRIP.get(name, ()), CLEAR.get(name, ()))
             im = fill(im, FILL.get(name, ()))
             im = fur(im, FUR[name]) if name in FUR else im
+            im = hair(im, boxes[name], *HAIR[name]) if name in HAIR else im
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), defringe(im, name in SPECKS))
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng

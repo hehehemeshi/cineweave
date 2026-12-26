@@ -42,7 +42,7 @@ class Stage:
             if (ART / "ch" / f"{name}__{k}.png").exists():
                 c.variant(k, ART / "ch" / f"{name}__{k}.png")
         if "shut" in c.variants:                                         # bản vẽ gốc đang mở miệng: lúc không nói thì khép lại
-            c.mouths = ("shut", "half", None)
+            c.mouths = ("shut", "half", "open" if "open" in c.variants else None)
             c.face(1, "shut")
         return c
 

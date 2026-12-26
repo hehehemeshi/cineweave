@@ -160,6 +160,36 @@ M = {
         floor=[(350, 230), (366, 233), (372, 237), (380, 243), (388, 247.5), (394, 249), (400, 248), (404, 243), (408, 237), (440, 237)],
         neck=[(388, 216), (408.4, 216), (408.4, 231), (388, 231)], fill=(10, 8, 12), teeth=(400.5, 405.4, 2.0),
         ink=[[(403.6, 221.7), (408.3, 221.9), (408.3, 223.3), (403.6, 223.0)]])),
+    # cảnh s2-2. wider = một bảng lift thứ hai theo chiều ngược lại: bản gốc chỉ hé miệng, nên lift cho miệng khép, wider cho miệng
+    # mở, còn bản gốc là khẩu hình hé (đủ cả ba file shut, half, open).
+    "ragnald_bag": dict(kind="shut", patch=(327, 178, 20, 20), lift=dict(
+        line=[(300, 183.7), (332, 183.7), (334, 183.1), (336, 182.0), (338, 180.3), (339, 179.5), (360, 179.5)],
+        seam=[(300, 169.6), (314.4, 169.6), (316, 168.2), (319, 168.0), (325, 168.2), (329, 169.2), (332, 171.0), (334.5, 174.0),
+              (337, 177.3), (339, 179.5), (360, 179.5)], keep=15, fade=20, fill=(1, 1, 1),
+        erase=[[(313.6, 182.6), (319.8, 182.6), (319.8, 199), (313.6, 199)]])),
+    "ragnald_hope": dict(kind="shut", patch=(346, 180, 20, 20), lift=dict(
+        line=[(300, 180.2), (336, 180.2), (352, 180.1), (356, 179.3), (358.5, 177.4), (380, 177.4)],
+        seam=[(300, 174.6), (335, 174.6), (337.5, 173.9), (345, 173.9), (352, 174.8), (356, 176.0), (358.5, 177.4), (380, 177.4)],
+        keep=12, fade=20, fill=(1, 1, 1)), wider=dict(
+        line=[(300, 178.3), (336, 178.3), (352, 178.4), (356, 177.3), (358.5, 176.6), (380, 176.6)],
+        open=[(334.5, 0), (338, 3.4), (344, 5.2), (351, 5.0), (355, 3.0), (358.5, 0)], keep=10, fade=20,
+        neck=[(333, 172), (361, 172), (361, 192), (333, 192)], fill=(10, 8, 14))),
+    "ermyn_cold": dict(kind="shut", patch=(415, 240, 20, 20), lift=dict(
+        line=[(380, 239.6), (404, 239.6), (409, 240.7), (412, 241.4), (416, 241.7), (420, 241.0), (422.5, 240.0), (424, 238.5), (440, 238.5)],
+        seam=[(380, 239.6), (404, 239.6), (409, 238.4), (411, 237.3), (414, 236.6), (419, 236.5), (421.5, 237.3), (423, 238.0),
+              (424, 238.5), (440, 238.5)], keep=7, fade=9, fill=(8, 6, 10))),
+    "ermyn_tell": dict(kind="shut", patch=(418, 228, 20, 20), lift=dict(
+        line=[(380, 227.3), (407, 227.3), (410, 227.4), (426, 227.4), (427.5, 226.5), (429, 225.0), (450, 225.0)],
+        seam=[(380, 227.3), (407, 227.3), (410, 226.6), (413, 226.0), (418, 225.7), (426, 225.4), (429, 225.0), (450, 225.0)],
+        keep=7, fade=9, fill=(8, 6, 10)), wider=dict(
+        line=[(380, 226.3), (411, 226.3), (426, 226.2), (429, 225.0), (450, 225.0)],
+        open=[(408, 0), (412, 2.0), (416, 3.6), (421, 4.4), (425, 3.8), (428.5, 0)], keep=7, fade=9,
+        neck=[(400, 222), (429, 222), (429, 236), (400, 236)], fill=(8, 6, 10))),
+    "odric_offer": dict(kind="shut", patch=(305, 330, 20, 20), lift=dict(
+        line=[(270, 336.5), (296.5, 336.5), (298, 337.4), (301, 338.2), (305, 337.4), (309, 335.0), (312, 331.8), (314.5, 328.2),
+              (316, 325.2), (340, 325.2)],
+        seam=[(270, 328.8), (294, 328.8), (296.5, 326.6), (301, 326.0), (304, 325.7), (308, 325.9), (312, 325.7), (316, 325.2), (340, 325.2)],
+        keep=8, fade=22, fill=(8, 6, 10))),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -511,6 +541,8 @@ def build(name, cfg, S2, base, box, src):
         warp = lift if "lift" in cfg else turn
         far, mid = warp(cfg, S, alpha, 1.0), warp(cfg, S, alpha, cfg.get("half", 0.5))
         same = (S.astype(np.float32), alpha)
+        if "wider" in cfg:
+            mid, same = same, lift({"lift": cfg["wider"]}, S, alpha, 1.0)
         trio = (same, mid, far) if cfg["kind"] == "open" else (far, mid, same)
         rgba = [np.dstack([im, al * 255.0]).astype(np.uint8) for im, al in trio]
         how = ("hạ hàm cho miệng mở" if "open" in cfg["lift"] else "nâng hàm cho miệng khép hẳn") if "lift" in cfg else \
@@ -622,7 +654,7 @@ def main():
             continue
         shut, half, wide = rgba
         for key, im in (("shut", shut), ("half", half), ("open", wide)):
-            if key != ("open" if cfg["kind"] == "shut" else "shut"):   # khẩu hình còn lại chính là bản gốc
+            if "wider" in cfg or key != ("open" if cfg["kind"] == "shut" else "shut"):   # khẩu hình còn lại chính là bản gốc
                 if im is None:
                     (OUT / "ch" / f"{name}__{key}.png").unlink(missing_ok=True)
                 else:
