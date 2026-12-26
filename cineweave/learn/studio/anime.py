@@ -503,7 +503,7 @@ def lock_children(sp, l, li):
         grow = np.clip((t - (t0 - 0.10)) / 0.16, 0, 1) ** 0.7       # lọn con mọc ra từ trong lọn mẹ, không bắt đầu bằng mép vuông
         wc = body(t) * 0.42 * grow * (1 - s_ ** 2.6) ** 0.8 + 0.002
         off = off * (0.80 + 0.20 * grow)
-        a0 = int(np.searchsorted(t, t0 - 0.10))
+        a0 = max(int(np.searchsorted(t, t0 - 0.10)) - 1, 0)        # bắt đầu từ đốt còn bề rộng bằng không
         g, lf, rt = ribbon(path(t, off)[a0:], wc[a0:])
         kids.append((g, lf, rt, sgn))
     # lọn trong: nằm dưới lọn mẹ, chỉ lệch dần ra ở nửa dưới nên phần trên giấu hẳn trong mảng tóc; hai đầu đều thuôn
