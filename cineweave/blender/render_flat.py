@@ -3,6 +3,8 @@
 --from N: chỉ render lại từ khung N (các khung trước giữ nguyên), rồi ghép cả phim.
 --frames: chỉ render khung hình, chưa ghép phim (để chạy song song nhiều tiến trình, mỗi tiến trình một đoạn --only);
 --encode: không render, chỉ ghép phim từ các khung đã có. --threads N: số luồng render của tiến trình này.
+Khung hình đếm theo mod.FPS (12: các mốc diễn xuất), còn phim ra 30 hình/giây (OFPS): mọi chuyển động được nội suy mềm giữa các
+mốc (flat.smooth) và render ở cả các thời điểm lẻ, nên máy lướt không giật. --only a b vẫn tính theo khung 12 hình/giây.
 Cảnh có thể khai GRADE = [(khung, (r, g, b)), ...]: nhân màu toàn khung hình, nội suy giữa các mốc (hoàng hôn, ánh lửa).
 Cảnh có thể khai POST(khung, ảnh BGR) -> ảnh: xử lý thêm từng khung sau khi render (mờ, tối viền, chớp sáng, tối dần...).
 Có audio/<cảnh>.wav thì ghép tiếng, và phụ đề chạy theo đúng lúc từng câu được đọc (audio/<cảnh>.json).
@@ -19,6 +21,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from cwb import flat  # noqa: E402
 from render import subtitles  # noqa: E402
 
 
@@ -123,11 +126,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 f.write(f"Dialogue: 0,{ts(marks[i])},{ts(marks[i + 1])},{'tell' if tell else 'say'},,0,0,0,,{name}{two_lines(p)}\n")
 
 
+OFPS = 30                                              # hình/giây của phim ra (màn hình điện thoại 60 Hz chia chẵn cho 30)
+
+
+def after(mod, path, f, cuts):
+    """GRADE và POST ở thời điểm f (có thể lẻ). POST viết theo khung nguyên: thời điểm lẻ thì pha kết quả của hai khung kề."""
+    grade(path, f, getattr(mod, "GRADE", None))
+    if not hasattr(mod, "POST"):
+        return
+    src = cv2.imread(str(path))
+    a, t = int(f), f - int(f)
+    out = mod.POST(a, src.copy())
+    out = src if out is None else out
+    if t > 1e-3 and a + 1 not in cuts:
+        nxt = mod.POST(a + 1, src.copy())
+        nxt = src if nxt is None else nxt
+        out = cv2.addWeighted(out, 1 - t, nxt, t, 0)
+    if not np.array_equal(out, src):
+        cv2.imwrite(str(path), out, [cv2.IMWRITE_JPEG_QUALITY, 97])
+
+
 def main():
     mod = importlib.import_module(f"scenes.{sys.argv[1]}")
     sc = mod.build()
     out = HERE / "out" / getattr(mod, "OUT", f"{mod.NAME}-flat")
-    (out / "frames").mkdir(parents=True, exist_ok=True)
+    (out / "f30").mkdir(parents=True, exist_ok=True)
+    cuts = flat.smooth(sc)
+    count = round(sc.frame_end * OFPS / mod.FPS)
+    when = lambda n: 1 + (n - 1) * mod.FPS / OFPS       # hình thứ n của phim ứng với khung (lẻ) nào
     if "--half" in sys.argv:                      # bản xem thử cỡ một nửa (nhanh gấp 4)
         sc.render.resolution_percentage = 50
         sys.argv.remove("--half")
@@ -138,23 +164,26 @@ def main():
         del sys.argv[i:i + 2]
     stills = [int(a) for a in sys.argv[sys.argv.index("--still") + 1:]] if "--still" in sys.argv else None
     first = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
-    todo = range(first, sc.frame_end + 1)
+    spans = [(first, sc.frame_end)]
     if "--only" in sys.argv:                      # --only a b [c d ...]: chỉ render lại các đoạn khung này
         r = [int(x) for x in sys.argv[sys.argv.index("--only") + 1:]]
-        todo = [f for a, b in zip(r[::2], r[1::2]) for f in range(a, b + 1)]
-    for f in stills or ([] if flags["--encode"] else todo):
-        sc.frame_set(f)
-        path = out / ("still_%04d.png" % f if stills else "frames/%04d.png" % f)
+        spans = list(zip(r[::2], r[1::2]))
+    img = sc.render.image_settings
+    if stills:
+        jobs = [(f, out / ("still_%04d.png" % f)) for f in stills]
+    else:
+        img.file_format, img.quality = "JPEG", 97
+        jobs = [] if flags["--encode"] else [(when(n), out / "f30" / ("%05d.jpg" % n)) for n in range(1, count + 1)
+                                             if any(a <= when(n) + 1e-6 < b + 1 for a, b in spans)]
+    for f, path in jobs:
+        f = round(f, 4)
+        sc.frame_set(int(f), subframe=f - int(f))
         sc.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
-        grade(path, f, getattr(mod, "GRADE", None))
-        if hasattr(mod, "POST"):
-            done = mod.POST(f, cv2.imread(str(path)))
-            if done is not None:
-                cv2.imwrite(str(path), done)
+        after(mod, path, f, cuts)
     if stills or flags["--frames"]:
         return
-    missing = [f for f in range(1, sc.frame_end + 1) if not (out / "frames" / ("%04d.png" % f)).exists()]
+    missing = [n for n in range(1, count + 1) if not (out / "f30" / ("%05d.jpg" % n)).exists()]
     if missing:
         sys.exit(f"thiếu {len(missing)} khung hình (từ khung {missing[0]}): chưa ghép phim")
     srt = out / "sub.srt"
@@ -172,8 +201,8 @@ def main():
     audio = ["-i", str(wav)] if wav.exists() else []
     # setsar=1: ghi rõ điểm ảnh vuông. Khung hình đã qua POST được ghi lại bằng OpenCV nên mất thông tin này; thiếu nó, file
     # phim không ghi tỷ lệ hiển thị 9:16 (trình xem phải tự đoán).
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(mod.FPS), "-i", str(out / "frames" / "%04d.png"), *audio,
-                    "-vf", burn + ",setsar=1", "-r", "24", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(OFPS), "-i", str(out / "f30" / "%05d.jpg"), *audio,
+                    "-vf", burn + ",setsar=1", "-r", str(OFPS), "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p",
                     "-crf", str(getattr(mod, "CRF", 20)), *(["-c:a", "aac", "-b:a", "128k"] if audio else []),
                     "-movflags", "+faststart", "-t", str(sc.frame_end / mod.FPS), str(out / f"{out.name}.mp4")], check=True)
 

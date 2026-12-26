@@ -226,6 +226,7 @@ class Cutout:
 
     def cut(self, f):
         """Gọi trước at(f, ...) ở chỗ cắt cảnh: giữ nguyên vị trí cũ tới khung f-1, để hình không trôi dần sang vị trí mới."""
+        self.ob["cuts"] = [*self.ob.get("cuts", []), int(f)]
         for fc in fcurves(self.ob):
             if fc.data_path in ("location", "scale", "rotation_euler"):
                 before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
@@ -600,6 +601,7 @@ class Glow:
 
     def cut(self, f):
         """Gọi trước at(f, ...) ở chỗ cắt cảnh: giữ vị trí cũ tới khung f-1 (như Cutout.cut)."""
+        self.ob["cuts"] = [*self.ob.get("cuts", []), int(f)]
         for fc in fcurves(self.ob):
             if fc.data_path in ("location", "scale"):
                 before = [k for k in fc.keyframe_points if k.co[0] < f - 1]
@@ -644,3 +646,56 @@ def camera(sc, f, plate, u, v, w, linear=True, roll=0.0):
         for fc in fcurves(cam) + fcurves(cam.data):
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR"
+
+
+def smooth(sc):
+    """Làm mềm mọi chuyển động đã đặt mốc, để render được ở các thời điểm lẻ giữa hai khung (30 hình/giây thay vì 12).
+
+    Đường cong bậc ba đi qua đúng các mốc (kiểu PCHIP: không vọt quá mốc nào): máy và hình tăng, giảm tốc êm ở chỗ đổi hướng
+    hay dừng lại. Chỗ cắt cảnh (hai mốc máy cách nhau một khung; hoặc Cutout.cut) thì nhảy tức thì, không lướt qua ở giữa.
+    Trả về danh sách khung mở đầu các cú cắt máy."""
+    cam = sc.camera
+    jumps = set()
+
+    def run(fc, cuts):
+        ks = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+        if len(ks) < 2 or ks[0].interpolation == "CONSTANT" and all(k.interpolation == "CONSTANT" for k in ks):
+            return
+        x, y = [k.co[0] for k in ks], [k.co[1] for k in ks]
+        n = len(ks)
+        hop = [x[i + 1] - x[i] <= 1.01 if cuts is None else (x[i + 1] - x[i] <= 1.01 and round(x[i + 1]) in cuts) for i in range(n - 1)]
+        d = [0.0 if hop[i] else (y[i + 1] - y[i]) / max(x[i + 1] - x[i], 1e-6) for i in range(n - 1)]
+        for i in range(n):
+            le = i > 0 and not hop[i - 1]
+            ri = i < n - 1 and not hop[i]
+            if le and ri:                                                 # mốc giữa: trung bình điều hoà; đổi chiều hay dừng lại thì bằng 0
+                a, b, ha, hb = d[i - 1], d[i], x[i] - x[i - 1], x[i + 1] - x[i]
+                w1, w2 = 2 * hb + ha, hb + 2 * ha
+                m = 0.0 if a * b <= 0 else (w1 + w2) / (w1 / a + w2 / b)
+            else:
+                m = d[i - 1] if le else d[i] if ri else 0.0
+            k = ks[i]
+            if k.interpolation == "CONSTANT" and cuts is not None:
+                continue
+            k.interpolation = "CONSTANT" if i < n - 1 and hop[i] else "BEZIER"
+            k.handle_left_type = k.handle_right_type = "FREE"
+            hl, hr = (x[i] - x[i - 1]) / 3 if i else 1.0, (x[i + 1] - x[i]) / 3 if i < n - 1 else 1.0
+            k.handle_left, k.handle_right = (x[i] - hl, y[i] - m * hl), (x[i] + hr, y[i] + m * hr)
+
+    for own in (cam, cam.data):
+        for fc in fcurves(own):
+            ks = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+            jumps |= {round(b.co[0]) for a, b in zip(ks, ks[1:]) if b.co[0] - a.co[0] <= 1.01}
+            run(fc, None)
+    for ob in bpy.data.objects:
+        if ob == cam:
+            continue
+        cuts = set(ob.get("cuts", [])) | jumps
+        for fc in fcurves(ob):
+            if fc.data_path != "hide_render":
+                run(fc, cuts)
+    for m in bpy.data.materials:
+        if m.node_tree:
+            for fc in fcurves(m.node_tree):
+                run(fc, jumps)
+    return sorted(jumps)
