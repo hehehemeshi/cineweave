@@ -45,3 +45,10 @@ thư viện ở `studio/`: `gpkit.py`, `char.py`, `xmas.py`).
 ## Báo lại (ngắn)
 
 URL đã đọc thật, số quan sát / kỹ năng / khái niệm, và thứ tìm mà không thấy.
+
+## File tạm
+
+Thư mục tạm của phiên được nhiều reader chạy song song dùng chung. Mọi file phụ (script dựng note, bản nháp) phải nằm
+trong một thư mục con riêng đặt theo id của note (ví dụ `<scratchpad>/doc-anime-hair-detail-strands/`). Ngày
+2026-12-26 hai reader cùng ghi `build_note.py` ở gốc thư mục tạm, một note bị ghi đè tạm thời bằng nội dung của note
+khác trước khi được dựng lại.
