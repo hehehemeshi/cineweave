@@ -164,6 +164,24 @@ chưa có câu nào hỏi về 93 kỹ năng mới của 7 nguồn gần đây (
 lớn lên có làm loãng câu trả lời cũ không, chưa đo phần mới. Dự đoán cạnh bị giấu (1983 mục, 6738 cạnh): vector chữ
 thuần MRR 0,219, hits@10 0,360; GNN MRR 0,290, hits@10 0,562; GNN không xem hàng xóm MRR 0,222, hits@10 0,473.
 
+**Đo lại lần nữa ngày 2026-12-26, sau khi thêm 5 nguồn về chi tiết mắt–mặt, tóc, bàn tay–cổ–vai, chất liệu và lớp
+hoàn thiện kiểu phim** (736 mục tầng 2–3, vẫn 120 câu cũ):
+
+| Cấu hình | recall@5 | recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|---|
+| embedder | 0,275 | 0,369 | 0,261 | 0,249 |
+| BM25 | 0,315 | 0,340 | 0,339 | 0,295 |
+| embedder + BM25 | 0,283 | 0,382 | 0,337 | 0,302 |
+| embedder + BM25 + GNN | 0,348 | 0,449 | 0,332 | 0,320 |
+| embedder + BM25 + reranker | 0,435 | 0,522 | 0,477 | 0,429 |
+| embedder + BM25 + GNN + reranker | **0,453** | **0,549** | **0,489** | **0,444** |
+
+Đủ bốn chặng: mọi chỉ số giảm nhẹ so với lần đo trước (recall@5 0,466 → 0,453, recall@10 0,556 → 0,549, MRR 0,508 →
+0,489, nDCG 0,458 → 0,444). GNN lại nâng cấu hình có reranker (recall@10 0,522 → 0,549). Bộ đề chưa có câu nào hỏi về
+162 kỹ năng mới của 12 nguồn gần đây, nên bảng này vẫn chỉ đo việc memory lớn lên làm loãng câu trả lời cũ tới đâu:
+có loãng, mỗi lần thêm nguồn mất khoảng 1–2 điểm phần trăm. Dự đoán cạnh bị giấu (2441 mục, 8449 cạnh): vector chữ
+thuần MRR 0,219, hits@10 0,331; GNN MRR 0,277, hits@10 0,519; GNN không xem hàng xóm MRR 0,212, hits@10 0,457.
+
 Bộ câu hỏi chỉ 120 câu và mỗi cấu hình mới đo một lần, nên chênh lệch vài phần trăm giữa các cấu hình chưa nói được
 gì chắc chắn.
 

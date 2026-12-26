@@ -3,45 +3,45 @@
  "rows": [
   {
    "setup": "dense (embedder)",
-   "recall@5": 0.278,
-   "recall@10": 0.379,
-   "mrr@10": 0.28,
-   "ndcg@10": 0.262
+   "recall@5": 0.275,
+   "recall@10": 0.369,
+   "mrr@10": 0.261,
+   "ndcg@10": 0.249
   },
   {
    "setup": "bm25",
-   "recall@5": 0.312,
-   "recall@10": 0.346,
-   "mrr@10": 0.353,
-   "ndcg@10": 0.307
+   "recall@5": 0.315,
+   "recall@10": 0.34,
+   "mrr@10": 0.339,
+   "ndcg@10": 0.295
   },
   {
    "setup": "dense + bm25",
-   "recall@5": 0.292,
-   "recall@10": 0.399,
-   "mrr@10": 0.346,
-   "ndcg@10": 0.312
+   "recall@5": 0.283,
+   "recall@10": 0.382,
+   "mrr@10": 0.337,
+   "ndcg@10": 0.302
   },
   {
    "setup": "dense + bm25 + gnn",
-   "recall@5": 0.354,
-   "recall@10": 0.472,
-   "mrr@10": 0.327,
-   "ndcg@10": 0.329
+   "recall@5": 0.348,
+   "recall@10": 0.449,
+   "mrr@10": 0.332,
+   "ndcg@10": 0.32
   },
   {
    "setup": "dense + bm25 + rerank",
-   "recall@5": 0.46,
-   "recall@10": 0.56,
-   "mrr@10": 0.506,
-   "ndcg@10": 0.453
+   "recall@5": 0.435,
+   "recall@10": 0.522,
+   "mrr@10": 0.477,
+   "ndcg@10": 0.429
   },
   {
    "setup": "dense + bm25 + gnn + rerank",
-   "recall@5": 0.466,
-   "recall@10": 0.556,
-   "mrr@10": 0.508,
-   "ndcg@10": 0.458
+   "recall@5": 0.453,
+   "recall@10": 0.549,
+   "mrr@10": 0.489,
+   "ndcg@10": 0.444
   }
  ]
 }
