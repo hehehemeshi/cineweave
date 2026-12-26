@@ -457,6 +457,31 @@ class TestAnimeRig(unittest.TestCase):
         starts = np.array([min(np.linalg.norm(np.asarray(it["pts"])[[0, -1]] - W, axis=1)) for it in lines])
         self.assertLess(np.median(starts), 0.22)                                    # các nét xuất phát quanh xoáy tóc
 
+    def test_sleeve_shadow_tapers_to_nothing_at_both_ends(self):
+        """Dải bóng của một khúc tay cắt ngang ở hai đầu đọc thành miếng chữ nhật dán lên tay áo; có taper thì hai đầu nhọn."""
+        from shapely.geometry import Point
+        so = self.so
+        a, b, light = np.array([0.0, 1.0, 0.0]), np.array([0.2, 0.0, 0.0]), np.array([0.7, 0.4, 0.6])
+        flat = so.tube_dark(a, b, 0.14, 0.12, light)
+        tap = so.tube_dark(a, b, 0.14, 0.12, light, taper=(0.4, 0.4))
+        self.assertGreater(flat.area, 0.01)
+        self.assertTrue(0.3 * flat.area < tap.area < 0.95 * flat.area)
+        for end in (a, b):
+            disc = Point(end[:2]).buffer(0.10)
+            self.assertGreater(flat.intersection(disc).area, 10 * tap.intersection(disc).area + 1e-9)
+
+    def test_mitten_is_a_round_body_with_a_short_thumb(self):
+        """Găng tay liền ngón: thân tròn không gãy góc, ngón cái là một múi ngắn (dài thì đọc thành ngón tay đang chỉ)."""
+        art, _ = self.turn.art_at(120)
+        mitts = [self.so.poly(np.asarray(it["pts"])[:, :2]) for it in art.items if it.get("k") == "fill" and it.get("col") == "mitt"]
+        self.assertTrue(mitts)
+        g = max(mitts, key=lambda q: q.area)
+        self.assertGreater(g.area / g.convex_hull.area, 0.90)                       # ngón cái không thò ra như một cái que
+        q = np.asarray(g.simplify(0.012).exterior.coords)[:-1]
+        v1, v2 = q - np.roll(q, 1, axis=0), np.roll(q, -1, axis=0) - q
+        turn_ = np.degrees(np.abs(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], (v1 * v2).sum(axis=1))))
+        self.assertLess(turn_.max(), 62.0)                                          # đường bao không có góc nhọn
+
     def test_face_shape_fits_the_feature_size(self):
         H, F = self.C.H, self.C.H.face
         E = F["eye"]

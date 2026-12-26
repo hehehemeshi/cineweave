@@ -1131,11 +1131,15 @@ class Character:
         def arm_seg(a, which):
             """(hình, bóng, màu) của khúc tay. Tay áo: mép ngoài phình ở bắp vai và ngay dưới khuỷu, mép trong võng thấp hơn."""
             o = arm_out(a)
+            # dải bóng dọc tay áo: thuôn về không ở vai, ở cổ tay và cả ở khuỷu (hai khúc quay hướng khác nhau nên bề rộng dải
+            # bóng không khớp nhau ở khuỷu; cắt ngang ở đó thì thành một miếng chữ nhật)
             if which == "upper":
-                g = so.limb2(a["S"], a["E"], r0, r1, o, bo=(0.026, 0.26), bi=(0.016, 0.66))
-                return g, so.tube_dark(a["S"], a["E"], r0, r1, L).intersection(elbow_half(a, "upper")), "coat"
-            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.024, 0.20), bi=(0.012, 0.42))
-            return g, so.tube_dark(a["E"], a["W"], r1, r2, L).intersection(elbow_half(a, "fore")), "coat"
+                g = so.limb2(a["S"], a["E"], r0, r1, o, bo=(0.034, 0.24), bi=(0.020, 0.62))
+                dk = so.tube_dark(a["S"], a["E"], r0, r1, L, taper=(0.45, 0.32))
+                return g, dk.intersection(elbow_half(a, "upper")), "coat"
+            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.032, 0.18), bi=(0.016, 0.40))
+            dk = so.tube_dark(a["E"], a["W"], r1, r2, L, taper=(0.32, 0.40))
+            return g, dk.intersection(elbow_half(a, "fore")), "coat"
 
         def arm_folds(a, g, upper, fore):
             """Nếp tay áo: chữ Y toả từ nếp gấp trong khuỷu (vải bị dồn), nếp kéo ở mặt ngoài khuỷu, đường ráp tay ở vai."""
@@ -1207,10 +1211,14 @@ class Character:
             # + ngón cái là một ống thuôn mọc từ giữa mép lòng bàn tay, chếch khỏi trục bàn tay
             M = B.get("mitt", dict(len=0.54, hw=0.142, ht=0.074, curl=18.0))
             sd = 1.0 if a["side"] > 0 else -1.0
-            prof = np.array([(-0.05, 0.55, 0.62), (0.0, 0.84, 0.88), (0.13, 0.97, 1.0), (0.27, 1.0, 1.0), (0.44, 0.97, 0.87), (0.57, 0.84, 0.73),
-                             (0.63, 0.45, 0.40), (0.645, 0.05, 0.05)])
+            # thân găng: hẹp ở cổ tay, rộng nhất ở hàng khớp, đầu găng là một vòm tròn (nhiều lát để đường bao không gãy góc)
+            prof = [(-0.05, 0.60, 0.66), (0.0, 0.80, 0.84), (0.10, 0.93, 0.97), (0.24, 1.0, 1.0), (0.40, 0.98, 0.90)]
+            for u_ in np.linspace(0, 1, 9)[1:]:
+                k_ = max((1 - u_ ** 2.2) ** 0.5, 0.05)
+                prof.append((0.40 + 0.245 * u_, 0.98 * k_, 0.90 * k_))
+            prof = np.array(prof)
             ang = np.linspace(0, 2 * math.pi, 36, endpoint=False)
-            sup = lambda v: np.sign(v) * np.abs(v) ** 0.72           # tiết diện chữ nhật bo tròn, không phải ê-líp
+            sup = lambda v: np.sign(v) * np.abs(v) ** 0.86           # tiết diện gần ê-líp: găng len mềm, không phải hộp
             grid = np.empty((len(prof), 36, 3))
             cr = math.radians(M.get("curl", 18.0))
             for i_, (s_, kw, kt) in enumerate(prof):
@@ -1225,17 +1233,19 @@ class Character:
                 thick = np.cross(up, ax_)
                 grid[i_] = cen[None, :] + np.outer(sup(np.sin(ang)) * M["hw"] * kw, up) + np.outer(sup(np.cos(ang)) * M["ht"] * kt, thick)
             mit = so.Loft(grid)
-            t0 = W + d * (0.15 / 0.645 * M["len"]) + up * sd * M["hw"] * 0.86
-            tdir = d * math.cos(math.radians(34)) + up * sd * math.sin(math.radians(34)) - fw * 0.25
+            # ngón cái: một múi ngắn, mập, mọc từ mép lòng bàn tay gần cổ tay và chếch nhẹ khỏi thân găng; dài quá thì đọc
+            # thành ngón tay đang chỉ
+            t0 = W + d * (0.11 / 0.645 * M["len"]) + up * sd * M["hw"] * 0.74
+            tdir = d * math.cos(math.radians(30)) + up * sd * math.sin(math.radians(30)) - fw * 0.25
             tdir = tdir / np.linalg.norm(tdir)
-            t1 = t0 + tdir * 0.19
-            thumb_p = unary_union([so.capsule2(t0, t1, 0.060, 0.044), so.poly(np.array([(W + up * sd * M["hw"] * 0.80)[:2], t0[:2] + tdir[:2] * 0.06,
-                                                                                       (W + d * 0.2 * M["len"] + up * sd * M["hw"] * 0.5)[:2]]))])
-            m = so.soften(unary_union([mit.outline(), thumb_p]), 0.004)
+            t1 = t0 + tdir * 0.135
+            thumb_p = so.capsule2(t0, t1, 0.066, 0.052)
+            m = unary_union([mit.outline(), thumb_p])
+            m = so.soften(m.buffer(0.03, join_style=1).buffer(-0.03, join_style=1), 0.012)   # màng da giữa ngón cái và thân găng
             art.fill(m, "mitt")
             art.shade(so.smooth(mit.dark(L, 0.0), 0.03), "mitt", within=m)
             # găng len: đường tách ngón cái, gân cổ găng, vài hàng gân len ngắn trên mu găng
-            tp = so.capsule2(t0, t1, 0.060, 0.044)
+            tp = thumb_p
             for ln in so.lines(tp.exterior.intersection(mit.outline().buffer(-0.006)), 0.03):
                 art.line(np.asarray(ln.coords), lw=LW["detail"], taper=(0.3, 0.3), zone=(0.3, 0.3))
             d2, u2 = d[:2], up[:2]

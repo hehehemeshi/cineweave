@@ -245,8 +245,10 @@ def limb2(a, b, ra, rb, out, bo=(0.0, 0.3), bi=(0.0, 0.5), n=18):
     return g if g.is_valid else g.buffer(0)
 
 
-def tube_dark(a, b, ra, rb, light):
+def tube_dark(a, b, ra, rb, light, taper=(0.0, 0.0)):
     """Mảng bóng trên một ống thuôn nhìn từ máy quay: dải dọc mép khuất sáng. Trả về Polygon (có thể rỗng).
+    taper = (đầu a, đầu b): phần chiều dài ống mà dải bóng thuôn dần về không ở mỗi đầu (0 = cắt ngang). Dải bóng của một
+    khúc tay đứng riêng mà cắt ngang ở hai đầu thì đọc thành một miếng chữ nhật dán lên tay áo.
     Tiết diện tròn: phần thấy được trải từ -r tới r theo chiều ngang ống; bóng chiếm từ mép xa đèn tới -r.cos(alpha),
     alpha là góc giữa hướng sáng và hướng nhìn sau khi bỏ thành phần dọc trục."""
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -275,7 +277,20 @@ def tube_dark(a, b, ra, rb, light):
     d2 = (pb - pa) / max(np.linalg.norm(pb - pa), 1e-9)
     far = s2 * sign * 4.0
     half = Polygon([pa - d2 * 4, pb + d2 * 4, pb + d2 * 4 + far, pa - d2 * 4 + far])
-    return body.intersection(half)
+    if taper[0] <= 0 and taper[1] <= 0:
+        return body.intersection(half)
+    s = np.linspace(0, 1, 28)
+    sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    env = np.ones_like(s)
+    if taper[0] > 0:
+        env = env * sm(s / taper[0])
+    if taper[1] > 0:
+        env = env * sm((1 - s) / taper[1])
+    r = ra + (rb - ra) * s
+    c = a[:2][None, :] + (b[:2] - a[:2])[None, :] * s[:, None]
+    inner = c + s2[None, :] * (sign * r * (cut + (1 - cut) * (1 - env)))[:, None]
+    outer = c + s2[None, :] * (sign * r * 1.8)[:, None]
+    return body.intersection(Polygon(np.vstack([inner, outer[::-1]])).buffer(0))
 
 
 def ik2(root, target, l1, l2, pole):
