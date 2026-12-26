@@ -288,7 +288,7 @@ def build():
     cam(HIT1 + 8, door, 0.535, 0.945, 0.395, at=0.70)
     cam(HIT1 + 16, door, 0.598, 0.945, 0.418, at=0.70)                     # máy lia theo Fell sang người lính thứ hai
     cam(1320, door, 0.600, 0.945, 0.400, at=0.70)
-    X1 = G[0] + 0.150                                                      # chỗ người lính thứ nhất bị chém
+    X1 = G[0] + 0.205                                                      # chỗ người lính thứ nhất bị chém
     club1.show(FIGHT).cut(FIGHT)
     club1.walk(FIGHT, HIT1 - 2, (0.800, 0.955), (X1, 0.955), step=3, bob=0.006, rock=2.0)
     club1.show(HIT1, False)
@@ -300,7 +300,7 @@ def build():
     hold(g_defy, HIT2, BLOW - 1, G[0] + 0.004, G[1], sway=0.2, beat=5)      # Fell bị đánh: Gerwin thét lên một tiếng
     g_defy.face(HIT2, None).face(HIT2 + 8, "half").face(HIT2 + 12, "shut")
     hurt.show(HIT1).cut(HIT1)
-    hurt.at(HIT1, X1 + 0.015, 0.955, tilt=-4).at(HIT1 + 8, X1 + 0.075, 0.960, tilt=-9).at(HIT1 + 26, X1 + 0.200, 0.965, tilt=-6)
+    hurt.at(HIT1, X1 + 0.030, 0.955, tilt=-4).at(HIT1 + 8, X1 + 0.075, 0.960, tilt=-9).at(HIT1 + 26, X1 + 0.200, 0.965, tilt=-6)
     hurt.show(HIT1 + 27, False)
     f_leap.show(HIT1 + 12).cut(HIT1 + 12)                                   # Fell chồm vào người lính thứ hai
     f_leap.at(HIT1 + 12, FELL2[0] + 0.02, FELL2[1], tilt=10).at(HIT1 + 24, G[0] + 0.070, 0.950, lift=0.085, tilt=4)
@@ -313,12 +313,12 @@ def build():
     hold(f_down, HIT2, 1392, *DOWN, flip=True, sway=0.0, breathe=0.0)
 
     # sh8 (6s): một người lính vòng ra sau lưng, giáng gậy vào đầu Gerwin; anh ngã sấp xuống ngưỡng cửa bên cạnh Fell
-    cam(1321, door, G[0] - 0.065, 0.945, 0.330, at=0.73)
-    cam(BLOW - 1, door, G[0] - 0.062, 0.945, 0.322, at=0.73)
+    cam(1321, door, G[0] - 0.090, 0.945, 0.385, at=0.73)
+    cam(BLOW - 1, door, G[0] - 0.088, 0.945, 0.378, at=0.73)
     club3.show(1321).cut(1321)
-    club3.at(1321, G[0] - 0.330, 0.962, flip=True, tilt=-4).at(BLOW - 4, G[0] - 0.160, 0.958, flip=True, tilt=-6)
-    club3.at(BLOW, G[0] - 0.135, 0.958, flip=True, tilt=9).at(BLOW + 10, G[0] - 0.145, 0.958, flip=True, tilt=2)
-    club3.at(1392, G[0] - 0.145, 0.958, flip=True).show(1393, False)
+    club3.at(1321, G[0] - 0.360, 0.962, flip=True, tilt=-4).at(BLOW - 4, G[0] - 0.200, 0.958, flip=True, tilt=-6)
+    club3.at(BLOW, G[0] - 0.180, 0.958, flip=True, tilt=9).at(BLOW + 10, G[0] - 0.190, 0.958, flip=True, tilt=2)
+    club3.at(1392, G[0] - 0.190, 0.958, flip=True).show(1393, False)
     hold(g_down, BLOW, 1392, G[0] - 0.055, 0.972, sway=0.0, breathe=0.0)   # ngã sấp, tay vươn về phía Fell
     cam(BLOW, door, G[0] + 0.020, 0.975, 0.420, at=0.72)
     cam(1392, door, G[0] + 0.040, 0.975, 0.360, at=0.675)
@@ -326,7 +326,8 @@ def build():
     # sh10 (11s): vẫn mắt Gerwin, nhìn ra sân: Ermyn quấn áo choàng xám của Odric, ngồi trên ngựa với một người lính;
     # cô ngoái lại nhìn về phía cửa; đoàn người quay đi, hình tối dần
     RID = (A[0] - 0.070, 0.990)
-    for m in host:
+    crowd = [m for m in host if m.key != "decoy"]                         # váy của cô gái giả lộ ra giữa bốn chân ngựa
+    for m in crowd:
         m.stand(1501, GO - 1, talk=False)
     hold(rider, 1501, GO - 1, *RID, flip=True, sway=0.25, beat=9)          # bản vẽ: ngựa quay sang trái
     HEAD = RID[1] - rider.h * 0.90 / yard.H
@@ -337,7 +338,7 @@ def build():
     eye(1632, yard, FACE + 0.110, HEAD + 0.110, 0.275, roll=11, soft=0.3)
     rider.show(GO).walk(GO, 1632, RID, (RID[0] + 0.30, RID[1] - 0.006), step=5, bob=0.004, rock=0.8, flip=True)
     rider.show(1633, False)
-    for i, m in enumerate(host):
+    for i, m in enumerate(crowd):
         (u0, v0), k = m.at, m.k
         m.c.show(GO)
         for g in m.glows:
@@ -406,7 +407,7 @@ def build():
 
 
 def POST(f, im):
-    """Xử lý sau render: nhát gươm và cú đánh (chớp sáng, rung máy), rồi mắt Gerwin: hình nhoè, hình đôi, tối viền, chớp mắt,
+    """Xử lý sau render: nhát gươm và cú đánh (chớp sáng, rung máy), rồi mắt Gerwin: hình nhoè (không chồng hình đôi: thành ra người nào cũng thừa tay), tối viền, chớp mắt,
     tối dần; cuối cảnh tối dần."""
     for hit, power in ((HIT1, 0.55), (HIT2, 0.4), (BLOW, 1.0)):
         if hit <= f < hit + 4:
@@ -417,7 +418,6 @@ def POST(f, im):
     if 1393 <= f <= 1632:                                                 # sh9-sh10: nhìn bằng mắt người sắp ngất
         t = (f - 1393) / 12.0
         im = post.blur(im, 2.0 + 1.4 * math.sin(t * 1.9) + 0.9 * math.sin(t * 0.7 + 1))
-        im = post.ghost(im, 7 * math.sin(t * 1.3), 3 * math.cos(t * 0.9), alpha=0.28)
         im = post.vignette(im, 0.72, inner=0.20, outer=0.85)
         k = 1.0
         if f <= 1400:

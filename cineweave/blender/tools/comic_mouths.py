@@ -37,6 +37,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comic_cutouts import CH, OUT, SRC, load2x  # noqa: E402
+from comic_retouch import retouch  # noqa: E402
 from upscale4x import up4  # noqa: E402
 
 MOUTHS = SRC / "comic-mouths"
@@ -662,7 +663,7 @@ def main():
                 if im is None:
                     (OUT / "ch" / f"{name}__{key}.png").unlink(missing_ok=True)
                 else:
-                    cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), im[y0:y1, x0:x1])
+                    cv2.imwrite(str(OUT / "ch" / f"{name}__{key}.png"), retouch(f"{name}__{key}", im[y0:y1, x0:x1], boxes[name])[0])
         if half is None:
             half = wide
         if sheet:                                  # bảng kiểm tra: model vẽ a, b | khép, hé, mở (phóng to) | khép, hé, mở (cả đầu)

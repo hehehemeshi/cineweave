@@ -1,0 +1,189 @@
+"""Sửa lỗi của model trên hình cắt rời: tay thừa, tay lơ lửng, giấy sót trong khe. comic_cutouts.py gọi retouch() sau khi tách nền.
+
+Mọi hình phải được soát ở cỡ lớn trước khi vào phim: đếm tay, chân, ngón; tay nào cũng phải lần được về đúng một vai. Lỗi nào sửa
+được bằng cách xoá hay ghép từ chính bản vẽ thì khai ở đây (toạ độ theo điểm ảnh của hình cắt), không thì vẽ lại.
+"""
+import cv2
+import numpy as np
+
+INK = (8, 8, 10)
+# tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
+PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
+         "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
+         "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
+         "odric_lamp": [(93, 216), (925, 1589)], "odric_mule": [(515, 657), (228, 839), (266, 880)],
+         "rider_ermyn": [(725, 139), (590, 468), (523, 473), (206, 510)], "wife_away": [(115, 555), (75, 669), (709, 1285)],
+         "fell_sit": [(646, 956), (648, 1115)]}
+
+
+def poly(shape, pts):
+    m = np.zeros(shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(pts) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    return m.astype(np.float32)[..., None] / 255
+
+
+def paint(im, pts, colour):
+    """Tô kín đa giác (đục hẳn)."""
+    a = poly(im.shape, pts)
+    im[:] = im * (1 - a) + np.array((*colour, 255), np.float32) * a
+
+
+def wipe(im, pts):
+    im[..., 3:] = im[..., 3:] * (1 - poly(im.shape, pts))
+
+
+def stroke(im, pts, width, taper=False):
+    """Nét mực đi qua các điểm; taper: nhọn dần về hai đầu."""
+    p = np.array(pts, np.float32)
+    t = np.linspace(0, 1, 60)
+    if len(p) == 2:
+        q = p[0] + (p[1] - p[0]) * t[:, None]
+    else:
+        s = np.linspace(0, 1, len(p))
+        q = np.stack([np.interp(t, s, p[:, i]) for i in (0, 1)], axis=1)
+        q = cv2.GaussianBlur(np.pad(q, ((8, 8), (0, 0)), mode="reflect", reflect_type="odd"), (1, 9), 0)[8:-8]
+    n = np.gradient(q, axis=0)[:, ::-1] * (1, -1)
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-6
+    w = width / 2 * (np.sin(np.pi * t) ** 0.6 if taper else np.ones_like(t))
+    paint(im, np.concatenate([q + n * w[:, None], (q - n * w[:, None])[::-1]]), INK)
+
+
+def fur(im, pts, step=15, size=22):
+    """Mép chăn lông: dọc đường gấp khúc, các chùm lông đen nhọn chìa ra ngoài (bên trái của hướng đi)."""
+    p = np.array(pts, np.float32)
+    seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+    d = np.concatenate([[0], np.cumsum(seg)])
+    stroke(im, pts, 5)
+    for k, s in enumerate(np.arange(4, d[-1], step)):
+        a, b = (np.array([np.interp(min(v, d[-1]), d, p[:, i]) for i in (0, 1)]) for v in (s, s + step))
+        u = (b - a) / (np.linalg.norm(b - a) + 1e-6)
+        out = np.array([u[1], -u[0]])
+        paint(im, [a - out * 5, a + out * size * (0.45 + 0.12 * (k % 3)) + u * size * 0.5, b - out * 5], INK)
+
+
+def ermyn_walk(im):
+    """Model vẽ ba tay: hai tay nắm áo choàng ở cổ và một tay chìa ra. Bỏ tay chìa; ống tay lùi vào sau vạt áo choàng."""
+    edge = [(838, 440), (850, 478), (866, 520), (877, 560), (880, 610), (879, 660), (875, 720), (869, 800)]
+    wipe(im, [*edge[2:], (872, 900), (1148, 900), (1148, 520)])
+    paint(im, [(841, 455), *edge[1:], (846, 800), (850, 700), (853, 640), (852, 585), (846, 530), (838, 490)], (152, 152, 152))
+    stroke(im, [(838, 488), (846, 530), (852, 585), (853, 640), (850, 700), (845, 800)], 6, True)
+    stroke(im, edge, 7)
+    xs = np.where(im[..., 3].max(axis=0) > 128)[0]                            # hết tay chìa thì hình hẹp lại
+    return im[:, :xs.max() + 7], (0, 0)
+
+
+def gerwin_notch(im):
+    """Model vẽ hai cẳng tay mọc ra từ cùng một vai. Giữ một tay: cẳng tay gần xoay lên quanh khuỷu cho cổ tay gặp bàn tay cầm dao;
+    bàn tay chống cột bỏ đi (tay bên kia khuất sau thân)."""
+    pad = 170
+    im = cv2.copyMakeBorder(im, 0, 0, pad, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+    src = im.copy()
+    X = lambda pts: [(x + pad, y) for x, y in pts]
+    E, turn = np.array((495.0 + pad, 638.0)), 25.0
+    h, w = im.shape[:2]
+    # cẳng tay áo lưới, và bàn tay cầm dao (không lấy khúc cổ tay áo lưới của nó)
+    arm = src.copy()
+    keep = poly(im.shape, X([(203, 716), (330, 660), (404, 622), (440, 590), (520, 590), (585, 640), (500, 712), (470, 738), (330, 772), (225, 792), (208, 770)]))
+    arm[..., 3:] *= keep
+    hand = src.copy()
+    hand[..., 3:] *= poly(im.shape, X([(60, 500), (250, 530), (379, 545), (377, 625), (240, 640), (60, 540)]))
+    # xoá cả hai cẳng tay cũ khỏi thân
+    wipe(im, X([(-pad, 480), (432, 540), (424, 562), (470, 575), (470, 690), (495, 712), (478, 738), (472, 800), (-pad, 800)]))
+    wipe(im, X([(55, 480), (446, 510), (424, 562), (300, 640), (55, 640)]))
+    rot = cv2.getRotationMatrix2D(tuple(E), -turn, 1.0)                       # dương của OpenCV là ngược chiều kim đồng hồ
+    fly = cv2.warpAffine(pre(arm), rot, (w, h), flags=cv2.INTER_CUBIC)
+    wrist = rot @ np.array((206.0 + pad, 742.0, 1.0))
+    k, wrist = 1.08, wrist + (7, 5)
+    a = np.deg2rad(0.0)
+    spin = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    M = np.hstack([spin * k, (wrist - spin @ (k * np.array((372.0 + pad, 576.0))))[:, None]]).astype(np.float32)
+    grip = cv2.warpAffine(pre(hand), M, (w, h), flags=cv2.INTER_CUBIC)
+    top = src.copy()                                                          # miếng giáp vai nằm trên cẳng tay
+    top[..., 3:] *= poly(im.shape, X([(430, 566), (445, 562), (500, 575), (566, 618), (640, 520), (640, 300), (400, 300), (400, 530), (437, 545)]))
+    for layer in (grip, fly, pre(top)):
+        over(im, layer)
+    # khuỷu tay: vá vạt áo trước ngực lộ ra dưới cẳng tay, rồi khép viền
+    paint(im, [(652, 704), (690, 686), (742, 660), (752, 680), (690, 712), (664, 730), (650, 730)], np.median(im[740:770, 780:830, :3].reshape(-1, 3), axis=0))
+    stroke(im, [(658, 700), (652, 716), (648, 736), (648, 752)], 7, True)
+    stroke(im, [(604, 712), (636, 703), (672, 690), (708, 672), (738, 654), (746, 636)], 8)
+    tip = M @ np.array((74.0 + pad, 512.0, 1.0))
+    gerwin_notch.tip = (float(tip[0]), float(tip[1]))
+    return im, (pad, 0)
+
+
+def pre(im):
+    out = im.astype(np.float32).copy()
+    out[..., :3] *= out[..., 3:] / 255
+    return out
+
+
+def over(im, layer):
+    """Chồng một lớp (đã nhân alpha) lên im."""
+    layer = np.clip(layer, 0, 255)
+    a, b = layer[..., 3:] / 255, im[..., 3:] / 255
+    c = a + b * (1 - a)
+    im[..., :3] = np.where(c > 0, (layer[..., :3] + im[..., :3] * b * (1 - a)) / np.maximum(c, 1e-4), im[..., :3])
+    im[..., 3:] = c * 255
+
+
+def wulfric_bed(im):
+    """Hai tay cậu bé để trên chăn: ở khung hẹp thành những bàn tay lơ lửng, cạnh người khác thì như tay thừa. Kéo chăn phủ cả hai."""
+    brown = np.median(im[600:680, 720:1000, :3].reshape(-1, 3), axis=0)
+    wipe(im, [(822, 303), (860, 270), (950, 270), (985, 320), (968, 334), (900, 320)])                       # tay xa: phần nhô trên mép chăn
+    paint(im, [(826, 306), (900, 316), (970, 330), (975, 352), (940, 372), (915, 366), (870, 344), (826, 330)], brown)
+    fur(im, [(822, 304), (870, 311), (920, 321), (975, 333)], 14, 14)
+    paint(im, [(584, 470), (572, 497), (545, 525), (515, 550), (478, 566), (500, 600), (600, 590), (700, 575), (740, 588), (778, 588), (812, 572),
+               (816, 548), (798, 512), (770, 496), (640, 494), (604, 488)], brown)
+    fur(im, [(584, 468), (573, 494), (550, 520), (518, 546), (474, 564)][::-1], 15, 22)
+    for x, y in ((610, 520), (628, 524), (646, 521), (705, 545), (722, 548), (739, 544)):
+        stroke(im, [(x, y), (x - 3, y + 30)], 4, True)
+    stroke(im, [(590, 560), (660, 541), (720, 512), (775, 470)], 5, True)
+    return im, (0, 0)
+
+
+def wulfric_sleep(im):
+    brown = np.median(im[400:470, 700:790, :3].reshape(-1, 3), axis=0)
+    paint(im, [(692, 280), (688, 320), (674, 352), (642, 392), (660, 412), (760, 400), (850, 408), (900, 402), (922, 392), (912, 360), (888, 340),
+               (800, 330), (740, 318), (722, 296)], brown)
+    fur(im, [(692, 276), (688, 318), (673, 352), (640, 394)][::-1], 15, 22)
+    for x, y in ((722, 340), (738, 346), (755, 342), (820, 362), (838, 366), (856, 362)):
+        stroke(im, [(x, y), (x - 2, y + 28)], 4, True)
+    stroke(im, [(842, 326), (900, 340), (960, 352)], 5)
+    under = im[650:738, 96:1757]                                              # gầm giường: vệt giấy sót trong mảng tối
+    n, lab, st, _ = cv2.connectedComponentsWithStats((under[..., 2] > 45).astype(np.uint8), connectivity=8)
+    speck = (st[:, cv2.CC_STAT_AREA] < 200) | (np.bincount(lab.ravel(), under[..., 0].ravel()) / st[:, cv2.CC_STAT_AREA] > 150)
+    speck[0] = False
+    under[speck[lab]] = (26, 20, 24, 255)
+    im[746:, 96:1757, 3] = 0
+    return im, (0, 0)
+
+
+def gerwin_talk__shut(im):
+    """Khẩu hình "khép" model vẽ vẫn hở răng và lưỡi: tô da kín, vẽ lại một nét miệng khép."""
+    skin = np.median(im[262:275, 590:620, :3].reshape(-1, 3), axis=0)
+    paint(im, [(574, 224), (585, 222), (600, 222), (616, 230), (631, 247), (629, 252), (612, 249), (590, 247), (573, 251)], skin)
+    line = [(578, 235), (588, 233), (600, 234), (612, 238), (624, 246)]
+    stroke(im, line, 6, True)
+    stroke(im, [(610, 237), (618, 241), (625, 247)], 5, True)
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+
+
+def retouch(name, im, box):
+    """im: BGRA vừa tách nền; trả về (im đã sửa, khung cắt đã dời theo)."""
+    for x, y in PAPER.get(name, ()):
+        f = im[..., :3].astype(np.int16)
+        paper = ((np.abs(f - (222, 240, 250)).max(axis=2) < 40) & (im[..., 3] > 240)).astype(np.uint8)
+        lab = cv2.connectedComponents(paper, connectivity=4)[1]
+        if lab[y, x] == 0:
+            print(f"  {name}: điểm ({x}, {y}) không nằm trên giấy")
+            continue
+        hole = cv2.dilate((lab == lab[y, x]).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=2)
+        im[..., 3] = np.where(hole > 0, 0, im[..., 3])
+    if name in FIX:
+        out, (px, py) = FIX[name](im.astype(np.float32).copy())
+        box = [box[0] - px, box[1] - py, *box[2:]]
+        im = np.clip(np.round(out), 0, 255).astype(np.uint8)
+    return im, box

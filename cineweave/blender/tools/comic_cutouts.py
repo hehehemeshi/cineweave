@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comic_retouch import retouch  # noqa: E402
 from upscale4x import up4  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
@@ -28,7 +29,7 @@ CH = {
     "gerwin_stand": ("comic-v2/gerwin.png", []), "gerwin_carve": ("comic-v2/gerwin_carve.png", []),
     "gerwin_look": ("comic-v5/gerwin_look.jpg", []), "gerwin_walk": ("comic-v5/gerwin_walk.jpg", []),
     "gerwin_talk": ("comic-v5/gerwin_talk.jpg", []), "gerwin_gifts": ("comic-v5/gerwin_gifts.jpg", []),
-    "carry": ("comic-v5/carry.jpg", [(0.0, 0.80, 0.34, 1.0)]),
+    "carry": ("comic-v5/carry.jpg", [(0.0, 0.80, 0.28, 1.0)]),
     "wife_stand": ("comic-v2/wife.png", []), "wife_carry": ("comic-v6/wife_carry.png", []),
     "wife_kneel_child": ("comic-v6/wife_kneel_child.png", []), "wife_kneel_joy": ("comic-v5/wife_kneel_joy.jpg", []),
     "wife_thanks": ("comic-v5/wife_thanks.jpg", []), "wife_away": ("comic-v6/wife_away.png", []),
@@ -481,6 +482,7 @@ def main():
             im = fill(im, FILL.get(name, ()))
             im = fur(im, FUR[name]) if name in FUR else im
             im = hair(im, boxes[name], *HAIR[name]) if name in HAIR else im
+            im, boxes[name] = retouch(name, im, boxes[name])             # tay thừa, giấy sót trong khe
         cv2.imwrite(str(OUT / "ch" / f"{name}.png"), defringe(im, name in SPECKS))
         print(name, im.shape[1], im.shape[0], flush=True)
     known.write_text(json.dumps(boxes, indent=0))                           # tools/comic_mouths.py cần khung cắt để ghép miệng

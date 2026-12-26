@@ -206,7 +206,7 @@ def build():
     cam(BACK - 1, room, 0.585, 0.905, 0.26, at=0.80)
     cam(BACK, room, 0.665, 0.905, 0.42, at=0.665)
     cam(1728, room, 0.665, 0.905, 0.40, at=0.665)
-    hold(rg, CUT, 1728, 0.600, 0.860)
+    hold(rg, CUT, 1728, 0.752, 0.860)                                      # đứng phía chân giường: tay anh không chìa ra ngay trên lưng cô
     hold(bed, CUT, 1728, 0.665, 0.905, talk=[said["sh10", "Ermyn"]], sway=0.0, nod=0)
     sc.frame_start, sc.frame_end = 1, 1728
     return sc

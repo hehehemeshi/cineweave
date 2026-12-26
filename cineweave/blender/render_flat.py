@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 from cwb import flat  # noqa: E402
 from cwb.fast import Fast, Unsupported  # noqa: E402
 from render import subtitles  # noqa: E402
+from tools.comic_review import CUT, unreviewed  # noqa: E402
 
 
 def grade(im, f, keys):
@@ -153,6 +154,12 @@ def main():
     sc = mod.build()
     out = HERE / "out" / getattr(mod, "OUT", f"{mod.NAME}-flat")
     (out / fdir).mkdir(parents=True, exist_ok=True)
+    used = [Path(bpy.path.abspath(i.filepath)).resolve() for i in bpy.data.images if i.filepath]
+    todo = unreviewed(p for p in used if p.parent == CUT)
+    if todo:                                      # hình chưa soát tận mắt thì không được vào phim (tools/comic_review.py)
+        print("!! hình chưa duyệt:", *todo, flush=True)
+        if "--still" not in sys.argv:
+            sys.exit(1)
     cuts = flat.smooth(sc)
     count = round(sc.frame_end * OFPS / mod.FPS)
     when = lambda n: 1 + (n - 1) * mod.FPS / OFPS       # hình thứ n của phim ứng với khung (lẻ) nào

@@ -114,14 +114,14 @@ def build():
     hold(R("fell_sit", key="f_room"), 243, 286, 0.395, 1.030, sway=0.4, beat=7)
 
     # sh4 (10s): trở ra cửa, Gerwin lấy dao gọt đi một vết khía: còn hai mươi chín. Mũi dao đặt đúng vào vết bị gọt
-    # (props.json: pared_v): trên bản vẽ, mũi dao cao hơn bàn chân 0.732 chiều cao hình và lệch trái 0.230 chiều cao hình
+    # (props.json: pared_v): trên bản vẽ, mũi dao cao hơn bàn chân 0.714 chiều cao hình và lệch trái 0.291 chiều cao hình
     g_notch = D("gerwin_notch")
-    NU = props["notches_29"]["u"] + 0.012 + 0.2303 * GH                   # mũi dao chạm đầu bên phải của vết khía
-    NV = props["notches_29"]["pared_v"] + 0.7320 * GH / door.H
+    NU = props["notches_29"]["u"] + 0.012 + 0.2908 * GH                   # mũi dao chạm đầu bên phải của vết khía
+    NV = props["notches_29"]["pared_v"] + 0.7137 * GH / door.H
     cam(373, door, 0.445, NV, 0.300, at=0.74)
     cam(406, door, 0.443, NV, 0.288, at=0.74)
-    eye(407, door, 0.408, 0.490, 0.182, soft=0.35)                        # vào gần cho câu thoại: cột khía, con dao, mặt Gerwin
-    eye(492, door, 0.406, 0.480, 0.166, soft=0.35)
+    eye(407, door, 0.420, 0.490, 0.196, soft=0.35)                        # vào gần cho câu thoại: cột khía, con dao, mặt Gerwin
+    eye(492, door, 0.417, 0.480, 0.182, soft=0.35)
     hold(g_notch, 373, 492, NU, NV, talk=[L[2]], sway=0.12, breathe=0.004)
     g_notch.at(PARE - 5, NU + 0.004, NV, tilt=0.5).at(PARE - 1, NU + 0.005, NV, tilt=0.7)   # lấy đà
     g_notch.at(PARE + 1, NU - 0.004, NV, tilt=-0.6).at(PARE + 6, NU, NV)                  # đẩy lưỡi dao qua vết khía
