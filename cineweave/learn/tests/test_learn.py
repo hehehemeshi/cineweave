@@ -328,6 +328,55 @@ class TestAnimeRig(unittest.TestCase):
         self.assertTrue(0.0 < abs(ang[1]) < 15.0)
         np.testing.assert_allclose(np.hypot(q[:, 0], q[:, 2]), 0.4, atol=1e-9)   # xoay, không co giãn
 
+    def test_palette_has_four_tones_and_deep_shadow_is_darker(self):
+        pal = self.C.pal
+        lum = lambda h: sum(int(h.lstrip("#")[i:i + 2], 16) * w for i, w in ((0, 0.30), (2, 0.59), (4, 0.11)))
+        for key in ("skin", "hair", "coat", "scarf", "iris"):
+            self.assertEqual(len(pal[key]), 4, key)
+            self.assertLess(lum(pal[key][3]), lum(pal[key][1]), key)      # bóng tầng hai tối hơn bóng tầng một
+            self.assertLess(lum(pal[key][1]), lum(pal[key][0]), key)
+
+    def test_eye_detail_stays_inside_the_iris_and_lashes_keep_their_tufts(self):
+        S = self.an.eye_shapes(self.C.H.face, dict(self.an.EXPR))
+        iris = S["iris"].buffer(1e-6)
+        for key in ("iris_rim", "pupil_halo", "iris_light", "iris_glow"):
+            self.assertFalse(S[key].is_empty, key)
+            self.assertTrue(iris.contains(S[key]), key)
+        self.assertLess(S["iris_glow"].area, S["iris_light"].area)
+        for ray in S["iris_rays"]:
+            self.assertLess(ray[:, 1].max(), S["c"][1])                   # vân tròng chỉ ở nửa dưới
+        shut = self.an.eye_shapes(self.C.H.face, dict(self.an.EXPR, open=0.0, joy=1.0))
+        self.assertGreater(S["lash"].area, 0)
+        self.assertGreater(shut["lash"].area, 0)
+        self.assertNotIn("iris", shut)
+
+    def test_film_finish_keeps_size_and_leaves_the_face_readable(self):
+        import finish
+        from PIL import Image, ImageDraw
+        turn = self.turn
+        art, info = turn.art_at(120)
+        cam = turn.T["cam"](120)
+        res = (270, 480)
+        M, tone = finish.mattes(art, cam, res)
+        self.assertIn("skin", M)
+        self.assertIn("hair", M)
+        self.assertNotIn("blush", M)                                      # má hồng do lớp hoàn thiện vẽ mềm
+        alpha = np.zeros((res[1], res[0]), np.uint8)
+        for m in M.values():
+            alpha |= (m.astype(np.uint8) * 255)
+        ch = np.zeros((res[1], res[0], 4), np.uint8)
+        ch[..., :3] = (200, 120, 110)
+        ch[..., 3] = alpha
+        out = finish.composite(ch, art, cam, 120, cam0=turn.T["cam"](1))
+        self.assertEqual(out.shape, (res[1], res[0], 3))
+        inside = alpha > 0
+        self.assertGreater(inside.mean(), 0.15)
+        lum = out.astype(float) @ np.array([0.30, 0.59, 0.11])
+        self.assertGreater(lum[~inside].mean(), lum[inside].mean())       # ngày tuyết: phông sáng hơn nhân vật
+        self.assertLess((lum > 250).mean(), 0.05)                         # không cháy sáng cả khung
+        out2 = finish.composite(ch, art, cam, 120, cam0=turn.T["cam"](1))
+        np.testing.assert_array_equal(out, out2)                          # cùng khung thì hạt và tuyết giống hệt
+
     def test_far_eye_is_narrower_in_three_quarter_view(self):
         H, e = self.C.H, self.C.H.face["eye"]
         for yaw in (25, 35, 45):

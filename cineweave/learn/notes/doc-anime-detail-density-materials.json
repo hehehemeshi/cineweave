@@ -1,0 +1,1700 @@
+{
+ "source": {
+  "id": "doc:anime-detail-density-materials",
+  "kind": "doc",
+  "title": "Where the detail level of finished TV anime character art comes from: settei sheets, line budget and density contrast, coat construction, knit / fur / wool / metal indication, tone ladders with second shadow and highlights, colour trace, compositing finish and background parity (written web sources)",
+  "channel": "Wikipedia (English and Japanese); Sakuga Blog; CGWORLD; Real Sound; ichi-up; Clip Studio Tips and Art Rocket; MediBang; Unity manual; Japanese Wikibooks; 80.lv; Game Developer; cg-wire; 21 Draw; Adobe; animetics; canmom; Fashion Drawing For Dummies",
+  "url": "https://blog.sakugabooru.com/2017/07/21/the-pre-production-of-anime-3-design-work/",
+  "area": "design",
+  "software_seen": "Clip Studio Paint, SAI, MediBang Paint, Blender 3.0 Eevee toon shader nodes, Unity Toon Shader and After Effects as described on the pages (read 2026-12-26). No video, transcript or subtitle was consulted.",
+  "pages": [
+   "https://blog.sakugabooru.com/2017/07/21/the-pre-production-of-anime-3-design-work/",
+   "https://en.wikipedia.org/wiki/Model_sheet",
+   "https://ja.wikipedia.org/wiki/キャラクターデザイン",
+   "https://ja.wikipedia.org/wiki/色指定",
+   "https://www.clipstudio.net/how-to-draw/archives/164740",
+   "https://blog.cg-wire.com/character-sheet-animation",
+   "https://www.21-draw.com/how-to-make-a-character-design-sheet/",
+   "https://www.clipstudio.net/oekaki/archives/152627",
+   "https://canmom.art/animation/anime-girl-1",
+   "https://animetics.net/2014/12/20/fun-with-numbers-line-theory-101/",
+   "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html",
+   "https://www.clipstudio.net/oekaki/archives/152701",
+   "https://80.lv/articles/character-design-shape-language-and-readability/",
+   "https://www.gamedeveloper.com/design/loud-vs-quiet-visual-art-design",
+   "https://cgworld.jp/regular/vol1-yohaku.html",
+   "https://tips.clip-studio.com/en-us/articles/3002",
+   "https://tips.clip-studio.com/en-us/articles/8645",
+   "https://en.wikipedia.org/wiki/Trench_coat",
+   "https://en.wikipedia.org/wiki/Double-breasted",
+   "https://www.clipstudio.net/oekaki/archives/152222",
+   "https://en.wikipedia.org/wiki/Lapel",
+   "https://en.wikipedia.org/wiki/Pocket",
+   "https://en.wikipedia.org/wiki/Topstitch",
+   "https://en.wikipedia.org/wiki/Overcoat",
+   "https://en.wikipedia.org/wiki/Belt_(clothing)",
+   "https://tips.clip-studio.com/en-us/articles/8599",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-fashion-sweaters-and-sweatshirts-205061/",
+   "https://ichi-up.net/2015/083",
+   "https://en.wikipedia.org/wiki/Ribbing_(knitting)",
+   "https://en.wikipedia.org/wiki/Basic_knitted_fabrics",
+   "https://tips.clip-studio.com/en-us/articles/8566",
+   "https://tips.clip-studio.com/en-us/articles/8570",
+   "https://tips.clip-studio.com/en-us/articles/8624",
+   "https://tips.clip-studio.com/en-us/articles/8636",
+   "https://ichi-up.net/2019/38",
+   "https://medibangpaint.com/en/use/2023/10/winter-fluffy-fur",
+   "https://ichi-up.net/2016/172",
+   "https://ichi-up.net/2016/123",
+   "https://cgworld.jp/regular/studio-q-02.html",
+   "https://cgworld.jp/regular/studio-q-03.html",
+   "https://docs.unity3d.com/Packages/com.unity.toonshader@0.7/manual/GettingStarted.html",
+   "https://ja.wikibooks.org/wiki/ゲームプログラミング/3Dグラフィック/手書きアニメ調の3D",
+   "https://ichi-up.net/2016/068",
+   "https://ichi-up.net/2024/18",
+   "https://ichi-up.net/2024/33",
+   "https://ichi-up.net/2024/34",
+   "https://realsound.jp/movie/2024/05/post-1670331_2.html",
+   "https://ichi-up.net/2019/60",
+   "https://medibangpaint.com/en/use/2021/07/how-to-add-light-and-shadow",
+   "https://tips.clip-studio.com/ja-jp/articles/3054?org=1",
+   "https://www.clipstudio.net/how-to-draw/archives/162911",
+   "https://cgworld.jp/article/202303-chainsawman3.html",
+   "https://cgworld.jp/article/321-verbara02.html",
+   "https://realsound.jp/movie/2020/12/post-677025_4.html",
+   "https://tips.clip-studio.com/en-us/articles/10234"
+  ]
+ },
+ "summary": "Notes from written pages on why finished TV anime character art looks detailed even though its designs are economical. The detail is decided before any frame is drawn: a settei set fixes every costume part, small shape, highlight shape and tone per part, and a line budget keeps the count stable across frames. Richness comes from contrast of density (a calm face framed by dense hair, collar and accessories, with resting areas elsewhere), from construction lines that make garments believable (closing edge, button grid, seams, flap pockets, belt hardware, edge bands), and from a few material cues: rib lines that follow the form for knit, a closed tufted silhouette in a light line for fur, no highlight on wool, hard small highlights on metal. Colour finish is a ladder of highlight, normal, first shadow and a sparingly used second shadow placed in pockets no light reaches, with shadow colours made by shifting hue and raising saturation toward the scene's ambient colour, never by darkening alone. Partial colour trace, compositing gradients, diffusion and glow, and a background with three tones per form and layered depth complete the look. The most useful part for a code-drawn rig is that every one of these is a list of shapes at fixed surface positions plus one more palette column.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model sheet (also called a character board or character study) exists so that many artists draw one character the same way; a drawing that departs from it is called off-model. It normally turns the head and body through several angles ('model rotation'), adds sketches of hands and feet and a handful of basic expressions, and carries written notes on things like head shape, hair length and the size and position of eyes and mouth. How tightly a production holds to the model is a style choice: tighter means more consistent, looser means more expressive.",
+   "page": "https://en.wikipedia.org/wiki/Model_sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In anime production character design is a sub-step of 'settei' (setting): the design drawings made there are the base reference for every later step. Because the work is split among many people, the sheets are expected to include a three-view drawing, a set of expressions and a set of basic actions. The design must be simple enough to be animated by hand; turning an original illustrator's design into the animation design is described as a refinement in which line density and number of colours are reduced. One character designer per work is the rule, and that person is often also the chief animation director.",
+   "page": "https://ja.wikipedia.org/wiki/キャラクターデザイン"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A production blog on anime pre-production says each character has to be redesigned for animators so that it can be reproduced from any camera angle and suits movement; designs should be sparing with detail, yet simplicity on its own does not make a good animation design, so the reference drawings must show how the design behaves in different situations. Props that characters handle get their own design sheets, because without a sheet continuity errors become likely. On colour it says a colour designer fixes the show's palette and issues reference sheets listing the exact colours painters must use; episode colour coordinators (iro shitei) pass those sheets to the painters, add tones the designer did not define and make variants for particular scenes such as night. Colour designer and art director are meant to coordinate so that characters, props and backgrounds sit together; when the two jobs go to separate companies the picture can look mismatched.",
+   "page": "https://blog.sakugabooru.com/2017/07/21/the-pre-production-of-anime-3-design-work/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Japanese article on colour designation describes the chain: a colour designer decides in advance, as a rule set, what colour every on-screen thing takes; colour designation assigns those colours per episode and scene and writes instructions directly on the key drawings; finishing scans the in-betweens, adjusts the line and paints digitally; inspection plays the cut to catch a region that flashes a wrong colour (iro-paka). Finishing 'special effects' are a separate hand step that adds transparency, volume and texture with airbrush or brush work, distinct from effects added in photography.",
+   "page": "https://ja.wikipedia.org/wiki/色指定"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model-sheet tutorial splits the set into six sheets: construction (proportions in head units with body markers), head turnaround, body turnaround, colour, expression and pose. Minimum turnaround views are front, back, profile and three-quarter; profile and front are drawn first and the three-quarter is fitted between them. Horizontal guide lines through eye centres, chin, eyebrows and shoulders run across all views. About six expressions and at least four or five characteristic poses complete the set.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/164740"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A production-tracking company's guide lists for the colour part of a character sheet: swatches for skin, hair, clothing, eyes and accessories, each given in a light, a mid and a dark variation, labelled with colour codes and with a note on when each applies (bright light versus shadow). Annotations should write down anything an artist would otherwise guess - proportions, clothing, accessories. Props are shown at scale against the character and from several angles, and a silhouette view checks that the form reads without interior detail.",
+   "page": "https://blog.cg-wire.com/character-sheet-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character-sheet guide for illustrators asks for three to six turnaround angles in which every part lines up exactly, with guide lines through the top of the head, eyes, nose, mouth, shoulders and the costume; for 2D animation it says to keep the design fairly simple and delete small details that add little to the personality; the sheet ends with a key of every colour used beside one full-colour figure.",
+   "page": "https://www.21-draw.com/how-to-make-a-character-design-sheet/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese character-design primer defines the character sheet as one page gathering the standing figure (drawn to the toes), expressions, poses, belongings and the colour scheme. It limits main colours to three at most, clothing to three or four colours, and decoration themes to one or two so the design does not drift; for line art it warns against drawing clothing wrinkles too finely and against leaving gaps between lines.",
+   "page": "https://www.clipstudio.net/oekaki/archives/152627"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animator's study notes on the modern TV anime face and head observe: the number and placement of hair locks are fixed by the settei and must not change between drawings; hair is painted in three tones - midtone, shadow and a specular highlight - and the highlight's shape is part of the design, not something recomputed from the lighting; skin rarely gets a highlight; the eye is where the detail goes and may hold four or more layers of shading; lines are thin and even, the big form contours are outlined, while shadow and highlight shapes have no outline.",
+   "page": "https://canmom.art/animation/anime-girl-1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A statistics blog on anime quotes animation director Toshihiro Kawamoto (Newtype USA, February 2003) to the effect that every line added to a character design is that much more work for the animation staff. It describes low-line designs as solid-colour clothing, minimal shading and stitch lines and simple eyes, and high-detail designs as carrying things like checked skirts, zip boots and blazers. Counting single-colour regions after edge detection on design art, four leads of one series redesigned five years apart went 109 to 108, 88 to 44, 88 to 61 and 60 to 53; in a 1999 show the heroine scored 144 and the robot 229. Detailed costumes and accurate shading are said to strain the budget of a motion-heavy work and to suit works built on still cuts.",
+   "page": "https://animetics.net/2014/12/20/fun-with-numbers-line-theory-101/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A general explainer on anime character design gives the same economics from the designer's side: because a team redraws a character thousands of times, hair is kept to a few large locks, clothes get a handful of folds and colour is flat with one or two shadow tones; fewer lines keep the character more consistent from frame to frame; most detail is spent in the eyes; an outfit is simple plus one constant detail, and folds, buttons and accessories are limited to a number one would be willing to draw a hundred times.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/anime-character-design.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese composition lesson on 'so-mitsu' (sparse and dense) states that a picture of uniform density looks flat with nothing to catch the eye, and that the eye goes to whichever state is in the minority: a dense spot in a sparse picture or a calm spot in a dense one. Because a face cannot take many extra lines, the lesson makes its surroundings dense instead - more hair strokes round the face, a tie and other costume elements round the chest - so that the calm face is what stands out. Drawing everything in makes the image cluttered and hides the point of interest.",
+   "page": "https://www.clipstudio.net/oekaki/archives/152701"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character artist's breakdown says detail everywhere is as good as no detail, and that small details must support the big silhouette read instead of distorting it. In the example the lower torso is the busy zone carrying most of the design while calves and arms are left as resting spots; the big shapes are blocked in zoomed out and locked before smaller ones such as plates and folds are added; the face gets slightly more rendering than the rest.",
+   "page": "https://80.lv/articles/character-design-shape-language-and-readability/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An essay on loud versus quiet visual design calls a design loud when so much detail is crammed in that it becomes hard to look at and blends into the environment, and quiet when it is detailed just enough to be recognised. Effort belongs in a few 'qualifiers' - the distinct traits that identify the character (a hat, a tunic, a suit of armour) - which stay the same across versions even as rendering detail rises.",
+   "page": "https://www.gamedeveloper.com/design/loud-vs-quiet-visual-art-design"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A background painter's column argues that deciding what not to draw is harder than deciding what to draw: a busy area holds the eye, so a picture needs empty passages (a plain sky gradient, an undetailed road, a blank band of cloud) for the eye to rest and travel; detail is kept in the foreground and dropped with distance.",
+   "page": "https://cgworld.jp/regular/vol1-yohaku.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A lighting tutorial puts fine detail - single hair strands, fabric texture - only in the lit areas and keeps shadow areas plain; it recolours the line art toward red where direct light strikes, which reads softer than black, and concentrates glow in a small focal area such as the eyes. It separates form shadow from cast shadow and names the darkest place on a figure: an area shielded from both the direct light and the ambient light, such as the shoulder under the head's cast shadow. Under warm sun it repaints the shadow layer a neutral desaturated blue and adds a saturated edge where shadow meets light on skin.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3002"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A winter-clothing tutorial notes that gloves filled with only a base colour look unappealing and need small added details, that coat openings are finished with an edge band, that winter gloves round off the fingertips, and that a scarf can be handled like a ribbon whose position is decided first.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8645"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The classic trench coat is double-breasted with ten front buttons and wide lapels, has a storm flap, buttoned epaulettes, a self-fabric belt with a D-ring, raglan sleeves closed by buckled cuff straps and button-closed pockets.",
+   "page": "https://en.wikipedia.org/wiki/Trench_coat"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A double-breasted front has wide overlapping panels and two symmetrical columns of buttons; jackets are named by total buttons 'on' fastening buttons, six-on-two being the commonest, with one to four rows of two. On most modern coats only the outer column actually fastens and the other is decoration; an inner 'jigger' button holds the under panel. Peaked lapels are usual, and men's jackets close left over right.",
+   "page": "https://en.wikipedia.org/wiki/Double-breasted"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese drawing lesson on tailored jackets gives a double front four to six buttons and names the lines an artist should draw: the gorge line where upper collar and lapel are sewn together (placed about collarbone height), flap side pockets, a vertical front dart from chest to waist that shapes the waist, the back vent (centre or two side vents), the cuff, and the sleeve seam at the shoulder - lifting the pen there keeps the shoulder angular instead of round. Wrinkles are almost absent on collar and shoulders and appear at the waist, the bent elbow, the armpit and round a fastened button; because the cloth is thick, fine wrinkles make it read as thin fabric. Belt loops are drawn one or two each at left, right and back.",
+   "page": "https://www.clipstudio.net/oekaki/archives/152222"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A lapel is the front edge of a coat folded back and sewn to the collar; the three forms are notched (a step where lapel meets collar), peaked (points upward, usual on double-breasted fronts) and shawl (one continuous curve). One tailoring guideline cited puts the lapel's width at slightly less than half the distance from collar to shoulder line.",
+   "page": "https://en.wikipedia.org/wiki/Lapel"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pocket types differ in what shows outside: a patch pocket is a piece sewn on top with visible topstitching; a set-in (besom or welt) pocket shows only a reinforced slit, sometimes covered by a flap or closed by a button; a cargo pocket is a sewn-on box with visible seams.",
+   "page": "https://en.wikipedia.org/wiki/Pocket"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Topstitching is a row of stitches meant to be seen from the outside, used mostly along edges such as necklines and hems, where it holds the facing flat and gives a crisp edge, and to attach pockets; unless it is decorative it is a straight stitch in thread matching the cloth, so its contrast is low.",
+   "page": "https://en.wikipedia.org/wiki/Topstitch"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Overcoats are made of heavy cloth and reach below the knee, topcoats end at or above it. Type details that an illustrator can borrow: a covert coat has notched lapels and four parallel rows of stitching at cuffs and hem; a greatcoat has a collar that turns up, cuffs that turn back and roomy outside pockets.",
+   "page": "https://en.wikipedia.org/wiki/Overcoat"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A belt is more than a band: it has a buckle, a keeper loop fixed just beyond the buckle that stops the free end flapping, belt loops on the garment, and often a shaped or capped tip; dress belts are about 28 to 32 mm wide and casual ones 35 to 42 mm.",
+   "page": "https://en.wikipedia.org/wiki/Belt_(clothing)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A winter-apparel tutorial gives closing direction (women's coats lap right side over left, men's the reverse), drops the shoulder seam below the shoulder point on loose garments, and makes neck, waist and sleeve bands narrower than the body they gather. For scarves: wrap in a spiral, keep a clear line where one part passes over another, and let stripes change direction under the wrap so they follow the cloth. Mittens usually share the knit or rib texture and are drawn over a hand sketched first. For knit surfaces it says a ribbed texture needs only one or two vertical lines, builds a chain (cable) column from an S-shaped link copied down the column, and uses a dotted line for a crochet look.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8599"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese studio article on winter illustration draws the coat's waist a little higher than in reality to avoid a bulky look, lets the cloth follow the body to the hips and then drop straight toward the ground to show weight, and draws fur and mufflers with an outline in a light colour instead of black or brown, slightly blurred, because a hairy surface has no crisp edge. Snow on the ground is treated as a secondary light source that throws a faint reflection upward.",
+   "page": "https://ichi-up.net/2015/083"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ribbing is knitted as alternating vertical columns (wales) of knit and purl stitches; the fabric pulls in sideways so the knit columns stand forward and the purl columns sink into small pleats. With equal counts it looks the same on both faces and does not curl, which is why it is used for cuffs, hems and scarves; 1x1 rib is finer and more elastic than 2x2.",
+   "page": "https://en.wikipedia.org/wiki/Ribbing_(knitting)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Other basic knit faces have their own look: stockinette is smooth, each column a stack of small V shapes, and curls at the edges; garter stitch shows small horizontal ridges; seed stitch is nubbly, every stitch surrounded by the opposite kind.",
+   "page": "https://en.wikipedia.org/wiki/Basic_knitted_fabrics"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A fashion-drawing lesson draws rib trim as two parallel curves joined by short straight lines - at each cuff, round the neck and along the hem - and then marks the body of the knit with scattered dots and short lines while leaving the ribbed bands clear. Sweaters are drawn with few seam lines.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-fashion-sweaters-and-sweatshirts-205061/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For fur in a line-and-cel style one tutorial says: draw it in bunches, never strand by strand; avoid crowded hair-thin lines; make lines thinner toward the tips because fur is denser at the root; use curves of varied direction. The base colour is the fur's lightest tone and the shadow is not grey or black but a desaturated pink-purple taken from the surroundings. For wool the same page lays knit marks in long runs from one end of the garment to the other, following the folds, with a larger mark for thicker yarn.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8570"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tutorial on fluffy garments traces the garment with an irregular spiky stroke and adds protruding tufts that are deliberately irregular: grouped in twos, threes and singles, each a different length, spaced well apart, on every edge and a few inside the shape. A continuous closed stroke suits bucket fills; a broken one is livelier but must be filled by hand. Shadows are soft curved shapes that follow the form, with only some hard edges.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8624"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another winter tutorial makes the trim from short lines radiating from the edge: aligned in one calm direction for smooth fur, clumped haphazardly in several directions for rough or matted fur. It warns that an edge made of radiating lines conflicts with fill-based colouring, so the colouring method has to be planned with it. Cuff ribbing is only hinted, with a thinned pen brushed lightly, and bulky cloth sits only slightly above the top of a limb while hanging away below it.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8566"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese lesson on fluffy fur in anime-style painting uses a thicker line than for painted fur, places the big shadow first, gathers the fur into thick bundles that follow the growth direction, softens the shadow boundary into the neighbouring colour and adds only a few weak highlights (strong ones read as hard spikes), drop-shaped at rounded tips. Long fur forms bundles that taper to points; short fur stands radially and its tips look rounder. Fine hairs are drawn only on the part nearest the camera.",
+   "page": "https://ichi-up.net/2019/38"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A time-saving method for short pile and pom-poms splits light from shadow, softens that boundary, and then adds short fur strokes only along it, following the surface; on a pom-pom the strands radiate from the centre along the boundary and the strands that face the viewer become dots. The author steps back from the screen repeatedly to remove detail that is not needed.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8636"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A fur-scarf painting lesson calls shadows the key to fur: rough shadows go at wrinkles and where pieces overlap, a second darker shadow is restricted to the overlaps because too much darkens the whole picture, edges are pulled out into tips, and highlights go on the lit parts last.",
+   "page": "https://medibangpaint.com/en/use/2023/10/winter-fluffy-fur"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A lesson on painting materials sorts them by reflection: cloth is matte (diffuse) and takes no highlight - adding one turns it into vinyl or polished leather - while metal and glossy plastic reflect specularly, show a spot nearly as bright as the light and need stronger light-dark contrast. Highlights are confined to a few places, since many of them brighten everything and flatten the form; shadows are painted before highlights, and wrap-round light is a supporting touch that confuses the light direction if overused.",
+   "page": "https://ichi-up.net/2016/172"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A clothes-painting lesson built on a second shadow stacks its layers as base, light, first shadow, second shadow, reflected light, rim light plus highlight, overlay. The second shadow is laid along the contour of the first so the inside of the shadow seems lit from behind; named examples are the cast shadow of a ribbon and the inner side of trouser legs; filled flat it makes the picture heavy. Reflected light is a warm grey used sparingly. Rim light goes only where an outline is getting lost, such as overlapping cloth, never on every edge. Gold trim gets hard-edged highlights and shadows with high contrast.",
+   "page": "https://ichi-up.net/2016/123"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A CG magazine series by a studio that makes cel-look animation in Blender builds its toon shader with four steps from bright to dark - highlight, normal colour, first shadow (ichi-gou kage) and second shadow (ni-gou kage) - each switched by its own threshold on the diffuse term, with the colours of every step supplied per material. A grey-scale shade map multiplies the shading so grey areas fall into first shadow more easily and black areas into second shadow, a highlight map adds to the highlight term, and a mask pass stores highlight, first shadow and second shadow in red, green and blue for compositing. Three lights coloured pure red, green and blue drive shading, highlight and cast shadow separately.",
+   "page": "https://cgworld.jp/regular/studio-q-02.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The follow-up article computes shading as half-Lambert (the light-normal dot product times 0.5 plus 0.5), thresholds it once for the first shadow and again for the second, which is meant to appear as a narrow area on the side away from the light, and takes the highlight from a separate light direction so it can move with the view. Different main lights can be assigned to face and body, and parts (body, clothes, hair) are masked by colour for compositing.",
+   "page": "https://cgworld.jp/regular/studio-q-03.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A commercial toon shader's manual uses the same structure: a base map for unshadowed regions, a first shade map for the lighter shade and a second shade map for the darker one, with a 'step' value placing each border and a 'feather' value deciding whether it is crisp or blended. The first shade differs from the base mainly in colour tone. An outline-width map thins or removes the outline in chosen areas such as round the eyes.",
+   "page": "https://docs.unity3d.com/Packages/com.unity.toonshader@0.7/manual/GettingStarted.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese open textbook on hand-drawn-look 3D notes conventions a renderer must imitate: tones come from thresholds set per colour; no outline is drawn between chest and belly or chest and shoulder, so those borders are registered as exceptions; joint lines are suppressed; highlights are often moved from their physical place toward the upper right or upper left; the shadow under the chin and the gloss of the eye may simply be painted into the texture; strongly emphasised shadows under the chin and armpit were a fashion of the 1980s and 1990s.",
+   "page": "https://ja.wikibooks.org/wiki/ゲームプログラミング/3Dグラフィック/手書きアニメ調の3D"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese lesson on choosing shadow colours lists the beginner faults - making the shadow by lowering brightness only (it turns blackish), raising saturation too far, assuming the shadow of white is grey, using pure black - and gives hue directions: blue and red bases shift toward purple, yellow and yellowish red toward orange, greens and cyan-leaning blues toward blue. Hue, brightness and saturation are all moved a little; the base colour should not be too dark or the shadow has no room.",
+   "page": "https://ichi-up.net/2016/068"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A later lesson from the same site compares a beginner's and a professional's ramp on the colour picker: the professional's first shadow has a redder hue than the base and each deeper shadow is redder still, while the light gradient leans toward yellow; the beginner keeps the hue and raises saturation as it darkens, which looks unnatural, and lowering brightness alone looks dull.",
+   "page": "https://ichi-up.net/2024/18"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Its companion on shadow colour by environment says outdoor shadows lean blue from the sky while undersides pick up the ground's colour; a shadow should be darker and more saturated than the base (down and to the right on the picker) and pulled toward the surrounding colour. Over snow the bounce is strong, so shadows are bluish and lighter. For a multiply layer the background colour is desaturated toward grey but never to a pure grey.",
+   "page": "https://ichi-up.net/2024/33"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The third part works in the order first shadow, colour adjustment, second shadow, gradient, bounce light. The second shadow is defined as shadow inside shadow where neither bounce nor ambient light arrives, and is placed in the hair's flow shadows, the cast shadow of the hair, the dark back hair, inside the ear, under the neck, the cast shadow of the scarf, sleeve wrinkles and the dark side of the hands; its hue follows the shadow beneath it. More shadow looks dramatic, so a front-facing design pose gets less. A whole side in shadow looks flat, so lit tufts and finger tops are cut into it; a sleeve and scarf of the same colour are separated by lighting the nearer one; the scarf's shadow edge is notched in a W; bounce from the snow is painted from below.",
+   "page": "https://ichi-up.net/2024/34"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A colour designer interviewed about her studio's work says the reference for character colour is the background art: normal colours are settled with the character standing in front of the image board. Shadow colours cannot be made by darkening every colour by the same amount - that looks as if grey were mixed in - so the hue is shifted slightly and saturation raised until the shadow looks clean. Which parts of the solid line become colour trace was decided together with the character designer. Because recent shows draw light inside shadows, more colours have to be prepared in advance.",
+   "page": "https://realsound.jp/movie/2024/05/post-1670331_2.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A comparison of four painting styles describes the anime pin-up style as lower in saturation, usually one shadow colour applied in large shapes with strong contrast, a gradient at the hair tips and crown, a red gradient on the cheeks, extra colours inside the iris, a lash line that is black with a little brown in it, and sparse line art whose opacity is lowered or whose colour is lightened to sit with the fills. The game-illustration style adds shadow colours (three in the hair, shifted toward purple) and colour-traces the line per part.",
+   "page": "https://ichi-up.net/2019/60"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A light-and-shadow lesson shifts the shadow's hue and lowers lightness only slightly (lowering lightness alone is called bland), mixes cool colour into the dark areas, puts a saturated warm colour (red to orange) along the border of light and shadow, and keeps the shadows cast by hair, collar and buttons crisp while wrinkle shadows may be soft. Its finishing layers are weak: multiply at roughly 20 to 40 per cent, overlay and add at roughly 20 to 30 per cent, with warm colour on the lit surfaces.",
+   "page": "https://medibangpaint.com/en/use/2021/07/how-to-add-light-and-shadow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tutorial on shading like an anime film keeps two tones per colour, noting that more tones slow the work and risk breaking the anime look (eyes excepted), draws all character line art with one brush without weight variation, gives props the character touches the same clean line and flat colour, and says backgrounds are normally more detailed than characters. Its finish: a multiply gradient on the dark side, white highlights on a screen-type layer, a slightly blurred copy of the character erased back over the face, depth blur on background layers, colour balance, chromatic aberration erased over the focal area, and faint noise.",
+   "page": "https://tips.clip-studio.com/ja-jp/articles/3054?org=1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A simple anime-colouring guide ends with three finishing passes: diffusion (duplicate the merged image, Gaussian-blur the copy, set it to 20 to 40 per cent opacity), glow (a second copy on Screen with its tone curve pulled down, blurred, again 20 to 40 per cent) and a light haze airbrushed on a Screen layer round the edges. It also adds blush by airbrushing pink on the cheeks and allows only a light gradient in hair or clothing shadows.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/162911"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A production report on a 2022 TV series gives the compositing order: time the character levels over the background, apply 'character processing' (after which the line is lighter and the surface quality changes), place the processed character on the background, add blur, then grade the whole frame - examples given are compressing contrast and saturation, adding white, pushing blue into the shadows, laying a light wrap, or warming the image.",
+   "page": "https://cgworld.jp/article/202303-chainsawman3.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A report on a 2025 feature's photography says costume patterns were pasted in at compositing through mattes specified per character (145 costumes, about 60 texture patterns), gradients were added to hair for volume and to costumes for surface quality, the main line was roughened so it was not uniform, and flares, light leaks and depth of field were added for air.",
+   "page": "https://cgworld.jp/article/321-verbara02.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article on the importance of photography in recent anime describes a studio that carried key, fill and rim lighting into hand-drawn work so that shading gained gradients planned at the drawing stage and matched to the background, another production that added variation of line weight at the compositing stage, and one that slid a faintly dirty glass layer between character and background to create depth.",
+   "page": "https://realsound.jp/movie/2020/12/post-677025_4.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A snow-landscape tutorial: snow takes the colours around it (blue in shadow, pure white only on small sunlit spots); each form uses three tones - base, light, shadow; snow sits on branches in clumps, thickest in the V-shaped junctions, bends branches down and forms mounds at the trunk, and stripes the trunks whitish; middle-distance pines carry bluish-grey snow; each tree is its own layer, bases are staggered so no two line up and some trees overlap; with distance things lose clarity, value range and saturation and turn cooler, and mist is airbrushed in the sky's colour; the sky is divided into three value bands; foreground shapes are defined and detailed.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10234"
+  }
+ ],
+ "skills": [
+  {
+   "name": "settei-sheet-set-with-detail-callouts-and-tone-model",
+   "title": "Make the settei set before drawing frames: construction, turnaround with guide lines, expressions, poses, detail call-outs, and a colour model with a tone ladder per part",
+   "vi": "Lập bộ settei trước khi vẽ khung hình: dựng hình, xoay các góc có đường gióng, biểu cảm, dáng, chú thích chi tiết, và bảng màu có đủ bậc sáng tối cho từng bộ phận",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Fix, once, everything a frame must contain - every costume part, every small shape and every tone - so that detail is designed instead of improvised and stays identical across frames.",
+   "steps": [
+    "Construction sheet: height in head units and the body markers.",
+    "Turnaround: front, three-quarter, profile, back; rule horizontal guide lines through eye centres, chin, shoulders, belt, cuffs and hem across all views.",
+    "List every costume part and prop on the sheet and write down anything a second artist would have to guess: which front lies on top, button count and rows, pocket type, where seams run, belt hardware, scarf wrap order, number of hair locks.",
+    "Call-outs: enlarged drawings of the small or asymmetric things (buckle, button, cuff, scarf end, mitten).",
+    "Expression sheet (about six) and four or five characteristic poses.",
+    "Colour model: for each part a row of swatches - highlight (only where the material takes one), normal, first shadow, second shadow, line colour - with a note on when each is used; add scene variants (night, sunset) as separate rows.",
+    "Draw the highlight shapes of hair, eyes and hardware on the sheet; they are part of the design.",
+    "Test the sheet against the background board of the main scene before approving the colours.",
+    "Run the silhouette-only view and remove any small detail that changes the big read or that you would not want to draw in every frame."
+   ],
+   "why": "The sheets are the base reference for every later step and the only thing that keeps many drawings on model; a detail that is on the sheet with a position and a tone can be reproduced, one that is not will drift or disappear.",
+   "pitfalls": [
+    "A sheet that shows only the front view: the side and back get invented later and do not line up.",
+    "Colour model with one swatch per part; shadows then get improvised per shot.",
+    "Props and accessories without their own drawing.",
+    "Adding detail the motion cannot carry; simplicity alone is not the goal either - the sheet must show how the design behaves when it moves."
+   ],
+   "tools": [
+    "turnaround with guide lines",
+    "call-out drawings",
+    "colour model chart"
+   ],
+   "params": {
+    "turnaround_views": "minimum 4 (front, back, profile, three-quarter); 3-6 in illustrator practice",
+    "expressions": "about 6",
+    "poses": "4-5",
+    "colour_limits": "main colours at most 3, clothing 3-4",
+    "swatches_per_part": "light / mid / dark on general sheets; highlight / normal / 1st shadow / 2nd shadow in cel-look production shaders"
+   },
+   "requires": [
+    "colour-model-chart-per-character",
+    "char-head-height-proportions"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "what a model sheet holds, off-model"
+    },
+    {
+     "obs": 1,
+     "what": "three-view, expressions, basic actions; line density and colours reduced"
+    },
+    {
+     "obs": 2,
+     "what": "fit for movement, replicable from any angle, prop sheets, colour reference sheets"
+    },
+    {
+     "obs": 4,
+     "what": "six sheets, guide lines, counts"
+    },
+    {
+     "obs": 5,
+     "what": "light/mid/dark swatches with usage notes, annotations"
+    },
+    {
+     "obs": 6,
+     "what": "guide lines through costume, colour key"
+    },
+    {
+     "obs": 7,
+     "what": "sheet contents and colour limits"
+    },
+    {
+     "obs": 8,
+     "what": "lock count and highlight shape fixed by settei"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "design-line-budget-measure-and-cap",
+   "title": "Treat every line of the design as a per-frame cost: budget it, and measure complexity by counting colour regions",
+   "vi": "Coi mỗi nét của thiết kế là chi phí cho từng khung hình: đặt ngân sách nét và đo độ phức tạp bằng số vùng màu",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Decide how much detail a TV-level design may carry, and check a coded character against real designs with a number instead of an impression.",
+   "steps": [
+    "Write the design's inventory: locks of hair, folds per garment zone, buttons, seams, accessories, shadow shapes.",
+    "Keep what identifies the character and what explains construction; cut what you would not want to redraw a hundred times.",
+    "Measure: render the neutral pose flat, run edge detection and count the connected single-colour regions.",
+    "Compare with the same count on the previous version of the rig and with reference designs measured the same way; raise or lower detail until the count is in the band you chose.",
+    "Spend the budget unevenly: eyes first, then hair and the signature accessory, then construction lines of the costume.",
+    "Fix the inventory in the settei so the count is the same in every frame."
+   ],
+   "why": "In hand-drawn production each added line is redrawn on every drawing, so TV designs carry fewer lines, solid-colour clothing, little shading and few stitch lines; richer designs suit works built on still cuts or with less motion. A code rig pays nothing per line, so it can afford more detail than a hand-drawn TV design - but only if the detail is stable from frame to frame (the note-taker's reasoning, not a source statement).",
+   "pitfalls": [
+    "Reading 'TV anime is simple' as 'no detail': measured designs still hold dozens to over a hundred colour regions.",
+    "Comparing a count from a shaded frame with counts from flat design art.",
+    "Detail that flickers because its count or position changes between frames."
+   ],
+   "tools": [
+    "edge detection (Canny) and connected-region count"
+   ],
+   "params": {
+    "measured_regions": "44-109 per character for one series' designs, 144 for a 1999 heroine, 229 for a robot (one blog's edge-detection counts on design art)",
+    "target_for_our_rig": "100-140 regions for the flat-colour neutral pose, before shadows (heuristic, not from source)",
+    "tv_shadow_tones": "one or two"
+   },
+   "requires": [
+    "design-detail-budget-seventy-thirty"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "one more line = more work; region counts"
+    },
+    {
+     "obs": 10,
+     "what": "few locks, handful of folds, one or two shadow tones"
+    },
+    {
+     "obs": 1,
+     "what": "line density and colour count reduced for animation"
+    },
+    {
+     "obs": 2,
+     "what": "economical but not merely simple"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "design-density-ring-around-quiet-focal",
+   "title": "Create richness by contrast of density: a calm focal shape framed by dense neighbours, and resting areas elsewhere",
+   "vi": "Tạo độ giàu chi tiết bằng tương phản thưa-dày: điểm nhấn tĩnh được bao bởi vùng dày chi tiết, còn lại là vùng nghỉ",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make a figure look detailed without covering it in marks, and steer the eye to the face.",
+   "steps": [
+    "Mark the focal shape (the face) and accept that it stays low in line count.",
+    "Make its frame dense: fringe and side-lock tips, hair accessories, collar points, scarf ring with its ribs, knot and overlaps.",
+    "Choose one or two secondary busy zones that carry the design (belt and buckle zone, cuffs with fur and mitten).",
+    "Leave named resting areas: coat chest panel, sleeves between elbow fold and cuff, skirt panels between folds.",
+    "Give every resting area exactly one or two structural marks (a seam, a pocket flap, a fold) so it is calm, not empty.",
+    "Put fine texture marks in or next to the light-shadow border and in lit areas; keep the inside of shadows plain.",
+    "Check at thumbnail size: the eye should land on the face, then the scarf, then the belt."
+   ],
+   "why": "The eye goes to the minority state - a dense spot in a calm field or a calm spot in a dense field - and a uniformly dense or uniformly empty figure looks flat; detail everywhere reads like no detail.",
+   "pitfalls": [
+    "Spreading small marks evenly (uniform noise).",
+    "Large fills with nothing inside: reads as a vector cartoon.",
+    "Small details that break the big silhouette.",
+    "Texture drawn all through the shadow areas."
+   ],
+   "tools": [],
+   "params": {
+    "busy_zones": "face frame + one or two costume zones",
+    "marks_in_a_rest_area": "1-2 structural marks (heuristic, not from source)",
+    "largest_empty_fill": "no closed fill larger than about 6% of the figure's area without a mark inside (heuristic, not from source)"
+   },
+   "requires": [
+    "design-detail-budget-seventy-thirty",
+    "design-three-reads-big-medium-small"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "minority density draws the eye; dense frame round the face"
+    },
+    {
+     "obs": 12,
+     "what": "busy zone and resting spots"
+    },
+    {
+     "obs": 13,
+     "what": "few qualifiers get the effort"
+    },
+    {
+     "obs": 14,
+     "what": "empty passages let the eye rest"
+    },
+    {
+     "obs": 15,
+     "what": "texture detail in lit areas only"
+    },
+    {
+     "obs": 16,
+     "what": "base-colour-only gloves look unappealing"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "costume-coat-seams-pockets-belt-hardware",
+   "title": "Give a belted wool coat its construction: closing edge and button grid, lapel and gorge line, armhole seam, flap pockets, belt with buckle, keeper and loops, edge bands",
+   "vi": "Vẽ đúng cấu tạo áo khoác len có đai: mép vạt và lưới khuy, ve áo và đường ráp cổ, đường tra tay, túi có nắp, đai có khoá - đỉa - vòng giữ đầu đai, nẹp mép",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Replace a featureless coat shell with the few lines that tell the viewer how the garment is made.",
+   "steps": [
+    "Closing: decide which front lies on top (women's coats lap right over left) and draw its free edge as one line from the collar to the hem, parallel to the centre front.",
+    "Double-breasted grid: two button columns symmetric about the centre front, in rows of two; four to six buttons in all; only the column near the free edge fastens.",
+    "Collar and lapel: the lapel is the front edge folded back; draw the fold line, the lapel edge, and the short gorge line where it meets the collar, at about collarbone height; a notch or a peak where they meet.",
+    "Shoulder and armhole: one line along the top of the shoulder and a seam ring round the arm root; put a slight angle at the shoulder point, lower the ring on a loose coat.",
+    "Waist shaping: a vertical dart or panel line from chest to belt on each side.",
+    "Belt: band over the waist, a buckle frame with its prong on the front, a keeper loop just past the buckle, the free end running through it and ending in a shaped tip; belt loops at the sides and back.",
+    "Pockets below the belt: a flap (rounded rectangle) over a slit; a patch pocket instead shows its whole outline with a stitch line inside.",
+    "Edges: a second line inside the front edge, hem, cuffs, flaps and belt to show thickness and topstitching; keep it low in contrast.",
+    "Cuffs: a turn-back line, or a strap with a button or small buckle.",
+    "Back: a centre vent as a short overlap line rising from the hem.",
+    "Folds stay few and wide: waist, bent elbow, armpit, and a pull toward a fastened button."
+   ],
+   "why": "Real coats are assembled from panels with edges, seams and fastenings; viewers recognise a garment by those lines, and each is one or two strokes. Thick cloth shows almost no wrinkles on collar and shoulders, so construction lines, not folds, have to carry the detail.",
+   "pitfalls": [
+    "Buttons placed without a closing edge, or not on the centre grid.",
+    "A belt that is only a stripe: no buckle, no end, no loops.",
+    "Fine wrinkles on thick cloth - it turns into thin fabric.",
+    "High-contrast stitch lines that compete with the outline.",
+    "Rounded shoulders with no seam."
+   ],
+   "tools": [],
+   "params": {
+    "double_front_buttons": "4-6 (Japanese jacket lesson); six-on-two the commonest jacket layout; a trench has 10",
+    "gorge_line": "about collarbone height",
+    "lapel_width": "a little under half the collar-to-shoulder distance (one tailoring guideline)",
+    "belt_loops": "1-2 each at left, right and back (given for trousers)",
+    "closing": "women right over left (one source); men left over right (two pages)",
+    "edge_band_inset": "0.03-0.05 head height inside the edge (heuristic, not from source)"
+   },
+   "requires": [
+    "costume-collar-from-neck-cylinder",
+    "cloth-thick-garment-offset-silhouette",
+    "costume-waistline-and-hem-proportion"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "parts of a trench coat"
+    },
+    {
+     "obs": 18,
+     "what": "button columns and notation"
+    },
+    {
+     "obs": 19,
+     "what": "gorge line, darts, vents, flap pockets, wrinkle zones, belt loops"
+    },
+    {
+     "obs": 20,
+     "what": "lapel forms and width"
+    },
+    {
+     "obs": 21,
+     "what": "what shows of each pocket type"
+    },
+    {
+     "obs": 22,
+     "what": "edge topstitching, low contrast"
+    },
+    {
+     "obs": 23,
+     "what": "stitch rows at cuffs and hem, turn-back cuffs"
+    },
+    {
+     "obs": 24,
+     "what": "buckle, keeper, loops, tip"
+    },
+    {
+     "obs": 25,
+     "what": "closing direction, dropped shoulder seam"
+    },
+    {
+     "obs": 16,
+     "what": "edge band at coat openings"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "material-knit-rib-lines-follow-form",
+   "title": "Indicate knit with a few rib lines that follow the form, short cross-ticks on rib bands, and a scalloped edge",
+   "vi": "Gợi chất len đan bằng vài đường gân chạy theo khối, nét ngắn ngang ở bo gân và mép lượn sóng",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make a scarf, cuff or mitten read as knitted without drawing stitches everywhere.",
+   "steps": [
+    "Decide the knit: rib (parallel columns) for scarves, cuffs and hems; stockinette (columns of small V marks) for a mitten back or sweater body.",
+    "Run rib lines along the length of the piece so they wrap round the form like contour lines; on a scarf ring they travel round the neck, on a hanging tail they run down it.",
+    "Draw only some of the ribs and break them: one or two lines are enough for a small part; keep them near edges, overlaps and the light-shadow border and let them fade in the open lit middle.",
+    "Where the rib meets a free edge, let the silhouette scallop slightly, one bump per rib; where the piece bends, let the lines converge into the fold.",
+    "Rib bands (cuff, hem, neck): two parallel curves joined by short straight ticks.",
+    "Stripes and pattern bands change direction with the cloth under a wrap; never leave them rigid.",
+    "A cable or chain column, if wanted, is one S-shaped link repeated down the column.",
+    "Body texture, if any: sparse dots and short dashes, none on the rib bands.",
+    "Keep the outline soft and round, with a visible thickness line at the edge."
+   ],
+   "why": "Rib fabric really is alternating raised and sunken columns that pull the cloth in, so a few lines along the columns state the structure; because they follow the surface they also describe the form, doing the work of shading. The scalloped edge and the choice of where to break the lines are the note-taker's extension of that structure, not a quoted rule.",
+   "pitfalls": [
+    "Rib lines drawn straight across a curved surface.",
+    "Uniform hatching over the whole piece.",
+    "Stitch marks at a scale too small to survive on screen.",
+    "Pattern tiles that ignore folds."
+   ],
+   "tools": [],
+   "params": {
+    "rib_lines_small_part": "1-2 (one tutorial)",
+    "ribs_drawn_on_a_scarf_tail": "3-4 of the 5-7 ribs across its width, each in 2-3 broken pieces (heuristic, not from source)",
+    "tick_spacing_on_bands": "about one tick per band-width (heuristic, not from source)",
+    "rib_types": "1x1 finer and more elastic than 2x2"
+   },
+   "requires": [
+    "cloth-scarf-wrap-and-fur-trim",
+    "line-material-weight-and-wrinkle-density"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "columns that pull in; used for cuffs, hems, scarves"
+    },
+    {
+     "obs": 28,
+     "what": "V columns, ridges, nubbly seed stitch"
+    },
+    {
+     "obs": 29,
+     "what": "two curves joined by short lines; dots and dashes"
+    },
+    {
+     "obs": 25,
+     "what": "one or two rib lines; S-link chain; stripes follow the wrap; mittens share knit texture"
+    },
+    {
+     "obs": 30,
+     "what": "knit marks in long runs following the folds"
+    },
+    {
+     "obs": 32,
+     "what": "cuff ribbing hinted with a thinned pen"
+    },
+    {
+     "obs": 34,
+     "what": "texture strokes placed along the light-shadow border"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "material-fur-closed-tuft-silhouette-terminator-ticks",
+   "title": "Draw fur trim as a closed silhouette of grouped tufts in a light line colour, with texture only along the shadow border",
+   "vi": "Vẽ viền lông bằng đường bao kín gồm các cụm lông chia nhóm, nét viền màu sáng, chỉ gợi sợi dọc ranh giới sáng tối",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make a fur cuff, collar or pom-pom read as soft pile in flat cel colour, and keep it fillable.",
+   "steps": [
+    "Draw the band first as a plain thick ring standing off the garment.",
+    "Replace its outer edge with tufts: curved, thick at the root and thin at the tip, grouped in twos, threes and singles, every tuft a different length, with clear gaps between groups.",
+    "Lean the tufts in varied directions for a rough fur, in one calm direction for a smooth one; let gravity pull the lower ones down.",
+    "Keep the stroke closed so the shape can be filled; add two or three separate tuft marks inside the shape.",
+    "Outline it in a light colour taken from the fur's own shadow tone, not the dark line colour used for skin and cloth.",
+    "Shade with one big soft-edged, curved shadow shape; serrate its edge with a few tuft cuts.",
+    "Add short strokes or dots only along that light-shadow border, following the pile; dots for pile that faces the viewer.",
+    "Put a darker tone only where the fur overlaps or is overlapped.",
+    "Highlights: none, or two or three weak drop-shaped marks on rounded tips.",
+    "Step back and delete marks until the big shape reads first."
+   ],
+   "why": "A hairy surface has no crisp contour and is densest at the root, so a broken, light-coloured, tufted edge says 'fur' while a smooth dark outline says 'rubber ring'; texture reads where light turns to shadow and is noise elsewhere.",
+   "pitfalls": [
+    "Strand-by-strand lines, or many hair-thin lines: they look like stray hairs.",
+    "Evenly spaced identical spikes (a saw blade).",
+    "Open radiating lines that the fill cannot close.",
+    "Strong highlights: the tufts turn into hard spikes.",
+    "Grey or black shadow on white fur."
+   ],
+   "tools": [],
+   "params": {
+    "tuft_grouping": "2s, 3s and singles, varied length, widely spaced",
+    "tufts_on_a_visible_cuff_edge": "7-11 (heuristic, not from source)",
+    "tuft_length": "0.4-1.0 of the band's thickness (heuristic, not from source)",
+    "interior_ticks": "3-5 along the shadow border (heuristic, not from source)",
+    "white_fur_shadow": "desaturated pink-purple from the surroundings (one tutorial), never neutral grey or black",
+    "outline_colour": "light, merged with the fill (one Japanese source)"
+   },
+   "requires": [
+    "cloth-scarf-wrap-and-fur-trim"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "bunches, thinner tips, light base, coloured shadow"
+    },
+    {
+     "obs": 31,
+     "what": "groups of 2, 3, 1; closed stroke for fills; soft curved shadow"
+    },
+    {
+     "obs": 32,
+     "what": "aligned versus clumped; radiating lines conflict with fills"
+    },
+    {
+     "obs": 33,
+     "what": "thick bundles, softened shadow edge, weak drop highlights"
+    },
+    {
+     "obs": 34,
+     "what": "strokes only along the boundary; dots facing the viewer"
+    },
+    {
+     "obs": 26,
+     "what": "light-coloured outline for fur"
+    },
+    {
+     "obs": 35,
+     "what": "second shadow only at overlaps"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "material-spec-table-for-winter-outfit",
+   "title": "Write a material table for the outfit: per material the line colour, fold softness, shadow edge, texture mark and whether it takes a highlight",
+   "vi": "Lập bảng chất liệu cho bộ đồ: mỗi chất liệu ghi màu nét, độ mềm của nếp, mép bóng, dấu gợi chất và có bóng sáng hay không",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Make wool, knit, fur, leather and metal look different from one another in flat colour, using the smallest set of cues.",
+   "steps": [
+    "Wool coat: wide rounded folds, few; firm edges with a thickness line; hard-edged form shadow; no highlight at all.",
+    "Knit scarf and mittens: round soft silhouette, rib lines along the form, shadow edge slightly softer or notched; no highlight.",
+    "Fur trim: tufted light-coloured outline, soft curved shadow, ticks on the shadow border; no highlight or a few weak drops.",
+    "Leather belt, boots: smoother outline, crisper folds, one soft-edged light shape placed for the light direction.",
+    "Metal and glossy plastic (buckle, buttons, hair clip): hard-edged dark and light shapes side by side, strong contrast, one small near-white spot.",
+    "Skin: fewest lines, clean shadow with a warmer, more saturated border; no highlight.",
+    "Hair: lock-shaped shadows and the designed gloss band.",
+    "Count the highlights over the whole figure and delete until only the glossy things have them.",
+    "Paint shadows first and highlights last."
+   ],
+   "why": "What separates materials is how they reflect: cloth scatters light and shows no bright spot, smooth hard surfaces mirror the source and need contrast. If every surface gets the same single shadow and no highlight, or every surface gets a highlight, the materials collapse into one. The leather row is the note-taker's reading of the reflection rule; the sources describe leather only briefly.",
+   "pitfalls": [
+    "A highlight on wool or knit - it becomes vinyl.",
+    "Highlights on many parts: the figure brightens and flattens.",
+    "The same shadow-edge treatment on fur as on metal.",
+    "Too much wrap-round light, which hides where the key is."
+   ],
+   "tools": [],
+   "params": {
+    "highlights_whole_figure": "eyes, hair gloss, and 3-7 small hardware glints (heuristic, not from source)",
+    "metal": "hard edges, high contrast",
+    "cloth": "no highlight"
+   },
+   "requires": [
+    "light-specular-spot-placement-by-material",
+    "line-material-weight-and-wrinkle-density",
+    "cloth-fold-budget-by-thickness-and-stiffness"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "cloth matte, metal specular, few highlights, shadows first"
+    },
+    {
+     "obs": 37,
+     "what": "gold trim hard-edged, high contrast"
+    },
+    {
+     "obs": 8,
+     "what": "skin rarely gets a highlight; hair three tones"
+    },
+    {
+     "obs": 33,
+     "what": "weak highlights on fur"
+    },
+    {
+     "obs": 19,
+     "what": "thick cloth, few wrinkles"
+    },
+    {
+     "obs": 26,
+     "what": "weight of the coat, light fur outline"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-four-step-tone-ladder-by-threshold",
+   "title": "Shade with a four-step ladder per colour - highlight, normal, first shadow, second shadow - switched by thresholds, with a per-part bias",
+   "vi": "Tô bóng theo thang bốn bậc cho mỗi màu - sáng gắt, màu thường, bóng 1, bóng 2 - chuyển bậc bằng ngưỡng, có độ lệch riêng từng bộ phận",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Move from 'one shadow tone everywhere' to the tone structure used for cel-look characters, while keeping every tone flat and hard-edged.",
+   "steps": [
+    "Give every palette entry four colours: highlight (optional), normal, first shadow, second shadow.",
+    "Compute a light value per surface point as half-Lambert: 0.5 * dot(normal, light) + 0.5.",
+    "First threshold: below it the point is in first shadow; this is the big shape.",
+    "Second threshold, much lower: below it the point takes the second shadow, which should come out as a narrow region on the side away from the light.",
+    "Multiply the light value by a per-part bias before thresholding (the shade-map idea): values under 1 push a part into shadow sooner (under a skirt, inside a sleeve), a value kept at 1 keeps a part clean (the face).",
+    "Take highlights from a separate term or a separate light direction, add a per-part highlight bias, and allow them only on materials that take one.",
+    "Cast shadows are computed separately and joined to the first-shadow region.",
+    "Allow a different key direction for the face than for the body when the face shadow looks ugly.",
+    "Keep the regions as three masks (highlight, first shadow, second shadow) so compositing can tint or soften them later."
+   ],
+   "why": "Production cel-look shaders and toon shaders share this structure because it reproduces what colour designation specifies on a model sheet: a named colour for each step of each part. Two tones per colour are the stated default; treating the second shadow and the highlight as the next things to add for more finish is the note-taker's inference.",
+   "pitfalls": [
+    "Adding tones everywhere: more than two tones per colour slows hand production and can break the anime look; keep the second shadow small.",
+    "Soft blends between steps on hard materials.",
+    "Letting the same thresholds serve the face and the clothes.",
+    "Highlight that slides over wool."
+   ],
+   "tools": [
+    "half-Lambert",
+    "threshold per step",
+    "shade-map bias",
+    "mask pass"
+   ],
+   "params": {
+    "half_lambert": "0.5 * N.L + 0.5 (from the source)",
+    "first_shadow_threshold": "0.45-0.55 (heuristic, not from source)",
+    "second_shadow_threshold": "0.15-0.25 (heuristic, not from source)",
+    "highlight_threshold": "0.92-0.97, glossy materials only (heuristic, not from source)",
+    "second_shadow_area": "under about 10% of the figure (heuristic, not from source)",
+    "tones_default": "2 per colour"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "light-terminator-ellipse-on-round-forms"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "four steps by threshold; shade map; RGB masks"
+    },
+    {
+     "obs": 39,
+     "what": "half-Lambert; second shadow narrow, away from light; face and body lights"
+    },
+    {
+     "obs": 40,
+     "what": "base / 1st shade / 2nd shade, step and feather"
+    },
+    {
+     "obs": 41,
+     "what": "thresholds per colour, moved highlights, painted chin shadow"
+    },
+    {
+     "obs": 49,
+     "what": "two tones per colour as the film-style default"
+    },
+    {
+     "obs": 5,
+     "what": "light, mid, dark swatches"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-second-shadow-in-unlit-pockets",
+   "title": "Place the second shadow where neither the key nor the bounce arrives: under overlaps, inside openings, along the outer contour of the first shadow",
+   "vi": "Đặt bóng 2 ở nơi cả ánh sáng chính lẫn ánh phản xạ đều không tới: dưới chỗ chồng lớp, trong các khe hở, dọc mép ngoài của bóng 1",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Add depth and a sense of layered clothing with a small amount of a darker tone, without making the figure heavy.",
+   "steps": [
+    "Finish the first shadow and adjust its colour.",
+    "Mark the pockets: under the chin and jaw on the neck or scarf; under the hair mass on forehead, neck and shoulders and between back hair and head; inside the ear; directly under the scarf ring on the coat and between scarf layers; under the belt's lower edge and under pocket flaps; inside sleeve openings and under cuffs; armpit and the strip between arm and torso; deepest fold valleys; under the hem on the legs; the dark side of hands.",
+    "Rule of thumb for code: second shadow = a point that is in form shadow and also inside a cast shadow, or inside an opening.",
+    "Shape each as a narrow band hugging the occluder's edge, wider where the gap is deeper.",
+    "On large shadowed forms, alternatively run it along the first shadow's outer contour and leave the inside at the first tone, which then reads as bounce light.",
+    "Take its hue from the first shadow under it (blue shadow, bluer second; skin shadow, redder second).",
+    "Leave a gradient or the plain first tone between second shadow and light; never let the second shadow touch the lit colour along a long edge.",
+    "Stop when the figure starts to look heavy; flat-filled second shadow is the usual cause."
+   ],
+   "why": "The darkest places on a figure are those shielded from both the direct light and the ambient light; marking only those with a deeper tone tells the eye which layer lies on which, which is exactly the information a single shadow tone cannot carry.",
+   "pitfalls": [
+    "Second shadow as a uniform darker copy of the first.",
+    "Putting it on open surfaces that would receive bounce.",
+    "A different hue family from the shadow beneath.",
+    "Too much of it: the whole image darkens."
+   ],
+   "tools": [],
+   "params": {
+    "band_width_under_an_edge": "0.04-0.08 head height (heuristic, not from source)",
+    "share_of_shadow_area": "about a fifth to a third of the first shadow, not more (heuristic, not from source)",
+    "order": "1st shadow, colour adjust, 2nd shadow, gradient, bounce"
+   },
+   "requires": [
+    "light-occlusion-contact-accents",
+    "colour-cloth-overlap-and-lining-shadows",
+    "light-cast-shadow-part-onto-part"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "definition, placement list, hue follows, order"
+    },
+    {
+     "obs": 37,
+     "what": "along the first shadow's contour; ribbon cast shadow, inner trousers; heavy if flat"
+    },
+    {
+     "obs": 15,
+     "what": "shielded from direct and ambient = darkest"
+    },
+    {
+     "obs": 35,
+     "what": "second shadow limited to overlaps"
+    },
+    {
+     "obs": 39,
+     "what": "second shadow as a narrow region away from the light"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-shadow-ramp-hue-shift-by-base-hue",
+   "title": "Derive each shadow colour by shifting hue in a direction set by the base hue, raising saturation and lowering value moderately - never by darkening alone",
+   "vi": "Tạo màu bóng bằng cách dịch sắc độ theo hướng do màu gốc quy định, tăng bão hoà và hạ độ sáng vừa phải - không bao giờ chỉ làm tối",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Fill the palette file's shadow tones so that shadows look clean and coloured instead of grey or dirty, and belong to the scene.",
+   "steps": [
+    "Start from the normal colour; if it is very dark, lighten it first so the shadow has room.",
+    "Shift hue: reds and blues toward purple; yellows and yellowish reds toward orange; greens and cyan-leaning blues toward blue; skin a little toward red.",
+    "Move down and to the right on the picker: lower value moderately and raise saturation a little. Do not change one property alone.",
+    "Do not apply the same darkening amount to every colour: light colours get a lighter shadow, dark colours a slightly deeper one; judge each pair by eye against the background board.",
+    "White things take a tinted shadow (blue under open sky, the environment's colour otherwise), with some saturation, never neutral grey; black things are an off-black with red or blue in it.",
+    "Second shadow: continue in the same hue direction (professional ramps get redder as they deepen for warm bases) and lower value again.",
+    "Pull every shadow slightly toward the scene's ambient colour: sky blue outdoors, and lighter and bluer over snow where bounce is strong.",
+    "Optionally put a thin saturated warm edge where shadow meets light on skin.",
+    "Light-side tone, if used, leans toward yellow."
+   ],
+   "why": "Lowering brightness only moves the colour toward black, and uniform darkening looks as if grey had been mixed in; real shadows are lit by sky and bounce, so their hue differs from the lit colour. A colour designer names clean shadows as the mark of her studio's colour.",
+   "pitfalls": [
+    "Value-only shadow: blackish and dull.",
+    "Saturation pushed further at every step while hue stays fixed.",
+    "Pure grey shadow on white; pure black anywhere.",
+    "A multiply colour of pure grey."
+   ],
+   "tools": [
+    "HSV picker",
+    "multiply layer in one tinted colour as a quick check"
+   ],
+   "params": {
+    "hue_direction": "red, blue -> purple; yellow, yellow-red -> orange; green, cyan-blue -> blue; skin -> red",
+    "first_shadow": "hue 8-20 deg in that direction, value x0.72-0.82, saturation x1.10-1.25 (heuristic, not from source)",
+    "second_shadow": "same direction again, value x0.52-0.62 of the base (heuristic, not from source)",
+    "white_shadow": "S 0.10-0.20, hue from sky or environment (heuristic, not from source)",
+    "over_snow": "shadows lighter and bluer"
+   },
+   "requires": [
+    "colour-warm-cool-contrast",
+    "colour-measure-value-by-luminance"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "faults and hue directions"
+    },
+    {
+     "obs": 43,
+     "what": "professional ramp redder as it deepens; light toward yellow"
+    },
+    {
+     "obs": 44,
+     "what": "darker and more saturated; sky and ground; snow"
+    },
+    {
+     "obs": 46,
+     "what": "not the same amount; shift hue, raise saturation; background is the reference"
+    },
+    {
+     "obs": 48,
+     "what": "shift hue, lower lightness slightly; warm saturated border"
+    },
+    {
+     "obs": 30,
+     "what": "white fur shadow from the environment, not grey"
+    },
+    {
+     "obs": 15,
+     "what": "neutral desaturated blue shadow under warm sun; saturated edge on skin"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-shadow-shapes-lit-islands-and-separation",
+   "title": "Design the first-shadow shapes: set the amount by purpose, cut lit islands into shadowed sides, separate same-coloured parts by light, and keep cast edges crisp",
+   "vi": "Thiết kế hình bóng 1: lượng bóng theo mục đích, khoét các đảo sáng trong mặt tối, tách hai bộ phận cùng màu bằng ánh sáng, giữ mép bóng đổ sắc",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Turn an automatically computed 'side that faces away' into shadow shapes that describe form and layering.",
+   "steps": [
+    "Choose the amount: a design-display or front pose gets little shadow; a dramatic shot gets much.",
+    "Never leave a whole side as one unbroken shadow: cut lit islands on forms that bulge toward the light inside it (front hair tufts, tops of fingers, the near edge of a sleeve, the top of a fold ridge).",
+    "Where two parts share a colour (sleeve against coat, scarf tail against scarf ring), light the nearer one or shadow the farther one so a tone edge separates them.",
+    "Cast shadows state layering and are kept hard: hair on forehead and cheek, chin on neck or scarf, scarf on coat, collar and buttons on cloth, arm on body, cuff on mitten, flap on coat, belt on skirt.",
+    "Round the cast shadow over round forms (an arc over a head, an ellipse round a limb).",
+    "Notch the edge by material: W or zig-zag cuts on a soft scarf, straight facets on stiff cloth, tuft cuts on fur.",
+    "Soften or thin a cast shadow as it gets farther from what casts it.",
+    "Add bounce from below (snow, pale ground) as a lighter strip on undersides."
+   ],
+   "why": "A shadow computed from the normal alone gives one smooth terminator per solid and nothing else, which is what makes a figure look like a shaded diagram; drawn anime shadows are designed shapes whose edges carry information about overlaps and materials.",
+   "pitfalls": [
+    "Half the figure uniformly dark (flat).",
+    "Cast shadows missing, so layers look glued together.",
+    "Every shadow edge equally smooth regardless of material.",
+    "So many islands that the big light-dark read is lost."
+   ],
+   "tools": [],
+   "params": {
+    "lit_islands_per_shadowed_side": "2-4 (heuristic, not from source)",
+    "cast_shadow_edge": "crisp for hair, collar, buttons; wrinkle shadows may be soft"
+   },
+   "requires": [
+    "colour-cloth-shadow-mass-then-carve",
+    "light-cast-shadow-part-onto-part",
+    "light-figure-standing-shadow-checklist"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "amount by purpose, lit tufts and finger tops, sleeve versus scarf, W notches, bounce"
+    },
+    {
+     "obs": 48,
+     "what": "crisp shadows from hair, collar, buttons"
+    },
+    {
+     "obs": 47,
+     "what": "large shadow shapes with strong contrast in the anime style"
+    },
+    {
+     "obs": 41,
+     "what": "chin and armpit shadows as a convention"
+    },
+    {
+     "obs": 15,
+     "what": "cast versus form shadow"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-highlight-shapes-fixed-in-settei",
+   "title": "Treat highlights as designed shapes fixed on the model sheet: few, on glossy things only, nudged toward the upper lit side, the same in every frame",
+   "vi": "Coi bóng sáng là hình đã thiết kế sẵn trên settei: ít, chỉ ở vật bóng, lệch về phía trên hứng sáng, giống nhau ở mọi khung hình",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Add the sparkle that marks finished anime art without scattering light marks or making cloth look plastic.",
+   "steps": [
+    "List the parts that may carry a highlight: eyes, hair gloss band, metal and glossy hardware (buttons, buckle, clips).",
+    "Draw each highlight's shape on the settei with its position on the part.",
+    "Offset it from the physically correct spot toward the upper left or upper right, on the key's side.",
+    "Hair: one broken band round the head plus, if wanted, a gradient at the tips and at the crown.",
+    "Eyes: the catch lights plus the extra iris colours; this is where the most layers are allowed.",
+    "Hardware: one small hard-edged near-white mark per piece, with a dark mark beside it for contrast.",
+    "Cheeks: a soft red gradient instead of a highlight.",
+    "Wool, knit, fur, skin: none.",
+    "Keep count and shapes constant from frame to frame; they may slide slightly with the view but do not appear and vanish."
+   ],
+   "why": "In hand-drawn anime the highlight is part of the design and is not recomputed from the lighting, which keeps it stable and readable; highlights belong to specular materials, and when many parts have them the figure only gets brighter and flatter.",
+   "pitfalls": [
+    "No highlights except in the hair: hardware looks like paper.",
+    "A computed specular that crawls over cloth.",
+    "Identical marks on both eyes regardless of the light."
+   ],
+   "tools": [],
+   "params": {
+    "placement": "shifted to upper left or upper right of the physical position",
+    "hair_tones": "midtone, shadow, highlight",
+    "eye_layers": "four or more",
+    "hardware_glint_size": "0.2-0.3 of the button's radius (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-highlight-and-rim-light",
+    "light-eye-catch-light",
+    "hair-anime-shade-shapes-and-gloss-band"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "highlight shape is part of the design; hair three tones; skin rarely"
+    },
+    {
+     "obs": 41,
+     "what": "highlight moved to upper right or left; eye gloss painted in"
+    },
+    {
+     "obs": 36,
+     "what": "cloth takes none; limit to few places"
+    },
+    {
+     "obs": 47,
+     "what": "hair tip and crown gradient, cheek gradient, iris colours"
+    },
+    {
+     "obs": 39,
+     "what": "highlight from its own light direction"
+    },
+    {
+     "obs": 37,
+     "what": "hard highlights on gold trim"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "line-partial-colour-trace-by-part-and-light",
+   "title": "Colour-trace selectively: keep dark lines for structure and eyes, tint the rest toward their fills, lighten fur and lit-side lines, and soften the line over a background",
+   "vi": "Tô màu nét có chọn lọc: giữ nét đậm cho cấu trúc và mắt, phần còn lại ngả theo màu tô, làm sáng nét lông và nét phía hứng sáng, làm dịu nét khi có nền",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Remove the 'vector outline' look and add finish through line colour alone.",
+   "steps": [
+    "Decide, part by part on the settei, which lines stay as the solid dark line and which become colour trace.",
+    "Keep dark: the silhouette of the head and body, lash lines (black with a little brown), main costume edges.",
+    "Colour-trace: interior detail lines (seams, stitch lines, rib lines, fold lines), lines between two areas of the same colour, the boundary of blush and lips.",
+    "Fur and fluffy knit: outline in a light colour drawn from the fill's shadow tone so the edge melts into the fill.",
+    "On the side the key strikes, warm and lighten the line.",
+    "Shadow and highlight shapes get no line at all.",
+    "When the character stands on a painted background, lighten the whole line a step or lower its opacity so it does not sit on top like a sticker.",
+    "Thin or drop the outline in chosen small areas (round the eyes, the nose)."
+   ],
+   "why": "A single dark line of one colour round every shape is the signature of flat vector art. Productions decide colour trace per part with the character designer, and compositing lightens the line during character processing so line and fill read as one surface. Which lines to keep dark is the note-taker's proposal; the sources say only that the choice is made part by part.",
+   "pitfalls": [
+    "Tracing everything: the figure loses structure and floats.",
+    "Detail lines as dark as the contour, which makes seams look like cracks.",
+    "Black outline on fur."
+   ],
+   "tools": [
+    "outline width map",
+    "per-stroke colour"
+   ],
+   "params": {
+    "detail_line_colour": "between the part's first and second shadow colours (heuristic, not from source)",
+    "line_lightening_over_background": "value +10-15% or opacity 80-90% (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-coloured-line-art",
+    "colour-hold-by-depth-and-effect",
+    "line-three-weight-classes-by-role"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "part of the solid line made colour trace, decided with the character designer"
+    },
+    {
+     "obs": 47,
+     "what": "line opacity or brightness adjusted; colour trace per part; lashes with brown"
+    },
+    {
+     "obs": 26,
+     "what": "fur outlined in a light colour"
+    },
+    {
+     "obs": 15,
+     "what": "line reddened where light strikes"
+    },
+    {
+     "obs": 51,
+     "what": "line lighter after character processing"
+    },
+    {
+     "obs": 40,
+     "what": "outline width map near the eyes"
+    },
+    {
+     "obs": 8,
+     "what": "shadow and highlight shapes lineless"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-character-processing-gradients-then-diffusion",
+   "title": "Finish in compositing: per-part gradients and line softening on the character first, then place it, then diffusion, glow and a grade over the whole frame",
+   "vi": "Hoàn thiện ở khâu ghép hình: gradient theo từng bộ phận và làm dịu nét cho nhân vật trước, đặt lên nền, rồi mới khuếch tán, toả sáng và chỉnh màu toàn khung",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Add the last layer of finish that flat fills cannot give, without redrawing anything.",
+   "steps": [
+    "Character processing on the character alone: lighten or tint the line; add a soft gradient inside chosen parts through their masks - hair darker at the crown or lighter at the tips, a blush on the cheeks, a slow light-to-dark gradient down the coat and scarf.",
+    "Optional texture: paste a pattern or a faint cloth texture into a garment through its matte.",
+    "Place the processed character over the background; add a multiply gradient on its dark side and a screen-type light on its lit side.",
+    "Add a thin light wrap from the background's colour on the edge facing the bright part of the scene.",
+    "Blur background layers by depth; keep the character sharp, or blur a copy slightly and erase it back over the face.",
+    "Diffusion: blurred copy of the whole frame at low opacity.",
+    "Glow: blurred, curve-darkened copy on Screen so only bright areas bloom.",
+    "Grade last: compress contrast and saturation a little, tint shadows toward the scene's blue, add faint noise.",
+    "Keep every effect weakest over the face."
+   ],
+   "why": "Gradients, softened lines and shared haze are how photography makes hard-edged cels and a painted background look as if they were in the same air; because they are applied through part masks they add tonal detail to large flat areas at almost no cost.",
+   "pitfalls": [
+    "Diffusion or glow strong enough to wash the colours out.",
+    "Gradients inside small parts (they read as dirt).",
+    "Effects over the eyes and mouth.",
+    "Grading before the character is placed."
+   ],
+   "tools": [
+    "part masks",
+    "Gaussian blur",
+    "Screen and Multiply layers",
+    "tone curve"
+   ],
+   "params": {
+    "diffusion_opacity": "20-40% of a blurred copy (one tutorial)",
+    "glow_opacity": "20-40% on Screen after darkening the copy (same tutorial)",
+    "multiply_overlay_add": "about 20-40% / 20-30% / 20-30% in one illustration lesson",
+    "gradient_strength_inside_a_part": "5-12% value change end to end (heuristic, not from source)",
+    "order": "character processing -> place on background -> blur -> grade"
+   },
+   "requires": [
+    "comp-photography-pass-order",
+    "comp-stacked-blur-glow-colour-falloff",
+    "gp-layer-to-view-layer-passes"
+   ],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "order: character processing, place, blur, grade; line lighter"
+    },
+    {
+     "obs": 52,
+     "what": "hair and costume gradients, pasted textures, roughened line"
+    },
+    {
+     "obs": 50,
+     "what": "diffusion and glow at 20-40%; blush; light gradient"
+    },
+    {
+     "obs": 49,
+     "what": "blurred copy erased over the face; multiply and screen; noise"
+    },
+    {
+     "obs": 53,
+     "what": "gradients planned at drawing, line weight varied in photography, layer between character and background"
+    },
+    {
+     "obs": 47,
+     "what": "gradients at hair tips, crown and cheeks"
+    },
+    {
+     "obs": 3,
+     "what": "finishing special effects add volume and texture"
+    },
+    {
+     "obs": 48,
+     "what": "weak multiply, overlay and add layers"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-snow-trees-detail-to-carry-the-character",
+   "title": "Raise the background to the character's level: layered snow-laden trees in three tones, staggered and overlapped, with mist between planes and colours shared with the character's shadows",
+   "vi": "Nâng nền lên ngang tầm nhân vật: các lớp cây phủ tuyết ba bậc màu, đặt so le và chồng nhau, có sương giữa các lớp và dùng chung màu với bóng của nhân vật",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Stop the character from floating on a flat backdrop.",
+   "steps": [
+    "Give every background form three tones (base, light, shadow) instead of one flat fill.",
+    "Snow on trees: clumps sitting on the branches, thickest in the forks, bending branches down; a mound round each trunk; whitish stripes of snow on the trunks.",
+    "Snow colour: tinted, blue in shadow; pure white only as small sunlit spots.",
+    "Place trees on separate layers; stagger the bases so no two share a line and let some overlap.",
+    "Step the planes back: nearer trees darker, more saturated and detailed; farther ones lighter, greyer, cooler and simpler, with snow in a bluish grey.",
+    "Airbrush mist in the sky's colour between planes.",
+    "Sky in three value bands, lightest at the horizon.",
+    "Keep the background richer in texture than the character but lower in contrast and softer in edge.",
+    "Tie the two together: use the background's sky colour in the character's shadows, the snow's colour in the bounce light, and give the character a contact shadow on the snow."
+   ],
+   "why": "Backgrounds in anime normally hold more detail than the characters; a character with designed detail standing on a two-colour backdrop looks pasted on, and the colour designer's reference for character colour is the background art itself.",
+   "pitfalls": [
+    "Flat single-colour tree silhouettes behind a shaded character.",
+    "Large pure-white snow areas that blow out.",
+    "Trees evenly spaced on one baseline.",
+    "A background sharper or more contrasted than the character."
+   ],
+   "tools": [],
+   "params": {
+    "tones_per_form": "3",
+    "sky_bands": "3 (2 in low light)",
+    "tree_planes": "3 or more, each on its own layer (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-pine-tree-tiers",
+    "scene-snow-ground-values",
+    "scene-atmospheric-perspective-per-plane",
+    "scene-background-subordinate-to-character"
+   ],
+   "evidence": [
+    {
+     "obs": 54,
+     "what": "three tones, snow clumps, staggered bases, depth, mist, sky bands"
+    },
+    {
+     "obs": 49,
+     "what": "backgrounds more detailed than characters; blur by depth"
+    },
+    {
+     "obs": 46,
+     "what": "background art is the colour reference"
+    },
+    {
+     "obs": 2,
+     "what": "colour and art must be coordinated"
+    },
+    {
+     "obs": 26,
+     "what": "snow as a secondary light source"
+    },
+    {
+     "obs": 44,
+     "what": "shadows over snow bluish and lighter"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "check-detail-level-audit-of-a-character-frame",
+   "title": "Audit a character frame for 'detail level' with a fixed checklist before showing it",
+   "vi": "Rà soát 'độ chi tiết' của một khung hình nhân vật theo bảng kiểm cố định trước khi đưa ra",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Judge a rendered frame against finished TV anime art on concrete points instead of a general impression.",
+   "steps": [
+    "Construction: does every garment show how it closes and where it is sewn (closing edge, buttons on a grid, seams, pockets, belt hardware)?",
+    "Empty areas: is there any large fill with no structural mark inside?",
+    "Density: is there a clear dense frame round the face and at least one calm resting area?",
+    "Materials: can wool, knit, fur, leather and metal be told apart with the colour removed (by line and edge) and with the line removed (by tone)?",
+    "Tones: does each colour show a normal and a first shadow, and do the unlit pockets show a second shadow?",
+    "Shadow colour: is any shadow just a darker or greyer version of its base?",
+    "Cast shadows: hair on face, chin on neck, scarf on coat, arm on body, cuff on hand, flap and belt on coat - all present and crisp?",
+    "Highlights: only on glossy things, few, and the same shapes as on the settei?",
+    "Line: is the detail line lighter than the contour, fur outlined light, eyes the darkest line?",
+    "Background: three tones per form, layered depth, lower contrast than the character, and shared ambient colour?",
+    "Finish: gradients in hair and cheeks, diffusion and glow present but weak on the face?",
+    "Stability: step through neighbouring frames and confirm that every detail keeps its count and its place on the surface.",
+    "Count colour regions and compare with the budget."
+   ],
+   "why": "'Not detailed enough' is the sum of several separate absences - construction, material cues, tone steps, designed highlights, background depth, compositing - and each has to be checked on its own because fixing one does not fix the others. The list is assembled by the note-taker from the separate sources; no single page gives it.",
+   "pitfalls": [
+    "Answering the complaint by adding marks everywhere.",
+    "Checking a single frame only.",
+    "Judging at full zoom and never at thumbnail size."
+   ],
+   "tools": [
+    "greyscale view",
+    "line-only view",
+    "fill-only view",
+    "region count"
+   ],
+   "params": {
+    "checks": "13"
+   },
+   "requires": [
+    "design-small-size-readability-pass",
+    "colour-squint-and-greyscale-check"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "construction lines of a tailored garment"
+    },
+    {
+     "obs": 11,
+     "what": "uniform density is flat"
+    },
+    {
+     "obs": 36,
+     "what": "materials by reflection"
+    },
+    {
+     "obs": 38,
+     "what": "tone steps"
+    },
+    {
+     "obs": 42,
+     "what": "shadow colour faults"
+    },
+    {
+     "obs": 45,
+     "what": "cast shadow list"
+    },
+    {
+     "obs": 8,
+     "what": "fixed highlight shapes and lock counts"
+    },
+    {
+     "obs": 54,
+     "what": "background tones and depth"
+    },
+    {
+     "obs": 50,
+     "what": "finishing passes"
+    },
+    {
+     "obs": 9,
+     "what": "region count"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "pitfall-flat-vector-look-causes",
+   "title": "Recognise the causes of a cheap, flat or unfinished look and the single fix for each",
+   "vi": "Nhận ra các nguyên nhân khiến hình trông rẻ, phẳng hoặc dở dang và cách sửa tương ứng",
+   "area": "color",
+   "kind": "pitfall",
+   "goal": "Diagnose quickly why a clean, correct drawing still reads as a simple vector cartoon.",
+   "steps": [
+    "Uniform density (all sparse or all busy): concentrate detail round the face and one costume zone, leave rest areas.",
+    "Garments as blank shells: add closing edge, seams, pockets, hardware.",
+    "One shadow tone used identically on every material and no cast shadows: add cast shadows first, then a second tone in unlit pockets.",
+    "Shadow made by darkening: shift hue, raise saturation, tie to the sky colour.",
+    "A whole side in one unbroken shadow: cut lit islands, separate same-coloured parts.",
+    "No highlights, or highlights on cloth: put a few fixed ones on eyes, hair and hardware only.",
+    "Every material with the same smooth outline: tuft the fur, scallop the knit, keep wool edges firm.",
+    "One dark line colour everywhere: partial colour trace, light fur line.",
+    "Flat backdrop behind a shaded figure: three tones per background form, layered depth, shared ambient colour.",
+    "No compositing: add part gradients, diffusion, glow.",
+    "Details that jump between frames: anchor them to the surface and fix their counts.",
+    "Overcorrection: too many tones and texture everywhere break the anime look as surely as emptiness does."
+   ],
+   "why": "Each of these is a missing layer of information (construction, material, layering, light colour, atmosphere); the viewer reads the absence as cheapness even when proportions and line are correct.",
+   "pitfalls": [
+    "Fixing by adding line count alone.",
+    "Adding all fixes at full strength at once."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [
+    "check-detail-level-audit-of-a-character-frame"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "uniform density looks flat; overdrawing clutters"
+    },
+    {
+     "obs": 12,
+     "what": "detail everywhere equals none"
+    },
+    {
+     "obs": 42,
+     "what": "blackish and grey shadows"
+    },
+    {
+     "obs": 45,
+     "what": "a whole side in shadow looks flat"
+    },
+    {
+     "obs": 36,
+     "what": "too many highlights flatten"
+    },
+    {
+     "obs": 49,
+     "what": "more tones risk breaking the anime look"
+    },
+    {
+     "obs": 16,
+     "what": "base-colour-only accessories look unappealing"
+    },
+    {
+     "obs": 46,
+     "what": "uniform darkening looks grey"
+    },
+    {
+     "obs": 13,
+     "what": "loud designs are hard to look at"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "settei",
+   "def": "The set of design sheets made in pre-production (character, prop, art and colour settings) that every later department copies from; for a character: construction, turnaround, expressions, poses, call-outs and colour model."
+  },
+  {
+   "name": "colour-model-tone-ladder",
+   "def": "The named colours one part of a character takes at each lighting step: highlight, normal, first shadow, second shadow, plus its line colour."
+  },
+  {
+   "name": "ichi-gou-kage-ni-gou-kage",
+   "def": "First shadow and second shadow: the main hard-edged shadow tone, and a darker tone reserved for places that neither the key light nor bounce light reaches."
+  },
+  {
+   "name": "so-mitsu-density-contrast",
+   "def": "The contrast between densely drawn and sparsely drawn areas; the eye goes to whichever of the two is in the minority."
+  },
+  {
+   "name": "qualifier-detail",
+   "def": "One of the few distinct traits that identify a character and therefore receive most of the design effort and never change."
+  },
+  {
+   "name": "line-budget",
+   "def": "The number of lines and colour regions a design may carry given that each is redrawn in every frame; measurable by counting single-colour regions after edge detection."
+  },
+  {
+   "name": "gorge-line",
+   "def": "The short seam where the collar is joined to the lapel of a coat or jacket, sitting at about collarbone height."
+  },
+  {
+   "name": "topstitching-edge-band",
+   "def": "A visible row of stitches set just inside a garment edge to hold it flat; in drawing, a low-contrast second line inside hems, cuffs, flaps and front edges that shows the cloth's thickness."
+  },
+  {
+   "name": "rib-wale",
+   "def": "One raised or sunken vertical column of a ribbed knit; ribs run along the length of a scarf or round a cuff and are what the artist's rib lines stand for."
+  },
+  {
+   "name": "iro-trace-colour-trace",
+   "def": "Painting a line in a colour close to its neighbouring fill instead of the solid dark line, decided part by part on the design."
+  },
+  {
+   "name": "character-processing",
+   "def": "The compositing step applied to the character level alone before it meets the background: lightening the line, adding gradients through part masks, pasting textures."
+  },
+  {
+   "name": "half-lambert-threshold",
+   "def": "Shading value 0.5 * N.L + 0.5 compared against one threshold per tone step to choose normal, first shadow or second shadow."
+  }
+ ],
+ "apply_to_code": [
+  "Palette file: extend every colour key from [base, shade] to [base, shade, deep] plus a trace-line colour, and add a highlight only for glossy keys (eye, hair, button, buckle). Generate shade and deep from base with the hue-shift rule - red coat toward purple-red, teal scarf toward blue, brown hair and skin toward red, white fur toward a blue-lavender tint with saturation kept above zero - at about value x0.77 and x0.57 and saturation x1.15 and x1.2 (heuristic, not from source); then pull every shade 5-10% toward the sky colour of the background (heuristic, not from source). The rig's shade call already takes a tone name, so the second shadow is one more call with the deep tone.",
+  "Second shadow regions: compute them as (form shadow of the lofted solid) intersected with (cast shadow from another solid), plus fixed occlusion bands 0.04-0.08 head wide (heuristic, not from source): directly under the scarf ring on the coat, under the chin on the scarf, under the belt's lower edge, under each pocket flap, inside both sleeve openings behind the fur cuffs, between arm and torso, between hair mass and shoulders, between overlapping scarf layers, and a crescent on the unlit side of each button. Also threshold each solid a second time: with half-Lambert h = 0.5*N.L + 0.5 keep the present terminator near h = 0.5 and add the deep tone where h < 0.2 (heuristic, not from source). Cap deep at roughly 10% of the figure's area (heuristic, not from source).",
+  "Coat details stored in coat surface coordinates (height y, longitude lon with 0 at the centre front) so they turn with the body; all positions below are starting values (heuristic, not from source): (a) closing edge: a line from the scarf down to the hem at lon about +12 deg on the wearer's left (right panel on top for a woman's coat), with a deep-tone strip one line-width wide beside it; (b) six buttons in two columns at lon about +-10 deg, rows at one third and two thirds of the neck-to-belt height and one row 0.5 head below the belt; (c) lapel fold line and gorge notch just below the scarf at collarbone height; (d) armhole seam as a ring at each shoulder point, drawn only where the surface faces the camera; (e) one dart line per side from chest to belt at lon about +-35 deg; (f) flap pockets centred at lon about +-50 deg, top edge 0.35 head below the belt, 0.5 head wide and 0.18 head tall, each with a cast-shadow strip under its lower edge; (g) an edge band: a second line 0.03-0.05 head inside the hem, the cuffs, the flaps and the front edge; (h) a back vent line from the hem up one third of the skirt at lon 180 deg. Draw (g) and the darts in the detail weight class and in the trace colour, not the dark line.",
+  "Belt: keep the lofted band and add, in the same surface coordinates, a buckle at the closing edge (a rounded frame about 1.3x the belt's height, an inner hole in the deep tone, a prong line), a keeper loop one buckle-width past it, the free end emerging from the keeper with a shaped tip and two or three punched dots, and belt loops as narrow vertical rectangles at lon about +-60 deg and 180 deg (heuristic, not from source). Buckle and buttons are the only coat parts that get a highlight: a hard-edged near-white mark 0.2-0.3 of the button radius (heuristic, not from source), offset toward the upper side of the key light and fixed in the part's own coordinates so it never crawls.",
+  "Scarf ribs: add rib lines as surface curves of constant cross-position running along the scarf's length - round the neck on the ring, down the spine on each ribbon tail. Across a tail's width assume 5-7 ribs and draw 3-4 of them (heuristic, not from source), each cut into two or three pieces: keep the pieces that lie within about 15% of the width from an edge, next to an overlap, or within 0.05 head of the terminator, and drop those in the open lit middle (heuristic, not from source). Use the detail weight with tapered ends and the trace colour. Scallop the free end of each tail with one bump per rib before the fringe, and add a thickness line just inside the long edges. Keep the existing stripes perpendicular to the ribs and let them rotate under the wrap.",
+  "Fur cuffs: replace the capsule outline with a closed tuft polygon generated once per cuff from a seeded list in the cuff's own (angle, length) coordinates so it turns with the wrist and never boils: 7-11 tufts on the visible half-ring (heuristic, not from source), grouped 3-2-1-3-2 with gaps, lengths 0.4-1.0 of the band's thickness (heuristic, not from source), each a curved wedge leaning up to 25 deg off the radial direction and sagging on the underside. Stroke it with the fur key's shade colour lightened, at about 0.6 of the form weight (heuristic, not from source), not the dark line. Shade with one curved region whose edge is serrated by 3-5 tuft-shaped cuts, add 3-5 short tapered ticks along that edge only, use the deep tone only for the cuff's cast shadow on mitten and sleeve, and give it no highlight.",
+  "Mittens: over the rounded hand solid add the thumb's root seam, one curved seam over the knuckle line, and a column of 3-5 small V marks on the back of the hand in the trace colour (heuristic, not from source); if a rib cuff shows under the fur, two parallel curves joined by short ticks. No highlight; shadow edge notched like the scarf's.",
+  "First-shadow shape pass after the automatic regions are built: (1) subtract 2-4 lit islands per shadowed side (heuristic, not from source) - front hair tufts, the upper ridge of each sleeve and fold, the near edge of the scarf tail; (2) where sleeve and torso or tail and ring share a palette key and overlap on screen, force a tone edge by shading the farther one; (3) notch the scarf's terminator with W cuts and leave the coat's terminator in straight facets; (4) keep all cast-shadow edges hard and add the missing casts: scarf tails and arm onto the coat, cuff onto mitten, belt onto skirt, flaps onto coat, hair onto forehead and scarf.",
+  "Lines: give each stroke one of three colour roles in addition to its weight class - structure (dark line: head and body silhouette, lashes), trace (interior seams, ribs, folds, edge bands: a colour between the part's shade and deep), soft (fur and fringe outlines: lightened shade). On the lit side raise the outline's value; when the painted background is present raise all character line values a step (heuristic, not from source). Rim light stays a sparse compositing effect: three or four runs only (hair crown, far shoulder, far sleeve, one scarf tail) in the sky's pale colour, plus a weaker cool strip from below for snow bounce, never round the whole silhouette (heuristic, not from source).",
+  "Detail budget per region for the neutral pose, as counts a test can assert (heuristic, not from source): hair 10-14 silhouette locks, 5-8 interior lines, 5-7 gloss pieces, 4-6 shadow shapes; scarf ring 3 wrap lines, 6-10 rib pieces, 1 knot; each tail 2-3 stripes, 4-6 rib pieces, 7-9 fringe strands; coat above the belt: closing edge, 2 lapel lines, 4 buttons, 2 armhole seams, 2 darts, 2-3 folds; belt: buckle of 3 shapes, keeper, 2 visible loops, free end; coat below the belt: 2 buttons, 2 flaps, hem band, 3-4 pipe folds; each sleeve 2-3 folds and a cuff strap; each fur cuff 7-11 tufts and 3-5 ticks; each mitten 2 seams and 3-5 V marks; highlights on the whole figure: eyes, hair band, 6 buttons, 1 buckle. Then count single-colour regions of the flat render after edge detection and aim for 100-140 (heuristic, not from source); the count must come out equal on neighbouring frames of a hold."
+ ],
+ "open_questions": [
+  "No source gave a line or region count that separates TV, OVA, film and illustration designs; the only numbers found are one blog's edge-detection counts on a few design images, and the qualitative statement that designs are reduced in line density and colour count for animation. The 100-140 region target is therefore an estimate.",
+  "No page that could be read shows a real production colour model with its normal / shadow / highlight values; the four-step ladder is confirmed only through cel-look shader articles and general character-sheet guides. Numerical hue, saturation and value offsets between steps were not stated anywhere and are heuristics here.",
+  "Sources disagree on where texture marks go: one lesson puts fabric texture only in lit areas, another is reported (in a search summary; the page was not read in full) to add knit lines mainly in shadow areas, and the fur lessons put strokes on the light-shadow border. The note follows the border rule; this needs testing on the rig.",
+  "How far the second shadow should be used on a TV-style frame is a style decision the sources leave open: one tutorial warns that more than two tones per colour can break the anime look, others treat a second shadow as standard. Start small and compare.",
+  "The Japanese Wikipedia pages tried for settei material, finishing and photography returned 404 under the titles used, and two production interviews on photography returned HTTP 403, so the exact per-part operations inside 'character processing' (gradient width, line opacity) remain unquantified.",
+  "Nothing read explains how designers keep small costume details consistent in hand-drawn in-betweens beyond putting them on the sheet; for the code rig the answer is surface coordinates, but the size below which a detail should be dropped in long shots is not given by any source.",
+  "Mitten construction (thumb gusset, rib cuff) and belt details on coats (self-belt versus buckled belt, loop count) were not described on the pages read; those items above come from general knit, glove and belt pages plus one tutorial line saying mittens share knit textures."
+ ]
+}

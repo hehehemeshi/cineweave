@@ -2,7 +2,7 @@
 id: anime-25d-rig-sketch-to-colour
 title: Nhân vật anime dựng khối 2,5D - từ hồ sơ nhân vật tới một cảnh có bản phác chì và bản tô màu
 area: pipeline
-uses: [sk:char-head-height-proportions, sk:body-six-head-landmark-ladder, sk:body-teen-girl-width-set, sk:body-anime-short-torso-long-legs, sk:design-anime-read-vs-chibi-vs-western, sk:design-detail-budget-seventy-thirty, sk:costume-outfit-palette-and-signature-item, sk:char-construct-from-volumes, sk:char-model-sheet-turnaround, sk:char-stay-on-model, sk:head-ball-brow-and-centre-lines, sk:head-three-quarter-far-side-compression, sk:head-profile-circle-muzzle-neck, sk:eye-anime-part-stack, sk:eye-anime-size-tilt-and-brow-params, sk:eye-anime-flat-colour-stack, sk:face-nose-dot-mouth-line-by-view, sk:neck-anime-slim-set-back, sk:hair-hairline-parting-big-masses, sk:hair-volume-offset-above-skull, sk:hair-lock-tapered-big-front-small-edge, sk:hair-anime-shade-shapes-and-gloss-band, sk:hair-long-wind-shape-rules, sk:pipeline-rough-key-then-clean-key, sk:pipeline-drawing-budget-for-a-cut, sk:colour-shadow-highlight-boundary-lines, sk:colour-model-chart-per-character, sk:colour-cel-shadow-one-tone, sk:colour-coloured-line-art, sk:light-cast-shadow-part-onto-part, sk:light-terminator-cylinder-and-box, sk:anim-head-turn-three-poses-arc, sk:acting-eyes-lead-the-head-turn, sk:anim-follow-through-drag-settle, sk:anim-overlap-chain-offset, sk:anim-timing-ones-twos-threes, sk:anim-blink-timing, sk:cam-ease-camera-keys, sk:scene-headroom-retilt-on-zoom, sk:construction-box-torso-rib-cage-and-pelvis, sk:construction-limb-offset-apexes, sk:construction-draw-through-then-keep-visible, sk:construction-centre-line-through-landmarks, sk:construction-shoulder-girdle-floats-on-rib-cage, sk:construction-ellipse-minor-axis-along-the-limb, sk:construction-stiff-figure-fault-check, sk:line-three-weight-classes-by-role, sk:line-light-side-thin-shadow-side-thick, sk:line-iri-nuki-entry-exit-taper, sk:line-animation-width-budget, sk:line-face-thin-lines-and-filled-accents, sk:line-hair-gap-accent-and-whorl-taper, sk:sketch-search-light-commit-dark, sk:cloth-fold-budget-by-thickness-and-stiffness, sk:cloth-half-lock-at-bent-elbow, sk:cloth-pipe-drop-folds-from-wavy-edge, sk:cloth-fold-marks-three-per-zone-x-y-v, sk:cloth-ribbon-tail-twist-shows-back-face, sk:cloth-scarf-knot-overlaps-uneven-tails, sk:cloth-thick-garment-offset-silhouette, sk:cloth-folds-from-tension-points, sk:colour-cloth-overlap-and-lining-shadows]
+uses: [sk:char-head-height-proportions, sk:body-six-head-landmark-ladder, sk:body-teen-girl-width-set, sk:body-anime-short-torso-long-legs, sk:design-anime-read-vs-chibi-vs-western, sk:design-detail-budget-seventy-thirty, sk:costume-outfit-palette-and-signature-item, sk:char-construct-from-volumes, sk:char-model-sheet-turnaround, sk:char-stay-on-model, sk:head-ball-brow-and-centre-lines, sk:head-three-quarter-far-side-compression, sk:head-profile-circle-muzzle-neck, sk:eye-anime-part-stack, sk:eye-anime-size-tilt-and-brow-params, sk:eye-anime-flat-colour-stack, sk:face-nose-dot-mouth-line-by-view, sk:neck-anime-slim-set-back, sk:hair-hairline-parting-big-masses, sk:hair-volume-offset-above-skull, sk:hair-lock-tapered-big-front-small-edge, sk:hair-anime-shade-shapes-and-gloss-band, sk:hair-long-wind-shape-rules, sk:pipeline-rough-key-then-clean-key, sk:pipeline-drawing-budget-for-a-cut, sk:colour-shadow-highlight-boundary-lines, sk:colour-model-chart-per-character, sk:colour-cel-shadow-one-tone, sk:colour-coloured-line-art, sk:light-cast-shadow-part-onto-part, sk:light-terminator-cylinder-and-box, sk:anim-head-turn-three-poses-arc, sk:acting-eyes-lead-the-head-turn, sk:anim-follow-through-drag-settle, sk:anim-overlap-chain-offset, sk:anim-timing-ones-twos-threes, sk:anim-blink-timing, sk:cam-ease-camera-keys, sk:scene-headroom-retilt-on-zoom, sk:construction-box-torso-rib-cage-and-pelvis, sk:construction-limb-offset-apexes, sk:construction-draw-through-then-keep-visible, sk:construction-centre-line-through-landmarks, sk:construction-shoulder-girdle-floats-on-rib-cage, sk:construction-ellipse-minor-axis-along-the-limb, sk:construction-stiff-figure-fault-check, sk:line-three-weight-classes-by-role, sk:line-light-side-thin-shadow-side-thick, sk:line-iri-nuki-entry-exit-taper, sk:line-animation-width-budget, sk:line-face-thin-lines-and-filled-accents, sk:line-hair-gap-accent-and-whorl-taper, sk:sketch-search-light-commit-dark, sk:cloth-fold-budget-by-thickness-and-stiffness, sk:cloth-half-lock-at-bent-elbow, sk:cloth-pipe-drop-folds-from-wavy-edge, sk:cloth-fold-marks-three-per-zone-x-y-v, sk:cloth-ribbon-tail-twist-shows-back-face, sk:cloth-scarf-knot-overlaps-uneven-tails, sk:cloth-thick-garment-offset-silhouette, sk:cloth-folds-from-tension-points, sk:colour-cloth-overlap-and-lining-shadows, sk:eye-iris-zones-shapes-and-sizes, sk:eye-highlight-dark-bed-and-accent-dots, sk:eye-white-shadow-band-and-pink-corners, sk:eye-upper-lash-wedge-three-sections-outer-tufts, sk:eye-crease-thin-tinted-line-by-lid-type, sk:brow-head-peak-tail-landmarks-and-through-hair, sk:nose-under-tip-mark-shadow-and-tip-highlight, sk:mouth-line-corner-weights-and-lower-lip-mark, sk:mouth-interior-teeth-band-tongue-mound-dark-back, sk:face-skin-restrained-shadow-set-and-blush, sk:hair-three-level-block-clump-strand, sk:hair-clump-fork-joined-root-open-tip, sk:hair-stray-strand-budget-and-placement, sk:hair-interior-line-placement-budget, sk:hair-cel-shadow-map-recess-overlap-fork, sk:hair-highlight-band-carve-per-clump, sk:hair-face-glow-and-tip-gradient, sk:anatomy-mitten-as-hand-palm-box-gusset-thumb-finger-block, sk:anatomy-hand-halving-ladder-back-two-palm-three, sk:anatomy-trapezius-kite-spine-curve-and-back-relief, sk:costume-coat-seams-pockets-belt-hardware, sk:material-knit-rib-lines-follow-form, sk:material-fur-closed-tuft-silhouette-terminator-ticks, sk:colour-four-step-tone-ladder-by-threshold, sk:colour-second-shadow-in-unlit-pockets, sk:colour-highlight-shapes-fixed-in-settei, sk:line-partial-colour-trace-by-part-and-light, sk:design-density-ring-around-quiet-focal, sk:comp-character-finish-stack, sk:comp-integrate-ambient-multiply-and-edge-add, sk:comp-para-gradients-over-flat-cel, sk:comp-backlight-rim-soft-then-crisp, sk:comp-highlight-mask-three-layer-glow, sk:comp-diffusion-bright-weighted-soft-glow, sk:comp-lens-pass-focus-fringe-vignette-grain, sk:scene-painted-background-base-coat-to-detail, sk:scene-snow-loaded-conifers-by-distance, sk:comp-falling-snow-blend-blur-and-glow]
 status: draft
 ---
 ## Khi nào dùng
@@ -106,6 +106,65 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     ở phía khuất sáng, có nét nhấc bút sớm ở phía sáng; nét nhấn đậm đi lại ở chỗ quay hẳn về phía tối.
     (sk:sketch-search-light-commit-dark)
 
+28. **Mắt nhiều lớp** (bản 3), tất cả là mảng phẳng khép kín cắt trong tròng và trong khe mắt, xếp từ dưới lên: lòng
+    trắng, dải bóng mí trên lòng trắng, tròng, lưỡi liềm sáng ở đáy tròng và một lưỡi liềm rực hơn trong nó, vân
+    tròng (vài tia ngắn, chỉ ở nửa dưới), quầng tối quanh con ngươi, viền tròng sẫm, dải bóng mí trên tròng (chỗ
+    chồng lên viền và quầng thì xuống tông bóng sâu), con ngươi, ba đốm sáng (lớn về phía đèn, nhỏ đối diện, một
+    chấm). (sk:eye-iris-zones-shapes-and-sizes, sk:eye-highlight-dark-bed-and-accent-dots,
+    sk:eye-white-shadow-band-and-pink-corners)
+29. **Hàng mi là một mảng**, dày dần về đuôi, có ba gai mi vểnh ra ở phần ba ngoài; hai đầu hàng mi ngả nâu đỏ;
+    hai sợi mi dưới ở đuôi mắt; nếp mí mảnh màu da, giữa nếp mí và hàng mi có một dải bóng hẹp. **Lông mày là mảng
+    thuôn** (đầu dày tròn, đuôi nhọn), không phải một nét đều.
+    (sk:eye-upper-lash-wedge-three-sections-outer-tufts, sk:eye-crease-thin-tinted-line-by-lid-type,
+    sk:brow-head-peak-tail-landmarks-and-through-hair)
+30. **Mũi, miệng, bóng da tiết chế**: vạch dưới đầu mũi + một tam giác bóng nhỏ ở phía khuất sáng của sống mũi;
+    nét miệng có hai chấm khoé, nét môi dưới ngắn màu da và một vệt bóng dẹt dưới nó; miệng mở có dải răng trên;
+    dưới hàm có bóng tầng hai sát cằm. Da chỉ có: bóng tóc mái, bóng mép khuất, bóng mũi, bóng mí, bóng dưới môi,
+    bóng cổ. (sk:nose-under-tip-mark-shadow-and-tip-highlight, sk:mouth-line-corner-weights-and-lower-lip-mark,
+    sk:mouth-interior-teeth-band-tongue-mound-dark-back, sk:face-skin-restrained-shadow-set-and-blush)
+31. **Tóc ba cấp: khối → lọn → sợi.** Khối giữ mô phỏng; trên nó thêm: lọn mái mảnh chen giữa các lọn rộng, ngọn
+    lọn sau tách đôi (một nhánh mảnh rẽ ra ở phần ba cuối), nét chia sợi đi thành nhóm hai (một dài, một ngắn gần
+    mép), vài nét chia sợi trên vỏ tóc theo hướng tóc mọc, 3 sợi bay lẻ. Lọn nằm trên đổ một dải bóng hẹp lên lọn
+    nằm dưới. Mọi thứ cố định trên khối nên không nhấp nháy.
+    (sk:hair-three-level-block-clump-strand, sk:hair-clump-fork-joined-root-open-tip,
+    sk:hair-interior-line-placement-budget, sk:hair-stray-strand-budget-and-placement,
+    sk:hair-cel-shadow-map-recess-overlap-fork)
+32. **Vệt sáng tóc theo sợi**: không vẽ một dải zigzag liền mà nhiều vệt mảnh nằm dọc sợi, xếp thành vòng quanh
+    đầu theo nhóm (dày, mảnh, mảnh) có khe giữa các nhóm; chỉ ở phía vỏ tóc hướng về đèn. Ngọn lọn mái nằm trên
+    da ngả về màu da, mép trên hình chữ V. (sk:hair-highlight-band-carve-per-clump,
+    sk:hair-face-glow-and-tip-gradient)
+33. **Găng tay dựng theo cấu trúc bàn tay**: hộp lòng bàn tay → khối bốn ngón gập ở hàng khớp (giữa bàn tay), đầu
+    tù → ngón cái là ống thuôn mọc từ giữa mép lòng bàn tay, chếch 34°. Bàn tay dài 0,52; găng 0,54 × 0,284 × 0,148.
+    Lưng áo nhô nhất ở ngang đáy xương bả vai (y 4,22) và hõm ở eo.
+    (sk:anatomy-mitten-as-hand-palm-box-gusset-thumb-finger-block,
+    sk:anatomy-hand-halving-ladder-back-two-palm-three, sk:anatomy-trapezius-kite-spine-curve-and-back-relief)
+34. **Chi tiết trang phục nằm trên bề mặt khối** (vải dày ít nếp nên đường may phải gánh chi tiết): cầu vai sau, xẻ
+    sau lệch khỏi sống lưng, túi có nắp và đường diễu, đỉa đai, đường diễu hai mép đai, hai khuy đai lưng có đốm
+    sáng cố định, khoá đai phía trước. Len: vài hàng gân đứt quãng chạy theo khối (khăn, găng). Lông cổ tay: đường
+    bao khép kín gồm các túm không đều, viền màu nhạt. Không vẽ đốm sáng trên len và lông; chỉ khuy, khoá, mắt, tóc.
+    (sk:costume-coat-seams-pockets-belt-hardware, sk:material-knit-rib-lines-follow-form,
+    sk:material-fur-closed-tuft-silhouette-terminator-ticks, sk:colour-highlight-shapes-fixed-in-settei,
+    sk:design-density-ring-around-quiet-focal)
+35. **Bốn tông cho mỗi màu** [nền, bóng, sáng, bóng sâu]. Bóng sâu chỉ đặt ở chỗ vừa khuất đèn vừa bị lớp trên
+    che: dưới vòng khăn ở phía tối, sát mép tay đè lên thân, dưới hàm, trên tròng mắt dưới mí. Giữ nhỏ. Nét trong
+    lòng áo và khăn (đường may, nếp, gân) vẽ bằng màu bóng sâu của chính mảng đó; nét bao và hàng mi giữ màu sẫm.
+    (sk:colour-four-step-tone-ladder-by-threshold, sk:colour-second-shadow-in-unlit-pockets,
+    sk:line-partial-colour-trace-by-part-and-light)
+36. **Lớp hoàn thiện kiểu phim** (`studio/finish.py`, `turn.py --pass film`): Grease Pencil chỉ render nhân vật
+    trên nền trong suốt; phần còn lại làm bằng numpy theo thứ tự: má hồng nhoè → tóc sát mặt ngả màu da → chuyển
+    sắc tóc (đỉnh sáng, ngọn sẫm lạnh) → nhân nhẹ màu trung bình của phông → bóng mềm xanh tím ở mép khuất và về
+    đáy khung → phía đón nắng ấm lên → ánh hắt của phông lên mép → sáng viền ở mép quay về mặt trời → quầng ba lớp
+    cho các điểm sáng đã vẽ (đốm mắt, vệt tóc, đáy tròng) → ghép lên phông → tuyết ba lớp theo chiều sâu → khuếch
+    tán, quầng vùng cháy → đường cong chữ S, tối góc, hạt phim. (sk:comp-character-finish-stack,
+    sk:comp-integrate-ambient-multiply-and-edge-add, sk:comp-para-gradients-over-flat-cel,
+    sk:comp-backlight-rim-soft-then-crisp, sk:comp-highlight-mask-three-layer-glow,
+    sk:comp-diffusion-bright-weighted-soft-glow, sk:comp-lens-pass-focus-fringe-vignette-grain,
+    sk:comp-falling-snow-blend-blur-and-glow)
+37. **Phông là tranh vẽ, không phải hình khối**: lớp lót mềm mang mọi chuyển sắc (trời ba dải, quầng ấm ở chân
+    trời, mây kéo ngang), rồi núi hai lớp, rặng thông xa, thông giữa có tuyết đọng trên tán, mặt tuyết có bóng
+    xanh; mỗi lớp có hệ số thị sai và độ nhoè riêng theo khoảng cách, nhân vật là thứ duy nhất nét.
+    (sk:scene-painted-background-base-coat-to-detail, sk:scene-snow-loaded-conifers-by-distance)
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
@@ -132,6 +191,17 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
   bề dày nhìn thấy tối thiểu 0,045; vùng có n·L < 0,36 hoặc mặt trái tô tông bóng.
 - Bản phác: nét dựng bán kính 0,6, hai lượt độ đục 0,34 và 0,22; nét hình chính 0,82; nét nhấn 1,0.
 - Thời gian: xem trước bằng PIL 0,4 giây/khung; Blender 1080x1920 bản phác khoảng 2 giây, bản tô khoảng 8 giây.
+- Mắt bản 3: viền tròng = tròng trừ e-líp 0,90 × 0,89; quầng con ngươi 0,54 × 0,56 bán trục tròng; đáy sáng e-líp
+  0,74 × 0,44 đặt thấp 0,50; lõi rực 0,50 × 0,22 đặt thấp 0,66; 9 tia vân trong cung 200°–340°; dải bóng mí cao 0,50
+  bán trục đứng của tròng; gai mi ở 75%, 86%, 95% bề ngang, dài 0,42 / 0,60 / 0,75 × 1,55 × `lash`.
+- Tóc bản 3: lọn mái mảnh rộng 5° kinh độ; nhánh tách ngọn bắt đầu ở 52–64% chiều dài, rộng 24% lọn; vệt sáng: nửa
+  bề ngang 1,7–2,7° (vệt dày) và 0,8–1,4° (vệt mảnh), khe giữa nhóm 4,5°.
+- Bóng sâu suy từ tông bóng × (0,88; 0,83; 0,89); tông sáng suy từ nền pha 42% trắng ấm.
+- Lớp hoàn thiện (tỉ lệ theo chiều cao khung): má nhoè 0,65%; bóng mềm dịch 2,0% nhoè 1,2%, cường độ 0,20; ánh hắt
+  phông 0,10; viền sáng rộng 0,36%, cường độ 0,80; quầng điểm sáng: thân 0,3%, quầng 1,6%; khuếch tán nhoè 1,4% ở
+  0,09; quầng vùng cháy ngưỡng 0,93; hạt 0,0035; tối góc 0,14; chuyển sắc tóc 0,30; màu môi trường 0,14.
+- Phông: vẽ ở 230 px mỗi đơn vị trên vùng x −4…4, y 0,8…9,6; đường chân trời y 3,62; tuyết ba lớp 150 / 60 / 11 hạt.
+- Thời gian bản phim: Grease Pencil nhân vật nền trong suốt khoảng 5 giây + ghép khoảng 2 giây mỗi khung 1080x1920.
 
 ## Kiểm tra trước khi coi là xong
 - [ ] Xem khung cỡ đầy đủ, không xem ảnh thu nhỏ; đoạn quay nhanh xem dày từng 2–3 khung.
@@ -147,13 +217,24 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
 - [ ] Nếp vải đếm được, đúng chỗ gập và chỗ kéo, quay theo thân; không nếp nào trôi trên hình.
 - [ ] Nét bao dày mỏng theo đèn, nét mặt mảnh nhất, đầu nét thuôn; không nét nào đổi bề dày giữa hai khung liền.
 - [ ] Dải khăn đọc ra hai mặt, tua không thành răng cưa.
+- [ ] Mắt: mọi lớp trong tròng nằm trong tròng và trong khe mắt; đốm sáng lớn ở cùng một phía trên hai mắt; hai
+      tròng bị mí cắt bằng nhau.
+- [ ] Bóng sâu chỉ chiếm phần nhỏ của mảng bóng; không mảng lớn nào trống trơn, mặt là chỗ yên nhất.
+- [ ] Bản phim: mặt không cháy sáng, viền sáng chỉ ở phía mặt trời, không có quầng trắng quanh cả người, phông nhoè
+      hơn nhân vật, hạt và tuyết giống hệt khi ghép lại cùng một khung.
 
-## Chưa làm được ở bản 2
-- Chưa có chỗ nét tụ mực ở góc khuất (dưới cằm, khe lọn tóc) và chỗ nét trước dày lên khi đè nét sau.
-- Nét bao phía sáng chưa đứt quãng (nét mất – nét tìm lại); nét vẫn khép kín.
-- Gấu áo chưa vẽ thành vòng lượn sóng vì khung cắt trên gấu; chưa có chân nên chưa có chân trụ, đường trọng tâm.
-- Khuôn mặt và cằm chưa thiết kế lại; vai chưa có khối cơ delta, cổ chưa cắm xiên vào thân.
-- Chưa xuất lại cả 10 giây: mới soát năm khung chính và dải khung 64–96 ở bản xem trước.
+## Chưa làm được ở bản 3
+- Người dùng chưa duyệt bản 3 (2026-12-26); đích cô ấy nêu là mức anime điện ảnh, bản 3 chưa tới đó.
+- Tóc vẫn là các dải cứng mang thêm chi tiết: chưa đổi sang "khối mẹ sinh 2–4 lọn con mở chữ V", chưa có lớp tóc
+  trong sẫm lộ qua khe, tóc mái chưa gom thành ba khối theo đường ngôi.
+- Chưa có tai, ngón tay, chân; vai chưa có khối cơ delta và cơ thang (khăn đang che); hai bàn tay chắp sau lưng
+  chưa phân vai tay nắm – tay được nắm.
+- Đường bao mặt chưa có chỗ lõm ở ngang mắt và chỗ phồng má ở phía xa; chưa chọn mức chi tiết theo cỡ mắt trên khung.
+- Bóng vẫn là hình tính từ khối, chưa "thiết kế" thành mảng có đảo sáng; màu bóng chưa xoay sắc độ theo từng màu.
+- Phông vẽ bằng nhiễu và hình cơ bản, nhoè mạnh để che: chưa chịu được khi đứng nét. Chưa tính ghép trong không
+  gian tuyến tính, chưa có viền sáng hai tầng, chưa có lệch màu ở rìa ống kính.
+- Chưa có chỗ nét tụ mực ở góc khuất và nét bao phía sáng đứt quãng.
+- Chưa xuất lại cả 10 giây ở bản 3: mới có bốn khung chính và một ô cận mặt; chưa soát nhấp nháy khi chuyển động.
 
 ## Chỗ các nguồn nói khác nhau
 - **Số đầu của thiếu nữ**: 6 (justcolor), 5–6 (MediBang), 6,5 (painterartist). Hồ sơ đang dùng 6.

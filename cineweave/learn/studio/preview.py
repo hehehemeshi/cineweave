@@ -31,7 +31,9 @@ def colour(pal, key, tone=0):
     return _hex(v[min(tone, len(v) - 1)])
 
 
-EXTRA = {"glint": "#ffffff", "brow": "#5a3426"}
+EXTRA = {"glint": "#ffffff", "brow": "#5a3426", "iris_glow": "#ffc27a", "iris_ray": "#7a3d20", "lash_end": "#8a4634",
+         "teeth": "#fffaf4", "hair_glow": "#93614a", "scarf_rib": "#2c8a7a", "mitt_rib": "#2c8a7a", "coat_stitch": "#a8283a",
+         "trim_line": "#b9a6a4", "coat_trace": "#7a1c2c", "scarf_trace": "#1f6a60", "button": ["#5a2a2c", "#3a1a20", "#8a4a48", "#2a1218"]}
 
 
 def render(art, pal, cam, size=(900, 1600), ss=2, bg="#e9eef5", mode="colour", lw_px=2.0):
@@ -68,7 +70,7 @@ def render(art, pal, cam, size=(900, 1600), ss=2, bg="#e9eef5", mode="colour", l
                 q = _even(it["pts"], 0.012, True)
                 stroke(q, it["lw"] * an.outline_weight(q, art.light2, it.get("wt", 1.0)), colour(pal, it["lcol"]), True)
         elif it["k"] == "shade":
-            d.polygon(T(it["pts"]), fill=colour(pal, it["col"], 1 if it["tone"] == "sh" else 2))
+            d.polygon(T(it["pts"]), fill=colour(pal, it["col"], an.TONE[it["tone"]]))
         elif it["k"] == "line":
             closed = it.get("closed", False)
             q = _even(it["pts"], 0.012, closed)

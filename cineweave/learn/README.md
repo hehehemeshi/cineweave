@@ -14,14 +14,14 @@ xem video ──► ghi chú ──► memory 3 tầng ──► truy hồi khi 
 |---|---|
 | Tool xem video (`tools/watch.py`) | Chạy được, đã thử trên 1 video |
 | Danh sách video (`sources.json`) | 33 video đã chọn cho 5 mảng |
-| Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được. Thêm 10 video về thiết kế nhân vật anime tìm ngày 2026-12-25 nằm ở mục `queued` của `sources.json`, cũng chưa tải được vì cùng lý do; chủ đề đó đã học từ bài viết. Ngày 2026-12-26 thêm 20 video về dựng hình, nét vẽ và nếp vải vào `queued`, cùng tình trạng |
-| Nguồn đã học (`notes/`) | 22 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 18 bộ từ bài viết trên web (dựng hình bằng khối và nhịp dáng, chất lượng nét và độ dày nét, nếp vải và trang phục, thiết kế nhân vật anime và tỉ lệ 6 đầu, mặt–mắt–tóc anime, phối cảnh cho nhân vật và phông nền, quy trình anime từ phác tới tô màu, nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
-| Memory 3 tầng (`mem3/`, `memory/`) | 1983 mục, 6738 cạnh: 1321 quan sát, 33 lần luyện tập, 322 kỹ năng, 254 khái niệm, 22 playbook, 9 hồ sơ diễn viên |
-| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu) |
+| Video đã xem và ghi chú | **1 / 33**. Sau video đầu, YouTube đòi xác nhận "không phải bot" nên 32 video còn lại chưa tải được. Thêm 10 video về thiết kế nhân vật anime tìm ngày 2026-12-25 nằm ở mục `queued` của `sources.json`, cũng chưa tải được vì cùng lý do; chủ đề đó đã học từ bài viết. Ngày 2026-12-26 thêm 20 video về dựng hình, nét vẽ và nếp vải vào `queued`, cùng tình trạng; cùng ngày thêm 17 video về mắt, tóc, bàn tay, tô bóng cel, bảng thiết kế và chất liệu len (tổng 47 video ở `queued`) |
+| Nguồn đã học (`notes/`) | 27 nguồn: 1 video, 3 bộ ghi chú từ sách hướng dẫn Blender (Grease Pencil), 23 bộ từ bài viết trên web (chi tiết mắt và mặt anime, tóc ba cấp khối–lọn–sợi, bàn tay–cổ–vai, mật độ chi tiết và chất liệu, lớp hoàn thiện kiểu phim và phông vẽ, dựng hình bằng khối và nhịp dáng, chất lượng nét và độ dày nét, nếp vải và trang phục, thiết kế nhân vật anime và tỉ lệ 6 đầu, mặt–mắt–tóc anime, phối cảnh cho nhân vật và phông nền, quy trình anime từ phác tới tô màu, nguyên lý diễn hoạt, dựng hình và tô màu, hiệu ứng, phông nền và chiều sâu, máy quay và bố cục, ánh sáng và bóng, biểu cảm, chu kỳ đi và chạy, nhân vật theo các góc nhìn, kịch bản màu, sức nặng và giãn cách) |
+| Memory 3 tầng (`mem3/`, `memory/`) | 2441 mục, 8449 cạnh: 1644 quan sát, 34 lần luyện tập, 391 kỹ năng, 314 khái niệm, 22 playbook, 9 hồ sơ diễn viên |
+| Thư viện vẽ (`studio/`) | `gpkit.py` (vẽ và render Grease Pencil bằng mã), `char.py` (nhân vật vẽ từ bảng tham số dáng), `xmas.py` (đoạn phim), `checks.py` (đo bố cục trên khung đã render, đo tách sáng tối của bảng màu), `finish.py` (lớp hoàn thiện kiểu phim: ghép nhân vật lên phông vẽ, sáng viền, quầng sáng, tuyết theo chiều sâu, hạt) |
 | Diễn viên (`memory/cast/`, `studio/cast.py`) | Nhân vật Sao lưu thành hồ sơ: tỉ lệ xương, khuôn mặt, tóc cố định; 3 bộ trang phục và 10 biểu cảm gọi theo tên; bộ xương cứng. Bảng mẫu: `samples/cast_sao_outfits.jpg`, `cast_sao_emotions.jpg`, `cast_sao_poses.jpg`. Có thêm góc 3/4 để đi ngang khung. Chưa dùng trong phim |
 | Chuyển động (`studio/motion.py`, `studio/gait_test.py`) | Đi và chạy sinh từ pha, bàn chân trụ khoá trên mặt đất; nhân vật tự vào bước, tăng tốc, hãm, dừng. Clip: `samples/motion_scene_test.mp4` (8 giây), `samples/motion_walk_run_cycles.mp4`, bảng dáng chính `samples/motion_gait_keys.jpg`, 12 khung của một vòng chạy `samples/motion_run_12_frames.jpg`. Chưa có đi về phía trái, quay người, nhảy |
 | Phim ngắn (`studio/short.py`) | "Chiếc khăn ấm", 36 giây, 9 cảnh: kịch bản `studio/short_script.md`, bảng phân cảnh `samples/short_board.jpg`, bản nháp `samples/short_draft.mp4`, đổ bóng trước và sau khi sửa `samples/short_shading_before_after.jpg`, `samples/short_ground_shadow_before_after.jpg`, cận mặt `samples/short_shading_closeup.jpg`. Bản nét chưa render: chờ người dùng duyệt phần đổ bóng |
-| Nhân vật anime dựng khối (`studio/anime.py`, `studio/solid.py`, `studio/turn.py`) | Sao tỉ lệ 6 đầu, hồ sơ `memory/cast/characters/sao_anime.json` + trang phục `outfits/winter_anime.json`. Đầu, tóc, thân, khăn là khối chiếu lại mỗi khung nên quay góc nào cũng là một người. Cảnh mẫu 10 giây "ngoái lại mỉm cười" có hai bản từ cùng một danh sách hình: phác chì `samples/anime_turn_sketch.mp4` và tô màu phẳng `samples/anime_turn_colour.mp4`; khung chính `samples/anime_turn_frames.jpg`. Người dùng nhận xét bản đầu "chưa đạt chuẩn" (2026-12-26). Bản 2 sau khi học dựng hình và nét: thân hai khối xoắn được, áo có eo, đai, nếp và đường may nằm trên bề mặt khối, tay áo hai mép lệch, đuôi khăn là dải vải lật mặt, nét dày mỏng theo lớp nét và theo đèn, bản phác ba mức nét; mới có năm khung chính so sánh trước/sau ở `samples/anime_turn_compare_v2.jpg`, hai video vẫn là bản đầu. Chưa có chân, bàn chân, tai, ngón tay. Chờ người dùng duyệt |
+| Nhân vật anime dựng khối (`studio/anime.py`, `studio/solid.py`, `studio/turn.py`) | Sao tỉ lệ 6 đầu, hồ sơ `memory/cast/characters/sao_anime.json` + trang phục `outfits/winter_anime.json`. Đầu, tóc, thân, khăn là khối chiếu lại mỗi khung nên quay góc nào cũng là một người. Cảnh mẫu 10 giây "ngoái lại mỉm cười" có hai bản từ cùng một danh sách hình: phác chì `samples/anime_turn_sketch.mp4` và tô màu phẳng `samples/anime_turn_colour.mp4`; khung chính `samples/anime_turn_frames.jpg`. Người dùng nhận xét bản đầu "chưa đạt chuẩn" (2026-12-26). Bản 2 sau khi học dựng hình và nét: thân hai khối xoắn được, áo có eo, đai, nếp và đường may nằm trên bề mặt khối, tay áo hai mép lệch, đuôi khăn là dải vải lật mặt, nét dày mỏng theo lớp nét và theo đèn, bản phác ba mức nét; mới có năm khung chính so sánh trước/sau ở `samples/anime_turn_compare_v2.jpg`, hai video vẫn là bản đầu. Người dùng nhận xét bản 2 "chưa đạt đến độ detail chuẩn xác" và nêu đích là mức anime điện ảnh (2026-12-26). Bản 3: mắt nhiều lớp, tóc thêm cấp lọn và sợi, găng tay dựng theo bàn tay, chi tiết trang phục, bốn tông màu, và lớp hoàn thiện kiểu phim `studio/finish.py` (phông vẽ nhoè theo chiều sâu, sáng viền, quầng sáng, hạt); mới có bốn khung chính và một ô cận mặt ở `samples/anime_turn_compare_v3.jpg`. Chưa có chân, bàn chân, tai, ngón tay. Chưa bản nào được duyệt |
 | Phim thử | `samples/xmas.mp4` (bản 3: sửa màu và bóng): 6 giây, 144 khung, 24 khung/giây, 1080x1920. `samples/xmas_v2.mp4` và `samples/xmas_v1.mp4` là hai bản trước để so. Kèm `samples/xmas_storyboard.jpg` (khung chính) và `samples/character_sheet.jpg` |
 
 Các bộ ghi chú từ bài viết trên web được đọc qua công cụ tóm tắt trang, không phải nguyên văn: con số trong đó là
@@ -383,8 +383,25 @@ python turn.py render --pass colour --jobs 4 --force
   dày theo lớp nét (`anime.LW`), theo hướng đèn (`outline_weight`) và thuôn đầu (`stroke_weight`); bản phác đi từng
   nét với ba mức đậm nhạt. So sánh năm khung chính trước/sau: `samples/anime_turn_compare_v2.jpg`. Hai video mẫu
   vẫn là bản đầu, chưa xuất lại.
-- **Chưa có**: chân và bàn chân (cảnh cắt từ đùi lên), tai, ngón tay (đang là găng), gấu áo, khối vai, nét tụ mực
-  ở góc khuất, nét đứt quãng phía sáng, bước làm sạch nét. Khuôn mặt chưa thiết kế lại từ bản đầu.
+- **Bản 3 (2026-12-26), sau khi học chi tiết mắt–mặt, tóc, bàn tay–cổ–vai, chất liệu và lớp hoàn thiện phim**:
+  - Mỗi màu có bốn tông `[nền, bóng, sáng, bóng sâu]` (`anime.tones`); bóng sâu chỉ ở chỗ vừa khuất đèn vừa bị che.
+  - Mắt là chồng mảng phẳng: dải bóng mí, đáy tròng sáng hai lớp, vân tròng, quầng con ngươi, viền tròng, ba đốm
+    sáng; hàng mi có gai ở đuôi; lông mày là mảng thuôn; bóng mũi, bóng dưới môi, bóng sâu dưới hàm.
+  - Tóc: lọn mái mảnh xen lọn rộng, ngọn lọn tách đôi, nét chia sợi theo nhóm, sợi bay lẻ, bóng lọn trên đổ lên
+    lọn dưới, vệt sáng là các vệt mảnh dọc sợi thay cho dải zigzag.
+  - Găng tay: hộp lòng bàn tay, khối ngón gập ở hàng khớp, ngón cái; bàn tay dài 0,52 (trước là 0,42). Lưng áo nhô
+    ở ngang xương bả vai, hõm ở eo.
+  - Trang phục: cầu vai, xẻ sau, túi có nắp, đỉa và khoá đai, khuy đai lưng, gân len trên khăn và găng, lông cổ tay
+    viền túm; nét trong lòng áo và khăn vẽ bằng màu bóng sâu của mảng.
+  - Lớp hoàn thiện kiểu phim: `python turn.py still 120 --pass film --to f120.png`. Grease Pencil render riêng nhân
+    vật trên nền trong suốt, `finish.py` ghép bằng numpy lên phông vẽ (trời, mây, núi, thông, tuyết; nhoè theo
+    chiều sâu, có thị sai theo máy quay) rồi thêm má hồng nhoè, chuyển sắc tóc, bóng mềm, sáng viền phía mặt trời,
+    quầng điểm sáng, tuyết ba lớp, khuếch tán, hạt phim.
+  - So sánh bản 2 và bản 3: `samples/anime_turn_compare_v3.jpg`. Video chưa xuất lại.
+- **Chưa có**: chân và bàn chân (cảnh cắt từ đùi lên), tai, ngón tay (đang là găng), gấu áo, khối cơ vai, nét tụ mực
+  ở góc khuất, nét đứt quãng phía sáng. Tóc chưa đổi sang "khối mẹ sinh lọn con mở chữ V" có lớp tóc trong sẫm;
+  bóng chưa là mảng thiết kế có đảo sáng; phông chỉ chịu được khi nhoè; ghép chưa tính trong không gian tuyến tính.
+  Đích người dùng nêu là mức anime điện ảnh; bản 3 chưa tới mức đó.
 
 ## 4. Cài đặt
 

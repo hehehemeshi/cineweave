@@ -1,0 +1,461 @@
+"""finish: khâu "quay phim" (satsuei) cho bản tô màu, đưa khung hình phẳng lên mức hoàn thiện của phim nhựa.
+
+Vào: ảnh nhân vật RGBA do Grease Pencil render trên nền trong suốt, danh sách hình (anime.Art) của khung đó, máy quay.
+Ra: khung RGB đã ghép với phông nền vẽ bằng mã, có ánh sáng viền, bóng mềm chồng lên bóng cel, ánh hắt của nền lên
+mép nhân vật, tuyết nhiều lớp theo chiều sâu, nhoè sáng và hạt phim.
+
+Mọi bước là hàm của (khung, dáng, hướng sáng): không có ngẫu nhiên đổi theo khung ngoài hạt phim và tuyết (tuyết
+chạy theo thời gian bằng công thức, không gieo lại). Thứ tự các lớp:
+
+    trời -> mây -> núi xa -> rừng xa -> đồi và thông giữa -> tuyết sau lưng -> NHÂN VẬT (bóng mềm, sáng viền,
+    ánh hắt) -> tuyết gần -> nhoè sáng -> chỉnh màu, tối góc, hạt phim
+"""
+import math
+import os
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+
+FPS = 24
+TONE = {"sh": 1, "hi": 2, "sh2": 3}
+PXU = 230.0                                   # điểm ảnh trên một đơn vị nhân vật của "tấm phông" (phông luôn bị nhoè)
+X0, X1, Y0, Y1 = -4.0, 4.0, 0.8, 9.6          # vùng thế giới mà tấm phông phủ
+HORIZON = 3.62                                # tầm mắt máy quay
+SUN = np.array([0.82, 0.57])                  # hướng về phía mặt trời trên mặt tranh (phải, hơi cao): nắng chiều mùa đông
+_CACHE = {}
+
+
+def _rgb(h):
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)], np.float32)
+
+
+def _mix(a, b, t):
+    t = np.asarray(t, np.float32)[..., None]
+    return a * (1 - t) + b * t
+
+
+def _smooth(x, a, b):
+    t = np.clip((np.asarray(x, np.float32) - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def fbm(shape, cell, seed, octaves=4, gain=0.5):
+    """Nhiễu mượt nhiều tầng trong 0..1; cell = cỡ ô lớn nhất (điểm ảnh). Tất định theo seed."""
+    h, w = shape
+    out, amp, tot = np.zeros(shape, np.float32), 1.0, 0.0
+    rng = np.random.default_rng(seed)
+    for o in range(octaves):
+        c = max(cell / (2 ** o), 2.0)
+        g = rng.random((int(h / c) + 3, int(w / c) + 3), dtype=np.float32)
+        z = ndi.zoom(g, (h / (g.shape[0] - 2), w / (g.shape[1] - 2)), order=3, mode="reflect")[:h, :w]
+        out += amp * z
+        tot += amp
+        amp *= gain
+    out /= tot
+    return np.clip((out - 0.5) * 1.6 + 0.5, 0, 1)
+
+
+def _blur(a, r):
+    if r <= 0.05:
+        return a
+    if a.ndim == 3:
+        return np.stack([ndi.gaussian_filter(a[..., i], r, mode="nearest") for i in range(a.shape[2])], axis=-1)
+    return ndi.gaussian_filter(a, r, mode="nearest")
+
+
+def _poly_mask(size, polys, ss=2):
+    w, h = size
+    im = Image.new("L", (w * ss, h * ss), 0)
+    d = ImageDraw.Draw(im)
+    for p in polys:
+        d.polygon([(float(x) * ss, float(y) * ss) for x, y in p], fill=255)
+    return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255.0
+
+
+# ====================================================================== phông nền vẽ bằng mã
+
+def _wpx(x, y):
+    """Toạ độ thế giới -> điểm ảnh trên tấm phông."""
+    return (np.asarray(x) - X0) * PXU, (Y1 - np.asarray(y)) * PXU
+
+
+def _fir(cx, base, height, rng, lean=0.0):
+    """Một cây thông phủ tuyết: trả về (đa giác tán lá, đa giác mảng tuyết) theo toạ độ thế giới. Tán gồm các tầng
+    cành rủ, mép dưới lởm chởm; tuyết nằm trên lưng mỗi tầng, dày hơn về phía ngược gió."""
+    tiers = int(rng.integers(6, 9))
+    leaf, snow = [], []
+    for i in range(tiers):
+        u0, u1 = i / tiers, (i + 1.35) / tiers
+        yb, yt = base + height * (0.10 + 0.90 * u0), base + height * min(0.10 + 0.90 * u1, 1.0)
+        w = height * 0.27 * (1 - u0) ** 0.85 * rng.uniform(0.86, 1.12) + height * 0.012
+        x = cx + lean * (yb - base)
+        n = int(rng.integers(5, 8))
+        xs = np.linspace(-w, w, 2 * n + 1)
+        low = []
+        for j, xx in enumerate(xs):                       # mép dưới răng cưa, hai đầu cành chúc xuống
+            droop = 0.26 * (abs(xx) / w) ** 1.6 * (yt - yb)
+            tooth = (0.10 if j % 2 else -0.03) * (yt - yb) * rng.uniform(0.6, 1.4)
+            low.append((x + xx, yb - droop + tooth))
+        leaf.append(np.array(low + [(x + w * 0.10, yt), (x - w * 0.10, yt)]))
+        # tuyết: dải bám trên lưng tầng cành, mép dưới gợn tròn
+        m = 9
+        t = np.linspace(-1, 1, m)
+        top = np.stack([x + t * w * 0.74, yb + (yt - yb) * (0.66 - 0.44 * np.abs(t) ** 1.5)], axis=1)
+        bot = np.stack([x + t[::-1] * w * 0.84,
+                        yb + (yt - yb) * (0.36 - 0.34 * np.abs(t[::-1]) ** 1.5 + 0.06 * np.sin(t[::-1] * 7 + i))], axis=1)
+        snow.append(np.vstack([top, bot]))
+    return leaf, snow
+
+
+def _ridge(x, y0, amp, seed, rough=1.0):
+    rng = np.random.default_rng(seed)
+    y = np.full_like(x, y0)
+    for k in range(1, 6):
+        y += amp / k ** rough * np.sin(x * (0.55 * 1.9 ** k) + rng.uniform(0, 6.28)) * rng.uniform(0.6, 1.0)
+    return y
+
+
+def paint_world():
+    """Vẽ các lớp phông một lần cho cả cảnh. Mỗi lớp: dict(rgba float32 HxWx4, k = độ gần (0 = vô cực, 1 = mặt
+    phẳng nhân vật), blur = độ nhoè vùng nét tính theo phần của chiều cao khung)."""
+    if "world" in _CACHE:
+        return _CACHE["world"]
+    W, H = int((X1 - X0) * PXU), int((Y1 - Y0) * PXU)
+    yy = Y1 - (np.arange(H, dtype=np.float32) + 0.5) / PXU          # y thế giới của từng hàng
+    xx = X0 + (np.arange(W, dtype=np.float32) + 0.5) / PXU
+    Xg, Yg = np.meshgrid(xx, yy)
+    layers = []
+
+    # ---- trời: xanh sâu ở đỉnh, nhạt dần, ấm lên gần chân trời và về phía mặt trời (bên phải)
+    t = _smooth(Yg, HORIZON - 0.2, Y1 - 0.4)
+    sky = _mix(_mix(_rgb("#fbe6d3"), _rgb("#bcd6f2"), _smooth(t, 0.0, 0.34)), _rgb("#6c9bd6"), _smooth(t, 0.30, 1.0))
+    sun = np.exp(-(((Xg - 3.1) / 2.6) ** 2 + ((Yg - HORIZON - 0.5) / 1.5) ** 2))
+    sky = _mix(sky, _rgb("#ffe9c9"), 0.55 * sun)
+    # mây: nhiễu kéo dài theo chiều ngang, thưa dần lên cao; mép phía mặt trời sáng ấm, bụng mây xám xanh
+    n1 = fbm((H, W), 260, 3, 5)
+    n1 = ndi.zoom(fbm((H, W // 4 + 1), 120, 4, 5), (1, 4), order=1)[:H, :W] * 0.7 + n1 * 0.3      # mây dẹt, kéo ngang
+    band = _smooth(Yg, HORIZON + 1.3, HORIZON + 2.2) * (1 - 0.75 * _smooth(Yg, 6.4, 8.6))
+    cov = _smooth(n1 + 0.10 * band, 0.56, 0.70) * band
+    lit = np.clip((n1 - np.roll(np.roll(n1, -14, axis=1), 8, axis=0)) * 7.0 + 0.62, 0, 1)   # sáng ở mép quay về mặt trời
+    cloud = _mix(_rgb("#9fb6dc"), _rgb("#fff4e6"), lit)
+    sky = _mix(sky, cloud, cov * 0.88)
+    layers.append(dict(name="sky", rgba=np.dstack([sky, np.ones((H, W), np.float32)]), k=0.04, blur=0.004))
+
+    def shape_layer(polys_rgb, k, blur, tex_seed=None, tex=0.0, haze=0.0, haze_col="#c9daf0"):
+        """Ghép nhiều (đa giác thế giới, màu) thành một lớp; phủ nhẹ chất cọ và sương theo chiều cao."""
+        rgb = np.zeros((H, W, 3), np.float32)
+        a = np.zeros((H, W), np.float32)
+        for polys, col in polys_rgb:
+            pp = [np.stack(_wpx(p[:, 0], p[:, 1]), axis=1) for p in polys]
+            m = _poly_mask((W, H), pp, ss=2)
+            c = col(Xg, Yg) if callable(col) else np.broadcast_to(_rgb(col), (H, W, 3))
+            rgb = rgb * (1 - m[..., None]) + c * m[..., None]
+            a = np.maximum(a, m)
+        if tex_seed is not None:
+            n = fbm((H, W), 26, tex_seed, 3)[..., None]
+            rgb = rgb * (1 - tex + 2 * tex * n)
+        if haze:
+            rgb = _mix(rgb, _rgb(haze_col), haze * np.ones((H, W), np.float32))
+        return dict(rgba=np.dstack([np.clip(rgb, 0, 1) * a[..., None], a]), k=k, blur=blur)       # màu đã nhân alpha
+
+    xs = np.linspace(X0, X1, 260)
+    close = lambda y: np.vstack([np.stack([xs, y], axis=1), [[X1, Y0], [X0, Y0]]])
+
+    # ---- núi xa: hai dãy, sườn phía mặt trời hồng ấm, sườn khuất xanh tím; sương dày
+    def mount(seed, y0, amp, base_col, lit_col):
+        ridge = _ridge(xs, y0, amp, seed, 1.15)
+        slope = np.gradient(ridge, xs)
+        def col(Xw, Yw):
+            s = np.interp(Xw[0], xs, slope)[None, :]
+            litm = _smooth(-s, -0.25, 0.45) * _smooth(Yw, y0 - amp * 1.2, y0 + amp)     # sườn dốc xuống về bên phải: đón nắng
+            litm = ndi.gaussian_filter(np.broadcast_to(litm, (H, W)).astype(np.float32), (10, 34))
+            n = fbm((H, W), 60, seed + 50, 4)
+            return _mix(np.broadcast_to(_rgb(base_col), (H, W, 3)), _rgb(lit_col), np.clip(litm * (0.55 + 0.7 * n), 0, 1))
+        return ([close(ridge)], col)
+
+    layers.append(dict(shape_layer([mount(21, HORIZON + 1.25, 0.42, "#a9bde2", "#f7e6e2")], 0.10, 0.006, haze=0.30), name="mount1"))
+    layers.append(dict(shape_layer([mount(22, HORIZON + 0.80, 0.30, "#93aad6", "#f3dedd")], 0.16, 0.006, haze=0.18), name="mount2"))
+
+    # ---- rừng xa: một dải thông nhỏ chồng lên nhau, chìm trong sương xanh
+    rng = np.random.default_rng(31)
+    leaf, snow = [], []
+    hill = _ridge(xs, HORIZON + 0.16, 0.07, 33)
+    for cx in np.sort(rng.uniform(X0, X1, 70)):
+        h = rng.uniform(0.28, 0.62)
+        lf, sn = _fir(cx, np.interp(cx, xs, hill) - 0.05, h, rng)
+        leaf += lf
+        snow += sn
+    layers.append(dict(shape_layer([([close(hill)], "#c4d5ee"), (leaf, "#7f98bd"), (snow, "#dbe6f6")], 0.24, 0.010,
+                                   tex_seed=34, tex=0.05, haze=0.22), name="forest_far"))
+
+    # ---- đồi giữa và hàng thông giữa: tán xanh thẫm, tuyết trên cành sáng ấm ở phía nắng, xanh ở phía khuất
+    rng = np.random.default_rng(41)
+    hill2 = _ridge(xs, HORIZON - 0.04, 0.10, 43)
+    leaf, snow = [], []
+    for cx in (-3.3, -2.45, -1.78, -1.22, 0.72, 1.36, 2.05, 2.8, 3.5, -0.62):
+        h = rng.uniform(1.05, 1.9) * (0.72 if cx == -0.62 else 1.0)
+        lf, sn = _fir(cx + rng.uniform(-0.1, 0.1), np.interp(cx, xs, hill2) - 0.10, h, rng, lean=rng.uniform(-0.02, 0.02))
+        leaf += lf
+        snow += sn
+
+    def leaf_col(Xw, Yw):
+        n = fbm((H, W), 18, 44, 3)
+        side = _smooth(fbm((H, W), 90, 48, 2), 0.3, 0.7)
+        return _mix(np.broadcast_to(_rgb("#24405a"), (H, W, 3)), _rgb("#4f7286"), np.clip(0.6 * n + 0.4 * side, 0, 1))
+
+    def snow_col(Xw, Yw):
+        n = fbm((H, W), 40, 45, 3)
+        side = fbm((H, W), 120, 46, 2)
+        return _mix(np.broadcast_to(_rgb("#b7cbea"), (H, W, 3)), _rgb("#fff7ee"), np.clip(0.25 + 0.9 * side + 0.25 * n - 0.2, 0, 1))
+
+    def hill_col(Xw, Yw):
+        n = fbm((H, W), 150, 47, 3)
+        return _mix(np.broadcast_to(_rgb("#c9d9f1"), (H, W, 3)), _rgb("#f4f1f2"), np.clip(n * 1.2 - 0.1, 0, 1))
+
+    layers.append(dict(shape_layer([([close(hill2)], hill_col), (leaf, leaf_col), (snow, snow_col)], 0.42, 0.012,
+                                   haze=0.10), name="trees_mid"))
+
+    # ---- mặt tuyết gần: gò tuyết lượn, bóng xanh tím đổ dài về bên trái, vệt nắng ấm
+    g1 = _ridge(xs, HORIZON - 0.42, 0.09, 51, 1.4)
+
+    def ground_col(Xw, Yw):
+        n = fbm((H, W), 220, 52, 4)
+        streak = ndi.zoom(fbm((H // 6 + 1, W), 260, 53, 3), (6, 1), order=1)[:H, :W]
+        depth = _smooth(Yw, Y0, HORIZON - 0.3)
+        lit = np.clip(0.30 + 0.9 * streak + 0.3 * n - 0.25 + 0.25 * depth, 0, 1)
+        c = _mix(np.broadcast_to(_rgb("#a9bde8"), (H, W, 3)), _rgb("#fdf6ee"), _smooth(lit, 0.42, 0.74))
+        return _mix(c, _rgb("#8fa6dc"), 0.55 * (1 - depth) ** 1.3)               # gần máy quay: tối và lạnh hơn
+    layers.append(dict(shape_layer([([close(g1)], ground_col)], 0.78, 0.007), name="ground"))
+    _CACHE["world"] = layers
+    return layers
+
+
+def _view(rgba, k, cam, cam0, res):
+    """Cắt một lớp phông theo máy quay. k nhỏ = ở xa: dịch và phóng ít hơn mặt phẳng nhân vật (thị sai)."""
+    W, Hh = res
+    cx = cam0[0] + (cam[0] - cam0[0]) * k
+    cy = cam0[1] + (cam[1] - cam0[1]) * k
+    w = cam0[2] * (cam[2] / cam0[2]) ** k
+    sc = W / w
+    a = PXU / sc
+    coef = (a, 0, (cx - W / (2 * sc) - X0) * PXU, 0, a, (Y1 - cy - Hh / (2 * sc)) * PXU)
+    key = id(rgba)
+    if key not in _CACHE:
+        _CACHE[key] = Image.fromarray((np.clip(rgba, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+    out = _CACHE[key].transform((W, Hh), Image.AFFINE, coef, resample=Image.BICUBIC)
+    return np.asarray(out, np.float32) / 255.0
+
+
+def background(cam, cam0, res):
+    """Phông nền đã ghép cho một khung (RGB float 0..1)."""
+    H = res[1]
+    out = np.zeros((res[1], res[0], 3), np.float32)
+    for L in paint_world():
+        v = _view(L["rgba"], L["k"], cam, cam0, res)
+        v = _blur(v, L["blur"] * H)
+        out = out * (1 - v[..., 3:4]) + v[..., :3]                    # các lớp lưu màu đã nhân alpha
+    return out
+
+
+# ====================================================================== mặt nạ chất liệu từ danh sách hình
+
+def mattes(art, cam, res):
+    """Bản đồ chất liệu của khung: với mỗi điểm ảnh, khoá màu của mảng nằm trên cùng (skin, hair, coat, ...) và tông
+    (0 nền, 1 bóng, 2 sáng). Vẽ lại danh sách hình bằng PIL theo đúng thứ tự che nhau."""
+    W, Hh = res
+    sc = W / cam[2]
+    keys = []
+    im = Image.new("L", (W, Hh), 0)
+    tone = Image.new("L", (W, Hh), 0)
+    d, dt = ImageDraw.Draw(im), ImageDraw.Draw(tone)
+    for it in art.items:
+        if it["k"] not in ("fill", "shade") or it["col"] == "blush":
+            continue
+        if it["col"] not in keys:
+            keys.append(it["col"])
+        p = np.asarray(it["pts"], float)
+        xy = list(zip(((p[:, 0] - cam[0]) * sc + W / 2).tolist(), (Hh / 2 - (p[:, 1] - cam[1]) * sc).tolist()))
+        if len(xy) < 3:
+            continue
+        d.polygon(xy, fill=keys.index(it["col"]) + 1)
+        dt.polygon(xy, fill=0 if it["k"] == "fill" else TONE[it["tone"]])
+    idm, tn = np.asarray(im), np.asarray(tone)
+    return {k: (idm == i + 1) for i, k in enumerate(keys)}, tn
+
+
+def _shift(a, dx, dy):
+    """a dịch đi (dx, dy) điểm ảnh (x sang phải, y xuống dưới), nội suy tuyến tính, ngoài biên = 0."""
+    return ndi.shift(a, (dy, dx), order=1, mode="constant", cval=0.0)
+
+
+def _screen(a, b):
+    return 1 - (1 - a) * (1 - b)
+
+
+# ====================================================================== tuyết theo chiều sâu
+
+def _snow_layer(f, res, cam, n, size, speed, seed, blur, k):
+    """Một lớp bông tuyết (ảnh xám 0..1). Vị trí là hàm của thời gian, lặp vòng trong vùng thế giới cố định."""
+    W, Hh = res
+    rng = np.random.default_rng(seed)
+    bx0, by0, bw, bh = -2.6, 1.4, 5.2, 7.0
+    bx, by = rng.uniform(0, bw, n), rng.uniform(0, bh, n)
+    sp = rng.uniform(0.75, 1.25, n) * speed
+    ph = rng.uniform(0, 2 * math.pi, n)
+    sz = rng.uniform(0.55, 1.35, n) * size
+    tw = rng.uniform(0.55, 1.0, n)
+    t = f / FPS
+    x = bx0 + (bx - sp * 0.60 * t + 0.06 * np.sin(1.7 * t + ph)) % bw
+    y = by0 + (by - sp * t + 0.02 * np.sin(2.3 * t + ph * 1.7)) % bh
+    sc = W / cam[2]
+    ss = 2
+    im = Image.new("L", (W * ss, Hh * ss), 0)
+    d = ImageDraw.Draw(im)
+    X = ((x - cam[0]) * sc * (0.6 + 0.4 * k) + W / 2) * ss
+    Y = (Hh / 2 - (y - cam[1]) * sc * (0.6 + 0.4 * k)) * ss
+    R = sz * sc * ss
+    for xi, yi, ri, ti in zip(X, Y, R, tw):
+        if -ri < xi < W * ss + ri and -ri < yi < Hh * ss + ri:
+            d.ellipse([xi - ri, yi - ri * 1.08, xi + ri, yi + ri * 1.08], fill=int(255 * ti))
+    a = np.asarray(im.resize((W, Hh), Image.LANCZOS), np.float32) / 255.0
+    return _blur(a, blur * Hh)
+
+
+# ====================================================================== ghép khung
+
+DEFAULT = dict(rim=0.80, rim_w=0.0036, soft=0.20, wrap=0.10, diffusion=0.09, bloom=0.30, grain=0.0035, vignette=0.14,
+               hair_glow=0.20, blush=0.55, grade=1.0,
+               hair_grad=0.30, ambient=0.14, glow=0.8)
+
+
+def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
+    """Ghép một khung. ch_rgba: ảnh nhân vật uint8 HxWx4 (alpha thẳng) do Grease Pencil render với nền trong suốt.
+    Trả về ảnh uint8 HxWx3."""
+    o = dict(DEFAULT, **(opts or {}))
+    ch = np.asarray(ch_rgba, np.float32) / 255.0
+    Hh, W = ch.shape[:2]
+    res = (W, Hh)
+    cam0 = cam0 or cam
+    A = ch[..., 3]
+    C = ch[..., :3].copy()
+    L = np.asarray(light2 if light2 is not None else art.light2, float)
+    L = L / (np.linalg.norm(L) + 1e-9)
+    Lp = np.array([L[0], -L[1]])                                   # trong ảnh trục y hướng xuống
+    M, tone = mattes(art, cam, res)
+    get = lambda k: M.get(k, np.zeros((Hh, W), bool)).astype(np.float32)
+
+    bg = background(cam, cam0, res)
+
+    # ---- 1. má hồng mềm: vệt má vẽ cứng được thay bằng vệt nhoè (mảng 'blush' không vẽ ở bản phim)
+    skin = get("skin")
+    cheeks = [it["pts"] for it in art.items if it["k"] == "fill" and it["col"] == "blush"]
+    if cheeks:
+        sc = W / cam[2]
+        bm = Image.new("L", (W, Hh), 0)
+        d = ImageDraw.Draw(bm)
+        for p in cheeks:
+            p = np.asarray(p, float)
+            d.polygon(list(zip(((p[:, 0] - cam[0]) * sc + W / 2).tolist(), (Hh / 2 - (p[:, 1] - cam[1]) * sc).tolist())), fill=255)
+        b = _blur(np.asarray(bm, np.float32) / 255.0, 0.0065 * Hh) * _blur(skin, 1.2)
+        C = _mix(C, C * _rgb("#ffb0a6") * 1.0 + 0.0, np.clip(b * 1.5, 0, 1) * o["blush"])
+
+    # ---- 2. tóc sát mặt ngả màu da (tóc mái trông mỏng, trong), tóc xa mặt giữ nguyên
+    hair = get("hair")
+    if o["hair_glow"] and hair.any() and skin.any():
+        near = _blur(skin, 0.016 * Hh)
+        g = np.clip(near * 2.2, 0, 1) * hair * (tone != 1)
+        C = _mix(C, _screen(C, _rgb("#ffc7ad") * 0.55), g * o["hair_glow"] * 2.0)
+
+    # ---- 2b. tóc: sáng hơn một chút ở đỉnh đầu, sẫm và lạnh dần về ngọn (khối tóc dài không còn là một mảng phẳng)
+    hair_all = np.clip(hair + get("hair_glow"), 0, 1)
+    if o["hair_grad"] and hair_all.any():
+        rows = np.where(hair_all.any(axis=1))[0]
+        t = np.clip((np.arange(Hh, dtype=np.float32)[:, None] - rows[0]) / max(rows[-1] - rows[0], 1), 0, 1)
+        C = _mix(C, C * _rgb("#c9bfe0"), hair_all * _smooth(t, 0.30, 1.0) * o["hair_grad"])
+        C = _mix(C, _screen(C, _rgb("#ffd9b0") * 0.22), hair_all * (1 - _smooth(t, 0.0, 0.30)) * o["hair_grad"])
+
+    # ---- 2c. nhân vật nhận màu của không khí quanh nó: nhân nhẹ với màu trung bình của phông
+    if o["ambient"]:
+        amb = bg.reshape(-1, 3).mean(axis=0)
+        amb = amb / amb.max()
+        C = _mix(C, C * amb, np.full((Hh, W), o["ambient"], np.float32))
+
+    # ---- 3. bóng mềm chồng lên bóng cel: tối và lạnh dần về mép khuất sáng và về phía dưới khung
+    d2 = 0.020 * Hh
+    inner = _blur(_shift(A, Lp[0] * d2, Lp[1] * d2), 0.012 * Hh)   # chỗ còn "thịt" ở phía khuất sáng
+    edge_dark = np.clip(A - inner, 0, 1)                            # dải mép phía khuất sáng
+    yy = np.linspace(0, 1, Hh, dtype=np.float32)[:, None]
+    grad = 0.55 * edge_dark + 0.45 * _smooth(yy, 0.45, 1.0) * np.ones((1, W), np.float32)
+    C = _mix(C, C * _rgb("#8f9bd6"), np.clip(grad, 0, 1) * o["soft"] * 2.0)
+    # phía đón nắng ấm lên một chút
+    d3 = 0.030 * Hh
+    warm = np.clip(A - _blur(_shift(A, -Lp[0] * d3, -Lp[1] * d3), 0.016 * Hh), 0, 1)
+    C = _mix(C, _screen(C, _rgb("#ffe2b8") * 0.5), warm * 0.35)
+
+    # ---- 4. ánh hắt của nền lên mép nhân vật
+    if o["wrap"]:
+        wrapm = np.clip(_blur(1 - A, 0.005 * Hh) * 1.4, 0, 1) * A
+        C = _mix(C, _screen(C, _blur(bg, 0.03 * Hh)), wrapm * o["wrap"])
+
+    # ---- 5. ánh sáng viền ở mép quay về mặt trời
+    dr = o["rim_w"] * Hh
+    rim = np.clip(A - _shift(A, -Lp[0] * dr, -Lp[1] * dr), 0, 1) * A
+    rim = np.clip(_blur(rim, 0.9) * 1.25, 0, 1)
+    rim_col = _mix(np.broadcast_to(_rgb("#fff3dc"), C.shape), _rgb("#ffffff"), skin * 0.0)
+    C = _mix(C, _screen(C, rim_col), rim * o["rim"])
+
+    # ---- 5b. quầng của các điểm sáng được vẽ sẵn (đốm sáng mắt, vệt bóng tóc, đáy tròng mắt): lõi giữ nguyên,
+    #          thêm một thân sáng hẹp và một quầng rộng màu ấm (mặt nạ "ánh sáng xuyên")
+    if o["glow"]:
+        gm = get("glint") + 0.45 * hair * (tone == 2) + 0.5 * get("iris_glow")
+        gm = np.clip(gm, 0, 1) * A
+        if gm.any():
+            body = _blur(gm, 0.003 * Hh)
+            halo = _blur(gm, 0.016 * Hh)
+            C = np.clip(C + (body[..., None] * 0.45 * _rgb("#fff2d8") + halo[..., None] * 0.55 * _rgb("#ffc9a0")) * o["glow"], 0, 1)
+
+    # ---- 6. ghép lên phông; tuyết xa nằm sau nhân vật
+    far = _snow_layer(f, res, cam, 150, 0.0065, 0.50, 61, 0.0006, 0.5)
+    bgs = _screen(bg, far[..., None] * 0.85 * _rgb("#ffffff"))
+    out = bgs * (1 - A[..., None]) + C * A[..., None]
+
+    # ---- 7. tuyết giữa và tuyết sát ống kính (to, nhoè)
+    mid = _snow_layer(f, res, cam, 60, 0.012, 0.85, 62, 0.0012, 1.0)
+    near = _snow_layer(f, res, cam, 11, 0.045, 1.35, 63, 0.011, 1.6)
+    out = _screen(out, mid[..., None] * 0.92)
+    out = _screen(out, near[..., None] * 0.55 * _rgb("#f4f8ff"))
+
+    # ---- 8. nhoè sáng: lớp khuếch tán cả khung + quầng quanh vùng sáng nhất
+    if o["diffusion"]:
+        out = _mix(out, _screen(out, _blur(out, 0.014 * Hh)), np.full((Hh, W), o["diffusion"], np.float32))
+    if o["bloom"]:
+        lum = out @ np.array([0.30, 0.59, 0.11], np.float32)
+        hot = np.clip((lum - 0.93) / 0.07, 0, 1)[..., None] * out
+        out = np.clip(out + _blur(hot, 0.022 * Hh) * o["bloom"] * 0.5, 0, 1)
+
+    # ---- 9. chỉnh màu, tối góc, hạt phim
+    if o["grade"]:
+        out = np.clip(out, 0, 1)
+        out = _mix(out, out * out * (3 - 2 * out), np.full((Hh, W), 0.22 * o["grade"], np.float32))   # đường cong chữ S nhẹ
+    if o["vignette"]:
+        xg = (np.linspace(-1, 1, W, dtype=np.float32)[None, :]) ** 2
+        yg = (np.linspace(-1, 1, Hh, dtype=np.float32)[:, None]) ** 2
+        out = out * (1 - o["vignette"] * _smooth(xg * 0.55 + yg * 0.75, 0.35, 1.25))[..., None]
+    if o["grain"]:
+        g = np.random.default_rng(9000 + int(f)).normal(0, o["grain"], (Hh, W)).astype(np.float32)
+        out = out + _blur(g, 0.6)[..., None] * 1.6
+    return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def finish_file(ch_path, art, cam, f, out_path, cam0=None, opts=None):
+    im = np.asarray(Image.open(ch_path).convert("RGBA"))
+    Image.fromarray(composite(im, art, cam, f, cam0=cam0, opts=opts)).save(out_path)
+    return out_path
+
+
+if __name__ == "__main__":                       # xem riêng phông nền: python finish.py out/bg.png
+    import sys
+    cam = (-0.20, 4.56, 2.42)
+    Image.fromarray((background(cam, cam, (1080, 1920)) * 255).astype(np.uint8)).save(sys.argv[1] if len(sys.argv) > 1 else "bg.png")

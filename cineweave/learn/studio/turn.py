@@ -239,7 +239,13 @@ def art_at(f):
 def palette():
     C = character()
     pal = dict(C.pal)
-    pal.update(scarf_stripe=C.pal["scarf"][2], glint="#ffffff", brow="#5a3426")
+    pal.update(scarf_stripe=C.pal["scarf"][2], glint="#ffffff")
+    for k, v in dict(brow="#5a3426", iris_glow="#ffc27a", iris_ray="#7a3d20", lash_end="#8a4634", teeth="#fffaf4",
+                     hair_glow=an._to_hex((an._hx(C.pal["hair"][0]) * 0.80 + an._hx(C.pal["skin"][0]) * 0.20) * (1.05, 0.97, 0.92)),
+                     scarf_rib=C.pal["scarf"][1], mitt_rib=C.pal["mitt"][1], coat_stitch=C.pal["coat"][1], trim_line="#b9a6a4",
+                     coat_trace=C.pal["coat"][3], scarf_trace=C.pal["scarf"][3],
+                     button=["#5a2a2c", "#3a1a20", "#8a4a48", "#2a1218"]).items():
+        pal.setdefault(k, v)
     return pal
 
 
@@ -326,12 +332,15 @@ def _resample(p, step, closed=False):
     return out[:-1] if closed else out
 
 
-def strokes_colour(art, pal, mats, u):
-    """Bản tô màu. u = bề rộng một điểm ảnh theo đơn vị nhân vật (ở cỡ khung gốc)."""
+def strokes_colour(art, pal, mats, u, skip=()):
+    """Bản tô màu. u = bề rộng một điểm ảnh theo đơn vị nhân vật (ở cỡ khung gốc). skip: các khoá màu không vẽ
+    (bản phim bỏ 'blush' vì khâu hậu kỳ vẽ má hồng mềm)."""
     out = []
     base = 1.5 * u                                       # bán kính nét bao: nét rộng 3 px ở khung 1080x1920
     for it in art.items:
         k = it["k"]
+        if it.get("col") in skip:
+            continue
         if k == "fill":
             out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"]), line=False, mat=mats["fill"]))
             if it["line"]:
@@ -340,7 +349,7 @@ def strokes_colour(art, pal, mats, u):
                     out.append(dict(pts=q, cyclic=True, radius=base * it["lw"] * an.outline_weight(q, art.light2, it.get("wt", 1.0)),
                                     color=_col(pal, it["lcol"]), mat=mats["ink"]))
         elif k == "shade":
-            out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"], 1 if it["tone"] == "sh" else 2),
+            out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"], an.TONE[it["tone"]]),
                             line=False, mat=mats["fill"]))
         elif k == "line":
             p = _resample(it["pts"], 4 * u, it.get("closed", False))
@@ -553,10 +562,15 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
     sc = gk.setup_scene(res[0], res[1], FPS, (min(frames), max(frames)), frame_width=cam0[2],
                         bg=PAPER if pass_ == "sketch" else "#dbe9f6", samples=samples)
     sc.render.dither_intensity = 0.4 if pass_ == "colour" else 0.0
+    film = pass_ == "film"                            # bản phim: chỉ nhân vật trên nền trong suốt, phông và tuyết do finish.py ghép
+    if film:
+        sc.render.film_transparent = True
+        sc.render.image_settings.color_mode = "RGBA"
     mats = dict(fill=gk.material("fill", stroke=None, fill="#ffffff"), ink=gk.material("ink", stroke="#000000", fill=None))
     u = cam0[2] / RES[0]
     pal = palette()
-    build_background(pass_, frames)
+    if not film:
+        build_background(pass_, frames)
     ch = gk.gp_object("sao", depth=0.0)
     lay = gk.layer(ch, "art")
     done = set()
@@ -568,7 +582,8 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
         done.add(h)
         art, _ = art_at(h)
         d = gk.frame(lay, h if h >= min(frames) else min(frames))
-        gp_batch(d, strokes_colour(art, pal, mats, u) if pass_ == "colour" else strokes_sketch(art, mats, u, seed=h))
+        gp_batch(d, strokes_sketch(art, mats, u, seed=h) if pass_ == "sketch" else
+                 strokes_colour(art, pal, mats, u, skip=("blush",) if film else ()))
     if pass_ == "colour":
         b = (-2.2, 1.6, 2.2, 8.0)
         for i, (n, size, speed, depth, blur) in enumerate(((70, 0.011, 0.55, 20.0, 0.0), (34, 0.020, 0.85, -5.0, 0.012),
@@ -598,14 +613,28 @@ def frames_dir(pass_, draft):
     return os.path.join(OUT, f"turn_{pass_}{'_draft' if draft else ''}_frames")
 
 
+def film_finish(f, ch_path, out_path, res=RES):
+    """Khâu hậu kỳ của bản phim cho khung f: ghép ảnh nhân vật (nền trong suốt) với phông vẽ bằng mã, sáng viền, tuyết."""
+    import finish
+    art, _ = art_at(f)
+    return finish.finish_file(ch_path, art, T["cam"](f), f, out_path, cam0=T["cam"](1))
+
+
 def render_range(a, b, pass_, draft):
     import gpkit as gk
     res = (540, 960) if draft else RES
     sc = build(list(range(a, b + 1)), pass_, res, samples=4 if draft else 8)
     fd = frames_dir(pass_, draft)
     os.makedirs(fd, exist_ok=True)
+    if pass_ == "film":
+        os.makedirs(fd + "_char", exist_ok=True)
     for f in range(a, b + 1):
-        gk.render_still(os.path.join(fd, f"f{f:04d}.png"), f, sc)
+        if pass_ == "film":
+            ch = os.path.join(fd + "_char", f"f{f:04d}.png")
+            gk.render_still(ch, f, sc)
+            film_finish(f, ch, os.path.join(fd, f"f{f:04d}.png"), res)
+        else:
+            gk.render_still(os.path.join(fd, f"f{f:04d}.png"), f, sc)
         print("frame", f, flush=True)
 
 
@@ -661,7 +690,13 @@ def main():
         f = int(argv[1])
         sc = build([f], pass_, (540, 960) if draft else RES, samples=4 if draft else 8)
         path = argv[argv.index("--to") + 1] if "--to" in argv else os.path.join(OUT, f"turn_{pass_}_{f:04d}.png")
-        print(gk.render_still(path, f, sc), path)
+        if pass_ == "film":
+            ch = path[:-4] + "_char.png"
+            t = gk.render_still(ch, f, sc)
+            film_finish(f, ch, path, (540, 960) if draft else RES)
+            print(t, path)
+        else:
+            print(gk.render_still(path, f, sc), path)
     elif cmd == "range":
         render_range(int(argv[1]), int(argv[2]), pass_, draft)
     elif cmd == "render":

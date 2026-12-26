@@ -74,13 +74,17 @@ yaw, `twist` (rib cage against pelvis), lean, shrug, eye openness, smile, mouth,
 ```bash
 python turn.py render --pass sketch --jobs 4 --force
 python turn.py render --pass colour --jobs 4 --force
+python turn.py still 120 --pass film --to /path/f120.png    # film finish: one still first, always
+python turn.py render --pass film --jobs 4 --force
 ```
 
 Frames go to `out/turn_<pass>_frames/`, the mp4 to `out/`. A full colour render is about 50 minutes with 4 jobs;
 do not edit `studio/` while it runs. Sketch pass: paper, pencil strokes at three levels (faint construction lines
 drawn twice, the committed contour cut into strokes with pressure on the shadow side, a few dark accents), blue
 hatching where the shadow will be, red marks for highlights. Colour pass: flat fills, one shadow tone per colour,
-coloured lines whose width follows the line class and the light, no clean-up beyond that.
+coloured lines whose width follows the line class and the light, no clean-up beyond that. Film pass: Grease Pencil
+renders the character alone on a transparent film (`<frames>_char/`), then `studio/finish.py` composites it in
+numpy over a painted, out-of-focus background (see 5c).
 
 ## 5b. Line and construction rules (from the 2026-12-26 study)
 
@@ -97,6 +101,37 @@ coloured lines whose width follows the line class and the light, no clean-up bey
 - **Limbs are not symmetric tubes**: use `solid.limb2` with the outer and inner bulges at different heights.
 - **A flying scarf tail is a ribbon with a roll angle**: it must show its back face (shadow tone) at one flip, and
   carry a fringe at the end.
+
+## 5c. Detail and film finish (from the second 2026-12-26 study)
+
+The user's yardstick is anime feature-film finish. Use films only as a measure of finish and detail density; the
+character design stays original.
+
+- **Four tones per colour** `[base, shade, light, deep]`; `anime.tones()` derives the missing ones. Deep shadow
+  (`art.shade(..., tone="sh2")`) only where a surface is both turned from the light and covered by a layer above:
+  under the scarf ring on the dark side, hugging an arm that crosses the torso, under the jaw, on the iris under the
+  lid. Keep it small or the figure turns heavy.
+- **Eyes are a stack of closed flat shapes** clipped to the iris and to the eye opening: white, lid shadow on the
+  white, iris, lower crescent, brighter core, short rays in the lower half, pupil halo, dark rim, lid shadow, pupil,
+  three catch lights (big one toward the key light, same side on both eyes). Lashes are one filled shape that
+  thickens outward and carries three tufts; brows are tapered shapes.
+- **Hair in three levels**: masses carry the simulation; add thin bang strands between wide ones, split tips,
+  paired interior strand lines, a few lines on the cap along the growth direction, about three strays. The gloss is
+  groups of thin streaks along the strands, never one zig-zag band. Everything is fixed on the solids.
+- **Thick cloth has few folds, so construction carries the detail**: yoke, vent, flap pockets with stitching, belt
+  loops, belt buckle, buttons with a fixed glint. Knit gets a few broken rib lines that follow the form; fur is a
+  closed silhouette of uneven tufts with a pale outline. No highlights on wool, knit or fur.
+- **Interior lines take the deep-shadow colour of their own area** (`coat_trace`, `scarf_trace`); silhouette and
+  lashes stay dark.
+- **Hands**: a mitten is a palm box, a finger block folding at the knuckle row (half the hand) and a thumb tube
+  leaving the palm edge at mid height. Bare hand about 0.52 head heights on this rig.
+- **Finish order in `finish.composite`**: soft blush, skin tint on hair near the face, hair gradient, ambient
+  multiply from the background's mean colour, soft cool shadow on the far edge and toward the frame bottom, warm
+  lit side, light wrap, rim on the sun side only, three-layer glow on drawn highlights, merge, three snow depths,
+  diffusion and bloom, S-curve, vignette, grain. Options live in `finish.DEFAULT`.
+- The first composite was over-processed (white halo all round, burnt face, coarse grain). Check a still at full
+  size after any change to `finish.DEFAULT`; keep wrap near 0.10, diffusion near 0.09, bloom threshold at 0.93.
+- Grain and snow are seeded by frame number, so the same frame composites identically; do not add unseeded noise.
 
 ## 6. Drawing rules learned the hard way
 
@@ -143,10 +178,16 @@ python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:charac
 
 ## Limits today
 
-- No legs or feet in the anime rig (shots are framed from the thigh up). No ears. Hands are mittens only.
-- One light, one shadow tone. No rim light, no gradient.
-- Lines: no ink pools at junctions, no overlap bumps, no broken (lost-and-found) contour on the lit side yet.
-- No hem in frame, no deltoid mass at the shoulder, face not redesigned since the first version.
+- The user has not approved any version; her stated target is anime feature-film finish and version 3 is not there.
+- No legs or feet in the anime rig (shots are framed from the thigh up). No ears, no fingers.
+- Hair is still stiff ribbons with detail added on top: no parent mass with forking child clumps, no dark inner
+  layer showing through gaps.
+- Shadows are computed from the solids, not designed shapes; shadow colours are not hue-shifted per base colour.
+- The painted background is noise and primitives that only hold up out of focus.
+- Compositing is done in sRGB, with a single-stage rim and no lens fringe.
+- Lines: no ink pools at junctions, no broken (lost-and-found) contour on the lit side yet.
+- No deltoid or trapezius mass (the scarf hides it); the clasped hands have no gripping and held roles.
+- Version 3 exists as four key stills and a face crop; the 10 s shot has not been re-rendered or checked for flicker.
 - The result is generated Grease Pencil, not a hand-posable `.blend` rig.
 - Video lessons cannot be downloaded from a cloud session (YouTube asks for a sign-in). Learn from written sources
   through the reader brief (`briefs/reader.md`), or have the user supply transcripts.
