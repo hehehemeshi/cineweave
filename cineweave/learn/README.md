@@ -420,7 +420,9 @@ python turn.py render --pass colour --jobs 4 --force
 - **Video 10 giây lớp phim (2026-12-26)**: người dùng chọn phương án A (tỉ lệ bản 3f) trên bảng bốn phương án rồi yêu cầu xuất
   video. `samples/anime_turn_film.mp4` (240 khung, 1080x1920, 24 hình/giây), bảng 24 khung `samples/anime_turn_film_frames.jpg`.
   Hai lỗi tìm ra khi soát trước và sau khi xuất, đã sửa: gai dài ở đuôi khăn (khung 1 và 5) và mẩu da nhọn sau hàm lộ dưới chân
-  tóc (khung 76-77). Bản phác (`anime_turn_sketch.mp4`) và bản màu cũ chưa xuất lại với nhân vật mới. Chưa được duyệt.
+  tóc (khung 76-77). Bản phác `samples/anime_turn_sketch.mp4` cũng đã xuất lại với nhân vật mới
+  (bảng khung `samples/anime_turn_sketch_frames.jpg`); lớp phác được sửa cho khớp mắt mới: lông mày tô chì đặc, tròng mắt
+  đánh chì nhạt, bỏ viền các lớp tô trong tròng. `anime_turn_colour.mp4` vẫn là nhân vật cũ. Chưa được duyệt.
 - **Bản 3f (2026-12-26), tỉ lệ khuôn mặt**, sau khi người dùng trả lời "mắt đúng nhưng tỉ lệ mặt sai" và chọn "mặt quá
   bè ngang", "nửa dưới mặt quá dài": bề ngang đầu từ 0,80 xuống 0,73 chiều cao đầu, hàm cong dáng trứng, chân mũi và
   miệng hạ xuống (chân mũi tới cằm từ 1,9 xuống 1,4 lần mắt tới chân mũi), mặt trước phẳng hơn để mắt xa nằm trong
