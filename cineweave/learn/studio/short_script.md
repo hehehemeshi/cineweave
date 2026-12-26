@@ -14,7 +14,7 @@ Người tuyết nhỏ (hồ sơ `memory/cast/props/snowman.json`).
 
 | # | Khung | Dài | Cỡ cảnh, máy quay | Chuyện gì xảy ra | Biểu cảm của Sao |
 |---|-------|-----|-------------------|------------------|------------------|
-| 1 | 1–108 | 4,5 s | Toàn cảnh, máy trôi chậm sang phải. Chữ tựa "Chiếc khăn ấm". | Sao đi vào từ bên trái, để lại dấu chân trên tuyết. | vui |
+| 1 | 1–108 | 4,5 s | Toàn cảnh, máy trôi chậm sang phải. Chữ tựa "The Warm Scarf". | Sao đi vào từ bên trái, để lại dấu chân trên tuyết. | vui |
 | 2 | 109–216 | 4,5 s | Trung cảnh, máy đi theo rồi tiến nhẹ. | Sao đi chậm lại, đứng sững: nhún, chớp mắt, bật người, hai tay co lên. | vui → ngỡ ngàng → lo |
 | 3 | 217–276 | 2,5 s | Trung cảnh người tuyết. | Người tuyết nhỏ dưới cột đèn, miệng than cong xuống, run; một cơn gió tạt tuyết ngang qua. | (không có Sao) |
 | 4 | 277–360 | 3,5 s | Hai nhân vật, máy đứng yên. | Sao bước lại gần, dừng cạnh người tuyết, cúi nhìn; tay đưa lên chiếc khăn của mình. | lo |
@@ -22,7 +22,7 @@ Người tuyết nhỏ (hồ sơ `memory/cast/props/snowman.json`).
 | 6 | 421–540 | 5 s | Hai nhân vật, hơi chặt hơn cảnh 4. | Sao cúi thắt khăn cho người tuyết, lùi tay lại, chắp tay nhìn. Người tuyết hết run, chớp mắt, miệng cong lên thành nụ cười, má hồng, hai tay cành giơ lên, lấp lánh. | dịu dàng → vui → ngỡ ngàng → cười to |
 | 7 | 541–612 | 3 s | Hai nhân vật. | Sao nhún lấy đà, nhảy lên reo, tiếp đất, cười khúc khích. Người tuyết nhún theo. | cười to |
 | 8 | 613–744 | 5,5 s | Toàn cảnh, máy trôi nhẹ. | Sao vẫy chào, người tuyết vẫy lại; Sao lấy đà rồi chạy về nhà, ra khỏi khung bên phải. Gió của cô làm khăn người tuyết bay; nó vẫy theo. | vui → cười to |
-| 9 | 745–864 | 5 s | Tiến chậm vào người tuyết. Chữ "Giáng Sinh an lành". | Người tuyết đứng dưới đèn với chiếc khăn, tuyết rơi, một ngôi sao lấp lánh. | (không có Sao) |
+| 9 | 745–864 | 5 s | Tiến chậm vào người tuyết. Chữ "Merry Christmas". | Người tuyết đứng dưới đèn với chiếc khăn, tuyết rơi, một ngôi sao lấp lánh. | (không có Sao) |
 
 ## Ghi chú dựng
 

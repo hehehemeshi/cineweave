@@ -714,7 +714,7 @@ def draw_snow(d, mat, f, cam, k, n, size, speed, seed, opacity=1.0):
 
 # ------------------------------------------------------------------ dựng và render
 # (chữ, khung đầu, khung cuối, vị trí dọc, cỡ chữ, vị trí ngang); chữ kết lệch trái để không cắt ngang cột đèn
-TEXTS = [("Chiếc khăn ấm", 10, 84, 0.31, 96, 0.5), ("Giáng Sinh an lành", 781, 864, 0.17, 72, 0.38)]
+TEXTS = [("The Warm Scarf", 10, 84, 0.31, 96, 0.5), ("Merry Christmas", 781, 864, 0.17, 66, 0.36)]
 
 
 def build(frames, res=(1080, 1920), samples=8, tight=False):
@@ -872,7 +872,7 @@ BOARD = [(60, "1 · Toàn cảnh (4,5 s)", "Đêm Giáng Sinh. Sao đi về\ntro
          (554, "7 · Reo mừng (3 s)", "Sao nhảy lên reo."),
          (632, "8a · Vẫy chào (5,5 s)", "Sao vẫy tay chào người tuyết..."),
          (676, "8b · Chạy về nhà", "...rồi chạy về nhà.\nNgười tuyết vẫy theo."),
-         (840, "9 · Kết (5 s)", "Người tuyết ấm áp dưới đèn.\nChữ: Giáng Sinh an lành.")]
+         (840, "9 · Kết (5 s)", "Người tuyết ấm áp dưới đèn.\nChữ: Merry Christmas.")]
 
 
 def board():
