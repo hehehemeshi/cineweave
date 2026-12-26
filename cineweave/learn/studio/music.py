@@ -161,9 +161,10 @@ def clap(dur=0.16, seed=0):
     return x * env * 0.5
 
 
-def jingle_loop(path, fps=24, frames_per_beat=10, repeats=1):
+def jingle_loop(path, fps=24, frames_per_beat=10, repeats=1, lively=False):
     """Điệp khúc Jingle Bells 8 ô nhịp, lặp vòng liền mạch: đuôi vang của cuối vòng được cộng vào đầu vòng, không tắt
-    dần ở cuối. repeats: ghi liền mấy vòng."""
+    dần ở cuối. repeats: ghi liền mấy vòng. lively: bản nhộn nhịp hơn (bass đi từng phách, lục lạc móc kép, chuông rải
+    xen giữa các phách)."""
     beat = frames_per_beat / fps
     total = 8 * 4 * beat
     m = Mix(total + 3.0)
@@ -185,6 +186,13 @@ def jingle_loop(path, fps=24, frames_per_beat=10, repeats=1):
                 m.add(tb, clap(seed=bar * 4 + b), 0.10, pan=-0.2)
             m.add(tb, shaker(0.18, 1.0, bar * 8 + b), 0.11, pan=0.45)
             m.add(tb + beat / 2, shaker(0.14, 1.0, bar * 8 + b + 500), 0.06, pan=0.45)
+            if lively:
+                if b % 2 == 1:                                                              # bass đi cả phách 2 và 4 (quãng năm, quãng tám)
+                    m.add(tb, tone(hz(root) * (1.5 if b == 1 else 2.0), 0.4, BASS, 6.0), 0.22)
+                m.add(tb + beat / 2, tone(hz(notes[(b + 1) % 3]) * 2, 0.5, BELL, 6.0), 0.07, pan=0.5)   # chuông rải ở nửa phách
+                m.add(tb + beat / 2, tone(hz(root) * 2, 0.3, BASS, 8.0), 0.12)                 # bass nảy ở nửa phách
+                for q in (0.25, 0.75):                                                      # lục lạc móc kép
+                    m.add(tb + beat * q, shaker(0.09, 1.0, bar * 16 + b * 4 + int(q * 4) + 900), 0.04, pan=-0.45)
     x = m.buf.copy()
     for delay, g in ((0.089, 0.22), (0.151, 0.16), (0.233, 0.11), (0.347, 0.07)):
         d = int(delay * SR)
