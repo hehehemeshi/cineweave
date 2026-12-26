@@ -160,7 +160,7 @@ hits@10 0,375; GNN MRR 0,299, hits@10 0,551; GNN không xem hàng xóm MRR 0,247
 
 Đủ bốn chặng: recall@5 giữ nguyên (0,465 → 0,466), recall@10 giảm (0,594 → 0,556), MRR giảm (0,534 → 0,508). Lần này
 GNN không còn nâng recall@10 sau reranker (0,560 so với 0,556), chỉ còn nâng ở cấu hình không có reranker. Bộ đề vẫn
-chưa có câu nào hỏi về 82 kỹ năng mới của 7 nguồn gần đây; chúng chỉ là mục gây nhiễu, nên bảng này đo việc memory
+chưa có câu nào hỏi về 93 kỹ năng mới của 7 nguồn gần đây (47 + 46); chúng chỉ là mục gây nhiễu, nên bảng này đo việc memory
 lớn lên có làm loãng câu trả lời cũ không, chưa đo phần mới. Dự đoán cạnh bị giấu (1983 mục, 6738 cạnh): vector chữ
 thuần MRR 0,219, hits@10 0,360; GNN MRR 0,290, hits@10 0,562; GNN không xem hàng xóm MRR 0,222, hits@10 0,473.
 
