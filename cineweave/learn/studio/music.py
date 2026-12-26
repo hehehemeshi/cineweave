@@ -236,7 +236,7 @@ def snare(dur=0.14, seed=0):
 
 def jingle_build(path, fps, segs):
     """Bản lặp vòng có cao trào. segs = [(phách, khung mỗi phách)] cho 6 đoạn: chậm 16 phách (hộp nhạc, câu đầu của bài),
-    trống chuyển 4, cao trào 48 (điệp khúc nhanh, 12 ô: 4 ô đầu chơi hai lần, lần hai dày hơn), đi xuống 4 + 4 (chậm
+    trống chuyển 4, cao trào 48 (12 ô nhanh, không câu nào lặp lại: 4 ô nửa sau của phiên khúc rồi 8 ô điệp khúc), đi xuống 4 + 4 (chậm
     dần, thưa dần), kết 4 (hợp âm kết ngân). Cuối bài nối về đầu đoạn chậm; đuôi vang quấn vòng."""
     assert [n for n, _ in segs] == [16, 4, 48, 4, 4, 4]
     at, total, _ = tempo_map(fps, segs)
@@ -270,18 +270,22 @@ def jingle_build(path, fps, segs):
     m.add(at(base), shaker(0.6, 1.0, 77), 0.22)
     for nn in ("C6", "E6", "G6"):
         m.add(at(base), tone(hz(nn), 2.0, BELL, 2.0), 0.10)
-    first, last, t = [], [], 0.0
-    for name, d in CHORUS:
-        (first if t < 16 else last).append((name, d, t if t < 16 else t - 16))
+    line, t = [], 0.0
+    for name, d in VERSE:                                                                   # nửa sau phiên khúc (phách 16-32), tiếp câu của đoạn chậm
+        if t >= 16:
+            line.append((name, d, t - 16))
         t += d
-    for off, part, thick in ((0, first, False), (16, first, True), (32, last, True)):
-        for name, d, tt in part:
-            k = base + off + tt
-            m.add(at(k), tone(hz(name) * 2, 1.3, BELL, 3.6), 0.26, pan=0.15)
-            m.add(at(k), tone(hz(name), 0.9, BOX, 4.2), 0.22, pan=-0.15)
-            if thick:                                                                       # lần hai: thêm chuông cao một quãng tám
-                m.add(at(k), tone(hz(name) * 4, 0.9, BELL, 5.0), 0.08, pan=0.4)
-    for bar, ch in enumerate(CHORUS_CH[:4] + CHORUS_CH):
+    t = 0.0
+    for name, d in CHORUS:
+        line.append((name, d, 16 + t))
+        t += d
+    for name, d, tt in line:
+        k = base + tt
+        m.add(at(k), tone(hz(name) * 2, 1.3, BELL, 3.6), 0.26, pan=0.15)
+        m.add(at(k), tone(hz(name), 0.9, BOX, 4.2), 0.22, pan=-0.15)
+        if tt >= 16:                                                                        # điệp khúc: thêm chuông cao một quãng tám
+            m.add(at(k), tone(hz(name) * 4, 0.9, BELL, 5.0), 0.08, pan=0.4)
+    for bar, ch in enumerate(VERSE_CH[4:] + CHORUS_CH):
         root, notes = CHORD[ch]
         for b in range(4):
             k = base + bar * 4 + b
@@ -299,7 +303,7 @@ def jingle_build(path, fps, segs):
             m.add(at(k + 0.5), tone(hz(root) * 2, 0.25, BASS, 8.5), 0.12)
             for q in (0.25, 0.75):
                 m.add(at(k + q), shaker(0.08, 1.0, bar * 16 + b * 4 + int(q * 4) + 900), 0.04, pan=-0.45)
-        if bar == 7:                                                                        # trống dồn nửa ô, vào 4 ô cuối
+        if bar == 3:                                                                        # trống dồn nửa ô, vào điệp khúc
             for i in range(8):
                 m.add(at(base + bar * 4 + 2 + 0.25 * i), snare(seed=40 + i), 0.08 + 0.02 * i)
     # ---- đi xuống: hai ô, chậm dần và thưa dần (Fa, Sol), không trống
