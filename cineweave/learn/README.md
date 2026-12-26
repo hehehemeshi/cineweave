@@ -423,10 +423,10 @@ python turn.py render --pass colour --jobs 4 --force
   tóc (khung 76-77). Bản phác `samples/anime_turn_sketch.mp4` cũng đã xuất lại với nhân vật mới
   (bảng khung `samples/anime_turn_sketch_frames.jpg`); lớp phác được sửa cho khớp mắt mới: lông mày tô chì đặc, tròng mắt
   đánh chì nhạt, bỏ viền các lớp tô trong tròng. `anime_turn_colour.mp4` vẫn là nhân vật cũ. Chưa được duyệt.
-  Hai bản ghép phác và màu, dựng bằng ffmpeg `xfade` từ hai thư mục khung `studio/out/turn_sketch_frames` và
-  `studio/out/turn_film_frames`: `samples/anime_turn_sketch_then_film.mp4` (phác 10 giây rồi màu 10 giây, mờ chồng 0,5 giây,
-  tổng 19,5 giây) và `samples/anime_turn_sketch_wipe_film.mp4` (10 giây, giây 4-6 một đường quét ngang đổi phác thành màu;
-  khung màu bắt đầu từ f0097 để hai lớp khớp nhau). Người dùng chưa chọn bản nào.
+  Bản ghép phác và màu `samples/anime_turn_sketch_wipe_film.mp4` (10 giây): dựng bằng ffmpeg `xfade=wiperight` từ hai thư mục
+  khung `studio/out/turn_sketch_frames` và `studio/out/turn_film_frames`, giây 4-6 một đường quét ngang đổi phác thành màu; khung
+  màu bắt đầu từ f0097 để hai lớp khớp nhau. Người dùng chọn giữ bản quét này thay cho bản nối tiếp 19,5 giây (đã bỏ khỏi kho);
+  hình vẽ trong đó vẫn chưa được duyệt.
 - **Bản 3f (2026-12-26), tỉ lệ khuôn mặt**, sau khi người dùng trả lời "mắt đúng nhưng tỉ lệ mặt sai" và chọn "mặt quá
   bè ngang", "nửa dưới mặt quá dài": bề ngang đầu từ 0,80 xuống 0,73 chiều cao đầu, hàm cong dáng trứng, chân mũi và
   miệng hạ xuống (chân mũi tới cằm từ 1,9 xuống 1,4 lần mắt tới chân mũi), mặt trước phẳng hơn để mắt xa nằm trong
