@@ -1291,12 +1291,33 @@ class Character:
                 zu = (a["S"][2] + a["E"][2]) / 2 - zaxis(4.0)
                 zf = (a["E"][2] + a["W"][2]) / 2 - zaxis(3.3)
                 fu, ff = zu > 0.0, zf > 0.0
+                # Cẳng tay vắt từ sau thân ra trước thân (tay bên xa khi hai tay chắp sau lưng và thân xoay ngang): không xếp cả
+                # khúc theo điểm giữa (cả cẳng tay lẫn bàn tay nhảy ra sau thân trong MỘT khung), mà cắt tại chỗ nó đi qua mặt
+                # phẳng trục thân: phần gần cổ tay còn ở trước thân thì vẫn vẽ trước, và ngắn dần theo góc xoay.
+                zE, zW = a["E"][2] - zaxis(3.3), a["W"][2] - zaxis(3.3)
+                cut = None
+                if zE < 0.0 < zW:
+                    d2 = a["W"][:2] - a["E"][:2]
+                    if np.linalg.norm(d2) > 0.03:
+                        d2 = d2 / np.linalg.norm(d2)
+                        P = a["E"][:2] + (a["W"][:2] - a["E"][:2]) * (zE / (zE - zW))
+                        n2 = np.array([-d2[1], d2[0]])
+                        cut = so.poly(np.array([P - n2 * 3, P + n2 * 3, P + n2 * 3 + d2 * 3, P - n2 * 3 + d2 * 3]))
+                        cut_edge = LineString([P - n2 * 3, P + n2 * 3]).buffer(0.014)
+                hand_front = zW > 0.0 if (cut is not None or zE >= 0.0) else ff
                 segs = []
                 if fu == front:
                     segs.append(arm_seg(a, "upper"))
-                if ff == front:
-                    segs.append(arm_seg(a, "fore"))
+                if cut is None:
+                    if ff == front:
+                        segs.append(arm_seg(a, "fore"))
+                else:
+                    g_, dk_, c_ = arm_seg(a, "fore")
+                    segs.append((g_.intersection(cut), dk_.intersection(cut), c_) if front else (g_, dk_, c_))
+                segs = [x for x in segs if not x[0].is_empty]
                 if not segs:
+                    if hand_front == front:
+                        hand(a)
                     continue
                 g = so.soften(unary_union([x[0] for x in segs]), 0.004)
                 if front:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
@@ -1304,10 +1325,16 @@ class Character:
                     cast_ = affinity.translate(g, off[0], off[1]).intersection(torso).difference(g)
                     art.shade(cast_, "coat", within=torso)
                     art.shade(affinity.translate(g, off[0] * 0.35, off[1] * 0.35).intersection(cast_), "coat", within=torso, tone="sh2")
-                art.fill(g, "coat", lw=1.05)
+                if front and cut is not None:              # mép cắt không phải mép tay áo: không viền
+                    art.fill(g, "coat", line=False)
+                    for gp in so.polys(g, 1e-5):
+                        for ln in so.lines(gp.exterior.difference(cut_edge), 0.02):
+                            art.line(np.asarray(ln.coords), lw=1.05, taper=(0.12, 0.12))
+                else:
+                    art.fill(g, "coat", lw=1.05)
                 art.shade(unary_union([x[1] for x in segs]), "coat", within=g)
-                arm_folds(a, g, fu == front, ff == front)
-                if ff == front:
+                arm_folds(a, g, fu == front, ff == front if cut is None else front)
+                if hand_front == front:
                     hand(a)
 
         # ---- lọn tóc tự do và đuôi khăn: xếp lớp theo chân lọn quay về hay quay khỏi máy quay

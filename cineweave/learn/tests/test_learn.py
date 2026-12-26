@@ -486,6 +486,28 @@ class TestAnimeRig(unittest.TestCase):
         self.assertEqual(e79["open"], 1)
         self.assertGreaterEqual(e78["brow"], 0.4)
 
+    def test_hands_behind_the_back_do_not_vanish_in_one_frame_as_the_body_turns(self):
+        """Xếp cả cẳng tay theo điểm giữa thì khi thân xoay ngang, cẳng tay và găng bên xa nhảy ra sau thân trong MỘT khung
+        (khung 77 sang 78). Phần găng còn nhìn thấy phải đổi dần qua các khung của đoạn quay."""
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+
+        def seen(f):
+            art, _ = self.turn.art_at(f)
+            fills = [(it["col"], Polygon(np.asarray(it["pts"])[:, :2]).buffer(0)) for it in art.items if it["k"] == "fill"]
+            mitts = [g for c, g in fills if c == "mitt"]
+            box = unary_union(mitts).envelope
+            area, over = 0.0, Polygon()
+            for c, g in reversed(fills):                   # hình vẽ sau che hình vẽ trước
+                g = g.intersection(box)
+                if c == "mitt":
+                    area += g.difference(over).area
+                over = over.union(g)
+            return area
+        v = [seen(f) for f in range(74, 87)]
+        drop = max((a - b) / a for a, b in zip(v, v[1:]))
+        self.assertLess(drop, 0.2, [round(x, 4) for x in v])
+
     def test_sleeve_shadow_tapers_to_nothing_at_both_ends(self):
         """Dải bóng của một khúc tay cắt ngang ở hai đầu đọc thành miếng chữ nhật dán lên tay áo; có taper thì hai đầu nhọn."""
         from shapely.geometry import Point
