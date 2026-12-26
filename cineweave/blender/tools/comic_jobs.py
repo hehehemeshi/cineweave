@@ -725,15 +725,6 @@ RUNS["s3-1-house"] = [[
         "failing light." + NIGHT, 720, 1280),
 ]]
 RUNS["s3-1-bed"] = [[
-    # hai tranh toàn cảnh cho đoạn mở đầu giới thiệu bối cảnh
-    job("bg_greyhallow", "bg_gate", "Draw a different picture in the same drawing style, as a tall upright picture: the whole castle of "
-        "Greyhallow seen from far off at dusk: one tall round grey stone tower with a few small glowing orange windows and a low walled "
-        "yard with a gatehouse at its foot, standing on a bare dark hill; a narrow road winds up the hill to the gate, black bare woods "
-        "stand at both sides, and there is a wide dusky red and grey-blue evening sky with long clouds above. No people." + NIGHT, 720, 1280),
-    job("bg_dale", "bg_yard", "Draw a different picture in the same drawing style, as a tall upright picture: a wide green dale seen from "
-        "high above on a clear spring evening: in the foreground a little clearing with one low stone house with a grass roof, an old elder "
-        "tree and a small round stone well; behind it a dark wood; then a road and a thin river winding away through the hills; and far "
-        "away at the top, small on a grey hill, one tall round stone tower. No people, no animals, no text, no letters.", 720, 1280),
     job("ermyn_cup", "ermyn_stool", "Draw this same young woman sitting on the same stool in the same view turned to the right, holding"
         + GOB + " in her lap with both her hands. Her face is desperate and urgent: brows drawn together, wide bright eyes, her mouth open "
         "as she speaks, looking up to the right." + SAME_K),
@@ -765,6 +756,17 @@ RUNS["s3-1-bed"] = [[
         "on its neck, looking to the right." + SAME_F, 1024, 768),
     job("fell_head", "fell_lie", "Draw this same dog lying down in the same view turned to the right, its front paws stretched out in front of "
         "it, but with its head raised high and alert, ears lifted, mouth closed, looking to the right." + SAME_F, 1024, 768),
+]]
+RUNS["s3-1-wide"] = [[
+    # hai tranh toàn cảnh cho đoạn mở đầu giới thiệu bối cảnh
+    job("bg_greyhallow", "bg_gate", "Draw a different picture in the same drawing style, as a tall upright picture: the whole castle of "
+        "Greyhallow seen from far off at dusk: one tall round grey stone tower with a few small glowing orange windows and a low walled "
+        "yard with a gatehouse at its foot, standing on a bare dark hill; a narrow road winds up the hill to the gate, black bare woods "
+        "stand at both sides, and there is a wide dusky red and grey-blue evening sky with long clouds above. No people." + NIGHT, 720, 1280),
+    job("bg_dale", "bg_yard", "Draw a different picture in the same drawing style, as a tall upright picture: a wide green dale seen from "
+        "high above on a clear spring evening: in the foreground a little clearing with one low stone house with a grass roof, an old elder "
+        "tree and a small round stone well; behind it a dark wood; then a road and a thin river winding away through the hills; and far "
+        "away at the top, small on a grey hill, one tall round stone tower. No people, no animals, no text, no letters.", 720, 1280),
 ]]
 
 
