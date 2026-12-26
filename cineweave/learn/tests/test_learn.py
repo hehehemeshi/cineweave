@@ -331,9 +331,12 @@ class TestShortFilm(unittest.TestCase):
         import dance
         import film
         self.assertEqual(film.check(dance), [])
-        self.assertEqual(dance.END, 8 * dance.BAR)
+        self.assertEqual(dance.END, sum(n * fpb for n, fpb in dance.SEGS))    # chậm + trống chuyển + cao trào
+        self.assertLess(dance.SEGS[-1][1], dance.SEGS[0][1])                 # cao trào nhanh hơn đoạn chậm
+        self.assertEqual(dance.beat_frame(0), 1)
+        self.assertAlmostEqual(dance.unit_at(dance.beat_frame(dance.C0)), dance.C0 * 10.0)
         keys = dance.beat_keys()
-        self.assertEqual(len(keys), 32)
+        self.assertEqual(len(keys), dance.NB)
         for k in keys:                                                       # góc tay nằm trong khoảng nội suy thẳng
             self.assertTrue(all(-180 <= v < 180 for v in k["arm_f"]) and all(0 <= v < 360 for v in k["arm_n"]))
         with tempfile.TemporaryDirectory() as d:

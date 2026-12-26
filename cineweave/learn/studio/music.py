@@ -211,5 +211,102 @@ def jingle_loop(path, fps=24, frames_per_beat=10, repeats=1, lively=False):
     return path
 
 
+def tempo_map(fps, segs):
+    """segs: [(số phách, số khung mỗi phách)]. Trả về (hàm phách -> giây, tổng số giây, tổng số khung)."""
+    edges, t, b = [], 0.0, 0.0
+    for n, fpb in segs:
+        edges.append((b, t, fpb / float(fps)))
+        b += n
+        t += n * fpb / float(fps)
+
+    def at(beat):
+        for b0, t0, sec in reversed(edges):
+            if beat >= b0:
+                return t0 + (beat - b0) * sec
+        return 0.0
+    return at, t, int(round(t * fps))
+
+
+def snare(dur=0.14, seed=0):
+    r = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    return (0.7 * np.diff(r.standard_normal(n + 1)) * 0.5 + 0.5 * np.sin(2 * math.pi * 190 * t)) * np.exp(-t * 30.0)
+
+
+def jingle_build(path, fps=60, slow=30, fill=25, fast=22):
+    """Bản lặp vòng có cao trào: 4 ô chậm (hộp nhạc, câu đầu của bài), 1 ô trống chuyển dồn dập, rồi điệp khúc 8 ô nhanh
+    và nhộn nhịp. Cuối điệp khúc nối về đầu đoạn chậm; đuôi vang quấn vòng. Đơn vị: khung mỗi phách của từng đoạn."""
+    at, total, _ = tempo_map(fps, [(16, slow), (4, fill), (32, fast)])
+    m = Mix(total + 3.0)
+    # ---- đoạn chậm: hộp nhạc
+    t, sb = 0.0, slow / float(fps)
+    for name, d in VERSE:
+        if t >= 16:
+            break
+        m.add(at(t), tone(hz(name), 1.8, BOX, 2.8), 0.24, pan=0.1)
+        t += d
+    for bar, ch in enumerate(VERSE_CH[:4]):
+        root, notes = CHORD[ch]
+        m.add(at(bar * 4), tone(hz(root) * 2, 2.4, BOX, 1.5), 0.11)
+        for i, nn in enumerate(notes + [notes[1]]):
+            m.add(at(bar * 4 + i), tone(hz(nn), 1.5, BOX, 2.4), 0.07, pan=-0.3)
+        for b in (1, 3):
+            m.add(at(bar * 4 + b), shaker(0.2, 1.0, bar * 4 + b), 0.04, pan=0.4)
+    # ---- ô trống chuyển: móc đơn rồi móc kép, to dần; chuông vuốt lên
+    hits = [16, 16.5, 17, 17.5] + [18 + 0.25 * i for i in range(8)]
+    for i, b in enumerate(hits):
+        u = i / (len(hits) - 1.0)
+        m.add(at(b), snare(seed=i), 0.10 + 0.22 * u, pan=0.3 * math.sin(i))
+        if b == int(b):
+            m.add(at(b), kick(), 0.30)
+    scale = ["C5", "E5", "G5", "C6", "E6", "G6", "C7", "E7"]
+    for i, nn in enumerate(scale):
+        m.add(at(18 + 2.0 * i / len(scale)), tone(hz(nn), 0.9, BELL, 4.0), 0.05 + 0.012 * i, pan=math.sin(i * 1.7) * 0.5)
+    # ---- cao trào: điệp khúc nhanh
+    base = 20
+    m.add(at(base), shaker(0.6, 1.0, 77), 0.22)
+    for nn in ("C6", "E6", "G6"):
+        m.add(at(base), tone(hz(nn), 2.0, BELL, 2.0), 0.10)
+    t = 0.0
+    for name, d in CHORUS:
+        m.add(at(base + t), tone(hz(name) * 2, 1.3, BELL, 3.6), 0.26, pan=0.15)
+        m.add(at(base + t), tone(hz(name), 0.9, BOX, 4.2), 0.22, pan=-0.15)
+        t += d
+    for bar, ch in enumerate(CHORUS_CH):
+        root, notes = CHORD[ch]
+        for b in range(4):
+            k = base + bar * 4 + b
+            if b % 2 == 0:
+                m.add(at(k), tone(hz(root) * (1.0 if b == 0 else 1.5), 0.5, BASS, 5.5), 0.34)
+                m.add(at(k), kick(), 0.32)
+            else:
+                for nn in notes:
+                    m.add(at(k), tone(hz(nn), 0.4, BOX, 7.5), 0.09, pan=-0.35)
+                m.add(at(k), clap(seed=bar * 4 + b), 0.12, pan=-0.2)
+                m.add(at(k), tone(hz(root) * (1.5 if b == 1 else 2.0), 0.35, BASS, 6.5), 0.22)
+            m.add(at(k), shaker(0.16, 1.0, bar * 8 + b), 0.11, pan=0.45)
+            m.add(at(k + 0.5), shaker(0.12, 1.0, bar * 8 + b + 500), 0.07, pan=0.45)
+            m.add(at(k + 0.5), tone(hz(notes[(b + 1) % 3]) * 2, 0.45, BELL, 6.5), 0.07, pan=0.5)
+            m.add(at(k + 0.5), tone(hz(root) * 2, 0.25, BASS, 8.5), 0.12)
+            for q in (0.25, 0.75):
+                m.add(at(k + q), shaker(0.08, 1.0, bar * 16 + b * 4 + int(q * 4) + 900), 0.04, pan=-0.45)
+    x = m.buf.copy()
+    for delay, g in ((0.089, 0.22), (0.151, 0.16), (0.233, 0.11), (0.347, 0.07)):
+        d = int(delay * SR)
+        x[d:] += m.buf[:-d][:, ::-1] * g
+    n = int(round(SR * total))
+    loop = x[:n].copy()
+    tail = x[n:]
+    loop[:len(tail)] += tail[:n]
+    loop = np.tanh(loop / (np.abs(loop).max() + 1e-9) * 1.4) / np.tanh(1.4) * 0.89
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((loop * 32767).astype("<i2").tobytes())
+    return path
+
+
 if __name__ == "__main__":
     print(jingle_bells(sys.argv[1] if len(sys.argv) > 1 else "out/jingle_bells.wav"))
