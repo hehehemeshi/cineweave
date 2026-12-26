@@ -412,6 +412,16 @@ class TestAnimeRig(unittest.TestCase):
         self.assertAlmostEqual(2 * (E["u"] - E["hw"]), 2 * E["hw"], delta=0.02)      # hai mắt cách nhau một con mắt
         self.assertAlmostEqual(S["rx"], S["ry"], delta=1e-6)               # nhìn thẳng: tròng mắt tròn
 
+    def test_scarf_tail_never_grows_a_spike_when_seen_edge_on(self):
+        # Khung 1 và 5 của cảnh: một đoạn đuôi khăn gần nghiêng cạnh mà sống dải chĩa về máy quay. Mã cũ chia bề ngang cho cos
+        # nên mép dải văng ra thành một cái gai dài (mảng khăn kéo xuống tới y = 2,9 và lên tới 5,4).
+        for f in (1, 5):
+            art, _ = self.turn.art_at(f)
+            pts = np.vstack([np.asarray(it["pts"])[:, :2] for it in art.items if it.get("k") == "fill" and it.get("col") == "scarf"])
+            self.assertGreater(pts[:, 1].min(), 3.5, f)
+            self.assertLess(pts[:, 1].max(), 5.2, f)
+            self.assertGreater(pts[:, 0].min(), -0.9, f)
+
     def test_face_shape_fits_the_feature_size(self):
         H, F = self.C.H, self.C.H.face
         E = F["eye"]

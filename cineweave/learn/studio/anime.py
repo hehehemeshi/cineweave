@@ -1371,8 +1371,12 @@ class Character:
         nrm = np.where(back[:, None], -nrm, nrm)
         gather = np.clip(s / 0.22, 0, 1)
         w = t["w"] * (0.80 + 0.20 * gather * gather * (3 - 2 * gather))        # sát nút khăn dải bị túm lại
-        w = np.maximum(w * np.abs(np.cos(th)), 0.045) / np.maximum(np.abs(np.cos(th)), 1e-3)   # nhìn nghiêng cạnh vẫn còn bề dày len
-        left, right = P2(sp + b * w[:, None] / 2), P2(sp - b * w[:, None] / 2)
+        # nhìn nghiêng cạnh vẫn còn bề dày len: chỉ nới thành phần nằm ngang khung (b0) lên tối thiểu 0,045. Không chia cho cos:
+        # dải gần nghiêng cạnh mà sống dải chĩa về máy quay thì phép chia đẩy mép dải ra xa thành một cái gai dài.
+        cth = np.cos(th)
+        wide = np.where(cth >= 0, 1.0, -1.0) * np.maximum(w * np.abs(cth), 0.045)
+        off = (b0 * wide[:, None] + c0 * (w * np.sin(th))[:, None]) / 2
+        left, right = P2(sp + off), P2(sp - off)
         quads = []
         for k in range(n - 1):
             q = so.poly(np.array([left[k], left[k + 1], right[k + 1], right[k]]))
