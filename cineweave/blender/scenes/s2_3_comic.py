@@ -20,7 +20,7 @@ MURK, COAL, LAMP, TORCH, NIGHT, SHADE = (0.20, 0.20, 0.30), (0.74, 0.58, 0.52), 
 TALL = {"fell_sit": 0.37, "gerwin_urge": 1.0, "gerwin_bitter": 1.0, "gerwin_baffled": 0.99, "gerwin_crouch": 0.72, "gerwin_bow": 0.97, "gerwin_climb": 1.0,
         "gerwin_freeze": 1.0, "gerwin_hold": 0.98, "gerwin_laydown": 0.62, "gerwin_held": 1.0, "gerwin_axe_walk": 1.0, "embrace": 1.0,
         "ermyn_glad": 0.90, "ermyn_beg": 0.92, "ermyn_grief": 0.95, "ermyn_tell": 0.95, "ermyn_stool": 0.83, "ermyn_touch": 0.70,
-        "odric_cry": 0.99, "odric_murmur": 0.96, "odric_lamp": 0.91, "odric_stair": 0.99, "ragnald_sword": 1.075, "gateward": 0.86,
+        "odric_cry": 0.99, "odric_murmur": 0.96, "odric_lamp": 0.91, "odric_stair": 0.99, "ragnald_bag": 1.07, "ragnald_order": 1.075, "gateward": 0.86,
         "soldier": 1.011, "soldier_b": 1.02, "soldier_d": 1.012, "soldier_k": 1.011, "soldier_g": 1.011, "soldier_b_y": 1.02, "soldier_c": 1.127, "soldier_c_n": 1.127,
         "soldier_grip": 0.97, "wulfric_cry": 0.565, "wulfric_sleep": 0.42, "wulfric_bed": 0.565}
 LANTERN = {"odric_lamp": (0.103, 0.240), "odric_stair": (0.117, 0.221), "odric_cry": (0.095, 0.142)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
@@ -28,7 +28,7 @@ FLAME = {"soldier": (0.10, 0.09), "soldier_b": (0.10, 0.09), "soldier_d": (0.10,
 SUB = {"gerwin_urge": "gerwin_gone", "gerwin_bitter": "gerwin_gone", "gerwin_baffled": "gerwin_gone", "gerwin_crouch": "gerwin_kneel", "gerwin_bow": "gerwin_axe_walk",
        "gerwin_climb": "gerwin_axe_walk", "gerwin_freeze": "gerwin_axe_walk", "gerwin_hold": "gerwin_axe_walk", "gerwin_laydown": "gerwin_kneel",
        "gerwin_held": "gerwin_gone", "embrace": "ermyn_tell", "ermyn_glad": "ermyn_walk", "ermyn_beg": "ermyn_tell", "ermyn_grief": "ermyn_cold",
-       "odric_cry": "odric_stair", "odric_murmur": "odric_offer", "ragnald_sword": "ragnald_order", "gateward": "odric", "soldier_grip": "soldier_c",
+       "odric_cry": "odric_stair", "odric_murmur": "odric_offer", "gateward": "odric", "soldier_grip": "soldier_c",
        "wulfric_cry": "wulfric_bed"}
 
 
@@ -90,7 +90,7 @@ def build():
     sh.show(421).walk(421, 516, (0.500, 0.850), (0.640, 0.740), step=7, bob=0.004, rock=0.8).fade(421, 0.42).show(517, False)
     T("gerwin_climb").show(421).walk(421, 516, (0.560, 0.930), (0.740, 0.800), step=7, bob=0.004, rock=1.0).show(517, False)
     eye(421, stair, 0.520, 0.550, 0.900)
-    eye(516, stair, 0.600, 0.520, 0.700)
+    eye(516, stair, 0.650, 0.520, 0.700)
 
     # ================= BUỒNG THÁP, hướng cửa (phông bowerdoor)
     door = st.plate("bowerdoor")
@@ -159,7 +159,7 @@ def build():
     OD, G8 = (0.760, 0.820), (0.350, 0.850)
     D = fig(door, 0.74, LAMP)
     hold(W("gerwin_freeze"), 1233, 1344, *G8, sway=0.08)
-    hold(D("wulfric_sleep", key="bed8"), 1233, 1344, 0.300, 0.985, sway=0.0, nod=0, breathe=0.003)
+    hold(D("wulfric_sleep", key="bed8"), 1233, 1344, 0.420, 0.990, sway=0.0, nod=0, breathe=0.003)
     o1, o2 = D("odric_lamp", key="in8"), D("odric_cry")
     o1.show(1233).walk(1233, 1250, (0.880, 0.815), OD, step=6, bob=0.004, rock=0.8)
     hold(o1, 1251, 1266, *OD, sway=0.1)
@@ -169,7 +169,7 @@ def build():
     if (ART / "ch" / "cup.png").exists():
         cup = st.C("cup", 0.062, door, LAMP, key="cup")
         cup.show(1267)
-        x0, y0, y1 = OD[0] - 0.20, 0.590, 0.872
+        x0, y0, y1 = OD[0] - 0.150, 0.590, 0.830
         for i in range(9):                                                 # rơi nhanh dần, xoay, nảy một cái rồi lăn
             t = i / 8
             cup.at(1267 + i, x0 - 0.03 * t, y0 + (y1 - y0) * t * t, tilt=-150 * t)
@@ -180,8 +180,8 @@ def build():
     eye(1266, door, 0.530, 0.560, 0.860, soft=0.0)
     eye(1267, door, 0.640, 0.640, 0.560, soft=0.2)
     eye(1288, door, 0.640, 0.660, 0.540, soft=0.2)
-    eye(1289, door, G8[0] + 0.045, 0.485, 0.340, soft=0.5)
-    eye(1312, door, G8[0] + 0.045, 0.480, 0.310, soft=0.5)
+    eye(1289, door, G8[0] + 0.012, 0.485, 0.340, soft=0.5)
+    eye(1312, door, G8[0] + 0.012, 0.480, 0.310, soft=0.5)
     eye(1313, door, OD[0] - 0.050, 0.480, 0.420, soft=0.4)
     eye(1344, door, OD[0] - 0.050, 0.472, 0.360, soft=0.4)
 
@@ -200,21 +200,21 @@ def build():
     crowd(1345, 1515)
     H = fig(door, 0.74, TORCH)
     hold(H("gerwin_hold"), 1345, b9 + 3, *G9, sway=0.15, beat=8)
-    hold(H("ermyn_beg", key="beg_w"), 1345, 1385, 0.110, 0.850, sway=0.15)
-    eye(1345, door, 0.500, 0.520, 0.920, soft=0.0)
-    eye(1385, door, 0.520, 0.510, 0.840, soft=0.0)
+    hold(H("ermyn_beg", key="beg_w"), 1345, 1385, 0.150, 0.850, sway=0.15)
+    eye(1345, door, 0.470, 0.520, 0.920, soft=0.0)
+    eye(1385, door, 0.470, 0.510, 0.840, soft=0.0)
     hold(H("wulfric_cry"), 1386, a9 - 4, BD[0], BD[1], shiver=True)
     eye(1386, door, 0.300, 0.760, 0.480, soft=0.4)
     eye(a9 - 4, door, 0.290, 0.775, 0.400, soft=0.4)
     hold(H("ermyn_beg"), a9 - 3, b9 + 3, 0.200, 0.850, talk=[L[9]], sway=0.2)
-    eye(a9 - 3, door, 0.250, 0.545, 0.420, soft=0.4)
-    eye(b9 + 3, door, 0.250, 0.535, 0.360, soft=0.4)
+    eye(a9 - 3, door, 0.212, 0.545, 0.420, soft=0.4)
+    eye(b9 + 3, door, 0.205, 0.535, 0.360, soft=0.4)
     hold(H("gerwin_laydown"), b9 + 4, 1515, G9[0], G9[1] + 0.02, sway=0.08)
     eye(b9 + 4, door, 0.480, 0.620, 0.760, soft=0.0)
     eye(1515, door, 0.470, 0.680, 0.620, soft=0.0)
 
     # Gerwin giữa hai người lính, tay bị giữ; Ermyn bên trái; Ragnald, Odric bên phải
-    def seized(f0, f1, u, v, dx=0.150):
+    def seized(f0, f1, u, v, dx=0.185):
         hold(H("soldier_grip", key=f"gripR{f0}"), f0, f1, u + dx, v - 0.008, sway=0.15, beat=12)
         hold(H("soldier_grip", key=f"gripL{f0}"), f0, f1, u - dx, v - 0.008, flip=True, sway=0.15, beat=10)
         hold(H("gerwin_held", key=f"held{f0}"), f0, f1, u, v, sway=0.25, beat=9)
@@ -226,26 +226,28 @@ def build():
     # ================= sh10 (38s): bản án của Ragnald
     (a10, b10), (a11, b11), (a12, b12) = (span(L[i]) for i in (10, 11, 12))
     OUTF = b11 + 8                                                         # hết lời Ragnald: lính lôi Gerwin ra
-    RG, OG = (0.740, 0.850), (0.900, 0.835)
+    RG, OG = (0.715, 0.850), (0.908, 0.835)
     hold(H("odric_murmur"), 1561, OUTF, *OG, talk=[L[10]], sway=0.15)
-    hold(H("ragnald_sword", key="rag_a"), 1561, a10 - 3, *RG, sway=0.12)   # lúc cận cảnh Odric thì Ragnald (đứng trước) tránh ra
-    hold(H("ragnald_sword"), b10 + 6, OUTF, *RG, talk=[L[11]], sway=0.12)
-    seized(1561, OUTF, 0.400, 0.850, dx=0.125)
-    hold(H("ermyn_grief", key="grief_w"), 1561, OUTF, 0.080, 0.870, sway=0.12)
-    wide = lambda f0, f1, w0=0.96, w1=0.92: (eye(f0, door, 0.510, 0.520, w0, soft=0.0), eye(f1, door, 0.520, 0.520, w1, soft=0.0))
+    hold(H("ragnald_bag", key="rag_a"), 1561, a10 - 3, *RG, sway=0.12)   # lúc cận cảnh Odric thì Ragnald (đứng trước) tránh ra
+    hold(H("ragnald_bag"), b10 + 6, a11 + 84, *RG, talk=[L[11]], sway=0.12)
+    hold(H("ragnald_order"), a11 + 85, OUTF, *RG, talk=[L[11]], sway=0.12)   # "this foundling hangs...": giơ tay chỉ
+    seized(1561, a11 + 84, 0.365, 0.850, dx=0.150)
+    seized(a11 + 85, OUTF, 0.320, 0.850, dx=0.130)                         # lùi khỏi chỗ tay Ragnald giơ ra
+    hold(H("ermyn_grief", key="grief_w"), 1561, OUTF, 0.095, 0.870, sway=0.12)
+    wide = lambda f0, f1, w0=0.96, w1=0.92: (eye(f0, door, 0.498, 0.520, w0, soft=0.0), eye(f1, door, 0.498, 0.520, w1, soft=0.0))
     wide(1561, a10 - 3)
-    eye(a10 - 2, door, 0.832, 0.500, 0.330, soft=0.4)
-    eye(b10 + 5, door, 0.850, 0.495, 0.290, soft=0.4)
+    eye(a10 - 2, door, 0.834, 0.500, 0.330, soft=0.4)
+    eye(b10 + 5, door, 0.852, 0.495, 0.290, soft=0.4)
     c1, c2 = a11 + 34, a11 + 84
     eye(b10 + 6, door, RG[0] - 0.060, 0.460, 0.420, soft=0.4)
     eye(c1, door, RG[0] - 0.060, 0.455, 0.370, soft=0.4)
     wide(c1 + 1, c2)
     eye(c2 + 1, door, RG[0] - 0.060, 0.450, 0.360, soft=0.4)
-    eye(OUTF, door, RG[0] - 0.060, 0.440, 0.290, soft=0.4)
+    eye(OUTF, door, RG[0] - 0.056, 0.444, 0.325, soft=0.4)
 
     # lính lôi Gerwin ra cửa; Ermyn đứng lại; một người lính đứng gác cửa
     g1, g2 = OUTF + 70, OUTF + 118
-    for name, dx, fl, key in (("soldier_grip", 0.125, False, "outR"), ("soldier_grip", -0.125, True, "outL"), ("gerwin_held", 0.0, False, "outG")):
+    for name, dx, fl, key in (("soldier_grip", 0.165, False, "outR"), ("soldier_grip", -0.165, True, "outL"), ("gerwin_held", 0.0, False, "outG")):
         H(name, key=key).show(OUTF + 1).walk(OUTF + 1, g1, (0.500 + dx, 0.850), (0.830 + dx, 0.800), scale=(1.0, 0.93), step=6, bob=0.004, rock=1.0, flip=fl).show(g1 + 1, False)
     hold(H("ermyn_grief", key="grief_o"), OUTF + 1, g1, 0.170, 0.870, sway=0.12)
     eye(OUTF + 1, door, 0.500, 0.525, 0.920, soft=0.0)

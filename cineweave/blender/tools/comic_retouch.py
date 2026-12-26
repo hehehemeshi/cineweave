@@ -15,7 +15,8 @@ PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], 
          "rider_ermyn": [(725, 139), (590, 468), (523, 473), (206, 510)], "wife_away": [(115, 555), (75, 669), (709, 1285)],
          "fell_sit": [(646, 956), (648, 1115)],
          "gerwin_bitter": [(199, 1437)], "gerwin_baffled": [(208, 1409)], "gerwin_crouch": [(1303, 949), (1242, 1120)], "ermyn_glad": [(1240, 408)],
-         "ermyn_beg": [(316, 1587), (306, 1601)], "ermyn_grief": [(512, 1766)]}
+         "ermyn_beg": [(316, 1587), (306, 1601)], "ermyn_grief": [(512, 1766)], "gerwin_bow": [(701, 1107)],
+         "gerwin_hold": [(846, 407)], "gerwin_laydown": [(1020, 503), (849, 1098)], "embrace": [(197, 1495)], "odric_murmur": [(360, 1613)]}
 
 
 def poly(shape, pts):
@@ -200,7 +201,55 @@ def ermyn_glad(im):
     return im[:1556], (0, 0)
 
 
-FIX = {f.__name__: f for f in (gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def gerwin_climb(im):
+    """Bỏ các bậc thang vẽ kèm: chỉ giữ mảng có màu cùng nét mực viền sát nó, và vạt áo trắng trong đa giác."""
+    f = im[..., :3]
+    paper = np.abs(f - (222, 240, 250)).max(axis=2) < 46
+    body = (~paper & (f.max(axis=2) > 34) & (im[..., 3] > 128)).astype(np.uint8)
+    body = cv2.morphologyEx(body, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    shirt = poly(im.shape, [(858, 756), (950, 824), (905, 905), (885, 912), (822, 968), (812, 955), (846, 800)])[..., 0] > 0.5
+    keep = cv2.dilate(cv2.morphologyEx(body, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))) > 0
+    keep = (keep & ~paper) | shirt
+    keep[:500] = True
+    keep[:1330, :450] = True                                                  # rìu và tay áo bên trái: không có bậc thang nào ở đó
+    n, lab, st, _ = cv2.connectedComponentsWithStats(keep.astype(np.uint8), connectivity=8)
+    keep &= st[lab, cv2.CC_STAT_AREA] > 3000
+    im[..., 3] *= cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 0.8)
+    ys, xs = np.where(im[..., 3] > 128)
+    return im[:ys.max() + 6, :xs.max() + 6], (0, 0)
+
+
+def gerwin_laydown(im):
+    """Vệt sáng trên lưỡi rìu bị tách nhầm thành nền: trả lại."""
+    a = poly(im.shape, [(1402, 1062), (1488, 1050), (1530, 1096), (1648, 1184), (1555, 1206), (1450, 1208), (1356, 1200), (1408, 1178),
+                        (1468, 1150), (1448, 1090)]) * (1 - im[..., 3:] / 255)
+    im[..., :3] = im[..., :3] * (1 - a) + np.array((232, 236, 238), np.float32) * a
+    im[..., 3:] = np.maximum(im[..., 3:], 255 * a + im[..., 3:] * (1 - a))
+    return im, (0, 0)
+
+
+def embrace(im):
+    """Vết máu model vẽ thành một chấm tròn: vẽ lại thành mảng loang như các hình khác."""
+    paint(im, [(300, 62), (314, 52), (310, 38), (326, 44), (336, 30), (348, 40), (364, 32), (368, 46), (388, 46), (376, 58), (392, 68), (375, 72),
+               (380, 90), (364, 80), (357, 100), (346, 82), (332, 94), (328, 78), (310, 82), (316, 68)], np.median(im[50:75, 325:355, :3].reshape(-1, 3), axis=0))
+    return im, (0, 0)
+
+
+def wulfric_cry(im):
+    """Bàn tay xa nằm lạc trên chăn, không thấy cánh tay: cho chăn che đi. Gầm giường tô kín thành bóng tối."""
+    brown = np.median(im[430:480, 960:1010, :3].reshape(-1, 3), axis=0)
+    wipe(im, [(797, 299), (850, 311), (900, 319), (950, 326), (992, 333), (985, 300), (976, 262), (797, 262)])
+    paint(im, [(800, 301), (850, 311), (900, 319), (950, 326), (992, 333), (972, 352), (930, 372), (880, 352), (820, 330)], brown)
+    fur(im, [(797, 300), (850, 311), (900, 319), (950, 326), (992, 333)], 17, 11)
+    for area in ([(88, 820), (430, 836), (1100, 862), (1486, 890), (1486, 988), (800, 962), (88, 918)], [(1583, 925), (1650, 822), (1776, 764), (1800, 772), (1812, 824), (1583, 966)]):
+        a = poly(im.shape, area)[..., 0]
+        wood = (im[..., 2] - im[..., 0] > 22) & (im[..., 2] > 60) & (im[..., 2] < 200) & (im[..., 3] > 128)
+        wood = cv2.morphologyEx(wood.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0
+        im[(a > 0.5) & ~wood] = (26, 20, 24, 255)
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 def retouch(name, im, box):

@@ -70,7 +70,9 @@ CH = {
                                               "soldier_ride", "odric_proud", "odric_box", "ermyn_know")},
     # cảnh s2-3 (nửa đêm, buồng tháp): Gerwin mang rìu
     **{n: (f"comic-v11/{n}.jpg", []) for n in ("gerwin_urge", "gerwin_bitter", "gerwin_baffled", "gerwin_crouch",
-                                              "ermyn_glad", "ermyn_beg", "ermyn_grief", "odric_cry")},
+                                              "ermyn_glad", "ermyn_beg", "ermyn_grief", "odric_cry", "gerwin_bow",
+                                              "gerwin_climb", "gerwin_freeze", "gerwin_hold", "gerwin_laydown", "gerwin_held", "embrace", "odric_murmur",
+                                              "soldier_grip", "wulfric_cry", "gateward")},
     "ragnald_ride": ("comic-v10/ragnald_ride.jpg", [(0.745, 0.745, 0.85, 0.856)]),      # đám bụi nhỏ sau vó ngựa: bỏ
 }
 
