@@ -235,8 +235,12 @@ def render(film, draft, a=1, b=None, jobs=2, force=False):
     todo = []
     for c0 in range(a, b + 1, CHUNK):
         c1 = min(c0 + CHUNK - 1, b)
-        if force or not all(os.path.exists(frame_path(film, f, draft)) for f in range(c0, c1 + 1)):
+        if force:
             todo.append((c0, c1))
+            continue
+        gaps = [f for f in range(c0, c1 + 1) if not os.path.exists(frame_path(film, f, draft))]
+        if gaps:                                   # chạy tiếp từ khung thiếu đầu tiên, không vẽ lại khung đã có
+            todo.append((gaps[0], c1))
     run = lambda c: subprocess.run(_self(film, "chunk", c[0], c[1]) + (["--draft"] if draft else []), stdout=subprocess.DEVNULL)
     with ThreadPoolExecutor(max(1, jobs)) as ex:
         list(ex.map(run, todo))
