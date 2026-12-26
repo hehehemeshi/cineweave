@@ -1,0 +1,1562 @@
+{
+ "source": {
+  "id": "doc:clothing-folds-drapery",
+  "kind": "doc",
+  "title": "Clothing design and folds: tension points and the seven fold types, folds by garment zone and fabric weight, coat and hem construction, scarves and ribbons, cel shadows on cloth, cloth in motion (written web sources)",
+  "channel": "Clip Studio Tips and Art Rocket (English and Japanese); ichi-up; Atam Academy; egaco; Oekaki Zukan; Proko written lesson notes; Thivolan Art; Drawing How To Draw; The Studio Journal; Jae Johns; I Draw Fashion; MediBang; esinote; unlimitedream; note; FrameAnim; RebusFarm; Animlog; SpriteCook; Wikipedia",
+  "url": "https://tips.clip-studio.com/en-us/articles/6809",
+  "area": "cloth",
+  "software_seen": "Clip Studio Paint, SAI and MediBang Paint as described on the pages; one Godot 4 code article (read 2026-12-26). No video, transcript or subtitle was consulted.",
+  "pages": [
+   "https://tips.clip-studio.com/en-us/articles/6809",
+   "https://tips.clip-studio.com/ja-jp/articles/6861",
+   "https://www.drawinghowtodraw.com/stepbystepdrawinglessons/2016/04/draw-folds-clothing-drapery-shadows-light/",
+   "https://www.proko.com/course-lesson/intro-to-pipe-folds-and-diaper-folds",
+   "https://www.thivolan-art.com/post/how-to-construct-the-7-folds",
+   "https://papillary.blogspot.com/2016/06/drawing-clothing-and-folds.html",
+   "https://ichi-up.net/2018/007",
+   "https://atam-academy.com/blog/43159/",
+   "https://www.clipstudio.net/oekaki/archives/153166",
+   "https://www.clipstudio.net/oekaki/archives/151991",
+   "https://tips.clip-studio.com/en-us/articles/1676",
+   "https://ichi-up.net/2024/12",
+   "https://www.clipstudio.net/how-to-draw/archives/157926",
+   "https://ichi-up.net/2019/01",
+   "https://ichi-up.net/2017/114",
+   "https://jaejohns.com/how-to-draw-folds-in-clothes/",
+   "https://idrawfashion.com/clothes/basics-clothes/120-how-to-draw-a-jacket/",
+   "https://tips.clip-studio.com/en-us/articles/8617",
+   "https://ichi-up.net/2020/12",
+   "https://ichi-up.net/2017/005",
+   "https://comic.smiles55.jp/guide/24680/",
+   "https://www.clipstudio.net/oekaki/archives/152204",
+   "https://atam-academy.com/blog/2488/",
+   "https://atam-academy.com/blog/45173/",
+   "https://comic.smiles55.jp/guide/5843/",
+   "https://atam-academy.com/blog/45078/",
+   "https://oekaki-zukan.com/articles/6315",
+   "https://esinote.com/guide/body/anime-filling",
+   "https://unlimitedream.com/2021/04/02/clothes-wrinkles-shadow/",
+   "https://medibangpaint.com/en/use/2023/04/shirt-shadow/",
+   "https://ichi-up.net/2024/40",
+   "https://en.wikipedia.org/wiki/Drapery",
+   "https://frameanim.org.in/tutorials/follow-through",
+   "https://rebusfarm.net/blog/follow-through-and-overlapping-action-the-animation-principle-that-prevents-stiff-motion",
+   "https://animlog.com/learn/follow-through-and-overlapping-action",
+   "https://www.spritecook.ai/blog/2d-cape-cloth-physics-verlet-pixel-art"
+  ]
+ },
+ "summary": "Notes from written lessons on how clothes fold and how to design them for a simple cel-shaded drawing. Folds exist only where cloth is held, pulled or compressed; seven structures cover the cases (pipe, drop, diaper, half-lock, zigzag, spiral, inert) and each follows from how the cloth is supported. Japanese lessons reduce this further to pulling wrinkles (straight) and pooling wrinkles (X, Y, V, diamond marks), two or three marks per zone. Fabric sets the budget: a thick, stiff coat gets very few, wide folds, hangs almost straight and is deep only at the joints, while layered parts (collar, cuffs, button band) stay clean. A coat reads as a garment through its construction: ease from the body, a centre-front overlap with buttons on landmarks, seams where pulls start, a skirt that is a truncated cone, and above all a hem drawn as a wavy closed loop that shows the inside. Scarves read as wrapped through overlaps, a visible knot, unequal tails and visible thickness; a flying tail needs a twist that shows its back face. For colour, block one large form shadow and carve the folds out of it with wedge cuts, and add cast shadows wherever one layer lies on another. In motion, cloth lags by weight and by distance from its attachment, and a hem trails opposite to a turn. Sources did not give anime-specific line counts or the rule about fold lines not touching the outline; those appear only as marked heuristics.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tension point is any place where a force acts on the cloth: a pull, a stretch or a bunching. One garment has several at once, and they decide how the cloth falls. The look also changes with the material, with how much surplus cloth there is, with the wearer's build and with whether the cloth is wet. On thick, stiff, textured fabrics (wool, knitwear, denim, canvas) the same article says: matte surface, fewer and larger folds because of thickness, large sharp triangular planes because of stiffness, and texture suggested in a few places only.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A practice model for placing folds: imagine a loose cloth pinned to a wall or body. Mark the point where it is pulled or starts to hang, and the point where it is supported or gathers; folds form between and below them. A stronger force such as wind replaces gravity as the direction of fall, so the whole fold pattern leans toward the wind. On a tight garment the most protruding part of the body stays smooth because the cloth is fully taut there.",
+   "page": "https://tips.clip-studio.com/ja-jp/articles/6861"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cloth has no shape of its own; it takes the shape of what it lies on, and a fold only exists where something holds, pulls or pins it. Folds spread out from their support points and are seldom parallel; folds that repeat in direction or size look false, and leaving detail out is treated as a strength. The drop (or flying) fold is free cloth swinging from its support: it hangs quietly when the wearer is still, and in movement its edges twist or spiral.",
+   "page": "https://www.drawinghowtodraw.com/stepbystepdrawinglessons/2016/04/draw-folds-clothing-drapery-shadows-light/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pipe fold: surplus cloth hanging from a support gathers into tubes. Construction: draw the free edge as a row of alternating C curves, then run lines up from that edge so each bump becomes a tube; shade the tubes as cylinders. Seen on skirts, capes and ruffles.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Written lesson notes on two folds. Pipe folds come from a row of tension points, like a curtain on its hooks; the tubes alternate, one forward and the next back, and they are not flat verticals: on a body they first wrap over the form underneath (the ribcage, say) and only then drop. Diaper folds have exactly two anchors, like a hammock: the cloth droops in the middle and is taut toward the anchors; a stretched one is long and shallow, a pinched one shorter with a deeper curve, and a little surplus cloth opens out at each anchor. A typical place is the drape between a shoulder and a wrist.",
+   "page": "https://www.proko.com/course-lesson/intro-to-pipe-folds-and-diaper-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One construction guide treats the pipe as the base of every other fold: alternate convex and concave tube shapes, or start from a row of ellipses on the edge; pipes may also radiate from a single point. Where a tube turns back over itself the crease is called the eye of the fold; it acts as a new tension point, is drawn as a small rounded hook, and half-locks only read as folds when their eye is shown. For cloth lying inert on a surface, with no strong tension point, the same guide blocks about three big overlapping masses built mostly from pipes and half-locks and leaves fine creases for last, since creases are surface texture, not form.",
+   "page": "https://www.thivolan-art.com/post/how-to-construct-the-7-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Drop fold: cloth falling freely from one tension point forms a cone that widens downward. Its lower edge is built from sharp S or Z shapes that overlap one another. Listed places: drapery, sashes, scarves, cravats, sleeves, skirts.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Diaper fold: cloth slung between two tension points forms a bridge that sags in repeated U shapes, loose or tight. Method: find one tension point, use it to find the other, join them with a line and hang the U curves from that line. Listed places: scarves, cloaks, hoods, loose garments.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A diaper fold needs slack: if the two points are pulled too far apart the fold disappears. The swags sag more the lower they sit. When one support is higher the pattern becomes lopsided and starts from the higher side (another page says the uneven version is the common one). On a clothed torso it appears across the chest or back when both arms are raised and along one side when one arm is raised.",
+   "page": "https://www.thivolan-art.com/post/how-to-construct-the-7-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Zigzag fold: surplus cloth on a tube is squeezed between a tension point above and one below, as on a pushed-up sleeve or a trouser leg resting on the shoe. Build it on a tapering cylinder as an irregular chain of triangles or diamonds that wraps round the limb, each corner having an eye; regular shapes make the cloth look like plastic. Put plain pipes above it so the eye goes from simple to complex. A spiral is the same thing with more twist: decide how much twist and compression there is (more means more ellipses round the limb), then draw one or two uneven S-shaped lines following those ellipses. Thin cloth gives tight, precise spirals; baggy cloth gives loose, wobbly ones that may not go all the way round.",
+   "page": "https://www.thivolan-art.com/post/how-to-construct-the-7-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spiral fold: a pipe fold with a twist, caused by the body turning, by wringing, or by a rolled or pushed sleeve. Draw lines from the tension point across the cloth so they wrap diagonally round the limb, add small bumps where the cloth bunches, and make the spiral stronger as the force grows.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Half-lock (bending) fold: produced by stretch on one side and compression on the other. Draw thin, repeated U-shaped creases radiating from the compressed side; the tighter the garment, the smaller the U shapes. Where cloth is held under a belt, a strap or a boot top, draw the sagging diaper shapes first and add half-locks where the cloth overlaps itself.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6809"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Building a half-lock at an elbow, knee or waist: draw the main lock with a clear eye and a small overlap that shows one surface going under the other; then add secondary folds (pipes or drops) radiating from the tension point on the opposite, stretched side, tapering as they go. Other pages add that the centre of a half-lock is a deep pocket, that a right-angle bend gives sharp locks and a sweeping bend gives softer ones, and that seated figures show more of them.",
+   "page": "https://www.thivolan-art.com/post/how-to-construct-the-7-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A studio journal orders the seven types from simplest to most complex: pipe (gravity, from one support), diaper (two supports, the uneven-height version being the common one), spiral (round a cylinder such as a sleeve), zigzag (buckling in alternate directions, typical of trouser knees front and back), half-lock (bunching at a turning point, with a deep pocket-like recess at its centre, often in a series at elbows and knees), drop (falling from a support and changing direction on the way, usually a mix of pipes and half-locks) and inert. It notes that sources disagree on whether zigzags interlock, in which case they are closer to half-locks. The author prefers this structural vocabulary because it fills in what a reference photo does not show.",
+   "page": "https://papillary.blogspot.com/2016/06/drawing-clothing-and-folds.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Written lesson notes give a 'rule of three': describe one area of cloth with only three marks, the main fold, a supporting one and a third that completes the group. Make them long, medium and short, space them unevenly, and wrap each round the form in perspective. Folds can also be used as arrows that lead the eye toward a hand or face.",
+   "page": "https://www.proko.com/course-lesson/intro-to-pipe-folds-and-diaper-folds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Japanese lesson reduces wrinkles to three letter shapes: X where creases are packed tightly, as at an elbow; Y where there is a little more room; V mostly on trousers. Nearly all wrinkles run away from a joint, and one drawn against that flow looks wrong. Two or three wrinkles per area are enough; more stops reading as wrinkles. Big wrinkles belong to joints and grow as the joint bends; small ones only add volume and a sense of gravity. Bust and buttoned areas are listed as extra places where cloth is pulled.",
+   "page": "https://ichi-up.net/2018/007"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second lesson names four causes: hanging, bending, pooling and gathering (cinching). Hanging: gentle, nearly straight lines downward from where the cloth leaves the body. Bending: creases only on the inside of the bend, drawn as teardrop shapes that start at the crease and open outward; the outside stays smooth. Pooling: X, Y or Z shapes. Gathering: lines radiating from the cinched place such as a cuff or waistband. It suggests dividing the garment into about three blocks to balance where sag and drape go.",
+   "page": "https://atam-academy.com/blog/43159/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A catalogue of wrinkle marks from a Japanese book excerpt: a 'river' mark running down from a contact point; a mark like the character 人 where bunched cloth overlaps; a small y where slack cloth overlaps in a drop; a straight tension mark between two pulled points; a diamond where folds stack above and below (common on fitted clothes); a folded-over mark; a wave on flowing hems; and letter-like marks at bent elbows and knees.",
+   "page": "https://www.clipstudio.net/oekaki/archives/153166"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same excerpt lists causes: hanging, fastening, pooling, pulling, overlapping, folding, bending and billowing. Loose cloth hanging over a form shows the form only at the contact area on top; below that it hangs free and hides the silhouette, whereas tight cloth clings and keeps the contour visible. Wrinkles radiate from a button or other fastener in the direction of the pull. When a cuff or hem is tight at the bottom, the falling cloth cannot escape and collects just above it. Strong pull gives taut straight wrinkles, weak pull lets gravity turn them into sags. Cloth blown by wind is drawn with an S-shaped hem line.",
+   "page": "https://www.clipstudio.net/oekaki/archives/153166"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two working types: pulling wrinkles, drawn from a start point to a planned end point, straighter the stronger the pull; and pooling wrinkles where surplus cloth collects (armpit, bent elbow, loose garments), drawn as stacked ellipses or diamonds rather than as lines. Stiff, thick clothes such as suits, blazers and uniforms show few wrinkles and mostly pulling ones; thin, soft clothes show many fine pooling ones.",
+   "page": "https://www.clipstudio.net/oekaki/archives/151991"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another three-way split: pulled-cloth folds at arm joints and above the knees, drawn with straight lines; leftover-cloth folds where a shirt is tucked in and round sleeves, drawn with loose lines; overlapping-cloth folds where one layer lies on another, never straight. Seams are recommended as the places to start fold lines. Strong folds may be exaggerated to tell the viewer what the hidden body is doing; folds that are too soft everywhere, or heavy folds on a small distant figure, flatten the drawing.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1676"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Four fold shapes from a 2024 lesson: straight (stretched cloth, widening away from its origin, as under a raised arm); folded (drawn wrapping round from the back to give depth); lasso (round a cinch such as ribbing or a tuck); triangular (in sagging cloth, with a shortcut of drawing one zigzag along the triangle peaks). On line versus paint: lines alone work for deep creases such as below the elbow but look wrong when overused; the suggested order is to paint the fold lightly, darken where needed, and add a line only in the deepest part.",
+   "page": "https://ichi-up.net/2024/12"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Material rules from an illustrator's guide: judge thickness, stiffness, weight and surface before placing any fold. Thick material makes wider folds that are less visible; stiff material pulls mainly at bends and seams; soft thin material makes the most folds, especially at bends. Heavy cloth looks idle and shows few folds even in motion. Worn cloth wrinkles more than new. In shading, the darkest places are where forms press together and in deep creases light cannot reach; hard and soft edges are mixed, and the width of shadow round a wrinkle depends on the cloth's thickness.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/157926"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A thickness and stiffness grid with examples: thin and stiff (dress shirt, light denim), thick and stiff (coat, jacket, school uniform), thin and soft (blouse, T-shirt), thick and soft (knit sweater, heavy cardigan). Thin cloth gives many fine shallow wrinkles; thick cloth gives fewer, larger, deeper ones that show weight. Stiff cloth gives angular, straight, folded-looking wrinkles; soft cloth gives smooth curves that follow the body. A 2024 lesson agrees and adds that thick cloth wants wide, rounded lines and shows less of the body's contour.",
+   "page": "https://atam-academy.com/blog/43159/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Winter-clothes tips: a coat is thick and heavy, so it gets few wrinkles overall and its silhouette hangs almost straight down, while the wrinkles at the joints are made deeper and larger than on thin clothes. For a scarf, decide the knot or wrap style before drawing. Long hair worn with a scarf is tucked into it and puffs out above it.",
+   "page": "https://ichi-up.net/2019/01"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Construction decides where wrinkles may go: the body and sleeves of a shirt are a single layer and wrinkle the most, especially round shoulder and arm joints; collars, cuffs and the button band are several layers thick and stay nearly free of wrinkles unless bent or pulled. Drawing those parts as wrinkled as the body is named as a common mistake. Fronts close in opposite directions for men and women, and flipping the canvas silently reverses the overlap.",
+   "page": "https://ichi-up.net/2017/114"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Seams, fit and movement: folds pull at prominent seams, the shoulder seam of a suit being the clear case; a sweater's arm seam sits lower, so folds pull at it less. A fitted garment looks elegant with few folds; one that is too tight or too loose adds folds, visible in the silhouette. Baggy cloth makes droopy folds running from the pulling point toward the ground. The arms decide where the main pulling points are, and opening a jacket relieves the tension raised arms create. When the body bends, cloth on the closing side compresses into hollow shapes of varying size (more bumps in narrow material, fewer in wide), and folds follow the twist of the torso.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/157926"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When a tube of cloth is bent, its outer side is pulled taut and its inner side buckles into an alternating pattern (this page files that buckling under the zigzag fold). At a bent elbow the cloth radiates outward and upward from the bend and wraps the wedge-shaped mass of the outer forearm above the elbow. Where a sleeve joins the shoulder the design mixes curved and straight lines.",
+   "page": "https://www.drawinghowtodraw.com/stepbystepdrawinglessons/2016/04/draw-folds-clothing-drapery-shadows-light/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pinch points listed for a figure: shoulder, armpit, elbow, crotch, knee; wrinkles spread out from each and should not be scattered elsewhere. The side outline of a shirt body curves in from the shoulder top to the armpit, swings out, then comes back in. A stretched pipe fold between two ends is thin and cord-like, a relaxed one is thick like a curtain. A wool sweater wants a slightly wobbly outline and parallel rib lines at cuffs, hem and neck; a crisp outline makes it look hard.",
+   "page": "https://jaejohns.com/how-to-draw-folds-in-clothes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A fashion-drawing page builds a jacket from the centre line: put the top button on the centre line below the bust; run the V of the neckline from where neck meets shoulder down to that button; a vertical line from the button's edge shows the front panel that laps over; lapels stop a little before the button and the collar follows the curve of the neck. Leave space between garment and body, most of all for coats and jackets. Folds: at the elbow, at the waist, and one or two short lines beside the button, drawn freehand, never parallel and never the same length.",
+   "page": "https://idrawfashion.com/clothes/basics-clothes/120-how-to-draw-a-jacket/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Garment parts follow body landmarks: the front band and seams follow the body's centre line, the collar follows the neck's circumference (a band round the neck plus folded points lying over it), a buttoned cuff is a cylinder round the wrist, and buttons are spaced by landmarks instead of by eye (on a seven-button shirt: neck, collarbone, the fourth at the solar plexus, the sixth at the waist). A hood worn down piles into about two tiers of large pooled folds round the neck.",
+   "page": "https://www.clipstudio.net/oekaki/archives/151991"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From a winter-wear lesson: draw the body first and the clothes over it so they do not look shrink-wrapped; sort every part of a garment into cloth that is held in place and cloth that falls, which gives the direction of its folds; and treat sleeves and trouser legs as tubes round the limb that bend and twist as the limb does.",
+   "page": "https://tips.clip-studio.com/en-us/articles/8617"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Per-fabric notes on the torso: a tight knit has a soft, rounded silhouette that hugs the body, with extra short lines only inside the shadow areas to suggest the knit; a stiff glossy fabric is drawn with deliberately few wrinkles, which is what makes it read as firm. On long drapes that hide the legs, let the folds follow the legs so the motion still shows. Mark the pivot points where wrinkles begin before drawing them.",
+   "page": "https://ichi-up.net/2020/12"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A skirt (or the skirt of a coat) looks like a trapezoid when flat but should be thought of as a truncated cone. Its folds converge on a support point at the waist and radiate from there toward the hem; a frill works the same way with its support at the seam it hangs from. The hem is drawn along the arc of the cone's base circle, and for a complicated hem you first sketch where the hem ends, which reveals where the cloth turns back and how near-side and far-side lobes differ.",
+   "page": "https://ichi-up.net/2017/005"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Front-view construction: an ellipse for the waist, a larger ellipse for the hem, their ends joined, like an upturned pudding. A flared hem is a row of wide, flattened bumps; the vertical lines drawn up from the dips of the hem stop short of the waist. On a pleated version the pleat spacing is wider at the centre and narrower toward the sides, which shows the roundness of the form.",
+   "page": "https://comic.smiles55.jp/guide/24680/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Clip Studio's skirt lesson: block the simple silhouette first and avoid over-flaring it (very wide bells belong to 19th-century dresses); when a frilled or wavy shape is hard to catch, draw the wavy hem edge first and work upward. Pressed pleats take sharp but slightly curved lines; soft frills take flowing curves; a plain tight skirt takes a few sharp pull lines at the hip. In wind, cloth touching the body clings to it and cloth away from it balloons: imagine the air inside.",
+   "page": "https://www.clipstudio.net/oekaki/archives/152204"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hem as a figure-eight loop: a round hem seen from slightly above is an ellipse, but once the cloth ripples its near and far edges cross over, so the hem is drawn as an ∞-like loop. Before inking, decide which lobes of the loop show the inside (lining). A garment that never shows its inside looks stiff, like a paper cone. The whole garment flows the way the wind goes; the hem never moves on its own. Larger loops mean a bigger billow, fewer and gentler loops a slight flutter.",
+   "page": "https://atam-academy.com/blog/2488/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hem in motion: in wind the waist stays an ellipse while the hem swings in a large figure-eight, and the waist-to-hem length must stay the same all the way round. In a turn the hem ellipse is drawn much larger and the cloth flows opposite to the body's rotation (body turning left, cloth trailing right); where it opens the inside becomes visible, with its wrinkles aimed at the waist. Strongly ballooned areas get triangular creases.",
+   "page": "https://comic.smiles55.jp/guide/24680/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Scarf lesson: a scarf is one rectangle of cloth; start from the neck as a cylinder or ellipse with a single loop round it, and decide wrap style and material first. Draw the places where the cloth lies over itself, since those overlaps give the depth. A knot is hard to read, so put it at the front where its over-and-under is visible, or hide it behind the neck. Give the two hanging ends different lengths. Trace the outer contour with a stronger line and inner turned-back edges with a thinner one. Shadow goes on the back face of the cloth, where layers overlap, and in the wrinkles. The usual failure is a scarf that looks pasted on and flat; the fixes are the cylinder guide for every wrap line, drawn overlaps, visible thickness (knit and fleece differ) and stronger shadows. A check pattern is bent plane by plane to follow the slack.",
+   "page": "https://atam-academy.com/blog/45173/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ribbon lesson: draw the knot as a rounded square, not a circle; a few wrinkles radiate from the knot into the loops and tails, and even one line adds the sense of detail; a small dent in the knot's edge where the wrinkles meet it is what makes it look tied. On a thin band the two edges stay parallel, and curling the end of the upper edge like a fish-hook hints at thickness. For a long twisting cord-ribbon, draw the centre path first as angular straight segments so the turns are clear, then give it width by adding the second edge, and cut each tail end at the angle of its last bend.",
+   "page": "https://comic.smiles55.jp/guide/5843/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cape lesson: the hanging cape is a fan from the neckline, and its edge is thought of as half a doughnut curling over, which shows volume and thickness. With a clasp, the whole weight hangs from that point and strong wrinkles radiate from it. Wind from behind: block with two circles, join neckline to hem, and show a glimpse of the inner side. Wind from the front: the cloth streams back, the rear portion is drawn larger and the inside shown only sparingly. Strong wind: a half-circle plus a long thin triangle, a ballooning silhouette, the near cloth showing its lining.",
+   "page": "https://atam-academy.com/blog/45078/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An illustrator's frill method, which the page also applies to spread capes and twisted dress cloth: first rough in loose lines marking where air gets in, then join them while keeping track of which surface is front and which is back. Straight fold lines read as stiff cloth; bent lines or more folds read as soft; narrow spacing reads as thin. Air pockets make triangular bulges and dents. Where twisted cloth ends and its lining shows at the cut edge, the visible back face is shaped like a leaf.",
+   "page": "https://oekaki-zukan.com/articles/6315"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anime-style colouring guide: base plus one shadow colour, a second shadow at most (two colours, three at the outside), with the shadow clearly darker than the base. Order on clothes: first the recessed places certain to be dark, then along the drawn lines (each inked line marks a step in height, and a line with no shadow beside it looks wrong), then any small remainder. Use large, simple shadow masses; many small ones look cluttered.",
+   "page": "https://esinote.com/guide/body/anime-filling"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wrinkle shadows are not painted one by one. First block a rough shadow for the garment's overall volume (everything below the chest as one mass, arms as cylinders); then cut the lit ridges out of it with an eraser so each wrinkle appears; add a second tone in V-shaped strokes along the wrinkles where the first shadow is a large flat area; keep the darkest tone as a rare accent. Cut edges should be jagged and of varying width, not even. The darker the tone, the smaller its area.",
+   "page": "https://unlimitedream.com/2021/04/02/clothes-wrinkles-shadow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shading rule repeated in two Japanese lessons: treat wrinkles as ridges and valleys, fix the light direction first, lay a broad rough shadow, then trace individual folds; put a sharp edge exactly where a lit ridge meets a shadowed valley. Weak, blurred shadows are called the common error, and detailing folds before the big shadow makes you lose the light direction.",
+   "page": "https://ichi-up.net/2020/12"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shirt-shadow method: do not let the shadow simply trace the garment outline; paint one main shadow under the head and one under the chest, then scrape lit shapes out of them. For a raised arm, scrape diagonally away from that arm, twice, which reads as cloth pulled tight. Crease shadows are built as triangles, not traced lines. Leave pocket lines and overlapping edges clean. On a white garment keep the shadow tone light.",
+   "page": "https://medibangpaint.com/en/use/2023/04/shirt-shadow/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cast shadows between pieces of clothing (a tie or hair on a blouse): dark and crisp where the two things almost touch, softer and lighter where they are farther apart, which tells the viewer the gap. The same lesson keeps some first-shadow edges crisp and blurs others so the contrast suggests folds, and adds the darkest tone only sparingly.",
+   "page": "https://ichi-up.net/2024/40"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Where the inside of a garment shows at a curled hem it faces away from the light, so it is the darker tone and its boundary is crisp, because the surface turns sharply there; fold shadows on the outside are gentler. Optional: cast the hem's shadow onto the legs to show the layers. Highlights, if any, go on the bulging tops of the folds.",
+   "page": "https://atam-academy.com/blog/2488/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Art-history summary: drapery that clings follows the planes of the body and stresses its twist and stretch; drapery that floats shows the path of the movement just made, suggesting lines of force with a past and a possible future.",
+   "page": "https://en.wikipedia.org/wiki/Drapery"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Follow-through tutorial: rigid parts barely lag, loose parts (hair, cloth) lag clearly and carry on past the stop, and floppy ends such as a scarf end lag most and swing longest. Lag adds up along a chain: a tail's base may trail the hips by 1 frame while its tip trails by 4. Starting numbers at 12 drawings a second for a medium stop: chest about 1, head 1-2, hair and cloth 3-4, tail tip 4-5 frames behind the hips; halve for slow moves. Loose parts are animated straight ahead on their own layer after the body is planned. Two or three overshoots, each about half the last and quicker; five or six looks like jelly.",
+   "page": "https://frameanim.org.in/tutorials/follow-through"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Guideline frame counts at 24 fps from a studio blog: heavier garments such as coats or layered outfits keep moving about 2-4 frames after the body before settling; capes about 3-6; long hair about 4-8 (its FAQ gives 3-8 for hair and capes together). How much depends on fabric weight and cut and on wind. Identical delays on every part look robotic; vary them by mass and attachment.",
+   "page": "https://rebusfarm.net/blog/follow-through-and-overlapping-action-the-animation-principle-that-prevents-stiff-motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chain rules from a principles page: each joint moves a little after the one it hangs from (1 to 3 frames per joint at 24 fps as a start), the swing gets larger toward the tip and the tip settles last. Listed mistakes: copying the same curve down the chain merely shifted in time (a mechanical wave), giving overlap to parts that should be rigid (a stiff collar barely moves), overshoot at the stop with no drag at the start, and motion that never settles or stops with a pop.",
+   "page": "https://animlog.com/learn/follow-through-and-overlapping-action"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A code article simulates a cape as a chain of 8 points with Verlet integration: each point keeps its current and previous position, the root is pinned to the neck every step, gravity pulls down, and a drag term pulls each point's velocity toward the wind's velocity. Distance constraints between neighbours are corrected one link at a time over 10 passes per step, at a fixed 1/120 s step. Extra 'minimum-only' links to the point two along stop the chain folding flat without making it a board. Before use the chain is settled for 300 steps. When the character flips direction the chain is mirrored across the neck instead of being dragged through the body.",
+   "page": "https://www.spritecook.ai/blog/2d-cape-cloth-physics-verlet-pixel-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same article draws the cape as a strip wrapped round the chain, with a half-width that grows from root to hem as (i/7) raised to 0.7 (narrow at the neck, about four times wider at the hem) and the lower half of the strip a shade darker. Its advice on when to simulate: use simulation for reactions animation cannot know in advance (starting, stopping, turning, gusts, being touched) and baked loops for steady motion such as idle hair or a flag. With the root pinned and a steady run, the cape trails at about 48 to 60 degrees from vertical (53 on average).",
+   "page": "https://www.spritecook.ai/blog/2d-cape-cloth-physics-verlet-pixel-art"
+  }
+ ],
+ "skills": [
+  {
+   "name": "cloth-fold-type-from-how-cloth-is-held",
+   "title": "Pick the fold type from how the cloth is held: one point, a row, two points, a bent tube, a squeezed tube, a twisted tube, or nothing",
+   "vi": "Chọn kiểu nếp theo cách vải được giữ: một điểm, một hàng điểm, hai điểm, ống gập, ống bị dồn, ống bị xoắn, hoặc không có gì giữ",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Decide, for each zone of a garment in a given pose, which of the seven fold structures belongs there before drawing a single fold line.",
+   "steps": [
+    "For the zone, list what holds the cloth and which way the dominant force points (gravity, or wind if stronger).",
+    "Hangs from a row of supports (gathered waist, shoulder line of a cape): pipe folds, tubes alternating forward and back.",
+    "Hangs free from one point (knot, clasp, shoulder tip, hand): drop fold, a cone widening downward with an S or Z lower edge.",
+    "Slung with slack between two points (shoulder to shoulder, shoulder to wrist, the front of a scarf loop): diaper fold, nested U swags.",
+    "Tube bent at a joint (elbow, knee, waist): half-lock on the closing side, stretched and smooth on the opening side.",
+    "Tube with surplus squeezed along its length (sleeve stopped by a cuff or mitten, trouser on a shoe): zigzag stack.",
+    "Tube twisted, or pulled diagonally across the limb (raised or rotated arm, turning torso): spiral lines wrapping the limb.",
+    "Lying on a surface with no tension: inert, three big masses of pipes and half-locks.",
+    "Expect mixtures: tucked or belted cloth is diaper swags first with half-locks where it overlaps."
+   ],
+   "why": "Each structure is the visible result of one way of holding cloth; naming the cause first means every line has a reason and the set of lines stays small.",
+   "pitfalls": [
+    "Drawing fold lines where nothing holds or pulls the cloth.",
+    "Using the same structure on every zone, or parallel folds of one size.",
+    "Arguing over zigzag versus half-lock at knees: sources disagree; choose by whether the tube is bent (half-lock) or shortened (zigzag)."
+   ],
+   "tools": [
+    "mannequin drawn first",
+    "list of tension points for the pose"
+   ],
+   "params": {
+    "types": "pipe, drop, diaper, half-lock, zigzag, spiral, inert",
+    "direction_of_fall": "gravity, replaced by wind when the wind is strong"
+   },
+   "requires": [
+    "cloth-folds-from-tension-points"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "definition and extra factors"
+    },
+    {
+     "obs": 2,
+     "what": "no support, no fold; radiate, not parallel"
+    },
+    {
+     "obs": 4,
+     "what": "row of supports"
+    },
+    {
+     "obs": 6,
+     "what": "one point, cone"
+    },
+    {
+     "obs": 7,
+     "what": "two points"
+    },
+    {
+     "obs": 11,
+     "what": "bend; tucked cloth mixture"
+    },
+    {
+     "obs": 9,
+     "what": "squeezed tube"
+    },
+    {
+     "obs": 10,
+     "what": "twist"
+    },
+    {
+     "obs": 1,
+     "what": "wind replaces gravity"
+    },
+    {
+     "obs": 13,
+     "what": "the seven types in order; sources disagree on zigzag versus half-lock"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-pipe-drop-folds-from-wavy-edge",
+   "title": "Build hanging folds from the free edge upward: wavy edge first, then lines that climb toward the support and stop short",
+   "vi": "Dựng nếp rủ từ mép tự do đi lên: vẽ mép lượn sóng trước, rồi kéo các nét lên phía điểm treo và dừng trước khi tới nơi",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Draw the skirt of a coat, a cape or a hanging scarf end so it reads as round tubes and cones instead of a flat panel.",
+   "steps": [
+    "Mark the support: a row (pipe) or a single point (drop).",
+    "Draw the free edge as alternating C curves, bumps toward the viewer and dips away; vary the width of the bumps.",
+    "From each dip run a line up toward the support; from a row they run nearly parallel but wrap over the body first, from a point they converge on it.",
+    "Stop the lines before they reach the support, at different heights.",
+    "For a drop fold let the lower edge step in overlapping S or Z shapes so the cone shows its inside at the steps.",
+    "Where a tube turns back on itself add the small rounded hook of the eye.",
+    "Shade each tube as a cylinder: one shadow band on the side away from the light."
+   ],
+   "why": "The edge is a cross-section of the volume: once it waves, the eye reads tubes all the way up, so very few interior lines are needed.",
+   "pitfalls": [
+    "Straight flat verticals that ignore the body under the cloth.",
+    "Running every line all the way to the waist or support.",
+    "Equal bumps at equal spacing."
+   ],
+   "tools": [
+    "ellipse of the hem as guide"
+   ],
+   "params": {
+    "edge": "alternating C curves (pipe); overlapping S or Z steps (drop)",
+    "lines": "start at the dips; stop short of the support"
+   },
+   "requires": [
+    "cloth-fold-type-from-how-cloth-is-held"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "C-curve edge then tubes"
+    },
+    {
+     "obs": 4,
+     "what": "alternate; wrap the form before dropping"
+    },
+    {
+     "obs": 5,
+     "what": "ellipses, eye of the fold"
+    },
+    {
+     "obs": 6,
+     "what": "cone with S/Z edge"
+    },
+    {
+     "obs": 2,
+     "what": "free cloth radiates from its support"
+    },
+    {
+     "obs": 34,
+     "what": "lines stop short of the waist"
+    },
+    {
+     "obs": 35,
+     "what": "draw the hem edge first"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-diaper-swag-between-two-supports",
+   "title": "Hang U-shaped swags between two supports, deeper with more slack and lopsided toward the higher point",
+   "vi": "Treo các nếp võng hình chữ U giữa hai điểm đỡ: vải càng chùng càng sâu, lệch về phía điểm cao hơn",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Draw the front of a scarf loop, a hood lying on the shoulders, cloth across the chest with arms raised, or a sleeve slung from shoulder to wrist.",
+   "steps": [
+    "Find the two points the cloth is slung between and join them with a guide line.",
+    "Hang two or three U curves below the line; each lower one sags a little more.",
+    "Pull the ends of each U toward the anchors so they converge there; let a little surplus cloth open out at each anchor.",
+    "If one anchor is higher, start the pattern from the higher one and let the lowest point of each U slide toward the lower anchor.",
+    "Taut span: few, long, shallow curves. Slack span: shorter, deeper curves.",
+    "If the span is pulled fully tight, draw no swag at all: one straight pull line."
+   ],
+   "why": "Slack between two anchors can only go down; the nested U is that sag seen from the front.",
+   "pitfalls": [
+    "Symmetric, evenly spaced U shapes.",
+    "Swags drawn where the cloth is actually taut."
+   ],
+   "tools": [],
+   "params": {
+    "count": "2-3 curves in a simplified drawing (rule of three)",
+    "asymmetry": "pattern starts from the higher support"
+   },
+   "requires": [
+    "cloth-fold-type-from-how-cloth-is-held"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "find both points, join, hang U shapes"
+    },
+    {
+     "obs": 4,
+     "what": "hammock; stretched vs pinched; surplus at the anchors"
+    },
+    {
+     "obs": 8,
+     "what": "needs slack; lopsided; chest with arms raised"
+    },
+    {
+     "obs": 13,
+     "what": "uneven-height version is the common one"
+    },
+    {
+     "obs": 14,
+     "what": "three marks"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-half-lock-at-bent-elbow",
+   "title": "Bent sleeve: bunch the inside of the elbow into a lock with an eye, keep the outside taut, and radiate a few lines from the outer elbow point",
+   "vi": "Tay áo gập: dồn nếp ở mặt trong khuỷu thành một 'khoá' có mắt nếp, giữ mặt ngoài căng, toả vài nét từ đỉnh khuỷu",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make a sleeve (or trouser knee) read as cloth round a bending joint instead of a bent pipe.",
+   "steps": [
+    "Draw the arm first; the sleeve is a tube round it.",
+    "Outside of the bend: keep the outline smooth and tight to the elbow; the elbow point is a tension point.",
+    "Inside of the bend: draw the main lock, a short overlap where the upper-arm cloth passes over the forearm cloth, with a small rounded eye at its inner end and a notch in the silhouette.",
+    "Add one or two shorter creases nested beside it (U, teardrop, or an X or Y where they cross); open them outward from the crease.",
+    "From the outer elbow point run one to three tapering lines across the sleeve toward the inside of the bend, wrapping round the forearm mass.",
+    "Scale with the bend: a nearly straight arm gets one faint crease or none; a right angle gets the lock plus two; a fully folded arm gets a deep pocket.",
+    "Thick coat cloth: fewer, wider, rounder; thin shirt: more, finer, sharper."
+   ],
+   "why": "A bent tube is longer on the outside than the inside; the surplus on the inside has to buckle, and the pull from the outer point is what the radiating lines show.",
+   "pitfalls": [
+    "Creases on the outside of the bend.",
+    "Creases running against the direction away from the joint.",
+    "More than three marks in the zone.",
+    "A sharp right-angle lock on a gently curved arm, or soft locks on a sharp bend."
+   ],
+   "tools": [],
+   "params": {
+    "marks_per_zone": "2-3 (two sources)",
+    "shapes": "U or teardrop creases; X where packed, Y with more room",
+    "eye": "small rounded hook at the end of the main lock"
+   },
+   "requires": [
+    "cloth-folds-from-tension-points",
+    "cloth-fold-marks-three-per-zone-x-y-v"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "stretch plus compression; U creases; tighter = smaller"
+    },
+    {
+     "obs": 12,
+     "what": "main lock with eye, secondary folds from the opposite point"
+    },
+    {
+     "obs": 16,
+     "what": "inside of the bend only; teardrops"
+    },
+    {
+     "obs": 15,
+     "what": "X at the elbow; 2-3; bigger with more bend"
+    },
+    {
+     "obs": 27,
+     "what": "outer side taut, inner side buckles; radiate round the forearm wedge"
+    },
+    {
+     "obs": 24,
+     "what": "coat joints: deeper, larger"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-zigzag-spiral-on-pushed-or-twisted-sleeve",
+   "title": "Stack a zigzag where a sleeve is stopped by cuff or mitten, and wrap diagonal spiral lines where the limb twists or is raised",
+   "vi": "Xếp nếp zigzag chỗ tay áo bị chặn ở cổ tay hay găng, và quấn nét xoắn chéo khi tay xoay hoặc giơ lên",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Give the forearm and upper arm of a sleeve the right secondary structure for the pose.",
+   "steps": [
+    "Cloth too long for the limb and stopped at the bottom (cuff, mitten, boot top): pile it just above the stop.",
+    "Draw the pile on a tapering cylinder as two or three uneven triangles or diamonds alternating left and right, each wrapping round the limb; leave plain cloth above.",
+    "Let the silhouette bulge slightly at each layer of the pile.",
+    "Arm raised or reaching: draw straight pull lines from the armpit or shoulder seam, widening away from their origin.",
+    "Limb rotated or sleeve pushed up: draw one or two uneven S-shaped lines following the limb's cross-section ellipses, diagonal to its axis; more twist, more turns.",
+    "Thin cloth: tight, precise spirals. Baggy or thick cloth: loose, wobbly, and not all the way round."
+   ],
+   "why": "Surplus length can only shorten by folding back and forth (zigzag); torque on a tube can only be taken up diagonally (spiral).",
+   "pitfalls": [
+    "Regular, identical zigzag triangles: the cloth turns to plastic.",
+    "Spiral rings parallel to each other like a spring."
+   ],
+   "tools": [],
+   "params": {
+    "zigzag_units": "2-3 above the stop (heuristic, not from source)",
+    "spiral_lines": "1-2 S-shaped lines"
+   },
+   "requires": [
+    "cloth-fold-type-from-how-cloth-is-held"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "squeezed tube; uneven triangles; pipes above; spiral as 1-2 S lines; thin vs baggy"
+    },
+    {
+     "obs": 18,
+     "what": "tight cuff makes cloth collect above it"
+    },
+    {
+     "obs": 10,
+     "what": "twist; lines wrap the limb"
+    },
+    {
+     "obs": 21,
+     "what": "straight folds widen away from the origin"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cloth-fold-marks-three-per-zone-x-y-v",
+   "title": "Limit each zone to three unequal fold marks built from X, Y, V, 人 and diamond shapes",
+   "vi": "Mỗi vùng chỉ ba nét nếp dài ngắn khác nhau, dựng từ các dạng X, Y, V, chữ 人 và hình thoi",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Simplify real wrinkles to the handful of marks an anime-style drawing can carry.",
+   "steps": [
+    "Pick the zone's cause (joint, cinch, hang) and its origin point.",
+    "Draw the main mark first, the longest, starting at the origin and running away from it.",
+    "Add a second, medium mark and a third, short one; unequal gaps, no two parallel.",
+    "Choose the letter by crowding: X where creases cross in a tight bend, Y where two merge with room to spare, V on long tubes; 人 or a small y where slack cloth overlaps; a diamond where folds stack on fitted cloth.",
+    "Pulled cloth gets straight marks; slack or overlapping cloth gets curved ones.",
+    "Keep a clear contrast between zones with marks and zones with none.",
+    "Prefer a shadow shape to a line; ink a line only in the deepest part of the fold."
+   ],
+   "why": "Viewers read the cause of a fold from two or three well-placed marks; more marks compete with the face and stop reading as cloth.",
+   "pitfalls": [
+    "Uniform wrinkles of equal size and number everywhere.",
+    "Wrinkles where the body is not bending.",
+    "Heavy fold detail on a small or distant figure."
+   ],
+   "tools": [],
+   "params": {
+    "marks_per_zone": "2-3 (two sources); 3 as a discipline (one source)",
+    "lengths": "long, medium, short"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "three marks, three lengths, uneven spacing"
+    },
+    {
+     "obs": 15,
+     "what": "X, Y, V; 2-3 per area; away from the joint"
+    },
+    {
+     "obs": 17,
+     "what": "river, 人, y, tension, diamond, wave"
+    },
+    {
+     "obs": 16,
+     "what": "X, Y, Z; three blocks"
+    },
+    {
+     "obs": 20,
+     "what": "straight for pulled, loose for leftover; distant figures"
+    },
+    {
+     "obs": 21,
+     "what": "paint first, line only in the deepest part"
+    },
+    {
+     "obs": 29,
+     "what": "never parallel, never equal length"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-fold-budget-by-thickness-and-stiffness",
+   "title": "Set the number, width and sharpness of folds from the fabric's thickness and stiffness, and keep multi-layer parts clean",
+   "vi": "Đặt số lượng, bề rộng và độ sắc của nếp theo độ dày và độ cứng của vải; phần may nhiều lớp thì để trơn",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Make a wool coat, a knitted scarf and a thin shirt look like different materials using fold lines alone.",
+   "steps": [
+    "Classify the garment on two axes: thin or thick, soft or stiff.",
+    "Thick: few folds, each wide and deep, with wide rounded lines; the body contour shows less.",
+    "Thin: many fine, shallow folds; the body contour shows.",
+    "Stiff: straight, angular folds breaking into large triangular planes, pulling mainly at bends and seams.",
+    "Soft: curved folds that follow the body.",
+    "Thick and stiff (coat): almost none on the hanging panels, but deep, large ones at the joints.",
+    "Thick and soft (knit scarf, sweater): rounded silhouette, slightly wobbly outline, texture lines only inside shadow areas or at ribbing.",
+    "Collar, cuffs, button band, hem band: several layers, so no wrinkles unless bent hard."
+   ],
+   "why": "Thick cloth cannot bend to a small radius, so small folds are physically absent; the viewer uses fold size as the cue for weight.",
+   "pitfalls": [
+    "Shirt-density wrinkles on a coat.",
+    "Wrinkling collars, cuffs and plackets as much as sleeves.",
+    "A crisp, hard outline on knitwear.",
+    "Drawing knit texture over the whole surface."
+   ],
+   "tools": [],
+   "params": {
+    "coat": "thick + stiff: few, wide, deep at joints",
+    "knit": "thick + soft: rounded, texture suggested",
+    "shirt": "thin: many, fine, sharp"
+   },
+   "requires": [
+    "cloth-thick-garment-offset-silhouette"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "thick = wider and less visible; stiff pulls at bends and seams; heavy = idle"
+    },
+    {
+     "obs": 23,
+     "what": "the 2x2 grid with examples"
+    },
+    {
+     "obs": 0,
+     "what": "thick = fewer, larger; stiff = triangular planes; suggest texture"
+    },
+    {
+     "obs": 24,
+     "what": "few wrinkles, straight hang, deep joints"
+    },
+    {
+     "obs": 25,
+     "what": "multi-layer parts stay clean"
+    },
+    {
+     "obs": 19,
+     "what": "stiff thick = few, mostly pulling"
+    },
+    {
+     "obs": 32,
+     "what": "knit and stiff-glossy notes"
+    },
+    {
+     "obs": 28,
+     "what": "wobbly sweater outline, rib lines"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-coat-construction-seams-placket-buttons",
+   "title": "Construct a buttoned coat from its seams: centre-front overlap, buttons on landmarks, shoulder and armhole seams as fold origins",
+   "vi": "Dựng áo khoác cài nút từ đường may: vạt chồng ở giữa thân, nút đặt theo mốc cơ thể, đường may vai và nách là gốc của nếp",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Turn a plain coat shape into a garment that looks sewn and worn: a front that closes, seams that pull, a body that hangs from the shoulders.",
+   "steps": [
+    "Draw the body, then the coat outside it with visible ease; coats need the most space of any garment.",
+    "Run the centre-front line down the torso following its curve; place the top button on it and the V of the neckline from the neck-shoulder junction down to that button.",
+    "Draw the overlap edge as a second line parallel to the centre front, a button-width to one side; that edge belongs to the panel on top and is drawn over the other.",
+    "Space the buttons by body landmarks (collarbone, solar plexus, waist), not by eye.",
+    "Draw the shoulder seam and the armhole seam; start pull lines for a raised or reaching arm at the armhole, and expect the strongest pulls there.",
+    "Let the coat hang from the shoulders nearly straight; if belted or shaped, break the silhouette at the waist and treat the part below as a truncated cone.",
+    "Add one or two short, unequal lines beside a button only when the front is under strain (arms raised, torso twisted, seated).",
+    "Keep collar, placket and cuffs free of wrinkles."
+   ],
+   "why": "Seams and closures are where a real garment is held, so they are where its folds start; a front with no overlap edge and a body with no seams reads as a painted shape.",
+   "pitfalls": [
+    "Starting the neckline V away from the neck-shoulder junction: the coat looks badly cut.",
+    "Mirroring the drawing and reversing which panel is on top.",
+    "Button pull lines on a relaxed, standing figure.",
+    "A coat outline that hugs the body."
+   ],
+   "tools": [],
+   "params": {
+    "closing_direction": "women's fronts are named as overlapping right, men's left (two pages)",
+    "button_pull_lines": "1-2, unequal, not parallel",
+    "overlap_offset": "about one button width from the centre front (heuristic, not from source)"
+   },
+   "requires": [
+    "costume-collar-from-neck-cylinder",
+    "cloth-thick-garment-offset-silhouette"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "centre line, top button, V, overlap edge, ease, button lines"
+    },
+    {
+     "obs": 31,
+     "what": "body first so the coat is not shrink-wrapped; held versus falling cloth"
+    },
+    {
+     "obs": 30,
+     "what": "placket on the centre line, landmarks for buttons, cuff cylinder"
+    },
+    {
+     "obs": 25,
+     "what": "multi-layer parts; overlap direction"
+    },
+    {
+     "obs": 26,
+     "what": "folds pull at seams; arms set the pulls; open jacket relieves"
+    },
+    {
+     "obs": 20,
+     "what": "start folds at seams"
+    },
+    {
+     "obs": 24,
+     "what": "hangs straight"
+    },
+    {
+     "obs": 33,
+     "what": "truncated cone below the waist"
+    },
+    {
+     "obs": 18,
+     "what": "wrinkles radiate from a fastener along the pull"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-hem-wavy-loop-around-ellipse",
+   "title": "Draw the hem as a closed wavy loop round an ellipse, decide which lobes show the inside, and keep its lines short of the waist",
+   "vi": "Vẽ gấu áo thành một vòng kín lượn sóng quanh hình elip, chọn thuỳ nào lộ mặt trong, và để các nét nếp dừng trước eo",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make the bottom of a coat or skirt show the volume underneath and stop reading as the base of a trapezoid.",
+   "steps": [
+    "Draw the waist ellipse and a larger hem ellipse; join their ends: a truncated cone.",
+    "Replace the hem ellipse with a wavy closed curve that weaves in and out of it; make the lobes unequal.",
+    "Where the near edge and far edge cross over, the loop twists like a figure-eight: the lobes between crossings show the inside of the garment.",
+    "Decide which lobes show the inside before inking; show at least one unless the cloth is very stiff.",
+    "From each dip of the near edge run a line up toward the waist and stop it short, at varied heights.",
+    "Keep the waist-to-hem length the same all the way round, however the hem moves.",
+    "Fill inside lobes with the shadow tone and give them a crisp edge.",
+    "Scale to fabric: a heavy coat gets few, shallow lobes; a light skirt gets more and deeper ones."
+   ],
+   "why": "The hem is the only place the garment's cross-section is visible; a waving loop with a visible inside says 'hollow, round, soft', a straight line says 'flat board'.",
+   "pitfalls": [
+    "A straight or simply curved hem line.",
+    "No inside ever visible: paper cone.",
+    "Hem moving while the cloth above it stays still.",
+    "Hem longer on the side where it is lifted.",
+    "Over-flaring an everyday garment."
+   ],
+   "tools": [],
+   "params": {
+    "lobes": "3-5 for a knee-length coat (heuristic, not from source)",
+    "lines": "from the dips, stopping short of the waist",
+    "length": "constant waist-to-hem distance"
+   },
+   "requires": [
+    "cloth-pipe-drop-folds-from-wavy-edge",
+    "costume-waistline-and-hem-proportion"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "truncated cone, folds from the waist support, hem on the base arc"
+    },
+    {
+     "obs": 34,
+     "what": "two ellipses; lines stop short"
+    },
+    {
+     "obs": 36,
+     "what": "figure-eight hem; choose inside lobes; paper cone"
+    },
+    {
+     "obs": 37,
+     "what": "constant length; inside shows when opened"
+    },
+    {
+     "obs": 35,
+     "what": "hem edge first; avoid over-flare"
+    },
+    {
+     "obs": 47,
+     "what": "inside darker with crisp edge"
+    },
+    {
+     "obs": 24,
+     "what": "coat hangs nearly straight"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-edge-thickness-second-line",
+   "title": "Show cloth thickness at every free edge with a second line: cuffs, hem, collar, front edge, scarf",
+   "vi": "Thể hiện độ dày của vải ở mọi mép tự do bằng một nét thứ hai: cổ tay, gấu, cổ áo, mép vạt, khăn",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Stop thick garments looking like paper by making their edges visible as narrow faces.",
+   "steps": [
+    "At each free edge that turns toward the viewer, draw a second line parallel to the edge at the cloth's thickness.",
+    "Close the two lines at the ends with a small round turn (a fish-hook curl), never a square corner, for soft cloth.",
+    "Treat a hanging edge as a rolled lip, like the rim of half a doughnut, not a knife edge.",
+    "Cuff: an ellipse for the opening plus an offset ellipse for the cloth's edge; the wrist or mitten sits inside with a gap.",
+    "Wrapped scarf: every turn-back and every overlap shows the edge face; the layer on top is drawn over the one beneath.",
+    "Make the outer contour line stronger and the inner edge lines thinner.",
+    "Thicker material, wider edge face: knit widest, wool coat medium, shirt none."
+   ],
+   "why": "A sheet has no visible edge; the moment an edge has width the viewer supplies thickness for the whole garment.",
+   "pitfalls": [
+    "Edge faces of the same width on thin and thick cloth.",
+    "Edge line of equal weight to the contour, doubling the outline."
+   ],
+   "tools": [],
+   "params": {
+    "edge_face_width": "about 2-4% of head height for a wool coat, 5-8% for a chunky knit (heuristic, not from source)",
+    "line": "outer contour stronger, inner edge thinner"
+   },
+   "requires": [
+    "cloth-thick-garment-offset-silhouette",
+    "line-weight-hierarchy-cleanup"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "parallel edges; fish-hook curl hints thickness"
+    },
+    {
+     "obs": 40,
+     "what": "edge like half a doughnut"
+    },
+    {
+     "obs": 38,
+     "what": "overlaps give depth; outer line stronger, inner thinner; show thickness; pasted-on look"
+    },
+    {
+     "obs": 30,
+     "what": "cuff as a cylinder round the wrist"
+    },
+    {
+     "obs": 25,
+     "what": "collars, cuffs, plackets are layered and thick"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cloth-scarf-knot-overlaps-uneven-tails",
+   "title": "Design the scarf wrap first, then draw its overlaps, a readable knot and two unequal tails that fall from it",
+   "vi": "Chọn kiểu quấn khăn trước, rồi vẽ các lớp chồng, nút thắt dễ đọc và hai đuôi khăn dài ngắn khác nhau rủ từ nút",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Make a wrapped scarf read as one long strip of thick cloth going round the neck, over itself, and out into tails.",
+   "steps": [
+    "Choose the wrap (once round, loop-through, wound with one end forward and one back) before drawing; it is part of the character design.",
+    "Follow the strip in order from one tail, round the neck cylinder, to the other tail; at each crossing decide which pass is on top.",
+    "Draw each later pass outside the earlier one; the pass on top hides the one beneath with a clean overlap line.",
+    "Put the knot or crossing at the front where its over-and-under can be seen (or hide it behind the neck); draw it as a rounded box with a dent where the cloth enters.",
+    "Radiate one to three short wrinkles from the knot into each tail; the tail is a drop fold hanging from that point.",
+    "Give the two tails different lengths and slightly different widths.",
+    "Sag the front of the loop as a shallow swag between the two sides of the neck.",
+    "Tuck long hair into the wrap and let it bulge above.",
+    "Shadow: the back face of the cloth, under each overlap, inside wrinkles, and one cast shape on the coat below."
+   ],
+   "why": "The scarf only reads as wrapped when the viewer can follow one strip continuously; overlaps are the evidence, the knot is the anchor every fold in the tails points to.",
+   "pitfalls": [
+    "A ring with tails glued on: no overlap, no knot.",
+    "Equal tails side by side.",
+    "Wrap lines that ignore the neck cylinder's tilt.",
+    "Flat pattern laid over the bends."
+   ],
+   "tools": [],
+   "params": {
+    "tails": "unequal lengths",
+    "knot_wrinkles": "1-3 radiating lines; one is enough",
+    "knot_shape": "rounded square, not a circle"
+   },
+   "requires": [
+    "cloth-scarf-wrap-and-fur-trim",
+    "cloth-edge-thickness-second-line"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "one rectangle; overlaps; knot in front; unequal ends; line weights; shadow places; pasted-on fix"
+    },
+    {
+     "obs": 24,
+     "what": "decide the knot first; hair tucked in"
+    },
+    {
+     "obs": 39,
+     "what": "rounded-square knot, radiating wrinkles, dent"
+    },
+    {
+     "obs": 6,
+     "what": "scarf tail as drop fold"
+    },
+    {
+     "obs": 7,
+     "what": "scarf loop as diaper fold"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cloth-ribbon-tail-twist-shows-back-face",
+   "title": "Draw a flying scarf tail as a ribbon: centre path first, two edges, a twist that turns the back face to the viewer",
+   "vi": "Vẽ đuôi khăn bay như một dải ruy băng: đường tâm trước, hai mép, và một chỗ xoắn lật mặt sau ra phía người xem",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Replace a rigid board-like tail with a strip that bends, narrows in perspective and flips.",
+   "steps": [
+    "Draw the centre path from the knot as a C or S curve leaning with the wind; sketch it as a few straight segments first to place the turns.",
+    "Give it width by adding the two edges; keep them parallel along the strip's own surface.",
+    "Where the strip turns edge-on to the viewer, let the two edges converge until they cross: that crossing is the twist.",
+    "Past the crossing the back face shows: a leaf-shaped lobe between the crossed edges; fill it with the shadow tone.",
+    "Use one twist per tail, two at most, at different places on the two tails.",
+    "Show the edge face along the lobe's rim for thick knit.",
+    "End the tail with a cut at the angle of its last bend; add fringe as short tapering strokes continuing the tail's direction.",
+    "Keep the root calm and the tip lively: bend and flip more toward the free end."
+   ],
+   "why": "A strip that keeps one face toward the viewer for its whole length can only be a board; one visible flip proves it is thin, flexible and moving through depth.",
+   "pitfalls": [
+    "Two edges parallel on the page from root to tip.",
+    "A twist at every wave: a paper streamer.",
+    "Back face in the same colour as the front.",
+    "Tail moving against the wind the hair shows."
+   ],
+   "tools": [],
+   "params": {
+    "twists_per_tail": "1, at most 2 (heuristic, not from source)",
+    "back_face": "shadow tone, leaf-shaped lobe",
+    "fringe": "4-7 short strokes (heuristic, not from source)"
+   },
+   "requires": [
+    "cloth-scarf-knot-overlaps-uneven-tails",
+    "anim-wind-travelling-wave-loop",
+    "hair-long-wind-shape-rules"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "centre path as segments, then add the second edge; tail end cut at the bend's angle"
+    },
+    {
+     "obs": 41,
+     "what": "front/back bookkeeping; leaf-shaped back face; air pockets"
+    },
+    {
+     "obs": 40,
+     "what": "show the inner side according to wind direction"
+    },
+    {
+     "obs": 36,
+     "what": "edges cross over; inside lobes"
+    },
+    {
+     "obs": 2,
+     "what": "edges of free cloth twist or spiral in movement"
+    },
+    {
+     "obs": 47,
+     "what": "inside face is the darker tone, crisp edge"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "cloth-wind-lean-cling-and-billow",
+   "title": "Cloth in wind: lean every fold with the wind, cling on the windward side, balloon on the lee side, S-curve the hem",
+   "vi": "Vải trong gió: mọi nếp nghiêng theo gió, phía đón gió ôm sát thân, phía khuất gió phồng lên, gấu uốn chữ S",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Pose a coat and scarf in wind so the whole garment agrees on one wind direction.",
+   "steps": [
+    "Choose one wind vector for the shot; hair, scarf tails and coat skirt all obey it.",
+    "Treat wind as the direction of fall: fold lines that would hang vertical now lean toward the wind, straight where the pull is strong.",
+    "Windward side: press the cloth against the body so the form underneath shows; almost no folds there.",
+    "Lee side: let the cloth stand off the body with air inside; add a triangular crease or two where it balloons.",
+    "Hem: an S-shaped or figure-eight loop, displaced downwind as a whole; show the inside on the downwind lobes.",
+    "Wind from behind the figure shows more of the inside; wind from the front shows more of the outside streaming back.",
+    "Scale by weight: the coat leans a little, the scarf tails a lot, hair in between."
+   ],
+   "why": "Wind is just a second gravity plus pressure: it sets the direction of every hanging fold and decides where cloth clings (revealing the body) and where it floats (showing the motion).",
+   "pitfalls": [
+    "Only the hem or only the tails react.",
+    "Folds still hanging straight down in a strong wind.",
+    "Equal ballooning on both sides."
+   ],
+   "tools": [],
+   "params": {
+    "coat_lean": "small; a few degrees (heuristic, not from source)",
+    "tail_angle": "a pinned strip trails about 48-60 degrees from vertical behind a running figure in one simulation"
+   },
+   "requires": [
+    "hair-long-wind-shape-rules",
+    "cloth-hem-wavy-loop-around-ellipse"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "wind shifts the direction of fall"
+    },
+    {
+     "obs": 35,
+     "what": "cling where touching, balloon where away; air inside"
+    },
+    {
+     "obs": 36,
+     "what": "whole garment flows; hem never alone"
+    },
+    {
+     "obs": 37,
+     "what": "figure-eight hem; triangular creases where ballooned"
+    },
+    {
+     "obs": 18,
+     "what": "S-shaped hem line when billowing"
+    },
+    {
+     "obs": 40,
+     "what": "three wind cases and the inner side"
+    },
+    {
+     "obs": 48,
+     "what": "clinging shows the body, floating shows the movement"
+    },
+    {
+     "obs": 53,
+     "what": "48-60 degree trail"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-cloth-shadow-mass-then-carve",
+   "title": "Cel-shade cloth as one big form shadow first, then carve lit ridges out of it with wedge and V cuts",
+   "vi": "Tô bóng cel cho vải: một mảng bóng khối lớn trước, rồi khoét các sống nếp sáng bằng nhát cắt hình nêm và chữ V",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Place the single shadow tone on a coat or scarf so it describes volume and folds without drawing fold lines.",
+   "steps": [
+    "Fix the light direction.",
+    "Lay the form shadow as large masses: the side of the torso away from the light, the underside of each sleeve treated as a cylinder, everything under the chest or under the scarf.",
+    "Do not follow the garment's outline with a band of shadow.",
+    "At each fold, cut a lit wedge into the mass along the ridge; the cut is a triangle or V whose point aims at the fold's origin.",
+    "For cloth pulled tight (raised arm) make two diagonal cuts running away from the pulling point.",
+    "Add shadow beside each inked fold line, on the side away from the light: every line is a step in height.",
+    "Give the cuts jagged, unequal widths; keep the boundary hard where a lit ridge meets a shadowed valley.",
+    "Leave layered edges (pocket line, placket overlap) clean.",
+    "If a second tone exists, keep it small: deep creases and contacts only."
+   ],
+   "why": "The big mass carries the form; the cuts carry the folds. Shadows painted one wrinkle at a time lose the light direction and fragment the shape.",
+   "pitfalls": [
+    "One thin shadow stripe per wrinkle.",
+    "Shadow outline parallel to the garment outline.",
+    "Many small shadow islands.",
+    "Even, smooth-edged cuts of equal width.",
+    "Shadow tone too close to the base to read."
+   ],
+   "tools": [
+    "clipping layer or mask over the base fill"
+   ],
+   "params": {
+    "tones": "base + 1 shadow, a second shadow at most",
+    "cut_shape": "triangle or V",
+    "raised_arm": "2 diagonal cuts"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "colour-shadow-highlight-boundary-lines"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "2 tones; recessed first, then along lines; big simple masses"
+    },
+    {
+     "obs": 43,
+     "what": "block then carve; V strokes; darker = smaller"
+    },
+    {
+     "obs": 44,
+     "what": "ridges and valleys; sharp edge at the boundary"
+    },
+    {
+     "obs": 45,
+     "what": "do not trace the outline; triangles; two diagonal scrapes"
+    },
+    {
+     "obs": 21,
+     "what": "paint before line"
+    },
+    {
+     "obs": 22,
+     "what": "darkest in deep creases and contacts"
+    },
+    {
+     "obs": 3,
+     "what": "tubes shaded as cylinders"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-cloth-overlap-and-lining-shadows",
+   "title": "Put cast shadows where garment layers overlap (under the scarf, under the arm, under the hem) and fill visible inside faces with the shadow tone",
+   "vi": "Đặt bóng đổ ở chỗ các lớp áo chồng nhau (dưới khăn, dưới cánh tay, dưới gấu) và tô mặt trong lộ ra bằng màu bóng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Separate scarf from coat, sleeve from body and hem from legs with the one shadow tone.",
+   "steps": [
+    "Under the scarf: one shadow shape on the coat's chest and shoulders that repeats the scarf's lower edge, shifted away from the light.",
+    "Under each scarf tail: a narrow shadow following the tail where it lies on the coat; none where the tail flies clear.",
+    "Under the arm: a shadow on the coat's side from the armpit down, widest at the armpit.",
+    "Inside each cuff opening and under the hem on the legs: shadow tone.",
+    "Every visible inside face (hem lobes, flipped scarf lobe, inside of the collar): shadow tone with a crisp boundary.",
+    "Between scarf passes: a thin shadow under the edge of the pass on top.",
+    "Make a cast shadow crisp and close where the two layers nearly touch; wider and, if the style allows, softer where they stand apart."
+   ],
+   "why": "Layer shadows are what make thick clothes look thick: they show one piece standing off another by a real distance.",
+   "pitfalls": [
+    "Scarf and coat separated by line only.",
+    "Inside faces left in the lit colour.",
+    "Cast shadow under a tail that is flying away from the body."
+   ],
+   "tools": [],
+   "params": {
+    "shadow_offset_under_scarf": "roughly the scarf's thickness, away from the light (heuristic, not from source)"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part",
+    "light-figure-standing-shadow-checklist"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "shadow on the back face, at overlaps, in wrinkles"
+    },
+    {
+     "obs": 46,
+     "what": "crisp when close, softer when apart"
+    },
+    {
+     "obs": 47,
+     "what": "inside face darker and crisp; hem shadow on the legs"
+    },
+    {
+     "obs": 45,
+     "what": "main shadow cast by head onto the garment"
+    },
+    {
+     "obs": 42,
+     "what": "recessed, certainly dark places first"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-cloth-hem-and-tail-chain-lag",
+   "title": "Lag the coat hem and scarf tails behind the body by weight, more toward the free end, and trail the hem opposite to a turn",
+   "vi": "Cho gấu áo và đuôi khăn trễ sau thân theo độ nặng, càng về đầu tự do càng trễ, và gấu văng ngược chiều khi xoay người",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make the coat skirt and scarf tails react to a start, a turn and a stop as cloth of different weights.",
+   "steps": [
+    "Finish the body motion first.",
+    "Treat each loose piece as a chain from its attachment to its free end; delay each segment a little after the one above it and enlarge the swing toward the tip.",
+    "Heavy coat skirt: small delay and small swing; it keeps moving only a few frames after the body stops.",
+    "Scarf tails: larger delay, larger swing; the tip arrives and settles last.",
+    "Turn: while the body rotates, the hem loop trails in the opposite direction and opens out; when the body stops it catches up, passes and settles.",
+    "Do not reuse one curve shifted in time down the chain: change its shape as it travels (C, then S, then the opposite C).",
+    "Give different pieces different delays; leave stiff parts (collar, placket) without any.",
+    "End with two or three shrinking, quickening swings for the tails; one small one for the coat."
+   ],
+   "why": "Each segment is moved only by the one above it, so delay accumulates down the chain; weight sets how long momentum carries it.",
+   "pitfalls": [
+    "Everything stopping on the same frame.",
+    "The same lag on hair, scarf and coat: they move as one object.",
+    "Overlap on rigid parts.",
+    "Overshoot at the stop but no drag at the start."
+   ],
+   "tools": [
+    "separate level for loose parts"
+   ],
+   "params": {
+    "coat_after_stop": "2-4 frames at 24 fps (one source)",
+    "cape_like_tail_after_stop": "3-6 frames at 24 fps (one source)",
+    "per_segment_delay": "1-3 frames at 24 fps (one source)",
+    "chain_example": "base 1 frame behind, tip 4 frames behind (12 drawings/s)",
+    "turn": "cloth flows opposite to the rotation"
+   },
+   "requires": [
+    "anim-follow-through-drag-settle",
+    "anim-overlap-chain-offset"
+   ],
+   "evidence": [
+    {
+     "obs": 49,
+     "what": "lag accumulates along a chain; numbers at 12 fps; overshoot count"
+    },
+    {
+     "obs": 50,
+     "what": "coat 2-4, cape 3-6, hair 4-8 at 24 fps; vary delays"
+    },
+    {
+     "obs": 51,
+     "what": "1-3 frames per joint; amplitude grows to the tip; mistakes"
+    },
+    {
+     "obs": 37,
+     "what": "hem flows opposite to the turn; inside shows"
+    },
+    {
+     "obs": 22,
+     "what": "heavy cloth looks idle, few folds even in motion"
+    },
+    {
+     "obs": 48,
+     "what": "floating cloth shows the path just travelled"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-cloth-verlet-chain-tail",
+   "title": "Drive a scarf tail or cape strip with a pinned Verlet chain for reactions, and keep baked loops for steady wind",
+   "vi": "Điều khiển đuôi khăn hay dải áo choàng bằng chuỗi Verlet ghim ở gốc cho các phản ứng, còn gió đều thì dùng vòng lặp dựng sẵn",
+   "area": "animation",
+   "kind": "tool",
+   "goal": "Get physically plausible drag, swing and settle on a strip of cloth without keying every frame.",
+   "steps": [
+    "Represent the strip's spine as about 8 points with equal rest spacing; store current and previous position for each.",
+    "Each step: pin point 0 to the attachment (both current and previous position).",
+    "Integrate the free points: velocity = current - previous; add gravity; add a drag term that pulls velocity toward the wind velocity.",
+    "Enforce the rest length of every link, correcting each link immediately in turn, for several passes.",
+    "Add links to the point two along that only push apart when too short, so the strip resists folding flat without becoming rigid.",
+    "Use a fixed small time step and sub-step between film frames; settle the chain for a few hundred steps before frame 1.",
+    "When the character flips facing, mirror the chain across the attachment instead of dragging it through the body.",
+    "Draw the strip round the spine with a width that grows from root to tip; give part of it the darker tone (the source darkens the lower half).",
+    "Use this for starts, stops, turns and gusts; for a steady breeze use a looping travelling wave."
+   ],
+   "why": "Position-based (Verlet) chains are stable and cheap, and pinning the root reproduces drag, accumulated lag and settle automatically.",
+   "pitfalls": [
+    "Summing all link corrections from the same old positions: the chain explodes.",
+    "No settling: the cloth jumps on the first frame.",
+    "Exact diagonal or long-range links: a board.",
+    "Too much drag: no swing left.",
+    "Variable time step."
+   ],
+   "tools": [
+    "plain Python lists of points; no physics engine needed"
+   ],
+   "params": {
+    "points": "8",
+    "passes": "10 per step",
+    "step": "fixed 1/120 s (5 sub-steps per frame at 24 fps; my conversion)",
+    "settle": "300 steps",
+    "width_profile": "root + growth * (i/7)^0.7, about 4x wider at the tip",
+    "drag": "2.2 per second in the source's cape"
+   },
+   "requires": [
+    "anim-wind-travelling-wave-loop"
+   ],
+   "evidence": [
+    {
+     "obs": 52,
+     "what": "data, integration, constraints, pin, mirror, settle"
+    },
+    {
+     "obs": 53,
+     "what": "strip width profile, darker side, when to simulate"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "pipe-fold",
+   "def": "A tube-shaped fold in cloth hanging from a support or a row of supports; tubes alternate forward and back and show as a wavy free edge."
+  },
+  {
+   "name": "drop-fold",
+   "def": "Cloth falling freely from one point as a cone that widens downward, with a stepped S or Z lower edge; its edges twist when it swings."
+  },
+  {
+   "name": "diaper-fold",
+   "def": "Slack cloth slung between two supports, sagging in nested U-shaped swags that converge on the supports."
+  },
+  {
+   "name": "zigzag-fold",
+   "def": "Surplus cloth on a tube squeezed along its length into an irregular stack of alternating triangles or diamonds."
+  },
+  {
+   "name": "spiral-fold",
+   "def": "Folds that wrap diagonally round a limb or torso because the cloth tube is twisted or pulled across it."
+  },
+  {
+   "name": "inert-fold",
+   "def": "Cloth lying on a surface with no active tension point: an irregular mixture of the other fold types."
+  },
+  {
+   "name": "eye-of-the-fold",
+   "def": "The point where a fold turns back over itself; drawn as a small rounded hook, it works as a new tension point and makes a lock readable."
+  },
+  {
+   "name": "pull-and-pooling-wrinkles",
+   "def": "The two-way split used in Japanese lessons: wrinkles made by cloth being pulled taut between points (straight lines) and wrinkles made by surplus cloth collecting (stacked ellipses, diamonds, X or Y marks)."
+  },
+  {
+   "name": "rule-of-three-folds",
+   "def": "The discipline of describing one zone of cloth with only three unequal marks: a main fold, a supporting one and a third."
+  },
+  {
+   "name": "hem-loop",
+   "def": "The hem drawn as a closed wavy or figure-eight curve round the hem ellipse, whose crossing lobes show the inside of the garment."
+  },
+  {
+   "name": "clinging-and-floating-drapery",
+   "def": "Two expressive roles of cloth: clinging cloth follows the body's planes and shows its twist and stretch; floating cloth shows the path of the movement just made."
+  },
+  {
+   "name": "ease",
+   "def": "The deliberate space between a garment and the body under it; largest for coats and jackets, absent only in elastic clothes."
+  }
+ ],
+ "apply_to_code": [
+  "Put fold strokes on the garment surface, not on the screen. Store each stroke as a short polyline in the surface coordinates of the lofted solid (height along the limb or torso, angle round it) plus a small outward offset, then project it with the same transform as the solid and drop it when its surface normal faces away from the camera. Strokes then turn, foreshorten and disappear with the body for free. Budget from the fabric table: wool coat at most 3 strokes per zone and about 8-10 on the whole figure; knit scarf 1-3 per pass; a thin shirt could take double (counts beyond '2-3 per zone' are heuristics, not from source). Interior strokes use the thinnest line weight, taper to zero at both ends, vary in length (long, medium, short) and never run parallel.",
+  "Elbow (and knee) from the bend angle b, where b = 0 is a straight limb. b < 20 degrees: no stroke. 20-60: one crease on the inside of the bend, length about 0.35 of the sleeve width. 60-110: the main lock (a stroke crossing about 0.6 of the sleeve width, ending in a small hook, with a notch of 3-5% of sleeve width cut into the inner silhouette) plus one shorter crease forming a Y with it. Above 110: lock plus two creases crossing as an X, and the inner silhouettes of upper arm and forearm overlap. Always add 1-2 tapering strokes fanning from the outer elbow point toward the inside, each about 0.5 of the forearm's width, wrapped round the forearm. Keep the outer silhouette a single smooth curve tight to the elbow. For the thick coat widen and round everything and cap the zone at 3 strokes. (All thresholds and fractions are heuristics, not from source; the structure - compression marks inside, taut outside, radiating lines from the outer point, count growing with the bend - is from the sources.)",
+  "Shoulder, armpit and sleeve end. Arm raise angle a from hanging: for a > 30 degrees add 2 straight strokes from the armhole seam at the armpit, running down and across the chest and the side of the coat, widening away from the armpit; for a > 90 add a third and lift the coat hem on that side by a few percent of coat length (heuristic, not from source). Both arms raised: replace the chest strokes by 2 shallow U swags between the two armholes. Arm hanging: no armpit strokes; instead let the sleeve pile above the mitten as 2 uneven zigzag bumps in the silhouette within the last 15% of the sleeve, with one short stroke between them. Forearm rotation or a reaching arm: one S-shaped diagonal stroke round the upper arm.",
+  "Coat body as a garment instead of a trapezoid. Build the silhouette from four cross-sections: shoulders (widest, sitting on the shoulder points with ease), under-arm chest, waist (narrowest if belted or shaped: pull it in by 8-12% of chest width and place a break there; a straight wool coat uses 0-4%), hem (wider than the waist by the cone's flare). The part below the waist is a truncated cone that hangs from the waist ring, not a continuation of the torso solid. Offset the whole shell from the body: small gap on top of shoulders and arms, 2-3 times that under the arms and at the hem. Add the centre-front line as a surface curve from the neckline V to the hem, an overlap edge parallel to it about one button-width to one side (it belongs to the panel on top; see the open question on direction), and 3-5 buttons at landmark heights (collarbone, mid-chest, waist, then even spacing). Add 1-2 short unequal strokes beside a button only when torso twist or arm raise passes a threshold. Never put strokes on collar, placket or cuff bands. (Percentages are heuristics, not from source.)",
+  "Hem as a wavy closed loop. Take the hem ellipse (centre c, radii rx and ry from the projected cone base) and draw r(theta) = 1 + A*cos(n*theta + phi) times the ellipse, with n = 3-5 lobes and A = 0.03-0.06 for the wool coat (a light skirt would use n = 5-8, A up to 0.15). Jitter lobe widths so they are unequal. Draw the near half of the loop as the hem line; where the far half of the loop is visible above the near edge (inside a lobe that swings forward), fill that sliver with the shadow tone: it is the inside of the coat. From each inward dip of the near edge run a stroke upward for 15-35% of the skirt length, never to the waist. Keep the waist-to-hem arc length constant for every theta. Coupling to the pose: phi = phi0 - k*yaw_lagged, where yaw_lagged is the body yaw delayed by 2-4 frames at 24 fps, so the lobes appear to stay behind in a turn; add a sideways shift of the loop centre opposite to the yaw velocity and downwind in wind; raise A briefly while the body turns fast and let it decay over 6-10 frames. (n, A, k and the decay are heuristics, not from source; the lag range and the opposite-to-turn rule are from the sources.)",
+  "Thickness at edges. Wherever a free edge of thick cloth faces the camera, draw the edge twice: the contour, and a parallel line offset inward along the surface by the cloth thickness, joined at the ends by a small round turn. Suggested thickness: coat hem, front edge and cuffs 2-4% of head height, knitted scarf 5-8% (heuristics, not from source). Cuff: two concentric ellipses with the mitten emerging inside the inner one and a gap between them filled with the shadow tone. Hem: the second line follows the wavy loop and is only drawn on the near half. Contour in the normal outline weight, the inner line one step thinner.",
+  "Scarf wrap as layered passes. Generate the wrap as an ordered list of passes round the tilted neck cylinder, each pass a band whose radius is the previous pass's radius plus the scarf thickness, so later passes sit outside earlier ones and cover part of them; draw in list order so overlaps come out right. Sag the front of the outermost pass as a shallow U between the two sides of the neck. Place the crossing or knot off-centre at the front as a rounded box about 1.2 scarf-widths wide with a small dent on the side each tail leaves from; fan 1-3 short strokes from the knot into each tail. Shadow tone goes under the lower edge of each pass, and as one cast shape on the coat that copies the scarf's lower silhouette shifted away from the light by about the scarf thickness. Hair trapped by the wrap bulges just above it. (Sizes are heuristics, not from source.)",
+  "Scarf tail as a ribbon with twist. Represent each tail by a spine of 8 points from the knot (from a wave formula for steady wind, or a pinned Verlet chain for reactions), a width w(s) that starts at about 0.8 of the scarf width at the knot and rises to 1.0 (a little narrower where bunched in the knot), and a roll angle rho(s) about the spine. Left and right edges are spine +/- (w/2)*cos(rho)*normal, so the drawn width shrinks toward zero as rho passes 90 degrees and the edges cross: that is the twist. Segments with cos(rho) < 0 show the back face and are filled with the shadow tone; lit front otherwise. Use rho = 0 at the knot rising to 120-180 degrees near the tip for one flip, with the flip position different on the two tails and drifting slowly along the tail over the loop. Add the edge face (thickness) on the rim of the back-face lobe, cut the tip at the angle of the last segment and add 4-7 fringe strokes continuing it. Make the two tails different in length by 15-30%. Root nearly still, amplitude growing toward the tip; wave phase travels root to tip. (Numbers are heuristics, not from source; centre-path-then-edges, the leaf-shaped back face in the dark tone and unequal tails are from the sources.)",
+  "Cel shadow shapes on cloth with one tone. Build them as closed fills clipped to each garment: (1) form mass - the band of each lofted solid facing away from the light, as already done for limbs; (2) carve - for every fold stroke subtract a thin triangle from the mass on the stroke's lit side and add a thin triangle (base at the stroke's origin, point toward its end, width 15-25% of its length) on the side away from the light, so each stroke has a wedge of shadow beside it instead of floating as a bare line; (3) layer shadows - under the scarf on the chest, under each tail where it lies on the coat (skip when the tail's spine is farther than one scarf thickness from the coat), down the coat's side under the arm (widest at the armpit), inside cuffs, under the hem on the legs; (4) inside faces - hem lobes and flipped tail lobes. Do not emit a shadow band that parallels the outline. Keep fewer, larger shapes: merge wedges that overlap the form mass. (Wedge proportions are heuristics, not from source.)",
+  "Motion parameters. Give each loose piece a lag in frames at 24 fps relative to the chest transform: coat skirt 2-4, scarf tails 3-6 at the root with 1-3 more per spine segment toward the tip, hair between the two; never the same number for two pieces. On a stop add an overshoot past rest and a return: one small swing for the coat, two or three for the tails, each about half the last and shorter. In wind, tilt the fold strokes and the hem loop toward the wind vector: coat a few degrees, tails up to about 50-60 degrees from vertical (the trail angle one simulation reports behind a running figure); press the windward silhouette of the coat to the body shell (gap to the minimum) and widen the lee gap. For the Verlet option use 8 points, 10 constraint passes, 5 sub-steps per frame, pin the root to the knot, settle 300 steps before the first frame, and scale gravity and wind to the figure's size. (The 2-4, 3-6, 1-3 frame ranges, overshoot counts and Verlet settings are from the sources; tilt angles for the coat are heuristics.)"
+ ],
+ "open_questions": [
+  "No readable page stated the anime convention that interior fold lines should stop short of the silhouette, or described 'コ'-shaped fold marks; the closest findings are that lines drawn up from a flared hem stop before the waist and that shadow is preferred to line. The taper-and-do-not-touch-the-outline rule in apply_to_code is therefore a heuristic to test by eye.",
+  "No source gave a number of fold lines per garment used in TV anime model sheets; '2-3 per zone' comes from illustration lessons. A check against real settei sheets would be needed to confirm a total budget.",
+  "How a buttoned coat's hem behaves (one search result summary mentioned an X-shaped spread below the last fastened button) was not on any page that could be read.",
+  "The exact overlap geometry of specific scarf knots (loop-through, once-round) is shown only as pictures on the reference chart; the pass-by-pass model in apply_to_code is my construction.",
+  "Whose 'right' the closing-direction rule refers to is not stated on either page; in real garments the panel on the wearer's right lies on top for women's wear, which should be confirmed before fixing it in the rig.",
+  "Scarf-specific wind behaviour (how often a knitted tail flips, how fringe lags) was not covered by any written page found; cape, frill, skirt and ribbon lessons were used by analogy.",
+  "Lag values for a knee-length wool coat in a turn are extrapolated from 'heavier garments 2-4 frames'; none of the animation pages treats a coat hem specifically."
+ ]
+}

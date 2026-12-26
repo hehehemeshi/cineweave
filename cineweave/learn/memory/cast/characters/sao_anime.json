@@ -2,7 +2,7 @@
  "id": "sao_anime",
  "kind": "character",
  "name": "Sao (tỉ lệ anime)",
- "version": 2,
+ "version": 3,
  "summary": "Sao lớn hơn, vẽ theo tỉ lệ thiếu nữ anime truyền hình: cao khoảng 6 đầu, tóc nâu dài ngang lưng có mái thưa, mắt nâu hổ phách to, áo khoác đỏ, khăn và găng xanh ngọc. Dựng bằng khối 2,5D (studio/anime.py) nên quay đầu, xoay vai ở góc nào cũng đúng một người.",
  "keywords": "Sao, anime, thiếu nữ, 6 đầu, tóc dài, quay đầu, turnaround, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, head turn, long hair, scarf",
  "units": "1 đơn vị = chiều cao đầu (cằm tới đỉnh sọ). Gốc toạ độ ở mặt đất giữa hai bàn chân; cằm ở y = 5,0, đỉnh sọ 6,0. Trong toạ độ đầu, y đo từ cằm (0) tới đỉnh sọ (1), z ra phía trước mặt.",
@@ -524,8 +524,8 @@
    4.52,
    -0.02
   ],
-  "upper_arm": 0.98,
-  "forearm": 0.84,
+  "upper_arm": 0.88,
+  "forearm": 0.76,
   "arm_r": [
    0.148,
    0.128,

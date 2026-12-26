@@ -219,6 +219,32 @@ def capsule2(a, b, ra, rb, n=20):
     return MultiPoint(pts).convex_hull
 
 
+def limb2(a, b, ra, rb, out, bo=(0.0, 0.3), bi=(0.0, 0.5), n=18):
+    """Hình chiếu của một khúc tay/chân có hai mép KHÔNG đối xứng (ống thuôn đều hai bên đọc thành ống nước).
+    out: vectơ 2D chỉ phía "ngoài" của khúc (phía khuỷu/gối chĩa ra). bo, bi = (độ phình, vị trí đỉnh 0..1 tính từ a)
+    của mép ngoài và mép trong: đỉnh phình hai mép lệch nhau thì khúc tay có nhịp cong chứ không phải hai đường song song."""
+    a2, b2 = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    d = b2 - a2
+    ln = float(np.linalg.norm(d))
+    if ln < 1e-6:
+        return Polygon(ellipse2(a2, max(ra, rb), n=24))
+    d = d / ln
+    nrm = np.array([-d[1], d[0]])
+    if nrm @ np.asarray(out, float)[:2] < 0:
+        nrm = -nrm
+    s = np.linspace(0, 1, n)
+    r = ra + (rb - ra) * s
+    bump = lambda pk: np.sin(math.pi * s ** (math.log(0.5) / math.log(min(max(pk, 0.05), 0.95))))
+    c = a2[None, :] + d[None, :] * (ln * s)[:, None]
+    outer = c + nrm[None, :] * (r + bo[0] * bump(bo[1]))[:, None]
+    inner = c - nrm[None, :] * (r + bi[0] * bump(bi[1]))[:, None]
+    t = np.linspace(0, math.pi, 12)[1:-1]
+    cap_b = b2[None, :] + rb * (np.cos(t)[:, None] * nrm[None, :] + np.sin(t)[:, None] * d[None, :])
+    cap_a = a2[None, :] + ra * (-np.cos(t)[:, None] * nrm[None, :] - np.sin(t)[:, None] * d[None, :])
+    g = Polygon(np.vstack([outer, cap_b, inner[::-1], cap_a]))
+    return g if g.is_valid else g.buffer(0)
+
+
 def tube_dark(a, b, ra, rb, light):
     """Mảng bóng trên một ống thuôn nhìn từ máy quay: dải dọc mép khuất sáng. Trả về Polygon (có thể rỗng).
     Tiết diện tròn: phần thấy được trải từ -r tới r theo chiều ngang ống; bóng chiếm từ mép xa đèn tới -r.cos(alpha),

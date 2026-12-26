@@ -1,0 +1,1610 @@
+{
+  "source": {
+    "id": "doc:line-quality-weight-taper",
+    "kind": "doc",
+    "title": "Line quality for code-drawn anime: line weight, entry and exit tapers (iri-nuki), confident strokes, animation line conventions and the rough-sketch line (written web sources)",
+    "channel": "Clip Studio Tips and Clip Studio 'oekaki' / Art Rocket lessons; Clip Studio Paint manual; MediBang Paint lessons; Krita manual; OpenToonz manual; Wikipedia (Japanese and English); Tom Richmond's blog; Comic-Con Toucan blog (Jesse Hamm); Cursa course pages; Art of Sketching; The History of Art; Wacom community blog; Adobe Discover; OLM Digital R&D slides; anime.eiga.com; coconala blog; Substack and personal articles",
+    "url": "https://tips.clip-studio.com/en-us/articles/8849",
+    "area": "line",
+    "software_seen": "Clip Studio Paint (G-pen, vector layers, Correct line, stabilisation, Starting and ending), Krita (stabiliser, pressure curves), OpenToonz vector brush, Blender Grease Pencil thickness space as described on one page (read 2026-12-26)",
+    "pages": [
+      "https://tips.clip-studio.com/en-us/articles/8849",
+      "https://tips.clip-studio.com/en-us/articles/957",
+      "https://tips.clip-studio.com/en-us/articles/8771",
+      "https://tips.clip-studio.com/en-us/articles/3859",
+      "https://tips.clip-studio.com/en-us/articles/3842",
+      "https://tips.clip-studio.com/en-us/articles/3900",
+      "https://tips.clip-studio.com/en-us/articles/8847",
+      "https://tips.clip-studio.com/en-us/articles/3772",
+      "https://tips.clip-studio.com/en-us/articles/1420",
+      "https://tips.clip-studio.com/en-us/articles/3832",
+      "https://tips.clip-studio.com/en-us/articles/3276",
+      "https://tips.clip-studio.com/en-us/articles/16481",
+      "https://www.clipstudio.net/oekaki/archives/151664",
+      "https://www.clipstudio.net/oekaki/archives/153211",
+      "https://www.clipstudio.net/oekaki/archives/152764",
+      "https://www.clipstudio.net/oekaki/archives/161516",
+      "https://www.clipstudio.net/oekaki/archives/170931",
+      "https://www.clipstudio.net/oekaki/archives/151677",
+      "https://clipstudio.net/how-to-draw/archives/165695",
+      "https://www.clipstudio.net/how-to-draw/archives/163108",
+      "https://help.clip-studio.com/en-us/manual_en/810_subtools/S.htm",
+      "https://medibangpaint.com/en/use/2021/04/technique-to-draw-line-art-three-dimensionally",
+      "https://medibangpaint.com/en/use/2021/03/how-to-draw-a-rough-sketch",
+      "https://coconala.com/blogs/5616558/636301",
+      "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners",
+      "https://cursa.app/en/page/line-quality-and-shape-construction",
+      "https://tomrichmond.com/sunday-mailbag-179/20/12/2009",
+      "https://www.comic-con.org/toucan/?p=1608",
+      "https://artofsketching.com/how-to-draw-line-weight/",
+      "https://www.thehistoryofart.org/drawings/contour/",
+      "https://cmerritthoughton.substack.com/p/art-inking-defining-core-principles",
+      "https://whiting.substack.com/p/the-weight-of-lines",
+      "https://bryan-sturm.github.io/articles/lines-and-edges",
+      "https://community.wacom.com/en-us/?p=25953654",
+      "https://docs.krita.org/en/tutorials/inking.html",
+      "https://docs.krita.org/en/reference_manual/tools/freehand_brush.html",
+      "https://opentoonz.readthedocs.io/en/latest/drawing_animation_levels.html",
+      "https://noggi.substack.com/p/tips-to-supercharge-your-3d-anime",
+      "https://ja.wikipedia.org/wiki/動画_(アニメーション)",
+      "https://en.wikipedia.org/wiki/Cleanup_(animation)",
+      "https://en.wikipedia.org/wiki/Inker",
+      "https://en.wikipedia.org/wiki/Line_art",
+      "https://anime.eiga.com/news/column/editor_bookshelf/123188/",
+      "https://speakerdeck.com/olmdrd/matsuri2020-gengatrace",
+      "https://arxiv.org/html/2410.19424v1",
+      "https://garagefarm.net/jp-blog/how-to-make-traditional-animation-digitally-a-guide",
+      "https://www.adobe.com/uk/creativecloud/illustration/discover/pencil-sketches.html",
+      "https://adobe.com/jp/creativecloud/illustration/discover/line-art.html",
+      "https://skyryedesign.com/?p=16465"
+    ]
+  },
+  "summary": "Notes from written lessons on line quality, read to fix code-drawn lines that have one thin width from end to end. The pages agree on a small set of reasons for a line to change thickness: its role (outer contour heavier than interior detail, in about three tiers), overlap (the form in front gets a short bump of weight where it crosses, the line behind stops), light (thin, broken or missing on the lit side, heavier on the side turned away and in crevices), depth (near thicker, far thinner) and focus. Tapers at the start and end of a stroke (iri-nuki) give rhythm and hide joins, but belong on free ends such as hair tips, wrinkles and cloth, not on mechanical outlines or on ends that butt into another line; small solid fills where lines meet in shadow imitate ink pooling. Confidence comes from planning a stroke, drawing it fast from the elbow or shoulder with only moderate stabilisation, building long lines from a few overlapping strokes and trimming overshoots, and from two passes: an even clean line first, added weight second. Animation narrows all this: in-between lines are closed, binarised and near-uniform because they must repeat on every drawing, one course fixes the brush at 0.50 mm, and shadow and highlight shapes are bounded by blue and red lines; in a rig where fills are separate closed shapes the visible line is free to taper and break. For the rough pass the rule is to search with light lines and commit with fewer darker ones, in three levels (construction, contour, accents), with hatching that follows the form and gets its tone from spacing. Few pages give numbers: the usable ones are the last 10-20% of a stroke for an exit taper, pen sizes that imply about 3:1 between outline and detail, stabilisation around 15-30 of 100, and sketch opacity of 10-30% under the clean line; pixel widths for HD anime clean-up and a rule for shot size were not found.",
+  "observations": [
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A caricaturist's mailbag answer: when every line has the same thickness the drawing turns flat and lifeless; weight changes add volume, movement and interest, and a line should describe the volume of the form rather than only mark its edge.",
+      "page": "https://tomrichmond.com/sunday-mailbag-179/20/12/2009"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "The traditional comic convention for light: keep the line thin on the side of a form that faces the light and thick on the side that faces away. The same rule is given by an American-comics inking lesson (example light from the upper right) and by an Adobe guide quoting a comics artist.",
+      "page": "https://tomrichmond.com/sunday-mailbag-179/20/12/2009"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Other uses of weight in the same answer: heavier lines read as closer, so the foreground gets bolder and more varied lines and the background thinner, lighter and less varied ones; a thicker outline separates an object from its neighbours; the boldest lines go on the most important area to pull the eye; deliberately thin lines make an object look wispy or fragile.",
+      "page": "https://tomrichmond.com/sunday-mailbag-179/20/12/2009"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "His working order: ink the foreground and the most important elements first, fix one light source, put bold lines on the areas turned away from it, go into the background with progressively lighter and less varied lines, then return and strengthen whatever still needs to pop. Decide once and commit with confident strokes instead of inking timidly.",
+      "page": "https://tomrichmond.com/sunday-mailbag-179/20/12/2009"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A manga artist's eight-step inking lesson starts by sorting what is near and far: foreground outlines are the boldest, middle-ground lines thinner, background lines thinner again with distance. A focal character standing in the background may get slightly thicker lines than her surroundings, but not so thick that she stops reading as background.",
+      "page": "https://www.clipstudio.net/how-to-draw/archives/163108"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same lesson: lines inside a character are kept thinner than its outline; the outline works as a holding line that keeps the details together and makes the figure readable.",
+      "page": "https://www.clipstudio.net/how-to-draw/archives/163108"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same lesson, light: choose a light source (upper left in the example), thicken outlines of areas that receive less light, and thicken lines inside small crevices, folds, cracks and under the chin. Break the outline where bright light hits. A line can taper from thick to thin toward the light to suggest a bulge. Solid blacks are filled once inking is mostly done, and a last pass thickens lines that were missed. Canvas 600 dpi, pressure-sensitive G-pen.",
+      "page": "https://www.clipstudio.net/how-to-draw/archives/163108"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Clip Studio lesson lists five things line weight conveys: depth of the scene (thick foreground, medium middle ground, thin background); mass (transitions between thick and thin along a contour); hierarchy (thick contours on the main subject, thinner on lesser elements, broken lines used around a focal point); light and shadow (thicken the shadow side smoothly, thin or break the line where light hits); and mood (everything thick for horror, everything thin for calm).",
+      "page": "https://tips.clip-studio.com/en-us/articles/8849"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same lesson on settings: stabilisation does three things at once, it removes wobble, makes tapering easier and adds lag. Low suits rocks, trees and textures where irregularity helps; medium suits characters and organic curves; high suits precise tracing and weight control at a slower pace. The pen-pressure minimum value limits how thin a stroke can get: 0 allows the full range, 100 allows none, and raising it stops ends from tapering away to nothing. Speed-driven thinning is left off unless an ink-pen imitation is wanted.",
+      "page": "https://tips.clip-studio.com/en-us/articles/8849"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same lesson on the hand: draw long strokes from the shoulder and keep the wrist for short detail lines; do not stack many short scratchy strokes; rotate the canvas to a comfortable angle; for a clean join start the next line slightly back from the end of the previous one; keep the pen on the tablet until the stroke really ends, because lifting early produces unwanted tapers. Warm-ups: transitions between thin, medium and thick, and curves of different curvature, for 5-10 minutes.",
+      "page": "https://tips.clip-studio.com/en-us/articles/8849"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A tablet line-art course defines three working weights without pixel values: W1 thin for interior detail and small texture; W2 medium for most contours and the main interior forms; W3 thick for overlaps, shadow-side accents and foreground emphasis. The outer contour is medium to thick and varies along its length. It warns against 'outline inflation': thickening the whole outline flattens the drawing, so only the segments that help readability get weight.",
+      "page": "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same course, overlaps and intersections: thicken the line of the form in front inside the overlap zone, then taper back to normal weight (hair clumps, crossing fingers, layered leaves, crossing folds). At an intersection one line belongs to the form behind and the other cuts in front of it, often with a small weight bump; the line behind is trimmed slightly short of the crossing so the front line reads uninterrupted. Avoid tangents: either separate two edges clearly or overlap them decisively.",
+      "page": "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same course, light without shading: zones where surfaces touch (under a lid, between stacked objects, where a leaf meets its stem) can take added weight, and the shadow side of a cylinder can be slightly heavier than its lit side.",
+      "page": "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same course, tapers. Start flick (thin to thick): touch down lightly and move at once. End flick (thick to thin): hold the thickness, then in the last 10-20% of the stroke reduce pressure while speeding up slightly, and lift while still moving. Two-stroke taper: stop the main line a little short and add a tiny flick aligned with it. Carve taper: draw the end thicker and trim it with a hard eraser. Brush set-up: minimum size low enough for a clean hairline, opacity kept constant so tapers stay crisp; if thin lines break up, raise the low-pressure response.",
+      "page": "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same course, corners: sharp corners belong to hard and mechanical surfaces and are made by stop-and-turn (stop exactly at the corner, lift, start the next edge as a new controlled stroke) so no hook appears; rounded corners belong to organic forms and are made arc-first (draw the corner as one arc, then connect the straights with a slight overlap). One stroke per edge where possible, ghost the motion first, pull in your most stable direction, and accept a small inaccuracy rather than patching with micro-strokes.",
+      "page": "https://cursa.app/en/page/digital-drawing-on-a-tablet-clean-line-art-techniques-line-weight-tapers-and-corners"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A companion course page defines line quality by four attributes: confidence, consistency, variation and clarity, and says confident lines come from fewer strokes. Heavier lines go at overlaps, shadow-side edges, contact points and focal areas; lighter lines are for construction, far edges and light-side edges, which may be thinner or partly lost.",
+      "page": "https://cursa.app/en/page/line-quality-and-shape-construction"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same page, the two-phase sketch: a search phase with light exploratory lines that are allowed to be wrong, then a commit phase with fewer, clearer lines ('search light, commit dark'). Its line hierarchy has three levels: light for construction, measuring lines, centrelines and cross-contours; medium for the main silhouette and important inner edges; dark accents for overlaps, contact points and selected shadow-side edges. Fixes: hairy outlines come from too many strokes; ellipses are drawn lightly two or three times and the best one kept; construction that came out too dark is corrected in a separate hierarchy pass. Warm-up: rows of about 10 light lines, redraw the best 5 darker in one stroke each, then make one end of each slightly thicker.",
+      "page": "https://cursa.app/en/page/line-quality-and-shape-construction"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "An art-history site's guide to contour: giving every visible edge the same dark outline flattens space; hierarchy is made by line weight and by omission. Strengthen contours at overlaps, under a form and near the centre of attention; keep the darkest line for decisive junctions and leave out redundant edges. Its exercise uses three weights: the darkest for no more than five short overlaps, the middle one for the main silhouette, the lightest for internal turns.",
+      "page": "https://www.thehistoryofart.org/drawings/contour/"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Same guide, lost-and-found contour: lighten or lose a contour where the light is strong, where two shapes merge gently, or where another cue already explains the boundary. Test: draw the shadow side firmly, the lit side as short separated marks, and add one internal edge; if the profile no longer reads, restore a small segment at the most informative turn rather than the whole edge. When unsure, search with a light line and strengthen only the parts that establish an overlap or the main turn. An internal contour marks a boundary inside the silhouette (two fingers meeting, the edge of a fold); a rounded part can take two cross-contours.",
+      "page": "https://www.thehistoryofart.org/drawings/contour/"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A sketching site's mug exercise: establish the subject lightly, then strengthen selected edges. Strengthen the visible front edge where one form crosses another; let a line darken gradually as it turns into shadow, or join it to the shadow shape; make the light side thinner or less definite. Do not make a whole side equally heavy; if a form looks pasted on, rethink the overlap instead of adding weight everywhere; use heavier marks where a sole meets the ground; parts of a silhouette can stay open (feathers). Brush strokes go narrow, broad, narrow with a continuous transition. A named mistake is placing the darkest lines before the large shape is established.",
+      "page": "https://artofsketching.com/how-to-draw-line-weight/"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Clip Studio lesson compares three ways to show mass with line: near-uniform line with the outline slightly heavier (common in animation because it is easy to repeat frame after frame, but it leaves weight to the colouring); heavy lines toward the bottom of each object, which act almost as shadow; and heavy bottoms that thin out to almost nothing where two objects touch, which stops stacked objects from looking as if they float.",
+      "page": "https://tips.clip-studio.com/en-us/articles/3772"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A MediBang lesson on three-dimensional line art: nearer parts get thicker lines and far parts thinner, the foreground the thickest; a pose that reaches toward the viewer (a hand held out, a raised fist, a kicking leg) is drawn deliberately a little too thick so it catches the eye. Far or unimportant parts (the hair bundle behind a braid) are drawn lightly or left out. Bold lines: face and body outline, shadows, overlapping hair and clothing. Thin lines: hair flow, clothing wrinkles, small objects. It uses a pen for outlines and a pencil tool for wrinkles, which are thinner than the outline so the cloth reads as soft.",
+      "page": "https://medibangpaint.com/en/use/2021/04/technique-to-draw-line-art-three-dimensionally"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Japanese Clip Studio lesson on fluent digital lines: outlines and parts that come toward the viewer are thick; the inside of the pupil, nails and wrinkles are thinner than the main line. Soft fabric (blouse, T-shirt) takes a thin brush and few wrinkles, stiff material (leather jacket, suit) a thick brush and bolder wrinkles. Lit areas get thinner lines and shadowed areas thicker ones, and the places where lines cross are retraced slightly darker to imitate ink pooling in analogue pen work. Contours are drawn one pass per joint segment (shoulder to elbow, elbow to wrist), pulled top to bottom and left to right for a right-hander, with the canvas rotated to suit.",
+      "page": "https://www.clipstudio.net/oekaki/archives/152764"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Another Japanese lesson gives five rules for clean digital lines: draw each line decisively in one stroke and undo a bad one instead of patching it with the eraser; build strongly curved shapes such as eye ovals from the easy segments first and connect them after; draw long strokes (hair) with the wrist or elbow, overshoot on purpose and trim the excess, letting pressure taper the tips; in the finish add small solid black fills in shadow areas, at sharp curves and at line intersections for depth (mainly for monochrome or manga looks); find the stroke direction that suits your hand and rotate the canvas to it.",
+      "page": "https://www.clipstudio.net/oekaki/archives/151664"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Japanese lesson on character line art: a long line may be split into several strokes (four in its example) if the exit taper of one is overlapped by the entry of the next, and viewers do not judge whether a line was one stroke. The line art is done in two steps: first clean lines from the rough with no thought for weight, which look tidy but monotone, then extra weight added on a separate layer. Weight is added on lines that border places where a shadow falls (bangs shading the skin, crossings of clothing wrinkles) and not on back hair or hair resting on the shoulders where no shadow falls. Its line colour is a dark desaturated red-brown (H 0, S 53%, V 18%) rather than black.",
+      "page": "https://www.clipstudio.net/oekaki/archives/153211"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Clip Studio's tips on line art for animation: lines must match from cel to cel in width and in strength, which takes practice; use the Pen tool's G-pen rather than the Pencil because its density is more uniform. The tapers at the start and end of a stroke are called iri-nuki; the first stroke of a line tapers so that the next stroke can be laid over the tapered end at the same thickness (the sample line is built from four strokes). Width can be corrected afterwards with the Correct line width tool or filter.",
+      "page": "https://tips.clip-studio.com/en-us/articles/957"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Clip Studio's course on in-between (douga) work sets the brush size to 0.50 mm, recommends fixing a brush-size guideline for each production, and says to confirm before drawing whether the production allows line thickness to vary. Lines are drawn anti-aliased and converted to binary lines at export. Solid lines go on a 'Black' layer and colour-trace lines on 'Red' and 'Blue' layers; vector lines are cut with the eraser set to erase up to the intersection.",
+      "page": "https://tips.clip-studio.com/en-us/articles/1420"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A short-animation walkthrough lines on vector layers (so width and shape can be corrected per point), uses the curve tool for the eyes so their lines stay consistent between frames, and draws coloured lines with blue meaning shade and red meaning highlight. A research paper on anime colourisation describes the same production convention: shadow regions enclosed by blue lines, highlight regions by red lines, green lines for other instructions, and every region closed so that it can be coloured as a unit.",
+      "page": "https://tips.clip-studio.com/en-us/articles/3832"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Japanese Wikipedia on douga: the in-between drawings are clean line drawings of the outlines and colour boundaries that appear directly on screen, so the animator must keep the key drawing's nuance. Lines are normally binarised at scanning or at export to make painting efficient, stair-stepping is smoothed later in photography, and anti-aliased lines can lose their feel when binarised. The drawing check looks for missing lines and disordered lines as well as unnatural motion.",
+      "page": "https://ja.wikipedia.org/wiki/動画_(アニメーション)"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A studio R&D slide deck contrasts the two kinds of drawing: a key drawing (genga) carries shadow and highlight marks and notes and its regions need not be closed; the cleaned drawing (douga) keeps only the necessary lines, has its line thickness and colour adjusted, and closes every region for bucket fill. Hatching in a key drawing is mistaken for lines by automatic tracing. A book review on the industry's tracing textbook adds the trade phrase for in-betweens that fail to pick up the key's nuance: the douga 'melts'.",
+      "page": "https://speakerdeck.com/olmdrd/matsuri2020-gengatrace"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A dissenting view from a comics inker's tips: keep line width uniform, because many width variations are usually unnecessary and distracting in panels meant to be read quickly; for distant backgrounds use thinner lines but also less detail. Other tips there: quick lines come out smoother and crisper while slow lines wobble or stiffen; picture the line's shape before drawing it; pull the brush rather than push it; rotate the page to follow the wrist's arc; on a long curve look an inch or two ahead of the tip. Eyes, lips and hands get the most care (irises inked after lids and lashes), and errors are judged at print size, fixing only those visible there.",
+      "page": "https://www.comic-con.org/toucan/?p=1608"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Krita's inking tutorial: the longer the stroke, the more of the arm should make it (fingers and wrist are precise but short-ranged; elbow and shoulder carry long strokes). Heavy smoothing makes strokes mechanical and makes cloth hard to draw; a stabiliser around 50 is offered as a middle ground that keeps small irregularities. Bezier curves give smooth lines but no width variation, so they look robotic. A slightly concave pressure curve makes thin lines easier. Suggested 600 dpi for the ink page; the sketch is dropped to about 10% opacity or tinted before inking.",
+      "page": "https://docs.krita.org/en/tutorials/inking.html"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Krita's freehand brush reference: the Stabilizer averages the input and always finishes the line; its smoothing strength is set separately for the fastest and slowest drawing speeds, with less smoothing recommended at high speed; an optional dead zone around the cursor (Delay) helps make sharp corners; pressure can be smoothed too. The page gives no default values.",
+      "page": "https://docs.krita.org/en/reference_manual/tools/freehand_brush.html"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Clip Studio tips article by a comics artist: stabilisation around 20 (the author inks at 19) and never 100, which is too slow. 'Carving': draw a line, then cut into it with the transparent colour so the ends taper and the line gains shape, instead of redrawing it many times. 'Criss-cross': draw fast, overshoot past every intersection and erase back to the intersection; this avoids the unwanted thinning that happens when the hand slows and eases pressure as it approaches another line. Semi-coloured line art: only the inner lines that lie within one colour area are tinted.",
+      "page": "https://tips.clip-studio.com/en-us/articles/3900"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Japanese illustrator's blog on 'living' lines: start stabilisation at 15-30; iri-nuki thins the start and end of each stroke and gives the rhythm of a G-pen; it pays off most on hair tips and fluttering cloth; strong tapers are not for every line, and mechanical outlines should stay uniform.",
+      "page": "https://coconala.com/blogs/5616558/636301"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "The Clip Studio Paint manual's 'Starting and ending' setting: it ramps chosen brush dynamics (for example brush size or density) at the start and/or end of a stroke, each down to its own minimum value. The ramp length can be specified as a length, as a percentage of the length of the line, or as a fade that decays from the start to the minimum and then holds (ending only). An option ties the effect to speed, so that slow strokes get a weaker start and end.",
+      "page": "https://help.clip-studio.com/en-us/manual_en/810_subtools/S.htm"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Japanese lesson on American-comics inking compares tools: a brush swells into very thick lines, a G-pen widens less under pressure, a multiliner keeps a fixed width (0.1, 0.3, 0.5 mm). The G-pen default is 5 px; at 600 dpi the author keeps it at or below 12-15 px (8 px in the example) because a large size looks artificial. With multiliners the outline is 0.3 mm and details and shadow lines 0.1 mm, changing pens rather than pressure. Dark hair or costume is filled solid instead of outlining every strand; feathering strokes start at their thin end and are drawn toward the black; a rim light is left as a gap in the black; the underdrawing is tinted blue at 30% opacity.",
+      "page": "https://www.clipstudio.net/oekaki/archives/161516"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Two Clip Studio tips articles on line art workflow: thicken lines at intersections, at bends and on harder elements, and thin or soften parts that should not stand out; where lines would meet and merge, shift them slightly so they stay distinct; test the line art by filling the figure solid and hiding the lines to see whether the silhouette stands alone. The other pairs a thick outline (contrast, separation from the background) with thin inner lines, reduces the brush size for facial features and hair structure, raises stabilisation for long smooth lines, and inks in the order hair, face features with thin lines, main body lines, garment lines, hands, then small details with thin lines.",
+      "page": "https://tips.clip-studio.com/en-us/articles/8771"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "An Art Rocket lesson links line to material and feeling: thin, imperfect lines for something fragile and transparent (a soap bubble), a thicker line along the bottom for weight (a bowling ball), light lines for petals, heavy ones for rocks; hard angular lines read as force and speed, soft fluid ones as calm; fine lines or open gaps suggest light. For clothes it advises against very long single strokes, breaking lines at natural rest points, and ending a stroke with a thin tip if it must stop mid-line so the next blends in. Eyelashes are drawn as an outline and filled; stabilisation is raised for a clean iris curve; a thin white outline round a hand separates it from the lines behind.",
+      "page": "https://clipstudio.net/how-to-draw/archives/165695"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Two further Clip Studio tips articles: even thin lines feel delicate while heavy lines on shadow areas feel bold; if pressure control is hard while drawing, weight variation can be added to the lines afterwards; thick and thin accents are added where lines intersect; a quick snap of the wrist gives unwobbling lines for arm contours and wrinkles; cross-hatching can carry a shadow area. The other gives the order rough sketch, clean sketch with crossover lines removed, line art, inking, uses thinner lines in lit areas, and lists hatching kinds: straight hatching for depth and direction, diagonal hatching mainly for shading (layered for darker tone), broken streamlines for cloth, wood and wool.",
+      "page": "https://tips.clip-studio.com/en-us/articles/3859"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A Japanese making-of for soft pen line art of a girl: the face contour is found over several passes; weight varies within each part rather than staying even; the nose is drawn faintly; the corners of the mouth and gaps between teeth are filled solid; the drawing is judged at viewing distance rather than zoomed in. Lashes are built from several thin overlapping strokes (base shape, then flicks and clumps, then excess overlaps deleted so the clumps stay clear). Hair uses one long stroke where possible, the hairline is left unclosed with separate strands, and hair lying in shadow under the arm is given as a low-density silhouette. The whole line layer can be duplicated to thicken it.",
+      "page": "https://www.clipstudio.net/oekaki/archives/170931"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A tablet maker's anime-hair tutorial: thicken the lines in the gaps between hair chunks so they act as occlusion shadow; taper lines (with the eraser) as they converge on the whorl; vary strand width and length in big, medium and small rather than repeating one size; design the triangular gaps between strands and vary them; start from chunks, not single strands. If the drawing will be coloured the hair line art stays clean and sparse; more strand lines are only for monochrome work.",
+      "page": "https://community.wacom.com/en-us/?p=25953654"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Japanese and English hair lessons from Clip Studio: draw hair lines fast enough that they do not wobble, in the direction the arm moves most easily, keeping the wrist still and moving from the elbow for long strokes; raise the taper (start and end) setting for cleaner hair lines; alternate thick and thin bundles and join the tips of each bundle. Curved strands end in sharp tapered points, and the hair line colour is set slightly darker than the main hair shadow so it blends.",
+      "page": "https://www.clipstudio.net/oekaki/archives/151677"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "A manga-eye walkthrough: the eye is outlined and the upper lash is then filled with the same colour, so it is a solid shape rather than a line; the lower lash line can be trimmed or kept as a matter of style, and when it came out too thick the author redrew it thinner; the iris gets a thick border; the sketch sits at about 30% opacity under the line.",
+      "page": "https://tips.clip-studio.com/en-us/articles/3276"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "MediBang's rough-sketch lesson stages the under-drawing on separate layers: guide shapes (atari) in a bright colour to place figure and pose; a rough in a different colour over the faded guide, repeated as often as needed from vague to clear; a draft that is close to a clean drawing and keeps only the lines wanted; then clean lines over the faded draft. Composition and balance are settled before line quality is attempted.",
+      "page": "https://medibangpaint.com/en/use/2021/03/how-to-draw-a-rough-sketch"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Two pages on pencil shading: hatching is parallel lines whose spacing sets the tone (closer reads darker), and the lines should follow the surface of the form rather than the paper's edges; a second set usually crosses at 45-90 degrees, 45 reading as texture and 90 as flat dark; for a complex form light cross-section lines are sketched first as direction guides. Hard pencils (2H-4H) are for construction lines, an HB for the rough before tightening with a finer point; fine lines with wide gaps shade lightly, thicker lines with narrow gaps darkly. A '70/30' rule puts intricate detail in about 30% of the drawing, the focal point, and keeps the rest simpler.",
+      "page": "https://skyryedesign.com/?p=16465"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "Tool notes. A Blender artist's tips: Grease Pencil stroke thickness can be in world space or screen space, and the author uses screen space for a traditional anime look so that lines keep the same width whether a character is near or far. OpenToonz vector brush: a minimum and maximum size between which pressure varies the width (equal values give a constant line); 'Break' splits a stroke at very sharp angles into simpler shapes that fill more easily; caps can be butt, round or projecting and joins miter, round or bevel; stroke ends are overlapped at intersections and the overflow removed afterwards so areas close; the Pump tool thickens or thins a stroke locally.",
+      "page": "https://opentoonz.readthedocs.io/en/latest/drawing_animation_levels.html"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "An essay separating lines from edges: a line has weight, length, direction and speed and carries meaning through them; an edge is only the boundary between two shapes and has hardness but no width. Its test: if a mark's width can change without losing information, it is an edge. Anime-style art combines both, and marks that only hint at curvature inside a shape without marking a boundary can be dropped.",
+      "page": "https://bryan-sturm.github.io/articles/lines-and-edges"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "An inking glossary: a broken line has intentional gaps, often for highlights or atmospheric edges; an implied line is an edge suggested by aligned marks or contrast; tapering runs a stroke from thick to thin and is distinct from feathering, where fine strokes fade a black into white; occlusion shadows are the darkest, thinnest slivers of black where surfaces meet; highlight edges are made by breaking or thinning the line; distant forms get thinner lines, lighter hatching and less detail; economy of line means fewer, deliberate strokes. A second essay adds that in black-only work line thickness alone tells where an object sits in space.",
+      "page": "https://cmerritthoughton.substack.com/p/art-inking-defining-core-principles"
+    },
+    {
+      "t0": null,
+      "t1": null,
+      "mode": "said",
+      "text": "What clean-up is, from encyclopaedia and studio-guide pages: roughs are loose, fast sketches made to judge the action; clean-up refines the approved roughs into the final drawings while staying faithful to the performance; the inker in comics decides line thickness and turns pencil greys into ink patterns such as feathering and hatching. Line art in general may use a few constant widths (technical drawing) or freely varying ones (brush work). A digital-animation guide notes that clean-up may keep some variation of strong and weak line and a little of the rough's energy rather than over-neatening.",
+      "page": "https://en.wikipedia.org/wiki/Cleanup_(animation)"
+    }
+  ],
+  "skills": [
+    {
+      "name": "line-three-weight-classes-by-role",
+      "title": "Sort every line into three weights by its role before drawing it: thin detail, medium contour, thick accent",
+      "vi": "Chia mọi nét thành ba cỡ theo vai trò trước khi vẽ: mảnh cho chi tiết, vừa cho đường bao, đậm cho điểm nhấn",
+      "area": "line",
+      "kind": "principle",
+      "goal": "Replace one width for everything with a small, repeatable hierarchy that makes the figure read.",
+      "steps": [
+        "List the lines of the drawing and tag each: W1 interior detail and texture (wrinkles, hair flow, nails, pupil interior), W2 the silhouette and the main interior forms, W3 accents only.",
+        "Draw the outer contour at W2 and let it vary along its length; it is the holding line for everything inside.",
+        "Draw interior lines thinner than the contour; face features and hair structure use a smaller brush still.",
+        "Spend W3 only on short segments: overlaps, contact points, shadow-side turns, the focal area. Limit the count (one exercise allows five).",
+        "Check for outline inflation: if the whole outline has become thick, thin it back and keep weight only where it helps the read.",
+        "Test the silhouette by filling the figure solid with the lines hidden."
+      ],
+      "why": "Equal dark outlines on every edge flatten space; hierarchy by weight and omission tells the eye what is contour, what is surface detail and what is in front.",
+      "pitfalls": [
+        "Thickening the entire outline (outline inflation), which flattens the drawing as much as uniform thin lines do.",
+        "Interior detail as heavy as the contour, so the figure breaks into pieces.",
+        "Too many accents: when everything is emphasised nothing is.",
+        "The sources give tiers, not ratios; the only numeric hint is pen practice (0.3 mm outline with 0.1 mm detail)."
+      ],
+      "tools": [
+        "pen size per class",
+        "Correct line width / Adjust line width on vector lines",
+        "silhouette fill test"
+      ],
+      "params": {
+        "tiers": "W1 thin detail / W2 medium contour / W3 thick accents",
+        "outline_vs_detail_hint": "0.3 mm outline with 0.1 mm detail lines in one multiliner workflow (about 3:1)",
+        "gpen_size_at_600dpi": "default 5 px, 8 px used, not above 12-15 px",
+        "darkest_accents": "no more than five short ones in one exercise"
+      },
+      "requires": [
+        "line-weight-hierarchy-cleanup"
+      ],
+      "evidence": [
+        {
+          "obs": 10,
+          "what": "W1 / W2 / W3 and outline inflation"
+        },
+        {
+          "obs": 5,
+          "what": "interior thinner than the holding outline"
+        },
+        {
+          "obs": 17,
+          "what": "three weights, at most five darkest accents"
+        },
+        {
+          "obs": 16,
+          "what": "three-level line hierarchy"
+        },
+        {
+          "obs": 36,
+          "what": "0.3 mm outline, 0.1 mm detail; G-pen sizes"
+        },
+        {
+          "obs": 37,
+          "what": "thick outline with thin inner lines; smaller brush for face and hair; silhouette test"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-overlap-front-form-weight-bump",
+      "title": "At every overlap, bump the weight of the front form's line and stop the line behind just short of it",
+      "vi": "Ở mọi chỗ chồng nhau: nét của khối phía trước đậm lên một đoạn ngắn, nét của khối phía sau dừng trước khi chạm",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Make it instantly clear which form passes in front, without shading.",
+      "steps": [
+        "Find the overlaps: arm over torso, hair lock over lock, finger over finger, fold over fold, chin over neck, handle over body.",
+        "Decide which line is the front form's edge; that line passes through the crossing uninterrupted.",
+        "Thicken the front line inside the overlap zone only, then taper back to its normal weight on both sides.",
+        "Trim the line of the form behind so that it ends slightly before the front line.",
+        "If two edges only graze (a tangent), move one so they either separate clearly or overlap decisively.",
+        "If a form still looks pasted on, redesign the overlap instead of adding weight everywhere."
+      ],
+      "why": "Overlap is the strongest depth cue a line drawing has; a local accent on the nearer edge and a break in the farther one states the order of the forms.",
+      "pitfalls": [
+        "Thickening the whole edge instead of the overlap zone.",
+        "Letting both lines run through the crossing at equal weight, which reads as a flat X.",
+        "Tangents, where two contours touch without crossing and the depth order becomes ambiguous.",
+        "Hesitating near a crossing: slowing down eases pressure and thins the stroke exactly where it should be firm; overshoot and trim instead."
+      ],
+      "tools": [
+        "vector eraser 'erase up to intersection'",
+        "overshoot then trim (criss-cross method)"
+      ],
+      "params": {
+        "where": "front form's line, overlap zone only",
+        "bump_size": "small; no number in sources",
+        "line_behind": "trimmed slightly short of the crossing"
+      },
+      "requires": [
+        "line-three-weight-classes-by-role"
+      ],
+      "evidence": [
+        {
+          "obs": 11,
+          "what": "front line thickened then tapered back; underlying line trimmed; tangents"
+        },
+        {
+          "obs": 19,
+          "what": "strengthen the visible front edge; rethink the overlap rather than add weight"
+        },
+        {
+          "obs": 17,
+          "what": "darkest line reserved for decisive junctions"
+        },
+        {
+          "obs": 33,
+          "what": "overshoot past intersections and erase back; why strokes thin near another line"
+        },
+        {
+          "obs": 37,
+          "what": "shift lines that would merge so they stay distinct"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-light-side-thin-shadow-side-thick",
+      "title": "Weight the line by the light: thin or broken where the form faces it, heavier where it turns away",
+      "vi": "Độ dày nét theo ánh sáng: mảnh hoặc đứt ở mặt hứng sáng, dày dần ở mặt khuất sáng",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Let the line itself suggest volume and the direction of light before any shading is added.",
+      "steps": [
+        "Fix one light direction for the whole drawing (upper left or upper right in the lessons).",
+        "On each form, make the contour thinner on the side that faces the light.",
+        "Thicken the contour smoothly as it turns away from the light; let it run into the shadow shape where there is one.",
+        "Give extra weight inside crevices, folds, under the chin and other places that receive little light.",
+        "Where strong light hits, break the outline or leave a gap.",
+        "Do not make a whole side evenly heavy: the weight swells and fades with the turn of the form.",
+        "Recheck against the cast and form shadows of the colour pass so line and shade agree."
+      ],
+      "why": "A heavier line reads as the beginning of shadow and a missing line as glare, so a single contour can carry the lighting of a form.",
+      "pitfalls": [
+        "Different implied light directions on different parts of the figure.",
+        "An abrupt jump between thin and thick instead of a gradual swell.",
+        "Applying the rule to interior detail lines as strongly as to contours.",
+        "One inker's advice is to keep width uniform for fast-read panels; heavy light-weighting is a style choice, not a law."
+      ],
+      "tools": [
+        "pen pressure",
+        "a second pass on an 'added weight' layer"
+      ],
+      "params": {
+        "lit_side": "thin, broken or missing",
+        "away_side": "thick, swelling gradually",
+        "light_in_examples": "upper left or upper right"
+      },
+      "requires": [
+        "line-weight-hierarchy-cleanup"
+      ],
+      "evidence": [
+        {
+          "obs": 1,
+          "what": "thin toward the light, thick away"
+        },
+        {
+          "obs": 6,
+          "what": "thicken unlit outlines and crevices, break at bright light, taper toward the light"
+        },
+        {
+          "obs": 7,
+          "what": "thicken shadow side smoothly, thin or broken where light hits"
+        },
+        {
+          "obs": 12,
+          "what": "shadow side of a cylinder slightly heavier"
+        },
+        {
+          "obs": 19,
+          "what": "darken as the line turns into shadow; never a whole side equally heavy"
+        },
+        {
+          "obs": 30,
+          "what": "the uniform-width counter-view"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-lost-and-found-contour",
+      "title": "Lose the contour where light or another cue carries the edge, and find it again at the informative turn",
+      "vi": "Cho đường bao biến mất ở chỗ ánh sáng hoặc tín hiệu khác đã tả được mép, rồi hiện lại ở chỗ đổi hướng quan trọng",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Stop the drawing from looking like a closed wire outline; add air and light.",
+      "steps": [
+        "Mark candidate stretches to lose: lit side against a light background, two shapes that merge gently, an edge already explained by a nearby shadow or interior line.",
+        "Draw the shadow side firmly.",
+        "On the lit side replace the continuous line with short separated marks, a thinner line, or a gap.",
+        "Keep at least one internal edge or shadow near the gap so the form still reads.",
+        "Test: if the profile stops reading, restore a short segment at the most informative turn (a corner, the widest point), not the whole edge.",
+        "Leave soft or broken silhouettes open (hair strands at the hairline, feathers, fur)."
+      ],
+      "why": "The eye completes a boundary when value, light or a neighbouring form explains it; a contour with no lost stretches looks like a colouring-book outline.",
+      "pitfalls": [
+        "Breaking lines at random rather than on the lit side.",
+        "Gaps at overlaps and junctions, which are the places that must stay found.",
+        "In paint-bucket pipelines an open line leaks; this only works when fills do not depend on the visible line."
+      ],
+      "tools": [
+        "broken line",
+        "transparent-colour carving",
+        "white line over black"
+      ],
+      "params": {
+        "lose_where": "strong light, gentle merge, another cue present",
+        "keep_where": "overlaps, junctions, undersides, the main turn",
+        "restore": "a small segment, not the whole edge"
+      },
+      "requires": [
+        "line-light-side-thin-shadow-side-thick"
+      ],
+      "evidence": [
+        {
+          "obs": 18,
+          "what": "when to lose a contour and the restore test"
+        },
+        {
+          "obs": 19,
+          "what": "light side less definite; parts of the silhouette left open"
+        },
+        {
+          "obs": 6,
+          "what": "break the outline where bright light hits"
+        },
+        {
+          "obs": 15,
+          "what": "light-side edges thinner or partly lost"
+        },
+        {
+          "obs": 48,
+          "what": "broken line and highlight edges defined"
+        },
+        {
+          "obs": 40,
+          "what": "hairline left unclosed"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-depth-tiers-near-thick-far-thin",
+      "title": "Set line weight by depth: thickest in front, thinner and sparser with distance, and thicker on parts that reach toward the camera",
+      "vi": "Độ dày nét theo chiều sâu: gần dày nhất, càng xa càng mảnh và thưa, phần vươn về phía máy quay dày hơn",
+      "area": "line",
+      "kind": "principle",
+      "goal": "Separate planes of a scene and the near and far parts of one figure with line alone.",
+      "steps": [
+        "Sort the picture into foreground, middle ground and background before inking.",
+        "Give foreground outlines the boldest and most varied line, the middle ground a thinner one, the background the thinnest and least varied.",
+        "Reduce detail with distance as well as width; leave out or lightly draw far, unimportant parts.",
+        "Within one figure, thicken the part that comes toward the viewer (a reaching hand, a kicking leg), even slightly beyond what looks correct.",
+        "A focal subject in a far plane may be a little thicker than its surroundings, but must stay thinner than the foreground.",
+        "Ink near to far, then go back and strengthen what still needs to pop."
+      ],
+      "why": "Thicker, more contrasting lines read as nearer; thin, even, sparse lines read as atmosphere.",
+      "pitfalls": [
+        "Thinning distant lines but keeping full detail, which makes the background busy.",
+        "A background character as heavy as the foreground one.",
+        "Mixing this with a constant-width animation line without deciding which rule wins for the show."
+      ],
+      "tools": [
+        "pen size per plane",
+        "layers per depth plane"
+      ],
+      "params": {
+        "order": "foreground thick > middle medium > background thin",
+        "ratio": "not given in any source",
+        "near_part_of_figure": "deliberately a little over-thick"
+      },
+      "requires": [
+        "line-three-weight-classes-by-role"
+      ],
+      "evidence": [
+        {
+          "obs": 4,
+          "what": "three planes and the focal background exception"
+        },
+        {
+          "obs": 2,
+          "what": "heavier reads closer; less variation far away"
+        },
+        {
+          "obs": 3,
+          "what": "ink near to far, then strengthen"
+        },
+        {
+          "obs": 7,
+          "what": "thick foreground, medium middle, thin background"
+        },
+        {
+          "obs": 21,
+          "what": "reaching parts over-thick; far parts lightly drawn or omitted"
+        },
+        {
+          "obs": 30,
+          "what": "thinner but also less detailed backgrounds"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-iri-nuki-entry-exit-taper",
+      "title": "Taper strokes on entry and exit (iri-nuki) where the end is free, and keep ends full where they meet another line",
+      "vi": "Thuôn đầu vào và đầu ra của nét (iri-nuki) ở chỗ đầu nét tự do, giữ nguyên độ dày ở chỗ nét chạm nét khác",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Give strokes rhythm and a hand-drawn start and finish, and make joins between strokes invisible.",
+      "steps": [
+        "Classify each stroke end: free (hair tip, wrinkle end, flick of cloth, lash) or attached (it ends on another line or closes a shape).",
+        "Free end, exit: hold the full width, then thin over the last part of the stroke while still moving; one course puts this in the last 10-20%.",
+        "Free end, entry: touch down thin and reach full width quickly.",
+        "Set a minimum so the tip thins to a hairline but does not vanish or break up.",
+        "Attached end: no taper; run into or slightly past the other line and trim.",
+        "Where a long line is built from several strokes, taper each stroke so the next can be laid over the thinned end at the same thickness.",
+        "Use strong tapers on hair tips and fluttering cloth; keep mechanical and hard-surface outlines uniform.",
+        "For a taper sharper than the hand can pull, draw the end thick and carve it with the eraser or transparent colour."
+      ],
+      "why": "A real pen starts and ends a stroke with less pressure; that thin-thick-thin profile is what makes a line look drawn, while a blunt constant end looks plotted.",
+      "pitfalls": [
+        "Tapers on every stroke, including outlines that should be firm.",
+        "A stroke that thins by accident because the pen was lifted early or the hand slowed near another line.",
+        "A tip so thin it breaks into dots.",
+        "Tapered ends at T-junctions, which leave little gaps and weak corners."
+      ],
+      "tools": [
+        "Clip Studio 'Starting and ending' (by length, by percentage of the line, or fade)",
+        "pen-pressure minimum value",
+        "eraser or transparent colour for carving"
+      ],
+      "params": {
+        "exit_taper_length": "last 10-20% of the stroke (one source)",
+        "entry_taper_length": "not given; shorter than the exit in the descriptions",
+        "minimum_width": "above zero; no number given",
+        "strongest_on": "hair tips, fluttering cloth",
+        "none_on": "mechanical outlines, ends that butt into another line"
+      },
+      "requires": [
+        "gp-stroke-shape-controls"
+      ],
+      "evidence": [
+        {
+          "obs": 13,
+          "what": "start flick, end flick in the last 10-20%, two-stroke and carve tapers"
+        },
+        {
+          "obs": 25,
+          "what": "iri-nuki named; next stroke laid over the tapered end"
+        },
+        {
+          "obs": 34,
+          "what": "taper for hair tips and cloth, not for mechanical outlines"
+        },
+        {
+          "obs": 35,
+          "what": "taper by length, by percentage or fade, down to a minimum value"
+        },
+        {
+          "obs": 8,
+          "what": "minimum value keeps ends from thinning away"
+        },
+        {
+          "obs": 9,
+          "what": "lifting early causes unwanted tapers"
+        },
+        {
+          "obs": 33,
+          "what": "carving ends; unwanted thinning near intersections"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-ink-pool-at-junctions-and-crevices",
+      "title": "Add small solid fills where lines meet in shadow: junction corners, creases, gaps between hair locks",
+      "vi": "Thêm các mảng đen nhỏ ở nơi các nét gặp nhau trong vùng tối: góc giao, nếp gấp, khe giữa các lọn tóc",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Give depth at contacts and joints the way pooled ink does in pen drawing, and anchor forms that would otherwise float.",
+      "steps": [
+        "Finish the line pass first; pools are a finishing step.",
+        "Pick junctions that sit in shadow or where two surfaces press together: under the chin, armpit, crossing folds, where bangs meet the face, the V-shaped gaps between hair chunks, corners of the mouth.",
+        "Darken or fill the inner corner of the junction with a small solid shape, widest in the corner and fading along both lines.",
+        "Add small fills at sharp bends of a contour that turn away from the light.",
+        "Leave junctions on the lit side clean.",
+        "Keep them few and small when the drawing will be coloured; they are stronger in monochrome work."
+      ],
+      "why": "Where surfaces meet, light cannot reach, so the darkest and thinnest slivers of shadow sit exactly at line junctions; a pen also leaves more ink where strokes cross.",
+      "pitfalls": [
+        "Pools at every crossing, which makes the drawing look dirty.",
+        "Pools on the lit side.",
+        "Large pools in an animation line, which then flicker from drawing to drawing."
+      ],
+      "tools": [
+        "pen at small size",
+        "solid fill (beta) on its own layer"
+      ],
+      "params": {
+        "where": "line intersections, sharp curves, shadow areas, hair gaps, creases",
+        "size": "small; no number in sources",
+        "best_for": "monochrome and manga looks"
+      },
+      "requires": [
+        "line-overlap-front-form-weight-bump"
+      ],
+      "evidence": [
+        {
+          "obs": 23,
+          "what": "small black fills in shadow, at sharp curves and intersections"
+        },
+        {
+          "obs": 22,
+          "what": "crossings retraced darker to imitate ink pooling"
+        },
+        {
+          "obs": 12,
+          "what": "weight in occlusion zones where surfaces touch"
+        },
+        {
+          "obs": 41,
+          "what": "thickened hair gaps as occlusion shadow"
+        },
+        {
+          "obs": 40,
+          "what": "mouth corners filled solid"
+        },
+        {
+          "obs": 48,
+          "what": "occlusion shadows as thin dark slivers where surfaces meet"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-confident-single-stroke",
+      "title": "Make each line one planned, fast stroke from the elbow or shoulder; redo it rather than patch it",
+      "vi": "Mỗi nét là một lần kéo đã tính trước, nhanh, từ khuỷu hoặc vai; hỏng thì kéo lại chứ không vá",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Smooth, unwobbling curves instead of hairy, hesitant ones.",
+      "steps": [
+        "Look at the whole line first and picture its shape; rehearse the motion over the surface before touching down.",
+        "Choose the pivot by length: wrist for short detail, elbow and shoulder for long curves.",
+        "Turn the canvas so the stroke runs in your most stable direction, pulling rather than pushing.",
+        "Draw at speed; on a long curve look ahead of the tip, not at it.",
+        "Keep contact until the stroke truly ends.",
+        "If it is wrong, undo and draw it again; repeat until one version is right.",
+        "Overshoot the end on purpose and trim, rather than slowing down to stop exactly.",
+        "Accept a small inaccuracy over a correction made of short scratchy strokes."
+      ],
+      "why": "A fast stroke is carried by the momentum of the arm and comes out smooth; a slow one records every tremor and correction of the hand.",
+      "pitfalls": [
+        "Chicken-scratch: an outline assembled from many short overlapping marks.",
+        "Fixing a stroke with the eraser, which leaves seams and bumps.",
+        "Tracing the rough exactly instead of using it as a guide.",
+        "Working zoomed in so far that long strokes become impossible."
+      ],
+      "tools": [
+        "canvas rotation",
+        "undo",
+        "vector eraser to trim overshoots"
+      ],
+      "params": {
+        "strokes_per_edge": "one where possible",
+        "repeats": "as many undo-redo tries as needed",
+        "gaze": "an inch or two ahead of the tip on long curves"
+      },
+      "requires": [],
+      "evidence": [
+        {
+          "obs": 9,
+          "what": "shoulder for long strokes, no scratchy stacking, keep the pen down"
+        },
+        {
+          "obs": 14,
+          "what": "one stroke per edge, ghost first, most stable direction"
+        },
+        {
+          "obs": 23,
+          "what": "one decisive stroke, undo instead of erasing, overshoot and trim"
+        },
+        {
+          "obs": 30,
+          "what": "quick lines smooth, slow lines wobble; visualise; look ahead"
+        },
+        {
+          "obs": 31,
+          "what": "longer stroke, more of the arm"
+        },
+        {
+          "obs": 42,
+          "what": "hair lines fast, from the elbow"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-join-long-strokes-over-tapers",
+      "title": "Build a long line from a few strokes that overlap on their tapered ends and break at natural rest points",
+      "vi": "Dựng một nét dài từ vài nét ngắn chồng lên nhau ở phần đầu thuôn, ngắt ở những chỗ nghỉ tự nhiên",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Long contours that stay smooth without needing one impossible stroke, and with joins nobody sees.",
+      "steps": [
+        "Split the contour where the hand would naturally rest: at joints (shoulder to elbow, elbow to wrist), at corners, where the curve changes direction.",
+        "Draw the first stroke with a tapering exit.",
+        "Start the next stroke slightly back from that exit, on top of the thinned part, matching its direction and thickness.",
+        "For a tight curve, draw the easy parts first (start, end, middle) and connect them.",
+        "Erase any overhang at the joins.",
+        "Where a line must stop mid-way, end it on a thin tip so the continuation blends."
+      ],
+      "why": "The reach of the wrist or elbow limits how long a fluent stroke can be; overlapping two tapers adds up to one full width, so the seam disappears.",
+      "pitfalls": [
+        "Blunt stroke ends butted together, which leave a visible knot.",
+        "The second stroke starting at a different angle, which makes a kink.",
+        "Splitting a curve in the middle of its bend instead of where it straightens."
+      ],
+      "tools": [
+        "eraser at joins",
+        "Connect vector line tool"
+      ],
+      "params": {
+        "strokes_in_examples": "4 for one long line",
+        "segments_of_a_limb": "one stroke per joint segment",
+        "overlap": "start slightly back from the previous endpoint"
+      },
+      "requires": [
+        "line-iri-nuki-entry-exit-taper",
+        "line-confident-single-stroke"
+      ],
+      "evidence": [
+        {
+          "obs": 24,
+          "what": "exit of one stroke overlapped by the entry of the next; four strokes"
+        },
+        {
+          "obs": 25,
+          "what": "next stroke over the tapered end at the same thickness"
+        },
+        {
+          "obs": 9,
+          "what": "start the next line slightly back from the endpoint"
+        },
+        {
+          "obs": 22,
+          "what": "one pass per joint segment"
+        },
+        {
+          "obs": 38,
+          "what": "break at natural rest points; thin tip if stopping mid-line"
+        },
+        {
+          "obs": 23,
+          "what": "strong curves assembled from easy segments"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-corner-sharp-stop-round-arc",
+      "title": "Choose the corner type by material: stop-and-turn for hard corners, one arc for soft ones",
+      "vi": "Chọn kiểu góc theo chất liệu: dừng rồi đổi hướng cho góc cứng, một cung liền cho góc mềm",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Corners that are either crisp or deliberately round, with no hooks, kinks or blobs.",
+      "steps": [
+        "Decide for each corner: hard surface or folded stiff material gets a sharp corner; flesh, hair and soft cloth get a rounded one.",
+        "Sharp: end the stroke exactly at the corner, lift, and begin the next edge as a new stroke from the same point.",
+        "Rounded: draw the corner itself as one arc first, then attach the straight runs with a slight overlap.",
+        "In a vector tool, let the stroke split at very sharp angles so each piece is a simple curve.",
+        "Choose the join deliberately where the tool offers it: miter for points, round for soft turns.",
+        "Clean the overlap after joining."
+      ],
+      "why": "A corner drawn in one continuous motion is rounded by the hand or the stabiliser and often ends in a hook; a rounded form drawn as two straight strokes gets a kink.",
+      "pitfalls": [
+        "Heavy stabilisation rounding every corner.",
+        "Round caps and joins on a mechanical object.",
+        "A small hook where the pen changes direction without lifting."
+      ],
+      "tools": [
+        "OpenToonz brush: Break, Cap (butt / round / projecting), Join (miter / round / bevel)",
+        "Krita stabiliser Delay dead zone for sharp corners"
+      ],
+      "params": {
+        "sharp": "hard, mechanical, stiff",
+        "rounded": "organic, soft",
+        "miter_limit": "miter value times stroke thickness, beyond which the join is bevelled (OpenToonz)"
+      },
+      "requires": [
+        "gp-stroke-shape-controls"
+      ],
+      "evidence": [
+        {
+          "obs": 14,
+          "what": "stop-and-turn and arc-first methods"
+        },
+        {
+          "obs": 46,
+          "what": "Break at sharp angles; caps and joins"
+        },
+        {
+          "obs": 32,
+          "what": "dead zone helps sharp corners"
+        },
+        {
+          "obs": 38,
+          "what": "hard angular lines read as force, soft fluid ones as calm"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-stabilisation-moderate-keep-life",
+      "title": "Use only moderate smoothing: enough to remove tremor, not so much that the line turns mechanical",
+      "vi": "Chỉ làm mượt vừa phải: đủ khử rung tay, không nhiều tới mức nét thành máy móc",
+      "area": "line",
+      "kind": "principle",
+      "goal": "Pick a smoothing level that suits the subject and keeps small natural irregularities.",
+      "steps": [
+        "Start from a low-to-middle setting (15-30 of 100 in Clip Studio; about 50 in Krita's stabiliser, a different scale).",
+        "Lower it for textures, rocks and foliage where irregularity helps; raise it for long smooth contours and precise tracing, and slow down accordingly.",
+        "Let smoothing depend on speed where the tool allows: less at high speed.",
+        "Smooth the pressure signal too, so width changes are gradual.",
+        "Compare against a perfectly smooth vector curve: if the two look the same, the setting is too high or width variation is missing."
+      ],
+      "why": "Smoothing removes high-frequency wobble, makes tapers easier and adds lag; taken to the limit it produces curves with no variation, the look of a Bezier path, which reads as robotic.",
+      "pitfalls": [
+        "Maximum stabilisation: slow, laggy and lifeless.",
+        "No stabilisation on a slippery tablet surface, which shows as tremor.",
+        "Treating a number from one program as valid in another."
+      ],
+      "tools": [
+        "Clip Studio Stabilization and 'Adjust by speed'",
+        "Krita Stabilizer (sample counts at max and min speed, Delay, Stabilize Sensors)",
+        "OpenToonz Smooth and Accuracy"
+      ],
+      "params": {
+        "clip_studio": "15-30 suggested start; one artist inks at 19-20; never 100",
+        "krita": "about 50",
+        "by_subject": "low for textures, medium for characters, high for tracing"
+      },
+      "requires": [
+        "gp-subdivide-smooth-coded-strokes"
+      ],
+      "evidence": [
+        {
+          "obs": 8,
+          "what": "three effects of stabilisation; low / medium / high by subject"
+        },
+        {
+          "obs": 33,
+          "what": "about 20, not 100"
+        },
+        {
+          "obs": 34,
+          "what": "15-30 as a start"
+        },
+        {
+          "obs": 31,
+          "what": "heavy smoothing is mechanical; about 50 in Krita; Bezier looks robotic"
+        },
+        {
+          "obs": 32,
+          "what": "speed-dependent smoothing; pressure smoothing"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-two-pass-even-then-add-weight",
+      "title": "Ink in two passes: an even clean line first, then weight added on its own layer where shadow, overlap or focus asks for it",
+      "vi": "Đi nét hai lượt: lượt đầu nét sạch đều, lượt sau thêm độ dày trên lớp riêng ở chỗ có bóng, chồng nhau hoặc cần nhấn",
+      "area": "line",
+      "kind": "workflow",
+      "goal": "Separate getting the shape right from deciding where the line is heavy, so each can be judged and changed alone.",
+      "steps": [
+        "Pass 1: trace the rough with clean lines at one base width per class; do not think about weight.",
+        "Look at the result as a whole; it will be tidy and monotone.",
+        "Pass 2, on a separate 'added' layer in the same colour: thicken lines that border a cast shadow (bangs on the forehead, chin on the neck), crossings of wrinkles, undersides and overlaps.",
+        "Leave alone the lines where no shadow falls (hair lying on the back or shoulders).",
+        "Work through adjacent parts in sequence so the balance stays even.",
+        "Final review at viewing size: strengthen what was missed and thin what shouts."
+      ],
+      "why": "Controlling contour and pressure at once is hard; a line whose weight sits on its own layer can be tuned, removed for animation, or regenerated when the light changes.",
+      "pitfalls": [
+        "Stopping after pass 1 and shipping the monotone line.",
+        "Adding weight evenly along whole lines in pass 2.",
+        "Judging weight while zoomed in; decide at the size the picture is seen."
+      ],
+      "tools": [
+        "separate line layers per part (face, body, hair)",
+        "an added-weight layer",
+        "Adjust line width on vector lines"
+      ],
+      "params": {
+        "pass_1": "even width, shape only",
+        "pass_2": "weight only where a shadow falls, at wrinkle crossings, overlaps",
+        "line_colour_in_example": "H 0, S 53%, V 18% (dark red-brown, not black)"
+      },
+      "requires": [
+        "line-three-weight-classes-by-role",
+        "line-light-side-thin-shadow-side-thick"
+      ],
+      "evidence": [
+        {
+          "obs": 24,
+          "what": "two steps, where to add and where not; line colour"
+        },
+        {
+          "obs": 39,
+          "what": "weight variation can be added to lines afterwards"
+        },
+        {
+          "obs": 6,
+          "what": "last pass thickens missed lines"
+        },
+        {
+          "obs": 3,
+          "what": "go back and strengthen what needs to pop"
+        },
+        {
+          "obs": 30,
+          "what": "judge errors at print size"
+        },
+        {
+          "obs": 40,
+          "what": "judge at viewing distance rather than zoomed in"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "line-material-weight-and-wrinkle-density",
+      "title": "Let the material choose the line: thin and few for soft and light things, thick and bold for stiff and heavy ones",
+      "vi": "Để chất liệu chọn nét: mảnh và ít cho vật mềm, nhẹ; dày và đậm cho vật cứng, nặng",
+      "area": "line",
+      "kind": "principle",
+      "goal": "Make skin, hair, soft cloth, stiff cloth and hard objects feel different in line alone.",
+      "steps": [
+        "Soft cloth (blouse, T-shirt, scarf): thin lines, few and restrained wrinkles, wrinkle lines thinner than the garment outline and tapered at both ends.",
+        "Stiff or heavy material (leather, suit, coat): thicker lines and fewer but bolder, more angular wrinkles.",
+        "Fold depth follows fabric thickness: thick fabric, more pronounced folds.",
+        "Hair: flow lines thin; chunk outlines at contour weight.",
+        "Skin: the fewest interior lines of all; nails and small features thinner than the main line.",
+        "Fragile or light objects (petals, bubbles): thin, even imperfect or open lines. Heavy ones (rocks): heavy lines, more weight along the bottom.",
+        "Hard surfaces: even width, sharp corners, little taper."
+      ],
+      "why": "Line thickness and the number of interior marks are read as stiffness, mass and surface; a thin sparse line says light and soft.",
+      "pitfalls": [
+        "Wrinkles as heavy as the outline, which turns cloth into cardboard.",
+        "The same wrinkle count on every garment.",
+        "Tapered, lively lines on machines and props."
+      ],
+      "tools": [
+        "pen for outlines, pencil or smaller pen for wrinkles"
+      ],
+      "params": {
+        "wrinkles_vs_outline": "thinner than the outline",
+        "soft_fabric": "thin brush, few wrinkles",
+        "stiff_fabric": "thick brush, bolder wrinkles"
+      },
+      "requires": [
+        "line-three-weight-classes-by-role"
+      ],
+      "evidence": [
+        {
+          "obs": 22,
+          "what": "soft versus stiff fabric; nails and wrinkles thinner"
+        },
+        {
+          "obs": 21,
+          "what": "wrinkles thinner than outline to suggest soft cloth"
+        },
+        {
+          "obs": 38,
+          "what": "bubble, bowling ball, petals, rocks; fold depth and fabric thickness"
+        },
+        {
+          "obs": 34,
+          "what": "uniform mechanical outlines"
+        },
+        {
+          "obs": 2,
+          "what": "thin lines make an object wispy or fragile"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-hair-gap-accent-and-whorl-taper",
+      "title": "Weight hair lines by structure: accents in the gaps between chunks, tapers toward the whorl and at the tips, thin sparse flow lines",
+      "vi": "Độ dày nét tóc theo cấu trúc: nhấn ở khe giữa các mảng, thuôn về phía xoáy và ở ngọn, nét dòng chảy mảnh và thưa",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Hair that reads as overlapping chunks with depth instead of a bundle of equal wires.",
+      "steps": [
+        "Draw chunk outlines first at contour weight, each as one long stroke where possible.",
+        "Thicken the line inside the V-shaped gaps where one chunk tucks behind another; this is the occlusion accent.",
+        "Let lines thin as they converge on the whorl or parting.",
+        "End every free tip with a sharp taper; alternate thick and thin bundles and join the tips of a bundle.",
+        "Add a few thin interior flow lines, not one per strand; keep them sparse if the hair will be coloured.",
+        "Leave the hairline open and suggest it with separate short strands.",
+        "Add one or two thin stray strands that cross the main flow.",
+        "Hair in shadow behind the body can be a simple, low-detail silhouette."
+      ],
+      "why": "Depth in hair comes from chunks overlapping; the gap between two chunks is the darkest place, the tips are the lightest and thinnest.",
+      "pitfalls": [
+        "Every strand line the same length and width.",
+        "Flow lines as heavy as chunk outlines.",
+        "Blunt tips.",
+        "Dense strand lines under flat colour, which fight the shadow shapes."
+      ],
+      "tools": [
+        "pen with strong taper setting",
+        "eraser to taper toward the whorl"
+      ],
+      "params": {
+        "strand_sizes": "big, medium, small mixed",
+        "gap_lines": "thickened",
+        "toward_whorl": "tapering",
+        "line_colour": "slightly darker than the hair shadow colour"
+      },
+      "requires": [
+        "hair-lock-tapered-big-front-small-edge",
+        "line-iri-nuki-entry-exit-taper"
+      ],
+      "evidence": [
+        {
+          "obs": 41,
+          "what": "gap lines thickened, taper to the whorl, big / medium / small, sparse when coloured"
+        },
+        {
+          "obs": 42,
+          "what": "fast strokes, taper setting raised, alternate thick and thin bundles, tapered ends, line colour"
+        },
+        {
+          "obs": 40,
+          "what": "long single strokes, open hairline, low-density shadowed hair"
+        },
+        {
+          "obs": 21,
+          "what": "hair flow lines thin, overlapping hair bold"
+        },
+        {
+          "obs": 11,
+          "what": "overlap accent on hair clumps"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-face-thin-lines-and-filled-accents",
+      "title": "Draw the face with the thinnest lines and carry its darks as small filled shapes: lash band, mouth corners, iris rim",
+      "vi": "Vẽ mặt bằng nét mảnh nhất, phần đậm là các mảng tô nhỏ: dải mi trên, khoé miệng, viền tròng mắt",
+      "area": "line",
+      "kind": "technique",
+      "goal": "Keep the face delicate while making the eyes the strongest marks in the drawing.",
+      "steps": [
+        "Use a smaller brush for facial features than for the body outline.",
+        "Draw the upper lash as an outlined shape and fill it; it is a band, not a stroke.",
+        "Keep the lower lid line thin and short, or omit it; if it looks heavy, redraw it thinner.",
+        "Give the iris a thicker rim than the other eye lines; draw irises after lids and lashes so the gaze can be placed.",
+        "Draw the nose faintly, with a little weight variation for relief.",
+        "Mark the corners of the mouth with small solid fills instead of a heavy mouth line.",
+        "Build lashes and brows from a few thin overlapping strokes, then delete the overlaps that muddy the clumps.",
+        "Keep eye curves identical between frames by using a curve tool or a mirrored copy.",
+        "Check the face at viewing size, not zoomed in."
+      ],
+      "why": "The face is the focal area, so detail and the darkest accents belong there, but thick contour lines on small features read as age or heaviness.",
+      "pitfalls": [
+        "A lower lid as heavy as the upper lash.",
+        "Body-weight lines on nose and mouth.",
+        "Eyes that change curve from drawing to drawing."
+      ],
+      "tools": [
+        "fill tool with a little area expansion under the outline",
+        "curve tool for eye lines",
+        "mirror copy for the second eye"
+      ],
+      "params": {
+        "feature_brush": "smaller than the outline brush; no ratio given",
+        "upper_lash": "filled shape",
+        "lower_lid": "thin, optional",
+        "iris_outline": "thick border"
+      },
+      "requires": [
+        "eye-anime-part-stack",
+        "face-nose-dot-mouth-line-by-view"
+      ],
+      "evidence": [
+        {
+          "obs": 43,
+          "what": "lash filled, lower line optional and thinned, thick iris border"
+        },
+        {
+          "obs": 40,
+          "what": "faint nose, filled mouth corners, layered lash strokes, judged at distance"
+        },
+        {
+          "obs": 37,
+          "what": "smaller brush for facial features"
+        },
+        {
+          "obs": 38,
+          "what": "lash outline filled; stabilised iris curve"
+        },
+        {
+          "obs": 30,
+          "what": "eyes, lips and hands first; irises after lids and lashes"
+        },
+        {
+          "obs": 27,
+          "what": "curve tool keeps eye lines consistent between frames"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "line-animation-width-budget",
+      "title": "Fix the animation line as a production constant: one brush size, a stated limit on variation, the same on every drawing",
+      "vi": "Coi nét hoạt hình là hằng số của cả phim: một cỡ bút, mức biến thiên cho phép ghi rõ, giống nhau ở mọi hình vẽ",
+      "area": "animation",
+      "kind": "principle",
+      "goal": "Decide how much of illustration line quality a moving drawing can carry without flicker or drift.",
+      "steps": [
+        "Before drawing, write down the line spec: base width, whether thickness may vary, and by how much.",
+        "Choose the scheme: near-uniform with a slightly heavier outline (the animation default), or bottom-heavy and contact-thinned for stills and holds.",
+        "Keep width and strength of the same line identical from drawing to drawing; any variation must be tied to the form, not to the hand.",
+        "Decide whether line width follows the camera: constant on screen for the traditional look, or scaling with the artwork.",
+        "Mark shadow and highlight shapes with the coloured boundary lines (blue shade, red highlight, green other notes) on their own layers.",
+        "Keep hatching out of the clean line; it is a key-drawing notation, not a final mark.",
+        "Check a run of drawings for lines that disappear, wobble or change weight."
+      ],
+      "why": "Every in-between must repeat the line exactly; unmotivated weight changes become flicker, and a clean drawing that loses the key's nuance is said to melt.",
+      "pitfalls": [
+        "Illustration-style weight drawn freehand on each frame.",
+        "Line width that changes when the camera pushes in, unless intended.",
+        "Assuming animation forbids all variation: the spec decides, and digital clean-up may keep some."
+      ],
+      "tools": [
+        "brush-size guideline per production",
+        "Black / Red / Blue line layers",
+        "Grease Pencil thickness space (screen or world)"
+      ],
+      "params": {
+        "douga_brush_in_course": "0.50 mm",
+        "variation": "confirm per production",
+        "colour_lines": "blue = shade, red = highlight, green = other instructions",
+        "thickness_space": "screen space for a constant on-screen line"
+      },
+      "requires": [
+        "line-douga-uniform-closed-binary",
+        "colour-shadow-highlight-boundary-lines"
+      ],
+      "evidence": [
+        {
+          "obs": 26,
+          "what": "0.50 mm brush, guideline per production, ask whether thickness may vary"
+        },
+        {
+          "obs": 25,
+          "what": "lines must match between cels in width and strength"
+        },
+        {
+          "obs": 20,
+          "what": "uniform method is common in animation because it repeats easily"
+        },
+        {
+          "obs": 27,
+          "what": "blue shade, red highlight, green other"
+        },
+        {
+          "obs": 28,
+          "what": "binarised screen lines; check for missing and disordered lines"
+        },
+        {
+          "obs": 29,
+          "what": "douga keeps only needed lines, closed regions; the douga melts"
+        },
+        {
+          "obs": 46,
+          "what": "screen-space thickness for a constant anime line"
+        },
+        {
+          "obs": 49,
+          "what": "clean-up may keep some variation"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "name": "sketch-search-light-commit-dark",
+      "title": "Rough pass in three levels: light construction and searching lines, a darker committed contour, a few dark accents",
+      "vi": "Lượt phác ba mức: nét dựng hình và nét dò nhạt, đường bao chốt đậm hơn, vài điểm nhấn đậm nhất",
+      "area": "sketch",
+      "kind": "workflow",
+      "goal": "A rough that looks like a drawing in progress, with visible thinking, instead of a single-weight wireframe.",
+      "steps": [
+        "Guide stage: simple shapes, centrelines and cross-contours in very light lines (a hard pencil, or a tinted low-opacity layer).",
+        "Search stage: find each contour with light, loose strokes; draw an ellipse or curve two or three times and keep the best. These lines are allowed to be wrong.",
+        "Commit stage: restate the chosen contour with fewer, darker, single strokes; leave the searching lines faintly visible.",
+        "Accent stage: add the darkest marks at overlaps, contact points and selected shadow-side edges only.",
+        "If the construction came out too dark, lighten it in a separate hierarchy pass.",
+        "For clean-up, drop the whole rough to low opacity or tint it and draw the clean line above."
+      ],
+      "why": "Composition and proportion are settled while lines are cheap and light; the eye then reads the darker restated line as the decision and the pale ones as structure.",
+      "pitfalls": [
+        "Construction lines as dark as the contour, the wireframe look.",
+        "Hairy outlines from many short strokes at one value.",
+        "Putting the darkest lines down before the big shape is right.",
+        "Adding detail to the rough that will have to change."
+      ],
+      "tools": [
+        "separate layers for guide, rough, draft",
+        "layer opacity and tint",
+        "hard pencil for construction, softer for commitment"
+      ],
+      "params": {
+        "levels": "light construction / medium silhouette and main inner edges / dark accents",
+        "repeat_search_lines": "2-3 light tries, keep the best",
+        "rough_opacity_under_clean": "about 10% (Krita tutorial) to 30% (two Clip Studio lessons)",
+        "construction_pencil": "2H-4H; HB for the rough"
+      },
+      "requires": [
+        "char-construct-from-volumes",
+        "pipeline-rough-key-then-clean-key"
+      ],
+      "evidence": [
+        {
+          "obs": 16,
+          "what": "search then commit; three levels; ellipses 2-3 times"
+        },
+        {
+          "obs": 18,
+          "what": "search with a light line, strengthen what establishes an overlap or turn"
+        },
+        {
+          "obs": 19,
+          "what": "establish lightly, then strengthen selected edges; darkest lines too early"
+        },
+        {
+          "obs": 44,
+          "what": "guide, rough, draft, clean on separate layers"
+        },
+        {
+          "obs": 45,
+          "what": "hard pencils for construction, HB then tighten"
+        },
+        {
+          "obs": 31,
+          "what": "sketch at 10% under the ink"
+        },
+        {
+          "obs": 36,
+          "what": "underdrawing tinted blue at 30%"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "name": "sketch-hatching-follows-form-by-spacing",
+      "title": "Shade a sketch with hatching that follows the form and sets its tone by spacing",
+      "vi": "Đánh bóng bản phác bằng nét gạch đi theo bề mặt khối, đậm nhạt nhờ khoảng cách giữa các nét",
+      "area": "sketch",
+      "kind": "technique",
+      "goal": "Indicate shadow planes in the pencil pass so it reads as a volume study rather than an outline.",
+      "steps": [
+        "Fix the light direction and mark the shadow areas lightly.",
+        "Lay parallel strokes inside a shadow area, running along the surface of the form (around a limb, down a plane), not along the page edges.",
+        "Control tone by spacing: wide gaps and fine lines for light shade, narrow gaps and firmer lines for dark.",
+        "For the darkest zone add a second set crossing the first at 45 to 90 degrees.",
+        "On a complex form sketch light cross-section lines first as direction guides.",
+        "Keep hatching out of the lit side, and concentrate marks in the focal third of the picture.",
+        "Remove hatching before clean-up; in an animation key it is notation only."
+      ],
+      "why": "Parallel marks merge into a grey whose value depends on density, and their direction doubles as a cross-contour that explains the surface.",
+      "pitfalls": [
+        "Hatch lines parallel to the paper edge, which flatten the form.",
+        "Even density everywhere.",
+        "Hatching left in a drawing meant for automatic tracing or flat fill, where it is read as line."
+      ],
+      "tools": [
+        "pencil held flat for even strokes",
+        "soft pencil grades for dark, hard for light"
+      ],
+      "params": {
+        "tone": "by spacing; closer = darker",
+        "cross_angle": "45-90 degrees (45 reads as texture, 90 as flat dark)",
+        "detail_share": "about 30% of the picture carries the intricate marks"
+      },
+      "requires": [
+        "sketch-search-light-commit-dark"
+      ],
+      "evidence": [
+        {
+          "obs": 45,
+          "what": "spacing, direction along the form, 45-90 degree cross, guides, 70/30"
+        },
+        {
+          "obs": 39,
+          "what": "cross-hatching for shadow areas; straight and diagonal hatching"
+        },
+        {
+          "obs": 29,
+          "what": "hatching in key drawings is mistaken for line by tracing"
+        },
+        {
+          "obs": 49,
+          "what": "inker turns greys into hatching and feathering patterns"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "iri-nuki",
+      "def": "Japanese term for the tapers at the entry (iri) and exit (nuki) of a pen stroke, where the line starts thin, reaches full width and thins out again."
+    },
+    {
+      "name": "holding-line",
+      "def": "The outer contour of a figure drawn heavier than the lines inside it, so that it holds the interior detail together and separates the figure from the background."
+    },
+    {
+      "name": "outline-inflation",
+      "def": "The mistake of thickening the whole outline evenly, which flattens a drawing just as a uniformly thin line does."
+    },
+    {
+      "name": "weight-bump",
+      "def": "A short local thickening of the front form's line where it crosses another form, tapering back to normal weight on both sides."
+    },
+    {
+      "name": "lost-and-found-contour",
+      "def": "A contour that is allowed to fade or break where light or another cue explains the edge and is restated firmly where the form needs it."
+    },
+    {
+      "name": "ink-pool",
+      "def": "A small solid dark spot at a line junction or crease, imitating ink gathering where pen strokes cross and standing for occlusion shadow."
+    },
+    {
+      "name": "searching-line",
+      "def": "A light exploratory stroke of the rough pass, allowed to be wrong, from which a darker committed line is later chosen."
+    },
+    {
+      "name": "line-hierarchy",
+      "def": "The ordering of marks into levels of darkness and width (construction, contour, accent) so a drawing reads in the intended order."
+    },
+    {
+      "name": "chicken-scratch",
+      "def": "An outline assembled from many short overlapping hesitant strokes instead of single confident ones; it reads as hairy and uncertain."
+    },
+    {
+      "name": "stroke-stabilisation",
+      "def": "Software smoothing of pen input that averages positions to remove tremor, at the cost of lag and, when excessive, a mechanical line."
+    },
+    {
+      "name": "tangent-of-lines",
+      "def": "Two contours that touch or run together without clearly crossing, which hides which form is in front; fixed by separating or overlapping them."
+    },
+    {
+      "name": "thickness-space",
+      "def": "Whether stroke width is measured in scene units, so it scales with distance and zoom, or in screen units, so it stays constant in the frame."
+    }
+  ],
+  "apply_to_code": [
+    "Give every generated stroke a line class and a base width from one table instead of a single thin width. Classes and multipliers of the base radius r0: 'accent' 1.4, 'silhouette' 1.0, 'form' (interior edge that is a real boundary: jaw over neck, sleeve over arm, lock over lock) 0.75, 'detail' (wrinkles, hair flow lines, nails, seams) 0.5, 'face' (nose, mouth, lower lid, crease) 0.45 (all multipliers are heuristic, not from source; the sources give the order, three tiers, and one pen pairing of 0.3 mm outline with 0.1 mm detail, so keep the spread between silhouette and thinnest detail at or under about 3:1). Pick r0 so the silhouette line is about 3-4 px wide in a 1080x1920 medium shot (heuristic, not from source). Cap the count of 'accent' segments per figure to a handful, as the three-weight exercise does.",
+    "Replace the constant radius along a stroke with a profile over normalised arc length s in [0,1]: radius(s) = r_class * taper(s) * light(s) * bump(s). taper(s): a smooth ramp (smoothstep) from m up to 1 over the entry fraction a, and from 1 down to m over the exit fraction b. For a free end use b = 0.10-0.20 (the one figure a source gives is the last 10-20% of the stroke) and a = 0.05-0.10, shorter than the exit (heuristic, not from source). m is the minimum-width factor: 0.15-0.3 so tips become hairlines but never vanish or dot (heuristic; sources only say the minimum must stay above zero). Because a fraction makes long strokes taper too slowly, also cap the taper length in absolute terms, e.g. min(b * L, 12 * r_class), mirroring the 'by length' and 'by percentage' modes of the pen setting (cap value heuristic). Hair tips, lashes, wrinkle ends and flying cloth use the long exit; an end that lands on another stroke (T-junction), a closed fill boundary and hard-surface outlines use a = b = 0 at that end.",
+    "Light term: with a 2D light direction Lv fixed for the shot and the outward normal n(s) of the contour, light(s) = 1 + k_dark * max(0, -n.Lv) - k_lit * max(0, n.Lv), with k_dark about 0.5-0.7 and k_lit about 0.3-0.4, then smooth the result along s so weight swells and fades with the turn of the form instead of stepping (coefficients heuristic, not from source; the rule itself is in several sources). Apply it to 'silhouette' and 'form' classes, at half strength to 'detail', not at all to 'face'. Never let a whole side come out evenly heavy: clamp light(s) and keep at least a 15% variation along any run longer than a third of the stroke (heuristic). Use the same Lv as the cel-shadow pass so line and shade agree.",
+    "Lost-and-found on the lit side: in this rig fills are separate closed shapes, so the visible line does not have to be closed (the closed, unbroken line of douga exists for the paint bucket). Where n.Lv is above about 0.8 on a 'silhouette' stroke and the neighbouring fill already contrasts with the background, cut one gap of 5-12% of the stroke length, or reduce opacity and radius to the minimum there, with tapered ends on both sides of the gap (thresholds heuristic, not from source). Never cut within three line-widths of an overlap, a junction, an underside or the stroke's sharpest turn. Keep gap positions as a function of the pose parameters so they do not jump between frames. Leave the hairline and other soft silhouettes open by construction: short separate strands instead of one closed curve.",
+    "Overlaps and junctions from geometry: when stroke A belongs to a form with higher depth order than stroke B and they cross or B ends on A, (1) multiply A's radius by a bump centred on the crossing, 1 + 0.4 * exp(-(d / (4 * r))^2) where d is arc distance (size heuristic, not from source); (2) end B slightly short, a gap of about one line width, or clip it under A's fill; (3) if the junction lies on the shadow side or in a crease (under chin, armpit, between hair locks, crossing folds, mouth corners), add an ink pool: a small filled triangle in the inner corner with sides of 2-3 line widths, concave toward the corner (size heuristic). Detect near-tangents (two contours closer than about two line widths without crossing for a long run) and nudge one, since a tangent hides the depth order.",
+    "Depth and camera: multiply the class radius by a depth factor per layer, foreground 1.2, character plane 1.0, background 0.7, far background 0.5, and lower the detail count with distance as well (factors heuristic, not from source; the sources give only the order). Inside one figure raise the factor on a limb that points toward the camera in proportion to its foreshortening, up to about 1.3 (heuristic). For camera scale changes keep the on-screen width constant, the traditional anime look: with a keyed orthographic camera, set radius_world = radius_px * ortho_scale / frame_width_px each frame, or use a screen-space thickness set-up. If a push-in should feel heavier, allow at most 0.75-1.25 of the base width across shot sizes (heuristic; no source read gives a shot-size rule).",
+    "Stroke construction for confidence: generate each visible edge as one stroke from few control points (3-5 per curve, then resample), not from dense noisy geometry; split at corners sharper than about 60 degrees into separate strokes with untapered, butt-capped ends meeting at the corner for hard materials, and use a single arc through the corner for soft ones (angle threshold heuristic, not from source). Split long contours at joints and let consecutive strokes overlap by their tapers so the summed width stays constant, the way a hand joins strokes. Do not add per-point random jitter: that is the wobble the lessons try to remove. If the result looks like a plotted Bezier, add life through the width profile and a slow width undulation of at most 5-8% (heuristic), not through position noise.",
+    "Animation budget: the radius profile, gaps, bumps and ink pools must be deterministic functions of the pose parameters and light, never re-randomised per frame, so that the same line has the same width and strength on every drawing; otherwise weight variation turns into flicker. Keep the in-stroke ratio between thickest and thinnest non-tapered part modest for the moving pass, about 1.6:1 (heuristic, not from source), and allow the fuller illustration treatment (strong light term, pools, lost edges) on held drawings and stills. Expose the scheme as a per-shot line spec: base width, variation on or off, thickness space, light direction.",
+    "Sketch pass as three stacked line levels, so it stops reading as a wireframe: (1) construction: head ball, centrelines, cross-contour rings and limb axes at 0.5 x base radius and 25-35% opacity, each ellipse or long curve drawn 2-3 times with slightly different control points and overshooting its ends (the searching lines; counts from source, opacity heuristic); (2) committed contour: the same curves as the clean pass at 70-90% opacity with the thin-thick-thin taper profile and pencil softness, some strokes restated twice with a small offset; (3) accents: full-opacity short marks at overlaps, contacts and shadow-side turns. Add hatching on the cel-shadow shapes: parallel strokes that follow the form (around a limb, along a plane), spacing about 4-6 line widths for light shade and 2-3 for dark (spacing heuristic), each stroke tapered at both ends, with a second set crossed at 45-60 degrees only in the darkest zone (source range 45-90). Seed any variation per drawing and hold it for the drawing's exposure on twos or threes.",
+    "Part-specific defaults. Face: 'face' class for nose, mouth and lower lid; upper lash as a filled closed shape with pointed ends, not a thick stroke; iris rim at 'form' weight or heavier; mouth corners as two tiny filled dots; no light term. Hair: chunk outlines 'silhouette' or 'form' with exit taper 0.2 at free tips and thinning toward the whorl; the inner end of each V-gap between chunks gets an accent or ink pool; flow lines 'detail', sparse (a few per chunk), long tapers at both ends; one or two stray strands. Cloth: wrinkle lines 'detail', tapered at both ends, fewer and thinner on soft cloth, fewer but thicker and more angular on stiff cloth; hems and overlapping edges 'form' with a weight bump where they cross the body. Hard props: constant width, sharp miter corners, no taper."
+  ],
+  "open_questions": [
+    "No readable page gives the clean-up line width for TV anime in pixels at HD; the only figure found is a 0.50 mm brush in one Clip Studio in-between course, without the canvas resolution needed to convert it.",
+    "No source read states a rule for line width against shot size (close-up versus long shot); one Blender article prefers constant screen-space width, and Toon Boom's documentation on line thickness during camera moves could not be loaded. The 0.75-1.25 range in apply_to_code is a guess.",
+    "Numeric ratios between outline and interior line were not found; the 3:1 bound comes from one multiliner pairing (0.3 mm and 0.1 mm) and should be tuned by eye on renders.",
+    "Entry-taper length is not given by any source (only the exit: last 10-20% of a stroke, one source); does the Clip Studio default for 'Starting and ending' differ between G-pen and brush?",
+    "T-junctions as such are not treated in the pages read; the widening rule is assembled from the overlap bump, the trimmed under-line and ink pooling at crossings.",
+    "'Straights against curves' as a design rule for contours was asked for but not found in written form; only the hard-corner / soft-corner distinction was.",
+    "Drawabox lesson pages on ghosting, superimposed lines and line weight returned HTTP 403, so the ghosting method is recorded only as far as other pages describe it (rehearse the motion, then one stroke).",
+    "The Blender manual pages for the Grease Pencil Thickness modifier (custom curve along the stroke) and stroke properties returned HTTP 403; whether Blender 5.3 still offers a thickness-profile curve or screen-space thickness natively needs checking in the installed build.",
+    "Colour-trace lines (iro-tore) are confirmed only as blue for shade, red for highlight and green for other notes; how the finished frame colours those lines (to the darker or the lighter neighbour) and the hair-highlight and eye conventions were not found beyond what earlier notes hold."
+  ]
+}

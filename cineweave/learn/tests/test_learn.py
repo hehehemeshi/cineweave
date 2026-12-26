@@ -292,6 +292,42 @@ class TestAnimeRig(unittest.TestCase):
             self.assertAlmostEqual(np.linalg.norm(el - root), b["upper_arm"], places=6)
             self.assertAlmostEqual(np.linalg.norm(wr - el), b["forearm"], places=6)
 
+    def test_line_weight_follows_light_and_stays_in_budget(self):
+        """Nét bao dày ở phía khuất sáng, mảnh ở phía sáng, và chênh không quá 1,8:1 (phim chuyển động)."""
+        t = np.linspace(0, 2 * np.pi, 120, endpoint=False)
+        ring = np.stack([np.cos(t), np.sin(t)], axis=1)
+        light = np.array([0.6, 0.8])
+        w = self.an.outline_weight(ring, light, 1.0)
+        d = ring @ light
+        self.assertGreater(w[np.argmin(d)], 1.15)
+        self.assertLess(w[np.argmax(d)], 0.95)
+        self.assertLess(w.max() / w.min(), 1.8)
+        np.testing.assert_allclose(self.an.outline_weight(ring, light, 0.0), 1.0)
+
+    def test_open_stroke_tapers_at_free_ends_only(self):
+        w = self.an.stroke_weight(60, (0.2, 0.2))
+        self.assertLess(w[0], 0.3)
+        self.assertLess(w[-1], 0.3)
+        self.assertAlmostEqual(w[30], 1.0, places=6)
+        self.assertGreaterEqual(w.min(), 0.15)                       # đầu nét không thành chấm
+        self.assertLess(np.sum(w[:30] < 0.99), np.sum(w[30:] < 0.99))  # thoát nét dài hơn vào nét
+        held = self.an.stroke_weight(60, (1.0, 0.2))                 # đầu tì vào nét khác: giữ nguyên bề dày
+        self.assertAlmostEqual(held[0], 1.0, places=6)
+
+    def test_trunk_twist_turns_the_chest_and_leaves_the_hips(self):
+        C = self.C
+        C._tw = -15.0
+        try:
+            pts = np.array([[0.4, 3.0, 0.0], [0.4, 3.85, 0.0], [0.4, 4.5, 0.0]])
+            q = C._twist(pts)
+        finally:
+            C._tw = 0.0
+        ang = np.degrees(np.arctan2(-q[:, 2], q[:, 0]))
+        self.assertAlmostEqual(ang[0], 0.0, places=6)
+        self.assertAlmostEqual(abs(ang[2]), 15.0, places=4)
+        self.assertTrue(0.0 < abs(ang[1]) < 15.0)
+        np.testing.assert_allclose(np.hypot(q[:, 0], q[:, 2]), 0.4, atol=1e-9)   # xoay, không co giãn
+
     def test_far_eye_is_narrower_in_three_quarter_view(self):
         H, e = self.C.H, self.C.H.face["eye"]
         for yaw in (25, 35, 45):

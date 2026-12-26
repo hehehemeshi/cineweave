@@ -6,8 +6,9 @@
     python turn.py render --pass colour       cả cảnh 240 khung, 1080x1920                      -> out/turn_colour.mp4
     python turn.py render --pass sketch [--draft]
 
-Cùng một danh sách hình (anime.Art) cho cả hai bản: bản phác vẽ lại mọi nét bằng chì rung, có nét dựng hình xanh
-và vùng bóng đánh dấu bằng chì màu; bản tô màu là mảng phẳng, một tông bóng mép sắc, nét mảnh có màu.
+Cùng một danh sách hình (anime.Art) cho cả hai bản: bản phác đi từng nét chì (nhấc bút ở góc, đè tay ở phía khuất
+sáng, nhấn lại chỗ đậm), có nét dựng hình xanh đi hai lượt và vùng bóng gạch chì màu; bản tô màu là mảng phẳng, một
+tông bóng mép sắc, nét có màu với bề dày theo lớp nét (bao / ranh giới / chi tiết / mặt) và theo hướng sáng.
 Nhân vật vẽ on twos (đoạn quay đầu on ones); máy quay và tuyết chạy từng khung.
 """
 import math
@@ -68,6 +69,9 @@ T = dict(
                      (150, 8, "io"), (158, 12, "io"), (166, 10, "io"), (214, 10, "io"), (228, 7, "io"), (240, 7, "io")]),
     body_yaw=track([(1, 150, "io"), (64, 150, "io"), (68, 152, "io"), (86, 108, "io"), (96, 113, "io"), (128, 113, "io"),
                     (152, 109, "io"), (240, 109, "io")]),
+    # lồng ngực xoay trước hông khi ngoái lại: thân là hai khối, không phải một ống
+    twist=track([(1, 0, "io"), (64, 0, "io"), (80, -15, "io"), (92, -9, "io"), (128, -9, "io"), (152, -13, "io"),
+                 (240, -12, "io")]),
     lean=track([(1, 0, "io"), (128, 0, "io"), (152, 5, "io"), (158, 7, "io"), (168, 5.5, "io"), (240, 5.5, "io")]),
     shrug=track([(1, 0, "io"), (128, 0, "io"), (150, 0.03, "io"), (157, 0.07, "io"), (166, 0.045, "io"),
                  (214, 0.045, "io"), (228, 0.03, "io"), (240, 0.03, "io")]),
@@ -94,6 +98,9 @@ def pose_at(f):
     sway = 0.5 * math.sin(2 * math.pi * f / 130.0 + 0.6)
     p = dict(an.POSE, pos=(0.28, T["bounce"](f)), body_yaw=T["body_yaw"](f), lean=T["lean"](f), body_roll=sway,
              shrug=T["shrug"](f) + breath, head_yaw=T["head_yaw"](f), head_pitch=T["head_pitch"](f),
+             twist=T["twist"](f),
+             skirt_lag=T["body_yaw"](max(f - 3, 1)) - T["body_yaw"](f),      # vạt áo đi sau thân 3 khung
+
              head_roll=T["head_roll"](f) + sway * 0.6)
     e = dict(an.EXPR, open=T["eye"](f), joy=T["joy"](f), wide=T["wide"](f), squint=T["squint"](f), smile=T["smile"](f),
              mouth=T["mouth"](f), brow=T["brow"](f), gaze=T["gaze"](f))
@@ -123,21 +130,21 @@ class Sim:
     def __init__(self, C):
         self.C = C
         self.chains = [dict(l, on="head", amp=0.95 if l["kind"] == "back" else 0.30, flut=0.07) for l in C.locks] + \
-                      [dict(t, on="body", amp=0.95, flut=0.10) for t in C.tails]
+                      [dict(t, on="body", amp=0.95, flut=0.15, wn=1.9) for t in C.tails]
         self.x = self.v = None
         self.frames = {}
 
-    def targets(self, f, Xb, Xh):
+    def targets(self, f, Xb, Xh, Xc=None):
         g, t = gust(f), f / FPS
         out = []
         for i, c in enumerate(self.chains):
-            X = Xh if c["on"] == "head" else Xb
+            X = Xh if c["on"] == "head" else (Xc or Xb)
             p = X(c["rest"])
             n = len(p)
             s = np.linspace(0, 1, n)[:, None]
             free = np.clip((s - (0.30 if c["kind"] == "back" else 0.12)) / 0.7, 0, 1)
             d = WIND[None, :] * c["amp"] * g * free ** 1.4
-            wave = c["flut"] * (0.5 + g) * free * np.sin(2 * math.pi * (t * 1.55 - 1.3 * s + 0.37 * i))
+            wave = c["flut"] * (0.5 + g) * free * np.sin(2 * math.pi * (t * 1.55 - c.get("wn", 1.3) * s + 0.37 * i))
             d = d + np.array([0.0, 1.0, 0.0])[None, :] * wave + np.array([0.0, 0.0, 1.0])[None, :] * wave * 0.5
             p = p + d
             for k in range(1, n):                         # giữ nguyên độ dài đốt: lọn bị thổi nghiêng chứ không dài ra
@@ -150,14 +157,14 @@ class Sim:
         C = self.C
         p0, _ = pose_at(1)
         Xb, Xh = C.frames(p0)
-        self.x = self.targets(1, Xb, Xh)
+        self.x = self.targets(1, Xb, Xh, C.chest(p0, Xb))
         self.v = [np.zeros_like(a) for a in self.x]
         sub, dt = 4, 1.0 / FPS / 4
         for f in list(range(-47, 1)) + list(range(1, upto + 1)):
             ff = max(f, 1)
             p, _ = pose_at(ff)
             Xb, Xh = C.frames(p)
-            tg = self.targets(f if f > 0 else f + 480, Xb, Xh)
+            tg = self.targets(f if f > 0 else f + 480, Xb, Xh, C.chest(p, Xb))
             for _ in range(sub):
                 for i, c in enumerate(self.chains):
                     n = len(tg[i])
@@ -181,7 +188,7 @@ class Sim:
             if f >= 1:
                 nl = len(C.locks)
                 self.frames[f] = dict(locks=[a.copy() for a in self.x[:nl]], tails=[a.copy() for a in self.x[nl:]],
-                                      bang=self.bangs(f, Xh))
+                                      bang=self.bangs(f, Xh), t=f / FPS)
         return self
 
     def bangs(self, f, Xh):
@@ -322,14 +329,16 @@ def _resample(p, step, closed=False):
 def strokes_colour(art, pal, mats, u):
     """Bản tô màu. u = bề rộng một điểm ảnh theo đơn vị nhân vật (ở cỡ khung gốc)."""
     out = []
-    base = 1.25 * u                                      # bán kính nét chuẩn: nét rộng 2,5 px
+    base = 1.5 * u                                       # bán kính nét bao: nét rộng 3 px ở khung 1080x1920
     for it in art.items:
         k = it["k"]
         if k == "fill":
             out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"]), line=False, mat=mats["fill"]))
             if it["line"]:
-                out.append(dict(pts=it["pts"], cyclic=True, radius=base * it["lw"], color=_col(pal, it["lcol"]),
-                                mat=mats["ink"]))
+                q = _resample(it["pts"], 4 * u, True)
+                if len(q) >= 3:
+                    out.append(dict(pts=q, cyclic=True, radius=base * it["lw"] * an.outline_weight(q, art.light2, it.get("wt", 1.0)),
+                                    color=_col(pal, it["lcol"]), mat=mats["ink"]))
         elif k == "shade":
             out.append(dict(pts=it["pts"], cyclic=True, fill=_col(pal, it["col"], 1 if it["tone"] == "sh" else 2),
                             line=False, mat=mats["fill"]))
@@ -337,7 +346,9 @@ def strokes_colour(art, pal, mats, u):
             p = _resample(it["pts"], 4 * u, it.get("closed", False))
             if len(p) < 2:
                 continue
-            out.append(dict(pts=p, cyclic=it.get("closed", False), radius=base * it["lw"] * _taper(len(p), *it["taper"]),
+            span = float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum()) / (base * it["lw"])
+            wgt = np.ones(len(p)) if it.get("closed", False) else an.stroke_weight(len(p), it["taper"], it.get("zone", (0.1, 0.2)), span)
+            out.append(dict(pts=p, cyclic=it.get("closed", False), radius=base * it["lw"] * wgt,
                             color=_col(pal, it["col"]), mat=mats["ink"]))
     return out
 
@@ -366,17 +377,67 @@ def strokes_sketch(art, mats, u, seed):
     out, guides = [], []
     r = 0.95 * u
 
-    def pencil(p, lw=1.0, closed=False, col=GRAPHITE, op=0.86, twice=True, amp=1.1):
+    def pencil(p, lw=1.0, closed=False, col=GRAPHITE, op=0.86, twice=True, amp=1.1, wgt=None):
         p = _resample(p, 5 * u, closed)
         if len(p) < 2:
             return
+        if wgt is not None:
+            wgt = np.interp(np.linspace(0, 1, len(p)), np.linspace(0, 1, len(wgt)), wgt)
         for j in range(2 if twice else 1):
             q = _wobble(p, rng, amp * u * (1.0 if j == 0 else 1.7), closed)
             pr = 0.75 + 0.35 * np.sin(np.linspace(0, math.pi, len(q)) * rng.uniform(0.8, 1.6) + rng.uniform(0, 1.5)) ** 2
             if not closed:
-                pr = pr * _taper(len(q), 0.35, 0.35)
+                pr = pr * _taper(len(q), 0.30, 0.30)
+            if wgt is not None:
+                pr = pr * wgt
             out.append(dict(pts=q, cyclic=closed, radius=r * lw * pr * (1.0 if j == 0 else 0.7), color=col,
                             opacity=op * (1.0 if j == 0 else 0.45), mat=mats["ink"]))
+
+    def contour(ring, lw, wt):
+        """Nét viền của một hình trong bản phác: người vẽ không đi một vòng kín mà đi từng nét, nhấc bút ở góc và ở chỗ
+        đổi chiều cong; nét vượt quá góc một chút, phía khuất sáng đè tay đậm hơn, phía sáng nhẹ tay và có chỗ hở."""
+        q = _resample(ring, 5 * u, True)
+        n = len(q)
+        if n < 10:
+            pencil(q, lw, closed=True)
+            return
+        w = np.maximum(an.outline_weight(q, art.light2, 1.5 * wt), 0.78)
+        k = max(2, n // 40)
+        v1, v2 = q - np.roll(q, k, axis=0), np.roll(q, -k, axis=0) - q
+        ang = np.abs(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], (v1 * v2).sum(axis=1)))
+        cuts = [i for i in range(n) if ang[i] > 0.55 and ang[i] >= ang[i - 1] and ang[i] >= ang[(i + 1) % n]]
+        maxlen = int(1.1 / (5 * u))                               # nét dài nhất khoảng 1,1 đầu: quá thì nhấc bút
+        if not cuts:
+            cuts = [int(rng.integers(0, n))]
+        cuts = sorted(set(cuts))
+        segs = []
+        for a0, a1 in zip(cuts, cuts[1:] + [cuts[0] + n]):
+            m = a1 - a0
+            parts = max(1, int(math.ceil(m / maxlen)))
+            for j in range(parts):
+                segs.append((a0 + m * j // parts, a0 + m * (j + 1) // parts))
+        over = max(1, int(round(2.0 * rng.uniform(0.6, 1.4))))
+        for a0, a1 in segs:
+            if a1 - a0 < 3:
+                continue
+            lo, hi = a0 - over, a1 + over
+            if float(w[np.arange(a0, a1) % n].mean()) < 0.80 and rng.random() < 0.5:   # mép hứng sáng: có khi bỏ lửng cuối nét
+                hi = a1 - int((a1 - a0) * rng.uniform(0.10, 0.22))
+            idx = np.arange(lo, hi + 1) % n
+            pencil(q[idx], lw, wgt=w[idx], twice=rng.random() < 0.7, op=0.82)
+        # nhấn: chỗ nét viền quay hẳn về phía khuất sáng được đi lại một nét ngắn, đậm
+        heavy = w > 1.0 + 0.72 * (w.max() - 1.0)
+        if w.max() > 1.2 and not heavy.all():
+            k0 = int(np.argmin(heavy))
+            run = []
+            for j in range(k0, k0 + n + 1):
+                i = j % n
+                if heavy[i] and j < k0 + n:
+                    run.append(i)
+                elif run:
+                    if len(run) >= 6:
+                        pencil(q[run], lw * 1.1, wgt=w[run], twice=False, op=1.0, amp=0.7)
+                    run = []
 
     for it in art.items:
         k = it["k"]
@@ -385,7 +446,7 @@ def strokes_sketch(art, mats, u, seed):
             out.append(dict(pts=it["pts"], cyclic=True, fill=GRAPHITE if dark else PAPER, line=False, mat=mats["fill"],
                             fill_opacity=0.88 if dark else 1.0))
             if it["line"]:
-                pencil(it["pts"], it["lw"], closed=True)
+                contour(it["pts"], it["lw"], it.get("wt", 1.0))
             elif it["col"] in ("iris", "glint", "mouth"):
                 pencil(it["pts"], 0.7, closed=True, twice=False, amp=0.5)
             elif it["col"] == "blush":                     # má hồng: ba vạch chì đỏ
@@ -408,14 +469,15 @@ def strokes_sketch(art, mats, u, seed):
                         for g in so.lines(ln, 6 * u):
                             pencil(np.asarray(g.coords), 0.55, col=col, op=0.42, twice=False, amp=0.4)
         elif k == "line":
-            pencil(it["pts"], it["lw"], closed=it.get("closed", False))
+            pencil(it["pts"], min(max(it["lw"], 0.6), 1.0), closed=it.get("closed", False))
         elif k == "guide":
             guides.append(it)
-    for it in guides:                                       # nét dựng hình: chì xanh nhạt, như lớp phác lót
+    for it in guides:                                       # nét dựng hình: chì xanh nhạt, mỗi đường đi hai lượt hơi lệch nhau
         p = _resample(it["pts"], 6 * u, it["closed"])
         if len(p) >= 2:
-            out.append(dict(pts=_wobble(p, rng, 1.2 * u, it["closed"]), cyclic=it["closed"], radius=0.8 * u, color=BLUE,
-                            opacity=0.40, mat=mats["ink"]))
+            for amp, op in ((1.2, 0.34), (2.6, 0.22)):
+                out.append(dict(pts=_wobble(p, rng, amp * u, it["closed"]), cyclic=it["closed"], radius=0.6 * u, color=BLUE,
+                                opacity=op, mat=mats["ink"]))
     return out
 
 

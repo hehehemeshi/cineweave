@@ -2,9 +2,9 @@
  "id": "winter_anime",
  "kind": "outfit",
  "rig": "anime25d",
- "name": "Áo khoác đỏ, khăn và găng xanh ngọc (dựng khối cho Sao tỉ lệ anime)",
- "summary": "Bộ mùa đông của Sao tỉ lệ anime: áo khoác đỏ dáng chữ A dài quá hông, cổ tay viền lông trắng, khăn quàng xanh ngọc quấn một vòng (cao ở gáy, trễ ở ngực) thắt nút sau gáy với hai đuôi khăn có sọc, găng tay liền ngón xanh ngọc. Áo và khăn là khối xếp tầng tiết diện, đuôi khăn là chuỗi đốt bay theo gió. Chưa có chân và giày: các cảnh hiện tại cắt khung từ đùi trở lên.",
- "keywords": "trang phục mùa đông anime, áo khoác đỏ, khăn quàng xanh, găng tay, đuôi khăn bay, winter coat, scarf, mittens, anime outfit, 2.5D loft",
+ "name": "Áo khoác đỏ có đai, khăn và găng xanh ngọc (dựng khối cho Sao tỉ lệ anime)",
+ "summary": "Bộ mùa đông của Sao tỉ lệ anime: áo khoác len đỏ dài quá hông, thắt eo bằng đai cùng màu, vạt dưới xoè nhẹ có vài nếp ống rủ từ đai, sống lưng và nẹp trước ba khuy, cổ tay viền lông trắng; khăn quàng xanh ngọc quấn một vòng (cao ở gáy, trễ ở ngực), nút sau gáy, hai đuôi khăn dài ngắn khác nhau có sọc và tua, là dải vải xoắn theo gió và lật mặt trái; găng tay liền ngón xanh ngọc. Áo và khăn là khối xếp tầng tiết diện; nếp và đường may nằm trên bề mặt khối (độ cao, kinh độ) nên quay theo thân. Chưa có chân và giày, chưa vẽ gấu áo: các cảnh hiện tại cắt khung từ đùi trở lên.",
+ "keywords": "trang phục mùa đông anime, áo khoác đỏ, khăn quàng xanh, găng tay, đuôi khăn bay, winter coat, scarf, mittens, anime outfit, 2.5D loft, đai áo, nếp ống, nếp khuỷu, dải khăn xoắn, belt, pipe folds, twisted ribbon tail",
  "palette": {
   "coat": [
    "#d9443f",
@@ -49,31 +49,43 @@
   "coat": [
    [
     2.15,
-    0.8,
-    0.62,
-    0.6
+    0.71,
+    0.56,
+    0.56
    ],
    [
     2.6,
-    0.7,
-    0.54,
-    0.52
+    0.675,
+    0.53,
+    0.53
    ],
    [
-    3.0,
+    3.05,
     0.6,
-    0.46,
-    0.45
+    0.475,
+    0.47
    ],
    [
-    3.55,
-    0.47,
-    0.37,
-    0.33
+    3.4,
+    0.5,
+    0.4,
+    0.385
+   ],
+   [
+    3.6,
+    0.435,
+    0.35,
+    0.315
+   ],
+   [
+    3.74,
+    0.44,
+    0.36,
+    0.31
    ],
    [
     4.05,
-    0.5,
+    0.49,
     0.4,
     0.33
    ],
@@ -180,11 +192,107 @@
     "w": 0.28
    }
   ],
-  "scarf_tilt": -0.26
+  "scarf_tilt": -0.26,
+  "belt": {
+   "y": [
+    3.545,
+    3.72
+   ],
+   "grow": 0.022
+  },
+  "coat_folds": {
+   "skirt": [
+    {
+     "lon": 158,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": 5,
+     "sh": 7
+    },
+    {
+     "lon": -152,
+     "y": [
+      3.5,
+      2.45
+     ],
+     "drift": -4,
+     "sh": 0
+    },
+    {
+     "lon": 100,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": -5,
+     "sh": 6
+    },
+    {
+     "lon": -104,
+     "y": [
+      3.5,
+      2.3
+     ],
+     "drift": 5,
+     "sh": 6
+    },
+    {
+     "lon": 40,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": 4,
+     "sh": 7
+    },
+    {
+     "lon": -46,
+     "y": [
+      3.5,
+      2.5
+     ],
+     "drift": -4,
+     "sh": 0
+    }
+   ],
+   "blouse": [
+    {
+     "lon": 150,
+     "y": [
+      3.76,
+      4.0
+     ]
+    },
+    {
+     "lon": -146,
+     "y": [
+      3.76,
+      3.94
+     ]
+    },
+    {
+     "lon": 64,
+     "y": [
+      3.76,
+      3.96
+     ]
+    },
+    {
+     "lon": -70,
+     "y": [
+      3.76,
+      3.92
+     ]
+    }
+   ]
+  }
  },
  "notes": [
   "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
- ]
+ ],
+ "version": 2
 }

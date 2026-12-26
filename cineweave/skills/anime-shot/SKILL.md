@@ -28,8 +28,8 @@ Open the playbooks it returns (`memory/tier3/*.md`). The ones this workflow was 
 | File | Holds | Change it when |
 |---|---|---|
 | `memory/cast/characters/sao_anime.json` | skull tables, face layout, hairline, bangs, locks, bone lengths, skin/hair/eye colours | the person changes |
-| `memory/cast/outfits/winter_anime.json` | coat and scarf solids, scarf tails, outfit colours | the clothes change |
-| `studio/solid.py` | lofts, silhouettes, facing/dark regions, capsules, 2-bone IK | never per shot |
+| `memory/cast/outfits/winter_anime.json` | coat and scarf solids, belt, folds and seams in surface coordinates, scarf tails, outfit colours | the clothes change |
+| `studio/solid.py` | lofts, silhouettes, facing/dark regions, capsules, asymmetric limbs (`limb2`), 2-bone IK | never per shot |
 | `studio/anime.py` | head, face, hair, body drawing; display list `Art` | a drawing rule changes |
 | `studio/turn.py` | one shot: tracks, hair/scarf simulation, sketch and colour emission, render | per shot (copy it) |
 | `studio/preview.py` | PIL renderer for fast design checks, no Blender | never |
@@ -58,7 +58,7 @@ Blender (`python turn.py still 100 --pass colour`), then render.
 ## 4. Write the shot
 
 A shot is a set of `track([(frame, value, ease), ...])` entries in `T` (see `turn.py`): head yaw/pitch/roll, body
-yaw, lean, shrug, eye openness, smile, mouth, brow, gaze, camera. Rules that held up in the head-turn shot:
+yaw, `twist` (rib cage against pelvis), lean, shrug, eye openness, smile, mouth, brow, gaze, camera. Rules that held up in the head-turn shot:
 
 - Eyes lead: the gaze shifts and a blink happens **during** the turn, before the head arrives.
 - Overshoot the head by 5–8° then settle. The body follows later and turns less.
@@ -66,6 +66,8 @@ yaw, lean, shrug, eye openness, smile, mouth, brow, gaze, camera. Rules that hel
 - Hair locks and scarf tails are fixed-length chains that chase a target with a damped spring (softer towards the
   tip). Run the simulation once for the whole shot (`sim()`); a frame's state depends on every frame before it.
 - Hold the camera still while the character moves; push in only after the look lands.
+- The trunk is two masses. Give every look-back a `twist` of 9–15° so the shoulder line and the hip line are not
+  parallel; the scarf and shoulders ride the rib cage, the belt, skirt and clasped hands ride the pelvis.
 
 ## 5. Render both passes
 
@@ -74,9 +76,27 @@ python turn.py render --pass sketch --jobs 4 --force
 python turn.py render --pass colour --jobs 4 --force
 ```
 
-Frames go to `out/turn_<pass>_frames/`, the mp4 to `out/`. Sketch pass: paper, graphite lines with wobble, blue
-construction lines, blue hatching where the shadow will be, red marks for highlights. Colour pass: flat fills, one
-shadow tone per colour, thin coloured lines, no clean-up beyond that.
+Frames go to `out/turn_<pass>_frames/`, the mp4 to `out/`. A full colour render is about 50 minutes with 4 jobs;
+do not edit `studio/` while it runs. Sketch pass: paper, pencil strokes at three levels (faint construction lines
+drawn twice, the committed contour cut into strokes with pressure on the shadow side, a few dark accents), blue
+hatching where the shadow will be, red marks for highlights. Colour pass: flat fills, one shadow tone per colour,
+coloured lines whose width follows the line class and the light, no clean-up beyond that.
+
+## 5b. Line and construction rules (from the 2026-12-26 study)
+
+- **Line classes** (`anime.LW`): silhouette 1.0, interior form edge 0.75, detail (folds, seams, hair strands) 0.5,
+  face 0.45. Never give every line one width, and never let the thickest exceed about 3x the thinnest.
+- **Light on the line** (`anime.outline_weight`): a closed outline is heavier where its normal faces away from the
+  light and thinner where it faces it. Keep it a pure function of pose and light and within about 1.6:1 in a
+  moving shot; any per-frame randomness in the colour pass becomes flicker.
+- **Tapers** (`anime.stroke_weight`): free ends taper, short entry and longer exit; an end that lands on another
+  line keeps its width (`taper=(1.0, ..)`); no end below 15% of the width. Pass `zone=` for long soft tapers on
+  folds and hair strands.
+- **Folds have a cause and a budget**: two or three marks per zone, about ten on a thick coat. Store folds, seams
+  and buttons in the garment's surface coordinates (`body.coat_folds` in the outfit) so they turn with the body.
+- **Limbs are not symmetric tubes**: use `solid.limb2` with the outer and inner bulges at different heights.
+- **A flying scarf tail is a ribbon with a roll angle**: it must show its back face (shadow tone) at one flip, and
+  carry a fringe at the end.
 
 ## 6. Drawing rules learned the hard way
 
@@ -109,6 +129,10 @@ Look at full-size frames, not thumbnails, and at dense frames through the fastes
 - [ ] Hair and scarf lag the head, overshoot once, settle; they do not stretch.
 - [ ] Nothing important touches the frame edge; no frame where the face is blank.
 - [ ] Sketch and colour passes show the same drawing at the same frame.
+- [ ] Shoulder line and hip line not parallel in the look-back; the coat has a waist; sleeve edges not mirrored.
+- [ ] Folds can be counted, sit at bends and pulls, and turn with the body.
+- [ ] Line width varies with role and light; face lines are the thinnest; free ends taper; no width popping
+      between neighbouring frames.
 
 Then record the run, so the memory learns from it:
 
@@ -121,6 +145,8 @@ python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:charac
 
 - No legs or feet in the anime rig (shots are framed from the thigh up). No ears. Hands are mittens only.
 - One light, one shadow tone. No rim light, no gradient.
+- Lines: no ink pools at junctions, no overlap bumps, no broken (lost-and-found) contour on the lit side yet.
+- No hem in frame, no deltoid mass at the shoulder, face not redesigned since the first version.
 - The result is generated Grease Pencil, not a hand-posable `.blend` rig.
 - Video lessons cannot be downloaded from a cloud session (YouTube asks for a sign-in). Learn from written sources
   through the reader brief (`briefs/reader.md`), or have the user supply transcripts.
