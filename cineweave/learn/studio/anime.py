@@ -442,6 +442,76 @@ def mouth_shapes(F, e):
 
 # ====================================================================== lọn tóc, dải khăn
 
+# Tai trong mặt phẳng của vành tai: a = từ mép gắn vào đầu ra sau (0..1 bề rộng), b = từ dái lên đỉnh (0..1 bề cao).
+EAR_RIM = ((0.20, 0.03), (0.38, 0.0), (0.54, 0.07), (0.66, 0.20), (0.80, 0.38), (0.94, 0.58), (1.0, 0.76), (0.94, 0.91), (0.76, 0.99),
+           (0.52, 1.0), (0.30, 0.95), (0.13, 0.84), (0.04, 0.68), (0.02, 0.48), (0.06, 0.28), (0.11, 0.12))
+EAR_HELIX = ((0.17, 0.74), (0.34, 0.86), (0.62, 0.87), (0.82, 0.74), (0.84, 0.56), (0.72, 0.38), (0.58, 0.24))
+EAR_ANTI = ((0.34, 0.66), (0.52, 0.60), (0.60, 0.44), (0.50, 0.28), (0.36, 0.22))
+EAR_TRAGUS = ((0.05, 0.54), (0.20, 0.47), (0.17, 0.35))
+EAR_CONCHA = ((0.20, 0.61), (0.40, 0.61), (0.52, 0.46), (0.44, 0.30), (0.28, 0.24), (0.17, 0.36), (0.21, 0.47))
+
+
+EAR_SHOW = 0.25          # mặt ngoài vành tai phải quay về máy quay chừng này thì tai mới ló ra trên tóc; nhìn từ sau thì tóc che
+
+
+def _loop(pts, n=48):
+    """Vòng kín trơn qua các điểm mốc."""
+    from scipy.interpolate import splev, splprep
+    a = np.asarray(pts, float)
+    tck, _ = splprep([np.r_[a[:, 0], a[0, 0]], np.r_[a[:, 1], a[0, 1]]], s=0, per=True)
+    x, y = splev(np.linspace(0, 1, n, endpoint=False), tck)
+    return np.stack([x, y], axis=1)
+
+
+def ear_shapes(H, xf, side):
+    """Tai bên `side` (+1 = bên +x của đầu). Vành tai là một tấm phẳng gắn vào mặt bên của sọ: đỉnh ngang đường mày, dái
+    ngang chân mũi, vểnh ra khỏi đầu một góc và ngả đỉnh về sau. Trả về các hình trên khung cùng hai số để xếp lớp:
+    `side_z` (mặt bên này của đầu quay về máy quay bao nhiêu) và `front_z` (mặt ngoài của vành tai quay về máy quay bao nhiêu)."""
+    E = H.s["ear"]
+    lon = side * E["lon"]
+    p0, p1 = H.surf(E["y0"], lon, nose=False), H.surf(E["y1"], lon, nose=False)
+    O = p0 * (0.97, 1.0, 1.0)
+    up = p1 - p0
+    hlen = float(np.linalg.norm(up))
+    up = up + np.array([0.0, 0.0, -E["tilt"] * hlen])
+    ph = math.radians(E["out"])
+    back = np.array([side * math.sin(ph), 0.0, -math.cos(ph)]) * E["w"]
+    nrm = np.cross(up, back)
+    nrm = nrm / np.linalg.norm(nrm)
+    if nrm[0] * side < 0:
+        nrm = -nrm
+
+    def m(ab):
+        ab = np.asarray(ab, float)
+        return P2(xf(O[None, :] + ab[:, :1] * back[None, :] + ab[:, 1:2] * up[None, :]))
+
+    return dict(poly=so.poly(m(_loop(EAR_RIM))), helix=m(_spline(EAR_HELIX, 20)), anti=m(_spline(EAR_ANTI, 14)),
+                tragus=m(_spline(EAR_TRAGUS, 10)), concha=so.poly(m(_loop(EAR_CONCHA, 24))),
+                top=so.poly(m(np.array([[-0.2, 0.72], [1.2, 0.72], [1.2, 1.2], [-0.2, 1.2]]))),
+                side_z=float(xf.dir((side, 0.0, 0.0))[2]), front_z=float(xf.dir(nrm)[2]), out=xf.dir(nrm))
+
+
+def draw_ear(art, er, L, hair_above=False, hide=None):
+    """Vẽ một tai. Nhìn từ phía trước hoặc ngang: có vành trong, gờ đối vành, gờ bình tai và mảng bóng trong hõm tai.
+    Nhìn từ phía sau: chỉ là mặt sau của vành tai, không có chi tiết."""
+    g = er["poly"]
+    if hide is not None and not hide.is_empty:               # tóc nằm trước tai (lọn tóc bên, tóc mái ở thái dương) che nó
+        g = g.difference(hide).buffer(-0.003).buffer(0.003)
+    if g.is_empty or g.area < 2e-5:
+        return
+    art.fill(g, "skin", lw=LW["form"])
+    if float(er["out"] @ L) < 0.05:                          # tai nằm ở phía khuất sáng của đầu
+        art.shade(g, "skin", within=g)
+    if er["front_z"] > 0.18:
+        art.shade(er["concha"], "skin", within=g)
+        clip = g.buffer(-0.003)
+        art.line(er["helix"], lw=LW["detail"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
+        art.line(er["anti"], lw=LW["face"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
+        art.line(er["tragus"], lw=LW["face"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
+    if hair_above:                                           # tóc phủ phía trên đổ bóng xuống đỉnh vành tai
+        art.shade(er["top"], "skin", within=g)
+
+
 def sheet_facing(grid, centre):
     """Phần quay về máy quay của một mảnh lưới hở (ns, nw, 3) nằm trên bề mặt; centre: tâm khối để định hướng."""
     a, b = grid[:-1, :-1], grid[1:, :-1]
@@ -559,6 +629,8 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
     H.fcurve = F["curve"] + F.get("curve_side", 2.2) * (1 - max(facing, 0.0)) ** 2
     out = {"head": head, "facing": facing}
     centre = xf((0, 0.56 - H.PIV, -0.03))
+    ears = [ear_shapes(H, xf, sd) for sd in (-1, 1)] if "ear" in H.s else []
+    out["ears"] = ears
 
     def fmap(uv, lift=0.0):
         uv = np.asarray(uv, float)
@@ -612,6 +684,9 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
     out["hair"] = hair_all
 
     if "face" in parts:
+        for er in ears:                                      # tai ở mặt bên quay khỏi máy quay: nằm sau khối đầu
+            if er["side_z"] < -0.15:
+                draw_ear(art, er, L)
         art.fill(head, "skin", lw=0.95)
         _head_guides(art, H, xf)
         # bóng khối trên mặt: chỉ dải ở mép khuất
@@ -622,6 +697,9 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
                   "skin", within=head)
         if facing > -0.30:
             _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd)
+        for er in ears:                                      # tai bên gần nhưng nhìn từ phía sau: nằm dưới tóc
+            if er["side_z"] >= -0.15 and er["front_z"] <= EAR_SHOW:
+                draw_ear(art, er, L)
     if "hair" in parts:
         # mảng tóc trên đầu liền với các lọn tự do phía trước nó: lấp khe giữa mép vỏ tóc và gốc lọn
         mass = cap
@@ -640,15 +718,7 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
             dk = dk.difference(cover.buffer(0.05))
         for pc in so.polys(so.smooth(dk.intersection(cap), 0.03), 0.012):
             art.shade(pc, "hair")
-        # nét chia sợi trên vỏ tóc: chạy theo hướng tóc mọc từ đỉnh đầu xuống, thưa và không đều, bỏ vùng tóc mái
-        for lon0, y0, y1, dr in ((84, 0.84, 0.58, 5), (104, 0.90, 0.66, -4), (128, 0.80, 0.50, 6), (150, 0.92, 0.70, -3), (171, 0.78, 0.48, 4),
-                                 (-166, 0.90, 0.64, 3), (-146, 0.82, 0.52, -5), (-122, 0.92, 0.72, 4), (-101, 0.80, 0.56, -6), (-82, 0.88, 0.66, 3)):
-            yy = np.linspace(y0, y1, 12)
-            ll = lon0 + dr * np.linspace(0, 1, 12) ** 1.5
-            nn = xf.dir(H.shell_normal(yy, ll))
-            if (nn[:, 2] > 0.22).all():
-                art.line(P2(xf(H.shell(yy, ll, 0.004))), lw=LW["face"], col="line_hair", clip=cap.buffer(-0.01), taper=(0.1, 0.1),
-                         zone=(0.4, 0.4))
+        _crown(art, H, xf, cap, L)
         for pc in so.polys(mass):                         # nét viền: bỏ đoạn mà lọn tóc tự do nối tiếp
             edge = pc.exterior
             for cv in (cover, behind):
@@ -676,6 +746,37 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
                 art.line(b["edge"], lw=LW["form"], col="line_hair", clip=b["poly"].buffer(0.004), taper=(0.4, 0.4))
         _hair_shine(art, H, xf, centre, hair_all, L)
     return out
+
+
+def _crown(art, H, xf, cap, L):
+    """Tóc ôm đầu: các nét chia lọn toả ra từ xoáy tóc ở đỉnh sau đầu rồi xuôi theo kinh tuyến xuống chân tóc; nét đi thành
+    nhóm, dài ngắn không đều, không chạm nhau ở xoáy. Mọi thứ cố định trên vỏ tóc, đầu quay thì trượt theo."""
+    C = H.hair.get("crown", {"y": 0.955, "lon": 180.0})
+    W = H.shell(C["y"], C["lon"], 0.004)
+    t = np.linspace(0, 1, 26)
+    clip = cap.buffer(-0.01)
+    lon0, k = 76.0, 0
+    while lon0 < 284.0:
+        r1, r2, r3 = (math.sin(k * 12.9898 + 2.3) * 0.5 + 0.5), (math.sin(k * 78.233 + 0.7) * 0.5 + 0.5), (math.sin(k * 37.719 + 5.1) * 0.5 + 0.5)
+        lon_t = ((lon0 + 180.0) % 360.0) - 180.0
+        y1 = max(0.40 + 0.26 * r1, float(H.hairline(lon_t)) + 0.03)
+        yy = C["y"] + (y1 - C["y"]) * t
+        ll = lon_t + (5.0 if k % 2 else -4.0) * t ** 1.5
+        B = H.shell(yy, ll, 0.004)
+        p3 = B + (W - B[0])[None, :] * ((1 - t) ** 3)[:, None]              # rời xoáy tóc rồi nhập dần vào kinh tuyến của mình
+        nz = xf.dir(H.shell_normal(yy, ll))[:, 2]
+        vis = (nz > 0.20) & (t >= 0.05 + 0.10 * r2)
+        p2 = P2(xf(p3))
+        run = []
+        for j in range(len(t) + 1):
+            if j < len(t) and vis[j]:
+                run.append(p2[j])
+                continue
+            if len(run) >= 5:
+                art.line(np.array(run), lw=LW["face"], col="line_hair", clip=clip, taper=(0.2, 0.2), zone=(0.35, 0.35))
+            run = []
+        lon0 += 8.0 + 11.0 * r3 + (9.0 if k % 3 == 2 else 0.0)
+        k += 1
 
 
 def _head_guides(art, H, xf):
@@ -1259,9 +1360,9 @@ class Character:
                     art.shade(affinity.translate(free, cast2[0] * 0.040, cast2[1] * 0.040).difference(g).intersection(drawn["hair"]),
                               "hair", within=drawn["hair"])
                 art.fill(g, "hair", line=False)
-                k = (12 + (i * 5) % 7) if l["kind"] == "back" else 8
-                far = left if (left[k] - right[k]) @ L[:2] < 0 else right
-                ramp = np.clip(np.arange(len(sp) - k) / 9.0, 0, 1)[:, None]      # dải bóng mở dần, không bắt đầu bằng mép vuông
+                k = (6 + (i * 5) % 7) if l["kind"] == "back" else 8      # dải bóng của lọn sau bắt đầu từ ngang ụ chẩm, mở rất chậm:
+                far = left if (left[k] - right[k]) @ L[:2] < 0 else right  # mảng tóc sau đầu thành nhiều lớp lọn chứ không phẳng
+                ramp = (np.clip(np.arange(len(sp) - k) / (16.0 if l["kind"] == "back" else 9.0), 0, 1) ** 1.5)[:, None]
                 inner = far[k:] + (P2(sp)[k:] - far[k:]) * 0.6 * ramp
                 art.shade(so.poly(np.vstack([far[k:], inner[::-1]])), "hair", within=g)
                 k1 = k if name == "C" else 2              # lọn mọc sau đầu: viền từ sát gốc, để đường bao sau đầu không hở
@@ -1343,6 +1444,12 @@ class Character:
                       behind=unary_union(backs) if backs else None)
         drawn["over"] = o["head"]
         draw_slot("C")
+        # tai bên gần, nhìn từ trước hoặc ngang: tóc sau vén ra sau tai nên tai nằm trên các lọn tóc sau; lọn tóc bên và tóc
+        # mái ở thái dương mọc phía trước tai thì vẫn che nó
+        front_hair = unary_union([x[3] for x in geo["C"] if x[0] != "tail" and x[1]["kind"] == "side"] + [b["poly"] for b in o["bangs"]])
+        for er in o["ears"]:
+            if er["side_z"] >= -0.15 and er["front_z"] > EAR_SHOW:
+                draw_ear(art, er, L, hair_above=True, hide=front_hair)
         if o["facing"] > 0.12:
             draw_brows(art, H, Xh, e, o["head"])
         return dict(o, torso=torso, Xb=Xb, Xh=Xh)

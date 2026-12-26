@@ -422,6 +422,41 @@ class TestAnimeRig(unittest.TestCase):
             self.assertLess(pts[:, 1].max(), 5.2, f)
             self.assertGreater(pts[:, 0].min(), -0.9, f)
 
+    def test_ear_sits_between_brow_and_nose_and_shows_only_from_the_front_or_side(self):
+        an, so, H = self.an, self.so, self.C.H
+        E, F = H.s["ear"], H.face
+        self.assertAlmostEqual(E["y1"], F["brow"]["v"], delta=0.05)                 # đỉnh tai ngang đường mày
+        self.assertAlmostEqual(E["y0"], F["nose_v"], delta=0.03)                    # dái tai ngang chân mũi
+        side = an.ear_shapes(H, so.Xf(so.rot_y(-90)), 1)                            # nhìn ngang: mặt bên +x của đầu quay về máy quay
+        if side["side_z"] < 0:
+            side = an.ear_shapes(H, so.Xf(so.rot_y(90)), 1)
+        x0, y0, x1, y1 = side["poly"].bounds
+        self.assertTrue(0.40 < (x1 - x0) / (y1 - y0) < 0.70, (x1 - x0) / (y1 - y0))  # vành tai rộng khoảng nửa bề cao
+        self.assertGreater(side["front_z"], an.EAR_SHOW)
+        back = an.ear_shapes(H, so.Xf(so.rot_y(180)), 1)                            # nhìn từ sau: tai nằm dưới tóc
+        self.assertLess(back["front_z"], an.EAR_SHOW)
+
+        def ear_on_top(f):
+            """Có mảng da nào được vẽ sau mảng tóc cuối cùng không (tai ló ra trên tóc)."""
+            art, _ = self.turn.art_at(f)
+            last_hair = max(i for i, it in enumerate(art.items) if it.get("k") == "fill" and it.get("col") == "hair")
+            return any(it.get("k") == "fill" and it.get("col") == "skin" for it in art.items[last_hair + 1:])
+        self.assertFalse(ear_on_top(10))                                            # khung 10: lưng quay về máy quay
+        self.assertTrue(ear_on_top(120))                                            # khung 120: quay lại nhìn, thấy tai bên gần
+
+    def test_hair_on_the_skull_has_parting_lines_from_a_crown(self):
+        """Nhìn từ sau, mảng tóc ôm đầu có các nét chia lọn toả từ xoáy tóc, không phải một mảng trơn."""
+        an, so, H = self.an, self.so, self.C.H
+        art = an.Art()
+        xf = so.Xf(so.rot_y(180))
+        cap = so.soften(H.cap_loft.moved(xf).facing(), 0.008)
+        an._crown(art, H, xf, cap, np.array([0.3, 0.6, 0.74]))
+        lines = [it for it in art.items if it["k"] == "line"]
+        self.assertGreaterEqual(len(lines), 8)
+        W = np.asarray(xf(H.shell(H.hair["crown"]["y"], H.hair["crown"]["lon"])))[:2]
+        starts = np.array([min(np.linalg.norm(np.asarray(it["pts"])[[0, -1]] - W, axis=1)) for it in lines])
+        self.assertLess(np.median(starts), 0.22)                                    # các nét xuất phát quanh xoáy tóc
+
     def test_face_shape_fits_the_feature_size(self):
         H, F = self.C.H, self.C.H.face
         E = F["eye"]
