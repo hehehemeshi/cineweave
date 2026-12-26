@@ -323,6 +323,23 @@ class TestShortFilm(unittest.TestCase):
         jerk = cast.pose_issues(elf, elf.pose(dict(base, arm_f=(40.0, 60.0))), prev=elf.pose(base))
         self.assertTrue(any("giật" in m for m in jerk))
 
+    def test_dance_film_loops_without_a_seam(self):
+        """Phim nhảy lặp vòng: khung cuối nối về khung đầu, tay không lỗi ở mọi khung, nhạc dài đúng một vòng."""
+        import os
+        import tempfile
+        import wave
+        import dance
+        import film
+        self.assertEqual(film.check(dance), [])
+        self.assertEqual(dance.END, 8 * dance.BAR)
+        keys = dance.beat_keys()
+        self.assertEqual(len(keys), 32)
+        for k in keys:                                                       # góc tay nằm trong khoảng nội suy thẳng
+            self.assertTrue(all(-180 <= v < 180 for v in k["arm_f"]) and all(0 <= v < 360 for v in k["arm_n"]))
+        with tempfile.TemporaryDirectory() as d:
+            w = wave.open(dance.audio(os.path.join(d, "a.wav")))
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), dance.END / dance.FPS, places=3)
+
     def test_music_is_as_long_as_the_film(self):
         import os
         import tempfile
