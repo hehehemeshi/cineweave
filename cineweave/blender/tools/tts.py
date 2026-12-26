@@ -29,12 +29,16 @@ HERE = Path(__file__).resolve().parents[1]
 CSV = HERE.parents[1] / "outputs" / "the-thirtieth-morning" / "07-san-xuat" / "dung-phim.csv"
 REPO = "onnx-community/Kokoro-82M-v1.0-ONNX"
 VOICES = {"narrator": ("bm_george", 0.92), "Ermyn": ("bf_emma", 0.95), "Gerwin": ("bm_lewis", 0.95),
-          "Ragnald": ("bm_daniel", 0.90), "Odric": ("bm_fable", 0.86)}
+          "Ragnald": ("bm_daniel", 0.90), "Odric": ("bm_fable", 0.86), "Wulfric": ("bf_lily", 0.80)}
+PITCH = {"Wulfric": 1.16}          # giọng trẻ con: bộ giọng không có, nên đọc chậm lại rồi phát nhanh lên ngần này lần (cao giọng lên)
 ALIAS = {"Ragnald of Greyhallow": "Ragnald"}          # tên trong kịch bản -> tên ngắn (hiện trên phụ đề)
 SR, STEP, LEAD, GAP = 24000, 1000, 0.3, 0.4     # STEP mẫu = 1/24 giây; GAP: quãng nghỉ giữa hai câu trong một shot
 # shot mở đầu bằng một quãng diễn không lời: câu đầu vào muộn hơn (giây)
-LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2-1-sh6": 0.6, "s2-1-sh7": 2.2, "s2-1-sh10": 0.5}
-GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
+LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2-1-sh6": 0.6, "s2-1-sh7": 2.2, "s2-1-sh10": 0.5,
+         "s2-2-sh1": 1.0, "s2-2-sh2": 1.5, "s2-2-sh3": 2.0, "s2-2-sh4": 2.0, "s2-2-sh5": 3.6, "s2-2-sh6": 1.6, "s2-2-sh7": 1.2,
+         "s2-2-sh8": 2.2, "s2-2-sh9": 3.0, "s2-2-sh10": 1.8}
+GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
+VO_LAST = {"s2-2-sh7"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
@@ -72,10 +76,12 @@ def timed_model(path):
 tts = Kokoro(timed_model(hf_hub_download(REPO, "onnx/model.onnx")), str(voices_npz))
 
 
-def speak(text, voice, speed):
+def speak(text, voice, speed, pitch=1.0):
     """Đọc một câu: (tiếng, [(âm, bắt đầu, kết thúc)] tính từ đầu câu). Không chèn thêm quãng nghỉ sau dấu câu."""
     wav, _, spoken = tts.create_timed(text, voice=voice, speed=speed, lang="en-gb", sentence_pause=0.0, clause_pause=0.0)
-    return wav, [(t.phoneme, t.start, t.end) for t in spoken]
+    if pitch != 1.0:
+        wav = np.interp(np.arange(0, len(wav) - 1, pitch), np.arange(len(wav)), wav).astype(np.float32)
+    return wav, [(t.phoneme, t.start / pitch, t.end / pitch) for t in spoken]
 
 
 track = np.zeros(int((float(rows[-1]["end_s"]) - t0) * SR), np.float32)
@@ -85,8 +91,10 @@ for r in rows:
     s1 = max(float(x["end_s"]) for x in rows if x["shot"] == r["shot"]) - t0   # shot chia nhiều phần: câu được trải hết shot
     parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
+    if r["shot"] in VO_LAST:
+        parts = parts[1:] + parts[:1]
     parts = [(ALIAS.get(who, who), text) for who, text in parts]
-    say = lambda k: [speak(text, VOICES[who][0], VOICES[who][1] * k) for who, text in parts]
+    say = lambda k: [speak(text, VOICES[who][0], VOICES[who][1] * k, PITCH.get(who, 1.0)) for who, text in parts]
     wavs, k = say(1.0), 1.0
     lead, gap = LEADS.get(r["shot"], LEAD), GAPS.get(r["shot"], GAP)
     room = s1 - 0.1 - (s0 + lead)

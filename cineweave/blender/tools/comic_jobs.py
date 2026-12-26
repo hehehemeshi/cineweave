@@ -32,6 +32,7 @@ SRC = {
     "gerwin_defy": "comic-v7/gerwin_defy.png", "ermyn_bed_plead": "comic-v7/ermyn_bed_plead.png",
     # cảnh s2-1: Gerwin sau đêm bị đánh (tấm mẫu gốc đã bỏ chuôi gươm, tóc dính máu khô; làm bằng mã, không đưa vào phim)
     "gerwin_hurt": "comic-v8/gerwin_hurt.png", "fell_sit": "comic-v3/fell.png",
+    "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
 }
 
 STYLE = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, "
@@ -342,6 +343,149 @@ RUNS["s2-1-more"] = [[
         "closed. His blue cloak lies crumpled under him." + HURT + SAME_G, 1152, 768),
     again("s2-1-poses", "gerwin_gone"), again("s2-1-poses", "gerwin_plan"), again("s2-1-poses", "gerwin_axe_walk"),
 ]]
+
+
+# Cảnh s2-2 (chập tối ngày thứ hai, thành Greyhallow, căn buồng trên tháp): hai đợt chạy song song.
+# s2-2-house: phông thành, buồng tháp, cầu thang; Ragnald, Odric, lính cưỡi ngựa.
+# s2-2-bower: Ermyn khoác áo xám, cậu bé Wulfric trong giường, các hình đôi bên giường.
+SAME_K = (" Keep exactly the same person: the same young smooth face of a twenty-year-old, the same long black braid, the same "
+          "clothes and colours, and exactly the same drawing style, ink line work, hatching and colouring. She has exactly two "
+          "arms and two hands." + PAPER)
+SAME_W = (" Keep exactly the same boy, the same pillow, the same fur coverlet and the same bed, and exactly the same drawing "
+          "style, ink line work, hatching and colouring. The boy has exactly two arms and two hands. Plain cream paper "
+          "background, no text.")
+BOWER = ("a round chamber high in an old stone tower: curved grey stone walls, a floor of stone flags strewn with rushes, a "
+         "dark beamed ceiling")
+PAIR = (" Draw both people whole and separate, each with exactly two arms and two hands, both in exactly the same drawing style, "
+        "ink line work, hatching and flat colouring as the pictures. Plain cream paper background, no text.")
+RUNS["s2-2-house"] = [
+    [
+        job("bg_bower", "bg_room", "Draw a different room in the same drawing style: " + BOWER + ". Against the wall on the right "
+            "side of the picture stands a great carved oak bed seen from its long side, with four posts, a wooden canopy and heavy "
+            "dark green curtains drawn back, a white pillow at its right end and a brown fur coverlet; the bed is empty. In the "
+            "middle of the back wall are two tall narrow arched windows with a dark red dusk sky outside. In front of the windows "
+            "stands an iron brazier on three legs, heaped with glowing red coals. A low three-legged wooden stool stands beside "
+            "the bed. The left side of the room is empty floor and bare wall. Dim light, warm red near the brazier." + NIGHT,
+            1280, 720),
+        job("bg_bowerdoor", "bg_door", "Draw a different place in the same drawing style, as a tall upright picture: the inside of "
+            + BOWER + ", looking straight at its door. In the right half of the picture is a pointed stone archway with a heavy "
+            "iron-bound oak door standing open inward against the wall; through the archway a dark turning stone stair can be seen "
+            "going down. The left half is bare curved stone wall. The bottom third of the picture is empty stone floor with a few "
+            "rushes. Dim evening light, a warm red glow of coals falling on the wall from the left." + NIGHT, 720, 1280),
+        job("bg_stair", "bg_room", "Draw a different place in the same drawing style, as a tall upright picture: a narrow turning "
+            "stone stair inside an old round tower, seen from a few steps above looking down and across: worn wedge-shaped steps "
+            "curve down from the upper left of the picture to the lower right round a thick stone pillar, the rough curved wall "
+            "behind them. A broad worn step in the lower middle of the picture is empty. Very dark, blue-grey shadow, no lamp, no "
+            "torch and no window." + NIGHT, 720, 1280),
+        job("bg_gate", "bg_yard", "Draw a different place in the same drawing style, as a tall upright picture: the cobbled yard "
+            "of a grim old castle at dusk, seen from low down. At the right side stands a stone gatehouse with a wide open oak "
+            "gate; behind and above it, in the upper half of the picture, a tall square grey stone tower rises against a dark "
+            "cloudy sky with a band of dull red at the horizon, two narrow windows near its top glowing red, and a plain black "
+            "banner streaming from its roof in the wind. The curtain wall runs away to the left. The bottom third of the picture "
+            "is empty cobblestones. Cold grey dusk light. No cottage, no well, no trees." + NIGHT, 720, 1280),
+        job("ragnald_bag", "ragnald", "Draw this same man standing in three-quarter view turned to the left, his right hand resting "
+            "on a small brown leather bag that hangs at the front of his belt, his other hand on his sword hilt, his jaw hard, his "
+            "eyes narrowed and cold, his mouth open as he speaks, looking to the left." + SAME_M),
+        job("ragnald_hope", "ragnald", "Draw this same man standing in three-quarter view turned to the left, a small brown leather "
+            "bag hanging at the front of his belt, his arms loose, one hand half open in front of him; his brows are raised and "
+            "his eyes are warm and anxious with a father's hope, his mouth slightly open as he speaks, looking to the left." + SAME_M),
+        job("ragnald_ride", ["ragnald", "rider_ermyn"], "Draw the man from Picture 1 riding alone on a black horse, seen from the "
+            "side, the horse walking to the left like the horse in Picture 2. He sits upright and rigid in the saddle, both hands "
+            "on the reins, his long black cloak blown back behind him, looking ahead to the left, his mouth closed. The whole horse "
+            "with its four legs, head and tail and the whole rider are visible. Keep exactly the same man, with the same face, "
+            "short black hair, black beard and black surcoat with the grey tower, and exactly the same drawing style, ink line "
+            "work, hatching and colouring. He has exactly two arms; the horse has exactly four legs. Plain cream paper background, "
+            "no text.", 1024, 960),
+        job("soldier_ride", ["soldier", "rider_ermyn"], "Draw the soldier from Picture 1 riding alone on a dark grey horse, seen from "
+            "the side, the horse walking to the left like the horse in Picture 2. He holds the reins in one hand and an upright "
+            "spear in the other, no torch, wearing a dark cloak, looking ahead to the left. The whole horse with its four legs, "
+            "head and tail and the whole rider are visible. Keep exactly the same drawing style, ink line work, hatching and "
+            "colouring. He has exactly two arms; the horse has exactly four legs. Plain cream paper background, no text.", 1024, 960),
+        job("odric_lamp", "odric", "Draw this same old man walking, seen in three-quarter view turned to the left, holding up a small "
+            "round horn lantern with a warm yellow light in his right hand by its ring, and carrying a small plain drinking cup "
+            "made of yellow cow horn in his left hand, smiling gently, his mouth closed, looking to the left; the keys and the "
+            "little black horn box hang at his girdle." + SAME_M),
+        job("odric_offer", "odric", "Draw this same old man seen from the side turned to the left, bending forward from the waist and "
+            "holding out a small plain drinking cup made of yellow cow horn in his right hand to someone lower down at the left; "
+            "his left hand rests on the little black horn box at his girdle. He smiles kindly like a grandfather, his eyes "
+            "crinkled, his mouth open as he speaks, looking down to the left." + SAME_M),
+        job("odric_proud", "odric", "Draw this same old man standing in three-quarter view turned to the left, leaning a little "
+            "forward, one hand resting on the bunch of iron keys at his girdle and the other laid on his own breast, smiling "
+            "proudly with crinkled eyes, his mouth open as he speaks, looking to the left." + SAME_M),
+        job("odric_stair", "odric", "Draw this same old man standing still in three-quarter view turned to the left, holding up a "
+            "small round horn lantern with a warm yellow light beside his face in his right hand, his left hand hanging down. He "
+            "is not smiling: his face is still, cold and watchful, his eyes narrowed, his mouth closed, looking up to the left. The "
+            "keys and the little black horn box hang at his girdle." + SAME_M),
+        job("odric_box", "odric", "Draw a large close-up of the waist of this same old man, filling the picture from his chest to his "
+            "thighs, without his head: his grey wool gown and leather girdle with the bunch of iron keys, and his left hand holding "
+            "a little black horn box that hangs from the girdle on a thong, the thumb rubbing its lid. Only this one hand is "
+            "visible, with exactly five fingers. Keep exactly the same drawing style, ink line work, hatching and colouring. Plain "
+            "cream paper background, no text.", 768, 1024),
+    ],
+    [
+        job("bg_bower_night", "bg_bower", "Show this exact same room late at night: the same walls, windows, bed, curtains, stool and "
+            "brazier in exactly the same positions. The sky in the windows is black with a few stars. The only light is the deep "
+            "red glow of the coals in the brazier; the rest of the room is in dark blue-black shadow." + NIGHT, 1280, 720),
+    ],
+]
+RUNS["s2-2-bower"] = [
+    [
+        job("ermyn_cloak", "ermyn", "Draw this same young woman standing barefoot in three-quarter view turned to the right, wrapped "
+            "in a plain grey wool cloak that is much too large for her and trails on the ground, the hood lying back on her "
+            "shoulders, over the same green dress. One hand clutches the cloak shut at her throat. She is ill with fever: her face "
+            "is pale with flushed cheeks and a few drops of sweat on her brow, her eyes tired, bitter and wary, her mouth closed, "
+            "looking to the right." + SAME_K),
+        job("wulfric_bed", "ermyn_bed", "Draw a different person in this same kind of bed in exactly the same drawing style: a thin "
+            "sickly boy of eight with a very white face, great dark eyes, and fine straight pale flaxen-yellow hair, in a loose "
+            "white linen shirt, sitting propped up against a big white pillow at the right side of the picture, facing left. A "
+            "thick brown fur coverlet covers him to the waist and hangs down over the front of the bed; his thin hands lie on "
+            "the fur. The bed is a carved dark oak bed seen from its long side, with a dark green curtain gathered behind the "
+            "pillow. His mouth is closed and he looks to the left, weak but curious. The woman is gone; there is only the boy. "
+            "He has exactly two arms and two hands. Realistic child proportions, fine precise ink lines, hatching, muted colours. "
+            "Plain cream paper background, no text.", 1152, 768),
+    ],
+    [
+        job("ermyn_walk", "ermyn_cloak", "Draw this same young woman seen from the side, walking slowly and unsteadily to the right, "
+            "barefoot, bent a little forward and shivering, one hand clutching the grey cloak shut at her throat, the other hand "
+            "held out a little for balance, her mouth closed, her tired eyes looking ahead to the right." + SAME_K),
+        job("ermyn_cold", "ermyn_cloak", "Draw this same young woman standing straight in three-quarter view turned to the right, her "
+            "head high and her chin raised, one hand holding the grey cloak shut at her throat, her other arm hanging under the "
+            "cloak, her face cold and proud, her eyes steady, her mouth open as she speaks, looking to the right." + SAME_K),
+        job("ermyn_tell", "ermyn_cloak", "Draw this same young woman standing straight in three-quarter view turned to the right, the "
+            "grey cloak hanging open from her shoulders, both hands clasped together at her waist, her face grave, bitter and "
+            "steady, her mouth open as she speaks, looking to the right." + SAME_K),
+        job("ermyn_stool", "ermyn_cloak", "Draw this same young woman sitting upright on a low three-legged wooden stool in three-quarter "
+            "view turned to the right, the grey cloak around her shoulders with the hood back, both hands folded in her lap, bare "
+            "feet on the ground, her face smooth and still, her eyes cold and steady, her mouth closed, looking to the right." + SAME_K),
+        job("ermyn_smell", "ermyn_cloak", "Draw this same young woman sitting on a low three-legged wooden stool in three-quarter view "
+            "turned to the right, leaning forward with her head tilted, nostrils flared as if she smells something, her eyes "
+            "narrowed, suspicious and unsure, her mouth closed, both hands in her lap, looking to the right." + SAME_K),
+        job("wulfric_ask", "wulfric_bed", "Change only the boy's face and one hand: he looks up to the left at someone standing beside "
+            "the bed, with a small worried frown, his mouth open as he asks a question, one thin hand lifted a little from the "
+            "fur coverlet." + SAME_W, 1152, 768),
+        job("wulfric_sleep", "wulfric_bed", "Draw this same boy in the same bed, now lying back asleep on the pillow, his eyes closed, "
+            "his mouth a little open, his head turned toward the viewer, the fur coverlet drawn up to his chest, one small hand "
+            "lying loose on it." + SAME_W, 1152, 768),
+        job("touch_awake", ["ermyn_cloak", "wulfric_bed"], "Draw a close picture of these two people together: the boy from Picture 2 "
+            "lies back on the white pillow at the right in the same bed under the brown fur coverlet, looking up with great wide "
+            "dark eyes; the young woman from Picture 1 in her grey cloak sits at the left, bending over him, and lays the flat palm "
+            "of her right hand on his breast over the open white shirt. Her head is bowed, her eyes lowered, her brow puzzled as if "
+            "she listens, her mouth closed." + PAIR, 1152, 896),
+        job("touch_sleep", ["ermyn_cloak", "wulfric_bed"], "Draw a close picture of these two people together: the boy from Picture 2 "
+            "lies asleep on his back on the white pillow at the right in the same bed under the brown fur coverlet, his eyes "
+            "closed; the young woman from Picture 1 in her grey cloak sits at the left, bending over him, the flat palm of her "
+            "right hand on his breast over the open white shirt, her other hand gripping her cloak. Her face is hard and shocked, "
+            "her eyes wide, staring at the boy's face, her lips pressed thin." + PAIR, 1152, 896),
+        job("posset", ["odric", "wulfric_bed"], "Draw a close picture of these two people together: the boy from Picture 2 sits "
+            "propped on the white pillow at the right in the same bed under the brown fur coverlet and drinks from a small cup "
+            "made of yellow cow horn; the old man from Picture 1 in his grey gown stands at the left, bending over him, and holds "
+            "the cup to the boy's lips with one hand, his other hand resting on the little black horn box at his girdle. The old "
+            "man smiles calmly with his mouth closed, looking at the boy." + PAIR, 1152, 896),
+    ],
+]
+# bản thứ hai của những tấm khó (hình đôi, người cưỡi ngựa), vẽ sau cùng
+RUNS["s2-2-house"][1] += [again("s2-2-house", n) for n in ("ragnald_ride", "odric_offer", "bg_bower")]
+RUNS["s2-2-bower"].append([again("s2-2-bower", n) for n in ("touch_awake", "touch_sleep", "posset", "ermyn_walk")])
 
 
 def encode(path, box=None):
