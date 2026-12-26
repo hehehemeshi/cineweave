@@ -152,6 +152,12 @@ lines (centre line, brow, eye, nose and mouth lines) on a front, a 25 degree and
   ends. The upper lash line is one solid stroke, thin at the inner corner, thickest in the outer third, ending in
   a tapered wing with at most two small lashes; the lower lid is a wedge on the outer third only. Brows are thin
   arched strokes, peak at about 60% of their length.
+- Film eye, not TV moe eye (third review, "the eyes are still not right"): opening height about 0.55 to 0.6 of its
+  width, eyes one eye apart, a ROUND iris about 60% of the eye width with white on both sides, upper lid over the
+  top of the iris. The iris is a disc that turns with the gaze, not with the face: `iris_aspect` keeps it round on
+  screen when the character looks at the camera from a three-quarter head. The upper lash line is the darkest
+  stroke on the face; two highlights at most. Shade shapes must have no holes (`Art.shade` keeps the outer ring
+  only, so a closed iris rim darkens the whole iris).
 - Measure before sending (`far/near eye width` about 0.7 at 40 degrees; chin on the centre line).
 
 ## 5e. Long hair as parent and child locks

@@ -412,6 +412,11 @@ python turn.py render --pass colour --jobs 4 --force
   phần đỉnh tròng, hàng mi là một nét dày dần có đuôi thay cho ba gai, mí dưới là nét nêm ở phần ba ngoài, lông mày
   mảnh có vòm. Cằm đưa về đường giữa mặt, mặt nạ bộ phận phẳng hơn để mắt xa giữ khoảng 0,7 bề ngang mắt gần.
   So sánh: `samples/anime_turn_eyes_v3d.jpg`. Chưa được duyệt.
+- **Bản 3e (2026-12-26), mắt lần hai**, sau khi người dùng xem bản 3d và trả lời "Mắt vẫn chưa đúng": mắt đổi từ kiểu
+  moe truyền hình (cao gần bằng ngang, tròng bầu dục đứng) sang tỉ lệ anime điện ảnh: khe mắt cao 0,57 bề ngang, hai mắt
+  cách nhau một con mắt, tròng tròn chiếm 60% bề ngang và giữ tròn trên khung khi mắt nhìn vào máy quay
+  (`iris_aspect`, `GAZE_DEG`), nét mi đậm có đuôi nhọn, hai đốm sáng. Sửa lỗi vành tròng là hình có lỗ làm tối cả tròng.
+  So sánh: `samples/anime_turn_eyes_v3e.jpg`. Chưa được duyệt.
 - **Bản 3c (2026-12-26), tóc**: mỗi lọn sau tách thành hai lọn con toả chữ V hai bên ngọn lọn mẹ, dài ngắn khác nhau
   (`anime.lock_children`); dưới mỗi lọn có một lọn trong tông sẫm lộ ra ở khe và ở chân tóc; lọn nằm trên đổ bóng lên
   lọn dưới; mảng tóc đổ bóng lên áo và khăn; lọn mọc từ đầu rời khỏi đầu dần theo từng đốt nên mép tóc không còn bậc.

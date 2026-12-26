@@ -407,6 +407,20 @@ class TestAnimeRig(unittest.TestCase):
         top_of_iris = S["c"][1] + S["ry"]
         self.assertGreater(top_of_iris, up[:, 1].max())                    # mí trên che một phần đỉnh tròng
         self.assertIn("lower_lash", S)
+        E = self.C.H.face["eye"]
+        self.assertLess(2 * E["hh"] / (2 * E["hw"]), 0.70)                 # mắt điện ảnh: bề cao dưới 0,7 bề ngang
+        self.assertAlmostEqual(2 * (E["u"] - E["hw"]), 2 * E["hw"], delta=0.02)      # hai mắt cách nhau một con mắt
+        self.assertAlmostEqual(S["rx"], S["ry"], delta=1e-6)               # nhìn thẳng: tròng mắt tròn
+
+    def test_iris_stays_round_on_screen_when_the_eyes_look_at_the_camera(self):
+        wide = self.an.eye_shapes(self.C.H.face, dict(self.an.EXPR, iris_aspect=1.4))
+        self.assertAlmostEqual(wide["rx"] / wide["ry"], 1.4, delta=1e-6)   # mặt co ngang 0,7 thì tròng nới ngang 1,4 lần trên mặt
+        for e in (dict(self.an.EXPR), dict(self.an.EXPR, wide=0.9), dict(self.an.EXPR, gaze=(0.6, 0.0), iris_aspect=1.2)):
+            S = self.an.eye_shapes(self.C.H.face, e)
+            for k in ("iris_rim", "iris_dark", "iris_light", "pupil_halo"):
+                for g in getattr(S[k], "geoms", [S[k]]):
+                    self.assertEqual(len(g.interiors), 0, k)               # mảng bóng không được là hình có lỗ
+            self.assertLess(S["iris_rim"].area, 0.3 * S["iris"].area)
 
     def test_film_finish_keeps_size_and_leaves_the_face_readable(self):
         import finish

@@ -183,6 +183,13 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     nhỏ; mí dưới là một nét nêm chỉ ở phần ba ngoài. Lông mày là nét mảnh có vòm, đỉnh vòm ở khoảng 60% bề dài,
     đầu mày hơi dày, đuôi mày thuôn. Cằm nằm trên đường giữa mặt; mắt xa giữ khoảng 0,7 bề ngang mắt gần.
     (sk:head-three-quarter-far-side-compression)
+41. **Mắt anime điện ảnh, không phải mắt moe truyền hình**: khe mắt dẹt (bề cao khoảng 0,55 đến 0,6 bề ngang), hai mắt
+    cách nhau một con mắt, tròng mắt TRÒN và chiếm khoảng 60% bề ngang mắt, mí trên che đỉnh tròng, đáy tròng chạm
+    mí dưới, lòng trắng lộ ở cả hai bên tròng. Tròng mắt là đĩa tròn quay theo hướng MẮT nhìn chứ không theo hướng
+    mặt: nhân vật quay đầu 3/4 mà nhìn vào máy quay thì tròng vẫn tròn trên khung (`iris_aspect` = cos góc nhìn chia
+    cho độ co ngang của mặt ở chỗ mắt). Nét mi trên là nét đậm nhất của khuôn mặt; tối đa hai đốm sáng trong tròng.
+    Mọi mảng của mắt cắt lùi vào trong đường bao mặt. Mảng bóng không được là hình có lỗ (vành tròng kín sẽ tô tối
+    cả tròng): mở vành thành hình chữ C.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
