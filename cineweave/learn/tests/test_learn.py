@@ -584,6 +584,65 @@ class TestAnimeRig(unittest.TestCase):
         out2 = finish.composite(ch, art, cam, 120, cam0=turn.T["cam"](1))
         np.testing.assert_array_equal(out, out2)                          # cùng khung thì hạt và tuyết giống hệt
 
+    def test_refine_pass_draws_thinner_outlines_in_the_colour_of_each_material(self):
+        """Bản hoàn thiện: nét bao của áo, khăn, da mang màu của chính chất liệu (không còn một màu gần đen chung) và
+        mảnh hơn bản tô màu; số nét và hình nét không đổi."""
+        turn, an = self.turn, self.an
+        art, _ = turn.art_at(120)
+        pal = turn.palette()
+        mats = dict(fill="fill", ink="ink")
+        u = turn.T["cam"](1)[2] / turn.RES[0]
+        a = turn.strokes_colour(art, pal, mats, u, skip=("blush",))
+        b = turn.strokes_colour(art, pal, mats, u, skip=("blush",), refine=True)
+        self.assertEqual(len(a), len(b))
+        ink = [(x, y) for x, y in zip(a, b) if x["mat"] == "ink"]
+        for x, y in ink:
+            np.testing.assert_array_equal(x["pts"], y["pts"])
+            self.assertLess(float(np.max(y["radius"])), float(np.max(x["radius"])))
+        tr = turn.trace_colours(pal)
+        cols = {y["color"] for _, y in ink}
+        for k in ("coat", "scarf", "skin"):
+            self.assertIn(tr[k], cols, k)
+            self.assertNotEqual(tr[k], pal["line"], k)
+        lum = lambda h: float(an._hx(h) @ np.array([0.30, 0.59, 0.11]))
+        for k in ("coat", "scarf", "mitt"):                               # nét màu sẫm hơn màu bóng của chất liệu
+            self.assertLess(lum(tr[k]), lum(pal[k][1]), k)
+        changed = sum(1 for x, y in ink if x["color"] != y["color"])
+        self.assertGreater(changed, 8)
+
+    def test_refine_cast_shadows_fall_only_on_materials_behind_the_caster(self):
+        """Bóng đổ thêm của bản hoàn thiện: khăn đổ bóng lên áo, đúng màu bóng của hồ sơ; da và tóc không bị đổi (bóng tóc
+        mái trên trán đã có trong hình vẽ); không tầng bóng nào rơi lên chất liệu nằm trước vật đổ bóng."""
+        import finish
+        turn = self.turn
+        art, _ = turn.art_at(120)
+        cam = turn.T["cam"](120)
+        res = (540, 960)
+        M, tone = finish.mattes(art, cam, res)
+        pal = turn.palette()
+        ch = np.zeros((res[1], res[0], 4), np.uint8)
+        for k, m in M.items():
+            v = pal.get(k, "#808080")
+            ch[m, :3] = (finish._rgb(v if isinstance(v, str) else v[0]) * 255).astype(np.uint8)
+            ch[m, 3] = 255
+        quiet = dict(rim=0, soft=0, wrap=0, diffusion=0, bloom=0, grain=0, vignette=0, hair_glow=0, blush=0, grade=0,
+                     hair_grad=0, ambient=0, glow=0)
+        base = finish.composite(ch, art, cam, 120, cam0=turn.T["cam"](1), opts=quiet).astype(int)
+        cast = finish.composite(ch, art, cam, 120, cam0=turn.T["cam"](1),
+                                opts=dict(quiet, cast=1.0, deep=0.45, pal=pal)).astype(int)
+        diff = np.abs(cast - base).sum(axis=2) > 12
+        self.assertGreater(int((diff & M["coat"]).sum()), 300)            # khăn và tóc đổ bóng lên áo
+        for k in ("skin", "hair", "white", "iris"):
+            self.assertEqual(int((diff & M[k]).sum()), 0, k)
+        self.assertEqual(int((diff & ~(ch[..., 3] > 0)).sum()), 0)        # phông không đổi
+        self.assertTrue((cast <= base + 1).all())                         # chỉ làm tối, không làm sáng
+        order = finish.order_map(art, cam, res)
+        self.assertGreater(float(order[M["scarf"]].mean()), float(order[M["coat"]].mean()))   # khăn vẽ sau áo: nằm trước
+        ys, xs = np.where(diff & M["coat"] & (tone == 0))
+        got = cast[ys, xs].mean(axis=0)
+        want = finish._rgb(pal["coat"][1]) * 255
+        self.assertLess(float(np.abs(got - want).max()), 40.0)            # bóng đổ gần màu bóng của áo trong hồ sơ
+
     def test_far_eye_is_narrower_in_three_quarter_view(self):
         H, e = self.C.H, self.C.H.face["eye"]
         for yaw in (25, 35, 45):

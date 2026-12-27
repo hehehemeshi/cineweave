@@ -423,6 +423,12 @@ python turn.py render --pass colour --jobs 4 --force
   gần (trước đây biến mất hẳn). Ba video mẫu đã xuất lại (không có khung nhảy); bảng trước và sau:
   `samples/anime_turn_motion_v7.jpg`. Người dùng trả lời "Chuyển động đúng rồi": chuyển động cả cảnh đã được nhận.
   Lời đăng (tiêu đề, hook, mô tả, thẻ): `POST` trong `studio/turn.py`, bản in ở `samples/anime_turn_post.md`.
+- **Bản hoàn thiện, lớp thứ ba (2026-12-27)**: người dùng chọn "Đi nét sạch, hoàn thiện". `python turn.py render --pass
+  refine` giữ nguyên hình vẽ và chuyển động đã duyệt, chỉ đổi nét và bóng: nét bao mang màu của từng chất liệu và mảnh
+  hơn; bóng đổ của khăn, tóc, mặt, găng lên chất liệu nằm sau nó (đúng màu bóng của hồ sơ); một tầng bóng sâu sát mép
+  vật che; hết viền nhạt quanh cả người. Mẫu: `samples/anime_turn_refine.mp4`, bảng so sánh
+  `samples/anime_turn_refine_v8.jpg`, bản quét phác sang hoàn thiện `samples/anime_turn_sketch_wipe_refine.mp4`.
+  Chưa được duyệt.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

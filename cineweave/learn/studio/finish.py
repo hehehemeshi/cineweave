@@ -285,6 +285,25 @@ def mattes(art, cam, res):
     return {k: (idm == i + 1) for i, k in enumerate(keys)}, tn
 
 
+def order_map(art, cam, res):
+    """Với mỗi điểm ảnh: số thứ tự vẽ (từ 1) của mảng tô nằm trên cùng. Mảng vẽ sau che mảng vẽ trước, nên số lớn hơn
+    nghĩa là nằm gần người xem hơn."""
+    W, Hh = res
+    sc = W / cam[2]
+    im = Image.new("I", (W, Hh), 0)
+    d = ImageDraw.Draw(im)
+    n = 0
+    for it in art.items:
+        if it["k"] != "fill" or it["col"] == "blush":
+            continue
+        p = np.asarray(it["pts"], float)
+        if len(p) < 3:
+            continue
+        n += 1
+        d.polygon(list(zip(((p[:, 0] - cam[0]) * sc + W / 2).tolist(), (Hh / 2 - (p[:, 1] - cam[1]) * sc).tolist())), fill=n)
+    return np.asarray(im, np.int32)
+
+
 def _shift(a, dx, dy):
     """a dịch đi (dx, dy) điểm ảnh (x sang phải, y xuống dưới), nội suy tuyến tính, ngoài biên = 0."""
     return ndi.shift(a, (dy, dx), order=1, mode="constant", cval=0.0)
@@ -328,6 +347,17 @@ def _snow_layer(f, res, cam, n, size, speed, seed, blur, k):
 DEFAULT = dict(rim=0.80, rim_w=0.0036, soft=0.20, wrap=0.10, diffusion=0.09, bloom=0.30, grain=0.0035, vignette=0.14,
                hair_glow=0.20, blush=0.55, grade=1.0,
                hair_grad=0.30, ambient=0.14, glow=0.8)
+DEFAULT.update(cast=0.0, deep=0.0, wrap_lit=0.0, pal=None)
+# Các bước thêm của bản hoàn thiện (lớp 'refine'): bóng đổ của chất liệu nằm trên lên chất liệu nằm dưới (tóc lên mặt và
+# khăn, khăn lên áo, mặt lên khăn, găng và viền lông lên áo), một tầng bóng sâu hẹp sát mép vật che, ánh hắt của nền chỉ
+# còn ở phía đón nắng (hết viền nhạt quanh cả người như hình dán). pal = bảng màu, để bóng thêm đúng màu bóng của hồ sơ.
+REFINE = dict(cast=1.0, deep=0.45, wrap_lit=1.0, rim=0.70)
+# (chất liệu đổ bóng, chất liệu nhận bóng, khoảng đổ theo chiều cao khung). Tóc KHÔNG đổ thêm lên da: bóng tóc mái trên
+# trán và bóng cằm trên cổ đã được dựng trong hình vẽ, đổ thêm lần nữa sinh ra các vệt mảnh cạnh bóng cũ.
+CAST = ((("hair", "hair_glow"), ("coat", "scarf", "mitt", "trim"), 0.0125),
+        (("scarf", "scarf_stripe"), ("coat", "mitt", "trim"), 0.0105),
+        (("skin",), ("scarf", "coat"), 0.0070), (("mitt",), ("coat", "trim"), 0.0075), (("trim",), ("mitt", "coat"), 0.0045))
+SHADOW_TINT = dict(skin="#f1c2b4", coat="#c56a7c", scarf="#a7c4d8", mitt="#a7c4d8", trim="#d9d0e6", hair="#a995b8")
 
 
 def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
@@ -382,6 +412,38 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
         amb = amb / amb.max()
         C = _mix(C, C * amb, np.full((Hh, W), o["ambient"], np.float32))
 
+    # ---- 2d. bản hoàn thiện: bóng đổ thêm ở khâu ghép, mép cứng như bóng cel vẽ tay. Một chất liệu chỉ đổ bóng lên
+    #          chất liệu KHÁC nằm SAU nó (thứ tự vẽ), nên tóc sau gáy không đổ bóng lên cổ hay khăn che nó.
+    if o["cast"]:
+        ordm = order_map(art, cam, res)
+        pal = o["pal"] or {}
+
+        def ratio(k, power=1.0):
+            v = pal.get(k)
+            if isinstance(v, (list, tuple)) and len(v) > 1:
+                return (_rgb(v[1]) / np.maximum(_rgb(v[0]), 1e-3)) ** power
+            return _rgb(SHADOW_TINT.get(k, "#b8a8c8")) ** power
+
+        for src, onto, dist in CAST:
+            cm = np.clip(sum(get(k) for k in src), 0, 1) > 0.5
+            if not cm.any():
+                continue
+            for frac, deep in ((1.0, False), (0.28, True)):
+                if deep and not o["deep"]:
+                    continue
+                d = dist * Hh * frac
+                sh = ndi.shift(np.where(cm, ordm, 0), (Lp[1] * -d, Lp[0] * -d), order=0, mode="constant", cval=0)
+                m = _blur(((sh > ordm) & ~cm).astype(np.float32), 0.8)
+                m = np.clip((m - 0.5) * 4 + 0.5, 0, 1)
+                for k in onto:
+                    w = m * get(k)
+                    if not w.any():
+                        continue
+                    if deep:
+                        C = _mix(C, C * ratio(k, 0.55), w * o["deep"])
+                    else:
+                        C = _mix(C, C * ratio(k), w * (tone == 0) * o["cast"])
+
     # ---- 3. bóng mềm chồng lên bóng cel: tối và lạnh dần về mép khuất sáng và về phía dưới khung
     d2 = 0.020 * Hh
     inner = _blur(_shift(A, Lp[0] * d2, Lp[1] * d2), 0.012 * Hh)   # chỗ còn "thịt" ở phía khuất sáng
@@ -397,6 +459,12 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
     # ---- 4. ánh hắt của nền lên mép nhân vật
     if o["wrap"]:
         wrapm = np.clip(_blur(1 - A, 0.005 * Hh) * 1.4, 0, 1) * A
+        if o["wrap_lit"]:                           # chỉ mép quay về nguồn sáng mới nhận ánh hắt
+            ab = _blur(A, 0.006 * Hh)
+            gy, gx = np.gradient(ab)
+            nn = np.sqrt(gx * gx + gy * gy) + 1e-6
+            facing = np.clip(-(gx * Lp[0] + gy * Lp[1]) / nn, 0, 1)
+            wrapm = wrapm * (1 - o["wrap_lit"] + o["wrap_lit"] * (0.15 + 0.85 * facing))
         C = _mix(C, _screen(C, _blur(bg, 0.03 * Hh)), wrapm * o["wrap"])
 
     # ---- 5. ánh sáng viền ở mép quay về mặt trời

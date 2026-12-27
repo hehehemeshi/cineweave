@@ -76,6 +76,7 @@ python turn.py render --pass sketch --jobs 4 --force
 python turn.py render --pass colour --jobs 4 --force
 python turn.py still 120 --pass film --to /path/f120.png    # film finish: one still first, always
 python turn.py render --pass film --jobs 4 --force
+python turn.py render --pass refine --jobs 4 --force           # third pass: coloured thin lines + cast shadows
 ```
 
 Frames go to `out/turn_<pass>_frames/`, the mp4 to `out/`. A full colour render is about 50 minutes with 4 jobs;
@@ -101,6 +102,15 @@ numpy over a painted, out-of-focus background (see 5c).
 - **Limbs are not symmetric tubes**: use `solid.limb2` with the outer and inner bulges at different heights.
 - **A flying scarf tail is a ribbon with a roll angle**: it must show its back face (shadow tone) at one flip, and
   carry a fringe at the end.
+
+## 5b2. Refine pass (third pass, 2026-12-27)
+
+`--pass refine` keeps the approved drawings and motion and changes only line and shadow: outlines take a darkened
+shadow colour of their own material (`turn.trace_colours`) at `REFINE_LINE` width; `finish.REFINE` adds cast shadows
+between materials, a narrow deep tone at the occluding edge and a light wrap on the sun side only. A material casts
+only onto a DIFFERENT material drawn EARLIER (`finish.order_map`); shadow colours come from the profile palette.
+Do not add per-fill edge shadows (hidden construction fills show up as boxes) or hair-onto-skin cast shadows (they
+leave slivers beside the drawn bang shadows). Check stills at full size in at least three poses before the full render.
 
 ## 5c. Detail and film finish (from the second 2026-12-26 study)
 

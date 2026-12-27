@@ -228,6 +228,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     giữa thì cẳng tay lẫn bàn tay nhảy ra sau thân trong MỘT khung. Cắt khúc tay tại chỗ nó đi qua mặt phẳng trục thân:
     phần gần cổ tay vẫn vẽ trước thân và ngắn dần; bàn tay theo cổ tay; mép cắt không viền nét. Soát chuyển động: đo phần
     nhìn thấy của từng bộ phận (sau khi các hình vẽ sau che) qua từng khung, chỗ tụt đột ngột là chỗ nhảy lớp.
+50. **Bản hoàn thiện là lớp thứ ba, không sửa hình đã duyệt** (`--pass refine`, sau phác và tô màu): cùng danh sách hình,
+    cùng chuyển động; chỉ đổi nét và bóng. (a) Nét màu: nét bao của một mảng lấy màu bóng của chính chất liệu, kéo sẫm
+    và đậm lên (`trace_colours`), nét mảnh hơn (`REFINE_LINE`); nét da pha nửa màu nét chung để nét hàm còn đọc rõ.
+    (b) Bóng đổ giữa các chất liệu thêm ở khâu ghép: vật đổ bóng phải là chất liệu KHÁC và được VẼ SAU vật nhận bóng
+    (`finish.order_map`), nếu không tóc sau gáy đổ bóng lên cổ và khăn. Màu bóng lấy từ hồ sơ (tỉ số màu bóng / màu nền)
+    để khớp bóng cel đã vẽ. (c) Một tầng bóng sâu hẹp sát mép vật che. (d) Ánh hắt của nền chỉ ở mép đón nắng, hết viền
+    nhạt quanh cả người. Hai cách đã thử và bỏ: bóng mép theo từng MẢNG tô (các mảng dựng hình ẩn hiện ra thành khối
+    vuông trên tóc) và tóc đổ thêm bóng lên da (sinh vệt mảnh cạnh bóng tóc mái đã vẽ sẵn).
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
