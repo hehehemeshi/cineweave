@@ -100,3 +100,22 @@ xem thấy, và `check()` của file phim phải chạy nó trên **mọi khung*
 - tay giật quá 45 độ trong một khung: làm mượt góc tay trong từng đoạn giữa hai lần cắt cảnh.
 
 Phép kiểm tra này chỉ thấy bộ xương. Sau khi nó đạt vẫn phải soi khung hình ở cỡ thật quanh mọi đoạn đổi động tác.
+
+## Vòng nhảy lặp theo nhạc đổi nhịp (từ phim `dance.py`)
+
+- Viết **một bản đồ nhịp** `SEGS = [(số phách, số khung mỗi phách)]` và cho cả nhạc (`music.jingle_build`) lẫn điệu
+  nhảy đọc nó (`music.tempo_map`). Tính thời gian theo phách (`beat_frame`, `unit_at`), không theo số khung, để đổi
+  nhịp hay đổi số hình/giây không phải viết lại động tác.
+- Cấu trúc người dùng đã duyệt: chậm, một đoạn trống chuyển, cao trào nhanh hơn và dài, đi xuống, kết, rồi mới lặp.
+  Nhịp đoạn kết phải bằng nhịp đoạn mở để mối nối không giật. Không phát lại cùng một câu nhạc hai lần liền nhau và
+  không mở cao trào bằng nửa sau của đoạn chậm; muốn dài thì lặp điệp khúc ở giọng cao hơn một cung.
+- Mỗi phách một dáng khoá; làm mượt **vòng tròn** (dáng cuối nối dáng đầu). Phần mềm bám theo (chuông mũ, tóc, gấu váy)
+  mô phỏng qua ba vòng rồi lấy vòng cuối. Tuyết, lấp lánh và đuôi vang của nhạc cũng phải tuần hoàn theo độ dài phim.
+- Giữ góc mỗi tay trong một khoảng cố định và nội suy thẳng; nội suy theo đường ngắn nhất làm tay quay vòng qua thân.
+  Đổi dáng lớn thì cho thời gian chuyển dài hơn.
+- Cú đá: chân trụ thẳng, chân đá thẳng sang bên; gối trụ gập và chân nhấc thấp bị người dùng chê là dáng kì.
+- `check()` phải soát thêm bước nhảy ở mối nối vòng lặp (không lớn hơn bước lớn nhất trong phim).
+- Gửi nhạc cho người dùng nghe và chọn trước khi dựng dài; mỗi lần đổi độ dài nhạc là một lần render lại bản nháp.
+- 60 hình/giây ở 1080x1920 mất khoảng 9 giờ trên máy 4 nhân. Tác vụ nền bị dừng sau 2 giờ và tiến trình tách rời
+  chết khi phiên nghỉ, nên chạy `render` thành từng lượt nền 2 giờ (nó tự làm tiếp từ khung còn thiếu). Máy CPU của
+  Kaggle chậm gấp đôi; `learn/samples/jingle_loop_render.ipynb` là bản chạy trên Colab, lưu khung vào Drive.
