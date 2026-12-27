@@ -82,6 +82,9 @@ P = {
     "bowerdoor_dawn": dict(like="bowerdoor", cold=(0.98, 0.90, 0.82), dim=(0.92, 0.84, 0.80)),
     "bowerdoor_shut_dawn": dict(like="bowerdoor", closed=True, cold=(0.98, 0.90, 0.82), dim=(0.92, 0.84, 0.80)),
     "gallows": dict(src="comic-v12/bg_gallows.jpg", top=0.0, bottom=0.0, ground=None, ember=0.35),
+    # s3-2: đại sảnh sáng sớm (cửa ra sân bên trái) và chiếc bàn của lãnh chúa
+    "hall": dict(src="comic-v13/bg_hall.jpg", top=0.0, bottom=0.0, ground=None, straw=True),
+    "dais": dict(src="comic-v13/bg_dais.jpg", top=0.0, bottom=0.0, ground=None, pale=0.62, straw=True, lift=1.4, deep=(48, 44, 42)),
     "postern": dict(src="comic-v11/bg_postern.jpg", top=0.0, bottom=0.0, ground=None, murk=(0.60, 0.48, 0.42)),
     "stair_torch": dict(src="comic-v11/bg_stair_torch.jpg", top=0.0, bottom=0.0, ground=None, ember=0.40),
 }
@@ -576,6 +579,12 @@ def build(name):
         ext = repaint(ext, p["palette"])
     if p.get("ember"):
         ext = ember(ext, p["ember"])
+    if p.get("pale"):                                                      # ánh nắng vẽ vàng gắt: đưa về màu kem như phông hall
+        f = ext.astype(np.float32)
+        top3 = f.max(2, keepdims=True)
+        tame = f * (1 - p["pale"]) + top3 * np.array((0.70, 0.93, 1.0), np.float32) * p["pale"]
+        warm = np.clip((f[..., 2:] - f[..., :1]) / 40, 0, 1) * (f[..., 1:2] <= f[..., 2:] + 2)
+        ext = np.clip(f * (1 - warm) + tame * warm, 0, 255).astype(np.uint8)
     if p.get("murk"):
         H, W = ext.shape[:2]
         if p.get("nosun"):                                                 # mặt trời và quầng hồng (u, v, bán kính; theo bề ngang) -> màu trời cùng dòng

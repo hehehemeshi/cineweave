@@ -332,7 +332,44 @@ def fell_head(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def gerwin_give(im):
+    """Vòng khăn trắng vẽ thừa dưới bàn tay chống đất: xoá, chừa lại các ngón."""
+    wipe(im, [(280, 1378), (345, 1352), (453, 1350), (457, 1384), (461, 1395), (456, 1408), (441, 1417), (435, 1432), (436, 1449), (449, 1457), (455, 1466), (470, 1473),
+              (489, 1472), (503, 1465), (514, 1444), (526, 1420), (537, 1394), (541, 1394), (534, 1428), (522, 1448), (523, 1460), (533, 1470), (547, 1471),
+              (558, 1466), (571, 1452), (582, 1428), (600, 1406), (640, 1413), (682, 1408), (686, 1385), (740, 1385), (740, 1491), (260, 1491)])
+    near = im[1390:, 420:600]
+    paper = (np.abs(near[..., :3] - np.array((222, 240, 250), np.float32)).max(2) < 34).astype(np.uint8)
+    near[..., 3] *= 1 - cv2.GaussianBlur(paper.astype(np.float32), (0, 0), 0.5)
+    wipe(im, [(425, 1461), (600, 1461), (600, 1491), (425, 1491)])
+    stroke(im, [(541, 1392), (537, 1412), (533, 1432), (526, 1445)], 5)
+    return im, (0, 0)
+
+
+def ermyn_sink(im):
+    """Model phun một mảng xám như vết bầm lên mặt: trả về màu da, giữ nguyên nét mực."""
+    skin = np.array((184, 212, 246), np.float32)
+    m = cv2.GaussianBlur(poly(im.shape, [(722, 205), (742, 178), (780, 158), (930, 160), (935, 235), (912, 265), (880, 300), (838, 345), (800, 350), (770, 330), (728, 262)]), (0, 0), 1.2)
+    y = im[..., :3].mean(2)
+    grey = np.clip((66 - (im[..., 2] - im[..., 0])) / 22, 0, 1)
+    new = skin * np.clip(y / 128, 0, 1)[..., None]
+    a = (grey * m)[..., None]
+    im[..., :3] = im[..., :3] * (1 - a) + new * a
+    return im, (0, 0)
+
+
+def gerwin_hurt(im):
+    """Vết thương trên vai: bỏ các giọt máu chảy, chỉ để một vết thấm sẫm."""
+    cloth = im[700, 470, :3].copy()
+    paint(im, [(434, 480), (456, 462), (556, 462), (556, 650), (425, 690)], cloth)
+    paint(im, [(412, 546), (436, 546), (436, 572), (412, 572)], cloth)
+    t = np.linspace(0, 2 * np.pi, 90, endpoint=False)
+    r = 1 + 0.10 * np.sin(3 * t + 1) + 0.07 * np.sin(5 * t) + 0.04 * np.sin(9 * t + 2)
+    for k, colour in ((1.0, (48, 50, 128)), (0.72, (28, 30, 92))):
+        paint(im, np.stack([484 + 50 * k * r * np.cos(t), 545 + 62 * k * r * np.sin(t)], 1), colour)
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))

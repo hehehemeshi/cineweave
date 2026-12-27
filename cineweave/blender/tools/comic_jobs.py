@@ -943,6 +943,23 @@ RUNS["s3-3-b"] = [[
         "soft light." + NIGHT, 720, 1280),
 ]]
 
+# Vẽ lại các tấm hỏng của s3-2: hai cổ tay rời nhau, mất dây trói, mặt cậu bé thành tranh thiếu nhi
+SRC["gerwin_block"] = "comic-v13/gerwin_block.jpg"
+SRC["gerwin_hurt"] = "comic-v13/gerwin_hurt.jpg"
+ROPE = (" His two wrists stay tied tightly together with the same brown rope, exactly as in the picture, both hands side by side. No armour plate on his "
+        "shoulders, no sword.")
+RUNS["s3-2-c"] = [[
+    job("gerwin_bound", "gerwin_block", "Draw this same man walking slowly to the right in three-quarter view, his head up, his face hard and calm, his "
+        "mouth closed, looking to the right. He holds his two tied hands low in front of his belly." + ROPE + SAME_G),
+    job("gerwin_lunge", "gerwin_block", "Draw this same man throwing his whole weight forward to the right, his body leaning far to the right, one knee "
+        "bent deep and the other leg stretched out behind him, pushing his two tied fists out in front of him to the right, his teeth clenched, "
+        "looking to the right." + ROPE + SAME_G),
+    job("wulfric_bread", "wulfric_bed", "Change only the pose of the boy and the bed. The boy now sits up straight, awake, with a small happy open-mouthed "
+        "smile, looking to the right, one hand held out in front of him to the right with the palm up, the other hand on the fur coverlet. His eyes are "
+        "small and natural with the same thin brows, exactly as in the picture; not a cartoon face." + PALLET + SAME_BOY
+        + " Plain cream paper background, no text.", 1056, 704),
+]]
+
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
     (Kaggle chỉ nhận mã nguồn dưới 1 MB). box = (x0, y0, x1, y1): chỉ gửi vùng đó, giữ nguyên cỡ (cho các bản vẽ lại một

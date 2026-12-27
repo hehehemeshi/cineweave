@@ -74,6 +74,8 @@ CH = {
                                               "gerwin_climb", "gerwin_freeze", "gerwin_hold", "gerwin_laydown", "gerwin_held", "embrace", "odric_murmur",
                                               "soldier_grip", "wulfric_cry", "gateward")},
     # cảnh s3-1 (chập tối tới rạng sáng ngày cuối, buồng tháp)
+    **{n: (f"comic-v13/{n}.jpg", []) for n in ("gerwin_bound", "gerwin_block", "gerwin_lunge", "gerwin_hurt", "gerwin_give", "wulfric_pallet", "wulfric_bread",
+                                               "ermyn_kneel_cup", "ermyn_accuse", "ermyn_palm", "ermyn_give", "ermyn_call", "ermyn_sink")},
     **{n: (f"comic-v12/{n}.jpg", []) for n in ("ragnald_give", "ragnald_torn", "ragnald_go", "odric_powder", "odric_leave", "hands_powder",
                                               "lantern", "hanging", "ermyn_cup", "ermyn_doze", "ermyn_fright", "ermyn_hide", "ermyn_verdict",
                                               "ermyn_window", "wulfric_sour", "fell_howl", "fell_growl", "fell_head")},
@@ -227,7 +229,7 @@ def fill(im, parts):
 
 # tên hình -> (tâm mắt, bán kính): lông trắng của Fell trong các bản vẽ mới trắng hơn bản Fell ngồi, mắt đỏ hơn; đưa về cùng màu
 # tên hình -> (ô quanh đầu theo tỉ lệ ảnh gốc, hệ số nhân màu BGR): tóc vàng vẽ tươi hơn bản wulfric_bed, đưa về cùng màu
-HAIR = {"wulfric_sleep": ((0.18, 0.31, 0.32, 0.48), (0.743, 0.768, 0.812))}
+HAIR = {n: ((0.18, 0.31, 0.32, 0.48), (0.743, 0.768, 0.812)) for n in ("wulfric_sleep", "wulfric_pallet")}
 
 
 def hair(im, box, where, k):

@@ -22,21 +22,26 @@ TALL = {"ermyn_kneel_cup": 0.66, "ermyn_palm": 0.64, "ermyn_give": 0.66, "ermyn_
         "ermyn_tell": 0.93, "ermyn_grief": 0.93, "ermyn_cold": 0.93, "ragnald_talk": 1.07, "ragnald_torn": 1.06, "ragnald_box": 1.30,
         "ragnald_bind": 0.76, "ragnald_weep": 0.66, "odric_murmur": 0.90, "odric_slack": 0.91, "odric_seize": 0.93, "odric_strike": 1.02,
         "odric_pinned": 0.60, "odric_rage": 0.42, "odric": 0.91, "odric_mule": 1.04, "gerwin_bound": 1.0, "gerwin_block": 0.97,
-        "gerwin_lunge": 0.86, "gerwin_hurt": 0.60, "gerwin_give": 0.60, "wulfric_pallet": 0.33, "wulfric_weakp": 0.33, "wulfric_bread": 0.44,
+        "gerwin_lunge": 0.86, "gerwin_hurt": 0.60, "gerwin_give": 0.60, "wulfric_pallet": 0.33, "wulfric_pallet": 0.33, "wulfric_bread": 0.44,
         "wulfric_fall": 0.38, "soldier_rest": 1.05, "soldier_rest_k": 1.05, "soldier_c": 1.127, "soldier_c_n": 1.127, "soldier_grip": 1.0,
         "folk_old": 0.90, "folk_man": 0.99, "decoy": 0.93, "hanging": 1.55, "cup": 0.075}
 SUB = {"ermyn_kneel_cup": "ermyn_kneel", "ermyn_palm": "ermyn_touch", "ermyn_give": "ermyn_kneel", "ermyn_call": "ermyn_cold", "ermyn_sink": "ermyn_kneel",
        "ermyn_accuse": "ermyn_beg", "ragnald_box": "ragnald_order", "ragnald_bind": "ragnald_give", "ragnald_weep": "ragnald_give", "odric_slack": "odric",
        "odric_seize": "odric_murmur", "odric_strike": "odric_cry", "odric_pinned": "odric_cry", "odric_rage": "odric_cry", "gerwin_bound": "gerwin_held",
        "gerwin_block": "gerwin_held", "gerwin_lunge": "gerwin_strike", "gerwin_hurt": "gerwin_wake", "gerwin_give": "gerwin_wake",
-       "wulfric_pallet": "wulfric_sleep", "wulfric_weakp": "wulfric_weak", "wulfric_bread": "wulfric_bed", "wulfric_fall": "child_stand",
+       "wulfric_pallet": "wulfric_sleep", "wulfric_pallet": "wulfric_weak", "wulfric_bread": "wulfric_bed", "wulfric_fall": "child_stand",
        "soldier_rest": "soldier_c", "soldier_rest_k": "soldier_c_n", "folk_old": "wife_stand", "folk_man": "gateward"}
 
 
 def build():
     st = Stage(NAME, fps=FPS, res=RES, samples=4, layers=48)
     sc, L = st.sc, st.lines
-    hold, eye, span = st.hold, st.eye, st.span
+    hold, span = st.hold, st.span
+
+    def eye(f, pl, u, v, w, **kw):
+        """Đặt máy, không cho khung thò ra ngoài mép trên, mép dưới của phông đứng (tranh cao đúng 16:9)."""
+        st.eye(f, pl, u, min(max(v, w / 2 + 0.002), 0.998 - w / 2) if pl in (hall, dais) else v, w, **kw)
+
     have = lambda n: n if (ART / "ch" / f"{n}.png").exists() else SUB[n]
     plate = lambda n, sub: st.plate(n if (ART / "bg" / f"{n}.jpg").exists() else sub)
     A = [span(ln) for ln in L]
@@ -48,7 +53,7 @@ def build():
     dais = plate("dais", "bowerdoor_dawn")
     U = 0.50                                                              # người đứng giữa sàn sảnh (v khoảng 0,86)
     H, B, N = fig(hall, U, SUN), fig(hall, U, BACK), fig(hall, U, NOON)
-    BED, KN = (0.690, 0.930), (0.440, 0.965)                              # đệm rơm; chỗ Ermyn quỳ
+    BED, KN = (0.690, 0.865), (0.440, 0.890)                              # đệm rơm; chỗ Ermyn quỳ
     DOOR = (0.205, 0.800)                                                 # ngưỡng cửa ra sân
 
     def fire(f0, f1, s=0.20):
@@ -69,12 +74,12 @@ def build():
     # ================= sh1 (12s): mặt trời mọc: đại sảnh đầy người; Wulfric nằm trên đệm rơm, Ermyn quỳ bên cạnh ôm Chén
     fire(1, 252)
     crowd(1, 252)
-    boy(H, "wulfric_weakp", 1, 252)
+    boy(H, "wulfric_pallet", 1, 252)
     hold(H("ermyn_kneel_cup"), 1, 252, *KN, sway=0.06, breathe=0.004)
     eye(1, hall, 0.480, 0.400, 0.900)
     eye(88, hall, 0.500, 0.600, 0.860)
-    eye(89, hall, 0.580, 0.800, 0.560)
-    eye(144, hall, 0.600, 0.810, 0.480)
+    eye(89, hall, 0.580, 0.738, 0.560)
+    eye(144, hall, 0.600, 0.748, 0.480)
 
     # ================= sh2 (9s): hai lính giải Gerwin vào; ngoài cửa là giá treo cổ
     G0, G1 = 186, 222
@@ -96,7 +101,7 @@ def build():
     C3 = b3 + 6
     fire(253, C3)
     crowd(253, C3)
-    boy(H, "wulfric_weakp", 253, C3)
+    boy(H, "wulfric_pallet", 253, C3)
     RG, EG = (0.700, 0.845), (0.450, 0.880)
     hold(H("ragnald_talk", key="rt3"), 253, C3, *RG, talk=[L[2]], sway=0.12)
     hold(H("ermyn_kneel_cup", key="ek3"), 253, a3 - 6, *KN, sway=0.06, breathe=0.004)
@@ -112,7 +117,7 @@ def build():
 
     UD = 0.56
     X, Y = fig(dais, UD, SUN), fig(dais, UD, BACK)
-    TOP = (0.500, 0.640)                                                  # chỗ đặt chén trên mặt bàn
+    TOP = (0.480, 0.655)                                                  # chỗ đặt chén trên mặt bàn
     ED, OD, RD = (0.235, 0.880), (0.780, 0.880), (0.640, 0.900)
     def cup(f0, f1):
         c = X("cup", key=f"cup{f0}")
@@ -201,14 +206,14 @@ def build():
     st7.show(S2).cut(S2).at(S2, 0.470, 0.870, tilt=2).at(S2 + 7, 0.400, 0.865, tilt=-3).at(S2 + 12, 0.370, 0.865, tilt=-6).at(S3 - 1, 0.370, 0.865, tilt=-6).show(S3, False)
     eye(S2, hall, 0.320, 0.640, 0.560)
     eye(S3 - 1, hall, 0.315, 0.640, 0.500)
-    hold(H("wulfric_fall"), S2, 1330, 0.560, 0.930, sway=0.3, beat=5)
+    hold(H("wulfric_fall"), S2, 1330, 0.580, 0.895, sway=0.3, beat=5)
     lu = H("gerwin_lunge")
     lu.show(S3).cut(S3).at(S3, 0.230, 0.860).at(S3 + 8, 0.330, 0.880, tilt=3).at(S4 - 1, 0.390, 0.900, tilt=6).show(S4, False)
     fa = H("odric_strike", key="fall")
     fa.show(S3).cut(S3).at(S3, 0.440, 0.865).at(S3 + 8, 0.500, 0.880, tilt=8).at(S4 - 1, 0.560, 0.940, tilt=34).show(S4, False)
     eye(S3, hall, 0.370, 0.660, 0.580)
     eye(S4 - 1, hall, 0.420, 0.690, 0.560)
-    PN = (0.440, 0.930)
+    PN = (0.440, 0.875)
     M1, R1 = A[8][0] + 62, A[9][0] + 58                                   # giữa hai mốc này là cận mặt odric_rage
     for i, (f0, f1) in enumerate(((S4, M1), (R1 + 1, 1644))):
         hold(H("odric_pinned", key=f"pin{i}"), f0, f1, *PN, talk=[L[8 + i]], sway=0.25, beat=6)
@@ -220,8 +225,8 @@ def build():
     (a8, b8), (a9, b9) = A[8], A[9]
     M0 = a8 + 22                                             # "I counselled you on up to the well that night"
     RAGE = (0.330, 0.930)
-    eye(1309, hall, 0.430, 0.720, 0.560)
-    eye(M0 - 1, hall, 0.400, 0.760, 0.440, soft=0.2)
+    eye(1309, hall, 0.430, 0.680, 0.560)
+    eye(M0 - 1, hall, 0.400, 0.705, 0.440, soft=0.2)
     yard = st.plate("yard_night")
     Z = fig(yard, 0.20, (0.40, 0.44, 0.58))
     hold(Z("odric_mule"), M0, M1, 0.590, 0.930, sway=0.12)
@@ -248,24 +253,24 @@ def build():
     T1, T2 = 1712, 1790                                                   # "And by sunset, Wulfric would die"
     fire(1645, 1956)
     crowd(1645, 1956)
-    GS = (0.500, 0.950)
+    GS = (0.500, 0.885)
     hold(H("gerwin_hurt"), 1645, T1 - 1, *GS, flip=True, sway=0.10)
-    hold(H("ermyn_palm", key="ep1"), 1645, T1 - 1, 0.270, 0.960, sway=0.08)
-    eye(1645, hall, 0.400, 0.740, 0.600)
-    eye(T1 - 1, hall, 0.400, 0.760, 0.480)
-    boy(H, "wulfric_weakp", T1, 1956)
+    hold(H("ermyn_palm", key="ep1"), 1645, T1 - 1, 0.270, 0.892, sway=0.08)
+    eye(1645, hall, 0.400, 0.678, 0.600)
+    eye(T1 - 1, hall, 0.400, 0.698, 0.480)
+    boy(H, "wulfric_pallet", T1, 1956)
     hold(H("ermyn_palm", key="ep2"), T1, T2, KN[0] + 0.040, KN[1] + 0.010, sway=0.08)
-    eye(T1, hall, 0.590, 0.810, 0.500)
-    eye(T2, hall, 0.600, 0.815, 0.400)
-    GB, RK = (0.270, 0.955), (0.530, 0.955)
+    eye(T1, hall, 0.590, 0.748, 0.500)
+    eye(T2, hall, 0.600, 0.753, 0.400)
+    GB, RK = (0.270, 0.890), (0.530, 0.890)
     hold(H("gerwin_give"), T2 + 1, 1956, *GB, talk=[L[12]], sway=0.10)
     hold(H("ragnald_bind"), T2 + 1, 1956, *RK, talk=[L[11]], sway=0.10)
-    eye(T2 + 1, hall, 0.400, 0.730, 0.640)
-    eye(a11 + 14, hall, 0.400, 0.735, 0.600)
-    eye(a11 + 15, hall, RK[0] - 0.01, 0.760, 0.330, soft=0.4)
-    eye(b11 + 5, hall, RK[0] - 0.01, 0.755, 0.290, soft=0.4)
-    eye(b11 + 6, hall, GB[0] + 0.01, 0.790, 0.330, soft=0.4)
-    eye(b12 + 10, hall, GB[0] + 0.01, 0.785, 0.280, soft=0.4)
+    eye(T2 + 1, hall, 0.400, 0.668, 0.640)
+    eye(a11 + 14, hall, 0.400, 0.673, 0.600)
+    eye(a11 + 15, hall, RK[0] - 0.01, 0.698, 0.330, soft=0.4)
+    eye(b11 + 5, hall, RK[0] - 0.01, 0.693, 0.290, soft=0.4)
+    eye(b11 + 6, hall, GB[0] + 0.01, 0.728, 0.330, soft=0.4)
+    eye(b12 + 10, hall, GB[0] + 0.01, 0.723, 0.280, soft=0.4)
     hold(H("ermyn_cold", key="ec9"), b12 + 11, 1956, 0.800, 0.890, flip=True, sway=0.10)
     eye(b12 + 11, hall, 0.795, 0.660, 0.330, soft=0.4)
     eye(1956, hall, 0.795, 0.655, 0.280, soft=0.4)
@@ -274,9 +279,9 @@ def build():
     CUT10 = 2066
     fire(1957, 2292, s=0.14)
     crowd(1957, 2292)
-    boy(N, "wulfric_weakp", 1957, 2148)
+    boy(N, "wulfric_pallet", 1957, 2148)
     hold(N("ermyn_call"), 1957, CUT10 - 1, 0.360, 0.920, sway=0.08)
-    hold(N("gerwin_give", key="gg10"), 1957, 2292, 0.130, 0.950, scale=0.96, sway=0.10)
+    hold(N("gerwin_give", key="gg10"), 1957, 2292, 0.130, 0.885, scale=0.96, sway=0.10)
     eye(1957, hall, 0.480, 0.640, 0.820)
     eye(1995, hall, 0.480, 0.640, 0.780)
     CUPAT = (0.440, 0.640)
@@ -284,20 +289,20 @@ def build():
     eye(CUT10 - 1, hall, CUPAT[0] - 0.02, 0.650, 0.270, soft=0.5)
     flat.Glow(hall, *CUPAT, 0.10, color=(1.0, 0.86, 0.50), strength=0.0, depth=-0.6, name="fill").show(2004).level(2004, 0.0).show(CUT10, False)
     hold(N("ermyn_give"), CUT10, 2148, KN[0] + 0.020, KN[1], sway=0.06, breathe=0.003)
-    eye(CUT10, hall, 0.600, 0.810, 0.480)
-    eye(2148, hall, 0.620, 0.820, 0.360)
+    eye(CUT10, hall, 0.600, 0.748, 0.480)
+    eye(2148, hall, 0.620, 0.758, 0.360)
 
     # ================= sh11 (12s): thuốc độc sang Ermyn; cậu bé ngồi dậy đòi bánh; Ragnald quỳ, hai tay ôm mặt
     a14, b14 = A[14]
     B11 = a14 - 6
     hold(N("ermyn_sink"), 2149, 2292, KN[0] - 0.060, KN[1], sway=0.08, breathe=0.006, beat=14)
-    boy(N, "wulfric_weakp", 2149, B11 - 1)
+    boy(N, "wulfric_pallet", 2149, B11 - 1)
     boy(N, "wulfric_bread", B11, 2292, talk=[L[14]])
-    eye(2149, hall, 0.560, 0.800, 0.560)
-    eye(B11 - 1, hall, 0.430, 0.810, 0.360, soft=0.2)
-    eye(B11, hall, 0.760, 0.800, 0.420, soft=0.2)
-    eye(b14 + 8, hall, 0.760, 0.795, 0.380, soft=0.2)
-    hold(N("ragnald_weep"), b14 + 9, 2292, 0.930, 0.955, sway=0.12, beat=7)
+    eye(2149, hall, 0.560, 0.738, 0.560)
+    eye(B11 - 1, hall, 0.430, 0.748, 0.360, soft=0.2)
+    eye(B11, hall, 0.760, 0.738, 0.420, soft=0.2)
+    eye(b14 + 8, hall, 0.760, 0.733, 0.380, soft=0.2)
+    hold(N("ragnald_weep"), b14 + 9, 2292, 0.930, 0.890, sway=0.12, beat=7)
     eye(b14 + 9, hall, 0.560, 0.690, 0.860)
     eye(END, hall, 0.520, 0.640, 0.920)
 
