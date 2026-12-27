@@ -73,6 +73,9 @@ CH = {
                                               "ermyn_glad", "ermyn_beg", "ermyn_grief", "odric_cry", "gerwin_bow",
                                               "gerwin_climb", "gerwin_freeze", "gerwin_hold", "gerwin_laydown", "gerwin_held", "embrace", "odric_murmur",
                                               "soldier_grip", "wulfric_cry", "gateward")},
+    # cảnh s3-1 (chập tối tới rạng sáng ngày cuối, buồng tháp)
+    **{n: (f"comic-v12/{n}.jpg", []) for n in ("ragnald_give", "ragnald_torn", "ragnald_go", "odric_powder", "odric_leave", "hands_powder",
+                                              "lantern", "hanging")},
     "ragnald_ride": ("comic-v10/ragnald_ride.jpg", [(0.745, 0.745, 0.85, 0.856)]),      # đám bụi nhỏ sau vó ngựa: bỏ
 }
 
@@ -153,7 +156,8 @@ PLAIN = {"fell_nuzzle", "fell_limp", "fell_sit", "fell_stand", "fell_lie", "fell
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
 # ngả cam cũng tính là nền (ngọn lửa có viền mực kín nên không bị ăn vào). Quầng sáng thật do flat.Glow thêm lúc dựng.
-GLOW = {"odric_cry": [(0.0, 0.10, 0.34, 0.42)], "odric_lamp": [(0.0, 0.12, 0.42, 0.45)], "odric_stair": [(0.0, 0.06, 0.52, 0.45)],     # quầng sáng vẽ quanh đèn
+GLOW = {"odric_cry": [(0.0, 0.10, 0.34, 0.42)], "odric_lamp": [(0.0, 0.12, 0.42, 0.45)], "odric_stair": [(0.0, 0.06, 0.52, 0.45)],
+        "odric_leave": [(0.0, 0.38, 0.46, 0.66)], "lantern": [(0.0, 0.0, 1.0, 1.0)],     # quầng sáng vẽ quanh đèn
         "gerwin_axe": [(0.6139, 0.1706, 0.6243, 0.1840)],
         "gerwin_kneel": [(0.7252, 0.2915, 0.7333, 0.3039)],
         "gerwin_notch": [(0.4395, 0.1870, 0.4521, 0.2015)],                             # giấy ngả vàng sau lọn tóc trước trán
@@ -397,7 +401,7 @@ def matte(im, erase=()):
 
 
 # tóc đen dựng: giữa các ngọn tóc còn kẹt những đốm giấy nhỏ, lên phông đêm thành chấm sáng quanh đầu
-SPECKS = ("ragnald", "ragnald_bag", "ragnald_hope", "ragnald_ride", "ragnald_talk", "ragnald_order", "ragnald_cup")
+SPECKS = ("ragnald", "ragnald_give", "ragnald_torn", "ragnald_go", "ragnald_bag", "ragnald_hope", "ragnald_ride", "ragnald_talk", "ragnald_order", "ragnald_cup")
 
 
 def defringe(im, specks=False, reach=4):

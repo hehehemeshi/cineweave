@@ -76,6 +76,11 @@ P = {
                        palette=[((8, 8, 10), (8, 8, 10)), ((253, 253, 253), (214, 214, 210)), ((67, 108, 177), (206, 208, 208)),
                                 ((255, 249, 220), (168, 168, 172)), ((245, 180, 180), (168, 168, 172)), ((250, 70, 80), (168, 168, 172)),
                                 ((72, 82, 105), (88, 90, 100)), ((40, 47, 61), (40, 44, 54)), ((120, 125, 145), (120, 124, 134))]),
+    # s3-1: buồng tháp, cánh cửa khép (closed: vẽ thêm cánh cửa vào ô cửa mở); rạng sáng: hết ánh than, đá ngả xanh lạnh (cold)
+    "bowerdoor_shut": dict(like="bowerdoor", closed=True),
+    "bowerdoor_dawn": dict(like="bowerdoor", cold=(0.98, 0.90, 0.82), dim=(0.92, 0.84, 0.80)),
+    "bowerdoor_shut_dawn": dict(like="bowerdoor", closed=True, cold=(0.98, 0.90, 0.82), dim=(0.92, 0.84, 0.80)),
+    "gallows": dict(src="comic-v12/bg_gallows.jpg", top=0.0, bottom=0.0, ground=None, ember=0.35),
     "postern": dict(src="comic-v11/bg_postern.jpg", top=0.0, bottom=0.0, ground=None, murk=(0.60, 0.48, 0.42)),
     "stair_torch": dict(src="comic-v11/bg_stair_torch.jpg", top=0.0, bottom=0.0, ground=None, ember=0.40),
 }
@@ -484,12 +489,61 @@ def murk(ext, p):
     return (np.clip(dark * (1 - red) + f * red, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
 
 
+def close_door(im):
+    """Phông bowerdoor (720 x 1280): cánh cửa gỗ khép kín ô cửa, cùng màu gỗ và hai đai sắt cùng độ cao với cánh cửa đang mở."""
+    K, rng = 4, np.random.default_rng(8)
+    ox, oy = 340, 300
+    hole = [(101, 680), (101, 215), (108, 190), (122, 165), (145, 140), (165, 125), (190, 113), (215, 109), (235, 112), (255, 122), (275, 141),
+            (290, 165), (300, 195), (305, 235), (305, 702)]
+    P = lambda pts: np.round((np.array(pts, float) + (ox, oy)) * K).astype(np.int32)
+    big = cv2.resize(im, None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC)
+    wood = np.median(im[oy + 240:oy + 360, ox + 106:ox + 185].reshape(-1, 3).astype(float), axis=0)
+    ink = (6, 6, 8)
+    leaf = np.full_like(big, 0)
+    leaf[:] = wood
+    base = lambda x: 680 + (x - 101) * 22 / 204                             # chân cửa hơi chúc về bên phải
+    xs = np.linspace(101, 305, 8)
+    for i, x in enumerate(xs[:-1]):                                         # bảy tấm ván, đậm nhạt khác nhau một chút
+        cv2.fillPoly(leaf, [P([(x, 80), (xs[i + 1], 80), (xs[i + 1], 720), (x, 720)])], tuple(wood * (1 + 0.07 * (-1) ** i * rng.uniform(0.4, 1))))
+        for _ in range(7):                                                  # vân gỗ
+            gx, gy, n = x + rng.uniform(6, 23), rng.uniform(120, 640), rng.uniform(14, 60)
+            pts = [(gx + rng.uniform(-1.2, 1.2), gy + n * t) for t in (0, .33, .66, 1)]
+            cv2.polylines(leaf, [P(pts)], False, ink, round(1.3 * K), cv2.LINE_AA)
+    for x in xs[1:-1]:
+        cv2.polylines(leaf, [P([(x + 0.8 * np.sin(y / 37 + x), y) for y in range(90, 720, 12)])], False, ink, round(1.8 * K), cv2.LINE_AA)
+    for y in (378, 608):                                                    # hai đai sắt
+        band = [(101, y - 8), (296, y - 4), (301, y + 3), (296, y + 11), (101, y + 9)]
+        cv2.fillPoly(leaf, [P(band)], tuple(wood * 0.62))
+        cv2.polylines(leaf, [P(band)], True, ink, round(1.8 * K), cv2.LINE_AA)
+        for x in xs[:-1] + 14:
+            cv2.circle(leaf, tuple(P([(x, y + 1)])[0]), round(2.6 * K), tuple(wood * 1.35), -1, cv2.LINE_AA)
+            cv2.circle(leaf, tuple(P([(x, y + 1)])[0]), round(2.6 * K), ink, round(1.0 * K), cv2.LINE_AA)
+    c = tuple(P([(283, 487)])[0])                                           # vòng kéo cửa
+    cv2.circle(leaf, c, 11 * K, ink, 5 * K, cv2.LINE_AA)
+    cv2.circle(leaf, c, 11 * K, tuple(wood * 1.25), 2 * K, cv2.LINE_AA)
+    cv2.circle(leaf, (c[0], c[1] - 12 * K), 4 * K, ink, -1, cv2.LINE_AA)
+    m = np.zeros(big.shape[:2], np.uint8)
+    cv2.fillPoly(m, [P(hole)], 255, cv2.LINE_AA)
+    d = cv2.distanceTransform((m > 127).astype(np.uint8), cv2.DIST_L2, 5) / K
+    leaf = leaf * (0.55 + 0.45 * np.clip(d / 9, 0, 1))[..., None]             # vành cửa đổ bóng lên cánh
+    a = (m / 255.0)[..., None]
+    big = (big * (1 - a) + leaf * a).astype(np.uint8)
+    cv2.polylines(big, [P(hole)], True, ink, round(2.2 * K), cv2.LINE_AA)
+    return cv2.resize(big, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_AREA)
+
+
 def build(name):
     p = P[name]
     if p.get("like"):
         p = {**P[p["like"]], **{k: v for k, v in p.items() if k != "like"}}
     im = cv2.imread(str(SRC / p["src"]))
     h, w = im.shape[:2]
+    if p.get("closed"):
+        im = close_door(im)
+    if p.get("cold"):                                                      # rạng sáng: bỏ ánh than, nhuộm xanh nhạt
+        g = im.astype(np.float32)
+        g = np.minimum(luma(im), g.min(2) * 0.6 + luma(im) * 0.4)[..., None]
+        im = np.clip((im * 0.12 + g * 0.88) * np.array(p["cold"], np.float32) * 1.12, 0, 255).astype(np.uint8)
     rng = np.random.default_rng(p.get("seed", 1))
     top, bottom = round(p["top"] * w), round(p["bottom"] * w)
     if p["ground"] == "grass":
