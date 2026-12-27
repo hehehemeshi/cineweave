@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comic_retouch import retouch  # noqa: E402
+from comic_retouch import retouch, wake  # noqa: E402
 from upscale4x import up4  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
@@ -75,7 +75,8 @@ CH = {
                                               "soldier_grip", "wulfric_cry", "gateward")},
     # cảnh s3-1 (chập tối tới rạng sáng ngày cuối, buồng tháp)
     **{n: (f"comic-v12/{n}.jpg", []) for n in ("ragnald_give", "ragnald_torn", "ragnald_go", "odric_powder", "odric_leave", "hands_powder",
-                                              "lantern", "hanging")},
+                                              "lantern", "hanging", "ermyn_cup", "ermyn_doze", "ermyn_fright", "ermyn_hide", "ermyn_verdict",
+                                              "ermyn_window", "wulfric_sour", "fell_howl", "fell_growl", "fell_head")},
     "ragnald_ride": ("comic-v10/ragnald_ride.jpg", [(0.745, 0.745, 0.85, 0.856)]),      # đám bụi nhỏ sau vó ngựa: bỏ
 }
 
@@ -121,7 +122,7 @@ SHADE = {"ermyn_bed": [(0.113, 0.772, 0.887, 0.868)], "ermyn_bed_sleep": [(0.113
 # giường của Wulfric nhìn chếch: mảng tối là hai đa giác (toạ độ ảnh gốc 1056x704), mép trên men theo mép chăn lông
 SHADE.update({f"wulfric_{n}": [[(104, 564), (283, 570), (286, 583), (436, 570), (566, 585), (666, 592), (766, 597), (806, 602), (806, 648.5),
                                 (110, 618.5)], [(858, 625), (866, 605), (885, 588), (975, 535), (972, 574), (858, 638)]]
-              for n in ("bed", "bed_b", "ask", "up", "drink")})
+              for n in ("bed", "bed_b", "ask", "up", "drink", "sour")})
 SHADE["wulfric_sleep"] = [[(110, 553), (400, 553), (430, 574), (470, 572), (560, 549), (680, 562), (760, 546), (948, 557), (946, 603), (111, 606)]]
 DARK = (26, 20, 24)
 
@@ -151,7 +152,7 @@ def shade(im, rects):
 
 
 FOOT = 0.14                                                    # phần dưới cùng của hình (theo chiều cao) có thể có bóng gạch dưới chân
-PLAIN = {"fell_nuzzle", "fell_limp", "fell_sit", "fell_stand", "fell_lie", "fell_leap"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
+PLAIN = {"fell_nuzzle", "fell_limp", "fell_sit", "fell_stand", "fell_lie", "fell_leap", "fell_howl", "fell_growl", "fell_head"}                 # lông trắng gần màu giấy, không có bóng gạch: không lọc dải chân
 
 
 # tên hình -> các vùng (x0, y0, x1, y1) quanh ngọn đuốc: model tô một quầng cam nhạt lên giấy quanh lửa; trong vùng này giấy
@@ -168,6 +169,7 @@ GLOW = {"odric_cry": [(0.0, 0.10, 0.34, 0.42)], "odric_lamp": [(0.0, 0.12, 0.42,
 # giấy chứa điểm đó cũng là nền
 HOLES = {"ragnald_ride": [(0.330, 0.74), (0.476, 0.74), (0.647, 0.768), (0.2355, 0.4465), (0.6094, 0.4333), (0.4029, 0.4153), (0.6652, 0.4513), (0.4012, 0.4069), (0.4096, 0.4159), (0.433, 0.4147), (0.4475, 0.4062), (0.7121, 0.4597)], "soldier_ride": [(0.357, 0.768), (0.489, 0.768), (0.667, 0.768), (0.2656, 0.4681), (0.4442, 0.387), (0.4554, 0.4321), (0.4213, 0.4333), (0.4275, 0.4435), (0.4676, 0.4333)],
          "ermyn_walk": [(0.5221, 0.8294)], "ermyn_stool": [(0.4915, 0.8355)], "ermyn_smell": [(0.4922, 0.8372)],
+         **{n: [(0.4915, 0.8355)] for n in ("ermyn_cup", "ermyn_doze", "ermyn_fright", "ermyn_hide")}, "ermyn_verdict": [(0.4837, 0.8077)],
          "ermyn_touch": [(0.4837, 0.8077)],                                  # giấy kẹt dưới gấu váy
          "fell_nuzzle": [(0.3056, 0.690), (0.4167, 0.651), (0.6076, 0.703)], "fell_limp": [(0.3299, 0.677), (0.4600, 0.677)],
          "rider_ermyn": [(0.48, 0.80), (0.635, 0.80)],
@@ -187,6 +189,9 @@ TONE = {"soldier_k": ("soldier", (0.35, 0.03, 0.80, 0.215), "black"), "soldier_g
 
 # hình mới -> (hình gốc, các con mắt cần khép: (tâm, bán kính ngang dọc) tính bằng điểm ảnh của hình cắt)
 EYES = {"fell_down": ("fell_lie", [((1082, 311), (22, 12))])}                # Fell bị đánh gục: mắt nhắm
+
+
+WAKE = {"wulfric_weak": "wulfric_sleep"}                                    # cậu bé nằm yếu: chính hình ngủ, vẽ mắt hé mở
 
 
 # hình mới -> (hình gốc, đa giác [(x, y), ...] theo điểm ảnh của hình cắt): mảng tóc vàng trong đa giác dính máu đã khô
@@ -238,7 +243,7 @@ def hair(im, box, where, k):
     return im
 
 
-FUR = {"fell_nuzzle": ((1160, 560), 34), "fell_limp": ((1228, 250), 34)}
+FUR = {"fell_howl": ((0, 0), 1), "fell_growl": ((0, 0), 1), "fell_nuzzle": ((1160, 560), 34), "fell_limp": ((1228, 250), 34)}
 PALE = (178, 195, 199)                                                      # BGR: lông sáng của fell_sit
 
 
@@ -475,13 +480,16 @@ def main():
     only = sys.argv[1:]
     known = OUT / "ch" / "boxes.json"
     boxes = json.loads(known.read_text()) if only and known.exists() else {}
-    for name in only or list(CH) + list(TONE) + list(EYES) + list(BLOOD):
+    for name in only or list(CH) + list(TONE) + list(EYES) + list(WAKE) + list(BLOOD):
         if name in TONE:                                                    # biến thể màu râu tóc của một hình cắt đã có
             base, box, how = TONE[name]
             im, boxes[name] = tone(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), box, how), boxes[base]
         elif name in BLOOD:                                                 # cùng hình, tóc dính máu khô
             base, poly = BLOOD[name]
             im, boxes[name] = bleed(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), poly), boxes[base]
+        elif name in WAKE:
+            base = WAKE[name]
+            im, boxes[name] = wake(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED)), boxes[base]
         elif name in EYES:                                                  # cùng hình, mắt nhắm
             base, eyes = EYES[name]
             im, boxes[name] = shut_eyes(cv2.imread(str(OUT / "ch" / f"{base}.png"), cv2.IMREAD_UNCHANGED), eyes), boxes[base]

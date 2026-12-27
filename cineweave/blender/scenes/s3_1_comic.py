@@ -20,11 +20,11 @@ END = 1644
 COAL, LAMP, NIGHT, DUSK, DAWN = (0.74, 0.58, 0.52), (0.84, 0.70, 0.56), (0.62, 0.42, 0.36), (0.60, 0.54, 0.60), (0.50, 0.55, 0.64)
 RUG = (0.42, 0.40, 0.40)                                                  # tấm rèm trong góc tối
 # chiều cao hình cắt tính theo một người đứng thẳng (gerwin_guard = 1.00, như các cảnh trước)
-TALL = {"ermyn_stool": 0.83, "ermyn_cup": 0.83, "ermyn_doze": 0.79, "ermyn_fright": 0.84, "ermyn_hide": 0.83, "ermyn_verdict": 0.80,
+TALL = {"ermyn_stool": 0.83, "ermyn_cup": 0.83, "ermyn_doze": 0.775, "ermyn_fright": 0.84, "ermyn_hide": 0.83, "ermyn_verdict": 0.80,
         "ermyn_touch": 0.70, "ermyn_window": 0.93, "ragnald": 1.07, "ragnald_cup": 1.07, "ragnald_give": 0.95, "ragnald_torn": 1.06, "ragnald_go": 1.07,
         "ragnald_ride": 1.55, "odric_mule": 1.04, "odric_lamp": 0.91, "odric_offer": 0.87, "odric_powder": 0.88, "odric_leave": 0.92,
         "soldier_c": 1.127, "wulfric_bed": 0.565, "wulfric_sleep": 0.42, "wulfric_weak": 0.42, "wulfric_sour": 0.565,
-        "fell_howl": 0.46, "fell_growl": 0.30, "fell_head": 0.31, "fell_lie": 0.20, "hanging": 1.55, "cup": 0.075, "lantern": 0.20, "hands_powder": 0.6}
+        "fell_howl": 0.46, "fell_growl": 0.30, "fell_head": 0.30, "fell_lie": 0.20, "hanging": 1.55, "cup": 0.075, "lantern": 0.20, "hands_powder": 0.6}
 LANTERN = {"odric_lamp": (0.103, 0.240), "odric_leave": (0.118, 0.55), "lantern": (0.5, 0.60)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
 SUB = {"ermyn_cup": "ermyn_stool", "ermyn_doze": "ermyn_stool", "ermyn_fright": "ermyn_stool", "ermyn_hide": "ermyn_stool", "ermyn_verdict": "ermyn_touch",
        "ermyn_window": "ermyn_tell", "ragnald_give": "ragnald_cup", "ragnald_torn": "ragnald_bag", "ragnald_go": "ragnald", "odric_powder": "odric_offer",
@@ -132,7 +132,7 @@ def build():
     # ================= sh4 (14s): "Count the days, lord."
     a3, b3 = A[3]
     RIDE0, RIDE1 = a3 + 48, a3 + 72                                       # "the four days Odric rode with you to the well"
-    EC = (E[0] + 0.030, 0.520)
+    EC = (E[0] + 0.030, 0.580)
     RC = (R[0] - 0.090, 0.440)
     def wide(f0, f1, w0=0.94, w1=0.90):
         eye(f0, door, 0.500, 0.525, w0, soft=0.0)
@@ -179,7 +179,7 @@ def build():
     bed(M, "wulfric_weak", G0 + 1, 804, dog="fell_head")
     def palm(F, f0, f1, who="ermyn_touch", talk=()):
         """Ermyn ngồi ghế, bàn tay phải đặt trên ngực cậu bé (bản vẽ cậu bé nằm)."""
-        hold(F(who, key=f"{who}{f0}"), f0, f1, BED[0] + (0.118 - 0.180) * U3 / 0.56, BED[1] + 0.215, sway=0.0, breathe=0.003, beat=15, talk=talk)
+        hold(F(who, key=f"{who}{f0}"), f0, f1, BED[0] + (0.118 - 0.180) * U3 / 0.56 - (0.052 if who == "ermyn_verdict" else 0), BED[1] + 0.215, sway=0.0, breathe=0.003, beat=15, talk=talk)
     palm(M, G0 + 1, 804)
     eye(G0 + 1, bower, 0.640, 0.680, 0.420)
     eye(804, bower, 0.660, 0.690, 0.380)
@@ -211,8 +211,8 @@ def build():
     PO = (0.325, 1.060)
     hold(P("odric_powder"), a7 - 3, H0 - 1, *PO, sway=0.25, beat=7)
     hold(N("ermyn_doze"), a7 - 3, 1044, 0.545, 1.080, sway=0.06, breathe=0.004)
-    eye(a7 - 3, dark, 0.440, 0.675, 0.420)
-    eye(H0 - 1, dark, 0.355, 0.540, 0.260, soft=0.3)
+    eye(a7 - 3, dark, 0.365, 0.675, 0.420)
+    eye(H0 - 1, dark, 0.300, 0.560, 0.280, soft=0.3)
     hold(P("hands_powder"), H0, H1, 0.200, 0.780, sway=0.5, beat=4)
     eye(H0, dark, 0.200, 0.560, 0.300, soft=0.8)
     eye(H1, dark, 0.200, 0.565, 0.270, soft=0.8)
@@ -228,14 +228,14 @@ def build():
     hold(D("odric_offer", key="off8"), 1045, a9 - 5, OF[0] - 0.050, OF[1] + 0.02, sway=0.15)
     bedd(D, "wulfric_bed", 1045, KNOCK, dog=None)
     f = D("fell_growl", key="nudge")
-    f.show(1045).cut(1045).at(1045, 0.760, 0.835, flip=True).at(KNOCK - 6, 0.755, 0.835, flip=True).at(KNOCK, 0.690, 0.825, tilt=3, flip=True).at(KNOCK + 6, 0.725, 0.835, flip=True).at(a9 - 5, 0.730, 0.835, flip=True).show(a9 - 4, False)
+    f.show(1045).cut(1045).at(1045, 0.765, 0.835, flip=True).at(KNOCK - 6, 0.760, 0.835, flip=True).at(KNOCK, 0.700, 0.832, tilt=3, flip=True).at(KNOCK + 6, 0.725, 0.835, flip=True).at(a9 - 5, 0.730, 0.835, flip=True).show(a9 - 4, False)
     eye(1045, door, 0.470, 0.660, 0.620, soft=0.3)
     eye(KNOCK, door, 0.475, 0.660, 0.580, soft=0.3)
     bedd(D, "wulfric_sour", KNOCK + 1, 1232, dog=None, talk=[L[8]])
     eye(KNOCK + 1, door, 0.475, 0.660, 0.580, soft=0.3)
     eye(a8 - 5, door, 0.420, 0.670, 0.540, soft=0.3)
-    eye(a8 - 4, door, 0.240, 0.740, 0.380, soft=0.5)
-    eye(a9 - 5, door, 0.235, 0.735, 0.330, soft=0.5)
+    eye(a8 - 4, door, 0.226, 0.740, 0.380, soft=0.5)
+    eye(a9 - 5, door, 0.226, 0.735, 0.330, soft=0.5)
     hold(D("odric_offer", key="talk8"), a9 - 4, b9 + 8, *OF, talk=[L[9]], sway=0.2)
     eye(a9 - 4, door, 0.500, 0.640, 0.460, soft=0.4)
     eye(b9 + 8, door, 0.495, 0.625, 0.400, soft=0.4)
@@ -246,7 +246,7 @@ def build():
     eye(1240, door, 0.745, 0.825, 0.330, soft=0.2)
     lv = D("odric_leave")
     lv.show(1241).cut(1241).walk(1241, 1284, (0.660, 0.840), (0.850, 0.760), scale=(1.0, 0.90), step=6, bob=0.004, rock=0.8, flip=True).show(1285, False)
-    eye(1241, door, 0.500, 0.560, 0.900, soft=0.0)
+    eye(1241, door, 0.500, 0.545, 0.900, soft=0.0)
     eye(1284, door, 0.520, 0.550, 0.860, soft=0.0)
 
     # ================= sh9 (20s): Ermyn giấu chén dưới áo; kể chuyện cho cậu ngủ; bàn tay phán quyết
@@ -264,12 +264,12 @@ def build():
     eye(a11 - 4, dark, 0.705, 0.745, 0.270, soft=0.4)
     palm(N, a11 - 3, 1524, who="ermyn_verdict", talk=[L[11]])
     m11 = a11 + 44                                                        # "With the half thou kept from him"
-    eye(a11 - 3, dark, 0.500, 0.590, 0.300, soft=0.5)
-    eye(m11, dark, 0.500, 0.585, 0.260, soft=0.5)
-    eye(m11 + 1, dark, 0.600, 0.675, 0.420)
-    eye(m11 + 30, dark, 0.610, 0.675, 0.405)
-    eye(m11 + 31, dark, 0.500, 0.585, 0.240, soft=0.6)
-    eye(1524, dark, 0.500, 0.575, 0.190, soft=0.6)
+    eye(a11 - 3, dark, 0.560, 0.590, 0.300, soft=0.5)
+    eye(m11, dark, 0.560, 0.585, 0.260, soft=0.5)
+    eye(m11 + 1, dark, 0.625, 0.675, 0.420)
+    eye(m11 + 30, dark, 0.630, 0.675, 0.405)
+    eye(m11 + 31, dark, 0.560, 0.585, 0.240, soft=0.6)
+    eye(1524, dark, 0.560, 0.575, 0.190, soft=0.6)
 
     # ================= sh10 (10s): rạng sáng: tấm rèm lay dù không có gió; cánh cửa khép lại; Ermyn sững người
     a12, b12 = A[12]
@@ -288,12 +288,12 @@ def build():
         hold(F("fell_head", key=f"dog{f0}"), f0, f1, 0.500, 0.850, sway=0.35, beat=6, breathe=0.008)
     eye(1525, dawn, 0.500, 0.545, 0.900)
     eye(1543, dawn, 0.500, 0.540, 0.840)
-    eye(1544, dawn, 0.500, 0.560, 0.480, soft=0.0)
-    eye(CL - 1, dawn, 0.500, 0.560, 0.440, soft=0.0)
+    eye(1544, dawn, 0.565, 0.560, 0.440, soft=0.0)
+    eye(CL - 1, dawn, 0.560, 0.560, 0.410, soft=0.0)
     eye(CL, dawnshut, 0.695, 0.520, 0.590, soft=0.0)
     eye(CL + 18, dawnshut, 0.700, 0.520, 0.560, soft=0.0)
-    eye(CL + 19, dawnshut, 0.240, 0.500, 0.360, soft=0.5)
-    eye(1624, dawnshut, 0.240, 0.492, 0.290, soft=0.5)
+    eye(CL + 19, dawnshut, 0.240, 0.560, 0.360, soft=0.5)
+    eye(1624, dawnshut, 0.240, 0.548, 0.290, soft=0.5)
     eye(1625, dawnshut, 0.500, 0.540, 0.860, soft=0.0)
     eye(END, dawnshut, 0.500, 0.540, 0.900, soft=0.0)
 

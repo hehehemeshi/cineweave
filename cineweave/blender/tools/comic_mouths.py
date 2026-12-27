@@ -229,6 +229,16 @@ M = {
         line=[(280, 287.2), (298, 287.2), (305, 286.8), (310, 285.0), (314, 282.6), (315.5, 281.4), (340, 281.4)],
         open=[(280, 4.2), (300, 4.2), (306, 4.0), (311, 2.4), (315.5, 0)], keep=4, fade=14,
         neck=[(298.6, 280), (316, 280), (316, 294), (300.5, 294)], fill=(10, 8, 14))),
+    "ermyn_cup": dict(kind="shut", patch=(429, 298), swap=dict(
+        shut=("ermyn_hide", [(725, 232), (785, 226), (791, 240), (783, 262), (775, 280), (755, 285), (730, 282)], (-3, 2)),
+        half=("ermyn_fright", [(722, 234), (782, 226), (788, 242), (780, 264), (772, 282), (752, 287), (727, 284)], (0, 0)))),
+    "ermyn_verdict": dict(kind="shut", patch=(437, 383), old=[(707, 221), (718, 207), (735, 194), (748, 191), (758, 200), (762, 212), (757, 228), (752, 240),
+                                                              (742, 246), (728, 246), (718, 238)], swap=dict(
+        shut=("ermyn_hide", [(728, 246), (738, 242), (752, 233), (766, 230), (780, 236), (780, 248), (773, 262), (765, 270), (748, 270), (738, 262), (732, 256)], (-24, -39)),
+        half=("ermyn_fright", [(729, 252), (745, 238), (760, 229), (772, 228), (780, 240), (777, 252), (771, 262), (760, 271), (748, 271), (736, 262)], (-22, -36)))),
+    "wulfric_sour": dict(kind="half", wider=True, patch=(342, 253), old=[(534, 208), (545, 186), (560, 180), (573, 186), (573, 198), (570, 208), (553, 218), (543, 212)], swap=dict(
+        shut=("wulfric_bed", [(535, 193), (560, 178), (568, 178), (576, 190), (570, 206), (550, 208), (537, 202)], (1, 4)),
+        open=("wulfric_bed__open", [(535, 193), (560, 178), (568, 178), (576, 190), (570, 212), (550, 216), (537, 203)], (1, 4)))),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -595,6 +605,37 @@ def graft(cfg, S, alpha):
     return [np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8) for im in (lifted(shut, 1.0), lifted(half, 0.5), f)]
 
 
+def swap(cfg, S, alpha, box):
+    """Chép miệng từ hình cắt khác có khuôn mặt cùng cỡ, cùng góc. swap[khẩu hình] = (hình cho, đa giác quanh miệng nó, độ dời), old = đa
+    giác quanh miệng cũ cần xoá trước (bỏ trống khi hai khuôn mặt trùng khít); toạ độ đều theo điểm ảnh hình cắt."""
+    c, (bx, by) = cfg["swap"], box[:2]
+    clean = S.copy()
+    if "old" in cfg:
+        m = cv2.dilate((poly(S.shape, [(x + bx, y + by) for x, y in cfg["old"]]) > 0).astype(np.uint8), np.ones((3, 3), np.uint8))
+        ink = cv2.dilate(((S.min(axis=2) < 110) & (cv2.dilate(m, np.ones((61, 61), np.uint8)) > 0)).astype(np.uint8), np.ones((5, 5), np.uint8))
+        full = cv2.inpaint(np.clip(clean, 0, 255).astype(np.uint8), m | ink, 9, cv2.INPAINT_TELEA)      # nét mực gần đó không được lem vào
+        soft = cv2.GaussianBlur(full, (0, 0), 5)
+        clean[m > 0] = soft[m > 0]
+    out = []
+    for key in ("shut", "half", "open"):
+        im = (S if key not in c else clean).astype(np.float32)
+        if key in c:
+            donor, pts, (dx, dy) = c[key]
+            D = cv2.imread(str(OUT / "ch" / f"{donor}.png"), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float32)
+            dx, dy = dx + bx, dy + by
+            D = cv2.warpAffine(D, np.float32([[1, 0, dx], [0, 1, dy]]), (S.shape[1], S.shape[0]))
+            a = np.zeros(S.shape[:2], np.float32)
+            cv2.fillPoly(a, [np.int32([(x + dx, y + dy) for x, y in pts])], 1.0)
+            ring = (cv2.dilate(a, np.ones((9, 9))) > 0) & (a == 0) & (D.min(axis=2) > 120) & (im.min(axis=2) > 120)
+            D = D * np.clip(np.median(im[ring], axis=0) / np.median(D[ring], axis=0), 0.85, 1.15)         # màu da hai bản vẽ lệch nhau chút ít
+            if donor == "ermyn_hide":                                                                  # môi vẽ cam hơn hai bản kia: đưa về hồng đỏ
+                D[..., 1] *= 1 - 0.20 * np.clip((D[..., 2] - D[..., 1] - 55) / 25, 0, 1)
+            a = cv2.GaussianBlur(a, (0, 0), 1.6)[..., None]
+            im = im * (1 - a) + D * a
+        out.append(np.dstack([np.clip(im, 0, 255), alpha * 255.0]).astype(np.uint8))
+    return out
+
+
 def build(name, cfg, S2, base, box, src):
     """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
     x0, y0, x1, y1 = box
@@ -602,6 +643,8 @@ def build(name, cfg, S2, base, box, src):
     alpha[y0:y1, x0:x1] = base[..., 3] / 255.0
     S = S2.copy()
     S[y0:y1, x0:x1] = base[..., :3]                                  # màu lấy từ hình cắt đã xử lý, để ngoài miệng không đổi gì
+    if "swap" in cfg:
+        return swap(cfg, S, alpha, box), "chép miệng của bản vẽ khác", {}
     if "graft" in cfg:
         return graft(cfg, S, alpha), f"ghép miệng khép của {cfg['graft']['donor']}", {}
     if "turn" in cfg or "drop" in cfg or "lift" in cfg:              # nắn hàm dưới trên chính bản gốc

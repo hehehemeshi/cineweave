@@ -19,6 +19,8 @@ PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], 
          "gerwin_hold": [(846, 407)], "gerwin_laydown": [(1020, 503), (849, 1098)], "embrace": [(197, 1495)], "odric_murmur": [(360, 1613)],
          "ragnald_go": [(770, 1005)], "odric_powder": [(159, 393), (140, 442), (454, 524)], "hands_powder": [(892, 185)],
          "odric_leave": [(136, 791), (114, 835), (754, 642), (826, 1577)], "lantern": [(360, 124), (358, 261)],
+         "ermyn_cup": [(695, 1555)], "ermyn_fright": [(692, 1555)], "ermyn_doze": [(692, 1440), (916, 752)], "ermyn_hide": [(701, 1553)],
+         "ermyn_verdict": [(608, 1300), (581, 1321)],
          "hanging": [(773, 51), (192, 51), (273, 48), (333, 54), (506, 54), (585, 48), (662, 55), (717, 48)]}
 
 
@@ -259,7 +261,81 @@ def hanging(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def wake(im):
+    """Cậu bé ngủ -> cậu bé nằm mở hé mắt: khe mắt giữa mi trên (vẽ mới) và nét mi dưới có sẵn, con ngươi đen to bị mi che nửa."""
+    im = im.astype(np.float32)
+    for low, up, (cx, cy, rx, ry), w in (
+            ([(410, 116), (418, 121), (421, 134), (416, 149), (406, 162)], [(410, 116), (406.5, 125), (404.5, 138), (404.5, 151), (406, 162)], (411.5, 137, 9.5, 10), 6),
+            ([(446, 57), (449, 65), (446, 76), (439, 84), (431, 88)], [(446, 57), (439, 60), (434, 67), (431, 77), (431, 88)], (438.5, 72.5, 8, 9), 5)):
+        lens = low + up[::-1]
+        paint(im, lens, (226, 236, 240))
+        a = poly(im.shape, lens)
+        t = np.linspace(0, 2 * np.pi, 40)
+        a = a * poly(im.shape, np.stack([cx + rx * np.cos(t), cy + ry * np.sin(t)], 1))
+        im[:] = im * (1 - a) + np.array((18, 14, 16, 255), np.float32) * a
+        paint(im, [(cx - 1 + 2 * np.cos(k), cy - 5 + 2 * np.sin(k)) for k in t], (240, 244, 246))
+        stroke(im, up, w, True)
+        stroke(im, low, 3, True)
+    return np.clip(np.round(im), 0, 255).astype(np.uint8)
+
+
+def ermyn_window(im):
+    """Model bỏ trắng mặt và cổ (lời dặn "mặt trắng bệch"): tô da nhợt, chừa lòng trắng mắt; môi hồng nhạt."""
+    face = poly(im.shape, [(312, 30), (470, 30), (466, 200), (448, 262), (408, 280), (420, 345), (400, 362), (345, 362), (316, 300), (308, 190)])
+    for eye in ([(372, 138), (384, 131), (404, 132), (414, 143), (402, 149), (388, 148), (378, 143)], [(446, 139), (451, 130), (462, 128), (462, 146), (454, 147)]):
+        face = face * (1 - poly(im.shape, eye))
+    a = face * np.clip((im[..., :3].min(axis=2, keepdims=True) - 170) / 45, 0, 1)            # mũ áo choàng xám, tóc, nét mực: chừa ra
+    im[..., :3] = im[..., :3] * (1 - a) + im[..., :3] * np.array((0.735, 0.845, 0.965), np.float32) * a
+    lips = poly(im.shape, [(408, 213), (422, 206), (434, 200), (447, 203), (449, 210), (445, 217), (440, 222), (430, 222), (421, 217)])
+    im[..., :3] = im[..., :3] * (1 - lips) + im[..., :3] * np.array((0.80, 0.78, 0.93), np.float32) * lips
+    return im, (0, 0)
+
+
+def wulfric_sour(im):
+    """Bàn tay xa thò lên sau chăn trông như tay lạc, lại kèm chùm tia nhỏ: xoá tia, kéo chăn phủ bàn tay."""
+    brown = np.median(im[400:440, 760:800, :3].reshape(-1, 3), axis=0)
+    edge = [(808, 303), (845, 309), (885, 314), (930, 323), (976, 331)]
+    wipe(im, [(800, 220), *edge, (985, 326), (985, 220)])
+    paint(im, [*edge, (972, 350), (945, 371), (925, 368), (905, 350), (840, 330)], brown)
+    fur(im, edge, 17, 9)
+    stroke(im, [(860, 344), (910, 352), (950, 362), (1000, 356)], 4, True)
+    under = poly(im.shape, [(1650, 838), (1690, 812), (1778, 764), (1780, 800), (1700, 832), (1660, 846)])[..., 0] * np.clip((im[..., 0] - 90) / 60, 0, 1)
+    im[..., :3] = im[..., :3] * (1 - under[..., None]) + np.array((26, 20, 24), np.float32) * under[..., None]            # giấy sót dưới gầm giường
+    return im, (0, 0)
+
+
+def toe(im):
+    """Hai ngón chân bị tách nhầm thành nền: lót da xuống dưới."""
+    a = np.maximum(poly(im.shape, [(956, 1656), (966, 1653), (977, 1662), (978, 1670), (972, 1677), (958, 1677)]),
+                   poly(im.shape, [(934, 1660), (943, 1654), (951, 1668), (950, 1678), (938, 1680)]))
+    out = np.dstack([np.full_like(im[..., :3], (160, 205, 245)), a[..., 0] * 255])
+    out = pre(out)
+    over(out, pre(im))
+    return out, (0, 0)
+
+
+def fell_head(im):
+    """Model vẽ Fell tai dựng, mõm trơn như chó sói: thay bằng cái đầu xù, tai cụp của fell_sit (lấy cả vòng cổ), đặt khớp vòng cổ cũ."""
+    from pathlib import Path
+    sit = cv2.imread(str(Path(__file__).resolve().parents[1] / "art" / "comic" / "ch" / "fell_sit.png"), cv2.IMREAD_UNCHANGED).astype(np.float32)
+    sit[..., 3:] *= poly(sit.shape, [(0, 0), (1020, 0), (1020, 400), (850, 395), (824, 440), (800, 478), (768, 497), (730, 502), (680, 492), (630, 468),
+                                     (580, 430), (545, 390), (524, 352), (522, 322), (500, 300), (0, 300)])
+    lo, hi = im[..., :3].min(axis=2), im[..., :3].max(axis=2)
+    white = (np.clip((lo - 90) / 110, 0, 1) * (hi - lo < 60))[..., None]
+    im[..., :3] *= 1 - white * (1 - np.array((178, 195, 199), np.float32) / (225, 245, 254))
+    wipe(im, [(985, 0), (1000, 340), (1012, 392), (1050, 460), (1130, 530), (1200, 560), (1288, 548), (1350, 530), (1685, 500), (1685, 0)])
+    a, b, c, d = (np.array(v, np.float64) for v in ((523, 335), (822, 438), (1000, 352), (1290, 545)))
+    z = complex(*(d - c)) / complex(*(b - a))
+    R = np.array([[z.real, -z.imag], [z.imag, z.real]])
+    M = np.hstack([R, (c - R @ a)[:, None]]).astype(np.float32)
+    over(im, cv2.warpAffine(pre(sit), M, (im.shape[1], im.shape[0]), flags=cv2.INTER_CUBIC))
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+
+
+FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))
 
 
 def retouch(name, im, box):
