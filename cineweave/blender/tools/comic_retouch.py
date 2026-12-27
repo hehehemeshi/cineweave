@@ -19,7 +19,7 @@ PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], 
          "gerwin_hold": [(846, 407)], "gerwin_laydown": [(1020, 503), (849, 1098)], "embrace": [(197, 1495)], "odric_murmur": [(360, 1613)],
          "ragnald_go": [(770, 1005)], "odric_powder": [(159, 393), (140, 442), (454, 524)], "hands_powder": [(892, 185)],
          "odric_leave": [(136, 791), (114, 835), (754, 642), (826, 1577)], "lantern": [(360, 124), (358, 261)],
-         "ermyn_cup": [(695, 1555)], "ermyn_fright": [(692, 1555)], "ermyn_doze": [(692, 1440), (916, 752)], "ermyn_hide": [(701, 1553)],
+         "odric_slack": [(353, 1608)], "ermyn_cup": [(695, 1555)], "ermyn_fright": [(692, 1555)], "ermyn_doze": [(692, 1440), (916, 752)], "ermyn_hide": [(701, 1553)],
          "ermyn_verdict": [(608, 1300), (581, 1321)],
          "hanging": [(773, 51), (192, 51), (273, 48), (333, 54), (506, 54), (585, 48), (662, 55), (717, 48)]}
 
@@ -369,7 +369,42 @@ def gerwin_hurt(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def odric_seize(im):
+    """Bàn tay thứ ba trên vai cậu bé (Odric đã một tay cầm dao, một tay ôm ngực cậu): xoá, vẽ lại đường vai áo. Vết bẩn trên lưỡi dao: xoá."""
+    top = [(421, 560), (429, 542), (444, 527), (464, 515), (484, 508), (500, 505)]
+    cloth = im[600, 460, :3].copy()
+    wipe(im, [(420, 560), (418, 545), (432, 521), (452, 504), (470, 495), (500, 497), *top[::-1]])
+    paint(im, [*top, (498, 512), (503, 526), (514, 541), (502, 555), (482, 559), (470, 568), (449, 582), (436, 576), (424, 562)], cloth)
+    stroke(im, [(448, 584), (449, 566), (455, 548)], 6, True)
+    stroke(im, [(418, 568), *top[1:], (503, 505)], 5)
+    paint(im, [(71, 507), (80, 505), (101, 520), (99, 534), (92, 540), (84, 530), (72, 516)], (216, 230, 232))
+    return im, (0, 0)
+
+
+def odric_strike(im):
+    """Mái tóc bay cùng màu giấy, viền có chỗ hở nên bị khoét thủng khi tách nền: lấp lại bằng màu tóc trong đường viền tóc."""
+    lock = [(340, 383), (325, 366), (328, 347), (345, 331), (365, 314), (385, 300), (398, 285), (393, 302), (380, 320), (400, 312), (420, 300), (445, 287),
+            (470, 281), (490, 279), (520, 282), (545, 285), (556, 281), (548, 288), (525, 293), (500, 300), (482, 310), (505, 312), (530, 320), (545, 320),
+            (565, 312), (585, 295), (605, 277), (625, 266), (650, 261), (675, 264), (694, 276), (675, 268), (655, 264), (635, 274), (615, 293), (600, 315),
+            (640, 297), (670, 294), (700, 298), (740, 312), (775, 314), (795, 301), (785, 318), (760, 330), (720, 330), (697, 332), (720, 345), (750, 362),
+            (780, 369), (811, 361), (795, 374), (770, 378), (752, 375), (762, 386), (790, 394), (820, 385), (843, 370), (830, 392), (805, 410), (780, 415),
+            (758, 411), (741, 407), (763, 425), (800, 437), (825, 430), (844, 414), (835, 435), (815, 455), (797, 467), (820, 463), (840, 468), (854, 479),
+            (830, 473), (800, 480), (775, 500), (750, 512), (725, 512), (705, 507), (690, 498), (702, 518), (720, 530), (745, 528), (725, 537), (700, 538),
+            (675, 532), (655, 515), (635, 509), (610, 511), (585, 520), (540, 526), (505, 505), (500, 470), (485, 455), (440, 440), (430, 415), (427, 392), (400, 372), (370, 380)]
+    m = np.zeros(im.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.array(lock, np.int32)], 255, cv2.LINE_AA)
+    m = m.astype(np.float32)[..., None] / 255
+    a = im[..., 3:].astype(np.float32) / 255
+    full = im[..., :3] * a + np.array([222, 249, 255], np.float32) * (1 - a)                # chỗ thủng: màu tóc sáng
+    out = im.astype(np.float32)
+    na = np.maximum(a, m)
+    out[..., :3] = np.where(m > 0.02, full, out[..., :3])
+    out[..., 3:] = na * 255
+    im[:] = out.clip(0, 255).astype(np.uint8)
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (odric_strike, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))

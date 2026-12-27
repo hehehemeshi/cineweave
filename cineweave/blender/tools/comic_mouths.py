@@ -247,6 +247,14 @@ M = {
         line=[(450, 360.0), (473.5, 360.0), (478.5, 358.2), (491, 358.2), (499, 357.0), (502.5, 358.5), (540, 358.5)],
         seam=[(450, 360.0), (473.5, 360.0), (478.5, 356.0), (483.5, 353.0), (488.5, 351.7), (499, 351.4), (500.3, 356.0), (502.5, 358.5), (540, 358.5)],
         keep=3, fade=8, fill=(8, 6, 10))),
+    "ragnald_box": dict(kind="shut", patch=(384, 296), black=[(364, 512), (372, 507), (392, 508), (408, 522), (418, 545), (418, 568), (404, 577), (378, 574), (371, 568)], swap=dict(
+        shut=("ragnald_order__shut", [(701, 185), (706, 178), (728, 177), (742, 188), (752, 208), (756, 232), (745, 248), (712, 248), (706, 230), (704, 200)], (-333, 329)),
+        half=("ragnald_order__half", [(701, 185), (706, 178), (728, 177), (742, 188), (752, 208), (756, 232), (745, 248), (712, 248), (708, 230), (704, 200)], (-333, 329)))),
+    "ragnald_bind": dict(kind="shut", patch=(346, 300), lift=dict(
+        line=[(300, 301.6), (334, 301.6), (356, 301.6), (359, 300.8), (361.8, 299.3), (400, 299.3)],
+        seam=[(300, 297.4), (334, 297.4), (350, 297.2), (356, 297.6), (361.8, 299.3), (400, 299.3)], keep=5, fade=14, fill=(1, 1, 1)), wider=dict(
+        line=[(300, 302.3), (334, 302.3), (352, 302.2), (358, 301.0), (362, 299.6), (400, 299.6)],
+        open=[(333.4, 0), (336.5, 3.6), (345, 4.2), (355, 2.6), (362, 0)], keep=5, fade=16, neck=[(333.8, 296), (362, 296), (362, 312), (335.5, 312)], fill=(10, 8, 14))),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -624,6 +632,10 @@ def swap(cfg, S, alpha, box):
         full = cv2.inpaint(np.clip(clean, 0, 255).astype(np.uint8), m | ink, 9, cv2.INPAINT_TELEA)      # nét mực gần đó không được lem vào
         soft = cv2.GaussianBlur(full, (0, 0), 5)
         clean[m > 0] = soft[m > 0]
+    if "black" in cfg:                                                             # miệng nằm trong râu đen: tô kín miệng cũ rồi mới chép
+        clean = clean.astype(np.float32)
+        k = cv2.GaussianBlur(poly(S.shape, [(x + bx, y + by) for x, y in cfg["black"]]).astype(np.float32).reshape(S.shape[:2]), (0, 0), 0.7)[..., None]
+        clean = clean * (1 - k) + 1.0 * k
     out = []
     for key in ("shut", "half", "open"):
         im = (S if key not in c else clean).astype(np.float32)
