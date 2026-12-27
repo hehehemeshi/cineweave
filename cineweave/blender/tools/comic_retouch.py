@@ -8,7 +8,8 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
+PAPER = {"ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
+         "ermyn_pardon": [(148, 620)], "ermyn_niche": [(238, 745)], "ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
          "odric_lamp": [(93, 216), (925, 1589)], "odric_mule": [(515, 657), (228, 839), (266, 880)],
@@ -440,9 +441,25 @@ def wulfric_fall(im):
     return im, (0, 0)
 
 
+def ermyn_home(im):
+    """Đường về nhà: model vẽ khoé miệng trễ xuống; vẽ lại thành nụ cười nhẹ, mệt mà vui."""
+    paint(im, [(219, 214), (232, 212), (252, 213), (276, 222), (290, 226), (287, 244), (262, 242), (240, 241), (221, 242)], (165, 203, 246))
+    paint(im, [(226, 229), (232, 223), (240, 225), (250, 222), (264, 227), (258, 235), (242, 236)], (140, 172, 222))
+    stroke(im, [(223, 228), (232, 233), (246, 236), (262, 234), (282, 223)], 4, True)
+    stroke(im, [(278, 217), (284, 222), (286, 229)], 3, True)
+    return im, (0, 0)
+
+
+def ermyn_pardon(im):
+    """Lời tha thứ phải hiền: chân mày xếch như cười mỉa, vẽ lại thành một nét cong nhẹ."""
+    paint(im, [(366, 146), (372, 136), (385, 134), (402, 136), (424, 145), (441, 156), (438, 167), (424, 165), (405, 152), (388, 147), (377, 148)], (165, 203, 246))
+    stroke(im, [(380, 153), (394, 143), (412, 140), (428, 143), (439, 150)], 7, True)
+    return im, (0, 0)
+
+
 HAIR_FALL = (0.70, 0.79, 0.87)
 
-FIX = {f.__name__: f for f in (wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+FIX = {f.__name__: f for f in (ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))
