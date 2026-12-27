@@ -93,6 +93,21 @@ def limb(a, b, c, radii):
     return gk.resample(np.asarray(g.exterior.coords)[:-1], 0.035, closed=True)
 
 
+def limb_prof(a, b, c, up, fo, bump=0.0):
+    """Chi hai khúc có DÁNG: bán kính đổi dọc từng khúc (up: đầu, giữa, cuối khúc trên; fo: đầu, 30%, cuối khúc dưới).
+    bump > 0: thêm mỏm xương ở mặt ngoài của khớp khi gập (khuỷu, gối nhìn nghiêng)."""
+    a, b, c = (np.asarray(q, float) for q in (a, b, c))
+    parts = [Polygon(tube([a, (a + b) / 2, b], list(up))).buffer(0),
+             Polygon(tube([b, b + (c - b) * 0.3, c], list(fo))).buffer(0)]
+    if bump > 0:
+        inner = unit(unit(a - b) + unit(c - b))
+        parts.append(Polygon(gk.ellipse(*(b - inner * up[2] * 0.72), bump, n=16)).buffer(0))
+    g = unary_union(parts).buffer(0.03).buffer(-0.03)
+    if g.geom_type != "Polygon":
+        g = max(g.geoms, key=lambda x: x.area)
+    return gk.resample(np.asarray(g.exterior.coords)[:-1], 0.03, closed=True)
+
+
 def unit(v):
     v = np.asarray(v, float)
     return v / (np.linalg.norm(v) + 1e-9)
@@ -102,6 +117,7 @@ class Character:
     def __init__(self, spec, outfit, emotions):
         self.spec, self.outfit, self.emotions = spec, outfit, emotions
         self.P, self.F, self.H = spec["proportions"], spec["face"], spec["hair"]
+        self.A = spec.get("anatomy")            # None: bộ xương đời đầu (vai cố định, tay chân ống tròn)
         self.palette = dict(char.LOCAL, **spec["palette"], **outfit.get("palette", {}))
 
     def pen(self, drawing, light, xf, scale=1.0, seed=0, boil_amp=0.002):
@@ -132,7 +148,11 @@ class Character:
         turn = p.get("turn", 0.0)
         sh_half, hip_half = P["shoulder_half"] * (1 - 0.55 * turn), P["hip_half"] * (1 - 0.6 * turn)
         stance = P["stance_half"] * (1 - 0.72 * turn)       # quay 3/4: chân xa lệch về trước một chút
-        org = np.array([p["hip_shift"], P["hip_h"] - p["crouch"]])
+        A = self.A
+        ptilt = (A["pelvis_deg"] * p.get("weight", 0.0)) if A else 0.0     # hông bên chân trụ nhô lên
+        ppiv = np.array([0.0, 0.25])
+        org = np.array([p["hip_shift"] + (A["weight_shift"] * p.get("weight", 0.0) if A else 0.0),
+                        P["hip_h"] - p["crouch"] - hip_half * abs(math.sin(math.radians(ptilt)))])
 
         def body(pt):
             return rot(np.asarray(pt, float), lean) + org
@@ -140,7 +160,10 @@ class Character:
         cpiv = np.array([0.0, P["chest_y"]])
 
         def chest(pt):
-            return body(rot(np.asarray(pt, float) - cpiv, p["shoulder_tilt"]) + cpiv)
+            return body(rot(np.asarray(pt, float) - cpiv, p["shoulder_tilt"] - 0.7 * ptilt) + cpiv)
+
+        def pelvis(pt):
+            return body(rot(np.asarray(pt, float) - ppiv, ptilt) + ppiv)
 
         head_c = chest(rot((0.0, P["head_up"]), p["head_tilt"] * 0.5) + np.array([0.0, P["neck_y"]]))
         ht = lean + p["head_tilt"]
@@ -150,12 +173,21 @@ class Character:
 
         limbs = {}
         for key, side in (("n", -1), ("f", 1)):
-            s = chest((side * sh_half, P["shoulder_y"]))
             a0, a1 = p["arm_" + key]
+            lift = 0.0
+            if A:
+                # Vai không phải bản lề cố định: quá 30 độ nâng tay thì đai vai xoay theo, điểm vai nhô lên và vào trong.
+                elev = abs((a0 + 90.0 + 180.0) % 360.0 - 180.0)
+                lift = A["shoulder_lift"] * float(np.clip((elev - 30.0) / 150.0, 0.0, 1.0))
+            s = chest((side * sh_half * (1 - 0.12 * lift), P["shoulder_y"] + 0.47 * sh_half * lift))
             e = s + d2(a0 + lean, P["upper_arm"])
             w = e + d2(a1 + lean, P["forearm"])
+            wr = p.get("wrist_" + key)
+            if wr is None:
+                wr = -side * A["wrist_rest"] if A else 0.0
+            hand_dir = rot(unit(w - e), wr)
             dx, lift, toe = p["foot_" + key]
-            hip = body((side * hip_half, P["hip_joint_y"]))
+            hip = pelvis((side * hip_half, P["hip_joint_y"]))
             target = np.array([side * (stance + p["spread"]) + dx, P["ankle_h"] + lift])
             knee, ankle = ik(hip, target, P["thigh"], P["shin"], side if p["knees"] is None else p["knees"])
             knee_z = 0.0
@@ -168,9 +200,10 @@ class Character:
                 h = float(np.linalg.norm(knee - foot_pt))
                 knee = knee + (foot_pt - knee) * fwd
                 knee_z = h * math.sqrt(max(1.0 - (1.0 - fwd) ** 2, 0.0))
-            limbs[key] = dict(knee_z=knee_z, shoulder=s, elbow=e, wrist=w, hand=w + unit(w - e) * P["hand_offset"], hip=hip, knee=knee,
+            limbs[key] = dict(knee_z=knee_z, lift=lift, hand_dir=hand_dir, wrist_bend=wr,
+                              shoulder=s, elbow=e, wrist=w, hand=w + hand_dir * P["hand_offset"], hip=hip, knee=knee,
                               ankle=ankle, toe=toe, side=side)
-        return dict(body=body, chest=chest, head=head, head_c=head_c, neck=chest((0.0, P["neck_y"])), limbs=limbs,
+        return dict(pelvis=pelvis, ptilt=ptilt, body=body, chest=chest, head=head, head_c=head_c, neck=chest((0.0, P["neck_y"])), limbs=limbs,
                     knot=chest((-0.40, 1.30)), tip=head((-0.52, 1.02)))
 
     def measure(self, p):
@@ -226,6 +259,8 @@ class Character:
         def hem(pts):                         # vải quanh hông: càng xuống gần gấu càng trễ theo drag_hem
             pts = np.atleast_2d(np.asarray(pts, float))
             w = np.clip((0.40 - pts[:, 1]) / 0.74, 0.0, 1.0) ** 1.5
+            if self.A:                      # váy treo từ thắt lưng: chỉ nghiêng theo một phần độ nghiêng của khung chậu
+                pts = rot(pts - np.array([0.0, 0.25]), 0.5 * sk["ptilt"]) + np.array([0.0, 0.25])
             return np.array([body(q) for q in pts]) + w[:, None] * dm
 
         def upper(pts):                       # thân trên: phần vai theo đường vai, phần dưới theo hông
@@ -256,7 +291,13 @@ class Character:
         fringe_pts = gk.smooth(head(fringe), closed=True, step=0.03)
         brim_pts = gk.smooth(head([(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56),
                                    (0.50, 0.50), (0.0, 0.48), (-0.50, 0.50), (-0.96, 0.56)]), closed=True)
-        arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
+        if self.A:
+            flex = {k: abs(_wrap(p["arm_" + k][1] - p["arm_" + k][0])) for k in J}
+            arm_poly = {k: limb_prof(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], self.A["arm_up"], self.A["arm_fo"],
+                                     bump=self.A["elbow_bump"] * float(np.clip((flex[k] - 45.0) / 60.0, 0.0, 1.0)))
+                        for k in J}
+        else:
+            arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
 
         # ---- tóc phía sau
         back = np.array(self.H["back"], float)
@@ -287,7 +328,22 @@ class Character:
             m = j["hand"]
             ang = math.atan2(dirv[1], dirv[0])
             hand_col = hands.get("colour", "skin")
-            mit = gk.ellipse(m[0], m[1], P["hand_r"][0], P["hand_r"][1], n=40, rot=ang)
+            thumb_pts = None
+            if self.A:
+                # Bàn tay có cấu trúc: lòng bàn tay hẹp ở cổ tay, rộng ở khớp ngón; ngón cái mọc từ góc dưới phía xương quay.
+                hd = j["hand_dir"]
+                hn = np.array([-hd[1], hd[0]])
+                ts = -j["side"] * (-1.0 if p.get("pron_" + key, 0.0) > 0.5 else 1.0)
+                loc = lambda q: m + np.asarray(q, float)[:, :1] * hd + np.asarray(q, float)[:, 1:] * hn
+                palm = np.array([(-0.17, -0.105), (-0.02, -0.155), (0.12, -0.15), (0.20, -0.07), (0.21, 0.03), (0.16, 0.13),
+                                 (0.03, 0.155), (-0.17, 0.105)]) * np.array([1.0, -ts])
+                mit = gk.smooth(loc(palm), closed=True, step=0.02)
+                thumb = np.array([(-0.11, 0.09), (-0.06, 0.20), (0.03, 0.245), (0.09, 0.20), (0.06, 0.10)]) * np.array([1.0, ts])
+                thumb_pts = gk.smooth(loc(thumb), closed=True, step=0.02)
+                pen.shape(thumb_pts, hand_col, shade_w=0.0, lw=0.8)
+                ang = math.atan2(hd[1], hd[0])
+            else:
+                mit = gk.ellipse(m[0], m[1], P["hand_r"][0], P["hand_r"][1], n=40, rot=ang)
             pen.shape(mit, hand_col, shade_w=0.07, round_=True)
             shaded(mit, hand_col)
             cuff_pts = None
@@ -296,8 +352,16 @@ class Character:
                 cuff = np.array([c0 - nv * 0.19, c0 + nv * 0.19, c0 + nv * 0.19 + dirv * 0.16, c0 - nv * 0.19 + dirv * 0.16])
                 cuff_pts = gk.smooth(cuff, closed=True, step=0.03)
                 pen.cast(cuff_pts, mit, GAPS["cuff_mitt"], hand_col)
-            tb = m + nv * (-0.17 * j["side"]) - dirv * 0.02                     # ngón cái, phía trong
-            pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
+            if thumb_pts is None:
+                tb = m + nv * (-0.17 * j["side"]) - dirv * 0.02                 # ngón cái, phía trong
+                pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
+            else:                                                               # nếp gập mặt trong khuỷu
+                fx = abs(_wrap(p["arm_" + key][1] - p["arm_" + key][0]))
+                if fx > 40.0:
+                    inner = unit(unit(j["shoulder"] - e) + unit(w - e))
+                    r_ = self.A["arm_up"][2]
+                    pen.line_open([e + inner * r_ * 0.25, e + inner * r_ * 0.92], lw=0.7, taper=(0.9, 0.2),
+                                  color=L.shade(sleeves.get("colour", "skin") if sleeves.get("length") != "short" else "skin"))
             if cuff_pts is not None:
                 pen.shape(cuff_pts, sleeves["cuff"], shade_w=0.05)
                 shaded(cuff_pts, sleeves["cuff"])
@@ -316,7 +380,8 @@ class Character:
         # ---- chân: đùi và ống chân cứng, gối do IK đặt; rồi tất, giày
         for key in ("f", "n"):                                  # chân xa vẽ trước, chân gần đè lên
             j = J[key]
-            leg = limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
+            leg = limb_prof(j["hip"], j["knee"], j["ankle"], self.A["leg_up"], self.A["leg_fo"]) if self.A else \
+                limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
             pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
             pen.cast(low_pts, leg, GAPS["coat_legs"], legs.get("colour", "skin"))
             up = unit(j["knee"] - j["ankle"])
@@ -384,6 +449,10 @@ class Character:
                     pen.shape(gk.smooth(rot(cf - piv, -j["toe"]) + base, closed=True, step=0.03), feet["cuff"], shade_w=0.04,
                               lw=0.9)
 
+        if self.A:                              # cổ: một khối riêng, hẹp hơn cằm, nối ngực với đầu
+            nk = tube([chest((0.0, P["neck_y"] - 0.10)), sk["head_c"] - unit(sk["head_c"] - sk["neck"]) * P["head_ry"] * 0.55],
+                      [self.A["neck_r"] * 1.08, self.A["neck_r"]])
+            pen.shape(nk, "skin", shade_w=0.07)
         # ---- thân: áo khoác chuông / áo len và váy / váy liền; bóng của đầu và tay đổ lên thân
         kind = torso.get("type", "bell_coat")
         col = torso.get("colour", "coat")
@@ -667,6 +736,13 @@ def pose_issues(ch, p, prev=None):
             jump = max(abs(_wrap(u - v)) for u, v in zip(p["arm_" + key], prev["arm_" + key]))
             if jump > 45.0:
                 out.append(f"tay {key} giật {jump:.0f} độ trong một khung")
+    if ch.A:                               # giới hạn khớp của người: khuỷu gập tối đa 145 độ, cổ tay 60 độ
+        for key in ("f", "n"):
+            fx = abs(_wrap(p["arm_" + key][1] - p["arm_" + key][0]))
+            if fx > 145.0:
+                out.append(f"khuỷu tay {key} gập {fx:.0f} độ, quá 145")
+            if abs(sk["limbs"][key]["wrist_bend"]) > 60.0:
+                out.append(f"cổ tay {key} gập {abs(sk['limbs'][key]['wrist_bend']):.0f} độ, quá 60")
     if ch.spec.get("knee_forward"):        # bản cũ (gối gập ngang) giữ nguyên phim đã duyệt; luật chân áp cho bản mới
         out += leg_issues(ch, p, prev, sk)
     return out

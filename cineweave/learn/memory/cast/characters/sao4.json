@@ -1,0 +1,289 @@
+{
+ "id": "sao4",
+ "kind": "character",
+ "name": "Sao",
+ "version": 4,
+ "summary": "Cô bé chibi khoảng 6 tuổi, cao 2,5 đầu, tóc bob nâu có mái bằng, mắt nâu sẫm to, má hồng, hay cười. Nhân vật chính của phim demo; lần đầu xuất hiện trong đoạn phim Giáng Sinh gắn sao lên cây thông. Bản 4 (2026-12-27): dựng lại theo cấu trúc vẽ người: vai nhô theo tay, tay và chân có dáng thon, khuỷu và cổ tay là khớp thật, bàn tay có lòng và ngón cái, có cổ, khung chậu nghiêng theo chân trụ, gối gập về phía người xem, bóng hai tầng.",
+ "keywords": "nhân vật chính, cô bé, chibi, tóc nâu, mắt to, main character, girl, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, proportions",
+ "units": "Gốc toạ độ ở mặt đất, giữa hai bàn chân. Đầu rộng 1,72 và cao 1,60; cả người (không mũ) cao 4,06, tức khoảng 2,5 đầu.",
+ "rules": [
+  "Độ dài xương là hằng số: không kéo giãn đầu, thân, tay, chân ở bất kỳ dáng nào.",
+  "Nhún người bằng cách gập gối (IK hai khúc xương), bàn chân đứng yên trên đất.",
+  "Tay luôn có khuỷu: cánh tay và cẳng tay là hai khúc cứng.",
+  "Mềm mại chỉ đến từ thứ mềm thật: đuôi khăn, quả bông, tóc.",
+  "Tỉ lệ: tay (vai đến đầu ngón) ngắn hơn thân (hông đến cổ); buông thẳng thì khuỷu ngang eo, đầu ngón tay tới đầu đùi, không quá giữa đùi; chân (hông đến đất) dài từ 0,8 đến 1,1 lần thân.",
+  "Góc nhìn 3/4 (turn = 1): tay xa luôn vẽ sau thân, chỉ ló ra ngoài mép thân; không để hai tay cùng mọc ra từ giữa ngực hay bắt chéo nhau.",
+  "Tay gần vẽ trước thân nhưng sau khăn và sau đầu (near_mid = 1); chỉ vẽ trước mặt khi bàn tay cố ý chạm cổ, chạm mặt.",
+  "Tay ngắn hơn bán kính đầu: giơ tay thì dang ra ngoài (khoảng 20 đến 30 độ trên đường ngang) để bàn tay nằm ngoài vành tóc, không giơ thẳng lên trước mặt.",
+  "Đặt dáng tay bằng điểm đích của bàn tay rồi giải ra góc khuỷu, khuỷu chúc xuống; soát dáng tay ở cỡ lớn (short.py review) trước khi dùng.",
+  "Đổ bóng: hướng sáng lấy từ vị trí thật của nguồn sáng trong cảnh (trăng, bóng đèn), không dùng một góc cố định cho mọi chỗ đứng; mảng bóng nằm ở phía xa nguồn sáng và đổi bên khi nhân vật đi qua nguồn sáng.",
+  "Da trong bóng vẫn là màu da (đỏ > lục > lam): ánh trăng dùng màu gần trung tính, không nhân xanh đậm vào da; mảng bóng trên mặt chỉ là một dải ở mép khuất, không phủ nửa mặt.",
+  "Bóng đổ giữa các bộ phận (tay lên áo, cằm lên ngực) là dải mảnh ôm theo vật chắn; tay nằm sau thân thì nhận bóng của thân.",
+  "Nhìn thẳng, bàn chân hướng về người xem thì gối gập về phía người xem: trên hình gối nằm trên đường hông - cổ chân, chân ngắn lại, có một nét chồng dưới gối; không bè gối sang hai bên.",
+  "Bóng hai tầng: tầng thứ hai hẹp, đậm hơn, sát mép khuất; tông bóng ngả tím, không xám.",
+  "Vai không phải bản lề cố định: nâng tay quá 30 độ thì điểm vai nhô lên và vào trong (đai vai xoay theo, khoảng 2 phần khớp vai 1 phần đai vai).",
+  "Tay và chân không phải ống tròn đều: bắp tay to ở vai rồi thon, cẳng tay đầy ngay dưới khuỷu rồi thon về cổ tay (chỗ hẹp nhất); đùi to ở trên, thon về cổ chân.",
+  "Khuỷu chỉ gập một chiều, tối đa 145 độ, có mỏm ở mặt ngoài và nếp gập ở mặt trong; cổ tay là khớp riêng, gập tối đa 60 độ, nghỉ thì bàn tay hơi quay vào thân.",
+  "Bàn tay trái và phải là ảnh gương của nhau: ngón cái ở phía xương quay, mọc từ góc dưới của lòng bàn tay.",
+  "Dồn trọng lượng (weight): hông bên chân trụ cao hơn, vai nghiêng ngược lại; khớp hông nằm trong khung chậu, hai bàn chân gần nhau hơn hai hông."
+ ],
+ "line": 0.02,
+ "proportions": {
+  "hip_h": 1.05,
+  "hip_half": 0.25,
+  "hip_joint_y": 0.05,
+  "thigh": 0.39,
+  "shin": 0.375,
+  "ankle_h": 0.34,
+  "stance_half": 0.21,
+  "leg_r": [
+   0.2,
+   0.165,
+   0.13
+  ],
+  "chest_y": 0.95,
+  "shoulder_half": 0.37,
+  "shoulder_y": 1.16,
+  "neck_y": 1.36,
+  "upper_arm": 0.46,
+  "forearm": 0.4,
+  "arm_r": [
+   0.19,
+   0.17,
+   0.15
+  ],
+  "hand_offset": 0.15,
+  "hand_r": [
+   0.19,
+   0.17
+  ],
+  "head_up": 0.86,
+  "head_rx": 0.86,
+  "head_ry": 0.8
+ },
+ "face": {
+  "cheek": [
+   [
+    305,
+    0.07
+   ],
+   [
+    235,
+    0.07
+   ],
+   [
+    270,
+    -0.025
+   ]
+  ],
+  "eye_x": 0.335,
+  "eye_y": -0.2,
+  "eye_rx": 0.15,
+  "eye_ry": 0.215,
+  "brow_y": 0.155,
+  "brow_half": 0.12,
+  "blush_x": 0.53,
+  "blush_y": -0.42,
+  "blush_rx": 0.155,
+  "blush_ry": 0.085,
+  "nose_y": -0.36,
+  "mouth_y": -0.52
+ },
+ "hair": {
+  "back": [
+   [
+    -0.92,
+    0.25
+   ],
+   [
+    -0.98,
+    -0.35
+   ],
+   [
+    -0.84,
+    -0.86
+   ],
+   [
+    -0.4,
+    -1.0
+   ],
+   [
+    0.3,
+    -0.98
+   ],
+   [
+    0.8,
+    -0.8
+   ],
+   [
+    0.93,
+    -0.3
+   ],
+   [
+    0.88,
+    0.3
+   ],
+   [
+    0.0,
+    0.62
+   ]
+  ],
+  "fringe": [
+   [
+    -0.92,
+    0.42
+   ],
+   [
+    -0.95,
+    -0.1
+   ],
+   [
+    -0.85,
+    -0.5
+   ],
+   [
+    -0.76,
+    -0.12
+   ],
+   [
+    -0.66,
+    0.1
+   ],
+   [
+    -0.42,
+    0.06
+   ],
+   [
+    -0.2,
+    0.12
+   ],
+   [
+    0.04,
+    0.08
+   ],
+   [
+    0.28,
+    0.14
+   ],
+   [
+    0.5,
+    0.1
+   ],
+   [
+    0.68,
+    0.12
+   ],
+   [
+    0.78,
+    -0.1
+   ],
+   [
+    0.85,
+    -0.46
+   ],
+   [
+    0.93,
+    -0.08
+   ],
+   [
+    0.92,
+    0.42
+   ]
+  ],
+  "crown": [
+   [
+    0.87,
+    0.6
+   ],
+   [
+    0.6,
+    0.89
+   ],
+   [
+    0.0,
+    1.03
+   ],
+   [
+    -0.6,
+    0.89
+   ],
+   [
+    -0.87,
+    0.6
+   ]
+  ]
+ },
+ "palette": {
+  "skin": "#ffd9c4",
+  "hair": "#5a3327",
+  "eye": "#3b2420",
+  "mouth": "#9a3344",
+  "tongue": "#f58f96",
+  "blush": "#ff8f8f",
+  "brow": "#7a4a38"
+ },
+ "built_with": [
+  "sk:char-head-height-proportions",
+  "sk:char-model-sheet-turnaround",
+  "sk:char-stay-on-model",
+  "sk:face-expression-recipes-eight-emotions",
+  "sk:dance-knee-points-where-toes-point",
+  "sk:dance-front-view-forward-knee-bend",
+  "sk:chibi-limb-length-caps",
+  "sk:colour-cel-shadow-one-tone",
+  "sk:anim-arm-successive-joint-breaking"
+ ],
+ "default_outfit": "winter",
+ "outfits": [
+  "winter",
+  "winter_noscarf",
+  "daily",
+  "party",
+  "elf"
+ ],
+ "knee_forward": 1.0,
+ "shading": {
+  "tint": [
+   0.93,
+   0.86,
+   1.08
+  ],
+  "deep": 1.0,
+  "tier2": {
+   "width": 0.42,
+   "mul": [
+    0.84,
+    0.8,
+    0.92
+   ]
+  }
+ },
+ "anatomy": {
+  "shoulder_lift": 0.6,
+  "wrist_rest": 12.0,
+  "pelvis_deg": 6.0,
+  "weight_shift": 0.07,
+  "neck_r": 0.17,
+  "arm_up": [
+   0.205,
+   0.172,
+   0.155
+  ],
+  "arm_fo": [
+   0.16,
+   0.158,
+   0.118
+  ],
+  "elbow_bump": 0.055,
+  "leg_up": [
+   0.205,
+   0.18,
+   0.165
+  ],
+  "leg_fo": [
+   0.168,
+   0.172,
+   0.128
+  ]
+ }
+}

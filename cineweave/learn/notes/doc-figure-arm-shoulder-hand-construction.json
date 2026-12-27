@@ -1,0 +1,1246 @@
+{
+ "source": {
+  "id": "doc:figure-arm-shoulder-hand-construction",
+  "kind": "doc",
+  "title": "Figure-drawing construction of the arm, shoulder girdle and hand, joint ranges, and how they simplify for a 2-3 head chibi (written web sources)",
+  "channel": "Wikipedia anatomy articles, clinical reference pages and openly readable written drawing tutorials",
+  "url": "https://en.wikipedia.org/wiki/Shoulder_girdle",
+  "area": "sketch",
+  "software_seen": "none (written articles read 2026-12-27; some tutorials are published by Clip Studio and MediBang but show no tool settings)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Shoulder_girdle",
+   "https://en.wikipedia.org/wiki/Clavicle",
+   "https://en.wikipedia.org/wiki/Scapula",
+   "https://ouhsc.edu/bserdac/dthompso/web/namics/scapryme.htm",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046",
+   "https://en.wikipedia.org/wiki/Shoulder_joint",
+   "https://en.wikipedia.org/wiki/Upper_limb",
+   "https://lifedrawing.academy/drawing-lessons/how-to-draw-shoulder-girdle",
+   "https://www.creativebloq.com/how-to/draw-neck-and-shoulders",
+   "https://clipstudio.net/how-to-draw/archives/164594",
+   "https://artincontext.org/how-to-draw-shoulders/",
+   "https://en.wikipedia.org/wiki/Anatomical_terms_of_motion",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-arms-on-fashion-figures-171509",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-style-a-fashion-figure-with-arms-171484/",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-arms-with-attitude-on-your-fashion-figures-205077",
+   "https://en.wikipedia.org/wiki/Body_proportions",
+   "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-hands-on-your-fashion-figures-171483",
+   "https://posemy.art/blog/common-drawing-mistakes/",
+   "https://tips.clip-studio.com/en-us/articles/4863",
+   "https://www.clipstudio.net/how-to-draw/archives/155423",
+   "https://tips.clip-studio.com/es-es/articles/4890?org=1",
+   "https://en.wikipedia.org/wiki/Deltoid_muscle",
+   "https://jeyram.org/arm",
+   "https://bardotbrush.com/how-to-draw-arms/",
+   "https://www.creativebloq.com/how-to/draw-an-arm",
+   "https://en.wikipedia.org/wiki/Elbow",
+   "https://en.wikipedia.org/wiki/Arm",
+   "https://en.wikipedia.org/wiki/Forearm",
+   "https://en.wikipedia.org/wiki/Wrist",
+   "https://drawpaintacademy.com/foreshortening/",
+   "https://wikem.org/wiki/Joint_ROM_(Table)",
+   "https://en.wikipedia.org/wiki/Standard_anatomical_position",
+   "https://en.wikipedia.org/wiki/Hand",
+   "https://tips.clip-studio.com/en-us/articles/6936",
+   "https://tips.clip-studio.com/en-us/articles/11070",
+   "https://www.creativebloq.com/how-to/quickly-sketch-hands",
+   "https://www.brianlemay.com/Pages/animationschool/animation/1stsemesteranimation/successivebreaking.html",
+   "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html",
+   "https://medibangpaint.com/en/use/2020/10/about-posing-basic"
+  ]
+ },
+ "summary": "Notes from written pages on why an arm cannot be drawn or animated as two tubes hinged at a fixed point. Anatomy articles show that the arm hangs from a mobile girdle (clavicle plus scapula) whose only joint with the trunk is at the pit of the neck, that lifting the arm is shared about 2:1 between the ball joint (about 120 degrees) and the turning scapula (about 60 degrees) after a 30-degree setting phase, and they give working ranges for the elbow (0-145 degrees, one way), forearm twist (80 each way) and wrist (60-70 / 60 / 20 / 30). Drawing tutorials add landmarks (upper arm : forearm : hand = 5:4:3, elbow at the waist, wrist at the crotch line, hand as long as the face), form (deltoid cap ending mid upper arm, tapered forearm, wrist as the narrowest point, bony elbow corner outside and crease inside) and simple hand construction (palm with a straight thumb edge and a thumb rooted low). Chibi guides drop drawn joints and muscles but give no licence for wrong motion. For a coded rig the most valuable changes are a shoulder point that moves with arm elevation, range clamps on every joint, a wrist with its own angle and a thumb side driven by forearm rotation.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The shoulder girdle is the clavicle plus the scapula. Its only true joint with the trunk is the sternoclavicular joint at the inner end of the collarbone; the shoulder blade has no joint with the rib cage and is held on by muscle alone. That is why the shoulder is far more mobile, and less stable, than the weight-bearing pelvic girdle.",
+   "page": "https://en.wikipedia.org/wiki/Shoulder_girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The whole girdle pivots about the inner (sternal) end of the clavicle. The scapula can slide about 15 cm sideways around the chest wall, and the shoulder socket can swing 40-45 degrees in the horizontal plane: this is what a shoulder pushed forward or pulled back looks like.",
+   "page": "https://en.wikipedia.org/wiki/Shoulder_girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shrugging and dropping the shoulder moves the scapula through a total of about 10-12 cm of height. At the top of that travel the scapula is tilted so the socket faces upward.",
+   "page": "https://en.wikipedia.org/wiki/Shoulder_girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The scapula can rotate upward by as much as 60 degrees about an axis near the spine; during that rotation its lower corner travels 10-12 cm and its outer (socket) corner 5-6 cm.",
+   "page": "https://en.wikipedia.org/wiki/Shoulder_girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The clavicle is a slender S-curved bone about 15 cm long, the only long bone lying horizontally, running from the top of the breastbone to the acromion of the scapula. It works as a strut that holds the scapula and arm away from the trunk, and when the arm is lifted sideways it also rolls about its own long axis like a key.",
+   "page": "https://en.wikipedia.org/wiki/Clavicle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The acromion of the scapula forms the summit ('point') of the shoulder and overhangs the socket; the socket itself faces forward, outward and slightly upward. The scapula has six named motions: elevation, depression, protraction, retraction, upward rotation and downward rotation. In overhead actions the scapula must raise the acromion out of the way of the humerus.",
+   "page": "https://en.wikipedia.org/wiki/Scapula"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Scapulohumeral rhythm: over roughly the first 30 degrees of lifting the arm (the setting phase) almost all motion is at the ball-and-socket joint and the scapula moves little and inconsistently. After that both move together, at an overall ratio of about 2 degrees at the ball joint for each 1 degree of scapular motion. If the scapula did not turn, the arm muscles would run out of useful length and the humerus would jam against the acromion.",
+   "page": "https://ouhsc.edu/bserdac/dthompso/web/namics/scapryme.htm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The 2:1 figure comes from Inman and colleagues (1944). A bone-pin study measured a mean of about 2.3:1 from 30 degrees to maximum while raising (2.7:1 while lowering), with the scapula turning upward about 0.43 degree per degree of ball-joint elevation and going from about 11 to about 49 degrees over the whole lift. The first 30 degrees were the most variable part, and published ratios range from about 1.25:1 to 2.5:1.",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The ball-and-socket joint alone gives about 120 degrees of flexion. In abduction the deltoid and supraspinatus do the first 90 degrees; from 90 to 180 degrees the trapezius and serratus anterior (the muscles that turn the scapula) take over. The article names the sliding of the scapula over the ribs, scapulohumeral rhythm, as what extends the range.",
+   "page": "https://en.wikipedia.org/wiki/Shoulder_joint"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Raising the arm sideways past the horizontal (beyond 90 degrees, to the full 180) needs the scapula to rotate until the socket points upward, together with a rotation of the arm about its own axis. The scapula has no bone-to-bone contact with the trunk skeleton.",
+   "page": "https://en.wikipedia.org/wiki/Upper_limb"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In a drawing lesson on a figure with one arm raised: the collarbone on the raised side sits higher than the one on the hanging side, and the raised-side shoulder blade is rotated while the hanging-side one stays vertical. The head of the humerus is a ball, compared to a golf ball. The rib cage is drawn as one egg-like volume, narrowest at the top, and the first ribs set the width of the neck.",
+   "page": "https://lifedrawing.academy/drawing-lessons/how-to-draw-shoulder-girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Measurements used in the same lesson: clavicle length is about the head width, about the height of the cranium and about the breastbone height, and slightly more than half the upper arm bone; head height is about four fifths of the upper arm bone. The deltoid starts on the outer half of the clavicle, the acromion and the scapular spine and ends at the middle of the humerus; a raised arm pushes its front part up.",
+   "page": "https://lifedrawing.academy/drawing-lessons/how-to-draw-shoulder-girdle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Neck-and-shoulder tutorial: treat neck, shoulders and rib cage as three forms. Draw the shoulders as a diamond fitted round the neck and rib cage; the diamond's front edges are the collarbones, which pivot around the pit of the neck and end at the shoulder. Check the shoulder tilt against a true horizontal, and find the bones from the small bumps at the pit of the neck and the top of the shoulder. Draw the neck as a cylinder passing through the shoulders so it does not look pasted on.",
+   "page": "https://www.creativebloq.com/how-to/draw-neck-and-shoulders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Arm tutorial: the head of the humerus is rounded, which gives the arm nearly all-round movement. With the arms raised in front view the pectorals, the latissimus and the collarbones all lift and the serratus shows on the ribs; in back view the scapula's own movement has to be drawn because it is part of the arm's motion.",
+   "page": "https://clipstudio.net/how-to-draw/archives/164594"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shoulder tutorial: an indentation runs from the top of the shoulder down to the armpit and is what shows the shoulder standing out from the chest; the armpit is the darkest area. Judge sizes by comparing neighbours, for example trapezius against collarbone width.",
+   "page": "https://artincontext.org/how-to-draw-shoulders/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Movement terms: a shrug is elevation of the scapula; protraction is forward movement and retraction backward movement of the shoulder; circumduction is the cone-shaped swing possible at ball-and-socket joints such as the shoulder. Hyperextension means going past the normal straight limit and loads the ligaments.",
+   "page": "https://en.wikipedia.org/wiki/Anatomical_terms_of_motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 12-unit arm: upper arm 5 units (from the collarbone to about the level of the last rib), forearm 4 units (wrist at about the height of the head of the femur), hand 3 units (fingertips at about mid-thigh).",
+   "page": "https://clipstudio.net/how-to-draw/archives/164594"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Fashion-figure rule: the arm without the hand is 2.5 heads, upper arm about 1.5 heads and forearm about 1 head. The elbow lines up with the waistline about 3 heads from the top, and the forearm cylinder tapers to the wrist about 4 heads down. Build it from the end of the shoulder line as two cylinders with a circle for the elbow, then swap the straight cylinder sides for gentle curves. Beginners tend to draw arms too short; the fix is to count heads.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-arms-on-fashion-figures-171509"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With the arms hanging, the hand begins a little below the crotch line and the fingertips reach mid-thigh. The author says beginners make arms too short more often than too long. For an arm raised over the head the elbow circle goes about level with the middle of the head and slightly outside the shoulder width.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-style-a-fashion-figure-with-arms-171484/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bent-arm poses: an arm bent with the hand on the waist has its elbow slightly above waist level; a straight arm's elbow is at the waist and shifts with the tilt of shoulders and hips (it lines up with the raised hip). Upper arm and forearm are drawn about equal, or the lower half slightly longer. An arm lying along the body overlaps the torso. Two straight arms lose attitude.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-arms-with-attitude-on-your-fashion-figures-205077"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "General proportion statement: arms are about three heads long and the hand is as long as the face. An average figure is about 7.5 heads, an ideal one 8, a heroic one 8.5.",
+   "page": "https://en.wikipedia.org/wiki/Body_proportions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand size checks: the open hand is about the size of the face, a little shorter than the head oval and no wider than the face. The arm is narrowest at the wrist, and a small bump for the wrist bone must be drawn or the arm seems to pour into the hand. Simple palm: an oval set on a diagonal (or a rounded rectangle), with a simple thumb starting about halfway down it; children's hands are shorter and stubbier.",
+   "page": "https://www.dummies.com/article/academics-the-arts/art-architecture/drawing/fashion-drawing/how-to-draw-hands-on-your-fashion-figures-171483"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A list of common figure mistakes names limbs that are too long, hands too small and heads too big as guessing rather than style, and stiff lifeless poses; the fixes offered are to capture gesture before outline, block in forms before details and check against consistent reference.",
+   "page": "https://posemy.art/blog/common-drawing-mistakes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chibi guide: bodies run from 3 down to 2 heads tall. The torso is a bean or pear with the weight low; an average chibi has no real shoulders; shoulders must not be made broad. Hands are simplified, with some or all fingers left out, and occasionally just a circle. The neck is often omitted.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4863"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chibi guide (2 to 4 heads, examples at 2): a 1:1 torso-to-leg split looks balanced. Sloping shoulders suit the style and broad ones look rugged. Limbs are kept fairly thick because thin limbs look mature; realistic joints and muscles are ignored for a soft stuffed-toy feel. The hand becomes two shapes, the thumb and the four fingers as one; more detailed hands are only considered at 3 heads.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/155423"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chibi guide (2 heads): limbs start as single lines that are then given thickness; circles at the shoulders help the figure read as human; curves on forearms and calves are an optional extra for volume. The hand is a bread-loaf palm with a small arc at the knuckles and a circle marking where the thumb goes. A gesture line and a pushed-out chest stop a standing pose looking stiff.",
+   "page": "https://tips.clip-studio.com/es-es/articles/4890?org=1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The deltoid makes the rounded contour of the shoulder. It arises from the outer third of the clavicle, the acromion and the spine of the scapula, and its fibres converge to a point on the outer side of the humerus at about the middle of the shaft.",
+   "page": "https://en.wikipedia.org/wiki/Deltoid_muscle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Construction: three spheres (shoulder, elbow, wrist), two cylinders and a box for the hand. The shoulder muscle is drawn wrapping over the top sphere. The forearm cylinder is a little thicker near the elbow and narrower toward the wrist; the difference is subtle and can be exaggerated.",
+   "page": "https://jeyram.org/arm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lesson outline: the arm is two tapered cylinders and three joints joined by curved lines; the shoulder moves freely, the elbow bends one way only and the forearm can twist independently of the upper arm. The exercises add curves with 'almond' and 'drumstick' shapes, and the stated aim is to stop arms looking like bent tubes.",
+   "page": "https://bardotbrush.com/how-to-draw-arms/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Arm tutorial: the elbow is a hinge where the ulna fits into the humerus. Begin with broad gestural shapes running from the big deltoid down to the narrow wrist, and follow the ulna to judge how far the forearm has twisted. Too much gesture gives a floppy boneless arm, too much structure a wooden one; divisions based on head size keep the length under control.",
+   "page": "https://www.creativebloq.com/how-to/draw-an-arm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Elbow landmarks: the olecranon (the tip of the ulna) and the inner and outer epicondyles of the humerus lie on one straight line when the arm is straight and form a roughly equilateral triangle when the elbow is bent. The hollow at the front of the elbow is the cubital fossa (elbow pit) with its skin crease.",
+   "page": "https://en.wikipedia.org/wiki/Elbow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The upper arm has a front compartment (biceps, brachialis) and a back compartment (triceps); the cubital fossa is the space at the front of the elbow. Strictly, 'arm' means shoulder to elbow and 'forearm' elbow to wrist.",
+   "page": "https://en.wikipedia.org/wiki/Arm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The forearm's two bones are the radius on the outer side and the ulna on the inner side, joined at both ends so the radius can turn. The flexor muscles on the front are bulkier than the extensors on the back.",
+   "page": "https://en.wikipedia.org/wiki/Forearm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bony guide points for the arm are the collarbone, the elbow and the head of the ulna at the wrist. When the forearm rotates, the radius turns around the ulna, and the ulna head always stays on the little-finger side.",
+   "page": "https://clipstudio.net/how-to-draw/archives/164594"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The head of the ulna is the bony knob on the back of the wrist. Turning the palm up or down happens mainly in the forearm (at the two radio-ulnar joints), not in the wrist joint itself.",
+   "page": "https://en.wikipedia.org/wiki/Wrist"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Foreshortening: build the limb from connected cylinders and draw through them; nearer parts and nearer cross-section ellipses are larger, and front forms overlap back forms (a forearm or hand often covers the upper arm). An arm pointed at the viewer is much shorter on the page than its real length; drawing it full length is the usual error. Overlaps break contours, so keep one edge continuous or add a long sweeping gesture line so the limb stays connected.",
+   "page": "https://drawpaintacademy.com/foreshortening/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Elbow range: from 0 degrees (straight) to about 150 degrees of flexion. Active bending stops near 145 degrees when the muscles of upper arm and forearm meet; passively about 160 degrees. Straightening stops when the olecranon seats in its hollow at the back of the humerus, and forcing it further damages the joint.",
+   "page": "https://en.wikipedia.org/wiki/Elbow"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reference table: shoulder flexion 180, extension behind the body 50, abduction 180, adduction 50, inward and outward rotation 90 each; elbow flexion 140 with 0 hyperextension; forearm pronation 80 and supination 80; wrist flexion 60, extension 60, radial deviation 20, ulnar deviation 30 (all degrees).",
+   "page": "https://wikem.org/wiki/Joint_ROM_(Table)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wrist range: palmar flexion up to 70 degrees, extension up to 60, tilt toward the thumb (radial) up to 20 and toward the little finger (ulnar) up to 30.",
+   "page": "https://en.wikipedia.org/wiki/Wrist"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Supination turns the palm forward (thumb pointing away from the body in the standard standing position); pronation turns the palm backward so the thumbs point toward the body. Typing is a pronated hand. At the wrist, ulnar deviation tilts the hand toward the little finger and radial deviation toward the thumb.",
+   "page": "https://en.wikipedia.org/wiki/Anatomical_terms_of_motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The standard anatomical position has the arms rotated outward, palms facing forward and thumbs pointing away from the body, arms held slightly off the torso. It is a reference convention, not a description of a relaxed stance.",
+   "page": "https://en.wikipedia.org/wiki/Standard_anatomical_position"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The thumb is on the radial side of the hand. At rest its axis is at right angles to the other fingers with its pad facing across the palm; opposition rotates it by about 90 degrees. The bulge at its base is the thenar eminence, and the heel of the hand is the pressure-bearing part near the wrist.",
+   "page": "https://en.wikipedia.org/wiki/Hand"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand guide: simplify the palm to a polygon whose little-finger edge is curved and whose thumb edge is fairly straight; block the four fingers as one mitt and add the thumb as a shape with one bend line. The thumb's base knuckle is halfway up the palm and its tip reaches the middle of the index finger's first segment. Middle finger length equals palm length. Relaxed fingers are slightly curled. A bent finger is puffy on the inside of the bend and blocky on the outside.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6936"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand guide: the palm is a 'toast' (a square with a curved top) about as wide as it is tall; the thumb is a cone rooted at the lower corner of the palm, in the palm's plane or at right angles to it. Fingers held together still converge rather than run parallel, and open fingers fan from the wrist. Children's hands are smaller than the face, rounder, with short fingers and plump palms and no tendon or joint lines.",
+   "page": "https://tips.clip-studio.com/en-us/articles/11070"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand sketching: start from a flattened wedge for the palm, rectangles then cylinders for the fingers and a teardrop for the thumb; pose with these simple volumes before any detail. The palm is about as long as the middle finger.",
+   "page": "https://www.creativebloq.com/how-to/quickly-sketch-hands"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Successive breaking of joints (animation course notes): force travels through the arm in order, shoulder, elbow, wrist, finger, both on the way up and on the way down, as a kind of overlapping wave. In a pointing gesture the shoulder starts and lifts the arm, the elbow bends as the wrist is drawn back, then the wrist goes forward with hand and fingers trailing while the elbow rises and the arm straightens, and the fingers settle last.",
+   "page": "https://www.brianlemay.com/Pages/animationschool/animation/1stsemesteranimation/successivebreaking.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The term is credited to Disney animator Art Babbitt and is another way to state flexibility and overlapping action: not everything happens at once. In an arm action the motion starts in the chest and shoulder and runs through upper arm and elbow down to the fingertips.",
+   "page": "https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Posing basics: set the shoulder axis against the hip axis instead of parallel to it, bend the hips, elbows, wrists, knees and ankles, and put one hand or foot behind the body; a rigid symmetrical figure looks stuck on a stick.",
+   "page": "https://medibangpaint.com/en/use/2020/10/about-posing-basic"
+  }
+ ],
+ "skills": [
+  {
+   "name": "fig-shoulder-girdle-moves-with-arm",
+   "title": "Move the shoulder point with the arm (clavicle and scapula are part of the arm)",
+   "vi": "Điểm vai di chuyển theo cánh tay (xương đòn và xương bả vai là một phần của tay)",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Any pose where an arm lifts, reaches forward, pulls back or shrugs; stops the arm looking hinged to a peg on the chest.",
+   "steps": [
+    "Anchor the arm chain at the pit of the neck, not at the shoulder: pit of neck -> clavicle -> shoulder point -> elbow -> wrist.",
+    "Treat the clavicle as a rigid strut that pivots at the pit of the neck; its outer end is the shoulder point.",
+    "For a shrug raise the outer end; for a dropped or relaxed shoulder lower it.",
+    "For a reach or hug swing the outer end forward (in front view the shoulder narrows slightly); for chest-out or pulling back swing it backward.",
+    "When one arm is up, draw that collarbone higher than the other and tilt the shoulder line.",
+    "Keep the neck as a cylinder passing through the shoulder shape so the shoulders wrap round it."
+   ],
+   "why": "The girdle has one small joint with the trunk and the shoulder blade simply slides on the ribs, so the socket the arm hangs from is itself mobile; viewers read a shoulder that never moves as a doll joint.",
+   "pitfalls": [
+    "Rotating the arm about a fixed point on the torso for every pose.",
+    "Raising one arm while both collarbones stay level.",
+    "Treating shoulder width as constant while an arm reaches across the body."
+   ],
+   "tools": [],
+   "params": {
+    "only_trunk_joint": "sternoclavicular, at the inner end of the clavicle",
+    "clavicle_length": "about 15 cm; about head width; slightly more than half the upper arm bone",
+    "shrug_travel": "scapula 10-12 cm total up/down (roughly 0.7-0.8 clavicle length; conversion is mine)",
+    "protraction": "scapula slides up to ~15 cm round the chest; socket swings 40-45 degrees horizontally"
+   },
+   "requires": [
+    "sk:char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "one true joint; scapula held by muscle"
+    },
+    {
+     "obs": 1,
+     "what": "pivot at inner clavicle end; 15 cm, 40-45 deg"
+    },
+    {
+     "obs": 2,
+     "what": "10-12 cm elevation range"
+    },
+    {
+     "obs": 4,
+     "what": "clavicle as strut, 15 cm"
+    },
+    {
+     "obs": 10,
+     "what": "raised-side collarbone higher"
+    },
+    {
+     "obs": 12,
+     "what": "diamond round neck, collarbones pivot at pit of neck"
+    },
+    {
+     "obs": 15,
+     "what": "shrug, protraction, retraction"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-scapulohumeral-two-to-one-lift",
+   "title": "Split an arm raise 2:1 between the ball joint and the shoulder girdle",
+   "vi": "Chia động tác giơ tay theo tỉ lệ 2:1 giữa khớp vai và đai vai",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Raising an arm above about 30 degrees from the side, and especially above the horizontal.",
+   "steps": [
+    "0-30 degrees from hanging: move only the upper arm; leave the shoulder point where it is.",
+    "Past 30 degrees: for every 3 degrees the arm rises, give about 2 to the ball joint and 1 to the girdle (the shoulder point travels up and toward the neck as the scapula turns).",
+    "By the time the arm is overhead the ball joint has given about 120 degrees and the girdle about 60.",
+    "Above the horizontal make the lift visible: higher shoulder point, raised collarbone, deltoid pushed up against the neck side.",
+    "If the pose asks for more than the arm plus girdle can give, lean the rib cage or tilt the shoulder line toward the reach."
+   ],
+   "why": "The socket has to turn upward to keep the humerus from hitting the acromion and to keep the lifting muscles at a working length; the ball joint alone stops well short of vertical.",
+   "pitfalls": [
+    "Using exactly 2:1 from the first degree: the first 30 degrees are nearly all ball joint.",
+    "Treating 2:1 as exact; measured values run from about 1.25:1 to 2.5:1.",
+    "An arm straight overhead with the shoulder still at rest height."
+   ],
+   "tools": [],
+   "params": {
+    "setting_phase": "first ~30 degrees, girdle nearly still",
+    "ratio": "about 2:1 (measured mean 2.3:1 raising)",
+    "ball_joint_alone": "about 120 degrees",
+    "scapula_upward_rotation": "up to 60 degrees; measured ~11 -> ~49 degrees over a full lift",
+    "muscle_handover": "deltoid to 90 degrees, scapular rotators 90-180"
+   },
+   "requires": [
+    "fig-shoulder-girdle-moves-with-arm"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "setting phase and 2:1"
+    },
+    {
+     "obs": 7,
+     "what": "Inman 1944; 2.3:1; 0.43 deg per deg"
+    },
+    {
+     "obs": 8,
+     "what": "120 degrees; muscle handover at 90"
+    },
+    {
+     "obs": 9,
+     "what": "socket must face up past 90"
+    },
+    {
+     "obs": 3,
+     "what": "60 degrees max upward rotation"
+    },
+    {
+     "obs": 5,
+     "what": "acromion must be lifted clear"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-shoulder-point-front-view-placement",
+   "title": "Place the shoulder joint in front view: outside the rib cage, at the end of the collarbone",
+   "vi": "Đặt khớp vai ở góc nhìn chính diện: ngoài lồng ngực, cuối xương đòn",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Building the torso of any figure so arms grow from the right place rather than from the neck or the chest.",
+   "steps": [
+    "Mark the pit of the neck on the centre line at the top of the rib cage.",
+    "Draw the rib cage as an egg that is narrowest at the top.",
+    "Run each collarbone outward from the pit of the neck, roughly horizontal, for about one head width.",
+    "Put the shoulder point (acromion) at the outer end: it is the summit of the shoulder and sits outside and above the narrow top of the rib cage.",
+    "Hang the ball of the humerus just under and outside that point and wrap the deltoid over it.",
+    "Show the groove from the shoulder top to the armpit where arm and chest separate."
+   ],
+   "why": "The collarbone is a strut that holds the arm off the trunk; the joint is carried at its end, not on the ribs.",
+   "pitfalls": [
+    "Arms starting on the chest wall (no shoulder mass outside the ribs).",
+    "Arms starting at the neck (no collarbone length).",
+    "Flat neck pasted on the shoulders."
+   ],
+   "tools": [],
+   "params": {
+    "clavicle": "about one head width per side in the life-drawing lesson (medium confidence: single source)",
+    "socket_faces": "forward, outward and slightly up"
+   },
+   "requires": [
+    "sk:char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "strut from breastbone to acromion"
+    },
+    {
+     "obs": 5,
+     "what": "acromion is the summit and overhangs the socket"
+    },
+    {
+     "obs": 10,
+     "what": "rib cage narrowest at top; humeral head a ball"
+    },
+    {
+     "obs": 11,
+     "what": "clavicle about head width"
+    },
+    {
+     "obs": 12,
+     "what": "pit of neck and shoulder bumps as landmarks"
+    },
+    {
+     "obs": 14,
+     "what": "groove to the armpit"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "fig-arm-landmark-proportions",
+   "title": "Measure the arm against body landmarks (5:4:3, elbow at waist, wrist at crotch)",
+   "vi": "Đo tay theo mốc cơ thể (5:4:3, khuỷu ngang eo, cổ tay ngang đáy chậu)",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Setting segment lengths on a model sheet and checking a hanging-arm pose.",
+   "steps": [
+    "Divide shoulder-to-fingertip into 12 parts: upper arm 5, forearm 4, hand 3.",
+    "With the arm hanging, check the elbow against the waist / bottom of the ribs.",
+    "Check the wrist against the crotch line / top of the thigh bone and the fingertips against mid-thigh.",
+    "Check the hand against the face: about the same length, not wider.",
+    "When an arm bends with the hand on the hip, let the elbow sit slightly above the waist; when the shoulder line tilts, the elbow height follows it."
+   ],
+   "why": "The eye judges an arm by where its joints fall against the torso, so the landmarks catch errors that a length number alone does not.",
+   "pitfalls": [
+    "Arms too short (the commoner beginner error in two tutorials) or too long: measure rather than guess.",
+    "Elbow drawn at the middle of the whole arm including the hand; it is at 5/12 from the shoulder.",
+    "Using adult landmarks unchanged on a chibi (see the chibi skill)."
+   ],
+   "tools": [],
+   "params": {
+    "ratio_a": "upper arm : forearm : hand = 5 : 4 : 3",
+    "ratio_b": "upper arm 1.5 heads, forearm 1 head, arm without hand 2.5 heads (fashion figure)",
+    "whole_arm": "about 3 heads",
+    "elbow": "waistline, about 3 heads from the top",
+    "wrist": "about 4 heads down / a little below crotch line",
+    "fingertips": "mid-thigh",
+    "hand": "about face length"
+   },
+   "requires": [
+    "sk:char-head-height-proportions"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "12-unit arm and landmarks"
+    },
+    {
+     "obs": 17,
+     "what": "2.5 heads; elbow at waist"
+    },
+    {
+     "obs": 18,
+     "what": "hand starts below crotch line; fingertips mid-thigh"
+    },
+    {
+     "obs": 19,
+     "what": "bent elbow slightly above waist"
+    },
+    {
+     "obs": 20,
+     "what": "arms about three heads; hand as long as face"
+    },
+    {
+     "obs": 21,
+     "what": "hand against face"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-arm-tapered-segments-deltoid-cap",
+   "title": "Shape the arm as tapered segments with a deltoid cap instead of even tubes",
+   "vi": "Dựng tay bằng các khúc thuôn có chỏm cơ delta thay vì ống đều",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Turning a stick arm into a silhouette that reads as an arm.",
+   "steps": [
+    "Start from three joint balls and two cylinders.",
+    "Wrap a cap over the shoulder ball that is widest near the top and comes to a point on the outer side about halfway down the upper arm.",
+    "Narrow the upper arm slightly toward the elbow.",
+    "Make the forearm fullest just below the elbow and taper it to the wrist, the narrowest part of the whole arm.",
+    "Replace straight cylinder sides with gentle curves; fuller on the front (flexor) side of the forearm than the back.",
+    "Add the small bump of the wrist bone before the hand widens again."
+   ],
+   "why": "Muscle bellies sit near the upper end of each segment and turn to tendon toward the joint below, so each segment is a drumstick, not a pipe.",
+   "pitfalls": [
+    "Constant width from shoulder to wrist.",
+    "Deltoid drawn as a ball stuck on top instead of a cap that runs into the arm.",
+    "Forgetting the wrist narrowing so the arm pours into the hand."
+   ],
+   "tools": [],
+   "params": {
+    "deltoid_end": "about the midpoint of the humerus, outer side",
+    "forearm": "slightly thicker near the elbow; subtle, may be exaggerated",
+    "widths": "no numeric taper in the pages read"
+   },
+   "requires": [
+    "sk:char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "deltoid shape and insertion at mid-shaft"
+    },
+    {
+     "obs": 11,
+     "what": "deltoid ends mid humerus"
+    },
+    {
+     "obs": 27,
+     "what": "spheres and cylinders; forearm taper"
+    },
+    {
+     "obs": 28,
+     "what": "tapered cylinders, almond and drumstick"
+    },
+    {
+     "obs": 29,
+     "what": "big deltoid to narrow wrist"
+    },
+    {
+     "obs": 32,
+     "what": "flexors bulkier than extensors"
+    },
+    {
+     "obs": 17,
+     "what": "curves replace straight sides"
+    },
+    {
+     "obs": 21,
+     "what": "wrist narrowest; wrist-bone bump"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-elbow-hinge-point-and-crease",
+   "title": "Draw the elbow as a one-way hinge with a bony point outside and a crease inside",
+   "vi": "Vẽ khuỷu tay là bản lề một chiều: mỏm xương bên ngoài, nếp gấp bên trong",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Any bent arm; replaces a smooth rubber bend or a round ball joint.",
+   "steps": [
+    "Bend the forearm only toward the front of the upper arm, between straight and about 145 degrees.",
+    "Straight arm: the elbow bumps line up across the joint, so no corner shows.",
+    "Bent arm: let the tip of the elbow stand out as a corner on the outside of the bend (the three bumps now form a triangle).",
+    "On the inside of the bend mark the crease of the elbow pit and let the soft masses of forearm and upper arm press together.",
+    "Never bend the elbow backward past straight."
+   ],
+   "why": "The joint is a bony hinge: extension is stopped by bone seating in bone, full flexion by muscle meeting muscle, which is why the outside is hard and angular and the inside soft.",
+   "pitfalls": [
+    "Same curve on both sides of the bend.",
+    "Elbow that bends either way from pose to pose.",
+    "Fully folded arm with forearm passing through the upper arm."
+   ],
+   "tools": [],
+   "params": {
+    "range": "0 to about 145 degrees active (150 in one statement, 140 in a table, 160 passive)",
+    "hyperextension": "0",
+    "landmarks": "olecranon + two epicondyles: line when straight, near-equilateral triangle when bent"
+   },
+   "requires": [
+    "fig-arm-tapered-segments-deltoid-cap"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "range and what stops it"
+    },
+    {
+     "obs": 37,
+     "what": "140 flexion, 0 hyperextension"
+    },
+    {
+     "obs": 30,
+     "what": "line versus triangle; elbow pit crease"
+    },
+    {
+     "obs": 29,
+     "what": "hinge of ulna in humerus"
+    },
+    {
+     "obs": 28,
+     "what": "bends one way only"
+    },
+    {
+     "obs": 42,
+     "what": "soft inside, blocky outside of a bend (stated for fingers)"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-forearm-twist-thumb-side",
+   "title": "Use forearm rotation to decide the hand's visible face and the thumb side",
+   "vi": "Dùng độ xoay cẳng tay để quyết định mặt bàn tay và phía ngón cái",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Choosing whether the viewer sees palm, back or edge of a hand, and on which side the thumb goes.",
+   "steps": [
+    "Treat palm-up/palm-down as a rotation of the forearm, separate from the wrist bend and from the upper arm.",
+    "Remember the thumb is on the radius side and the wrist knob (ulna head) on the little-finger side, whatever the rotation.",
+    "Hanging arm, palm turned forward (supinated): thumb points away from the body.",
+    "Hanging arm, palm turned backward (pronated): thumb points toward the body and the viewer sees the back of the hand.",
+    "Keep the rotation within about 80 degrees each way from the thumb-forward middle position; turn the upper arm for more.",
+    "Carry the same rule into any arm direction by working in the forearm's own frame, not in screen left/right."
+   ],
+   "why": "The radius carries the hand and swings round the ulna; the elbow end of the forearm does not turn, so only the wrist end and hand change face.",
+   "pitfalls": [
+    "Thumb always on the same side whatever the hand is doing.",
+    "Left and right hands drawn as copies instead of mirror images.",
+    "Twisting at the wrist joint instead of along the forearm."
+   ],
+   "tools": [],
+   "params": {
+    "pronation": "80 degrees",
+    "supination": "80 degrees",
+    "reference_pose": "anatomical position = palms forward, thumbs out; not a relaxed pose"
+   },
+   "requires": [
+    "sk:hand-mitten-block-then-split"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "supination and pronation, thumb direction"
+    },
+    {
+     "obs": 40,
+     "what": "anatomical position"
+    },
+    {
+     "obs": 37,
+     "what": "80/80"
+    },
+    {
+     "obs": 33,
+     "what": "radius turns round ulna; ulna head on little-finger side"
+    },
+    {
+     "obs": 34,
+     "what": "rotation is in the forearm"
+    },
+    {
+     "obs": 41,
+     "what": "thumb on radial side"
+    },
+    {
+     "obs": 28,
+     "what": "forearm twists independently"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "fig-wrist-joint-angle-and-limits",
+   "title": "Give the wrist its own bend and tilt within real limits",
+   "vi": "Cho cổ tay góc gập và nghiêng riêng trong giới hạn thật",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Any hand that should look alive: waving, resting on a hip, carrying, pointing.",
+   "steps": [
+    "Do not continue the forearm axis straight through the hand; set a wrist angle.",
+    "Bend toward the palm up to about 60-70 degrees and toward the back of the hand up to about 60.",
+    "Tilt sideways only a little: about 20 degrees toward the thumb, about 30 toward the little finger.",
+    "Draw the wrist as a short narrow neck between forearm and palm.",
+    "For poses beyond these limits rotate the forearm or move the elbow instead."
+   ],
+   "why": "The wrist is a separate joint with a large fore-and-aft range and a small sideways one; an in-line hand looks like a paddle fixed to a stick.",
+   "pitfalls": [
+    "Hand locked in line with the forearm in every pose.",
+    "Sideways wrist bends of 60-90 degrees.",
+    "No narrowing, so the cuff, wrist and palm merge."
+   ],
+   "tools": [],
+   "params": {
+    "flexion": "60 (table) to 70 (article) degrees",
+    "extension": "60 degrees",
+    "radial_deviation": "20 degrees",
+    "ulnar_deviation": "30 degrees"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "70/60/20/30"
+    },
+    {
+     "obs": 37,
+     "what": "60/60/20/30"
+    },
+    {
+     "obs": 21,
+     "what": "narrowest at wrist; wrist bump"
+    },
+    {
+     "obs": 39,
+     "what": "radial and ulnar deviation defined"
+    },
+    {
+     "obs": 47,
+     "what": "bend the wrists for a lively pose"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-arm-joint-range-check",
+   "title": "Check every arm pose against joint ranges before drawing",
+   "vi": "Kiểm mọi dáng tay theo giới hạn khớp trước khi vẽ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Validating a pose table or an interpolated in-between.",
+   "steps": [
+    "Shoulder: forward or sideways raise up to 180 degrees in total, of which the ball joint supplies about 120; backward only about 50; across the body about 50.",
+    "Elbow: 0 to about 145 degrees, one direction.",
+    "Forearm twist: 80 degrees each way.",
+    "Wrist: 60-70 toward the palm, 60 back, 20 thumb side, 30 little-finger side.",
+    "If a target is outside a range, move the joint above it (girdle, rib-cage lean) rather than exceeding the limit.",
+    "Re-check in-betweens: interpolation between two legal poses can pass through an illegal one."
+   ],
+   "why": "A drawn joint outside its range reads at once as broken or rubbery even when each key pose looked acceptable.",
+   "pitfalls": [
+    "Checking only key poses.",
+    "Letting an arm swing far behind the body without the torso turning."
+   ],
+   "tools": [],
+   "params": {
+    "shoulder": "flexion 180, extension 50, abduction 180, adduction 50, rotation 90/90",
+    "elbow": "140-150 flexion, 0 hyperextension",
+    "forearm": "80/80",
+    "wrist": "60-70 / 60 / 20 / 30"
+   },
+   "requires": [
+    "fig-scapulohumeral-two-to-one-lift"
+   ],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "reference table"
+    },
+    {
+     "obs": 36,
+     "what": "elbow"
+    },
+    {
+     "obs": 38,
+     "what": "wrist"
+    },
+    {
+     "obs": 8,
+     "what": "ball joint about 120"
+    },
+    {
+     "obs": 9,
+     "what": "past 90 needs scapula"
+    },
+    {
+     "obs": 15,
+     "what": "hyperextension loads ligaments"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "fig-arm-foreshortening-overlap",
+   "title": "Foreshorten an arm with shorter segments, bigger near forms and clear overlaps",
+   "vi": "Vẽ tay hướng về người xem: khúc ngắn lại, khối gần to hơn, chồng lấp rõ",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "An arm that points toward or away from the viewer (pointing, reaching, hands on hips seen in 3/4).",
+   "steps": [
+    "Think of the arm as connected cylinders and draw through them.",
+    "Shorten each segment on the page according to how much it points at the viewer.",
+    "Make the nearer end and nearer cross-sections larger.",
+    "Let the nearer form overlap the farther: hand over forearm, forearm over upper arm (or the reverse when reaching away).",
+    "Keep one contour, or a long gesture line, continuous through the overlaps so the limb stays connected."
+   ],
+   "why": "Depth on a flat page is carried by overlap and size change; length on the page no longer equals real length.",
+   "pitfalls": [
+    "Drawing the segment at full length.",
+    "Breaking every edge at each overlap so the arm falls into separate pieces."
+   ],
+   "tools": [],
+   "params": {
+    "amounts": "no numeric rule in the page read"
+   },
+   "requires": [
+    "sk:char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "cylinders, size change, overlap, continuity"
+    },
+    {
+     "obs": 19,
+     "what": "arm along the body overlaps the torso"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "chibi-arm-what-to-keep-from-anatomy",
+   "title": "Decide which arm anatomy survives on a 2-3 head chibi",
+   "vi": "Chọn phần giải phẫu tay nào giữ lại cho chibi 2-3 đầu",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Simplifying the arm for a 2-3 head character without it turning into a sausage on a peg.",
+   "steps": [
+    "Keep shoulders narrow and sloping; hint the shoulder with a small round mass rather than a broad yoke.",
+    "Keep limbs thick and soft; leave out muscle bulges and bony detail.",
+    "Reduce the hand to two shapes: a thumb and a single mass for the fingers; add finger splits only at about 3 heads.",
+    "Keep the things that are motion rather than detail: one-way elbow, a shoulder that rises with the arm, a wrist that can angle, the thumb on the correct side.",
+    "Optionally add a slight forearm curve for volume.",
+    "Start every pose from a gesture line so the simple body is not stiff."
+   ],
+   "why": "The chibi guides drop joints and muscles as drawn detail for a stuffed-toy look; they do not ask for limbs that move wrongly, and the head-heavy body leaves the arms as one of the few carriers of gesture.",
+   "pitfalls": [
+    "Broad or square shoulders.",
+    "Thin limbs (look mature).",
+    "Detailed fingers at 2 heads.",
+    "Copying adult elbow/wrist landmarks: the guides read give no chibi arm landmarks, so fix them on the character's own model sheet."
+   ],
+   "tools": [],
+   "params": {
+    "height": "2-3 heads (up to 4)",
+    "torso_to_legs": "1:1",
+    "hand": "thumb + one finger mass; circle only as a rare gag",
+    "arm_numbers": "none given in the chibi pages read; see sk:chibi-limb-length-caps"
+   },
+   "requires": [
+    "sk:chibi-limb-length-caps",
+    "sk:hand-mitten-block-then-split"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "no real shoulders; simplified hands"
+    },
+    {
+     "obs": 24,
+     "what": "thick limbs; ignore joints; two-shape hand"
+    },
+    {
+     "obs": 25,
+     "what": "shoulder circles; optional forearm curve; gesture line"
+    },
+    {
+     "obs": 43,
+     "what": "children's hands round and plump, no joint lines"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "hand-palm-edges-thumb-root-placement",
+   "title": "Build a simple hand from a palm with one straight and one curved edge and a thumb rooted low",
+   "vi": "Dựng bàn tay đơn giản: lòng bàn tay một cạnh thẳng, một cạnh cong, ngón cái mọc thấp",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "A mitten-level hand that still reads as a left or a right hand.",
+   "steps": [
+    "Draw the palm as a box / toast shape about as wide as tall.",
+    "Make the thumb-side edge fairly straight and the little-finger edge curved.",
+    "Root the thumb as a cone or teardrop at the lower corner of the palm near the wrist; its base knuckle is about halfway up the palm.",
+    "Angle the thumb away from the finger mass, since at rest it is set at right angles to the fingers.",
+    "Add the finger mass as one mitt with a curved top, slightly curled when relaxed.",
+    "Mirror, never copy, for the other hand."
+   ],
+   "why": "The thumb's low root and the unequal palm edges are what tell left from right and palm from back at mitten level.",
+   "pitfalls": [
+    "Thumb sprouting from the middle or top of the mitten.",
+    "Symmetrical oval hand with a bump: no left/right information.",
+    "Fingers dead straight."
+   ],
+   "tools": [],
+   "params": {
+    "palm": "width ~ height ~ middle finger length",
+    "thumb_base_knuckle": "halfway up the palm",
+    "thumb_tip": "reaches the middle of the index finger's first segment",
+    "hand_length": "about face length; smaller than the face for a child"
+   },
+   "requires": [
+    "sk:hand-mitten-block-then-split"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "palm edges; thumb knuckle halfway; mitt plus thumb"
+    },
+    {
+     "obs": 43,
+     "what": "toast palm; thumb cone at lower corner"
+    },
+    {
+     "obs": 44,
+     "what": "wedge palm, teardrop thumb"
+    },
+    {
+     "obs": 41,
+     "what": "thumb at right angles at rest; radial side"
+    },
+    {
+     "obs": 21,
+     "what": "thumb halfway down the palm oval"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-arm-successive-joint-breaking",
+   "title": "Animate an arm gesture by breaking joints in order: shoulder, elbow, wrist, fingers",
+   "vi": "Diễn hoạt tay theo thứ tự gãy khớp: vai, khuỷu, cổ tay, ngón",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Pointing, waving, reaching, throwing: any arm action that should feel loose rather than mechanical.",
+   "steps": [
+    "Start the move in the chest and shoulder: the shoulder lifts or leads first.",
+    "Let the elbow bend next while the wrist is still drawn back toward the shoulder.",
+    "Send the wrist out; the hand and fingers trail behind it.",
+    "As the wrist travels, the elbow rises and the arm straightens.",
+    "Let the fingers arrive and settle last.",
+    "Use the same order on the way down."
+   ],
+   "why": "Force passes through a jointed limb like a wave; parts that all start and stop on the same frame look like one rigid piece.",
+   "pitfalls": [
+    "All joint angles interpolated on the same frames.",
+    "Hand leading the shoulder.",
+    "Using the trailing wrist as an excuse to exceed the wrist's range."
+   ],
+   "tools": [],
+   "params": {
+    "order": "shoulder -> elbow -> wrist -> finger, up and down",
+    "frame_offsets": "not given by these pages; see sk:anim-overlap-chain-offset"
+   },
+   "requires": [
+    "sk:anim-overlap-chain-offset",
+    "sk:anim-follow-through-drag-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "order and the pointing example"
+    },
+    {
+     "obs": 46,
+     "what": "Babbitt; chest and shoulder first, fingertips last"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "fig-arm-gesture-then-structure-balance",
+   "title": "Draw the arm gesture first, then structure, and break left/right symmetry",
+   "vi": "Vẽ nhịp tay trước, cấu trúc sau, và phá đối xứng trái/phải",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Posing arms so they are neither floppy noodles nor wooden pipes.",
+   "steps": [
+    "Lay in one flowing line from shoulder through the wrist to the fingertips.",
+    "Then place the hard facts on it: shoulder point, elbow hinge, wrist.",
+    "Add tapered forms and curved contours over that.",
+    "Give the two arms different jobs: different elbow heights, one bent and one straighter, one hand behind or on the hip.",
+    "Tilt the shoulder line against the hip line."
+   ],
+   "why": "Gesture without structure looks boneless and structure without gesture looks stiff; the arm needs both, and mirrored arms read as a mannequin.",
+   "pitfalls": [
+    "Both arms straight and mirrored.",
+    "Curving the whole arm like a hose with no elbow.",
+    "Rendering detail to hide a weak pose."
+   ],
+   "tools": [],
+   "params": {
+    "balance": "gesture, structure, render in that order"
+   },
+   "requires": [
+    "sk:char-line-of-action-first",
+    "sk:char-weight-shift-contrapposto"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "gesture first; floppy versus wooden"
+    },
+    {
+     "obs": 28,
+     "what": "aim: not bent tubes"
+    },
+    {
+     "obs": 47,
+     "what": "oppose shoulder and hip axes; stuck on a stick"
+    },
+    {
+     "obs": 19,
+     "what": "two straight arms lose attitude"
+    },
+    {
+     "obs": 22,
+     "what": "stiff poses: gesture before outline"
+    },
+    {
+     "obs": 25,
+     "what": "gesture line for chibi"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "shoulder-girdle",
+   "def": "The clavicle and scapula together; the movable base the arm hangs from, joined to the trunk only at the inner end of the clavicle."
+  },
+  {
+   "name": "scapulohumeral-rhythm",
+   "def": "The coordinated sharing of an arm raise between the ball-and-socket joint and the turning scapula, about 2:1 after the first 30 degrees."
+  },
+  {
+   "name": "setting-phase",
+   "def": "The first roughly 30 degrees of lifting the arm, during which the scapula hardly moves."
+  },
+  {
+   "name": "acromion",
+   "def": "The outer tip of the scapula that forms the point of the shoulder and roofs the joint; the outer end of the clavicle meets it."
+  },
+  {
+   "name": "clavicle-strut",
+   "def": "The collarbone seen as a rod pivoting at the pit of the neck that holds the shoulder joint out from the rib cage."
+  },
+  {
+   "name": "protraction-retraction",
+   "def": "Sliding the shoulder forward round the chest (protraction) or pulling it back (retraction)."
+  },
+  {
+   "name": "deltoid-cap",
+   "def": "The rounded muscle mass over the shoulder that tapers to a point halfway down the outer upper arm."
+  },
+  {
+   "name": "olecranon",
+   "def": "The tip of the ulna that makes the point of the elbow and stops the arm at straight."
+  },
+  {
+   "name": "cubital-fossa",
+   "def": "The hollow and skin crease on the inside (front) of the elbow."
+  },
+  {
+   "name": "pronation-supination",
+   "def": "Rotation of the forearm that turns the palm back/down (pronation) or forward/up (supination); the radius turns round the ulna."
+  },
+  {
+   "name": "radial-ulnar-deviation",
+   "def": "Sideways tilt of the hand at the wrist toward the thumb (radial, about 20 degrees) or little finger (ulnar, about 30 degrees)."
+  },
+  {
+   "name": "ulna-head-wrist-knob",
+   "def": "The bony bump on the back of the wrist on the little-finger side; it stays on that side however the forearm is rotated."
+  }
+ ],
+ "apply_to_code": [
+  "Shoulder anchor (replaces the fixed `chest((side*sh_half, shoulder_y))` point): add `neck_pit` on the chest and a clavicle of constant length c = distance from neck_pit to today's rest shoulder point. shoulder = neck_pit + c * (cos(a_c), sin(a_c)) mirrored by side, where a_c = a_rest + girdle_lift. With arm elevation E in degrees (0 = hanging, 180 = overhead): girdle_lift = 0 for E <= 30, then rising to a maximum at E = 180 (setting phase and 2:1 from sources). The sources give 60 degrees of scapular rotation, not a clavicle angle, so use a maximum clavicle swing of about 25-30 degrees for a realistic figure (heuristic, not from source): the shoulder point then rises by up to c*sin(28 deg) = 0.47c and moves about 0.12c toward the neck.",
+  "Split the pose angle: keep `arm_f/arm_n` first value as the visible upper-arm direction, but derive ball-joint angle = E - girdle share and assert ball-joint <= 120 degrees and girdle share <= 60 degrees (source numbers). For E above about 150 degrees also apply shoulder_tilt toward the raised side and a small rib-cage lean; start with tilt = (E-150)/30 * 6 degrees (heuristic, not from source). Add two free pose parameters per side for acting: `shrug` in [-0.2c, +0.5c] vertical and `protract` in [-0.15c, +0.2c] toward/away from the centre line in front view (ranges scaled from the 10-12 cm and 15 cm scapular travel against a 15 cm clavicle; the split is a heuristic, not from source).",
+  "Segment lengths: for a realistic figure set forearm = 0.8 * upper_arm and hand (wrist to fingertip) = 0.6 * upper_arm (5:4:3 from source). Extend `proportions()` to assert, for the hanging pose: elbow within 0.15 torso of the waist (already there), wrist at crotch line +/- 0.1 head, fingertips not below mid-thigh, hand length 0.8-1.0 face height. For the 2.5-head chibi keep the existing sk:chibi-limb-length-caps numbers (arm about 0.75 head, fingertip at hip line, upper:lower 1:1) but check them the same way; the chibi pages read give no other arm numbers.",
+  "Radius profile instead of `tube([a,b], radii[:2])`: sample each segment at t = 0..1 with separate outer and inner offsets so the two contours are not parallel. Upper arm: deltoid cap on the outer side only, widest at t ~ 0.2 and ending at t = 0.5 (insertion at mid-humerus is from source), inner side nearly straight from the armpit; narrow slightly to the elbow. Forearm: widest at t ~ 0.25 below the elbow, tapering to the wrist, fuller on the flexor (palm) side. Starting radii as fractions of the rest shoulder radius r: deltoid peak 1.10r, mid upper arm 0.90r, elbow 0.80r, forearm peak 0.85r, wrist 0.55r (all heuristic, not from source; sources only say 'subtle taper, wrist narrowest'). Chibi: halve every deviation from the mean so the limb stays thick and soft but is no longer a constant-radius tube.",
+  "Explicit elbow: store flexion F = angle between upper arm and forearm, clamp 0 <= F <= 145 degrees, and fix the bend direction per arm (forearm folds toward the front of the upper arm; in 2D choose the side once from arm side and a `humerus_roll` flag and never let interpolation flip it without passing through F = 0). Geometry: for F < 20 draw no corner; for F >= 20 add an outer-contour vertex for the olecranon, pushed out beyond the tube by about 0.10-0.15 of elbow radius and placed on the upper-arm side of the joint (heuristic, not from source), and shorten the `buffer(0.035)` rounding on that side so it stays angular. Inner side: keep the rounded fill and add a short crease stroke from the inner corner toward the joint centre, length growing with F; past F = 120 let the forearm shape overlap the upper arm with an occlusion line instead of merging.",
+  "Wrist joint: add pose parameters `wrist_f/wrist_n = (bend, tilt)`; hand axis = forearm axis rotated by the in-plane component. Clamp bend to [-60, +70] degrees (extension/flexion) and tilt to [-20 radial, +30 ulnar]. Replace `hand = w + unit(w - e) * hand_offset` with the rotated axis, and give the rest pose a non-zero default such as 10-15 degrees of ulnar tilt and slight flexion (heuristic, not from source: no page read states the relaxed angle). Draw a wrist neck: the limb radius at the wrist must be smaller than both the forearm peak and the palm half-width, and the cuff sits on that neck.",
+  "Forearm rotation and thumb side: add `pron_f/pron_n` in [-80, +80] degrees (0 = thumb edge toward the front, + = pronated). Today `tb = m + nv * (-0.17 * side)` puts the thumb on one fixed side in the forearm frame, which corresponds to a single hand view for all poses. Instead: thumb_sign = side * (+1 if the back of the hand faces the viewer else -1) in the forearm's local frame, so a palm-to-camera wave flips the thumb to the other edge and a hanging pronated hand keeps it toward the body (source: supinated = thumb away from body, pronated = thumb toward body). Near pron = 0 on a hanging arm the hand is edge-on: draw the mitten at about 0.6 of its width with the thumb overlapping in front (heuristic, not from source). Swap palm/back colouring or nail/crease details on the same flag.",
+  "Hand shape: replace the rotated ellipse with a palm polygon about as wide as tall, straight on the thumb edge and curved on the little-finger edge, plus a curved-top finger mitt and a thumb cone rooted at the lower thumb-side corner with its base knuckle halfway up the palm (all from sources). Thumb axis 35-50 degrees off the finger axis at rest (heuristic, not from source). Left and right must be produced by mirroring with `side`, never by reusing one outline. Chibi: keep exactly two shapes (finger mass + thumb), no finger splits below 3 heads.",
+  "Automatic checks to add to `pose_issues` and to run on every in-between, not only on keys: elbow flexion in [0, 145]; bend direction unchanged versus previous frame unless F < 10; ball-joint share <= 120; arm behind the body (extension) <= 50 and across the body <= 50 unless `turn` changes; pronation in [-80, 80]; wrist bend/tilt limits above; shoulder point displaced when E > 30 (fail if E > 90 and shoulder rise < 0.1c); elbow height at rest versus waist; and a symmetry warning when both arms' angles mirror each other within 8 degrees for a held pose (threshold is a heuristic, not from source).",
+  "Motion: when keys change an arm, offset the channels in the order clavicle/shrug -> upper arm -> elbow flexion -> wrist bend -> thumb/finger settle (order from sources). The pages read give no frame counts; reuse 1-3 frames per joint at 24 fps from sk:anim-overlap-chain-offset. Implement wrist drag as a wrist bend opposite to the hand's travel direction proportional to hand speed, clamped to the wrist limits, decaying to the rest angle over the settle (magnitude heuristic, not from source). The shoulder point should begin to rise before the hand passes shoulder height, not after.",
+  "Foreshortening for front and 3/4 views: give each arm segment an out-of-plane component (as `knee_z` already does for the knee). Projected length = length * cos(tilt); scale the radii of the nearer end up and the farther end down by a few percent per 0.1 head of depth (heuristic, not from source); draw order nearer form last so the hand overlaps the forearm and the forearm the upper arm when reaching at the camera, and emit an overlap outline only on the inner edge so one outer contour stays continuous (continuity rule from source).",
+  "Budget for the 2.5-head chibi. Keep at reduced strength: moving shoulder point (use about 60% of the realistic clavicle swing and shrug so the head is not hit; heuristic, not from source), outer-only shoulder cap, mild taper, elbow corner only when F > 60, crease stroke only when F > 90, wrist neck and wrist angle, thumb-side flip, all range clamps at full strength. Drop: epicondyles, ulna-head bump, muscle separations, finger splits, any drawn scapula or collarbone line, broad shoulders. The clamps and the moving shoulder are the part that answers 'the joints do not move like a person's'; the drawn detail is optional."
+ ],
+ "open_questions": [
+  "How many degrees the clavicle itself elevates and rolls during a full arm raise: the Wikipedia girdle and clavicle articles and the two rhythm pages read give scapular rotation (up to 60 degrees) and travel in cm, not a clavicle angle; the physio-pedia page that would cover it returned HTTP 403. The clavicle swing in apply_to_code is therefore a heuristic.",
+  "The natural resting pose of the arm (slightly bent elbow, palms turned toward the thighs, relaxed wrist angle): no page read states it with numbers; only the anatomical reference position (palms forward) and 'relaxed fingers are slightly curled' were found.",
+  "Rhythm of the arm contours (alternating, offset curves; which side's bulge is higher): only search-result snippets of video-lesson pages mentioned it, and those were not opened under the no-transcript rule; an artist's article on drawing the arm (ephraimrubenstein.com) returned a verification screen. Not recorded as an observation.",
+  "Chibi-specific arm numbers (arm length in heads, elbow and wrist landmarks, shoulder width) are absent from all three chibi guides read; the existing sk:chibi-limb-length-caps remains the only numeric source.",
+  "Beginner mistakes 'arms growing from the neck or from the chest' and 'identical left/right silhouettes' were not found stated as such; the placement skill infers the first from the anatomy, and symmetry is covered only by a posing guide's warning about stiff symmetrical figures.",
+  "Arcs of the hand during an arm swing, and frame counts for successive breaking: the animation-school arm-swing assignment page returned a verification screen and the Toon Boom arcs page HTTP 403.",
+  "Carrying angle of the elbow in degrees and whether a simplified figure should show it: the Elbow article read gives no value.",
+  "How the forearm silhouette changes with pronation (wide and flat versus rounder) was only seen in a search snippet, not on a page read."
+ ]
+}
