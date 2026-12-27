@@ -5,12 +5,12 @@ Blender lo bố cục, máy quay và ghép lớp.
 
 ## Hướng hiện tại: truyện tranh động, khung dọc 9:16
 
-Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, nhép miệng:
-- `samples/s1-1_truyen-tranh.mp4`: cả cảnh s1-1 (ban ngày, 144 giây, 10 shot).
-- `samples/s1-2_truyen-tranh.mp4`: cả cảnh s1-2 (nửa đêm, 148 giây, 11 shot, 13 người và 3 con vật).
-- `samples/s2-1_truyen-tranh.mp4`: cả cảnh s2-1 (rạng đông sương giá, 101 giây, 10 shot).
-- `samples/s2-2_truyen-tranh.mp4`: cả cảnh s2-2 (thành Greyhallow, buồng trên tháp, 175 giây, 10 shot).
-- `samples/s2-3_truyen-tranh.mp4`: cả cảnh s2-3 (nửa đêm Gerwin lẻn vào tháp rồi bị bắt, 168 giây, 10 shot).
+Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, nhép miệng. Phim đầu mở bằng đoạn giới thiệu truyện; các phim sau mở bằng đoạn tóm tắt phần trước (24 tới 29 giây, ô ghi tên và vai trò nhân vật):
+- `samples/s1-1_truyen-tranh.mp4`: cả cảnh s1-1 (ban ngày, 173 giây, 10 shot).
+- `samples/s1-2_truyen-tranh.mp4`: cả cảnh s1-2 (nửa đêm, 172 giây, 11 shot, 13 người và 3 con vật).
+- `samples/s2-1_truyen-tranh.mp4`: cả cảnh s2-1 (rạng đông sương giá, 125 giây, 10 shot).
+- `samples/s2-2_truyen-tranh.mp4`: cả cảnh s2-2 (thành Greyhallow, buồng trên tháp, 200 giây, 10 shot).
+- `samples/s2-3_truyen-tranh.mp4`: cả cảnh s2-3 (nửa đêm Gerwin lẻn vào tháp rồi bị bắt, 194 giây, 10 shot).
 
 | Phần | Cách làm |
 |---|---|
@@ -22,6 +22,8 @@ Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, 
 | Nhép miệng | `tools/comic_mouths.py` làm ba khẩu hình khép/hé/mở cho từng bản vẽ có thoại: model vẽ lại miệng trên ô cắt quanh đầu (`samples/thiet-ke/comic-mouths/`, dùng ở s1-1); mượn miệng của một bản vẽ khác cùng dáng; hoặc nắn chính bản vẽ (chạy tại chỗ, không cần GPU, dùng ở s1-2): bản vẽ đang quát thì nâng môi dưới và hàm lên cho tới khi hai môi chạm nhau (miệng khép thật, không còn lộ răng lúc nghỉ giữa câu), bản vẽ khép miệng thì hạ hàm xuống, khe hở tô màu khoang miệng và thêm hàm răng trên; hàm nhô ra trước cổ thì da cổ giãn theo khi hàm nâng lên (`sink`), nét mực bị đứt thì vá lại (`ink`); bản vẽ chỉ hé miệng thì nắn cả hai chiều, khép và mở (`wider`). Lúc dựng, `Cutout.lipsync` đổi khẩu hình theo mốc thời gian của từng âm trong giọng đọc (`flat.mouth_track`: m, b, p và quãng nghỉ thì khép; nguyên âm mở thì mở; còn lại hé), 12 lần đổi một giây |
 | Chuyển động mềm | Diễn xuất khai theo khung 12 hình/giây; `flat.smooth` nội suy mềm giữa các mốc (không nội suy qua chỗ cắt cảnh) và phim render đủ 60 hình khác nhau mỗi giây. `cwb/fast.py` ghép lớp bằng OpenCV thay cho Cycles, nhanh gấp nhiều lần (`--cycles` để dùng lại Cycles) |
 | Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng. Giọng cậu bé Wulfric là một giọng nữ nhẹ nâng cao độ (`PITCH`) |
+| Lời dẫn dễ hiểu | Lời dẫn gốc trích từ truyện, câu cụt và cổ. `tools/narration.json` giữ lời dẫn viết lại cùng mốc giây của từng câu; `tools/narrate.py` đọc lại lời dẫn, chép nguyên thoại từ bản gốc → `audio/<cảnh>-film.wav/.json` (tiếng và phụ đề của phim) và `audio/<cảnh>-intro.wav/.json`. Bản gốc `audio/<cảnh>.json` giữ nguyên vì cảnh dựng theo mốc của nó |
+| Đoạn mở đầu | `tools/recap.py` ghép từ khung hình của các phim đã render (`out/<cảnh>-comic/f60/`, bảng `recap` trong `narration.json`), thêm ô tên kiểu truyện tranh; `tools/join_intro.py` nối vào đầu phim → `samples/<cảnh>_truyen-tranh.mp4` |
 | Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`, `scenes/s2_3_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
@@ -33,7 +35,7 @@ Giới hạn hiện nay:
 - Mỗi dáng mới phải vẽ thêm một bản trên Kaggle (vài phút mỗi tấm trên 2×T4) rồi kiểm tra tay, mặt, nét vẽ trước khi dùng. Bản vẽ theo hai ảnh mẫu phải thu nhỏ ảnh mẫu và khổ ra, không thì tràn bộ nhớ GPU (`job()` tự lo).
 - Ở s2-1 người và chó đi bằng cách trượt và nhún một bản vẽ đứng yên, chân không bước. Vết máu trên tóc Gerwin khác hình dạng đôi chút giữa các dáng.
 - Ở s2-2, Odric kể công bằng chính bản vẽ đang bưng chén; cảnh cậu bé uống thuốc chỉ thấy chén kề môi, không có hình nuốt. Hai bản vẽ `odric_proud`, `ermyn_know` khai sẵn trong `tools/comic_jobs.py` (đợt `s2-2-last`), có ảnh thì cảnh tự dùng (bảng `SUB`); `odric_proud` còn cần khai khẩu hình.
-- Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản s1-2 ghi tiếng động cho từng shot (lửa, tiếng kêu ngoài cửa, tiếng đánh nhau) nên phim có những quãng không có tiếng: 19 giây đầu phim (giây 4 tới 23), 14 giây lúc đánh nhau (giây 102 tới 116). Ở s2-1, quãng lặng dài nhất là 22 giây (giây 71 tới 93).
+- Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản có ghi tiếng động cho từng shot nên phim có những quãng không có tiếng (dài nhất ở lúc đánh nhau của s1-2 và lúc Gerwin lên đường ở s2-1).
 - Ở s2-3, lúc hai người ôm nhau thì không thấy cái rìu, trước và sau đó Gerwin vẫn cầm. Ragnald tuyên án bằng hai bản vẽ có sẵn (`ragnald_bag`, `ragnald_order`).
 
 ## Hướng trước: sách tranh (giữ lại để tham khảo)
@@ -74,6 +76,8 @@ python render_flat.py s1_1_comic --still 760   # xem thử một khung -> out/s1
 python tools/comic_review.py --todo            # hình chưa duyệt; --sheet bảng.png tên... để soát, --ok tên... khi đạt
 python render_flat.py s1_1_comic --fps 60      # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
 # máy 4 nhân: chia đoạn cho ba tiến trình chạy song song (--only tính theo khung 12 hình/giây), xong thì ghép phim
+# lời dẫn mới, đoạn mở đầu, nối thành phim giao (cần khung 60 hình/giây của các phim trước)
+#   python tools/narrate.py s2-1 && python render_flat.py s2_1_comic --fps 60 --encode && python tools/recap.py s2-1 && python tools/join_intro.py s2-1
 seq 1 200 1776 | xargs -P 3 -I{} sh -c 'python render_flat.py s1_2_comic --fps 60 --frames --threads 1 --only {} $(({} + 199))'
 python render_flat.py s1_2_comic --fps 60 --encode  # -> out/s1-2-comic/s1-2-comic.mp4
 python tools/comic_ground.py                   # khung chèn của s2-1 (dấu vó ngựa, bản đồ) -> art/comic/bg/, art/comic/ch/
