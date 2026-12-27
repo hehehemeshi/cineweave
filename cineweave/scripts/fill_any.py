@@ -1,8 +1,14 @@
-"""Replace {KEY} placeholders in a brief: python3 scripts/fill_any.py BRIEF KEY=VALUE ... (prints)."""
+"""Tên cũ, giữ để lệnh và cấu hình cũ còn chạy. Mã thật: cineweave.tools.fill_any."""
 import sys
 from pathlib import Path
-out = Path(sys.argv[1]).read_text(encoding="utf-8")
-for kv in sys.argv[2:]:
-    k, _, v = kv.partition("=")
-    out = out.replace("{" + k + "}", v)
-print(out)
+
+_src = str(Path(__file__).resolve().parents[2] / "src")
+if _src not in sys.path:
+    sys.path.insert(0, _src)
+
+if __name__ == "__main__":
+    import runpy
+    runpy.run_module("cineweave.tools.fill_any", run_name="__main__")
+else:
+    import importlib
+    sys.modules[__name__] = importlib.import_module("cineweave.tools.fill_any")

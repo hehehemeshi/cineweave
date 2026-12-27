@@ -46,8 +46,7 @@ def chapter_parts(w, n):
 
 def doc(world_dir, n, out):
     """Everything the Visual Designer needs for chapter n, in one file (fewer tool calls, fewer tokens)."""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from readback import fact_sheet
+    from cineweave.writing.readback import fact_sheet
     w = load_world(world_dir)
     names = _names(w)
     H = humans(w)

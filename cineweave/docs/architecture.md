@@ -10,10 +10,12 @@ src/cineweave/
   core/        0  base, schema, tracing, hard_rules, paths
   memory/      1  genre, packs/, loader, state, corpus, visual
   checks/      2  checks, sbcheck, cinecheck, measure
-  writing/     3  card, canon, draft, train_card, assemble, scriptread, roledocs
+  writing/     3  card, canon, draft, train_card, assemble, scriptread, roledocs, readback, chunk_pick
   production/  4  cine, videoscript, vo_qwen, production
   pipeline/    5  pipeline, cli
   reporting/   5  report, report_html
+  tools/       6  lệnh chạy tay: judge, pick8, fix8, revise, discriminate, make_schema, sft_units ...
+  observability/ 6  Langfuse, phát lại lần chạy, máy chủ MCP
   animation/      hoạt hình 2D vẽ bằng code, có tầng riêng
     core/      0  gpkit (vẽ, dựng hình), char (bút, màu, ánh sáng)
     audio/     0  music
@@ -47,6 +49,7 @@ cineweave/                dữ liệu và phần chưa chuyển (xem "Chưa chuy
 - `visual` nằm ở `memory` (tầng 1) vì `checks` cần nó.
 - `card` và `canon` nằm ở `writing` (tầng 3) vì chúng gọi `checks.validate`.
 - `assets` (danh mục asset) nằm ở `animation/film` vì nó gọi quy trình phim.
+- `readback` và `chunk_pick` (trước ở `scripts/`) nằm ở `writing` vì `pipeline` và `cine` gọi chúng; nhờ vậy gói không còn chỗ nào sửa `sys.path`.
 
 ## Tên cũ còn chạy
 
@@ -58,6 +61,8 @@ cineweave/                dữ liệu và phần chưa chuyển (xem "Chưa chuy
 | `python film.py <phim> <việc>` (từ `learn/studio`) | `python -m cineweave.animation.film.film <phim> <việc>` |
 | `python -m mem3 ...` (từ `cineweave/learn`) | `python -m cineweave.learning.mem3 ...` |
 | `learn/tools/crawl.py`, `watch.py` | `cineweave.learning.crawl`, `cineweave.learning.watch` |
+| `python3 scripts/<x>.py ...` (từ `cineweave/`) | `python -m cineweave.tools.<x>` (`readback`, `chunk_pick`: `cineweave.writing`) |
+| `observability/<x>.py` (cả đường dẫn trong `.mcp.json`) | `cineweave.observability.<x>` |
 
 Bản chuyển tiếp là mô-đun vài dòng trỏ sang mã thật. Xoá khi notebook, skill và tài liệu đã dùng tên mới.
 
@@ -67,9 +72,7 @@ Bản chuyển tiếp là mô-đun vài dòng trỏ sang mã thật. Xoá khi no
 |---|---|
 | `worlds/`, `runs/`, `data/`, `upload-g4/` sang `data/` | Nhánh `claude/dunsany-dataset` đang đổi 1.220 tệp ở đó |
 | `cineweave/blender/` | Chỉ có trên nhánh `claude/bold-mayer-q1uj9h` |
-| `scripts/` sang `tools/`; `pipeline` và `cine` còn thêm `scripts/` vào `sys.path` để gọi `chunk_pick` | 23 lệnh, test gọi thẳng theo tên; cần xếp loại từng lệnh |
-| `observability/` vào gói | `.mcp.json` và lệnh demo trỏ thẳng vào tệp |
-| `colab/` sang `notebooks/` | Notebook đã tải về dùng đường dẫn cũ |
+| `colab/make_*.py` (trình sinh notebook) | Notebook đã tải về dùng đường dẫn cũ; sẽ sang `notebooks/` cùng lúc với dữ liệu |
 | Tách `pipeline.py` (1.282 dòng), `checks.py`, `report_html.py`, `cast.py` (hơn 1.000 dòng), `char.py` | Việc riêng, làm từng tệp có test bảo vệ |
 | `cineweave/tests`, `cineweave/learn/tests` sang `tests/` | Test dựa vào vị trí dữ liệu cạnh nó |
 | `demo/`, `outputs/`, `slides_work/` sang `deliverables/`; xoá `peaceful-bell-h1lskz/` | Chờ bạn đồng ý |

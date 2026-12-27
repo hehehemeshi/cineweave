@@ -9,7 +9,8 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "src" / "cineweave"
 
 # Số nhỏ là tầng thấp. Một mô-đun chỉ được import mô-đun ở tầng có số nhỏ hơn hoặc bằng.
-STORY = {"core": 0, "memory": 1, "checks": 2, "writing": 3, "production": 4, "pipeline": 5, "reporting": 5}
+STORY = {"core": 0, "memory": 1, "checks": 2, "writing": 3, "production": 4, "pipeline": 5, "reporting": 5,
+         "tools": 6, "observability": 6}
 ANIMATION = {"core": 0, "audio": 0, "character": 1, "motion": 1, "stage": 2, "film": 3}
 
 # Nợ đã biết, ghi rõ để không âm thầm tăng thêm. Bỏ dần từng dòng khi gỡ xong.

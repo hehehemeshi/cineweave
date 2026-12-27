@@ -30,7 +30,6 @@ from cineweave.memory.loader import load_world, scenes
 from cineweave.core import paths
 
 ROOT = paths.DATA_ROOT
-sys.path.insert(0, str(ROOT / "scripts"))
 LOGIC = {"SKILL_SOURCE", "THREAT_IDLE", "RULE_SETUP", "DEADLINE", "PROTECTOR_IDLE"}
 ADAPTER = "runs/morris-qwen3-14b-v4"          # on Drive: My Drive/author-memory/runs/morris-qwen3-14b-v4 (jobs folder)
 WRITERS = {   # adapter on Drive (relative to My Drive/author-memory) and card lines the adapter was never trained on
@@ -329,7 +328,7 @@ def _known(w):
 
 def units(world_dir, length=900, per=3):
     """Scene units of about `per` script beats, each with a train-shaped card whose events are the beats."""
-    from readback import fact_sheet
+    from cineweave.writing.readback import fact_sheet
     w = load_world(world_dir)
     names = _id_names(w)
     out = []
@@ -411,7 +410,7 @@ def _chapter_of(world_dir):
 
 
 def _shortlist(R, job, prefixes=None):
-    import chunk_pick as cp
+    from cineweave.writing import chunk_pick as cp
     U = _j(R / "units.json")
     known = set(U["known"])
     by = {}
@@ -634,7 +633,7 @@ def card_leaks(text, must):
 
 
 def check(world_dir, R, v):
-    import chunk_pick as cp
+    from cineweave.writing import chunk_pick as cp
     U = _j(R / "units.json")
     known = set(U["known"])
     out = {"version": v, "scenes": {}}
