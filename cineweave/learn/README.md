@@ -359,6 +359,20 @@ quy trình trên; phần mới:
 - Bản nét `samples/gift.mp4` (1080x1920, 720 khung, 30 giây, có nhạc), bản nháp `samples/gift_draft.mp4` (540x960) và `samples/gift_board.jpg`.
 - Bản nét mất khoảng 4 giờ trên máy 4 nhân không GPU (chừng 3 khung/phút). `render` chạy lại sẽ tiếp tục từ khung còn thiếu.
 
+### Phim thứ ba: điệu nhảy lặp vòng, 60 hình/giây
+
+`studio/dance.py` ("Jingle Loop", 38,9 giây, ý tưởng `samples/dance_idea.jpg`) là một vòng nhảy nối liền đầu với cuối.
+
+- **Bản đồ nhịp** `SEGS = [(số phách, số khung mỗi phách)]` dùng chung cho nhạc (`music.jingle_build`) và điệu nhảy:
+  chậm 120 bpm, trống chuyển, cao trào 16 ô ở 164 bpm (nửa sau lên một cung), đi xuống, kết rồi quay về đầu.
+- **Thời gian tính theo phách**, không theo khung: `beat_frame(b)`, `unit_at(f)`; mỗi phách một dáng khoá (`beat_keys`, 96 dáng),
+  làm mượt vòng tròn nên khung cuối nối vào khung đầu. Tuyết, lấp lánh và đuôi vang của nhạc cũng lặp theo vòng.
+- **Góc tay giữ trong khoảng cố định** và nội suy thẳng, để tay không quay vòng qua thân khi đổi dáng.
+- `dance.py check` soát tay trên mọi khung và bước nhảy ở mối nối vòng lặp.
+- Bản nét `samples/dance.mp4` (1080x1920, 2332 khung, 60 hình/giây, có nhạc), bản nháp `samples/dance_draft.mp4`, `samples/dance_board.jpg`.
+- Bản nét mất khoảng 9 giờ trên máy 4 nhân không GPU. `samples/jingle_loop_render.ipynb` chạy cùng việc này trên Colab,
+  lưu khung vào Google Drive để chạy lại thì làm tiếp.
+
 ## 4. Cài đặt
 
 ```bash
