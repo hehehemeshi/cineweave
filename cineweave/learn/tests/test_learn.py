@@ -344,6 +344,20 @@ class TestShortFilm(unittest.TestCase):
             w = wave.open(dance.audio(os.path.join(d, "a.wav")))
             self.assertAlmostEqual(w.getnframes() / w.getframerate(), dance.END / dance.FPS, places=3)
 
+    def test_crawler_cleans_posts_and_reads_only_open_sources(self):
+        import crawl
+        t = crawl.text('<p>Use <b>Noise</b> &amp; Build.</p><ul><li>one</li><li>two</li></ul>'
+                       '<pre><code>gp.layers.new("ink")</code></pre><img src="x" alt="graph">')
+        self.assertIn("Use Noise & Build.", t)
+        self.assertIn("- one", t)
+        self.assertIn('```\ngp.layers.new("ink")\n```', t)
+        self.assertIn("[hình: graph]", t)
+        self.assertNotIn("<", t)
+        self.assertTrue(crawl.API.startswith("https://api.stackexchange.com/"))      # API chính thức, không cào trang
+        src = open(crawl.__file__, encoding="utf-8").read()
+        for host in ("reddit.com/", "youtube.com/", "blenderartists.org/"):
+            self.assertNotIn(host, src)
+
     def test_post_text_is_checked_before_it_is_written(self):
         import types
         import dance
