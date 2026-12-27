@@ -193,6 +193,9 @@ def build():
     P0 = 1544
     flat.Glow(room, 0.270, 0.560, 0.26, color=(1.0, 0.50, 0.14), strength=0.16, name="fire").show(1477).flicker(1477, P0 - 1, seed=8, step=3, depth=0.25).show(P0, False)
     R = fig(room, 0.44, FIRE)
+    # kệ gỗ đúng dưới đế Chén (đế nằm ở 0,87 chiều cao hình cắt, lệch phải 0,096)
+    shelf = st.C("cup_shelf", 0.047, room, FIRE)
+    hold(shelf, 1477, P0 - 1, 0.262, 0.985 - (0.44 * 1.05 * 0.868 - 0.047) / room.H, off=True)
     hold(R("ermyn_niche"), 1477, P0 - 1, 0.160, 0.985, sway=0.1)
     cam(1477, room, 0.250, 0.985, 0.420, at=0.80)
     cam(P0 - 1, room, 0.240, 0.960, 0.340, at=0.86)

@@ -12,6 +12,8 @@ cái giường thì mép dưới của gầm giường tan dần vào nền nhà
 
 mist_1..3: ba làn hơi nước bốc lên từ miệng giếng (s2-1: rạng đông sương giá).
 
+cup_shelf: kệ gỗ trên lò sưởi, chỗ cũ của Chén (s3-3).
+
 notches_30, notches_29: cột vết khía trên cột cửa (ba mươi vết Gerwin khắc ở s1-1; bản 29 đã gọt đi một vết ở tầm tay cầm
 dao của Gerwin đứng trước cột, PARED; props.json ghi thêm pared_v = chỗ của vết ấy trên phông, để cảnh đặt mũi dao vào).
 """
@@ -217,7 +219,29 @@ def notches(pared=(), n=30, plate="door", seed=6):
     return rgba, place
 
 
-PROPS = {"door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5),
+def cup_shelf(w=1150, h=300, seed=11):
+    """Kệ gỗ trên lò sưởi, chỗ cũ của Chén (s3-3): tấm ván dày trên hai con sơn, nét mực và gỗ như xà nhà của phông room."""
+    rng = np.random.default_rng(seed)
+    im = np.zeros((h, w, 4), np.uint8)
+    dark, mid, top = (44, 62, 108, 255), (62, 88, 146, 255), (92, 124, 186, 255)
+
+    def poly(pts, colour):
+        pts = [np.array(pts, np.int32)]
+        cv2.fillPoly(im, pts, colour, cv2.LINE_AA)
+        cv2.polylines(im, pts, True, (8, 6, 6, 255), 9, cv2.LINE_AA)
+
+    for x in (0.20, 0.72):                                                               # con sơn: miếng gỗ vát dưới ván
+        a = int(x * w)
+        poly([(a, 100), (a + 90, 100), (a + 84, 190), (a + 52, 262), (a + 14, 284), (a + 4, 200)], dark)
+    poly([(26, 14), (w - 34, 10), (w - 12, 44), (10, 48)], top)                          # mặt trên của ván
+    poly([(10, 48), (w - 12, 44), (w - 16, 112), (14, 118)], mid)                        # cạnh trước
+    for _ in range(9):                                                                   # thớ gỗ
+        x0, y0 = int(rng.integers(40, w - 260)), int(rng.integers(62, 102))
+        cv2.polylines(im, [np.array([(x0, y0), (x0 + 70, y0 + 3), (x0 + int(rng.integers(120, 220)), y0 - 1)], np.int32)], False, (24, 30, 50, 255), 4, cv2.LINE_AA)
+    return im, dict(plate="room")
+
+
+PROPS = {"cup_shelf": cup_shelf, "door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5),
          "notches_30": lambda: notches(), "notches_29": lambda: notches((PARED,))}
 
 
