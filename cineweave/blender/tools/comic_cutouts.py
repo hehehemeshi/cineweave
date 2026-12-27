@@ -76,7 +76,9 @@ CH = {
     # cảnh s3-1 (chập tối tới rạng sáng ngày cuối, buồng tháp)
     **{n: (f"comic-v13/{n}.jpg", []) for n in ("gerwin_bound", "gerwin_block", "gerwin_lunge", "gerwin_hurt", "gerwin_give", "wulfric_pallet", "wulfric_bread",
                                                "ermyn_kneel_cup", "ermyn_accuse", "ermyn_palm", "ermyn_give", "ermyn_call", "ermyn_sink", "ragnald_box", "ragnald_bind", "ragnald_weep", "soldier_rest",
-                                               "odric_slack", "odric_seize", "odric_strike", "odric_pinned", "odric_rage")},
+                                               "odric_slack", "odric_seize", "odric_strike", "odric_pinned", "odric_rage",
+                                               # cảnh s3-3 (buổi trưa trong đại sảnh, rồi đường về và làng Fallbrook)
+                                               "wulfric_fall", "folk_old")},
     **{n: (f"comic-v12/{n}.jpg", []) for n in ("ragnald_give", "ragnald_torn", "ragnald_go", "odric_powder", "odric_leave", "hands_powder",
                                               "lantern", "hanging", "ermyn_cup", "ermyn_doze", "ermyn_fright", "ermyn_hide", "ermyn_verdict",
                                               "ermyn_window", "wulfric_sour", "fell_howl", "fell_growl", "fell_head")},

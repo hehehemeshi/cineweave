@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
+PAPER = {"wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
          "odric_lamp": [(93, 216), (925, 1589)], "odric_mule": [(515, 657), (228, 839), (266, 880)],
@@ -420,7 +420,29 @@ def odric_rage(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def wulfric_fall(im):
+    """Đầu các ngón chân gần vẽ thành những chấm như con mắt: tô da phủ đi. Tóc vàng nhạt hơn các hình khác của cậu bé: đưa về cùng màu."""
+    skin = (160, 192, 232)
+    for x, y, rx, ry in ((1068, 1090, 11, 13), (1050, 1112, 6, 6), (1041, 1133, 8, 8), (1029, 1156, 7, 9)):
+        t = np.linspace(0, 2 * np.pi, 20)[:-1]
+        paint(im, [(x + rx * np.cos(k), y + ry * np.sin(k)) for k in t], skin)
+    for q in ([(80, 1085), (200, 1055), (354, 1045), (372, 1072), (400, 1093), (450, 1105), (485, 1112), (500, 1130), (120, 1130)], [(905, 1124), (960, 1080), (1030, 1118), (990, 1140), (955, 1156)],
+              [(780, 1185), (900, 1245), (985, 1290), (960, 1297), (780, 1230)]):   # giấy sót giữa các vạch bóng dưới đất: cho thành bóng
+        m = (poly(im.shape, q)[..., 0] > 0) & (im[..., :3].min(axis=2) > 200)
+        m = (cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ((im[..., 2] - im[..., 0] < 45) | m)
+        m &= poly(im.shape, q)[..., 0] > 0
+        im[m, :3] = (6, 6, 8)
+    h = im[:340, 400:780, :3]
+    r = h[..., 2] + 1
+    a = np.clip((0.70 - h[..., 0] / r) / 0.05, 0, 1) * np.clip((h[..., 1] / r - 0.84) / 0.02, 0, 1)
+    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.8)[..., None]
+    h[:] = h * (1 - a) + h * np.array(HAIR_FALL, np.float32) * a
+    return im, (0, 0)
+
+
+HAIR_FALL = (0.70, 0.79, 0.87)
+
+FIX = {f.__name__: f for f in (wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))
