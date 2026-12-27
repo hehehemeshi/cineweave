@@ -112,6 +112,22 @@ only onto a DIFFERENT material drawn EARLIER (`finish.order_map`); shadow colour
 Do not add per-fill edge shadows (hidden construction fills show up as boxes) or hair-onto-skin cast shadows (they
 leave slivers beside the drawn bang shadows). Check stills at full size in at least three poses before the full render.
 
+## 5b3. A second shot on the same character (2026-12-27: `studio/greet.py`, wave at dusk)
+
+- A new shot is a small file that loads its OWN copy of `turn.py` (`importlib`, another module name) and replaces the
+  acting (`T`, `pose_at`, `gust`, `ONES`), `WIND`, `NAME`, `SCRIPT`, the scene colour set (`PAL_LOOK`) and the
+  compositing look (`LOOK`). Never patch the imported `turn` module itself; never name a shot after a stdlib module.
+- Free arm: `POSE["arms"] = {side: dict(w=wrist, hint=elbow direction, flop=wrist bend, hd_mix, top, palm)}`.
+  `top` draws the whole arm after scarf and head, before the front locks. Elbow about 35 degrees below the shoulder.
+- Raise from behind the back: wrist goes round the hip first, elbow leads, hand droops then snaps upright, overshoot,
+  settle. Wave: 16-frame cycle, hand lags the forearm by 3 frames at 1.75 times the angle, body counters 2 frames late.
+  Eyes turn before the head.
+- Dusk under warm lamps is a derived colour SET (`finish.scene_palette(pal, finish.DUSK_SET)`) plus `finish.DUSK`
+  compositing colours and `world="dusk"`: lit tones take the lamp colour, shadows go cooler and darker, but skin
+  shadows stay rosy. Lamp cores are covering discs, halos are additive RGB layers.
+- Commands: `python greet.py prev 1 240 13`, `python greet.py still 128 --pass refine --to x.png`,
+  `python greet.py render --pass refine --jobs 4 --force`.
+
 ## 5c. Detail and film finish (from the second 2026-12-26 study)
 
 The user's yardstick is anime feature-film finish. Use films only as a measure of finish and detail density; the

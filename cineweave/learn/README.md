@@ -430,6 +430,12 @@ python turn.py render --pass colour --jobs 4 --force
   `samples/anime_turn_refine_v8.jpg`, bản quét phác sang hoàn thiện `samples/anime_turn_sketch_wipe_refine.mp4`.
   Người dùng trả lời "Bản hoàn thiện đạt": bản hoàn thiện đã được nhận. Lời đăng trong `samples/anime_turn_post.md`
   dùng cho bản quét phác sang hoàn thiện.
+- **Cảnh anime thứ hai: vẫy tay chào, chiều tối đèn ấm (2026-12-27)**: người dùng chọn hành động "Vẫy tay chào", 10
+  giây, bối cảnh "Chiều tối đèn ấm", chỉ xuất bản hoàn thiện. `studio/greet.py` dùng lại máy của `turn.py` (nạp một bản
+  riêng, cảnh turn không đổi): Sao đứng chờ nhìn sang trái, mắt liếc rồi đầu quay, tay bên gần vung từ sau lưng lên và
+  vẫy năm nhịp, mắt cười, rồi lắng. Mới trong mã: tay đặt riêng và lớp vẽ tay giơ lên (`anime.POSE["arms"]`), bộ màu
+  theo cảnh và phông chiều tối có đèn (`finish.scene_palette`, `finish.DUSK`, `paint_world_dusk`). Mẫu:
+  `samples/anime_greet_refine.mp4`, `samples/anime_greet_frames.jpg`. Chưa được duyệt.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

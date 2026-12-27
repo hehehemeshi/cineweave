@@ -236,6 +236,24 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     để khớp bóng cel đã vẽ. (c) Một tầng bóng sâu hẹp sát mép vật che. (d) Ánh hắt của nền chỉ ở mép đón nắng, hết viền
     nhạt quanh cả người. Hai cách đã thử và bỏ: bóng mép theo từng MẢNG tô (các mảng dựng hình ẩn hiện ra thành khối
     vuông trên tóc) và tóc đổ thêm bóng lên da (sinh vệt mảnh cạnh bóng tóc mái đã vẽ sẵn).
+51. **Cảnh thứ hai dùng lại máy của cảnh đầu, không chép tệp**: `greet.py` nạp một BẢN RIÊNG của `turn.py`
+    (`importlib`, tên mô-đun khác) rồi thay phần diễn (`T`, `pose_at`, `gust`, `ONES`), hướng gió, `NAME`, `SCRIPT`, bộ
+    màu theo cảnh (`PAL_LOOK`) và màu ánh sáng của khâu ghép (`LOOK`). Thay thẳng trên `turn` thì cảnh cũ và kiểm thử
+    của nó đổi theo. Đừng đặt tên tệp trùng thư viện chuẩn (`wave`).
+52. **Tay giơ lên là một tay đặt riêng** (`POSE["arms"]`): cổ tay và hướng khuỷu theo toạ độ thân, `top=True` để cả tay
+    vẽ sau khăn và đầu nhưng trước các lọn tóc trước, `palm=1` khi lòng bàn tay quay về máy (ngón cái đổi sang phía
+    thân). Vung tay từ sau lưng lên: cổ tay đi vòng ra bên hông rồi mới lên (ba mốc), khuỷu dẫn, bàn tay rủ theo cẳng
+    tay (`flop`) rồi bật thẳng ở đỉnh, vượt quá đích một nhịp rồi lắng; đổi lớp vẽ lúc tay đang ở ngoài mép thân. Khuỷu
+    thấp hơn vai chừng 35 độ: bắp tay nằm ngang đọc thành dáng chữ T cứng.
+53. **Vẫy tay**: cổ tay đi theo cung quanh khuỷu (biên độ ~21 độ, 16 khung một nhịp, vẽ on twos), bàn tay nghiêng 1,75
+    lần góc vẫy của ba khung trước (đi sau và văng quá), thân nghiêng ngược lại trễ hai khung, đầu nghiêng theo một
+    phần mười; biên độ vào dần rồi tắt dần. Mắt liếc về phía người quen TRƯỚC khi đầu quay (mắt dẫn đầu 5 khung).
+54. **Chiều tối đèn ấm là một BỘ MÀU theo cảnh, không phải một lớp phủ** (`finish.scene_palette`, `DUSK_SET`): phần
+    sáng nhân màu đèn, phần bóng đổi sang xanh tím và tối hơn, nét nhân màu riêng. Bóng trên DA phải giữ sắc hồng
+    (xanh tím đậm trên trán đọc thành vết bầm), bóng của vải xanh vẫn là xanh. Phông: phối lại phông ngày theo trời
+    chạng vạng, đèn và dây đèn là đốm sáng ngoài vùng nét; lõi đèn là lớp CHE, quầng là lớp cộng (cộng cả lõi thì cháy
+    trắng). PIL nhân alpha trước khi nội suy ảnh RGBA nên lớp cộng sáng phải là ảnh RGB. Gió đổi hướng theo cảnh: mặt
+    quay ngược chiều gió để tóc bay ra sau, không vắt ngang mặt.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

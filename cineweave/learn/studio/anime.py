@@ -1007,6 +1007,9 @@ POSE = dict(
     head_yaw=0.0, head_pitch=0.0, head_roll=0.0,     # đầu, tính theo máy quay (không theo thân)
     hands="behind",             # hai tay chắp sau lưng
     hand_y=3.22, hand_z=-0.47,
+    arms=None,                  # đặt riêng từng tay: {+1 hoặc -1: dict(w=cổ tay (toạ độ thân), hint=hướng khuỷu chĩa ra,
+                                # hd=hướng bàn tay hoặc flop=độ gập cổ tay so với cẳng tay (hd_mix: 0 = hd, 1 = theo cẳng tay),
+                                # top=vẽ cả tay trước thân, khăn và đầu, palm=lòng bàn tay quay về máy quay)}
 )
 EXPR = dict(open=1.0, joy=0.0, squint=0.0, wide=0.0, gaze=(0.0, 0.0), smile=0.0, mouth=0.0, brow=0.0, brow_tilt=0.0,
             blush=1.0)
@@ -1130,11 +1133,21 @@ class Character:
         arms = []
         for side in (-1, 1):
             sh = rot_y(self._tw) @ np.array([side * B["shoulder"][0], B["shoulder"][1] + p["shrug"], B["shoulder"][2]])
-            wr = np.array([side * 0.07, p["hand_y"], p["hand_z"]])
-            el, wr = so.ik2(sh, wr, B["upper_arm"], B["forearm"], (side * 1.0, -0.15, p.get("elbow_back", -0.50)))
-            hd = np.array([-side * 0.80, -0.58, 0.10])
+            ov = (p.get("arms") or {}).get(side) or {}
+            wr = np.asarray(ov["w"], float) if "w" in ov else np.array([side * 0.07, p["hand_y"], p["hand_z"]])
+            hint = ov.get("hint", (side * 1.0, -0.15, p.get("elbow_back", -0.50)))
+            el, wr = so.ik2(sh, wr, B["upper_arm"], B["forearm"], hint)
+            hd = np.asarray(ov.get("hd", (-side * 0.80, -0.58, 0.10)), float)
             hd = hd / np.linalg.norm(hd)
-            arms.append(dict(side=side, S=Xb(sh), E=Xb(el), W=Xb(wr), hd=Xb.dir(hd)))
+            if "flop" in ov:                               # bàn tay đi theo cẳng tay, gập thêm `flop` độ ở cổ tay (trên mặt tranh)
+                fa = (wr - el) / max(np.linalg.norm(wr - el), 1e-9)
+                c_, s_ = math.cos(math.radians(ov["flop"])), math.sin(math.radians(ov["flop"]))
+                hf = np.array([fa[0] * c_ - fa[1] * s_, fa[0] * s_ + fa[1] * c_, fa[2]])
+                m_ = float(ov.get("hd_mix", 1.0))
+                hd = hd * (1 - m_) + hf * m_
+                hd = hd / max(np.linalg.norm(hd), 1e-9)
+            arms.append(dict(side=side, S=Xb(sh), E=Xb(el), W=Xb(wr), hd=Xb.dir(hd), top=bool(ov.get("top")),
+                             palm=float(ov.get("palm", 0.0))))
         r0, r1, r2 = B["arm_r"]
 
         def elbow_half(a, which):
@@ -1241,6 +1254,8 @@ class Character:
             # + ngón cái là một ống thuôn mọc từ giữa mép lòng bàn tay, chếch khỏi trục bàn tay
             M = B.get("mitt", dict(len=0.54, hw=0.142, ht=0.074, curl=18.0))
             sd = 1.0 if a["side"] > 0 else -1.0
+            if a.get("palm", 0.0) > 0.5:                   # lòng bàn tay quay về máy quay: ngón cái về phía thân, ngón cụp về máy
+                sd, fw = -sd, -fw
             # thân găng: hẹp ở cổ tay, rộng nhất ở hàng khớp, đầu găng là một vòm tròn (nhiều lát để đường bao không gãy góc)
             prof = [(-0.05, 0.60, 0.66), (0.0, 0.80, 0.84), (0.10, 0.93, 0.97), (0.24, 1.0, 1.0), (0.40, 0.98, 0.90)]
             for u_ in np.linspace(0, 1, 9)[1:]:
@@ -1287,7 +1302,12 @@ class Character:
             art.line(kn + d2 * np.array([0.0, 0.012, 0.0])[:, None], lw=0.36, col="mitt_rib", taper=(0.2, 0.2), clip=m.buffer(-0.012))
 
         def arm_parts(front):
+            """front = False (sau thân), True (trước thân), "top" (tay giơ lên: vẽ sau khăn và đầu, trước các lọn tóc trước)."""
             for a in sorted(arms, key=lambda a: a["S"][2]):
+                top = front == "top"
+                if a.get("top") != top:
+                    continue
+                fr = True if top else front
                 zu = (a["S"][2] + a["E"][2]) / 2 - zaxis(4.0)
                 zf = (a["E"][2] + a["W"][2]) / 2 - zaxis(3.3)
                 fu, ff = zu > 0.0, zf > 0.0
@@ -1305,27 +1325,30 @@ class Character:
                         cut = so.poly(np.array([P - n2 * 3, P + n2 * 3, P + n2 * 3 + d2 * 3, P - n2 * 3 + d2 * 3]))
                         cut_edge = LineString([P - n2 * 3, P + n2 * 3]).buffer(0.014)
                 hand_front = zW > 0.0 if (cut is not None or zE >= 0.0) else ff
+                if top:
+                    fu = ff = hand_front = True
+                    cut = None
                 segs = []
-                if fu == front:
+                if fu == fr:
                     segs.append(arm_seg(a, "upper"))
                 if cut is None:
-                    if ff == front:
+                    if ff == fr:
                         segs.append(arm_seg(a, "fore"))
                 else:
                     g_, dk_, c_ = arm_seg(a, "fore")
-                    segs.append((g_.intersection(cut), dk_.intersection(cut), c_) if front else (g_, dk_, c_))
+                    segs.append((g_.intersection(cut), dk_.intersection(cut), c_) if fr else (g_, dk_, c_))
                 segs = [x for x in segs if not x[0].is_empty]
                 if not segs:
-                    if hand_front == front:
+                    if hand_front == fr:
                         hand(a)
                     continue
                 g = so.soften(unary_union([x[0] for x in segs]), 0.004)
-                if front:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
+                if fr:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
                     off = cast2 * 0.075
                     cast_ = affinity.translate(g, off[0], off[1]).intersection(torso).difference(g)
                     art.shade(cast_, "coat", within=torso)
                     art.shade(affinity.translate(g, off[0] * 0.35, off[1] * 0.35).intersection(cast_), "coat", within=torso, tone="sh2")
-                if front and cut is not None:              # mép cắt không phải mép tay áo: không viền
+                if fr and cut is not None:              # mép cắt không phải mép tay áo: không viền
                     art.fill(g, "coat", line=False)
                     for gp in so.polys(g, 1e-5):
                         for ln in so.lines(gp.exterior.difference(cut_edge), 0.02):
@@ -1333,8 +1356,8 @@ class Character:
                 else:
                     art.fill(g, "coat", lw=1.05)
                 art.shade(unary_union([x[1] for x in segs]), "coat", within=g)
-                arm_folds(a, g, fu == front, ff == front if cut is None else front)
-                if hand_front == front:
+                arm_folds(a, g, fu == fr, ff == fr if cut is None else fr)
+                if hand_front == fr:
                     hand(a)
 
         # ---- lọn tóc tự do và đuôi khăn: xếp lớp theo chân lọn quay về hay quay khỏi máy quay
@@ -1513,6 +1536,7 @@ class Character:
         o = draw_head(art, H, Xh, e, L, {"bang": st.get("bang")}, cover=cover, cap=capC, cover_up=unary_union(ups) if ups else None,
                       behind=unary_union(backs) if backs else None, keep=drawn["neck_top"])
         drawn["over"] = o["head"]
+        arm_parts(front="top")
         draw_slot("C")
         # tai bên gần, nhìn từ trước hoặc ngang: tóc sau vén ra sau tai nên tai nằm trên các lọn tóc sau; lọn tóc bên và tóc
         # mái ở thái dương mọc phía trước tai thì vẫn che nó

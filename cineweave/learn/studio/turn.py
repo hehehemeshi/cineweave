@@ -39,7 +39,14 @@ LIGHT = np.array([0.52, 0.58, 0.63])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 WIND = np.array([-1.0, 0.06, 0.16])
 WIND = WIND / np.linalg.norm(WIND)
-ONES = (60, 96)                                   # đoạn vẽ từng khung: lấy đà, quay đầu, lắng
+ONES = (60, 96)                                   # đoạn vẽ từng khung: lấy đà, quay đầu, lắng (một đoạn, hoặc nhiều đoạn)
+# Phần riêng của từng cảnh. Một cảnh khác (greet.py) nạp một bản riêng của tệp này rồi thay T, pose_at, gust, ONES và
+# các giá trị dưới đây; mọi hàm ở đây đọc chúng lúc chạy.
+NAME = "turn"                                     # tiền tố tên tệp trong out/
+SCRIPT = os.path.abspath(__file__)                # tệp được gọi lại cho từng đoạn khi render song song
+LOOK = {}                                         # tuỳ chọn thêm cho finish.composite (phông, màu ánh sáng của cảnh)
+PAL_LOOK = None                                   # hàm đổi bảng màu gốc thành bộ màu theo cảnh (finish.scene_palette)
+PREV_BG = "#dbe9f6"
 
 
 # ====================================================================== nhịp diễn
@@ -120,8 +127,9 @@ def pose_at(f):
 
 def held(f):
     """Khung hình vẽ thật sự dùng cho khung f: on twos, riêng đoạn ONES thì từng khung."""
-    if ONES[0] <= f <= ONES[1]:
-        return f
+    for a, b in (ONES if isinstance(ONES[0], (tuple, list)) else (ONES,)):
+        if a <= f <= b:
+            return f
     return f - ((f - 1) % 2)
 
 
@@ -257,7 +265,7 @@ def palette():
                      coat_trace=C.pal["coat"][3], scarf_trace=C.pal["scarf"][3],
                      button=["#5a2a2c", "#3a1a20", "#8a4a48", "#2a1218"]).items():
         pal.setdefault(k, v)
-    return pal
+    return PAL_LOOK(pal) if PAL_LOOK else pal
 
 
 def trace_colours(pal):
@@ -646,7 +654,7 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
 
 
 def frames_dir(pass_, draft):
-    return os.path.join(OUT, f"turn_{pass_}{'_draft' if draft else ''}_frames")
+    return os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}_frames")
 
 
 def film_finish(f, ch_path, out_path, res=RES, pass_="film"):
@@ -655,7 +663,7 @@ def film_finish(f, ch_path, out_path, res=RES, pass_="film"):
     import finish
     art, _ = art_at(f)
     return finish.finish_file(ch_path, art, T["cam"](f), f, out_path, cam0=T["cam"](1),
-                              opts=dict(finish.REFINE, pal=palette()) if pass_ == "refine" else None)
+                              opts=dict(finish.REFINE if pass_ == "refine" else {}, pal=palette(), **LOOK))
 
 
 def render_range(a, b, pass_, draft):
@@ -678,7 +686,7 @@ def render_range(a, b, pass_, draft):
 
 def encode(pass_, draft):
     import gpkit as gk
-    path = os.path.join(OUT, f"turn_{pass_}{'_draft' if draft else ''}.mp4")
+    path = os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}.mp4")
     return gk.encode_frames(frames_dir(pass_, draft), path, FPS, 1, END, crf=17)
 
 
@@ -700,7 +708,7 @@ def main():
         W = Image.new("RGB", (640 * 4, 1138), "white")
         for i, t in enumerate(tiles):
             W.paste(t, (i * 640, 0))
-        W.save(os.path.join(OUT, "turn_sheet.png"))
+        W.save(os.path.join(OUT, f"{NAME}_sheet.png"))
     elif cmd == "prev":                                   # xem nhanh bằng PIL: prev a b step [w]
         import preview
         from PIL import Image
@@ -714,20 +722,20 @@ def main():
             if close:
                 c = info["Xh"]((0, 0.25, 0))
                 cam = (c[0], c[1] - 0.05, 1.5)
-            tiles.append(preview.render(art, palette(), cam, size=(540, 960) if not close else (720, 720), bg="#dbe9f6"))
+            tiles.append(preview.render(art, palette(), cam, size=(540, 960) if not close else (720, 720), bg=PREV_BG))
         cols = min(len(tiles), 6 if not close else 4)
         rows = (len(tiles) + cols - 1) // cols
         tw, th = tiles[0].size
         W = Image.new("RGB", (tw * cols, th * rows), "white")
         for i, t in enumerate(tiles):
             W.paste(t, ((i % cols) * tw, (i // cols) * th))
-        W.save(os.path.join(OUT, "turn_prev.png"))
+        W.save(argv[argv.index("--to") + 1] if "--to" in argv else os.path.join(OUT, f"{NAME}_prev.png"))
         print(fs)
     elif cmd == "still":
         import gpkit as gk
         f = int(argv[1])
         sc = build([f], pass_, (540, 960) if draft else RES, samples=4 if draft else 8)
-        path = argv[argv.index("--to") + 1] if "--to" in argv else os.path.join(OUT, f"turn_{pass_}_{f:04d}.png")
+        path = argv[argv.index("--to") + 1] if "--to" in argv else os.path.join(OUT, f"{NAME}_{pass_}_{f:04d}.png")
         if pass_ in FILMISH:
             ch = path[:-4] + "_char.png"
             t = gk.render_still(ch, f, sc)
@@ -746,7 +754,7 @@ def main():
         while starts or procs:
             while starts and len(procs) < jobs:
                 a = starts.pop(0)
-                cmdl = [sys.executable, __file__, "range", str(a), str(min(a + chunk - 1, END)), "--pass", pass_] + \
+                cmdl = [sys.executable, SCRIPT, "range", str(a), str(min(a + chunk - 1, END)), "--pass", pass_] + \
                        (["--draft"] if draft else [])
                 procs.append(subprocess.Popen(cmdl, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
             procs[0].wait()

@@ -716,5 +716,86 @@ class TestAnimeRig(unittest.TestCase):
                 self.assertTrue(np.isfinite(np.asarray(i["pts"], float)).all(), f)
 
 
+class TestGreetShot(unittest.TestCase):
+    """Cảnh thứ hai của Sao anime: vẫy tay chào lúc chiều tối (studio/greet.py), dựng trên một bản riêng của turn.py."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import greet
+        import turn
+        cls.greet, cls.turn = greet, turn
+
+    def test_greet_runs_on_its_own_copy_and_leaves_the_turn_shot_alone(self):
+        g, t = self.greet, self.turn
+        self.assertIsNot(g.B, t)
+        self.assertEqual((t.NAME, g.B.NAME), ("turn", "greet"))
+        self.assertEqual(t.T["head_yaw"](1), 150)                         # cảnh turn vẫn mở đầu quay lưng
+        self.assertEqual((t.held(10), t.held(61)), (9, 61))
+        self.assertIsNone(t.PAL_LOOK)
+        self.assertEqual(t.LOOK, {})
+        self.assertEqual((g.held(10), g.held(80), g.held(150)), (9, 80, 149))   # nhận ra và vung tay vẽ từng khung
+        self.assertTrue(g.B.SCRIPT.endswith("greet.py"))
+
+    def test_eyes_lead_the_head_when_she_notices(self):
+        T = self.greet.T
+        self.assertGreater(T["gaze"](59)[0], 0.5)                         # mắt đã liếc về phía máy quay
+        self.assertLess(abs(T["head_yaw"](59) - T["head_yaw"](54)), 4.0)  # đầu chưa quay
+        self.assertGreater(T["head_yaw"](72) - T["head_yaw"](60), 40.0)   # rồi đầu quay theo
+
+    def test_waving_arm_is_raised_drawn_on_top_and_swings_then_settles(self):
+        g = self.greet
+        sh_y = g.character().B["shoulder"][1]
+        p0, _ = g.pose_at(40)
+        self.assertFalse(p0["arms"][g.SIDE]["top"])                       # lúc chờ: tay còn chắp sau lưng
+        self.assertAlmostEqual(p0["arms"][g.SIDE]["w"][1], g.an.POSE["hand_y"], places=6)
+        xs = []
+        for f in range(g.WAVE0, g.WAVE1 + 1):
+            a = g.pose_at(f)[0]["arms"][g.SIDE]
+            self.assertTrue(a["top"])
+            self.assertGreater(a["w"][1], sh_y + 0.1, f)                  # cổ tay cao hơn vai suốt đoạn vẫy
+            xs.append(a["w"][0])
+        xs = np.asarray(xs) - np.mean(xs)
+        self.assertGreaterEqual(int((np.diff(np.sign(xs)) != 0).sum()), 8)    # năm nhịp vẫy: ít nhất tám lần đổi chiều
+        amp = lambda a, b: float(np.ptp([g.pose_at(f)[0]["arms"][g.SIDE]["w"][0] for f in range(a, b)]))
+        self.assertLess(amp(210, 240), 0.3 * amp(110, 142))               # cuối cảnh nhịp vẫy đã lắng
+        # bàn tay đi sau cẳng tay: góc gập cổ tay đổi dấu sau khi cẳng tay đổi chiều, không cùng lúc
+        flop = [g.pose_at(f)[0]["arms"][g.SIDE]["flop"] for f in range(110, 142)]
+        self.assertGreater(float(np.ptp(flop)), 15.0)
+        art, _ = g.art_at(190)                                            # khung mắt mở (đoạn giữa mắt nhắm cười)
+        fills = [i["col"] for i in art.items if i["k"] == "fill"]
+        last = lambda c: max(i for i, x in enumerate(fills) if x == c)
+        self.assertGreater(last("mitt"), last("scarf"))                   # găng của tay vẫy vẽ sau khăn và đầu
+        self.assertGreater(last("mitt"), last("iris"))
+
+    def test_dusk_colour_set_is_derived_not_tinted(self):
+        import finish
+        g, t = self.greet, self.turn
+        base, dusk = t.palette(), g.palette()
+        hx = finish._rgb
+        self.assertEqual(base["skin"][0], t.character().pal["skin"][0])   # bảng gốc không bị sửa
+        for k in ("skin", "coat", "scarf", "hair"):
+            lit, sh = hx(dusk[k][0]), hx(dusk[k][1])
+            self.assertLess(float(sh @ [0.30, 0.59, 0.11]), float(lit @ [0.30, 0.59, 0.11]), k)
+            self.assertGreater(lit[0] / max(lit[2], 1e-3), hx(base[k][0])[0] / max(hx(base[k][0])[2], 1e-3), k)   # phần sáng ấm hơn
+            self.assertLess(sh[0] / max(sh[2], 1e-3), lit[0] / max(lit[2], 1e-3), k)                              # phần bóng lạnh hơn
+        s = hx(dusk["skin"][1])
+        self.assertGreater(s[0], s[2])                                    # bóng trên da vẫn ngả hồng, không xanh tím
+        self.assertEqual(dusk["glint"], base["glint"])
+
+    def test_dusk_background_is_darker_than_day_and_has_warm_lamps(self):
+        import finish
+        cam = self.greet.T["cam"](1)
+        res = (270, 480)
+        day = finish.background(cam, cam, res, "day")
+        dusk = finish.background(cam, cam, res, "dusk")
+        lum = lambda a: a @ np.array([0.30, 0.59, 0.11], np.float32)
+        self.assertLess(float(lum(dusk).mean()), 0.8 * float(lum(day).mean()))
+        self.assertGreater(float(dusk[:60, :, 2].mean()), float(dusk[:60, :, 0].mean()) + 0.08)      # đỉnh trời xanh chàm
+        warm = (lum(dusk) > 0.75) & (dusk[..., 0] > dusk[..., 2] + 0.15)
+        self.assertGreater(int(warm.sum()), 150)                          # đèn: đốm sáng ấm
+        self.assertLess(int(((lum(day) > 0.75) & (day[..., 0] > day[..., 2] + 0.15)).sum()), 20)
+
+
 if __name__ == "__main__":
     unittest.main()
