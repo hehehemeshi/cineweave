@@ -250,7 +250,9 @@ python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:charac
 
 ## Limits today
 
-- The user has not approved any version; her stated target is anime feature-film finish and version 3c is not there.
+- Between 2026-12-26 and 2026-12-27 the user accepted the 10 s turn shot part by part (eyes, face proportions, ears and
+  hair, hands and clothes, head turn, motion) and then the refine pass. That is acceptance of this shot, not of
+  feature-film finish, which remains her stated target and is not reached.
 - No legs or feet in the anime rig (shots are framed from the thigh up). No ears, no fingers.
 - Hair: back locks now fork into child locks over a dark inner layer, but the crown is still one flat mass with a
   few streaks, bangs are not grouped into three masses round a parting, and locks do not twist.
@@ -259,7 +261,8 @@ python -m mem3 practice --task "<what was drawn>" --used sk:... pb:... as:charac
 - Compositing is done in sRGB, with a single-stage rim and no lens fringe.
 - Lines: no ink pools at junctions, no broken (lost-and-found) contour on the lit side yet.
 - No deltoid or trapezius mass (the scarf hides it); the clasped hands have no gripping and held roles.
-- Version 3c exists as four key stills; the 10 s shot has not been re-rendered or checked for flicker.
+- The 10 s shot is rendered in three passes (sketch, film, refine) and checked for pop frames; hair is still a flat
+  mass with few locks and the coat has few folds.
 - The result is generated Grease Pencil, not a hand-posable `.blend` rig.
 - Video lessons cannot be downloaded from a cloud session (YouTube asks for a sign-in). Learn from written sources
   through the reader brief (`briefs/reader.md`), or have the user supply transcripts.
