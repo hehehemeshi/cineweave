@@ -1,8 +1,9 @@
 """Bảng nhân vật: bốn dáng chính, hai kiểu ánh sáng. Chạy: python sheet.py -> out/sheet.png"""
 import sys
 import numpy as np
-import gpkit as gk
-import char
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation.core import char
+from cineweave.animation import paths
 
 sc = gk.setup_scene(1080, 1920, frames=(1, 1), bg="#f3ead8" if "--paper" in sys.argv else "#27325c", samples=8)
 ob = gk.gp_object("girl")
@@ -25,4 +26,4 @@ poses = [   # (dáng, ánh sáng: 0 trăng / 1 đèn ấm, (x, y, cỡ)): bốn 
 for i, (p, w, (x, y, s)) in enumerate(poses):
     pen = char.Pen(d, char.Light(w), place(x, y, s), scale=s, seed=i)
     char.draw_girl(pen, p)
-print(gk.render_still("out/sheet.png"))
+print(gk.render_still(paths.out("sheet.png")))

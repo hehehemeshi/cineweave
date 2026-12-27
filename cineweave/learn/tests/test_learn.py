@@ -9,7 +9,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+from cineweave.animation import paths as _paths  # noqa: E402
+
+sys.path.insert(0, str(_paths.FILMS))             # các phim: films/<tên>.py
+sys.path.insert(0, str(ROOT))                     # tên cũ (bản chuyển tiếp): mem3, studio/*, tools/*
 sys.path.insert(0, str(ROOT / "tools"))
 
 import watch  # noqa: E402

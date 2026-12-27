@@ -15,10 +15,11 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gpkit as g
+from cineweave.animation.core import gpkit as g
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+from cineweave.animation import paths
+
+OUT = paths.out()
 FRAMES = 24
 GROUND, R, JUMP = -4.6, 1.7, 3.4          # ground line, ball radius, jump height (world units)
 INK = "#2a1b2e"

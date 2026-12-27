@@ -18,8 +18,9 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 import numpy as np
 
-import char
-import gpkit as gk
+from cineweave.animation.core import char
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation import paths
 
 FPS, END = 24, 144
 GROUND = -4.9
@@ -737,7 +738,7 @@ if __name__ == "__main__":
         f = int(sys.argv[sys.argv.index("--still") + 1])
         build(samples=8, only=f)
         bpy.context.scene.frame_set(f)
-        print(gk.render_still(f"out/xmas_{f:04d}.png", f))
+        print(gk.render_still(paths.out(f"xmas_{f:04d}.png"), f))
     else:
         draft = "--draft" in sys.argv                     # nửa độ phân giải, ít mẫu khử răng cưa: để soát chuyển động
         a, b = 1, END
@@ -750,7 +751,7 @@ if __name__ == "__main__":
         name = "xmas_draft" if draft else "xmas"
         t0 = time.time()
         for f in range(a, b + 1):
-            gk.render_still(f"out/{name}_frames/f{f:04d}.png", f)
+            gk.render_still(paths.out(f"{name}_frames/f{f:04d}.png"), f)
         print(f"{(time.time() - t0) / (b - a + 1):.2f} giây/khung")
-        if all(os.path.exists(f"out/{name}_frames/f{f:04d}.png") for f in range(1, END + 1)):
-            print(gk.encode_frames(f"out/{name}_frames", f"out/{name}.mp4", FPS, 1, END))
+        if all(os.path.exists(paths.out(f"{name}_frames/f{f:04d}.png")) for f in range(1, END + 1)):
+            print(gk.encode_frames(paths.out(f"{name}_frames"), paths.out(f"{name}.mp4"), FPS, 1, END))

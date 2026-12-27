@@ -5,9 +5,10 @@
 """
 import numpy as np
 
-import cast
-import char
-import gpkit as gk
+from cineweave.animation.character import cast
+from cineweave.animation.core import char
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation import paths
 
 FRONT = dict(turn=0.0, yaw=0.0, far_mid=1.0, near_mid=1.0)
 HIP_F, HIP_N = (-22.0, -118.0), (-158.0, -62.0)            # tay chống hông
@@ -44,7 +45,7 @@ KEYS = [("1 · Lắc chuông", "ô 1 · phách 1-4", "Hai nắm tay lắc ngang 
         ("8 · Chống hông", "ô 8 · phách 29-32", "Nhún chống hông, nghiêng đầu,\nrồi về lại dáng 1 (lặp)", HIPS, "happy")]
 
 
-def main(outfit="elf", path="out/dance_idea"):
+def main(outfit="elf", path=paths.out("dance_idea")):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
     mid = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)

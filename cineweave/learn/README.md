@@ -1,5 +1,12 @@
 # cineweave/learn: học vẽ và diễn hoạt từ video, nhớ bằng memory 3 tầng
 
+> **Vị trí mã sau khi tổ chức lại theo tầng (2026-12-27).** Thư viện: `src/cineweave/animation/` (core, character,
+> motion, stage, audio, film). Mỗi phim một tệp trong `films/` ở gốc repo. Công cụ thử: `tools/animation/`. Bộ nhớ ba
+> tầng và crawler: `src/cineweave/learning/`. Thư mục này (`cineweave/learn`) giữ dữ liệu: `notes/`, `memory/`,
+> `briefs/`, `samples/`, và khung hình dựng ra ở `studio/out/`. Các lệnh cũ ghi bên dưới vẫn chạy nhờ bản chuyển tiếp;
+> lệnh mới: `python -m cineweave.animation.film.film <phim> <việc>`, `python -m cineweave.learning.mem3 <việc>`.
+> Sơ đồ đầy đủ: `cineweave/docs/architecture.md`.
+
 Module này để agent **tự học** cách dựng hoạt hình 2D bằng Blender (Grease Pencil), phác thảo nhân vật và tô màu,
 rồi dùng thứ đã học để tự vẽ. Nó không đụng tới pipeline truyện ở `cineweave/authormem`.
 

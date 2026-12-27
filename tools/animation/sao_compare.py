@@ -8,10 +8,11 @@ import sys
 
 import numpy as np
 
-import cast
-import char
-import gpkit as gk
+from cineweave.animation.character import cast
+from cineweave.animation.core import char
+from cineweave.animation.core import gpkit as gk
 from dance_idea import FRONT
+from cineweave.animation import paths
 
 BG = "#27306a"
 POSES = [
@@ -37,7 +38,7 @@ def main(old="sao", new="sao4"):
             ch = cast.load(cid, outfit)
             ch.draw(ch.pen(d, light, lambda q, x=x, y=y: np.asarray(q, float) + np.array([x, y]), boil_amp=0.0),
                     ch.pose(emotion="happy", **kw))
-    path = f"out/compare_{old}_{new}.png"
+    path = paths.out(f"compare_{old}_{new}.png")
     gk.render_still(path)
     im = Image.open(path).convert("RGB")
     dr = ImageDraw.Draw(im)

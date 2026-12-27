@@ -13,10 +13,11 @@ import sys
 
 import numpy as np
 
-import cast
-import char
-import gpkit as gk
-import motion
+from cineweave.animation.character import cast
+from cineweave.animation.core import char
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation.motion import motion
+from cineweave.animation import paths
 
 BG, GROUND_COL, TICK = "#f3ead8", "#e3d6bd", "#c9b996"
 FW = 6.6                                    # bề ngang khung tính bằng đơn vị nhân vật
@@ -77,9 +78,9 @@ def clip(draft=False):
             pose = dict(p, x=0.0)                                # máy quay đi theo: nhân vật ở giữa khung
             ch.draw(ch.pen(d, light, lambda q, y=y: np.asarray(q, float) + np.array([0.0, y]), seed=f), pose)
     tag = "_draft" if draft else ""
-    frames_dir = f"out/gait{tag}_frames"
+    frames_dir = paths.out(f"gait{tag}_frames")
     os.makedirs(frames_dir, exist_ok=True)
-    gk.render_animation(f"out/gait_raw{tag}.mp4", frames_dir=frames_dir, start=1, end=END, keep_frames=True)
+    gk.render_animation(paths.out(f"gait_raw{tag}.mp4"), frames_dir=frames_dir, start=1, end=END, keep_frames=True)
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(30 * w / 1080))
     hh = FW / 2 * h / w
@@ -91,7 +92,7 @@ def clip(draft=False):
             py = (hh - (y - 0.62)) / (2 * hh) * h
             dr.text((w / 2, py), label, fill="#6b5a3c", font=font, anchor="ma")
         im.save(path)
-    return gk.encode_frames(frames_dir, f"out/gait_test{tag}.mp4", 24, 1, END)
+    return gk.encode_frames(frames_dir, paths.out(f"gait_test{tag}.mp4"), 24, 1, END)
 
 
 def keys():
@@ -115,7 +116,7 @@ def keys():
             p = dict(poses[-1], x=0.0)
             info = ch.draw(ch.pen(d, light, lambda q, x=x, y=y: np.asarray(q, float) + np.array([x, y]), boil_amp=0.0), p)
             marks.append((f"{name} (khung {psi * T / 2 + 1:g})", x, y, info["skeleton"], label))
-    path = "out/gait_keys.png"
+    path = paths.out("gait_keys.png")
     gk.render_still(path)
     im = Image.open(path).convert("RGB")
     dr = ImageDraw.Draw(im, "RGBA")
@@ -227,9 +228,9 @@ def scene(draft=False):
         fill(d, gk.ellipse(sx + 0.05, gy - 0.03, 0.80 - 0.5 * up, 0.085 - 0.05 * up, n=28), "#d9c8a6")
         ch.draw(ch.pen(d, light, lambda q: np.asarray(q, float) + np.array([-cam, gy]), seed=f), p)
     tag = "_draft" if draft else ""
-    frames_dir = f"out/scene{tag}_frames"
+    frames_dir = paths.out(f"scene{tag}_frames")
     os.makedirs(frames_dir, exist_ok=True)
-    gk.render_animation(f"out/scene_raw{tag}.mp4", frames_dir=frames_dir, start=1, end=SCENE_END, keep_frames=True)
+    gk.render_animation(paths.out(f"scene_raw{tag}.mp4"), frames_dir=frames_dir, start=1, end=SCENE_END, keep_frames=True)
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(40 * w / 1080))
     for f in range(1, SCENE_END + 1):
@@ -238,7 +239,7 @@ def scene(draft=False):
         label = [name for start, name in BEATS if f >= start][-1]
         ImageDraw.Draw(im).text((w / 2, h * 0.09), label, fill="#3f5f78", font=font, anchor="ma")
         im.save(path)
-    return gk.encode_frames(frames_dir, f"out/scene_test{tag}.mp4", 24, 1, SCENE_END)
+    return gk.encode_frames(frames_dir, paths.out(f"scene_test{tag}.mp4"), 24, 1, SCENE_END)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,16 @@ name: gp-short-film
 description: Make or change a code-drawn 2D short film (Blender Grease Pencil, vertical 9:16) in cineweave/learn - from a script to a storyboard, a draft, a self-review and the full-quality mp4 - using the persisted cast (character Sao, outfits, emotions), reusable sets and props, and the shared pipeline in studio/film.py. Use when the user asks for a new short film, clip or scene with the existing character, a new outfit / emotion / prop / background ("asset"), a fix to drawing, shading or motion in a film, or says "phim ngắn", "dựng phim", "vẽ hoạt hình", "animation", "nhân vật Sao", "bối cảnh", "đạo cụ", "bảng phân cảnh", "render bản nét".
 ---
 
+> **Where the code lives now (2026-12-27, layered package).** Library code is in `src/cineweave/animation/`
+> (`core`: gpkit, char · `character`: cast, acting, checks · `motion` · `stage`: sets, props · `audio`: music ·
+> `film`: film, assets). Each film is one file in `films/` at the repository root; one-off tools are in
+> `tools/animation/`. Memory code is `src/cineweave/learning/` (`python -m cineweave.learning.mem3 ...`).
+> Rendered frames still go to `cineweave/learn/studio/out/`. Run from anywhere:
+> `python -m cineweave.animation.film.film <name> check|board|render|post`, or `python films/<name>.py check`.
+> The older commands below (`python film.py ...` in `studio/`, `python -m mem3 ...` in `cineweave/learn`) still work
+> through forwarding stubs. Where the text says `studio/<x>.py`, read the new location. Map: `cineweave/docs/architecture.md`.
+
+
 # Code-drawn 2D short film (cineweave/learn)
 
 Everything is drawn by Python code in Blender Grease Pencil and rendered headless. The character, her outfits, the

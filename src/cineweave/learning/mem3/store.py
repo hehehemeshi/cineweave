@@ -21,7 +21,7 @@ import numpy as np
 
 from . import models
 
-ROOT = Path(__file__).resolve().parent.parent
+from cineweave.animation.paths import LEARN as ROOT  # noqa: E402
 NOTES = ROOT / "notes"
 MEM = ROOT / "memory"
 INDEX = MEM / "index"

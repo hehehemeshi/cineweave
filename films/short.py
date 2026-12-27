@@ -18,15 +18,15 @@ import sys
 
 import numpy as np
 
-import cast
-import char
-import film
-import gpkit as gk
-import motion
-import props
-import sets
-from acting import FKEYS, bump, face_track, mix_arm, ramp, reach, sparkle_points
-from props import draw_ribbon, draw_snowman
+from cineweave.animation.character import cast
+from cineweave.animation.core import char
+from cineweave.animation.film import film
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation.motion import motion
+from cineweave.animation.stage import props
+from cineweave.animation.stage import sets
+from cineweave.animation.character.acting import FKEYS, bump, face_track, mix_arm, ramp, reach, sparkle_points
+from cineweave.animation.stage.props import draw_ribbon, draw_snowman
 
 NAME = "short"
 TITLE = "CHIẾC KHĂN ẤM"

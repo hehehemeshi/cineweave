@@ -14,15 +14,15 @@ import sys
 
 import numpy as np
 
-import acting
-import cast
-import film
-import gpkit as gk
-import motion
-import music
-import props
-import sets
-from acting import bump, mix_arm, ramp, sparkle_points
+from cineweave.animation.character import acting
+from cineweave.animation.character import cast
+from cineweave.animation.film import film
+from cineweave.animation.core import gpkit as gk
+from cineweave.animation.motion import motion
+from cineweave.animation.audio import music
+from cineweave.animation.stage import props
+from cineweave.animation.stage import sets
+from cineweave.animation.character.acting import bump, mix_arm, ramp, sparkle_points
 
 NAME = "gift"
 TITLE = "MÓN QUÀ GIÁNG SINH"
