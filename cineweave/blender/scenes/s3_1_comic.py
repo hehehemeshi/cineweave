@@ -25,7 +25,7 @@ TALL = {"ermyn_stool": 0.83, "ermyn_cup": 0.83, "ermyn_doze": 0.79, "ermyn_frigh
         "ragnald_ride": 1.55, "odric_mule": 1.04, "odric_lamp": 0.91, "odric_offer": 0.87, "odric_powder": 0.88, "odric_leave": 0.92,
         "soldier_c": 1.127, "wulfric_bed": 0.565, "wulfric_sleep": 0.42, "wulfric_weak": 0.42, "wulfric_sour": 0.565,
         "fell_howl": 0.46, "fell_growl": 0.30, "fell_head": 0.31, "fell_lie": 0.20, "hanging": 1.55, "cup": 0.075, "lantern": 0.20, "hands_powder": 0.6}
-LANTERN = {"odric_lamp": (0.103, 0.240), "odric_leave": (0.80, 0.50), "lantern": (0.5, 0.60)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
+LANTERN = {"odric_lamp": (0.103, 0.240), "odric_leave": (0.118, 0.55), "lantern": (0.5, 0.60)}   # tâm cái đèn trong hình cắt (phần rộng, phần cao từ trên)
 SUB = {"ermyn_cup": "ermyn_stool", "ermyn_doze": "ermyn_stool", "ermyn_fright": "ermyn_stool", "ermyn_hide": "ermyn_stool", "ermyn_verdict": "ermyn_touch",
        "ermyn_window": "ermyn_tell", "ragnald_give": "ragnald_cup", "ragnald_torn": "ragnald_bag", "ragnald_go": "ragnald", "odric_powder": "odric_offer",
        "odric_leave": "odric_stair", "wulfric_weak": "wulfric_sleep", "wulfric_sour": "wulfric_bed", "fell_howl": "fell_sit", "fell_growl": "fell_lie",
@@ -133,7 +133,7 @@ def build():
     a3, b3 = A[3]
     RIDE0, RIDE1 = a3 + 48, a3 + 72                                       # "the four days Odric rode with you to the well"
     EC = (E[0] + 0.030, 0.520)
-    RC = (R[0] - 0.045, 0.440)
+    RC = (R[0] - 0.090, 0.440)
     def wide(f0, f1, w0=0.94, w1=0.90):
         eye(f0, door, 0.500, 0.525, w0, soft=0.0)
         eye(f1, door, 0.500, 0.525, w1, soft=0.0)
@@ -229,10 +229,10 @@ def build():
     bedd(D, "wulfric_bed", 1045, KNOCK, dog=None)
     f = D("fell_growl", key="nudge")
     f.show(1045).cut(1045).at(1045, 0.760, 0.835, flip=True).at(KNOCK - 6, 0.755, 0.835, flip=True).at(KNOCK, 0.690, 0.825, tilt=3, flip=True).at(KNOCK + 6, 0.725, 0.835, flip=True).at(a9 - 5, 0.730, 0.835, flip=True).show(a9 - 4, False)
-    eye(1045, door, 0.420, 0.660, 0.620, soft=0.3)
-    eye(KNOCK, door, 0.430, 0.660, 0.580, soft=0.3)
+    eye(1045, door, 0.470, 0.660, 0.620, soft=0.3)
+    eye(KNOCK, door, 0.475, 0.660, 0.580, soft=0.3)
     bedd(D, "wulfric_sour", KNOCK + 1, 1232, dog=None, talk=[L[8]])
-    eye(KNOCK + 1, door, 0.440, 0.660, 0.580, soft=0.3)
+    eye(KNOCK + 1, door, 0.475, 0.660, 0.580, soft=0.3)
     eye(a8 - 5, door, 0.420, 0.670, 0.540, soft=0.3)
     eye(a8 - 4, door, 0.240, 0.740, 0.380, soft=0.5)
     eye(a9 - 5, door, 0.235, 0.735, 0.330, soft=0.5)
@@ -241,13 +241,13 @@ def build():
     eye(b9 + 8, door, 0.495, 0.625, 0.400, soft=0.4)
     FL = b9 + 9                                                           # chén còn nửa đặt dưới sàn, cạnh giường
     hold(D("cup", key="floor"), FL, 1284, 0.800, 0.945, sway=0.0, breathe=0.0)
-    bedd(D, "wulfric_bed", max(FL, 1233), 1284, dog="fell_head", at=(0.500, 0.840))
+    bedd(D, "wulfric_weak", max(FL, 1233), 1284, dog="fell_head", at=(0.500, 0.840))
     eye(FL, door, 0.740, 0.815, 0.360, soft=0.2)
     eye(1240, door, 0.745, 0.825, 0.330, soft=0.2)
     lv = D("odric_leave")
-    lv.show(1241).cut(1241).walk(1241, 1284, (0.660, 0.840), (0.850, 0.760), scale=(1.0, 0.90), step=6, bob=0.004, rock=0.8).show(1285, False)
-    eye(1241, door, 0.560, 0.560, 0.840, soft=0.0)
-    eye(1284, door, 0.600, 0.550, 0.760, soft=0.0)
+    lv.show(1241).cut(1241).walk(1241, 1284, (0.660, 0.840), (0.850, 0.760), scale=(1.0, 0.90), step=6, bob=0.004, rock=0.8, flip=True).show(1285, False)
+    eye(1241, door, 0.500, 0.560, 0.900, soft=0.0)
+    eye(1284, door, 0.520, 0.550, 0.860, soft=0.0)
 
     # ================= sh9 (20s): Ermyn giấu chén dưới áo; kể chuyện cho cậu ngủ; bàn tay phán quyết
     (a10, b10), (a11, b11) = A[10], A[11]
@@ -276,22 +276,22 @@ def build():
     CL = a12 + 22                                                         # "heard the door close softly"
     X, Z = fig(dawn, U5, DAWN), fig(dawnshut, U5, DAWN)
     for pl, F, f0, f1 in ((dawn, X, 1525, CL - 1), (dawnshut, Z, CL, END)):
-        bd = F("wulfric_sleep", key=f"bed{f0}")
-        hold(bd, f0, f1, *BD, sway=0.0, nod=0, breathe=0.003)
-        hold(F("fell_head", key=f"dog{f0}"), f0, f1, 0.500, 0.850, sway=0.35, beat=6, breathe=0.008)
-        hold(F("ermyn_fright", key=f"er{f0}"), f0, f1, 0.200, 0.850, sway=0.0, breathe=0.003)
         dr = fig(pl, 0.44, (0.34, 0.38, 0.42))("hanging", key=f"dr{f0}")
         dr.show(f0).cut(f0).at(f0, *RAIL)
         if f0 == 1525:                                                    # rèm phồng nhẹ hai nhịp rồi lặng
             for t, d in ((1538, 0.0), (1544, 1.1), (1551, -0.7), (1558, 0.8), (1566, -0.3), (1574, 0.0)):
                 dr.at(t, *RAIL, tilt=d, squash=1 + abs(d) * 0.006)
         dr.show(f1 + 1, False)
+        hold(F("ermyn_fright", key=f"er{f0}"), f0, f1, 0.200, 0.850, sway=0.0, breathe=0.003)
+        bd = F("wulfric_sleep", key=f"bed{f0}")
+        hold(bd, f0, f1, *BD, sway=0.0, nod=0, breathe=0.003)
+        hold(F("fell_head", key=f"dog{f0}"), f0, f1, 0.500, 0.850, sway=0.35, beat=6, breathe=0.008)
     eye(1525, dawn, 0.500, 0.545, 0.900)
     eye(1543, dawn, 0.500, 0.540, 0.840)
     eye(1544, dawn, 0.500, 0.560, 0.480, soft=0.0)
     eye(CL - 1, dawn, 0.500, 0.560, 0.440, soft=0.0)
-    eye(CL, dawnshut, 0.600, 0.520, 0.700, soft=0.0)
-    eye(CL + 18, dawnshut, 0.600, 0.520, 0.660, soft=0.0)
+    eye(CL, dawnshut, 0.695, 0.520, 0.590, soft=0.0)
+    eye(CL + 18, dawnshut, 0.700, 0.520, 0.560, soft=0.0)
     eye(CL + 19, dawnshut, 0.240, 0.500, 0.360, soft=0.5)
     eye(1624, dawnshut, 0.240, 0.492, 0.290, soft=0.5)
     eye(1625, dawnshut, 0.500, 0.540, 0.860, soft=0.0)

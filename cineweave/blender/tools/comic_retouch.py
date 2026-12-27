@@ -16,7 +16,10 @@ PAPER = {"wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], 
          "fell_sit": [(646, 956), (648, 1115)],
          "gerwin_bitter": [(199, 1437)], "gerwin_baffled": [(208, 1409)], "gerwin_crouch": [(1303, 949), (1242, 1120)], "ermyn_glad": [(1240, 408)],
          "ermyn_beg": [(316, 1587), (306, 1601)], "ermyn_grief": [(512, 1766)], "gerwin_bow": [(701, 1107)],
-         "gerwin_hold": [(846, 407)], "gerwin_laydown": [(1020, 503), (849, 1098)], "embrace": [(197, 1495)], "odric_murmur": [(360, 1613)]}
+         "gerwin_hold": [(846, 407)], "gerwin_laydown": [(1020, 503), (849, 1098)], "embrace": [(197, 1495)], "odric_murmur": [(360, 1613)],
+         "ragnald_go": [(770, 1005)], "odric_powder": [(159, 393), (140, 442), (454, 524)], "hands_powder": [(892, 185)],
+         "odric_leave": [(136, 791), (114, 835), (754, 642), (826, 1577)], "lantern": [(360, 124), (358, 261)],
+         "hanging": [(773, 51), (192, 51), (273, 48), (333, 54), (506, 54), (585, 48), (662, 55), (717, 48)]}
 
 
 def poly(shape, pts):
@@ -249,7 +252,14 @@ def wulfric_cry(im):
     return im, (0, 0)
 
 
-FIX = {f.__name__: f for f in (gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+def hanging(im):
+    """Giấy kem sót thành vệt mảnh giữa mép rèm và thanh treo: cho trong suốt."""
+    top = im[20:75]
+    top[(top[..., :3].min(axis=2) > 95) & (top[..., 2] > top[..., 0] - 4)] = 0
+    return im, (0, 0)
+
+
+FIX = {f.__name__: f for f in (hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 def retouch(name, im, box):
