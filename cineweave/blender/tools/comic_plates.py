@@ -48,6 +48,7 @@ P = {
     "yard_dawn": dict(like="yard", frost="dawn"),
     "yard_sun": dict(like="yard", frost="sun"),
     "door_dawn": dict(like="door", frost="dawn"),
+    "yard_gold": dict(like="yard", frost="gold"), "door_gold": dict(like="door", frost="gold"),
     # s2-1: căn nhà lúc rạng đông, bếp đã tàn (model vẽ lại từ bg_room, bố cục giữ nguyên nên nối nền gạch như phông room)
     "room_cold": dict(src="comic-v9/bg_room_cold.jpg", top=0.0, bottom=0.20, ground="floor"),
     # s2-1: chuồng bò sau nhà lúc rạng đông và bìa rừng lúc mặt trời lên: đổi bảng màu (palette) cho khớp yard_dawn, yard_sun
@@ -394,6 +395,9 @@ FROSTS = {
                  sky=((0.92, 0.80, 0.72), (0.84, 0.86, 1.0))),
     "sun": dict(frost=((232, 240, 250), (232, 212, 196)), tint=(0.86, 0.96, 1.04), colour=1.0,
                 sky=((1.0, 0.95, 0.88), (0.80, 0.97, 1.08))),
+    # chiều muộn mùa xuân (s3-3): cỏ vẫn xanh (rime=0), nắng thấp vàng ấm, chân trời vàng cam
+    "gold": dict(rime=0.0, frost=((240, 232, 222), (222, 204, 188)), tint=(0.50, 0.80, 1.06), colour=1.0,
+                 sky=((0.80, 0.86, 1.02), (0.34, 0.72, 1.06))),
 }
 
 
@@ -413,7 +417,7 @@ def frost_grade(im, kind, p):
     t = np.clip((y - yd) / max(yl - yd, 1.0), -2.5, 1.5)[..., None]                       # 1 = mảng cỏ sáng, 0 = mảng sẫm, âm = mái cỏ, bóng
     fl, fd = (np.array(c, np.float32) for c in q["frost"])
     rime = np.where(t >= 0, fd + (fl - fd) * t, fd * (1 + 0.10 * t))                      # tối hơn mảng sẫm: cùng sắc, chỉ sẫm đi
-    a = (green * 0.90)[..., None]
+    a = (green * 0.90 * q.get("rime", 1.0))[..., None]
     f = f * (1 - a) + rime * a
     h, w = im.shape[:2]
     bright = (im.min(2) > 150).astype(np.uint8)

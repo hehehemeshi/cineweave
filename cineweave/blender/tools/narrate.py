@@ -1,6 +1,6 @@
 """Thay lời dẫn của một phim đã dựng bằng lời dễ hiểu (tools/narration.json), không đụng tới hình.
 
-    python tools/narrate.py s1-1 [s1-2 ...]      ->  audio/<cảnh>-film.wav/.json  và  audio/<cảnh>-intro.wav/.json
+    python tools/narrate.py s1-1 [s1-2 ...]      ->  audio/<cảnh>-film.wav/.json  và  audio/<cảnh>-intro.wav/.json, <cảnh>-outro.wav/.json
 
 Lời thoại giữ nguyên từng mẫu tiếng (cắt từ audio/<cảnh>.wav) nên miệng vẫn khớp; chỉ lời dẫn được đọc lại, đặt vào các mốc
 ghi trong bảng. audio/<cảnh>.json vẫn là bản gốc: các file scenes/*_comic.py dựa vào mốc câu của nó để cắt cảnh.
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parents[1]
 AUDIO = HERE / "audio"
 SR, STEP = 24000, 1000
 VOICE, SPEED = "bm_george", 0.92
-LEAD, GAP, TAIL = 0.9, 0.65, 1.1                                          # đoạn mở đầu: trước câu đầu, giữa hai câu, sau câu cuối
+LEAD, GAP, TAIL, TAIL_END = 0.9, 0.65, 1.1, 2.4                                          # đoạn mở đầu: trước câu đầu, giữa hai câu, sau câu cuối
 sys.argv, scenes = sys.argv[:1], sys.argv[1:]
 from huggingface_hub import hf_hub_download  # noqa: E402
 from kokoro_onnx import Kokoro  # noqa: E402
@@ -38,6 +38,19 @@ def save(name, track, lines):
     env = np.sqrt((track[:n * STEP].reshape(n, STEP) ** 2).mean(1))
     json.dump({"sr": SR, "env_hz": SR / STEP, "lines": lines, "env": [round(float(x), 3) for x in env / max(env.max(), 1e-6)]},
               open(AUDIO / f"{name}.json", "w"))
+
+
+def row(name, rows):
+    """Đọc lần lượt các câu của đoạn mở đầu hoặc lời kết; trả về độ dài (giây)."""
+    out, lines, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
+    for text, *_ in rows:
+        w = speak(text)
+        lines.append({"who": "narrator", "text": text, "start": round(t, 3), "end": round(t + len(w) / SR, 3)})
+        out += [w, np.zeros(int(GAP * SR), np.float32)]
+        t += len(w) / SR + GAP
+    out.append(np.zeros(int(((TAIL if name.endswith("intro") else TAIL_END) - GAP) * SR), np.float32))
+    save(name, np.concatenate(out), lines)
+    return sum(map(len, out)) / SR
 
 
 table = json.loads((HERE / "tools" / "narration.json").read_text())
@@ -62,12 +75,6 @@ for s in scenes:
         track[a:a + len(w)] += w * (peak / np.abs(w).max())
         lines.append({"who": "narrator", "text": text, "start": round(t, 2), "end": round(end, 2)})
     save(f"{s}-film", track, sorted(lines, key=lambda l: l["start"]))
-    out, lines, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
-    for text, *_ in table[s]["recap"]:
-        w = speak(text)
-        lines.append({"who": "narrator", "text": text, "start": round(t, 3), "end": round(t + len(w) / SR, 3)})
-        out += [w, np.zeros(int(GAP * SR), np.float32)]
-        t += len(w) / SR + GAP
-    out.append(np.zeros(int((TAIL - GAP) * SR), np.float32))
-    save(f"{s}-intro", np.concatenate(out), lines)
-    print(s, "mở đầu", round(sum(map(len, out)) / SR, 1), "giây")
+    for part, rows in (("intro", table[s]["recap"]), ("outro", table[s].get("outro", []))):
+        if rows:
+            print(s, part, round(row(f"{s}-{part}", rows), 1), "giây")
