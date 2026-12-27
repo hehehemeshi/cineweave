@@ -22,6 +22,17 @@ import anime as an
 import solid as so
 
 FPS, END = 24, 240
+
+# Lời đăng phim (tiêu đề, hook, mô tả, thẻ), viết sau khi người dùng duyệt cảnh; viết cho bản quét phác sang màu.
+POST = dict(
+    title="She Looks Back | Pencil Sketch to Anime Colour in 10 Seconds",
+    hook="Watch the pencil lines turn into colour just before she smiles.",
+    description=(
+        "A winter moment in ten seconds: Sao waits in the falling snow, the wind lifts her hair and scarf, "
+        "she looks back over her shoulder and laughs. It opens on the rough pencil pass with its construction "
+        "lines still showing, then a wipe reveals the finished colour.\n\n"
+        "2D animation made in Blender with Grease Pencil, every frame drawn by code at 24 fps."),
+    tags=["#anime", "#animation", "#2danimation", "#blender", "#greasepencil", "#sketchtocolor", "#winter", "#shorts"])
 RES = (1080, 1920)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 LIGHT = np.array([0.52, 0.58, 0.63])
