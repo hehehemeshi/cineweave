@@ -42,6 +42,8 @@ SRC = {
     "ragnald_hope": "comic-v10/ragnald_hope.jpg", "odric_lamp": "comic-v10/odric_lamp.jpg", "wulfric_sleep": "comic-v10/wulfric_sleep.jpg",
     "fell_leap": "comic-v7/fell_leap.png",
     "odric": "comic-v7/odric.png", "ragnald": "comic-v7/ragnald.png", "rider_ermyn": "comic-v7/rider_ermyn.png",
+    # hai cảnh cuối
+    "odric_murmur": "comic-v11/odric_murmur.jpg", "ragnald_ride": "comic-v10/ragnald_ride.jpg", "gerwin_talk": "comic-v5/gerwin_talk.jpg",
 }
 
 STYLE = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, "
@@ -769,6 +771,177 @@ RUNS["s3-1-wide"] = [[
         "away at the top, small on a grey hill, one tall round stone tower. No people, no animals, no text, no letters.", 720, 1280),
 ]]
 
+# Cảnh s3-2 (sáng thứ ba mươi, đại sảnh Greyhallow: vạch mặt Odric, Gerwin bị đâm, Wulfric uống Chén) và s3-3 (về giếng).
+# Vẫn quy ước: Ermyn, Gerwin nhìn sang phải; Ragnald, Odric nhìn sang trái; cửa ra sân của đại sảnh ở đầu bên trái.
+BOUND = (" His two wrists are tied together in front of his belly with a cord. He has no sword, no axe and no scabbard. A short stubbly "
+         "yellow beard has grown on his cheeks and chin.")
+SLING = " His right arm rests bent across his chest in a plain white linen sling tied round his neck."
+FLOOR = " No furniture, no bed, no stool."
+HALL = ("the great hall of an old castle at sunrise: a long high room of grey stone blocks with dark roof beams, a floor of stone flags "
+        "strewn with rushes")
+PALLET = (" There is no wooden bed: the boy lies on a low flat straw mattress covered with cream linen, lying directly on the ground, "
+          "with the same white pillow and the same brown fur coverlet.")
+SAME_BOY = (" Keep exactly the same boy: the same face and the same pale blond hair, and exactly the same drawing style, ink line work, "
+            "hatching and colouring. He has exactly two arms and two hands.")
+RUNS["s3-2-a"] = [[
+    job("bg_hall", "bg_bowerdoor", "Using exactly the drawing style of this picture, draw a different place as a tall upright picture: " + HALL
+        + ". At the left side a narrow pointed stone doorway stands open to a bright pale morning yard, and long yellow bars of sunlight "
+        "fall from it across the floor to the right. In the middle of the back wall is a wide stone hearth with a low burning fire. Long "
+        "empty wooden benches stand along the back wall. The lower third of the picture is empty open floor." + NIGHT, 720, 1280),
+    job("bg_dais", "bg_bowerdoor", "Using exactly the drawing style of this picture, draw a different place as a tall upright picture: " + HALL
+        + ". At the back is a low stone step, and on it stands a long heavy bare oak table seen from the front, its top at waist height, with "
+        "nothing on it and one tall carved wooden chair behind it. On the wall above the table hangs a long black banner with a grey tower. "
+        "Warm yellow morning light falls from the left. The lower third of the picture is empty open floor." + NIGHT, 720, 1280),
+    job("gerwin_bound", "gerwin_talk", "Draw this same man walking slowly in three-quarter view turned to the right, his head up, his face "
+        "hard and calm, his mouth closed, looking to the right." + BOUND + SAME_G),
+    job("gerwin_block", "gerwin_talk", "Draw this same man standing with his feet planted wide apart in three-quarter view turned to the "
+        "right, leaning a little forward to bar the way, his face stubborn and angry, looking to the right, his mouth closed. He holds his "
+        "two tied fists up in front of his chest." + BOUND + SAME_G),
+    job("gerwin_lunge", "gerwin_talk", "Draw this same man throwing his whole weight forward to the right in three-quarter view, one knee "
+        "bent deep and the other leg stretched out behind him, his shoulder first, his two tied fists pushed out in front of him to the "
+        "right, his teeth clenched, his face white with pain, looking to the right." + BOUND + SAME_G),
+    job("gerwin_hurt", "gerwin_talk", "Draw this same man sitting on the ground in three-quarter view turned to the right, his knees bent, "
+        "his back bent with pain, his face pale and drawn, his mouth closed, looking to the right. The cream cloth at his shoulder has a "
+        "small dark red stain." + BOUND + SAME_G),
+    job("gerwin_give", "gerwin_talk", "Draw this same man sitting on the ground in three-quarter view turned to the right, his knees bent. "
+        "His shoulder is bound with clean white linen strips wound round it and across his chest, and that arm hangs straight down "
+        "limp beside him with its hand on the ground; his other hand rests on his knee. His face is pale, tired and kind, his mouth a "
+        "little open as he speaks, looking to the right. A short stubbly yellow beard on his chin. No cord, no sword, no axe." + SAME_G),
+    job("odric_slack", "odric_murmur", "Draw this same old man standing in three-quarter view turned to the left, his arms hanging down, his "
+        "hands open and empty, his mouth slightly open, his pale eyes wide, cold and empty, looking to the left. The black horn box is gone "
+        "from his girdle, only the bunch of keys hangs there." + SAME_M),
+    job("odric_seize", ["odric_murmur", "child"], "Draw the old man from Picture 1 and the boy from Picture 2 together. The old man stands in "
+        "three-quarter view turned to the left, stepping to the left, his face in an angry snarl; with one arm he holds the boy close in "
+        "front of him round the chest, and in his other hand, raised away to the left in front of them, he holds a short knife pointing to "
+        "the left as a threat. The boy has pale blond hair, wears his cream linen shirt and is frightened." + PAIR),
+    job("odric_strike", "odric_murmur", "Draw this same old man lunging forward to the left in three-quarter view turned to the left, one arm "
+        "raised high with a short knife in its hand, the other arm held out in front of him, his teeth bared in a furious snarl, his white "
+        "hair flying, looking to the left." + SAME_M),
+    job("odric_pinned", ["odric_murmur", "soldier"], "Draw the old man from Picture 1 lying on his back on the ground, seen from the side, his "
+        "head at the left and his feet at the right, his head and shoulders lifted a little, his face twisted with rage, his mouth open as "
+        "he shouts, looking up to the left. Behind him kneels the man-at-arms from Picture 2, without any torch, who holds the old man down "
+        "with both hands on his chest and arm." + PAIR, 1056, 704),
+    job("odric_rage", "odric_murmur", "Draw a close picture of only the head and shoulders of this same old man in three-quarter view turned "
+        "to the left, his white hair and beard ruffled, his face twisted with rage and scorn: brows drawn down, eyes hard, his mouth open as "
+        "he shouts, looking to the left. No hands in the picture. Keep exactly the same person and exactly the same drawing style, ink line "
+        "work, hatching and colouring. Plain cream paper background, no text.", 768, 768),
+]]
+RUNS["s3-2-b"] = [[
+    job("wulfric_pallet", "wulfric_sleep", "Change only the bed: keep the same sleeping boy in the same pose." + PALLET + SAME_BOY
+        + " Plain cream paper background, no text.", 1056, 704),
+    job("wulfric_bread", "wulfric_bed", "Draw this same boy sitting straight up, awake and healthy, with rosy cheeks and a merry hungry smile, "
+        "his mouth open as he calls out, both his hands held out in front of him to the right, the fur coverlet over his legs." + PALLET
+        + SAME_BOY + " Plain cream paper background, no text.", 1056, 704),
+    job("ermyn_kneel_cup", "ermyn_stool", "Draw this same young woman kneeling on the ground in the same view turned to the right, holding"
+        + GOB + " in front of her breast with both her hands. Her face is pinched and tense, her mouth closed, looking down to the right."
+        + FLOOR + SAME_K),
+    job("ermyn_accuse", "ermyn_tell", "Draw this same young woman standing in three-quarter view turned to the right, one arm stretched out and "
+        "pointing to the right with one finger, her other hand at her side, her head high, her face white and fierce, her mouth open as she "
+        "speaks aloud, looking to the right." + SAME_K),
+    job("ermyn_palm", "ermyn_touch", "Draw this same young woman kneeling on the ground in the same view turned to the right, one arm stretched "
+        "out in front of her to the right with the palm held flat down, her other hand in her lap, her face grave and sad, her mouth closed, "
+        "looking at her hand." + FLOOR + SAME_K),
+    job("ermyn_give", "ermyn_stool", "Draw this same young woman kneeling on the ground in the same view turned to the right, leaning forward "
+        "and holding out" + GOB + " to the right with both her hands at the height of her breast, a little tilted, as if giving a drink. Her "
+        "face is calm and tender, her mouth closed, looking at the goblet." + FLOOR + SAME_K),
+    job("ermyn_call", "ermyn_tell", "Draw this same young woman standing in three-quarter view turned to the right, holding" + GOB + " up in "
+        "front of her face with both her hands, her eyes closed, her lips a little parted as she whispers. Her face is quiet." + SAME_K),
+    job("ermyn_sink", "ermyn_stool", "Draw this same young woman sitting sunk down on the ground in the same view turned to the right, her legs "
+        "folded to one side, leaning heavily on one hand on the ground, her other hand on her breast, her head hanging, her face grey, ill "
+        "and exhausted but at peace, her eyes half closed, her mouth closed." + FLOOR + SAME_K),
+    job("ragnald_box", "ragnald_order", "Draw this same man standing in three-quarter view turned to the left, one arm raised high above his "
+        "head holding up a little black horn box with a short broken leather thong hanging from it, his other hand clenched at his side, "
+        "his face cold and angry, his mouth open as he speaks, looking to the left." + SAME_M),
+    job("ragnald_bind", "ragnald_cup", "Draw this same man kneeling on one knee in three-quarter view turned to the left, holding a strip of "
+        "white linen between his two hands in front of him to the left. No goblet. His face is grave and ashamed, his mouth a little open as "
+        "he speaks low, looking to the left." + SAME_M),
+    job("ragnald_weep", "ragnald_cup", "Draw this same man kneeling on both knees on the ground in three-quarter view turned to the left, bent "
+        "forward, hiding his face in both his hands. No goblet." + SAME_M),
+    job("soldier_rest", "soldier", "Draw this same man-at-arms standing still in three-quarter view turned to the right, without any torch, both "
+        "his hands resting on his belt, his mouth closed, his face watchful and uneasy, looking to the right." + SAME_M),
+]]
+GOWN = " He wears a little plain blue wool gown over his cream linen shirt, and small brown shoes; his cheeks are rosy and healthy."
+NOCLOAK = " She has no cloak and no hood."
+RUNS["s3-3-a"] = [[
+    job("wulfric_fall", "child", "Draw this same boy with pale blond hair sitting on the ground where he has fallen, seen in three-quarter view "
+        "turned to the right, leaning back on his two hands, his bare legs bent, his face frightened, looking up to the right." + SAME_BOY
+        + PAPER, 896, 896),
+    job("folk_old", "wife", "Change this woman into a different character and keep the picture otherwise the same: she is a stout old cook "
+        "of sixty with a round wrinkled face, a white kerchief, a dark grey wool dress and a cream apron; she stands in three-quarter view "
+        "turned to the right, one hand on her mouth in shock, looking to the right. Keep exactly the same drawing style, ink line work, "
+        "hatching, colouring and plain cream paper background. Full body, no text."),
+    job("folk_man", "gerwin", STYLE + "a young stable-lad of twenty with a plain broad face, brown hair cut round and no beard. He wears a "
+        "simple dark brown wool tunic to his knees with a rope belt, grey hose and low leather shoes. No armour, no cloak and no weapon. He "
+        "stands in three-quarter view turned to the right, his hands clasped in front of him, his face worried, looking to the right." + TWO
+        + PAPER),
+    job("ride_home", ["ragnald_ride", "gerwin_talk", "child"], "Draw the horse of Picture 1 as a light grey horse, walking slowly to the left, seen "
+        "from the side. In the saddle sits the yellow-haired man from Picture 2 with his blue cloak, his right arm in a white linen sling, "
+        "smiling a little, looking to the left; before him in the saddle sits the small boy from Picture 3, with pale blond hair and a blue "
+        "wool gown, holding a red apple. The horse has exactly four legs." + PAIR, 960, 1056),
+    job("gerwin_sling", "gerwin_talk", "Draw this same man standing in the same three-quarter view turned to the left, his other hand hanging "
+        "free and empty at his side. No sword and no scabbard. His face is quiet and content, his mouth closed, looking to the left."
+        + SLING + SAME_G),
+    job("gerwin_glad", "gerwin_talk", "Draw this same man standing in three-quarter view turned to the right, his free left hand held out in "
+        "front of him to the right, open. No sword and no scabbard. He smiles warmly, his mouth open as he speaks, looking to the right."
+        + SLING + SAME_G),
+    job("gerwin_pare", "gerwin_talk", "Draw this same man standing in three-quarter view turned to the left, his free left hand raised in front "
+        "of him to the left at the height of his chest, holding a small knife. No sword. He laughs, his mouth open, his eyes merry, looking "
+        "at the knife." + SLING + SAME_G),
+    job("ashild", "wife", "Change this woman into a different character and keep the picture otherwise the same: she is a tall thin old woman of "
+        "seventy with a kind wrinkled face and long grey hair in one plait, no kerchief, in a plain dark grey wool dress; she stands in "
+        "three-quarter view turned to the left, both her arms held out in front of her to the left in welcome, her face moved and glad, "
+        "looking to the left. Keep exactly the same drawing style, ink line work, hatching, colouring and plain cream paper background. Full "
+        "body, no text."),
+    job("ermyn_home", "ermyn", "Draw this same young woman walking barefoot in three-quarter view turned to the left, carrying" + GOB
+        + " in front of her breast in both her hands. Her face is tired and glad, a soft closed smile, looking to the left." + NOCLOAK + SAME_K),
+    job("ermyn_listen", "ermyn", "Draw this same young woman standing barefoot in three-quarter view turned to the right, holding" + GOB
+        + " against her side in the crook of one arm, her other hand on her breast. Her face is deeply moved, her eyes wet, her mouth closed, "
+        "looking to the right." + NOCLOAK + SAME_K),
+    job("ermyn_pardon", "ermyn", "Draw this same young woman standing barefoot in three-quarter view turned to the right, holding" + GOB
+        + " against her side in the crook of one arm, and reaching her other hand out and down to the right, open, as if to help up a man who "
+        "kneels. Her face is gentle, her mouth a little open as she speaks, looking down to the right." + NOCLOAK + SAME_K),
+    job("ermyn_niche", "ermyn", "Draw this same young woman standing barefoot, seen from the side in profile turned to the right, reaching up "
+        "with both her arms and setting" + GOB + " on a high place that is not in the picture. Her face is quiet and glad, looking up at the "
+        "goblet." + NOCLOAK + SAME_K),
+]]
+RUNS["s3-3-b"] = [[
+    job("ashild_embrace", ["wife", "ermyn"], "Draw two women standing close together, seen from the side. At the left stands the young woman from "
+        "Picture 2 with her long black braid and green dress, turned to the right, laughing and weeping at once, tears on her cheeks. At the "
+        "right, facing her, stands a tall thin old woman of seventy with a kind wrinkled face and grey hair in a plait, in a plain dark grey "
+        "wool dress, who holds the young woman's face between her two hands." + PAIR),
+    job("wulfric_well", "child", "Draw this same boy with pale blond hair standing in three-quarter view turned to the right, one hand pointing "
+        "to the right, his other hand holding a red apple, his face merry and curious, his mouth open as he speaks, looking up to the "
+        "right." + GOWN + SAME_BOY + PAPER),
+    job("ragnald_boy", ["ragnald_ride", "child"], "Draw the black-bearded man in black from Picture 1 riding slowly to the left on a light grey "
+        "horse, seen from the side, one hand on the reins; before him in the saddle sits the small boy from Picture 2, with pale blond hair "
+        "and a blue wool gown, who turns round to look back to the right and waves one hand. The horse has exactly four legs. The black cloak "
+        "hangs down." + PAIR, 960, 1056),
+    job("fell_drink", "fell_stand", "Draw this same dog seen from the side turned to the right, standing with its hind legs on the ground and its "
+        "two front paws up on a low grey stone edge, its head bent down over the edge as it drinks." + SAME_F, 896, 896),
+    job("ragnald_tell", "ragnald_talk", "Draw this same man standing in three-quarter view turned to the left, both his hands held open in front of "
+        "him, palms up. His sword hangs in its scabbard at his belt. His face is humble and earnest, brows raised, his mouth open as he "
+        "speaks, looking to the left." + SAME_M),
+    job("ragnald_kneel", "ragnald_talk", "Draw this same man kneeling on one knee on the ground in three-quarter view turned to the left, his long "
+        "black cloak spread behind him on the ground, one hand on his breast, the other on his raised knee, his head lifted, his face humble, "
+        "his mouth open as he speaks, looking up to the left." + SAME_M),
+    job("ragnald_bow", "ragnald_talk", "Draw this same man kneeling on one knee on the ground in three-quarter view turned to the left, his long "
+        "black cloak spread behind him on the ground, both his hands resting on his raised knee, his head bowed low, his eyes cast down, his "
+        "mouth closed." + SAME_M),
+    job("ragnald_sword", "ragnald_talk", "Draw this same man standing in three-quarter view turned to the left, holding out in front of him to the "
+        "left on both his open hands a long sword in a scabbard of worn red leather with a plain hilt, lying level. His face is open and "
+        "moved, his mouth closed, looking to the left." + SAME_M),
+    job("clasp", ["gerwin_talk", "ragnald_talk"], "Draw the two men standing face to face and clasping their left hands together between them at the "
+        "height of their chests. At the left the yellow-haired man from Picture 1 with his blue cloak, turned to the right, his right arm "
+        "in a white linen sling, smiling. At the right the black-bearded man from Picture 2 in his black cloak, turned to the left, with a "
+        "small moved smile." + PAIR),
+    job("home_pair", ["gerwin_talk", "ermyn"], "Draw the two people standing close side by side, both seen from behind, looking away from us. At the "
+        "left the young woman from Picture 2 with her long black braid down her back and her green dress, barefoot, her head leaning a little "
+        "toward him. At the right the yellow-haired man from Picture 1 in his long blue cloak, his arm round her shoulders." + PAIR),
+    job("bg_grave", "bg_yard", "Draw a different picture in the same drawing style, as a tall upright picture: a small quiet grassy churchyard "
+        "beside the wall of a little grey stone chapel on a clear spring morning. In the middle, near to us, stands one new upright gravestone "
+        "of smooth pale grey stone with a rounded top, completely blank, with a few small white flowers in the grass at its foot. Green grass, "
+        "soft light." + NIGHT, 720, 1280),
+]]
 
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt

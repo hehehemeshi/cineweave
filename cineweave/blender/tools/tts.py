@@ -39,9 +39,18 @@ LEADS = {"s1-2-sh3": 3.0, "s2-1-sh2": 1.5, "s2-1-sh3": 6.8, "s2-1-sh4": 3.2, "s2
          "s2-2-sh8": 2.2, "s2-2-sh9": 3.0, "s2-2-sh10": 1.8,
          "s2-3-sh1": 1.2, "s2-3-sh2": 2.6, "s2-3-sh3": 2.4, "s2-3-sh4": 2.0, "s2-3-sh6": 1.5, "s2-3-sh7": 1.2, "s2-3-sh9": 6.5, "s2-3-sh10": 2.0,
          "s3-1-sh1": 1.2, "s3-1-sh2": 1.8, "s3-1-sh3": 3.0, "s3-1-sh4": 2.6, "s3-1-sh5": 0.6, "s3-1-sh6": 3.6, "s3-1-sh7": 4.4,
-         "s3-1-sh8": 4.6, "s3-1-sh9": 5.0, "s3-1-sh10": 2.6}
-GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6, "s2-3-sh6": 1.4, "s2-3-sh7": 1.6, "s2-3-sh10": 1.3, "s3-1-sh5": 1.2, "s3-1-sh8": 1.4, "s3-1-sh9": 1.2}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
-VO_LAST = {"s2-2-sh7", "s2-3-sh10"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
+         "s3-1-sh8": 4.6, "s3-1-sh9": 5.0, "s3-1-sh10": 2.6,
+         "s3-2-sh1": 1.0, "s3-2-sh2": 1.5, "s3-2-sh3": 1.6, "s3-2-sh4": 1.2, "s3-2-sh5": 1.2, "s3-2-sh6": 1.0, "s3-2-sh8": 2.0,
+         "s3-2-sh9": 0.8, "s3-2-sh10": 1.5, "s3-2-sh11": 5.6,
+         "s3-3-sh1": 1.0, "s3-3-sh2": 1.5, "s3-3-sh3": 1.5, "s3-3-sh4": 1.4, "s3-3-sh5": 1.6, "s3-3-sh6": 4.6, "s3-3-sh7": 5.6, "s3-3-sh8": 3.0,
+         "s3-3-sh10": 2.0}
+GAPS = {"s2-1-sh6": 1.2, "s2-1-sh7": 1.3, "s2-2-sh3": 1.8, "s2-2-sh5": 1.0, "s2-2-sh7": 1.4, "s2-2-sh9": 1.6, "s2-3-sh6": 1.4, "s2-3-sh7": 1.6, "s2-3-sh10": 1.3, "s3-1-sh5": 1.2, "s3-1-sh8": 1.4, "s3-1-sh9": 1.2, "s3-2-sh3": 1.2, "s3-2-sh4": 1.4, "s3-2-sh8": 1.6, "s3-2-sh9": 1.2, "s3-3-sh5": 1.4, "s3-3-sh6": 2.2, "s3-3-sh7": 1.6, "s3-3-sh4": 1.2}     # quãng nghỉ riêng của shot: lời dẫn dứt rồi nhân vật mới cất tiếng
+VO_LAST = {"s2-2-sh7", "s2-3-sh10", "s3-3-sh4", "s3-3-sh6", "s3-3-sh7"}      # shot có lời dẫn đọc sau câu thoại (lời dẫn nói về điều nhân vật vừa nghe)
+
+# câu thoại có trong truyện và phân cảnh nhưng bảng dựng phim bỏ sót; đặt sau các câu của shot
+EXTRA = {"s3-2-sh3": [("Ermyn", "The Cup fills again only at the hour it was spent, in the afternoon.")],
+         "s3-2-sh11": [("Wulfric", "Bread, keeper! Bread!")]}
+NO_VO = {"s3-2-sh11"}                    # shot bỏ lời dẫn gốc (lời dẫn của phim lấy từ tools/narration.json)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
@@ -92,8 +101,9 @@ lines = []
 for r in rows:
     s0 = float(r["start_s"]) - t0
     s1 = max(float(x["end_s"]) for x in rows if x["shot"] == r["shot"]) - t0   # shot chia nhiều phần: câu được trải hết shot
-    parts = [("narrator", r["voice_over"])] if r["voice_over"] else []
+    parts = [("narrator", r["voice_over"])] if r["voice_over"] and r["shot"] not in NO_VO else []
     parts += [tuple(x.strip() for x in d.split(":", 1)) for d in r["dialogue"].split("|") if ":" in d]
+    parts += EXTRA.get(r["shot"], []) if r["part"].startswith("1/") else []
     if r["shot"] in VO_LAST:
         parts = parts[1:] + parts[:1]
     parts = [(ALIAS.get(who, who), text) for who, text in parts]
