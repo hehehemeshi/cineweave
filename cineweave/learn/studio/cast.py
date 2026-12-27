@@ -106,7 +106,13 @@ class Character:
 
     def pen(self, drawing, light, xf, scale=1.0, seed=0, boil_amp=0.002):
         """Bút với độ dày nét ghi trong hồ sơ; nét chỉ rung rất nhẹ để hình không phập phồng giữa các khung."""
-        return char.Pen(drawing, light, xf, scale=scale, seed=seed, boil_amp=boil_amp, line=self.spec.get("line", 0.024))
+        sh = self.spec.get("shading")
+        if sh:
+            light = char.TintLight(light, sh.get("tint", (1, 1, 1)), sh.get("deep", 1.0))
+        pen = char.Pen(drawing, light, xf, scale=scale, seed=seed, boil_amp=boil_amp, line=self.spec.get("line", 0.024))
+        if sh and sh.get("tier2"):
+            pen.tier2 = (sh["tier2"]["width"], sh["tier2"]["mul"])
+        return pen
 
     # ------------------------------------------------------------ dáng
     def pose(self, base=None, emotion=None, **kw):
@@ -152,7 +158,17 @@ class Character:
             hip = body((side * hip_half, P["hip_joint_y"]))
             target = np.array([side * (stance + p["spread"]) + dx, P["ankle_h"] + lift])
             knee, ankle = ik(hip, target, P["thigh"], P["shin"], side if p["knees"] is None else p["knees"])
-            limbs[key] = dict(shoulder=s, elbow=e, wrist=w, hand=w + unit(w - e) * P["hand_offset"], hip=hip, knee=knee,
+            knee_z = 0.0
+            fwd = self.spec.get("knee_forward", 0.0) * (1 - turn) if p["knees"] is None else 0.0
+            if fwd > 0:
+                # Bàn chân hướng về người xem thì gối gập VỀ PHÍA người xem: trên hình, gối nằm trên đường hông - cổ
+                # chân (chân ngắn lại), không bè sang bên. knee_z là phần gối nhô ra khỏi mặt phẳng hình.
+                ax_ = unit(ankle - hip)
+                foot_pt = hip + ax_ * float(np.dot(knee - hip, ax_))
+                h = float(np.linalg.norm(knee - foot_pt))
+                knee = knee + (foot_pt - knee) * fwd
+                knee_z = h * math.sqrt(max(1.0 - (1.0 - fwd) ** 2, 0.0))
+            limbs[key] = dict(knee_z=knee_z, shoulder=s, elbow=e, wrist=w, hand=w + unit(w - e) * P["hand_offset"], hip=hip, knee=knee,
                               ankle=ankle, toe=toe, side=side)
         return dict(body=body, chest=chest, head=head, head_c=head_c, neck=chest((0.0, P["neck_y"])), limbs=limbs,
                     knot=chest((-0.40, 1.30)), tip=head((-0.52, 1.02)))
@@ -164,8 +180,8 @@ class Character:
         for key, j in sk["limbs"].items():
             out[f"upper_arm_{key}"] = float(np.linalg.norm(j["elbow"] - j["shoulder"]))
             out[f"forearm_{key}"] = float(np.linalg.norm(j["wrist"] - j["elbow"]))
-            out[f"thigh_{key}"] = float(np.linalg.norm(j["knee"] - j["hip"]))
-            out[f"shin_{key}"] = float(np.linalg.norm(j["ankle"] - j["knee"]))
+            out[f"thigh_{key}"] = float(math.hypot(np.linalg.norm(j["knee"] - j["hip"]), j["knee_z"]))
+            out[f"shin_{key}"] = float(math.hypot(np.linalg.norm(j["ankle"] - j["knee"]), j["knee_z"]))
         a, b, c = sk["head"]((0.0, 0.0)), sk["head"]((1.0, 0.0)), sk["head"]((0.0, 1.0))
         out["head_unit_x"], out["head_unit_y"] = float(np.linalg.norm(b - a)), float(np.linalg.norm(c - a))
         piv = sk["body"]((0.0, self.P["chest_y"]))                      # thân: hông -> ngực -> gốc cổ -> tâm đầu
@@ -324,6 +340,16 @@ class Character:
                             for g in ([cut] if cut.geom_type == "Polygon" else getattr(cut, "geoms", [])):
                                 if g.geom_type == "Polygon" and g.area > 1e-5:
                                     pen.fill(np.asarray(g.exterior.coords)[:-1], L.shade(legs["stripes"]))
+            if j["knee_z"] > 0.04:                              # gối gập về phía người xem: đùi chồng trước ống chân
+                e_ = unit(j["ankle"] - j["hip"])
+                n_ = np.array([-e_[1], e_[0]])
+                r_ = P["leg_r"][1] * 0.92
+                k_ = j["knee"] + e_ * 0.03
+                sag = min(j["knee_z"], 0.30) * 0.38
+                arc = [k_ - n_ * r_ * 0.80, k_ - n_ * r_ * 0.42 + e_ * sag * 0.8, k_ + e_ * sag, k_ + n_ * r_ * 0.42 + e_ * sag * 0.8,
+                       k_ + n_ * r_ * 0.80]
+                pen.line_open(gk.smooth(np.array(arc), step=0.02), lw=0.75, taper=(0.7, 0.7),
+                              color=L.shade(legs.get("colour", "skin")) if legs.get("stripes") else char.INK)
             if legs.get("sock"):
                 pen.shape(tube([j["ankle"] - up * 0.02, j["ankle"] + up * 0.10], [0.175, 0.182]), legs["sock"], shade_w=0.05,
                           lw=0.9)
@@ -641,6 +667,36 @@ def pose_issues(ch, p, prev=None):
             jump = max(abs(_wrap(u - v)) for u, v in zip(p["arm_" + key], prev["arm_" + key]))
             if jump > 45.0:
                 out.append(f"tay {key} giật {jump:.0f} độ trong một khung")
+    if ch.spec.get("knee_forward"):        # bản cũ (gối gập ngang) giữ nguyên phim đã duyệt; luật chân áp cho bản mới
+        out += leg_issues(ch, p, prev, sk)
+    return out
+
+
+def leg_issues(ch, p, prev=None, sk=None):
+    """Lỗi chân nhìn thấy được, đo trên bộ xương. Bắt: nhìn thẳng mà gối bè ra ngoài đường hông - cổ chân (gối phải
+    hướng theo mũi bàn chân); hai gối bè lệch nhau; hông không nằm giữa hai bàn chân trụ; bàn chân trụ trượt giữa hai
+    khung; gập gối sâu mà chân vẫn rời đất không có lý do (nhún thì gót ở trên đất)."""
+    out = []
+    P, sk = ch.P, sk or ch.skeleton(p)
+    if p.get("turn", 0.0) >= 0.5 or p["knees"] is not None:
+        return out
+    off = {}
+    for key in ("f", "n"):
+        j = sk["limbs"][key]
+        e = unit(j["ankle"] - j["hip"])
+        off[key] = float(e[0] * (j["knee"] - j["hip"])[1] - e[1] * (j["knee"] - j["hip"])[0])     # gối lệch ngang khỏi trục chân
+        if abs(off[key]) > 0.5 * P["leg_r"][1]:
+            out.append(f"gối {key} bè ngang {abs(off[key]):.2f} khỏi đường hông - cổ chân")
+    planted = [k for k in ("f", "n") if p["foot_" + k][1] < 0.02]
+    if len(planted) == 2:
+        hip_x = float(sk["body"]((0.0, 0.0))[0])
+        xs = sorted(float(sk["limbs"][k]["ankle"][0]) for k in planted)
+        if not xs[0] - 0.08 <= hip_x <= xs[1] + 0.08:
+            out.append("hông nằm ngoài khoảng giữa hai bàn chân trụ")
+    if prev is not None:
+        for key in planted:
+            if prev["foot_" + key][1] < 0.02 and abs(p["foot_" + key][0] - prev["foot_" + key][0]) > 0.06:
+                out.append(f"bàn chân trụ {key} trượt {abs(p['foot_' + key][0] - prev['foot_' + key][0]):.2f} trong một khung")
     return out
 
 

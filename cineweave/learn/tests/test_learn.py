@@ -358,6 +358,19 @@ class TestShortFilm(unittest.TestCase):
         for host in ("reddit.com/", "youtube.com/", "blenderartists.org/"):
             self.assertNotIn(host, src)
 
+    def test_new_character_version_bends_knees_forward_and_keeps_bones(self):
+        import cast
+        old, new = cast.load("sao", "elf"), cast.load("sao3", "elf")
+        squat = dict(crouch=0.42, far_mid=1.0, near_mid=1.0)
+        self.assertTrue(cast.leg_issues(old, old.pose(**squat)))               # bản cũ: gối bè ngang khi nhún
+        self.assertEqual(cast.leg_issues(new, new.pose(**squat)), [])          # bản mới: gối trên đường hông - cổ chân
+        self.assertLess(max(cast.check("sao3")[2].values()), 1e-6)             # xương vẫn dài đúng hồ sơ
+        self.assertTrue(all(ok for _, _, ok, _ in cast.proportions("sao3")))
+        walk = new.pose(knees=1, foot_f=(0.3, 0.0, 0), foot_n=(-0.3, 0.1, 0))  # bước đi (knees đặt rõ) không bị đổi
+        self.assertEqual(new.skeleton(walk)["limbs"]["f"]["knee_z"], 0.0)
+        slide = new.pose(**squat, foot_f=(0.2, 0.0, 0))
+        self.assertTrue(any("trượt" in e for e in cast.leg_issues(new, slide, new.pose(**squat))))
+
     def test_post_text_is_checked_before_it_is_written(self):
         import types
         import dance

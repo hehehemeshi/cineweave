@@ -80,6 +80,21 @@ class Light:
         return _hex(base * (self.shade_mul * (1 - k) + self.lit_mul * k))
 
 
+class TintLight:
+    """Bọc một Light: tông bóng ngả theo `tint` (bóng tím lạnh dưới đèn ấm thay vì xám) và đậm thêm `deep`.
+    Dùng cho hồ sơ nhân vật có mục "shading"; mọi thứ khác (hướng sáng, màu sáng) lấy nguyên từ Light gốc."""
+
+    def __init__(self, base, tint=(1.0, 1.0, 1.0), deep=1.0):
+        self._base, self._tint, self._deep = base, np.asarray(tint, float), deep
+
+    def __getattr__(self, name):
+        return getattr(self._base, name)
+
+    def shade(self, name):
+        lit, sh = _rgb(self._base.lit(name)), _rgb(self._base.shade(name))
+        return _hex(lit + (sh * self._tint - lit) * self._deep)
+
+
 # ---------------------------------------------------------------- hình học
 
 def rot(p, deg):
@@ -241,6 +256,7 @@ class Pen:
         self.fillmat = gk.material("fill", stroke=None, fill="#ffffff")
         self.inkmat = gk.material("ink", stroke=INK, fill=None)
         self.sil = None                    # đặt thành [] để ghi lại đường bao mọi bộ phận (toạ độ khung): bóng trên đất
+        self.tier2 = None                  # (phần bề rộng, hệ số tối): tầng bóng thứ hai, hẹp và đậm hơn, sát mép khuất
 
     def shape(self, pts, name, shade_w=0.16, line=True, lw=1.0, shade=True, color=None, ink=INK, cres_power=0.8,
               rim=0.0, round_=False, flat=0.0):
@@ -260,6 +276,12 @@ class Pen:
                 c = crescent(pts, self.light.dir, shade_w * (1.0 - self.light.front) / 0.5, cres_power)
             if c is not None:
                 gk.stroke(self.d, self.xf(c), material=self.fillmat, cyclic=True, fill_color=self.light.shade(name))
+            if self.tier2 and shade_w >= 0.06 and name != "skin":      # da chỉ một tầng bóng: mặt không được tối sầm
+                frac, mul = self.tier2
+                c2 = crescent(pts, self.light.dir, shade_w * frac * (1.0 - self.light.front) / 0.5, 1.5)
+                if c2 is not None:
+                    gk.stroke(self.d, self.xf(c2), material=self.fillmat, cyclic=True,
+                              fill_color=_hex(_rgb(self.light.shade(name)) * np.asarray(mul)))
         if rim > 0 and self.light.w > 0.05:
             # Ánh trăng thành đèn ven (rim) ở phía đối diện đèn chính: lưỡi liềm mảnh, màu lấy từ nền trời.
             c = crescent(pts, -MOON_DIR, rim, 1.6)
