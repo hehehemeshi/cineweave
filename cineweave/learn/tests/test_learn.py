@@ -374,6 +374,18 @@ class TestShortFilm(unittest.TestCase):
         slide = new.pose(**squat, foot_f=(0.2, 0.0, 0))
         self.assertTrue(any("trượt" in e for e in cast.leg_issues(new, slide, new.pose(**squat))))
 
+    def test_flat_preschool_characters_stay_simple(self):
+        """Nhân vật phẳng cho mẫu giáo: 6-10 hình đóng, đầu 1/3 đến 1/2 chiều cao, viền cùng tông màu tô (không đen)."""
+        from cineweave.animation import paths as ap
+        from cineweave.animation.character import flat
+        specs = [json.loads(q.read_text()) for q in sorted((ap.CAST / "flat").glob("*.json"))]
+        self.assertGreaterEqual(len(specs), 4)
+        for sp in specs:
+            self.assertTrue(6 <= flat.shape_count(sp) <= 10, sp["id"])
+            self.assertTrue(0.33 <= flat.head_share(sp) <= 0.50, sp["id"])
+            self.assertNotEqual(flat.darker(sp["cloth"]), "#000000")
+        self.assertEqual(len({sp["cloth"] for sp in specs}), len(specs))       # mỗi nhân vật một màu áo
+
     def test_post_text_is_checked_before_it_is_written(self):
         import types
         import dance
