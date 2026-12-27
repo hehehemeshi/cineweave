@@ -1,0 +1,1630 @@
+{
+ "source": {
+  "id": "doc:preschool-flat-cartoon-design",
+  "kind": "doc",
+  "title": "How flat-design preschool cartoons are designed, staged, animated and paced for ages 2-6 (written web sources)",
+  "channel": "Wikipedia, animation trade press, creator and art-director interviews, child-development research and practitioner guidance",
+  "url": "https://www.cartoonbrew.com/?p=149069",
+  "area": "sketch",
+  "software_seen": "none (written pages read 2026-12-27; sources mention CelAction2D, Flash/Animate, Toon Boom Harmony, After Effects, Photoshop, Godot)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Peppa_Pig",
+   "https://www.huffingtonpost.co.uk/entry/peppa-pig-front-face_uk_5ad44ba5e4b016a07e9de9b2",
+   "https://elephant.art/visual-fast-food-the-sinister-side-of-peppa-pig",
+   "https://www.skwigly.co.uk/peppa-pig-celaction-2d-and-the-future-of-british-animation/",
+   "https://www.cartoonbrew.com/?p=149069",
+   "https://en.wikipedia.org/wiki/Hey_Duggee",
+   "https://en.wikipedia.org/wiki/Bluey_(TV_series)",
+   "https://goodsniff.substack.com/p/creating-bluey-tales-from-the-art",
+   "https://goodsniff.substack.com/p/creating-bluey-tales-from-the-art-891",
+   "https://www.itsnicethat.com/features/how-we-built-bluey-s-world-cartoon-background-scenery-art-director-catriona-drummond-animation-090725",
+   "https://acmag.com.au/2021/09/01/bluey/",
+   "https://80.lv/articles/bluey-s-simple-2d-look-required-gameloft-s-most-technically-challenging-art-pipeline",
+   "https://skwigly.co.uk/sarah-duck",
+   "https://www.cartoonbrew.com/tv/sarah-and-duck-tv-review-84860.html",
+   "https://eviltender.com/2016/11/22/talking-sarah-duck-with-director-tim-osullivan/",
+   "https://en.wikipedia.org/wiki/Sarah_%26_Duck",
+   "https://www.animationuk.org/?p=4836",
+   "https://en.wikipedia.org/wiki/Pocoyo",
+   "https://screenwiseapp.com/media/pocoyo-show",
+   "https://en.wikipedia.org/wiki/Blue%27s_Clues",
+   "https://www.psychologicalscience.org/observer/watch-and-learn",
+   "https://en.wikipedia.org/wiki/Sesame_Street_research",
+   "https://uva.theopenscholar.com/files/early-development-lab/files/the_immediate_impact_8.pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11044375",
+   "https://static1.squarespace.com/static/633f0603fdaa7311ba384d21/t/65f35e2c82ea7b574c7dae58/1710448173855/YouTube+Short+Form+Content+Tip+Sheet-FINAL_en.pdf",
+   "https://www.moonbug.com/learning-principles",
+   "https://www.scholarsandstorytellers.com/blog/building-learning-principles-our-process-with-moonbug",
+   "https://thecomedycrowd.com/?p=3482",
+   "https://www.commonsensemedia.org/blog/5-tips-for-picking-your-preschoolers-first-tv-shows",
+   "https://en.wikipedia.org/wiki/Cuteness",
+   "https://la.disneyresearch.com/wp-content/uploads/Designing-Animated-Characters-for-Children-of-Different-Ages-Paper.pdf",
+   "https://en.wikipedia.org/wiki/Child_art",
+   "https://design102.blog.gov.uk/2022/11/04/learn-5-proven-tips-for-designing-for-children",
+   "https://www.sussex.ac.uk/news/research?id=70541",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10771309/",
+   "https://en.wikipedia.org/wiki/Limited_animation",
+   "https://en.wikipedia.org/wiki/Cutout_animation",
+   "https://en.wikipedia.org/wiki/Flash_animation",
+   "https://docs.godotengine.org/en/stable/tutorials/animation/cutout_animation.html",
+   "https://www.itsnicethat.com/articles/beakus-numtums",
+   "https://www.blocksuniverse.tv/blocksnews/numberblocks-how-it-all-began",
+   "https://en.wikipedia.org/wiki/Numberblocks",
+   "https://en.wikipedia.org/wiki/Teletubbies",
+   "https://en.wikipedia.org/wiki/Bing_(TV_series)",
+   "https://en.wikipedia.org/wiki/Harding_test",
+   "https://en.wikipedia.org/wiki/Children%27s_television_series",
+   "https://en.wikipedia.org/wiki/Kipper_(TV_series)",
+   "https://en.wikipedia.org/wiki/Ben_%26_Holly%27s_Little_Kingdom",
+   "https://www.toonboom.com/?p=16009"
+  ]
+ },
+ "summary": "Notes on the design language and production method of flat preschool television animation, taken as general conventions and not as any show's character recipe. Characters are a handful of flat geometric shapes with eyes and a mouth added last, drawn in a few fixed views, kept apart by one colour and one silhouette cue each, with either no outlines or constant-width coloured ones and no shading. They act on a flat stage (a ground band, a sky field, a few chunky icons, or nothing at all) and move by cut-out, limited animation: held poses, one part moving, a reused action library. Research and practitioner sources add what the audience can follow: few cuts (one study contrasts a scene change every 11 s with one every 34 s), signalled transitions, repetition, a fixed episode skeleton, a pause for the child to answer, basic emotion words, and safe, non-malicious slapstick. Measured data also warn against adult instincts: children did not prefer over-enlarged heads, 4-7-year-olds attend best to lighter, softer colours, and adults' taste in pictures is close to the reverse of infants'. Numbers marked heuristic are ours, to be tested.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Episode lengths across the flat preschool series read: 5 minutes (two series, one of them with 52 episodes per series), 7 minutes (five series), 10 and 11 minutes (two older or older-skewing ones). Five to seven minutes is the norm for the 2-5 audience; a half-hour slot is filled by packing several such segments together.",
+   "page": "https://en.wikipedia.org/wiki/Peppa_Pig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Story material is ordinary child life: playgroup, a game, visiting relatives, the playground. Animal characters wear clothes and live in houses but each species keeps one animal behaviour or noise, which gives a simple recurring physical gag per character type.",
+   "page": "https://en.wikipedia.org/wiki/Peppa_Pig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A single adult narrator runs through every episode, restating what is happening and underlining the joke, with a fixed stock phrase whenever something goes wrong.",
+   "page": "https://en.wikipedia.org/wiki/Peppa_Pig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Compliance changed finished animation: early episodes showed car and bicycle rides without seatbelts or helmets, and after complaints those scenes were re-animated to add them. One episode was restricted by a foreign broadcaster because its reassuring message about an animal was unsafe in that country.",
+   "page": "https://en.wikipedia.org/wiki/Peppa_Pig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A leading flat preschool design is shown only side-on, never from the front; when fans drew a literal front view of the same features the result looked disturbing. The design therefore exists as a small set of flat views, not as a solid head that can be rotated. (That both eyes are placed on the visible side of the profile was seen only in search-result summaries, not on a page read.)",
+   "page": "https://www.huffingtonpost.co.uk/entry/peppa-pig-front-face_uk_5ad44ba5e4b016a07e9de9b2"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A critic describes the look as a pared-back palette of muted primaries (one skin colour, a flat blue sky field, a green ground field, a yellow sun), simple lines, no perspective or depth, blank simple eyes, and rigged rather than frame-by-frame motion. The same writer criticises the fast pace and constant repetition as habit-forming, and praises slower hand-made series.",
+   "page": "https://elephant.art/visual-fast-food-the-sinister-side-of-peppa-pig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A studio report on the cut-out software used for such series notes a dope-sheet layout animators learn in about a week, and one telling production detail: a character's limb colour is changed to suit different backgrounds so the limb never merges with what is behind it.",
+   "page": "https://www.skwigly.co.uk/peppa-pig-celaction-2d-and-the-future-of-british-animation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One creator built the cast from basic geometric shapes first and only then added eyes and mouths; his earlier short films used nothing but rectangles.",
+   "page": "https://www.cartoonbrew.com/?p=149069"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "His rule is to start simple and add detail only where needed, stripping anything extraneous so the story reads. Six main characters often share one shot, so extra detail per character would make the frame congested and confusing for small children. The most detailed character took longest to settle because on a graphic design a small shift of a feature already looks off-model.",
+   "page": "https://www.cartoonbrew.com/?p=149069"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "That series uses filled shapes with no outlines and no effects beyond what the vector tool offers natively, relies on the tool's stock symbols, and has almost no render time. Reuse is deliberate: good animation is reused as much as possible to free time for new animation.",
+   "page": "https://www.cartoonbrew.com/?p=149069"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Production scale for a 7-minute, age 2-5 series: about 16 in-house animators plus 6-8 writers, over six weeks of script development per episode. Only the central adult character regularly carries a gradient; a minor creature can be a single plain coloured triangle. Each child role is shared by several child voice actors, and the theme tune is chiptune as a nod to parents.",
+   "page": "https://en.wikipedia.org/wiki/Hey_Duggee"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A familiar frame (one carer, a club, a few children, a reward at the end of each episode) makes children and parents comfortable, which lets the stories inside it be strange. The show is deliberately high-energy: the creator wants children watching standing up near the screen, not before bed.",
+   "page": "https://www.cartoonbrew.com/?p=149069"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 7-minute cut-out episode at a 50-person studio takes 3-4 months: script up to two months, 500-800 storyboard drawings over three weeks, a black-and-white animatic, then about four weeks of animation and backgrounds. The producer calls the palette vibrant pastel.",
+   "page": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Art-direction rule from that series: never black line art; each outline takes a colour derived from the object's own colour and the light on it. Shadows are never neutral grey; when unsure, shift the shadow warmer or cooler than the object. Light is a simplified, slightly more vivid version of real local daylight.",
+   "page": "https://goodsniff.substack.com/p/creating-bluey-tales-from-the-art-891"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The whole world is built from big, friendly rounded rectangles so buildings, furniture and small props share the characters' shape language. Circles read soft, squares sturdy, triangles sharp and aggressive (avoided), horizontals calm, many diagonals unbalanced. Props are chunky with doll-house proportions and only their key features.",
+   "page": "https://www.itsnicethat.com/features/how-we-built-bluey-s-world-cartoon-background-scenery-art-director-catriona-drummond-animation-090725"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Staging is straight-ahead and flat: a wide level ground plane, planes facing camera drawn with flat edges, no dramatic angles. Rooms look one-point but are constructed with two vanishing points just outside the back wall to gain floor width. Backgrounds are designed after the characters are locked, must leave open acting space, and must not let a prop hide an action.",
+   "page": "https://www.itsnicethat.com/features/how-we-built-bluey-s-world-cartoon-background-scenery-art-director-catriona-drummond-animation-090725"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same art director deliberately avoided two common hooks: enlarging and adding shine to eyes, and oversaturated colour that strains the eyes. Style and colour were fixed in about three months and written into a style bible; each design was checked for appeal, fit with the creator's intent, consistency across the world, and producibility on budget.",
+   "page": "https://goodsniff.substack.com/p/creating-bluey-tales-from-the-art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cinematography for four-year-olds who are still learning film grammar: characters stay on a single plane, takes are long, cuts are made only when needed, and a wide establishing shot shows where everyone is before any closer shot. Palettes stay constant for familiar places and change only with location or mood. Shapes are rounded, box-like, with parallel lines.",
+   "page": "https://acmag.com.au/2021/09/01/bluey/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A team reproducing that look in a game engine found three rules: outline thickness stays constant however far the object is from camera; background value, colour and detail are pared back so the scene reads; characters are flat layered planes animated on one hero angle and transferred to seven or eight fixed angles, with hands, feet and mouths as shared swappable parts.",
+   "page": "https://80.lv/articles/bluey-s-simple-2d-look-required-gameloft-s-most-technically-challenging-art-pipeline"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In another series the co-creator's colour rule is that strong colours such as red appear only sparingly as accents. Surface interest comes from flat patterns (a hedge texture taken from a photographed mosaic) rather than from shading.",
+   "page": "https://skwigly.co.uk/sarah-duck"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Characters there are simple hand-drawn shapes with deliberately wonky line work. Stories are small everyday pleasures (planting seeds, a rainbow after rain); barriers such as pop-culture references, complex language and cynicism are removed, and no lesson is forced in. Comic timing is worked hard: one missing beat separates a smile from a belly laugh.",
+   "page": "https://eviltender.com/2016/11/22/talking-sarah-duck-with-director-tim-osullivan/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The narrator is described as a parent behind a video camera: he gives security and sometimes advice but mostly watches the child solve the problem. A review adds that he is the only adult presence and never enters the characters' world; an encyclopedia entry notes he speaks directly with the characters and asks them questions.",
+   "page": "https://eviltender.com/2016/11/22/talking-sarah-duck-with-director-tim-osullivan/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A review of the same series says it presents everyday activities (going to a shop, making a kite) as discoveries, offers information gently, and shows feeling through believable body attitude, for example a slumped posture for a cold, on a minimalist television-budget style.",
+   "page": "https://www.cartoonbrew.com/tv/sarah-and-duck-tv-review-84860.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "That studio prefers character-driven humour that works for the whole family and chooses not to have lead characters ask questions to camera; 120 episodes were made in six years by a small hand-crafted team. So direct address is a format choice, not a requirement.",
+   "page": "https://www.animationuk.org/?p=4836"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 7-minute preschool series stages everything on a plain white background with usually no backdrop, animates pose-to-pose rather than fluidly, and identifies each cast member mainly by one bold colour plus one simple distinguishing trait. The narrator talks to the viewers and to the characters; recorded children's voices answer his questions. Every character has a signature dance and a signature instrument sound, and most episodes end with a dance.",
+   "page": "https://en.wikipedia.org/wiki/Pocoyo"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A parents' guide explains the effect of the blank backdrop: with nothing else in frame, one prop or one slumped pair of shoulders is the whole event, so a two-year-old can read the emotion. Dialogue is sparse and big physical comedy carries the story; the sweet spot is ages 2-4 and conflict stays mild and is resolved inside the episode. (Secondary source.)",
+   "page": "https://screenwiseapp.com/media/pocoyo-show"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A research-led preschool series built a pause after every question: long enough for the youngest viewers to think, short enough not to bore older ones, with the length set by testing. After the pause, recorded child voices give the answer, so children who did not know still learn it and those who did are confirmed.",
+   "page": "https://en.wikipedia.org/wiki/Blue%27s_Clues"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same episode was broadcast five days running. Studies found participation, comprehension and problem solving rose with repetition; attention was highest in the first viewings while the content was demanding, and interaction rose once it was mastered (around the third viewing). Every episode has the same structure and recurring segments.",
+   "page": "https://en.wikipedia.org/wiki/Blue%27s_Clues"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Its camera moves left to right like reading a picture book, scene changes imitate a page turn, settings are few and familiar (a house, a yard), and transitions are continuous: when a cut is unavoidable the host walks through a door. Transitions that need inference about time, place or viewpoint were minimised, and the one big transition is announced well in advance.",
+   "page": "https://en.wikipedia.org/wiki/Blue%27s_Clues"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "It was drawn as cut-out animation: simple construction-paper shapes of familiar objects in primary colours with varied textures, to look like a storybook. Music and sound signatures mark the important moments, a notebook prop records clues, and each episode ends with a spoken summary. Adult references and non-literal humour were kept out.",
+   "page": "https://en.wikipedia.org/wiki/Blue%27s_Clues"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Every episode was tested three times with children aged 2-6 (as a read-aloud story, as a rough video, then with animation and music). In pilot tests children stood up, moved towards the screen and talked to the host.",
+   "page": "https://en.wikipedia.org/wiki/Blue%27s_Clues"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Attention follows comprehension: when segments were scrambled, children understood less and even 24-month-olds tried to put the sequence right. Children can connect shots but work harder at it than adults, so montage and magazine-style cutting cost them. Eye-movement studies found children look at faces rather than at the thing being taught; showing the character as a silhouette moved their gaze to the target.",
+   "page": "https://www.psychologicalscience.org/observer/watch-and-learn"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A long-running preschool series tested attention with a distractor: a slide projector beside the screen changing picture every seven seconds. Material holding attention 80-90% of the time was kept; material at around 50% was changed or dropped. In one overseas study musical segments held attention best.",
+   "page": "https://en.wikipedia.org/wiki/Sesame_Street_research"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 2011 experiment with sixty 4-year-olds: nine minutes of a fast fantastical cartoon whose scene changed completely about every 11 seconds, versus an educational cartoon with a complete scene change about every 34 seconds, versus drawing. The fast-cartoon group did significantly worse on executive-function tasks straight afterwards.",
+   "page": "https://uva.theopenscholar.com/files/early-development-lab/files/the_immediate_impact_8.pdf"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 2024 systematic review (15 experiments, 1,855 children aged about 2-7) defines pace as how fast audio and visual elements change and finds the evidence on pace mixed, with no agreed threshold; unrealistic, physics-defying content more consistently lowered inhibitory control afterwards. The authors do not turn this into viewing guidelines.",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11044375"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A university research centre's tip sheet for short vertical video for children: make it for the format (time limit and vertical frame) and able to stand alone; use little to no cutting, because comprehension falls with cuts and after a cut young children look back to the centre of the screen whether or not the action is there; keep sound effects and animated flourishes tied to the main content, since irrelevant ones distract.",
+   "page": "https://static1.squarespace.com/static/633f0603fdaa7311ba384d21/t/65f35e2c82ea7b574c7dae58/1710448173855/YouTube+Short+Form+Content+Tip+Sheet-FINAL_en.pdf"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same sheet: give each short a beginning, middle and end, state the learning goal up front, never split one story across videos, use words the age group knows or explain them, repeat the same goal and the same characters across many shorts in different forms (picture, song, writing), and end with something to do off-screen with an adult.",
+   "page": "https://static1.squarespace.com/static/633f0603fdaa7311ba384d21/t/65f35e2c82ea7b574c7dae58/1710448173855/YouTube+Short+Form+Content+Tip+Sheet-FINAL_en.pdf"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A preschool studio's published learning principles: at a key learning moment the character makes eye contact and speaks to the viewer, then pauses to give time to respond; the lesson is carried by clear visuals plus dialogue or narration, never by a song alone; emotion words stay basic (happy, sad, scared); characters try, fail and try again; tangents are kept out of the lesson.",
+   "page": "https://www.moonbug.com/learning-principles"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A preschool channel's executive producer advises: one recurring cue per episode that the audience learns to expect; one sub-plot at most; scripts that are not wordy; humour from slapstick, mess, characters laughing (laughter is contagious for children) and pantomime-style irony where the audience sees what the character cannot; no adult or topical references. Physical gags must be safe and never malicious, because children copy what they see.",
+   "page": "https://thecomedycrowd.com/?p=3482"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Baby-schema traits that trigger care: large head relative to body, high and large forehead, big eyes, round face, small nose and mouth, chubby cheeks, short thick limbs. A famous cartoon mascot was redrawn over decades with a larger head and eyes and shorter, thicker limbs. Children aged 3-6 look longer at the eyes of more infant-like faces.",
+   "page": "https://en.wikipedia.org/wiki/Cuteness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A studio research lab measured the leads of 19 children's titles: characters for younger target ages have a larger head-height to total-height ratio (r = -0.72), larger eye height relative to head (r = -0.67) and rounder eyes (r = 0.86); how wide-set the eyes are did not track target age. Animators also named mouth size, softness of lines and features, and profile shape as age cues.",
+   "page": "https://la.disneyresearch.com/wp-content/uploads/Designing-Animated-Characters-for-Children-of-Different-Ages-Paper.pdf"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When 4-10-year-olds chose for themselves, they showed no age-related preference for those cues and a bias against heads enlarged 1.4 times (regular head chosen 30 to 15 in one test; 59 of 87 in a character builder, where wide-set eyes were also the most chosen eye option). The authors conclude artists' conventions do not match children's stated preferences.",
+   "page": "https://la.disneyresearch.com/wp-content/uploads/Designing-Animated-Characters-for-Children-of-Different-Ages-Paper.pdf"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Children's own drawing develops from scribbles (age 1-2) to circles joined with lines at about 3: first people are a head with limbs attached and large eyes, hands and feet often left out. By 5-6 a figure has head, trunk and limbs, and a ground baseline (often a green strip) appears with a skyline above. Joints, lips and nails only arrive around 9-10.",
+   "page": "https://en.wikipedia.org/wiki/Child_art"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A government design team's advice for children's material: for under-10s enlarge heads, eyes and smiles and keep shading and detail for 11+; make characters the audience's own age; give every element a purpose and remove decoration that hides the message; avoid frightening imagery; do not code colours by gender; test with children when possible.",
+   "page": "https://design102.blog.gov.uk/2022/11/04/learn-5-proven-tips-for-designing-for-children"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eye-tracking of 54 infants (2-12 months) on 100 picture-book pages: they engaged most with high colour contrast, saturated reds, blues, purples and teals, bold colours and simple shapes with thick outlines; low-contrast and pastel pages held them least. Adults rated the same pages in the opposite order.",
+   "page": "https://www.sussex.ac.uk/news/research?id=70541"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eye-tracking of 18 children aged 4-7 on six hues, each stepped from fully saturated towards white: attention and visual comfort peaked at the fifth of six steps (clearly lighter and less saturated than the pure hue) and collapsed at the palest step, where colours stopped separating from the white background.",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10771309/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Limited-animation practice: cycles are reused, drawings are mirrored, a character is held still while one part moves, and often only the mouth moves with an occasional blink. Close-ups and dialogue-driven humour were adopted because television screens are small. Flat graphic designs suit the method.",
+   "page": "https://en.wikipedia.org/wiki/Limited_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cut-out animation uses flat figures, props and backgrounds; jointed parts turn about a pin, which on a computer is an anchor point. It has long been used for children's programmes because it is simple and cheap.",
+   "page": "https://en.wikipedia.org/wiki/Cutout_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Vector symbol libraries let characters, props, cycles and scenes be stored and reused, which made series production cheap. The recognised marks of poor work in this method are automatic in-betweening of character motion, jerky walks and gestures, lip-sync without transitions, and abrupt jumps between front and profile views.",
+   "page": "https://en.wikipedia.org/wiki/Flash_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A cut-out rig in a game engine: each body part is its own flat piece, parented in a chain from the hip so rotation propagates; each pivot must sit exactly at the joint; draw order is separate from the parent chain so a far limb can sit behind the body, and can be switched during a move; hands, feet and faces are better swapped as whole drawings; a keyed rest pose stores the default.",
+   "page": "https://docs.godotengine.org/en/stable/tutorials/animation/cutout_animation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In one educational series the character is the concept: quantity is visible in the body, and joining or splitting bodies shows the sum. The creator's rule is that learning is built into the fun, not hidden under it. Episodes are about 5 minutes for ages 3-6, with separate 2-3 minute songs.",
+   "page": "https://www.blocksuniverse.tv/blocksnews/numberblocks-how-it-all-began"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A series for ages 1-4 separates its four leads twice over: each is a different single colour and each has a differently shaped head-top appendage. The format is ritual (same opening and closing, repeated set-pieces), the language is minimal, and reviewers found it slow for anyone older than about two and a half.",
+   "page": "https://en.wikipedia.org/wiki/Teletubbies"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 7-minute toddler series fixes its skeleton: the same opening line, a small problem, advice from the carer, the child solves it, the child recaps the events to camera, the same closing phrase. Its writing teams included Montessori teachers and language-development specialists.",
+   "page": "https://en.wikipedia.org/wiki/Bing_(TV_series)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Broadcast flash testing checks every frame for luminance flashes, red flashes and regular spatial patterns such as stripes; any violation fails the programme, and the usual fix is fewer flashes and less saturated red. The rules date from seizures caused by a 1993 advert and a 1997 cartoon episode. (The often-quoted limit of three flashes per second was seen only in a search summary of the regulator's guidance, not on a page read.)",
+   "page": "https://en.wikipedia.org/wiki/Harding_test"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A counter-example: one preschool music series rejected the belief that small children cannot handle collage and rich colour and mixed photographic textures with bright colour. Its rig let hips and feet move independently so the body never detaches from planted feet.",
+   "page": "https://www.toonboom.com/?p=16009"
+  }
+ ],
+ "skills": [
+  {
+   "name": "preschool-flat-character-shape-budget",
+   "title": "Build a preschool character from a counted budget of flat primitives",
+   "vi": "Dựng nhân vật mầm non từ một số ít hình phẳng đếm được",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Design an original character a 2-6-year-old can read in one glance and that stays on-model when drawn by code.",
+   "steps": [
+    "Choose one dominant primitive for the head and one for the body (circle, ellipse, rounded rectangle, bean); draw them before any feature.",
+    "Add limbs as single strokes or single tapered shapes, then hands and feet as one blob each.",
+    "Only now add eyes and a mouth; then at most one identity feature (ears, a hat, a hair shape, a tail).",
+    "Count closed shapes: stop at the budget. If a shape does not help recognise the character or show feeling, delete it.",
+    "Put several cast members in one frame and check the frame is not crowded; if it is, cut detail per character, not the number of characters.",
+    "Freeze feature positions as fractions of the head: on a design this simple a small shift already looks like a different character."
+   ],
+   "why": "Geometric construction with detail added only on need keeps the story readable when several characters share a shot; children's own figures at this age are a head, lines and big eyes, so that is the vocabulary they recognise.",
+   "pitfalls": [
+    "Adding anatomical parts (neck, shoulders, knees, fingers, nose bridge) that the audience's own drawings do not contain.",
+    "Tuning one character alone and finding six of them clutter the frame.",
+    "Letting features drift between poses."
+   ],
+   "tools": [
+    "studio/gpkit.py: ellipse, rect, smooth, stroke(fill=...)",
+    "shape-count check"
+   ],
+   "params": {
+    "shape_budget": "6-10 closed shapes per character including eyes and mouth; background creatures 1-3 (heuristic, not from source)",
+    "order": "body primitives, then limbs, then eyes and mouth, then one identity feature (order from source)"
+   },
+   "requires": [
+    "sk:char-shape-language-pick",
+    "sk:char-silhouette-test"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "geometric shapes first, eyes and mouths after"
+    },
+    {
+     "obs": 8,
+     "what": "add detail only where needed; six characters per shot; small shifts go off-model"
+    },
+    {
+     "obs": 42,
+     "what": "children's own figures: head, lines, big eyes"
+    },
+    {
+     "obs": 10,
+     "what": "a minor creature as one plain triangle"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-head-eye-age-cues-without-overdoing",
+   "title": "Set head and eye proportions for a young audience without over-enlarging",
+   "vi": "Đặt tỉ lệ đầu và mắt cho khán giả nhỏ tuổi mà không phóng quá tay",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Signal 'this is for little children' and 'this character is little' through measured proportion, while avoiding the bug-eyed or balloon-headed look.",
+   "steps": [
+    "Raise head height as a share of total height above the adult value; raise eye height as a share of head height; make eyes round (width close to height).",
+    "Keep nose and mouth small and low; keep limbs short and thick rather than long and thin.",
+    "Do not push the head beyond about half the height: children shown a 1.4x head preferred the normal one.",
+    "Prefer eyes set fairly wide apart; do not add shine or oversize the eyes as a hook.",
+    "Soften every corner: rounded line ends and rounded shape corners."
+   ],
+   "why": "Artists reliably use head size, eye size and eye roundness as age cues, and baby-schema proportions trigger care; but measured child preference does not reward exaggeration of those cues, so use them as a signal, not as a maximiser.",
+   "pitfalls": [
+    "Head so large the body cannot act (arms cannot reach, no room for a hop).",
+    "Glossy multi-layer eyes on a flat design.",
+    "Assuming 'bigger eyes = cuter' without limit."
+   ],
+   "tools": [
+    "proportion table in the character spec"
+   ],
+   "params": {
+    "head_height/total_height": "0.38-0.45 start at 0.40 (2.5 heads); hard limits 0.33-0.50 (heuristic, not from source)",
+    "eye_height/head_height": "0.10-0.16 for dot or oval eyes (heuristic, not from source)",
+    "eye_width/eye_height": "0.85-1.0 (rounder = younger; direction from source, value heuristic)",
+    "correlations": "head ratio r=-0.72, eye size r=-0.67, eye roundness r=0.86 against target age (from source)",
+    "head_enlargement_tested": "1.4x was disliked by 4-10-year-olds (from source)"
+   },
+   "requires": [
+    "sk:char-head-height-proportions",
+    "sk:char-cute-vs-imposing-head-eye-scale"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "measured correlations of head, eye size, eye roundness with target age"
+    },
+    {
+     "obs": 41,
+     "what": "children's bias against 1.4x heads; wide-set eyes chosen most"
+    },
+    {
+     "obs": 39,
+     "what": "baby-schema trait list"
+    },
+    {
+     "obs": 16,
+     "what": "art director refused enlarged shiny eyes"
+    },
+    {
+     "obs": 43,
+     "what": "bigger heads, eyes, smiles for under-10s"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-stick-limbs-blob-hands-no-neck",
+   "title": "Draw limbs as single unjointed strokes with blob hands and no neck",
+   "vi": "Vẽ tay chân là một nét liền không khớp, bàn tay một khối, không có cổ",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Remove the body parts that look grotesque when a simple character is given realistic anatomy, and make limbs trivial to pose.",
+   "steps": [
+    "Sit the head directly on the body shape with an overlap; draw no neck and no shoulders.",
+    "Make each arm and each leg one straight or gently curved stroke from an attachment point on the body edge to the hand or foot; no elbow or knee is drawn.",
+    "If a limb must bend, bend it as one smooth arc (rubber-hose), never as two segments with a corner.",
+    "End arms in one round or mitten blob; end legs in one oval or rounded-rectangle foot pointing the way the character faces.",
+    "Give far-side limbs the same colour but draw them behind the body; change a limb's tone if it would merge with the background.",
+    "Pivot each limb exactly at its attachment point so rotation never detaches it."
+   ],
+   "why": "The audience draws people as head plus lines and adds joints only years later; a jointed limb on a three-head body draws the eye to elbows and knees that carry no story. Single-stroke limbs also remove inverse-kinematics faults.",
+   "pitfalls": [
+    "Thin limbs that vanish on a phone screen.",
+    "A visible corner at a bend.",
+    "Fingers.",
+    "Limb attachment drifting along the body edge between poses."
+   ],
+   "tools": [
+    "studio/gpkit.py: stroke with constant radius, bezier for the arc",
+    "sk:char-rubber-hose-limb-arc"
+   ],
+   "params": {
+    "limb_thickness": "0.07-0.10 of head height, constant along the limb (heuristic, not from source)",
+    "arm_length": "0.45-0.6 of head height; leg_length 0.35-0.55 of head height (heuristic, not from source)",
+    "hand_radius": "0.09-0.12 of head height; foot 0.22-0.28 head height long (heuristic, not from source)",
+    "neck": "none"
+   },
+   "requires": [
+    "sk:char-rubber-hose-limb-arc",
+    "sk:chibi-limb-length-caps"
+   ],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "children's figures: limbs as lines, hands and feet omitted, joints only at 9-10"
+    },
+    {
+     "obs": 49,
+     "what": "pivot at the joint; far limb behind body; swap hands and feet as drawings"
+    },
+    {
+     "obs": 6,
+     "what": "limb colour changed to separate from background"
+    },
+    {
+     "obs": 43,
+     "what": "detail and realism reserved for 11+"
+    },
+    {
+     "obs": 54,
+     "what": "hips and feet move independently so the body never detaches"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "preschool-fixed-views-not-rotation",
+   "title": "Give the character two or three fixed flat views instead of a rotating head",
+   "vi": "Cho nhân vật hai ba góc nhìn phẳng cố định thay vì xoay đầu liên tục",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep a flat character appealing from every angle it is ever shown, and avoid in-between yaw angles where a flat design breaks.",
+   "steps": [
+    "Decide the views the stories need: usually a side or cheated three-quarter view facing right, its mirror, and optionally a front view; skip the back unless a story needs it.",
+    "Design each view as its own flat drawing; features may be placed where they read best rather than where a solid head would put them.",
+    "Animate on one hero view and derive the others from it; keep shared swappable parts (hands, feet, mouths) common to all views.",
+    "Change view by a quick cover: a hop, a squash frame or a one-or-two-frame swap at the top of an anticipation, never a slow turn.",
+    "Flip left/right by mirroring; keep any asymmetric identity mark deliberately on the same screen side or accept the flip."
+   ],
+   "why": "A flat design is a set of drawings, not a solid: a literal front view of a profile-only design looks disturbing, and unhidden jumps between front and profile are a recognised mark of cheap work.",
+   "pitfalls": [
+    "Interpolating a yaw parameter through angles nobody designed.",
+    "An unmotivated pop between views on a held pose.",
+    "Mirroring a character who holds a prop in a specific hand."
+   ],
+   "tools": [
+    "per-view shape tables in the character spec",
+    "sk:gp-time-offset-loops-and-pose-switching"
+   ],
+   "params": {
+    "views": "2-3 (side/three-quarter right, mirrored left, optional front) (heuristic, not from source)",
+    "reference": "a game port of one such series keys one hero angle and transfers to 7-8 fixed angles (from source)",
+    "swap_frames": "1-2 frames, hidden inside a hop or squash (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "design shown only in profile; front view breaks"
+    },
+    {
+     "obs": 48,
+     "what": "abrupt front/profile changes are a fault"
+    },
+    {
+     "obs": 18,
+     "what": "hero angle transferred to fixed angles; shared hands, feet, mouths"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-cast-one-colour-one-shape-cue",
+   "title": "Separate cast members by one colour and one silhouette cue each",
+   "vi": "Phân biệt các nhân vật bằng mỗi người một màu và một nét hình bóng riêng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Let a two-year-old tell the cast apart instantly, in any pose and at thumbnail size.",
+   "steps": [
+    "Give every cast member one body or clothing colour that no other member uses.",
+    "Give every member one silhouette cue that survives as a black shape: head-top shape, ear shape, overall body primitive, height.",
+    "Keep everything else (eye style, limb style, line style) identical across the cast so they belong together.",
+    "Vary body primitive and height across the cast: tall/short, round/boxy.",
+    "Test: fill each character black at the same scale and compare; then show only the colours as swatches and check they are distinct."
+   ],
+   "why": "Series for the youngest viewers separate leads twice, by colour and by shape, so either cue alone is enough; with several characters per shot and no fine detail, redundancy is what keeps them apart.",
+   "pitfalls": [
+    "Relying on clothing detail or facial detail to tell characters apart.",
+    "Two members sharing a hue family (red and orange) at similar lightness.",
+    "Coding colour by gender."
+   ],
+   "tools": [
+    "silhouette overlap check",
+    "hue-distance check"
+   ],
+   "params": {
+    "hue_gap": "at least 40 degrees between any two cast key colours, or a lightness gap of 25 points if hues are close (heuristic, not from source)",
+    "silhouette_overlap": "intersection-over-union of height-normalised silhouettes at most 0.75 (heuristic, not from source)",
+    "cast_per_shot": "up to 6 is workable when each is this simple (from source)"
+   },
+   "requires": [
+    "sk:char-silhouette-test",
+    "sk:colour-distinct-identity-set-min-distance"
+   ],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "four leads: different colour and different head-top shape each"
+    },
+    {
+     "obs": 24,
+     "what": "each member one bold colour plus one trait"
+    },
+    {
+     "obs": 8,
+     "what": "six characters share a shot"
+    },
+    {
+     "obs": 43,
+     "what": "no gender colour coding"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-line-policy-none-or-local-colour",
+   "title": "Choose one line policy: no outlines, or constant-width outlines in a darker local colour",
+   "vi": "Chọn một kiểu nét: không viền, hoặc viền đều tay màu đậm hơn màu mảng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Get a soft, friendly edge treatment that holds at any shot size and never reads as harsh black wire.",
+   "steps": [
+    "Pick policy A (filled shapes, no outlines; shapes separate by colour and value alone) or policy B (every shape outlined).",
+    "For B, colour each outline as a darker, slightly more saturated version of the fill it encloses; never pure black, never one line colour for everything.",
+    "Keep outline width constant in screen pixels across the whole frame and across shot sizes; do not thin it with distance and do not vary it with light.",
+    "A slightly uneven, hand-drawn wobble is acceptable and warm; pressure tapers and hatching are not.",
+    "With A, check each neighbouring pair of shapes differs enough in value; change a limb's tone where it crosses a similar background."
+   ],
+   "why": "Black line art is rejected by the art direction of the most admired current series; lineless filled shapes render instantly and stay consistent; thick simple outlines are also what infants fixate. Constant width is part of the flat look.",
+   "pitfalls": [
+    "Line weight driven by a light direction (a realism cue).",
+    "Outline thinner than a few pixels on a phone.",
+    "Policy A with adjacent shapes of equal value."
+   ],
+   "tools": [
+    "studio/gpkit.py: material(stroke, fill), stroke(radius=const)"
+   ],
+   "params": {
+    "outline_width": "0.035-0.05 of head height, same value for every shape (heuristic, not from source)",
+    "outline_colour": "fill hue, value x 0.55-0.70, saturation + 0.05-0.15 (heuristic, not from source)",
+    "black": "not used for lines (from source)"
+   },
+   "requires": [
+    "sk:colour-coloured-line-art",
+    "sk:gp-uniform-and-scaled-thickness"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "no black line art; line colour from local colour and light"
+    },
+    {
+     "obs": 9,
+     "what": "filled shapes with no outlines"
+    },
+    {
+     "obs": 18,
+     "what": "outline thickness constant with distance"
+    },
+    {
+     "obs": 44,
+     "what": "thick outlines, simple shapes engage infants"
+    },
+    {
+     "obs": 20,
+     "what": "wonky hand-drawn line"
+    },
+    {
+     "obs": 6,
+     "what": "limb tone changed per background"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-palette-flat-soft-bright",
+   "title": "Use flat fills in a small, bright-but-soft palette with rare strong accents",
+   "vi": "Tô phẳng bằng bảng màu nhỏ, tươi nhưng dịu, màu mạnh chỉ làm điểm nhấn",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Hold a small child's eye comfortably for the whole film and keep characters in front of the background.",
+   "steps": [
+    "Use one flat fill per shape: no cel-shadow tier, no rim light, no gradient on characters.",
+    "Build the film from a short list: one hue per cast member, two or three large background fields (sky, ground, one more), and one accent.",
+    "Keep fills clearly lighter and less saturated than the pure hue but well away from white; keep the strongest colour (often red) for small accents only.",
+    "Make background fields the calmest colours in the frame; keep character fills more saturated than whatever is behind them.",
+    "If a shadow is ever needed (a contact shadow), tint it warm or cool, never grey.",
+    "Check the frame in greyscale: each character must still separate from the field behind it."
+   ],
+   "why": "Infants respond to contrast and saturation, but by ages 4-7 attention and comfort peak at lighter, less saturated versions of a hue and collapse only when colours approach white; practitioners avoid oversaturation as eye strain and describe their palettes as vibrant pastel or muted primaries.",
+   "pitfalls": [
+    "Neon full-saturation fills everywhere.",
+    "Washed-out pastels on a white field (nothing separates).",
+    "Shading tiers that turn a flat character into a lit solid.",
+    "Red or any strong colour used as a large field."
+   ],
+   "tools": [
+    "palette table in the set and character specs",
+    "sk:colour-squint-and-greyscale-check"
+   ],
+   "params": {
+    "hues_per_film": "4-7 (cast hues + 2-3 field hues + 1 accent) (heuristic, not from source)",
+    "character_fill_hsv": "S 0.45-0.75, V 0.82-0.97 (heuristic, not from source)",
+    "background_field_hsv": "S 0.20-0.50, V 0.88-0.98 (heuristic, not from source)",
+    "accent_area": "under 5% of the frame (heuristic, not from source)",
+    "shading_tiers": "0"
+   },
+   "requires": [
+    "sk:colour-limited-palette-scheme",
+    "sk:colour-character-background-separation",
+    "sk:colour-60-30-10-area-budget"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "4-7-year-olds: peak at lighter, less saturated step; collapse near white"
+    },
+    {
+     "obs": 44,
+     "what": "infants: contrast and saturation, pastel weakest"
+    },
+    {
+     "obs": 16,
+     "what": "oversaturation avoided as eye strain"
+    },
+    {
+     "obs": 12,
+     "what": "vibrant pastel"
+    },
+    {
+     "obs": 5,
+     "what": "muted primaries, flat sky and ground fields"
+    },
+    {
+     "obs": 19,
+     "what": "strong colours only as accents"
+    },
+    {
+     "obs": 13,
+     "what": "no neutral grey shadow"
+    },
+    {
+     "obs": 10,
+     "what": "gradient reserved for one character"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-flat-stage-background",
+   "title": "Stage on a flat side-on set: ground band, sky field, a few chunky icons",
+   "vi": "Dàn cảnh phẳng nhìn ngang: dải đất, mảng trời, vài vật thể mập mạp như biểu tượng",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Give the characters a stage that explains where they are in one glance and never competes with them.",
+   "steps": [
+    "Lock the characters first; design the set afterwards to serve them.",
+    "Lay a wide, level ground band across the bottom and one sky or wall field above it; the meeting line is the baseline every character stands on.",
+    "Add two to five large set pieces built from the same primitive as the cast (rounded rectangles, circles): a hill, a house, a tree, a sun, a cloud.",
+    "Draw each prop as an icon: only its key features, chunky, slightly too big for the characters, with no thin parts.",
+    "Keep all faces of objects parallel to the picture plane; no vanishing-point drawing, no tilted camera.",
+    "Leave the acting area empty and make sure no set piece overlaps where an action will happen.",
+    "Option for the youngest audience: no set at all, a single plain field with only the prop of the episode.",
+    "Reuse the same set and the same colours every time the place returns."
+   ],
+   "why": "A baseline with a skyline is exactly how five-year-olds organise a picture; flat straight-ahead staging lets characters act graphically; a near-empty frame turns one prop or one posture into the whole event.",
+   "pitfalls": [
+    "Perspective roads and receding fences.",
+    "Texture and small detail at the same contrast as the characters.",
+    "A prop hiding the hand that uses it.",
+    "Triangular, spiky or heavily diagonal set shapes."
+   ],
+   "tools": [
+    "studio/gpkit.py: rect, ellipse, smooth, background()",
+    "set spec in memory/cast/sets"
+   ],
+   "params": {
+    "ground_band_height": "0.22-0.33 of a 1080x1920 frame (heuristic, not from source)",
+    "set_pieces": "2-5, each at least 8% of frame width (heuristic, not from source)",
+    "empty_acting_area": "at least 40% of frame area free of set pieces (heuristic, not from source)",
+    "settings_per_short": "1 (2 at most, joined by a signalled transition) (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:scene-background-subordinate-to-character",
+    "sk:scene-hills-overlapping-silhouettes",
+    "sk:scene-small-house-box-and-roof"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "flat straight-ahead staging, wide level ground, backgrounds after characters, open acting space"
+    },
+    {
+     "obs": 14,
+     "what": "rounded rectangles, chunky doll-house props, avoid triangles and diagonals"
+    },
+    {
+     "obs": 42,
+     "what": "baseline and skyline in children's drawings"
+    },
+    {
+     "obs": 24,
+     "what": "plain white background, no backdrop"
+    },
+    {
+     "obs": 25,
+     "what": "one prop or posture becomes the whole event"
+    },
+    {
+     "obs": 5,
+     "what": "flat sky field, ground field, sun"
+    },
+    {
+     "obs": 28,
+     "what": "few, familiar settings"
+    },
+    {
+     "obs": 17,
+     "what": "palette constant for familiar places"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-limited-animation-holds-and-reuse",
+   "title": "Animate by holds, single moving parts and a reusable action library",
+   "vi": "Diễn hoạt bằng giữ hình, mỗi lúc một bộ phận chuyển động, và thư viện động tác dùng lại",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Make motion that small children can follow and that a tiny team can produce, without the floaty look of automatic in-betweening.",
+   "steps": [
+    "Treat the character as flat parts with fixed pivots: body, head, two arms, two legs, plus swappable mouth, eye and hand drawings.",
+    "Pose-to-pose: block clear key poses, hold each long enough to read, and move between them quickly with a few eased frames.",
+    "While the character speaks or reacts, hold the body and move one thing: the mouth, a blink, one arm.",
+    "Build a library of finished actions (walk, hop, wave, laugh, point, look, fall-and-sit) and reuse them across shots and episodes; spend saved time on the one new action per film.",
+    "Mirror cycles for the opposite direction.",
+    "Never let the software glide a character between two poses over a long span: step the pose or use a short eased move."
+   ],
+   "why": "Limited animation and cut-out rigs are the production basis of the genre; reuse is a deliberate quality strategy, and held poses give a young viewer time to read each one. Unbroken tweening and unhidden view pops are what make cheap work look cheap.",
+   "pitfalls": [
+    "Everything moving at once.",
+    "Linear tween drift between keys.",
+    "A library action that does not return to the shared rest pose, so actions cannot chain.",
+    "Reusing a cycle so often within one short that it reads as a loop."
+   ],
+   "tools": [
+    "pose table per action",
+    "studio/gpkit.py: hold(), on_twos(), key(interp=...)"
+   ],
+   "params": {
+    "hold_min": "12 frames at 24 fps for any pose that must be read; 24+ for a pose with a new object (heuristic, not from source)",
+    "transition": "3-6 frames eased between held poses (heuristic, not from source)",
+    "library_size": "8-12 actions cover a 30-60 s short (heuristic, not from source)",
+    "exposure": "body on twos, mouth and blink on ones or twos (no frame rate was found in the sources; heuristic)"
+   },
+   "requires": [
+    "sk:anim-pose-to-pose-keys-breakdowns",
+    "sk:anim-holds-and-moving-holds",
+    "sk:short-reusable-action-library",
+    "sk:gp-layer-transform-and-parent-cutout"
+   ],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "reuse cycles, mirror, hold while one part moves, mouth plus blink"
+    },
+    {
+     "obs": 9,
+     "what": "deliberate reuse; stock symbols"
+    },
+    {
+     "obs": 47,
+     "what": "jointed flat parts on anchors"
+    },
+    {
+     "obs": 49,
+     "what": "pivots, hierarchy, swapped hands and faces, rest pose"
+    },
+    {
+     "obs": 48,
+     "what": "auto-tween and lip-sync without transitions are faults"
+    },
+    {
+     "obs": 24,
+     "what": "pose-to-pose rather than fluid"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-stick-leg-walk-and-hop",
+   "title": "Walk and hop cycles for unjointed stick legs",
+   "vi": "Chu kỳ đi và nhảy cho đôi chân que không khớp gối",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Move a character with single-stroke legs across the stage so it looks lively and deliberate, not like sliding.",
+   "steps": [
+    "Walk: swing each leg as one straight stroke about the hip, front leg forward while the back leg trails, and swap; feet stay flat and point forward.",
+    "Bob the whole body down on each contact and up on each passing position; because the knee cannot bend, the bob is what sells weight.",
+    "Swing arms opposite to legs by a smaller angle; tilt the head a few degrees with the bob.",
+    "Translate the body by one stride per step so the planted foot does not slide.",
+    "Hop (the default happy move): squash the body, hold two frames, stretch off the ground, tuck both legs slightly forward in the air, land in a squash, settle; keep volume by widening when squashing.",
+    "Use the hop to cover a view change or to punctuate naming a thing.",
+    "Sit-down fall for comedy: tip back about the feet, land seated with one squash, hold, then laugh; never a head-first or painful fall."
+   ],
+   "why": "With no knee, the classic contact/down/pass/up poses collapse to leg angle plus body height; a strong vertical bob and squash carry the weight. Hops and harmless sit-down falls are the genre's signature physical comedy and are safe to imitate.",
+   "pitfalls": [
+    "Legs scissoring with no body bob (reads as a compass).",
+    "Foot slide because stride and translation do not match.",
+    "Squash without widening (the character shrinks).",
+    "Falls that would hurt if copied."
+   ],
+   "tools": [
+    "pose table: leg_angle_f, leg_angle_b, body_dy, squash",
+    "sk:anim-squash-stretch-volume"
+   ],
+   "params": {
+    "walk": "12 frames per step at 24 fps, leg swing +/-22-28 degrees, body bob 0.04-0.06 head height, arm swing +/-15-20 degrees (heuristic, not from source)",
+    "hop": "anticipation squash sy 0.85 for 4 frames, air 8-10 frames, peak height 0.3-0.5 head height, landing squash sy 0.82 for 2 frames, settle 4 frames (heuristic, not from source)",
+    "sit_fall": "tip 6 frames, seated squash 2 frames, hold 12+ frames (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:anim-walk-cycle-frame-layout",
+    "sk:anim-walk-foot-plant-no-slide",
+    "sk:anim-jump-mechanics",
+    "sk:anim-squash-stretch-volume"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "one recurring species behaviour as a physical gag"
+    },
+    {
+     "obs": 38,
+     "what": "slapstick, mess, laughing; gags must be safe and non-malicious"
+    },
+    {
+     "obs": 25,
+     "what": "big physical comedy carries the story"
+    },
+    {
+     "obs": 54,
+     "what": "body must not detach from planted feet"
+    },
+    {
+     "obs": 48,
+     "what": "jerky walks are a recognised fault"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "preschool-emotion-by-body-and-three-features",
+   "title": "Show emotion with whole-body attitude plus eyes, mouth and (optionally) brows",
+   "vi": "Diễn cảm xúc bằng dáng cả người cộng mắt, miệng và (tuỳ chọn) lông mày",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make happy, sad, surprised, cross and scared readable to a two-year-old on a face that has only dots and a line.",
+   "steps": [
+    "Limit the vocabulary to the feelings the audience can name: happy, sad, scared, surprised, cross, sleepy.",
+    "Pose the body first: upright and bouncing for happy, slumped shoulders and dropped head for sad, leaning back with arms up for surprised, stiff with arms down for cross.",
+    "Then set the mouth from a small fixed set (smile arc, open smile, small o, flat line, downturned arc, wide open laugh).",
+    "Then the eyes: open dots, closed arcs for joy or laughing, half-lid for sleepy or cross, wide for surprise; a blink is a one-to-two-frame closed arc.",
+    "Hold the finished expression; change one feeling at a time and return to neutral-happy between feelings.",
+    "Laugh as a loop: head tips back, mouth wide, eyes closed arcs, body bounces on twos; let other characters catch it.",
+    "Keep the face unobstructed and the head large in frame at the emotional beat."
+   ],
+   "why": "Children look at faces first and read stylised faces as more intense; with a near-empty frame a single posture is the event. Emotion carried by posture survives the smallest screens, and visible laughter is contagious for this age.",
+   "pitfalls": [
+    "Subtle adult emotions (embarrassed, sarcastic, overwhelmed).",
+    "Expression changed only in the mouth while the body stays neutral.",
+    "Tiny brows or mouth that disappear at phone size.",
+    "Long stretches of negative emotion without resolution."
+   ],
+   "tools": [
+    "emotion table (memory/cast/emotions.json style): mouth id, eye id, body offsets"
+   ],
+   "params": {
+    "mouth_set": "6 shapes (smile, open smile, o, flat, frown, laugh) (heuristic, not from source)",
+    "eye_set": "4 states (open, closed arc, half, wide) (heuristic, not from source)",
+    "blink": "closed 2 frames every 2.5-5 s, never during a hop peak (heuristic, not from source)",
+    "emotion_words": "happy, sad, scared level only (from source)"
+   },
+   "requires": [
+    "sk:face-chibi-readable-simplification",
+    "sk:anim-blink-timing",
+    "sk:face-laugh-stagger-cycle",
+    "sk:lipsync-mouth-chart-minimal-set"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "a slumped pair of shoulders is the whole event"
+    },
+    {
+     "obs": 22,
+     "what": "feeling shown through believable posture"
+    },
+    {
+     "obs": 31,
+     "what": "children look at faces"
+    },
+    {
+     "obs": 37,
+     "what": "basic emotion words; avoid excess negativity"
+    },
+    {
+     "obs": 38,
+     "what": "laughing is contagious"
+    },
+    {
+     "obs": 43,
+     "what": "emotion via expression and body language; bigger smiles"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-few-cuts-long-shots",
+   "title": "Edit for pre-readers: one place, long shots, signalled transitions",
+   "vi": "Dựng phim cho trẻ chưa biết chữ: một nơi chốn, cảnh dài, chuyển cảnh có báo trước",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Keep a 2-6-year-old oriented for the whole short so attention goes to the content, not to working out where things are.",
+   "steps": [
+    "Plan the short as one continuous setting; open on a wide shot that shows everyone and the ground they stand on.",
+    "Prefer moving the character or a slow camera pan over cutting; pan in one consistent direction, left to right, like turning pages.",
+    "If you cut, cut rarely, keep the subject at the same screen position across the cut or near the centre, and hold the new shot long.",
+    "Signal any change of place or time on screen beforehand (a door, a wipe like a page turn, the narrator saying it).",
+    "Go closer only to show the one important thing, then return to the wide.",
+    "Keep every sound effect and visual flourish tied to the thing being shown.",
+    "Count complete scene changes and compare with the benchmark."
+   ],
+   "why": "Children can link shots but pay for it; after a cut they look to screen centre regardless; comprehension drops with cut count in short video. The one experiment with numbers contrasted a scene change every 11 s (harmful afterwards) with one every 34 s (not).",
+   "pitfalls": [
+    "Montage.",
+    "Cutting on every line of dialogue.",
+    "Jumping between two places to show 'meanwhile'.",
+    "Whip pans, shakes, flashes, speed ramps.",
+    "Decorative sparkles unrelated to the idea."
+   ],
+   "tools": [
+    "shot list with durations",
+    "sk:cam-one-shot-or-cut-short-piece"
+   ],
+   "params": {
+    "complete_scene_changes": "0-1 in a 30-60 s short (heuristic, not from source)",
+    "benchmark": "fast cartoon about 11 s per complete scene change; calm educational one about 34 s (from source)",
+    "min_shot_length": "8 s; aim 12-20 s (heuristic, not from source)",
+    "cuts_total": "0-4 in 45 s, each re-centred on the subject (heuristic, not from source)",
+    "pan_direction": "left to right (from source)"
+   },
+   "requires": [
+    "sk:cam-one-shot-or-cut-short-piece",
+    "sk:cam-motivated-move-or-lock-off",
+    "sk:scene-screen-direction-axis"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "11 s versus 34 s per scene change; 60 four-year-olds; 9 minutes"
+    },
+    {
+     "obs": 35,
+     "what": "little to no cuts; children re-centre after a cut; relevant effects only"
+    },
+    {
+     "obs": 28,
+     "what": "left-to-right camera, page-turn transitions, door for cuts, announced big transition"
+    },
+    {
+     "obs": 17,
+     "what": "long takes, cut only when needed, wide establishing first"
+    },
+    {
+     "obs": 31,
+     "what": "cutting between scenes costs comprehension"
+    },
+    {
+     "obs": 34,
+     "what": "evidence on pace mixed; no agreed threshold"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-discovery-beat-name-show-try-repeat",
+   "title": "Structure a discovery short: meet it, name it, show it, try it, repeat it, recap",
+   "vi": "Dựng phim khám phá ngắn: gặp, gọi tên, cho xem, thử, lặp lại, nhắc lại",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Present exactly one new thing (an object, animal, colour, shape, action) in 30-60 seconds so a preschooler remembers it.",
+   "steps": [
+    "Pick one idea only and state it in the first seconds in plain words.",
+    "Open with the series ritual: same greeting, same place, same character entrance.",
+    "Meet: the thing appears alone on a calm field; the character notices it (look, small hop).",
+    "Name: narrator or character says the word clearly; hold the thing still and unobstructed while it is said.",
+    "Show: the thing does its one characteristic behaviour, with one matching sound.",
+    "Try: the character interacts with it, gets it slightly wrong once, tries again and succeeds; laugh.",
+    "Repeat: say the word again in a second context or as a call for the viewer to say it, then pause.",
+    "Recap and close: one-sentence recap, the series' closing action or phrase, and one thing to look for at home.",
+    "Across a series, repeat the same idea in several shorts in different forms (picture, song, story) with the same characters."
+   ],
+   "why": "Learning sticks when the goal is stated, wrapped in a tiny story with beginning, middle and end, shown in several ways and repeated; everyday things framed as discoveries are the proven subject matter; a fixed skeleton frees attention for the new item.",
+   "pitfalls": [
+    "Two ideas in one short.",
+    "A word the audience does not know left unexplained.",
+    "Teaching by song alone.",
+    "A story that continues in another video.",
+    "Hiding the lesson under unrelated jokes."
+   ],
+   "tools": [
+    "beat sheet with frame ranges",
+    "sk:story-beat-sheet-15s-30s"
+   ],
+   "params": {
+    "ideas_per_short": "1 (from source)",
+    "word_repeats": "the key word spoken 3-5 times in 45 s (heuristic, not from source)",
+    "beats_45s": "ritual 4 s, meet 5 s, name 6 s, show 8 s, try 10 s, repeat+pause 7 s, recap+close 5 s (heuristic, not from source)",
+    "mapping": "a 5-7 minute episode = one problem with 3-4 attempts; a 30-60 s short keeps one attempt cycle (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:story-beat-sheet-15s-30s",
+    "sk:short-mascot-series-fixed-slot",
+    "sk:story-rule-of-three-aab"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "beginning-middle-end, goal up front, repeat goal and characters across shorts, off-screen prompt"
+    },
+    {
+     "obs": 37,
+     "what": "visuals plus words, try-fail-try again, no song-only lessons"
+    },
+    {
+     "obs": 22,
+     "what": "everyday activities presented as discoveries"
+    },
+    {
+     "obs": 52,
+     "what": "fixed skeleton with recap and closing phrase"
+    },
+    {
+     "obs": 50,
+     "what": "learning built into the fun"
+    },
+    {
+     "obs": 27,
+     "what": "repetition raises comprehension and participation"
+    },
+    {
+     "obs": 0,
+     "what": "5-7 minute episodes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-participatory-pause",
+   "title": "Ask, wait, then confirm: the pause for the child to answer",
+   "vi": "Hỏi, chờ, rồi xác nhận: khoảng dừng cho bé trả lời",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Turn a passive short into one the child answers aloud, without stalling older viewers.",
+   "steps": [
+    "Have the narrator or character ask one concrete question whose answer is visible on screen.",
+    "Turn the character to face the viewer and make eye contact; stop all other motion except a blink or a small idle bob.",
+    "Wait in near-silence.",
+    "Give the answer afterwards in a child's voice or the character's, and celebrate briefly so both the child who knew and the one who did not are served.",
+    "Use the pause once or twice per short, at the key learning moment only.",
+    "Decide per series whether to use direct address at all: an observing narrator who talks with the characters is an equally proven alternative."
+   ],
+   "why": "The pause length was tuned by testing to be long enough for the youngest and short enough for the oldest; confirmation after it teaches non-answerers. Interaction grows as content becomes familiar, so the device pays off in a series with a fixed format.",
+   "pitfalls": [
+    "A pause with busy animation or music (the child watches instead of answering).",
+    "Asking something not visible on screen.",
+    "A pause before the format is familiar and never repeated.",
+    "Questions to camera in a show whose tone is observational."
+   ],
+   "tools": [
+    "frame-range marker 'pause' in the beat sheet"
+   ],
+   "params": {
+    "pause_length": "2-3 s (48-72 frames at 24 fps); sources say only that it was set by testing (heuristic, not from source)",
+    "pauses_per_short": "1-2 (heuristic, not from source)",
+    "motion_during_pause": "blink and idle bob only (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:acting-see-think-share-look-away",
+    "sk:edit-jump-cut-keep-meaningful-pauses"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "pause tuned by research; child voices give the answer after"
+    },
+    {
+     "obs": 37,
+     "what": "eye contact, speak to viewer, pause for response"
+    },
+    {
+     "obs": 24,
+     "what": "narrator asks, children's voices answer"
+    },
+    {
+     "obs": 27,
+     "what": "interaction rises with familiarity"
+    },
+    {
+     "obs": 23,
+     "what": "a studio that chooses not to ask questions to camera"
+    },
+    {
+     "obs": 21,
+     "what": "narrator who talks with the characters instead"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-narrator-child-voice-sound-punctuation",
+   "title": "Sound plan: warm adult narrator, child-like voices, effects as punctuation",
+   "vi": "Kế hoạch âm thanh: người dẫn chuyện ấm áp, giọng trẻ con, tiếng động làm dấu chấm câu",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Carry the meaning of a short that has few words and few features, and give the series an audible identity.",
+   "steps": [
+    "Write the narrator as one calm adult who watches with affection, names what happens, and has one stock phrase for mishaps; he advises rarely and never takes over.",
+    "Voice child characters with real children or child-like voices; keep lines short and concrete.",
+    "Give each cast member one signature sound or instrument and one signature move.",
+    "Place one sound effect on each key action (hop, land, appear, laugh); nothing decorative.",
+    "Mark the learning moment with the same small musical sting every time.",
+    "Use one simple recurring theme at the open and close; keep music out from under the naming moment and the pause.",
+    "Match energy to intended use: lively for daytime, calm for wind-down."
+   ],
+   "why": "Narration restates action for viewers who miss visual inference; auditory signatures flag what matters; music holds attention best but cannot carry a lesson alone; a recurring theme and catchphrases are format points children anticipate.",
+   "pitfalls": [
+    "Wordy scripts.",
+    "Music or effects unrelated to the on-screen idea.",
+    "A narrator who explains feelings the picture already shows, in adult vocabulary.",
+    "Lesson delivered only as a song."
+   ],
+   "tools": [
+    "audio cue sheet aligned to the beat sheet",
+    "sk:dance-map-sound-events-to-actions"
+   ],
+   "params": {
+    "effects_per_key_action": "1 (heuristic)",
+    "narrator_lines_45s": "4-7 short sentences, each under about 8 words (heuristic, not from source)",
+    "theme": "same 2-4 s sting at open and close (heuristic, not from source)"
+   },
+   "requires": [
+    "sk:dance-map-sound-events-to-actions",
+    "sk:short-original-tune-hook"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "narrator restates action, stock phrase for mishaps"
+    },
+    {
+     "obs": 21,
+     "what": "parent-behind-the-camera narrator"
+    },
+    {
+     "obs": 29,
+     "what": "sound signatures mark important moments; spoken summary"
+    },
+    {
+     "obs": 24,
+     "what": "signature dance and instrument per character"
+    },
+    {
+     "obs": 32,
+     "what": "musical segments held attention best"
+    },
+    {
+     "obs": 37,
+     "what": "lesson not by song alone"
+    },
+    {
+     "obs": 10,
+     "what": "child voice actors; theme as nod to parents"
+    },
+    {
+     "obs": 38,
+     "what": "scripts not wordy"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-safety-and-tone-checklist",
+   "title": "Run a preschool safety and tone check before delivery",
+   "vi": "Kiểm tra an toàn và giọng điệu cho nội dung mầm non trước khi giao",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Catch the content problems that get preschool material complained about, restricted or re-animated.",
+   "steps": [
+    "Imitable behaviour: would it be safe if a three-year-old copied exactly this? Vehicles need belts, wheels need helmets, falls are soft sit-downs, nothing goes in mouths, no climbing hazards.",
+    "Real-world accuracy of reassurance: do not teach that a possibly dangerous animal, plant or object is harmless.",
+    "Intent: no character is malicious; conflict is mild, shown, and resolved inside the short; negative feeling is validated and brief.",
+    "Fear: no frightening imagery, no sudden loud stings, no darkness played as threat.",
+    "Flashing: no rapid light/dark alternation, no saturated red flashes, no fine high-contrast stripes filling the frame.",
+    "References: nothing a small child cannot know (adult, topical, ironic); no colour coding by gender; cast that reflects different children.",
+    "Co-viewing: one small thing an adult will enjoy, and one off-screen prompt.",
+    "If possible, show it to a child of the target age and watch where they look away."
+   ],
+   "why": "Published complaints led to finished episodes being re-animated and to an episode being restricted abroad; children copy what they see; flash limits are a broadcast requirement; testing with children is how the best series are made.",
+   "pitfalls": [
+    "Slapstick that hurts.",
+    "A 'meanie' character.",
+    "Twinkle effects that strobe.",
+    "Jokes only adults get carrying the scene."
+   ],
+   "tools": [
+    "delivery checklist",
+    "flash check on rendered frames"
+   ],
+   "params": {
+    "flash_limit": "keep any full-frame brightness alternation under 3 per second; this figure is the regulator's commonly quoted limit, seen only in a search summary (low confidence)",
+    "twinkle_period": "at least 16 frames per on-off cycle at 24 fps for any large element (heuristic, not from source)",
+    "attention_benchmark": "material holding attention 80-90% of the time was kept, about 50% reworked (from source)"
+   },
+   "requires": [
+    "sk:fx-star-twinkle"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "seatbelts and helmets re-animated; episode restricted abroad"
+    },
+    {
+     "obs": 38,
+     "what": "safe, non-malicious physical humour; children copy"
+    },
+    {
+     "obs": 53,
+     "what": "flash, red flash and pattern tests"
+    },
+    {
+     "obs": 43,
+     "what": "avoid frightening imagery; no gender colour coding; test with children"
+    },
+    {
+     "obs": 37,
+     "what": "mild emotion words; limit negativity"
+    },
+    {
+     "obs": 25,
+     "what": "conflict mild and resolved in-episode"
+    },
+    {
+     "obs": 30,
+     "what": "every episode tested with children"
+    },
+    {
+     "obs": 32,
+     "what": "80-90% attention kept, 50% reworked"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "preschool-adult-designer-pitfalls",
+   "title": "Faults adults introduce when designing for preschoolers",
+   "vi": "Những lỗi người lớn hay mắc khi thiết kế cho trẻ mầm non",
+   "area": "sketch",
+   "kind": "pitfall",
+   "goal": "Audit a character, set or cut against the specific ways adult taste makes preschool work worse.",
+   "steps": [
+    "Anatomy audit: remove neck, shoulders, elbows, knees, fingers, nose bridge, lips, eyelashes, ears-with-detail unless one is the identity cue.",
+    "Rendering audit: remove shadow tiers, highlights, gradients, rim light, line-weight variation and black line.",
+    "Detail audit: remove every element with no story or recognition purpose; check the smallest remaining feature is still visible on a phone.",
+    "Eye audit: no glossy layered eyes, no oversizing as a hook.",
+    "Colour audit: no neon, no greyed 'tasteful' pastels on white, no large red field.",
+    "Space audit: no perspective set, no cluttered background, acting area free.",
+    "Edit audit: no montage, no cut faster than the benchmark, no unsignalled change of place.",
+    "Script audit: one idea, plain words, no irony or adult reference, no forced moral.",
+    "Remember the taste gap: what adults rate as attractive is close to the opposite of what holds the youngest viewers."
+   ],
+   "why": "Each item is a documented divergence between adult preference and what children read, prefer or can follow; realism and rendering belong to older age bands, and half-applied realism on a three-head body is what produces the uncanny, grotesque look.",
+   "pitfalls": [
+    "Fixing 'too simple' by adding detail instead of improving shape and pose.",
+    "Mixing a flat body with a rendered face.",
+    "Trusting adult reviewers' taste for colour."
+   ],
+   "tools": [
+    "audit checklist run on the model sheet and on three stills"
+   ],
+   "params": {
+    "smallest_feature": "at least 14 px across on a 1080x1920 frame (about 1.3% of frame width) (heuristic, not from source)",
+    "realism_age_band": "shading and smaller eyes suit 11+; joints and lips appear in children's own drawings at 9-10 (from source)"
+   },
+   "requires": [
+    "sk:anim-appeal-readable-design",
+    "sk:age-child-versus-adult-cues"
+   ],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "adults rate pages in the opposite order to infants"
+    },
+    {
+     "obs": 41,
+     "what": "artists' conventions do not match children's preferences"
+    },
+    {
+     "obs": 43,
+     "what": "shading and detail for 11+"
+    },
+    {
+     "obs": 42,
+     "what": "joints and lips arrive at 9-10"
+    },
+    {
+     "obs": 8,
+     "what": "extraneous detail confuses"
+    },
+    {
+     "obs": 16,
+     "what": "no enlarged shiny eyes, no oversaturation"
+    },
+    {
+     "obs": 45,
+     "what": "near-white colours stop separating"
+    },
+    {
+     "obs": 33,
+     "what": "fast scene changes"
+    },
+    {
+     "obs": 20,
+     "what": "no pop references, complex language or cynicism"
+    },
+    {
+     "obs": 4,
+     "what": "literal front view of a flat design looks disturbing"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "cheated-profile",
+   "def": "A side view in which features are placed where they read best (for instance both eyes kept visible) rather than where a solid head would put them; the design exists only as such flat views."
+  },
+  {
+   "name": "limited-animation",
+   "def": "Production style that cuts drawing count by holding poses, moving one part at a time, and reusing and mirroring cycles; the basis of television and preschool animation."
+  },
+  {
+   "name": "symbol-library",
+   "def": "A stored set of reusable parts, poses, cycles and props from which shots are assembled; reuse of good animation is planned, not a shortcut."
+  },
+  {
+   "name": "replacement-drawing",
+   "def": "A whole alternative drawing of a part (mouth, hand, eye, foot) swapped in on a frame instead of deforming the part."
+  },
+  {
+   "name": "tadpole-figure",
+   "def": "A young child's first drawing of a person, about age 3: a head with limbs attached as lines, large eyes, often no hands or feet."
+  },
+  {
+   "name": "baseline-and-skyline",
+   "def": "The ground strip at the bottom and sky strip at the top that children use to organise a picture from about age 5; the natural stage for flat preschool sets."
+  },
+  {
+   "name": "format-point",
+   "def": "A cue, action or phrase that recurs at the same place in every episode so the audience anticipates it (opening line, signature laugh or hop, closing phrase)."
+  },
+  {
+   "name": "participatory-pause",
+   "def": "A deliberate silence after an on-screen question, sized by testing, followed by the answer, so the child can respond aloud."
+  },
+  {
+   "name": "scene-change-rate",
+   "def": "Seconds per complete change of setting, used as a measure of pace; one study contrasted about 11 s (fast) with about 34 s (calm)."
+  },
+  {
+   "name": "flat-staging",
+   "def": "Characters acting on a single plane on a wide level ground, with object faces parallel to the picture and no dramatic angle."
+  },
+  {
+   "name": "white-void-staging",
+   "def": "Staging on a single plain field with no backdrop so that one prop or one posture is the whole event."
+  },
+  {
+   "name": "co-viewing",
+   "def": "An adult watching with the child and connecting the content to real life afterwards; the reason preschool work includes something for adults and an off-screen prompt."
+  }
+ ],
+ "apply_to_code": [
+  "New flat rig (a separate class from the rigid-bone Character in studio/cast.py): 6-10 closed shapes per character (heuristic, not from source): head, body, 2 arms, 2 legs, eyes (1-2 shapes), mouth, plus one identity shape. No neck, no elbow/knee, no IK, no fingers. Each shape is one gpkit stroke with fill, built from gk.ellipse / gk.rect with rounded corners / gk.smooth.",
+  "Starting proportions in head-height units H (heuristic, not from source): total height 2.5 H (head = 0.40 of height; allowed 0.33-0.50, so the earlier '3 heads' choice also fits); head width 1.0-1.15 H; body 0.9 H tall and 0.75-0.9 H wide, overlapping the head by 0.1 H; legs 0.45 H; arms 0.5 H; limb thickness 0.08 H constant; hand blob radius 0.10 H; foot 0.25 H long. Eyes: round, height 0.12 H, centres 0.38-0.45 head-widths apart, on or just below the head's horizontal midline; mouth 0.18-0.30 head-widths wide, 0.15 H below the eye line.",
+  "Views: store 2-3 complete shape tables per character (side or three-quarter facing right, optional front; left = mirror) instead of a yaw/turn parameter. A pose names its view; switching view is a 1-2 frame swap placed inside a hop or squash (heuristic, not from source). Remove the continuous 'turn' interpolation used by the old rig.",
+  "Rendering: exactly one flat fill per shape. Delete shadow tiers, terminator, crescent rim, clip_shadow and light-driven line weight (char.weight) for this rig; the only permitted shadow is one flat warm- or cool-tinted ground ellipse under the feet.",
+  "Line: one policy per film. Either no outlines (shapes must differ by at least 20 lightness points from neighbours (heuristic, not from source)) or outlines of constant radius: at 1080x1920 with frame_width 9 (120 px per unit) use a line 10-14 px wide, i.e. gpkit stroke radius 0.04-0.06, the same for every shape and every shot size (heuristic, not from source). Outline colour = fill hue, value x 0.55-0.70, never black. Allow a small fixed wobble (boil amplitude about 0.002-0.004) for a hand-drawn edge.",
+  "Palette rules enforced in code (heuristic, not from source): 4-7 hues per film; one key hue per cast member, pairwise hue gap >= 40 degrees or lightness gap >= 25; character fills HSV S 0.45-0.75, V 0.82-0.97; background fields S 0.20-0.50, V 0.88-0.98 and never more saturated than a character in front; one accent colour covering < 5% of the frame. Recolour a limb automatically if its lightness is within 12 points of the field behind it.",
+  "Face set: mouths as 6 replacement drawings (smile, open smile, o, flat, frown, laugh) and eyes as 4 states (open dot, closed arc, half, wide) (heuristic, not from source), chosen by name per pose; speech = alternate open smile / smile / o on twos with the body held. Blink: closed arc for 2 frames every 2.5-5 s with random phase per character, suppressed during hops.",
+  "Emotion = body first: each named emotion stores body offsets (head tilt, body lean, arm angles, body_dy) plus mouth id and eye id. Sad must lower the head and round the body forward; happy must include the idle bounce. Reject an emotion entry that changes only the mouth.",
+  "Motion library on a pose table (reuse across films): idle bob (body_dy +/-0.02 H, 24-frame period), walk for stick legs (12 frames per step, leg swing +/-25 degrees about the hip, body bob 0.05 H, arms opposite +/-18 degrees, x advance equal to stride so the planted foot does not slide), hop (squash sy 0.85 with sx = 1/sy for 4 frames, 8-10 frames in the air, peak 0.3-0.5 H, landing squash sy 0.82 for 2 frames, 4-frame settle), wave, point, laugh loop, sit-down fall. All start and end on the shared rest pose (heuristic, not from source). Key poses are held >= 12 frames; moves between them take 3-6 eased frames; no long linear tweens.",
+  "Background recipe: one sky field + one ground band 22-33% of frame height meeting at a flat baseline the characters stand on; 2-5 set icons (hill as a half-ellipse, house as rounded rectangle plus roof, tree as trunk plus one blob, sun as a circle, cloud as 2-3 merged circles), each >= 8% of frame width, no thin parts, no perspective, all faces parallel to the frame; at least 40% of the frame free for acting (heuristic, not from source). Alternative: plain single-colour field with only the object of the episode.",
+  "Shot plan for a 30-60 s discovery short (heuristic, not from source) except where noted: one setting; 0-1 complete scene change (benchmark from source: about 34 s per scene change is calm, about 11 s is fast); 0-4 cuts, every shot >= 8 s; open wide showing ground and whole character; pan only left to right; each new object held still and unobstructed >= 2 s while it is named; one or two 2-3 s participatory pauses with only blink and idle bob moving and no music; key word spoken 3-5 times; end on the same closing action every film.",
+  "Sound hooks in the timeline: one effect per key action frame (hop take-off, landing, object appears, laugh), one fixed sting at the naming frame, theme at first and last 2-4 s, silence under the pause (heuristic, not from source). Export these frame numbers from the pose table so audio and picture come from the same data.",
+  "Automatic checks before render: (1) shape count per character <= 10 and no shape tagged neck/elbow/knee/finger; (2) minimum feature size: every eye, mouth and identity shape >= 14 px in its smaller dimension and every outline >= 8 px at 1080x1920, measured at the widest shot (heuristic, not from source); (3) silhouette distinctness: rasterise each cast member's union silhouette (shapely unary_union, as cast.py already does) at equal height and require pairwise intersection-over-union <= 0.75 (heuristic, not from source); (4) palette check from item 6; (5) character/background lightness difference >= 20 (heuristic, not from source); (6) scene-change and shot-length limits from item 11; (7) no element alternating light/dark faster than once per 16 frames (heuristic, not from source).",
+  "Originality guard: build the cast from our own primitives table (choose head and body primitive, height, key hue, one identity shape per character) and compare against nothing external; never copy a named show's character colours, species-plus-clothing combination, snout or head outline, theme, catchphrase or house-on-hill layout. Only the conventions are reused: flat fills, few shapes, fixed views, baseline staging, holds, narrator, repetition."
+ ],
+ "open_questions": [
+  "No source gave frame rates or exposure (ones/twos) for cut-out preschool series, nor seconds of animation per animator per week; hold and transition lengths here are heuristics that need a test render watched by a child.",
+  "No creator statement was found explaining the profile-with-both-eyes convention or the stick-limb convention; the two long-form creator interviews for the best-known series were behind blocked pages.",
+  "The exact pause length used by research-led series was not stated (only that it was tuned by testing); is 2-3 s right for a 45 s vertical short?",
+  "Colour evidence conflicts by age: infants favour saturation and contrast, 4-7-year-olds favour lighter, less saturated steps. Which end should a 2-6 audience on phones get? Needs an A/B still test.",
+  "Children did not prefer enlarged heads in the one study that asked them (ages 4-10, 3D characters); nobody tested ages 2-3 or flat 2D designs. Is 2.5 heads better than 3 for our cast?",
+  "Outline policy: lineless or coloured outline? Sources show admired examples of both; which reads better in Grease Pencil at 1080x1920 after video compression?",
+  "No broadcaster's written preschool compliance guide could be read directly (commissioning pages were mirrors, the flashing-images note was only seen in search summaries); the safety checklist should be checked against a primary document.",
+  "How to draw a front view for a character designed in profile without it looking wrong: redesign the face for the front view, or never show the front?",
+  "What minimum on-screen size do 2-3-year-olds need for a feature to be noticed on a phone? No visual-acuity or screen-size guidance for this age was found."
+ ]
+}
