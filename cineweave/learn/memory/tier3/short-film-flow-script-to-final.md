@@ -34,6 +34,10 @@ Playbook này nói THỨ TỰ làm và ai quyết ở mỗi bước; cách vẽ 
 9. Bản nét: `render` chạy nền, chạy lại chỉ render đoạn còn thiếu; `sheet` in kích thước, số khung, độ dài; soát
    khung trích từ file cuối rồi mới gửi.
 10. Ghi lại: nhật ký thực hành, quy tắc mới vào hồ sơ asset, dựng lại chỉ mục và huấn luyện lại GNN.
+11. Lời đăng: sau khi người dùng duyệt bản nét, khai `POST` (tiêu đề, hook, mô tả, thẻ) trong file phim rồi chạy
+    `film.py <tên> post`; hook chỉ vào một khoảnh khắc đáng chờ trong phim, mô tả chỉ nói điều đúng với phim (độ dài,
+    có lặp vòng không, nhạc từ đâu). Gửi kèm phim. (suy ra) — người dùng xin tiêu đề, hook, mô tả ngay sau khi duyệt
+    phim "Jingle Loop" và dặn đưa bước này vào công cụ và quy trình.
 
 ## Bẫy
 - Sửa chữ trên phim không cần render lại: chữ ghép lúc dựng file (`encode`). (suy ra)

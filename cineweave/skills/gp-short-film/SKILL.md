@@ -55,6 +55,13 @@ corrections the user already asked for (proportions, arm layering, shading).
    it is a method, into a playbook.
 
 Changing only the on-screen text needs no render: edit `TEXTS` and run `encode` (text is composited at encode time).
+10. **Post text.** After the user approves the final film, fill `POST = dict(title, hook, description, tags)` in the
+   film file and run `python film.py <name> post` → `out/<name>_post.md` (it refuses a title over 60 characters, a
+   hook over 80, a description whose first line repeats the hook, and fewer than 3 or more than 8 tags). Write it in
+   the language of the text on the film. Title: the film's name plus what happens, no clickbait. Hook: one line that
+   points at a moment the viewer can wait for (the drum fill, the outfit change). Description: what happens, one
+   line inviting a reaction, then how it was made and where the music comes from. Claim only what is true of the
+   film (duration, loop, public-domain melody). Send the text in the chat together with the film.
 
 ## Adding an asset
 

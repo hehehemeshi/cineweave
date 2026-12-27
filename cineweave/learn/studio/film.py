@@ -9,14 +9,16 @@
     python film.py <tên> encode [--draft]            ghép chữ và dựng mp4 -> out/<tên>[_draft].mp4
     python film.py <tên> sheet [--draft] [--step n]  bảng khung trích từ CHÍNH file mp4 -> out/<tên>[_draft]_sheet_*.jpg
     python film.py <tên> all [--draft]               check -> board -> render -> encode -> sheet
+    python film.py <tên> post                        tiêu đề, hook, mô tả để đăng -> out/<tên>_post.md
 
 Một file phim là một module Python trong thư mục này, khai:
     NAME, TITLE, FPS, SHOTS = [(tên cảnh, khung đầu, khung cuối)], END, TEXTS, BOARD, build(frames, res, samples, tight)
     (tuỳ chọn) check() -> danh sách lỗi
+    (tuỳ chọn) POST = {"title", "hook", "description", "tags"}: lời đăng phim, viết sau khi người dùng duyệt bản nét
 build() dựng cảnh bằng Stage ở dưới: bối cảnh (sets.py), nhân vật (cast.py), đạo cụ (props.py), chuyển động (motion.py).
 
 Thứ tự làm việc: kịch bản -> SHOTS và BOARD -> `board` (duyệt bố cục) -> `render --draft` + `sheet` (soát chuyển động,
-đổ bóng) -> người dùng duyệt -> `render` bản nét -> `encode` -> `sheet` -> tự soát trên file cuối rồi mới gửi.
+đổ bóng) -> người dùng duyệt -> `render` bản nét -> `encode` -> `sheet` -> tự soát trên file cuối rồi mới gửi -> `post` (tiêu đề, hook, mô tả).
 """
 import importlib
 import math
@@ -330,6 +332,45 @@ def new(name):
     return dst
 
 
+POST_LIMITS = {"title": 60, "hook": 80}      # ký tự: tiêu đề không bị cắt trên điện thoại; hook đọc xong trong 2 giây
+
+
+def post_issues(film):
+    """Lỗi của lời đăng: thiếu mục, tiêu đề hoặc hook quá dài, mô tả không nói phim dài bao lâu, thẻ sai dạng."""
+    post = getattr(film, "POST", None)
+    if not post:
+        return ["file phim chưa khai POST = {title, hook, description, tags}"]
+    errs = [f"POST thiếu mục {k}" for k in ("title", "hook", "description", "tags") if not post.get(k)]
+    for k, n in POST_LIMITS.items():
+        if len(post.get(k, "")) > n:
+            errs.append(f"POST {k} dài {len(post[k])} ký tự, quá {n}")
+    if post.get("hook") and post.get("description") and post["hook"].strip() == post["description"].strip().split("\n")[0]:
+        errs.append("POST description lặp lại hook ở dòng đầu")
+    tags = post.get("tags") or []
+    errs += [f"POST thẻ sai dạng: {t}" for t in tags if not t.startswith("#") or " " in t]
+    if not 3 <= len(tags) <= 8:
+        errs.append(f"POST cần 3 đến 8 thẻ, đang có {len(tags)}")
+    return errs
+
+
+def post(film):
+    """Ghi lời đăng phim ra out/<tên>_post.md kèm khổ hình, số hình/giây và độ dài tính từ file phim."""
+    errs = post_issues(film)
+    if errs:
+        raise SystemExit("\n".join(errs))
+    p = film.POST
+    secs = film.END / film.FPS
+    lines = [f"# {p['title']}", "", "## Hook", p["hook"], "", "## Description", p["description"], "",
+             " ".join(p["tags"]), "", "## File",
+             f"{film.NAME}.mp4 · 1080x1920 (9:16) · {film.FPS} fps · {secs:.1f} s"
+             + (" · loop" if getattr(film, "LOOP", False) else "")]
+    path = os.path.join(HERE, "out", f"{film.NAME}_post.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return path
+
+
 def main(film, argv):
     draft = "--draft" in argv
     opt = lambda key, n=1, default=None: [argv[argv.index(key) + 1 + i] for i in range(n)] if key in argv else default
@@ -362,6 +403,8 @@ def main(film, argv):
         print(encode(film, draft))
     elif cmd == "sheet":
         print("\n".join(sheet(film, draft, int((opt("--step") or [12])[0]))))
+    elif cmd == "post":
+        print(post(film))
     elif cmd == "check":
         errs = check(film)
         print("\n".join(errs) if errs else "ok")

@@ -57,6 +57,17 @@ GIFT_X, GIFT_Y = -1.92, 0.35               # hộp quà đứng sau Sao, bên tr
 SET = sets.load("winter_night", lamp=LAMP)
 CAM = (0.0, 2.75, 5.0 * 16.0 / 9.0)         # máy đứng yên: (tâm x, tâm y, chiều cao khung)
 TEXTS = []
+LOOP = True
+POST = dict(
+    title="Jingle Loop | A Tiny Elf's Christmas Dance That Never Ends",
+    hook="Wait for the drum fill. Then try not to dance along.",
+    description=(
+        "Sao the little elf starts slow under the street lamp, the drums kick in, and the whole thing takes off, "
+        "then winds down and lands exactly where it began. A 39-second Christmas dance that loops forever.\n\n"
+        "Leave it on repeat and see how many rounds you last.\n\n"
+        "2D animation made in Blender with Grease Pencil, every frame drawn by code at 60 fps. "
+        "Music: Jingle Bells (public domain), arranged and synthesised for this short."),
+    tags=["#christmas", "#jinglebells", "#animation", "#blender", "#greasepencil", "#loop", "#chibi", "#shorts"])
 BOARD = [(beat_frame(b), title, t) for b, title, t in (
     (0, "Chậm 1-2", "Đung đưa nhẹ, khẽ lắc chuông"), (8, "Chậm 3-4", "Vẫy tay chậm, chống hông"), (17, "Trống chuyển", "Thu người lấy đà"),
     (19.5, "Bật vào cao trào", "Bật lên đúng nhịp vào"), (20, "Cao trào 1-4", "Lắc chuông nhanh, vung tay"),

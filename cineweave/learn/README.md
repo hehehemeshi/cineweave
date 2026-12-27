@@ -370,6 +370,8 @@ quy trình trên; phần mới:
 - **Góc tay giữ trong khoảng cố định** và nội suy thẳng, để tay không quay vòng qua thân khi đổi dáng.
 - `dance.py check` soát tay trên mọi khung và bước nhảy ở mối nối vòng lặp.
 - Bản nét `samples/dance.mp4` (1080x1920, 2332 khung, 60 hình/giây, có nhạc), bản nháp `samples/dance_draft.mp4`, `samples/dance_board.jpg`.
+- Lời đăng (tiêu đề, hook, mô tả, thẻ) khai trong `POST` của file phim; `python dance.py post` soát rồi ghi ra
+  `samples/dance_post.md`.
 - Bản nét mất khoảng 9 giờ trên máy 4 nhân không GPU. `samples/jingle_loop_render.ipynb` chạy cùng việc này trên Colab,
   lưu khung vào Google Drive để chạy lại thì làm tiếp.
 

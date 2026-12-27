@@ -32,6 +32,9 @@ CHARACTER, OUTFIT = "sao", "winter"
 
 # (chữ, khung đầu, khung cuối, vị trí dọc 0..1, cỡ chữ, vị trí ngang 0..1)
 TEXTS = [("Hello!", 84, 120, 0.20, 90, 0.40)]
+# Lời đăng phim, viết sau khi người dùng duyệt bản nét; `python film.py <tên> post` soát và ghi ra out/<tên>_post.md.
+# title <= 60 ký tự, hook <= 80 ký tự (một câu, khác dòng đầu của description), 3 đến 8 thẻ.
+POST = dict(title="", hook="", description="", tags=[])
 # (khung, tiêu đề, lời tả) cho bảng phân cảnh
 BOARD = [(40, "1 · Toàn cảnh (3 s)", "Sao đi vào từ bên trái."),
          (104, "2 · Trung cảnh (2 s)", "Dừng dưới cột đèn,\nvẫy tay chào.")]

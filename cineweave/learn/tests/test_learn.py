@@ -344,6 +344,17 @@ class TestShortFilm(unittest.TestCase):
             w = wave.open(dance.audio(os.path.join(d, "a.wav")))
             self.assertAlmostEqual(w.getnframes() / w.getframerate(), dance.END / dance.FPS, places=3)
 
+    def test_post_text_is_checked_before_it_is_written(self):
+        import types
+        import dance
+        import film
+        self.assertEqual(film.post_issues(dance), [])
+        bad = types.SimpleNamespace(POST=dict(title="x" * 61, hook="same", description="same\nmore", tags=["xmas", "#a b"]))
+        errs = "\n".join(film.post_issues(bad))
+        for word in ("title", "lặp lại hook", "thẻ sai dạng: xmas", "thẻ sai dạng: #a b", "3 đến 8"):
+            self.assertIn(word, errs)
+        self.assertTrue(film.post_issues(types.SimpleNamespace()))
+
     def test_music_is_as_long_as_the_film(self):
         import os
         import tempfile
