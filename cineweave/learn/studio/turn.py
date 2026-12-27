@@ -23,7 +23,7 @@ import solid as so
 
 FPS, END = 24, 240
 
-# Lời đăng phim (tiêu đề, hook, mô tả, thẻ), viết sau khi người dùng duyệt cảnh; viết cho bản quét phác sang màu.
+# Lời đăng phim (tiêu đề, hook, mô tả, thẻ), viết sau khi người dùng duyệt cảnh; viết cho bản quét phác sang bản hoàn thiện.
 POST = dict(
     title="She Looks Back | Pencil Sketch to Anime Colour in 10 Seconds",
     hook="Watch the pencil lines turn into colour just before she smiles.",
