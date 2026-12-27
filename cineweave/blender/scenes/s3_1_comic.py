@@ -174,7 +174,7 @@ def build():
     W("soldier_c", key="guard_go").show(735).cut(735).walk(735, 764, (0.905, 0.790), (0.850, 0.730), scale=(1.0, 0.88), step=6, bob=0.004, rock=0.8, flip=True).fade(752, 1.0).fade(764, 0.0).show(765, False)
     g = W("ragnald_go")
     g.show(735).cut(735).walk(735, 772, R, (0.560, 0.800), scale=(1.0, 0.93), step=6, bob=0.004, rock=0.6, flip=True).at(G0, 0.560, 0.800, 0.93, flip=True).show(G0 + 1, False)
-    hold(W("ermyn_stool", key="stool6"), 721, G0, *E, sway=0.08)
+    hold(W("ermyn_cup", key="stool6"), 721, G0, *E, sway=0.08)
     coals(bower, G0 + 1, 804)
     bed(M, "wulfric_weak", G0 + 1, 804, dog="fell_head")
     def palm(F, f0, f1, who="ermyn_touch", talk=()):
@@ -242,8 +242,8 @@ def build():
     FL = b9 + 9                                                           # chén còn nửa đặt dưới sàn, cạnh giường
     hold(D("cup", key="floor"), FL, 1284, 0.800, 0.945, sway=0.0, breathe=0.0)
     bedd(D, "wulfric_weak", max(FL, 1233), 1284, dog="fell_head", at=(0.500, 0.840))
-    eye(FL, door, 0.740, 0.815, 0.360, soft=0.2)
-    eye(1240, door, 0.745, 0.825, 0.330, soft=0.2)
+    eye(FL, door, 0.795, 0.815, 0.360, soft=0.2)
+    eye(1240, door, 0.800, 0.825, 0.330, soft=0.2)
     lv = D("odric_leave")
     lv.show(1241).cut(1241).walk(1241, 1284, (0.660, 0.840), (0.850, 0.760), scale=(1.0, 0.90), step=6, bob=0.004, rock=0.8, flip=True).show(1285, False)
     eye(1241, door, 0.500, 0.545, 0.900, soft=0.0)

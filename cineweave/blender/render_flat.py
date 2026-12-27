@@ -111,7 +111,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     with out.open("w", encoding="utf-8") as f:
         f.write(head)
-        for ln in voice["lines"]:
+        for ln, after_ln in zip(voice["lines"], [*voice["lines"][1:], None]):
             tell = ln["who"] == "narrator"
             parts = pieces(ln["text"])
             total = sum(len(p) for p in parts)
@@ -119,7 +119,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for p in parts[:-1]:
                 done += len(p)
                 marks.append(quiet(ln["start"] + (ln["end"] - ln["start"]) * done / total, marks[-1], ln["end"]))
-            marks.append(ln["end"] + 0.4)
+            marks.append(min(ln["end"] + 0.4, after_ln["start"] if after_ln else 1e9))      # không chồng lên câu sau
             for i, p in enumerate(parts):
                 name = "" if tell or i else r"{\c&H9BD8FF&}" + ln["who"] + r":{\c} "
                 f.write(f"Dialogue: 0,{ts(marks[i])},{ts(marks[i + 1])},{'tell' if tell else 'say'},,0,0,0,,{name}{two_lines(p)}\n")

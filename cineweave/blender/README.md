@@ -1,4 +1,4 @@
-# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2, s2-1, s2-2 và s2-3)
+# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2, s2-1, s2-2, s2-3 và s3-1)
 
 Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
 Blender lo bố cục, máy quay và ghép lớp.
@@ -11,6 +11,7 @@ Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, 
 - `samples/s2-1_truyen-tranh.mp4`: cả cảnh s2-1 (rạng đông sương giá, 125 giây, 10 shot).
 - `samples/s2-2_truyen-tranh.mp4`: cả cảnh s2-2 (thành Greyhallow, buồng trên tháp, 200 giây, 10 shot).
 - `samples/s2-3_truyen-tranh.mp4`: cả cảnh s2-3 (nửa đêm Gerwin lẻn vào tháp rồi bị bắt, 194 giây, 10 shot).
+- `samples/s3-1_truyen-tranh.mp4`: cả cảnh s3-1 (đêm thứ hai mươi chín, Odric bỏ thuốc trước mắt Ermyn, 165 giây, 10 shot).
 
 | Phần | Cách làm |
 |---|---|
@@ -24,11 +25,11 @@ Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, 
 | Giọng đọc | Kokoro 82M chạy tại chỗ (`tools/tts.py`) → `audio/<cảnh>.wav` + `.json`; file `.json` ghi cả mốc bắt đầu, kết thúc của từng âm (lấy từ chính model đọc) để nhép miệng. Giọng cậu bé Wulfric là một giọng nữ nhẹ nâng cao độ (`PITCH`) |
 | Lời dẫn dễ hiểu | Lời dẫn gốc trích từ truyện, câu cụt và cổ. `tools/narration.json` giữ lời dẫn viết lại cùng mốc giây của từng câu; `tools/narrate.py` đọc lại lời dẫn, chép nguyên thoại từ bản gốc → `audio/<cảnh>-film.wav/.json` (tiếng và phụ đề của phim) và `audio/<cảnh>-intro.wav/.json`. Bản gốc `audio/<cảnh>.json` giữ nguyên vì cảnh dựng theo mốc của nó |
 | Đoạn mở đầu | `tools/recap.py` ghép từ khung hình của các phim đã render (`out/<cảnh>-comic/f60/`, bảng `recap` trong `narration.json`), thêm ô tên kiểu truyện tranh; `tools/join_intro.py` nối vào đầu phim → `samples/<cảnh>_truyen-tranh.mp4` |
-| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`, `scenes/s2_3_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`, `scenes/s2_3_comic.py`, `scenes/s3_1_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
-- Có khẩu hình cho 21 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4, s2-2 thêm 6, s2-3 thêm 5); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
+- Có khẩu hình cho 26 bản vẽ (s1-1 và s1-2 mỗi cảnh 6, s2-1 có 4, s2-2 thêm 6, s2-3 thêm 5, s3-1 thêm 5; Ermyn và Wulfric ở s3-1 chép miệng từ bản vẽ có cùng khuôn mặt, bảng `swap`); dáng quỳ (`ermyn_kneel`, mặt nghiêng hẳn) chỉ gật nhẹ khi nói.
 - Một dáng là một bản vẽ đứng yên: ở s1-2 người lính giơ gậy vẫn giữ nguyên dáng giơ gậy sau khi đánh.
 - Bảy người lính trong đoàn dùng bốn bản vẽ, số còn lại khác nhau ở màu râu tóc. Khung rộng nhất chỉ thấy năm, sáu người trong khi lời thoại nói "tám thanh gươm" (hai người đứng ngoài khung bên phải, một người vòng ra sau nhà).
 - Ở s1-2, lời dẫn nói Ermyn được đặt ngồi "trước một kỵ sĩ" nhưng bản vẽ có sẵn cho cô ngồi sau lưng người lính.
@@ -37,6 +38,7 @@ Giới hạn hiện nay:
 - Ở s2-2, Odric kể công bằng chính bản vẽ đang bưng chén; cảnh cậu bé uống thuốc chỉ thấy chén kề môi, không có hình nuốt. Hai bản vẽ `odric_proud`, `ermyn_know` khai sẵn trong `tools/comic_jobs.py` (đợt `s2-2-last`), có ảnh thì cảnh tự dùng (bảng `SUB`); `odric_proud` còn cần khai khẩu hình.
 - Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản có ghi tiếng động cho từng shot nên phim có những quãng không có tiếng (dài nhất ở lúc đánh nhau của s1-2 và lúc Gerwin lên đường ở s2-1).
 - Ở s2-3, lúc hai người ôm nhau thì không thấy cái rìu, trước và sau đó Gerwin vẫn cầm. Ragnald tuyên án bằng hai bản vẽ có sẵn (`ragnald_bag`, `ragnald_order`).
+- Ở s3-1, Fell ngóc đầu là thân vẽ mới ghép đầu của `fell_sit`; cậu bé nằm yếu là bản vẽ cậu ngủ, mắt vẽ hé bằng mã (bảng `WAKE`).
 
 ## Hướng trước: sách tranh (giữ lại để tham khảo)
 
