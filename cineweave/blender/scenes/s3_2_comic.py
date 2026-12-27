@@ -21,7 +21,7 @@ SUN, BACK, NOON, NIGHT, DAWN = (0.92, 0.80, 0.66), (0.50, 0.43, 0.38), (0.96, 0.
 TALL = {"ermyn_kneel_cup": 0.66, "ermyn_palm": 0.64, "ermyn_give": 0.66, "ermyn_call": 0.94, "ermyn_sink": 0.52, "ermyn_accuse": 0.93,
         "ermyn_tell": 0.93, "ermyn_grief": 0.93, "ermyn_cold": 0.93, "ragnald_talk": 1.07, "ragnald_torn": 1.06, "ragnald_box": 1.30,
         "ragnald_bind": 0.76, "ragnald_weep": 0.66, "odric_murmur": 0.90, "odric_slack": 0.91, "odric_seize": 0.93, "odric_strike": 1.02,
-        "odric_pinned": 0.60, "odric_rage": 0.42, "odric": 0.91, "odric_mule": 1.04, "gerwin_bound": 1.0, "gerwin_block": 0.97,
+        "odric_pinned": 0.60, "odric_rage": 0.80, "odric": 0.91, "odric_mule": 1.04, "gerwin_bound": 1.0, "gerwin_block": 0.97,
         "gerwin_lunge": 0.86, "gerwin_hurt": 0.60, "gerwin_give": 0.60, "wulfric_pallet": 0.33, "wulfric_pallet": 0.33, "wulfric_bread": 0.44,
         "wulfric_fall": 0.38, "soldier_rest": 1.05, "soldier_rest_k": 1.05, "soldier_c": 1.127, "soldier_c_n": 1.127, "soldier_grip": 1.0,
         "folk_old": 0.90, "folk_man": 0.99, "decoy": 0.93, "hanging": 1.55, "cup": 0.075}
@@ -206,7 +206,7 @@ def build():
     st7.show(S2).cut(S2).at(S2, 0.470, 0.870, tilt=2).at(S2 + 7, 0.400, 0.865, tilt=-3).at(S2 + 12, 0.370, 0.865, tilt=-6).at(S3 - 1, 0.370, 0.865, tilt=-6).show(S3, False)
     eye(S2, hall, 0.320, 0.640, 0.560)
     eye(S3 - 1, hall, 0.315, 0.640, 0.500)
-    hold(H("wulfric_fall"), S2, 1330, 0.580, 0.895, sway=0.3, beat=5)
+    hold(H("wulfric_fall"), S2, S4 - 1, 0.580, 0.895, sway=0.3, beat=5)
     lu = H("gerwin_lunge")
     lu.show(S3).cut(S3).at(S3, 0.230, 0.860).at(S3 + 8, 0.330, 0.880, tilt=3).at(S4 - 1, 0.390, 0.900, tilt=6).show(S4, False)
     fa = H("odric_strike", key="fall")
@@ -234,10 +234,10 @@ def build():
     st.cam(M0, yard, 0.520, 0.940, 0.330, at=0.74)
     st.cam(M1, yard, 0.530, 0.935, 0.270, at=0.76)
     big = fig(hall, 0.50, SUN)
-    hold(big("odric_rage"), M1 + 1, a9 - 6, 0.400, 0.850, talk=[L[8]], sway=0.4, beat=5)
+    hold(big("odric_rage"), M1 + 1, a9 - 6, 0.455, 0.890, talk=[L[8]], sway=0.4, beat=5)
     eye(M1 + 1, hall, 0.400, 0.735, 0.250, soft=1.0)
     eye(a9 - 6, hall, 0.400, 0.735, 0.225, soft=1.0)
-    hold(big("odric_rage", key="rage2"), a9 - 5, R1, 0.400, 0.850, talk=[L[9]], sway=0.4, beat=5)
+    hold(big("odric_rage", key="rage2"), a9 - 5, R1, 0.455, 0.890, talk=[L[9]], sway=0.4, beat=5)
     eye(a9 - 5, hall, 0.400, 0.735, 0.240, soft=1.0)
     eye(R1, hall, 0.400, 0.735, 0.215, soft=1.0)
     hold(H("ermyn_grief"), R1 + 1, 1644, 0.760, 0.880, flip=True, sway=0.10)

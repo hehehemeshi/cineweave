@@ -37,7 +37,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comic_cutouts import CH, OUT, SRC, load2x  # noqa: E402
-from comic_retouch import retouch  # noqa: E402
+from comic_retouch import paint, retouch, stroke  # noqa: E402
 from upscale4x import up4  # noqa: E402
 
 MOUTHS = SRC / "comic-mouths"
@@ -255,6 +255,21 @@ M = {
         seam=[(300, 297.4), (334, 297.4), (350, 297.2), (356, 297.6), (361.8, 299.3), (400, 299.3)], keep=5, fade=14, fill=(1, 1, 1)), wider=dict(
         line=[(300, 302.3), (334, 302.3), (352, 302.2), (358, 301.0), (362, 299.6), (400, 299.6)],
         open=[(333.4, 0), (336.5, 3.6), (345, 4.2), (355, 2.6), (362, 0)], keep=5, fade=16, neck=[(333.8, 296), (362, 296), (362, 312), (335.5, 312)], fill=(10, 8, 14))),
+    "odric_rage": dict(kind="shut", patch=(275, 415), bearded=dict(
+        beard=(222, 249, 255), lip=(140, 172, 222), thick=17,
+        mouth=[(343, 800), (340, 835), (322, 870), (300, 884), (262, 874), (215, 862), (170, 852), (146, 856), (146, 800), (138, 750), (130, 715), (124, 690)],
+        shut=[(128, 682), (160, 681), (200, 682), (240, 690), (280, 712), (315, 748), (338, 792)],
+        half=[(142, 730), (170, 748), (205, 758), (245, 766), (285, 774), (318, 782), (341, 794)],
+        hairs=[(178, 728, 104), (214, 752, 120), (243, 790, 74), (270, 742, 110), (298, 800, 66), (160, 800, 60), (196, 822, 48), (318, 822, 44), (230, 716, 30)])),
+    # Odric nằm ngửa: hàm dưới nâng về phía môi trên
+    "odric_pinned": dict(kind="shut", patch=(225, 460), layers=dict(
+        shut=[((222, 249, 255), [(198, 717), (208, 713), (235, 716), (265, 728), (274, 745), (268, 768), (244, 783), (222, 776), (205, 755)]),
+              ((140, 172, 222), [(204, 717), (218, 715), (224, 740), (236, 770), (226, 774), (212, 748)]),
+              (6, [(204, 712), (208, 742), (228, 778)]), (4, [(218, 716), (224, 740), (236, 768)]),
+              (6, [(200, 716), (216, 712), (240, 717), (264, 728), (282, 726)]), (4, [(246, 734), (258, 740)])],
+        half=[((222, 249, 255), [(228, 730), (240, 722), (265, 728), (274, 745), (268, 768), (252, 779), (240, 772), (230, 756)]),
+              ((140, 172, 222), [(226, 732), (238, 728), (240, 750), (250, 774), (242, 778), (230, 757)]),
+              (4, [(238, 728), (241, 750), (251, 772)]), (6, [(228, 734), (240, 724), (264, 727), (282, 726)])])),
 }
 TOL = 38                                                           # lệch màu so với da quá mức này là nét vẽ (môi, răng, mực)
 
@@ -656,8 +671,46 @@ def swap(cfg, S, alpha, box):
     return out
 
 
+def bearded(c, base, lip):
+    """Miệng gào giữa bộ râu bạc: phần miệng nằm dưới đường môi lip được phủ bằng râu, kèm môi dưới và vài sợi râu.
+    lip: các điểm của đường môi dưới (px của hình cắt), từ khoé này sang khoé kia."""
+    im = base.astype(np.float32).copy()
+    x0, x1 = lip[0][0], lip[-1][0]
+    low = [(x, y) for x, y in c["mouth"]]
+    paint(im, lip + low, c["beard"])
+    d = c["thick"]
+    mid = [(x, y + d * np.sin(np.pi * (i + 0.5) / len(lip)) ** 0.7) for i, (x, y) in enumerate(lip)]
+    paint(im, lip + mid[::-1], c["lip"])
+    stroke(im, mid[1:-1], 4, True)
+    stroke(im, lip, c.get("ink", 8), True)
+    for x, y, n in c["hairs"]:
+        top = np.interp(x, [q[0] for q in lip], [q[1] for q in lip]) + d + 12
+        if y > top:
+            stroke(im, [(x + 7, y), (x + 2, y + n / 2), (x - 9, y + n)], 4, True)
+    return im.clip(0, 255).astype(np.uint8)
+
+
+def layered(base, layers):
+    """Miệng nhỏ vẽ đè bằng tay: lần lượt các mảng (màu, đa giác) và nét mực (bề dày, các điểm), px của hình cắt."""
+    im = base.astype(np.float32).copy()
+    for how, pts in layers:
+        if isinstance(how, tuple):
+            paint(im, pts, how)
+        else:
+            stroke(im, pts, how, True)
+    return im.clip(0, 255).astype(np.uint8)
+
+
 def build(name, cfg, S2, base, box, src):
     """Trả về (ba khẩu hình BGRA trên cả khổ giấy theo thứ tự khép, hé, mở; ghi chú; các bản model vẽ đã so khớp)."""
+    if "bearded" in cfg or "layers" in cfg:
+        out = []
+        make = (lambda k: bearded(cfg["bearded"], base, cfg["bearded"][k])) if "bearded" in cfg else (lambda k: layered(base, cfg["layers"][k]))
+        for im in (make("shut"), make("half"), base):
+            full = np.zeros((*S2.shape[:2], 4), np.uint8)
+            full[box[1]:box[3], box[0]:box[2]] = im
+            out.append(full)
+        return out, "phủ râu lên miệng gào", {}
     x0, y0, x1, y1 = box
     alpha = np.zeros(S2.shape[:2], np.float32)
     alpha[y0:y1, x0:x1] = base[..., 3] / 255.0
