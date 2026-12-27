@@ -960,6 +960,30 @@ RUNS["s3-2-c"] = [[
         + " Plain cream paper background, no text.", 1056, 704),
 ]]
 
+# Vẽ lại Gerwin của s3-3: đợt đầu lấy mẫu gerwin_talk nên mất râu (s3-2 có râu ngắn), thừa một bàn tay và giáp vai; lấy mẫu gerwin_bound
+SRC["gerwin_bound"] = "comic-v13/gerwin_bound.jpg"
+FREE = (" There is no rope anywhere: his wrists are free. He keeps his short yellow beard and his blue cloak with the round gold clasp. No armour plate on "
+        "his shoulders, no sword. His right arm is bent across his belly, and the forearm and the hand of that arm lie inside a plain white linen sling, a "
+        "broad cloth that hangs from his neck; the hand of that arm is hidden in the cloth.")
+RUNS["s3-3-c"] = [[
+    job("gerwin_sling", "gerwin_bound", "Draw this same man standing still in three-quarter view turned to the right, both feet on the ground, his face quiet "
+        "and content with a small closed smile, looking to the right. His other arm hangs down at his side, the hand open and empty." + FREE + SAME_G),
+    job("gerwin_glad", "gerwin_bound", "Draw this same man standing still in three-quarter view turned to the right, both feet on the ground, smiling warmly, his "
+        "mouth a little open as he speaks, looking to the right. His other arm is held out in front of him to the right, the hand open, palm up." + FREE + SAME_G),
+    job("gerwin_pare", "gerwin_bound", "Draw this same man standing still in three-quarter view turned to the right, both feet on the ground, laughing, his mouth "
+        "open, his eyes merry. His other arm is raised in front of him to the right at the height of his chest and that hand holds a small knife." + FREE + SAME_G),
+], [
+    job("clasp", ["gerwin_sling", "ragnald_talk"], "Draw the two men standing face to face, close to each other, shaking hands: one hand of each man, clasped "
+        "together between them at the height of their chests. At the left the yellow-haired, yellow-bearded man from Picture 1 with his blue cloak, turned to "
+        "the right, his other arm in the white linen sling, smiling. At the right the black-bearded man from Picture 2 in his black cloak, turned to the "
+        "left, his other arm hanging at his side, with a small moved smile. Each man has exactly two arms." + PAIR),
+    job("ride_home", ["ragnald_ride", "gerwin_sling", "child"], "Draw the horse of Picture 1 as a light grey horse, walking slowly to the left, seen "
+        "from the side. In the saddle sits the yellow-haired, yellow-bearded man from Picture 2 with his blue cloak, one arm in the white linen sling, the "
+        "other hand on the reins, smiling a little, looking to the left; before him in the saddle sits the small boy from Picture 3, with pale blond "
+        "hair and a blue wool gown, holding a red apple. The horse has exactly four legs." + PAIR, 960, 1056),
+]]
+
+
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
     (Kaggle chỉ nhận mã nguồn dưới 1 MB). box = (x0, y0, x1, y1): chỉ gửi vùng đó, giữ nguyên cỡ (cho các bản vẽ lại một
