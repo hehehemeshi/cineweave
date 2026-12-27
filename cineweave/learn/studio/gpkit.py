@@ -8,6 +8,10 @@ Every function here was run and its render looked at; see API-NOTES.md for the f
 """
 import math
 import os
+
+# Máy không có card đồ hoạ dựng hình bằng llvmpipe; trên vài bộ xử lý nó sinh lệnh máy không chạy được ("Illegal
+# instruction"). Giới hạn ở tập lệnh AVX thì chạy được ở mọi máy (ảnh lệch tối đa vài mức màu ở mép nét).
+os.environ.setdefault("GALLIUM_OVERRIDE_CPU_CAPS", "avx")
 import shutil
 import subprocess
 import time

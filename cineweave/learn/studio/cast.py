@@ -168,8 +168,10 @@ class Character:
         head_c = chest(rot((0.0, P["head_up"]), p["head_tilt"] * 0.5) + np.array([0.0, P["neck_y"]]))
         ht = lean + p["head_tilt"]
 
+        hs = self.spec.get("head_scale", 1.0)            # đầu nhỏ lại (bản 3 đầu): mặt, tóc, mũ co theo cùng một tỉ lệ
+
         def head(pt):
-            return rot(np.asarray(pt, float), ht) + head_c
+            return rot(np.asarray(pt, float) * hs, ht) + head_c
 
         limbs = {}
         for key, side in (("n", -1), ("f", 1)):
@@ -285,8 +287,9 @@ class Character:
         for c, amp in F["cheek"]:
             dd = np.minimum(np.abs(deg - c), 360 - np.abs(deg - c))
             r += amp * np.exp(-(dd / 30) ** 2)
-        face = head(np.stack([P["head_rx"] * r * np.cos(th) + 0.05 * yaw * np.clip(-np.sin(th), 0, 1),
-                              P["head_ry"] * r * np.sin(th)], axis=1))
+        hs_ = self.spec.get("head_scale", 1.0)
+        face = head(np.stack([P["head_rx"] / hs_ * r * np.cos(th) + 0.05 * yaw * np.clip(-np.sin(th), 0, 1),
+                              P["head_ry"] / hs_ * r * np.sin(th)], axis=1))
         fringe = np.array(self.H["fringe"] + self.H["crown"]) + np.array([0.08 * yaw, 0.0])
         fringe_pts = gk.smooth(head(fringe), closed=True, step=0.03)
         brim_pts = gk.smooth(head([(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56),
@@ -405,7 +408,7 @@ class Character:
                             for g in ([cut] if cut.geom_type == "Polygon" else getattr(cut, "geoms", [])):
                                 if g.geom_type == "Polygon" and g.area > 1e-5:
                                     pen.fill(np.asarray(g.exterior.coords)[:-1], L.shade(legs["stripes"]))
-            if j["knee_z"] > 0.04:                              # gối gập về phía người xem: đùi chồng trước ống chân
+            if j["knee_z"] > self.spec.get("knee_line_from", 0.04):                              # gối gập về phía người xem: đùi chồng trước ống chân
                 e_ = unit(j["ankle"] - j["hip"])
                 n_ = np.array([-e_[1], e_[0]])
                 r_ = P["leg_r"][1] * 0.92
@@ -778,7 +781,9 @@ def leg_issues(ch, p, prev=None, sk=None):
 
 def proportions(char_id="sao"):
     """Luật tỉ lệ ghi trong hồ sơ, đo trên số của hồ sơ. Trả về [(tên, giá trị, đạt hay không, khoảng cho phép)]."""
-    P = read("characters", char_id)["proportions"]
+    spec = read("characters", char_id)
+    P = spec["proportions"]
+    heads = spec.get("heads", [2.3, 2.8])                           # khoảng chiều cao tính bằng đầu của bản này
     torso = P["neck_y"]                                             # hông -> gốc cổ
     arm = P["upper_arm"] + P["forearm"] + P["hand_offset"] + P["hand_r"][0]   # vai -> đầu ngón tay
     leg = P["hip_h"] + P["hip_joint_y"]                             # khớp hông -> mặt đất
@@ -793,7 +798,7 @@ def proportions(char_id="sao"):
         ("chân / thân", leg / torso, 0.80, 1.10),
         ("đầu ngón tay so với khớp hông (phần đùi)", (hipj - tip) / P["thigh"], 0.0, 0.5),
         ("khuỷu so với eo (phần thân)", abs(elbow - waist) / torso, 0.0, 0.15),
-        ("chiều cao tính bằng đầu", total / head, 2.3, 2.8),
+        ("chiều cao tính bằng đầu", total / head, heads[0], heads[1]),
         ("xương đủ dài để đứng thẳng", (P["thigh"] + P["shin"]) / (leg - P["ankle_h"]), 1.0, 1.03),
     ]
     return [(n, v, lo <= v <= hi, (lo, hi)) for n, v, lo, hi in rows]

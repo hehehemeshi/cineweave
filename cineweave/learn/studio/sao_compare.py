@@ -17,7 +17,7 @@ BG = "#27306a"
 POSES = [
     ("đứng, tay buông", "elf", dict(FRONT, arm_f=(-78, -84), arm_n=(-102, -96))),
     ("dồn chân trụ, chống hông", "daily", dict(FRONT, weight=1.0, arm_f=(-50, -150), arm_n=(-115, -100))),
-    ("giơ hai tay", "party", dict(FRONT, crouch=0.10, arm_f=(55, 80), arm_n=(125, 100))),
+    ("giơ hai tay", "party", dict(FRONT, crouch=0.10, arm_f=(35, 75), arm_n=(145, 105))),
     ("vẫy một tay", "winter_noscarf", dict(FRONT, weight=-1.0, arm_f=(-75, -85), arm_n=(150, 60), wrist_n=-25)),
     ("nhún, gập khuỷu", "elf", dict(FRONT, crouch=0.40, arm_f=(-40, 70), arm_n=(-140, 110))),
     ("dang tay ngang", "daily", dict(FRONT, spread=0.18, arm_f=(0, -10), arm_n=(180, 190))),

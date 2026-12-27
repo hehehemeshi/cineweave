@@ -25,15 +25,16 @@
   "Tay và chân không phải ống tròn đều: bắp tay to ở vai rồi thon, cẳng tay đầy ngay dưới khuỷu rồi thon về cổ tay (chỗ hẹp nhất); đùi to ở trên, thon về cổ chân.",
   "Khuỷu chỉ gập một chiều, tối đa 145 độ, có mỏm ở mặt ngoài và nếp gập ở mặt trong; cổ tay là khớp riêng, gập tối đa 60 độ, nghỉ thì bàn tay hơi quay vào thân.",
   "Bàn tay trái và phải là ảnh gương của nhau: ngón cái ở phía xương quay, mọc từ góc dưới của lòng bàn tay.",
-  "Dồn trọng lượng (weight): hông bên chân trụ cao hơn, vai nghiêng ngược lại; khớp hông nằm trong khung chậu, hai bàn chân gần nhau hơn hai hông."
+  "Dồn trọng lượng (weight): hông bên chân trụ cao hơn, vai nghiêng ngược lại; khớp hông nằm trong khung chậu, hai bàn chân gần nhau hơn hai hông.",
+  "Bản 4 cao 3 đầu (người dùng chọn 2026-12-27): đầu nhỏ hơn bản 2, chân dài hơn, cổ lộ ra; khuôn mặt, tóc, trang phục giữ nguyên."
  ],
  "line": 0.02,
  "proportions": {
-  "hip_h": 1.05,
+  "hip_h": 1.22,
   "hip_half": 0.25,
   "hip_joint_y": 0.05,
-  "thigh": 0.39,
-  "shin": 0.375,
+  "thigh": 0.48,
+  "shin": 0.46,
   "ankle_h": 0.34,
   "stance_half": 0.21,
   "leg_r": [
@@ -57,9 +58,9 @@
    0.19,
    0.17
   ],
-  "head_up": 0.86,
-  "head_rx": 0.86,
-  "head_ry": 0.8
+  "head_up": 0.8,
+  "head_rx": 0.71,
+  "head_ry": 0.66
  },
  "face": {
   "cheek": [
@@ -263,7 +264,7 @@
   "wrist_rest": 12.0,
   "pelvis_deg": 6.0,
   "weight_shift": 0.07,
-  "neck_r": 0.17,
+  "neck_r": 0.135,
   "arm_up": [
    0.205,
    0.172,
@@ -285,5 +286,11 @@
    0.172,
    0.128
   ]
- }
+ },
+ "heads": [
+  2.85,
+  3.15
+ ],
+ "head_scale": 0.825,
+ "knee_line_from": 0.22
 }
