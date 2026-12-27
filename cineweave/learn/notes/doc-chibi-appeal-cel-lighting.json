@@ -1,0 +1,1155 @@
+{
+ "source": {
+  "id": "doc:chibi-appeal-cel-lighting",
+  "kind": "doc",
+  "title": "Raising the drawing quality of a chibi / super-deformed 2D character: proportions, appeal, eyes, hair, line, cel lighting, finishing passes and model sheets (written web sources)",
+  "channel": "Wikipedia, Clip Studio tips and how-to-draw articles, illustrator tutorials and blogs",
+  "url": "https://en.wikipedia.org/wiki/Chibi_(style)",
+  "area": "sketch",
+  "software_seen": "none (written articles read 2026-12-27; most examples use Clip Studio Paint layer modes such as Multiply, Overlay, Add (Glow), Glow Dodge, one uses Procreate)",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Chibi_(style)",
+   "https://en.wikipedia.org/wiki/Model_sheet",
+   "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html",
+   "https://coolthingstodraw.blog/how-to-draw-anime/chibi-drawing-base/",
+   "https://www.studiomikarts.com/2015/01/tutorial-chibi-basics-i.html",
+   "https://tips.clip-studio.com/en-us/articles/4863",
+   "https://tips.clip-studio.com/en-us/articles/4870",
+   "https://tips.clip-studio.com/en-us/articles/4899",
+   "https://tips.clip-studio.com/en-us/articles/4938",
+   "https://tips.clip-studio.com/en-us/articles/4946",
+   "https://tips.clip-studio.com/en-us/articles/10486",
+   "https://tips.clip-studio.com/en-us/articles/10494",
+   "https://tips.clip-studio.com/en-us/articles/10582",
+   "https://tips.clip-studio.com/en-us/articles/10796",
+   "https://tips.clip-studio.com/en-us/articles/9640",
+   "https://biorust.com/tutorials/anime-eyes/",
+   "https://animeartacademy.com/p/how-to-draw-sparkly-anime-eyes",
+   "https://animeartacademy.com/p/how-to-draw-anime-shading",
+   "https://drawntoanimation.com/what-is-appeal-in-character-design/",
+   "https://artsz.org/how-to-draw-characters-that-have-instant-appeal-shape-language/",
+   "http://characterdesignnotes.blogspot.com/2010_09_01_archive.html",
+   "https://www.clipstudio.net/how-to-draw/archives/165695",
+   "https://www.clipstudio.net/how-to-draw/archives/164740",
+   "https://tips.clip-studio.com/en-us/articles/1936",
+   "https://www.pipelinecomics.com/learncsp/how-to-do-color-holds-on-hair/",
+   "https://www.styleframe.ai/blog/how-to-render-lighting-and-shadow-anime-in-procreate",
+   "https://tips.clip-studio.com/en-us/articles/3002",
+   "https://tips.clip-studio.com/en-us/articles/6415",
+   "https://tips.clip-studio.com/en-us/articles/7344",
+   "https://tips.clip-studio.com/en-us/articles/7156"
+  ]
+ },
+ "summary": "Notes from written tutorials on what makes a 2 to 3 head character look well drawn instead of merely small. The proportion pages agree on a ladder (2, 2.5, 3 heads) with landmark tables, and on the usual faults: arms that pass the hips, legs longer than half a head, eyes too high, visible elbows and knees. The eye pages give a layer recipe (dark top third, lid shadow band, warm pool at the bottom, one main highlight on the same side of both eyes, heavy tapered upper lash) and a table of how far the lid crops the iris per mood. Hair is a handful of locks with one curved shine band; costume is cut down by a three-tier priority. Lighting pages describe two shadow tiers with tinted colour, ambient light only inside shadow, a thin tinted rim, and a finishing pass of gradient overlay, bloom from a blurred copy, vignette and light particles. The most useful part for a coded character is that nearly every lesson is a ratio in head units or a small ordered stack of flat shapes.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the super-deformed style the head is between a third and a half of the total height, against roughly 7 to 8 heads for an ordinary anime figure. Bodies are small and chubby with stubby limbs, the head and eyes are oversized, the nose is tiny. Fine detail such as jacket folds is dropped in favour of general shapes, while the traits that identify a character (unusual hair, a distinctive accessory) are emphasised.",
+   "page": "https://en.wikipedia.org/wiki/Chibi_(style)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three standard head counts and what each allows. Two heads: head and body the same height, almost no neck, stubby arms and legs. Two and a half: a short torso and neck, rounded hands with a thumb; recommended as the starting point because it leaves room for simple hands and poses. Three heads: longer legs, room for clothing and simple hand shapes. The ground line is placed two or three head heights below the top of the skull; on a three-head figure the hips are halfway between chin and ground, lower on a two-head figure.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ratios by head count from a second tutorial: at two heads face to body is 1:1, with torso and legs each about half a face height; at three heads face, torso and legs are 1:1:1. What changes going shorter: outlines get rounder and simpler, total detail goes down, the features sit lower on the face than at three heads, eyes and head outline are rounder, lower lashes can be reduced to dots, hair ends are rounded and some hair clumps are left out. Going taller the body slims and gains a gentle S-curve. Hips are drawn wider than the chest.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4899"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A measured 2.5-head base (head = 1 unit, body below it 1.5): head about 1.1 times as wide as tall; neck about 1/6 head wide and 1/8 head tall; torso a rounded block 3/4 head wide and 3/4 head tall, so it is visibly narrower than the head on both sides; hips a half circle about 2/3 head wide; each leg about 1/2 head tall and 1/4 head wide with a small gap between; feet small ovals about 1/4 head wide turned slightly outward.",
+   "page": "https://coolthingstodraw.blog/how-to-draw-anime/chibi-drawing-base/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same base, arms and faults: arms about 3/4 head long, starting at the top corners of the torso and hanging in gentle curves; hands are mitten ovals about 1/4 head long with no separate fingers; fingertips stop at about the hip line, never near the knees. Listed fixes: arms too long, shorten until fingertips stop at the hips; figure reads 3 to 4 heads, shorten the legs first; eyes too high, move them down to the middle line and leave a large empty forehead; head too small, restore it to its share of the height.",
+   "page": "https://coolthingstodraw.blog/how-to-draw-anime/chibi-drawing-base/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A two-head construction by halving: stack two head-sized boxes and split each into halves and quarters. Upper head box: top half is forehead, with the hairline at the quarter line; the eyes go in the top quarter of the lower half; cheeks, mouth and any nose in the bottom quarter. Lower box: top half is the upper body and bottom half the lower body; the midpoint of the upper body marks the elbows and the midpoint of the lower body the knees. The torso is a pear whose bottom sits at or slightly below the centre line of the lower box.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4870"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Trade-off between head counts: fewer heads (about 2 to 2.5, the demo uses 1.8) look cuter but the short limbs are harder to pose, dress and animate; more heads pose easily but start to look stretched and less chibi. The author fixes joint rules so the figure does not distort in motion: upper arm equals forearm-plus-hand (1:1) and the waist sits slightly above the middle of the torso; a grid of four squares per head is used for measuring. Hair makes the body look shorter, so balance is judged on the bare body first. A proportion that works in one pose can fail in another, so it is tested across several poses. At 1.8 heads the eyes are enlarged slightly and the centre of gravity lowered.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10494"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another ratio set for 2 to 3 heads: head slightly larger than the torso, about 1 : 0.8; the body below the head split 1:1 into chest-to-waist and waist-to-feet; upper body round and compact, legs short and plump. The head is rounder and wider than tall. Muscle detail is dropped and only the main joints kept. Eyes are large but must not be too narrow or too tall or the face goes flat; the nose is a dot or absent. Lines where one form overlaps another are drawn thicker to show depth. The full body is drawn under the clothes first.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10582"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Balance types: head-heavy (very large head and eyes, looks unstable), body-heavy (reads as a small child in ordinary manga style; the body can look too long) and a balanced middle described as the safe zone. The torso is a bean or pear with its weight low, like a balloon filled with water; no real shoulders; the neck is omitted or kept short and slim. Hands are simplified with fingers partly or wholly left out, and a plain circle can stand in for a flailing hand. Hair is drawn as clumps. A nose is rare: a dot, a shadow or just blush.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4863"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A two-circle start: a large round head and a body oval about 3/4 of its size. The face is placed low so the cranium has a large volume. Eyes sit on the horizontal crosshair at equal distance from the centre line; eyebrows extend slightly past each eye; mouth corners line up roughly with the pupils; no nose. The body gets smaller and less detailed toward the bottom; a hand is just the narrow end of a tapering arm and feet are a couple of small lines. Listed mistakes: eyes too close together, over-defined hands, ignoring fabric thickness, hair longer than the body.",
+   "page": "https://www.studiomikarts.com/2015/01/tutorial-chibi-basics-i.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Face layout: skull as a circle with a short wide jaw so the head stays round; the eye line is below the centre of the head because forehead and hair take the top half; the mouth sits just below the eyes, close to the chin; nose a dot or nothing; ears small and level with the eyes. Eyes are tall ovals, each wider than the gap between them, with the iris filling most of the eye. In three-quarter view the far eye narrows and slides toward the edge of the face and the far cheek almost disappears.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Eye size and spacing figures differ between pages. One base draws each eye about 1/4 head wide with a gap of half an eye width; another says the gap is slightly less than one eye; an eye tutorial uses a general rule of eye, gap, eye as three equal widths, widening the gap slightly and lowering the eyes for younger or rounder faces, and gives a chibi or mascot eye as about 1/3 of head width and 1.5 to 2 eye-widths tall. A fourth page says wider spacing reads cuter and lists eyes too close together as a fault. Common ground: eyes on or below the head midline, gap between half and one eye width, marked out before drawing.",
+   "page": "https://biorust.com/tutorials/anime-eyes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Limbs: arms and legs are short, slightly tapering tubes with rounded ends; arms rarely reach below the hips. Elbows and knees are not drawn; a bent limb is one soft curve, because visible joints make the figure look older. The torso is a rounded bean about as wide as the lower half of the head. Hands are mittens with a small thumb; separate fingers only on the taller bases. Named mistakes: an ordinary body under a large head, and a defined waist or long torso, which turns the figure into a doll.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Converting a normal-proportion design to chibi with basic solids: head a sphere with no jawline; upper arm and forearm merged into cylinders with no elbow; palm a rectangle, thumb a small cylinder, the four fingers one merged block with no joints; legs the same with a trapezoid foot. Limb and body thickness is kept consistent across parts. Costume is cut by a three-tier priority: first the largest, silhouette-defining pieces; second the distinct garments the character needs; third small personality details. Complex parts are rebuilt from fewer pieces (one ornate accessory went from 7 parts to 4), small accessories become flat-colour silhouettes, the eye is reduced to a basic shape, and bangs to about three triangular shapes.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4946"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hair and clothes at chibi size: hair is a few large locks, not strands; start from the parting, draw the outer shape well outside the skull and split it into five to eight pointed or rounded locks; one curved band of shine across the top is enough when coloured. Fringe, ponytail and clips are what tell characters apart. Outfits become a few blocks of colour; small folds, buckles and patterns are dropped because they turn into clutter; props are drawn shorter and thicker to match the limbs.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Chibi expression shorthand: joy is closed eyes drawn as upward arcs with a wide open mouth; worry is eyebrows raised in the middle with a small wavy mouth; surprise is tiny pupils with a round mouth; blush is a few short diagonal lines on the cheeks; tilting the eyebrows turns a friendly smile into a cheeky one. Eye shape carries character: round reads young and open, half-closed sleepy or smug, narrow with sharp corners mischievous.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "How much the upper lid cuts off the iris sets the mood, and both eyes get the same crop. Calm: 25 to 30 percent cropped, highlight about 15 percent of iris width. Surprised: 0 to 5 percent, white visible above the iris, highlight 25 to 30 percent, lighter lash and rounder raised lid. Angry: 35 to 40 percent with a straight or angled lid, small or no highlight, heaviest lash, inner corner pulled toward the nose. Sad: about 20 percent, outer corner dropping, medium highlight placed low, lower lid softly shown. Cheerful: about 10 percent, lower lid pushed up about 15 percent and drawn as a light curve, large highlight plus a faint bounce. (Single source; treat the percentages as a starting table.)",
+   "page": "https://biorust.com/tutorials/anime-eyes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Upper lash line: one smooth arc drawn as a single stroke, not closed into an oval, thinnest at the inner corner and heaviest at the outer corner; the page's default is about 3 px inside to 12 px outside on a 2000 px canvas, a 1:4 taper. Two or three short flicks at the outer corner instead of a full fan of lashes. The lower lid is barely indicated or left open. A scribbled lash is fixed by redrawing it as one tapering stroke.",
+   "page": "https://biorust.com/tutorials/anime-eyes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Iris layer stack, each layer clipped to a flat mid-value base: a darker, cooler lid shadow across the top third (Multiply, 50 to 70 percent); a warm glow pooled in the bottom third (Screen or Add, 30 to 50 percent); a saturation push where the glow sits (Overlay, 20 to 40 percent); and a near-white highlight on top of everything, including the lash line. One main highlight near the top edge on the light side, the same side in both eyes; several equal highlights look glassy. Typical counts: one for most modern styles, two dots for chibi. A soft shadow band about a third of the eye's height under the lash, across the white and the iris (Multiply about 40 percent), stops the eye looking stuck on; a hard edge there reads as eyeliner. A cross-eyed look comes from unequal iris offsets from the inner corners.",
+   "page": "https://biorust.com/tutorials/anime-eyes/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 'sparkly' eye recipe: dark colour across the top of the iris, blurred and allowed to run slightly past the rim; thin irregular lines of an even darker colour in the lower iris, varied in length and spacing; two glows on a dodge layer, cool at the top and warm at the bottom; a grey shadow on the white matching the shadow in the iris. Lashes are filled very dark but not pure black, their ends blended into the skin with brown, with a few light strokes to break them into clumps. The main highlight starts as a white square at the top of the iris and is carved into a slanted shape, and a few tiny coloured dots of light are scattered round it.",
+   "page": "https://animeartacademy.com/p/how-to-draw-sparkly-anime-eyes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A chibi eye coloured with four shades of one hue: the eye and lash line art is recoloured to the darkest shade instead of black; lashes filled with the darkest; iris filled with the second shade; a gradient with the darkest at the top; a soft dark Multiply pass; optionally a small pupil; the lightest shade brought from the top down to the middle on Overlay; short light strokes along the bottom rim on an Add layer; a soft glowing circle in the lower middle; and finally two white circles near the top with the upper edge softened.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4938"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same tutorial's hair, skin and finish: five hair tones from light to dark, fill with tone two, darken the lower hair with tone three, cut shadow shapes with tone four, use tone five for only a few accents, then shine on a glow layer with the lightest tone. Skin gets five shades plus a muted blush tone: blush is two large circles on the cheeks blurred into the skin, with small lighter dots on top as sparkle, and a little shine on the face. The finish is a yellow airbrushed glow on the lit side and a subtle orange dodge pass, each duplicated above the line-art folder and clipped so the glow also tints the lines but stays on the character.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4938"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Highlights are tinted, not pure white: pale yellow for warm sources, light cyan or green for cool ones, with the brightest values saved for the focal point. Hair shine is a curved band following the head's volume with a few gaps in it. Each eye gets one or two sharp specular dots in the same position in both eyes plus a soft coloured glow in the lower iris suggesting bounced light. Small highlights also go on lips and shoulders.",
+   "page": "https://www.styleframe.ai/blog/how-to-render-lighting-and-shadow-anime-in-procreate"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hair in four drawing steps and four colouring steps. Drawing: landmarks (hairline, anchor of a ponytail, where bangs end), volume (the extra space round the skull; hair never sits flush), overall silhouette, then gesture lines for the flow. Colouring: a base that is not too bright or saturated so there is room above and below it; a first shade slightly darker with a small hue and saturation shift on the edges, top and middle; a main shading pass from the chosen light with some edges sharp and others blurred; then a coloured light using a lighter version of the base on a dodge layer, and a white light layer placed above the line art and not clipped, for final strokes.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10796"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Appeal checklist: pick a primary shape family for the personality (round friendly, square stable, triangle sharp or mischievous); fill the sketch black and adjust until it is recognisable from the outline, removing tangents and giving shapes space along the outline; run an asymmetry audit by listing every matching pair (eyes, shoulders, hips, hair masses, accessories) and offsetting one side of each by tilt, spacing or angle; use deliberate contrast of big against small, straight against curved, thick against thin; exaggerate one idea at a time; and never pair a neutral stance with a neutral face. Symmetry is kept for the model sheet and broken in the finished pose.",
+   "page": "https://drawntoanimation.com/what-is-appeal-in-character-design/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shape hierarchy: one dominant large shape, subordinate medium shapes and a small accent shape make a pleasing whole. Straights against curves: forms that mix straight runs with curved ones attract; all-curve figures read as out of shape and all-straight ones as gaunt. Every shape, including the negative space round the figure, should be varied and interesting on its own; hierarchy, straight-versus-curve and the line of action together make the silhouette.",
+   "page": "http://characterdesignnotes.blogspot.com/2010_09_01_archive.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shape language in combination: circles suggest warmth and innocence, squares reliability, triangles tension; a downward point feels unstable and an upward point aspiring. Angular limbs on a round head add mischief. Clothing, accessories and hair can repeat the primary shape to reinforce it (a round hat, a spiral scarf), and lopsided combinations are more memorable than symmetrical ones. The first check is whether the outline of the basic shapes alone conveys the personality before any detail is added.",
+   "page": "https://artsz.org/how-to-draw-characters-that-have-instant-appeal-shape-language/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Outfit design notes: build the outfit round one repeating shape language (geometric blocks, sharp tapers or S-curves); pick two main colours, and if more are used make each coloured section smaller and mix them more evenly; small accessories are accents that guide the eye, large ones must be designed as part of the outfit; hair counts as part of the silhouette. For the outfit's turnaround each colour goes on its own layer with hard-edged fills, very dark colours are filled with a contrasting shade so the lines stay visible, and the back view is matched to the front.",
+   "page": "https://tips.clip-studio.com/en-us/articles/9640"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Line weight carries light and depth: thicken the lower edge of a form for shade and weight; use heavier, more defined contours on whatever is in front or is the focal point and thin, diffuse lines for background or secondary objects; strong strokes where light does not reach, fine lines or open gaps on lit edges. Long lines are broken at natural rest points, and a stroke that has to stop mid-way ends in a thin tip so the next one joins invisibly. Fills are grown slightly under the line (the fill tool's area scaling raised a few points above 0) so no blank pixels remain at the edge.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/165695"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For chibi specifically: a thicker line round the outer silhouette and thinner lines for the face, hair locks and clothing folds, with rounded line ends suiting the style better than sharp tapers. A lineart page adds that lines are thickened where strokes meet, such as under bangs or in clothing folds, to suggest shadow there.",
+   "page": "https://www.adobe.com/uk/products/firefly/discover/how-to-draw-chibi.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Coloured line art recipes. A: tint the line layer a reddish grey (hex 6B5563) on Multiply at 50 percent and put a duplicate on Color Burn in a softer colour (hex 9D738A) at 70 percent. B: merge the coloured artwork without the lines, blur the merged copy (Gaussian, strength 12) and clip it onto the Multiply line layer so each line takes the colour of what it borders; then raise saturation for brighter lines or lower luminosity for darker ones. D: leave the lines in Normal mode and paint on a clipped layer, which allows colours lighter or darker than Multiply can give. Things placed above all layers, such as eye sparkles, stay unaffected.",
+   "page": "https://tips.clip-studio.com/en-us/articles/1936"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Colour holds: a line can be recoloured with a clipped layer, by locking transparency, or by changing the layer colour in one go (single colour only). The hold colour is a lighter or darker shade of the local colour so the line sinks into the fill, and more than one tone can be used along a line to suggest light and shadow. Holding the hair outline takes away the heavy outlined look; once it is done the black interior lines of the face stand out more, so they are held too.",
+   "page": "https://www.pipelinecomics.com/learncsp/how-to-do-color-holds-on-hair/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cel shadow setup: two tiers, a main shadow shape and a smaller darker or more saturated tier inside it for the deepest places (hairline, under the jaw, cloth overlaps), with an optional narrow transition tone. Never black or grey: warm light (sunset, lamp, fire) gets cool purple-blue shadows, cool light (moon, overcast, neon) gets warm brown, magenta or deep red ones, and a saturated blue-violet is a safe default. The shadow layer is clipped to the flats on Multiply at about 50 percent and painted hard-edged. Shadow goes only where the form turns from the light: under the chin, under the fringe, down one side of the neck, under folds, on limbs facing away. Fewer, bolder shapes beat shading everything, with one light direction for hair, clothes and face.",
+   "page": "https://www.styleframe.ai/blog/how-to-render-lighting-and-shadow-anime-in-procreate"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Placement rules for flat shadows: every cast shadow needs a nameable part that blocks the light, otherwise it is removed; the part that casts is itself dark on its underside (the underside of the jaw runs on into the neck shadow); the shadow under the chin is one large dark shape from jaw to collar, not a thin line. With light from above the darkest places are under the chin, under the arms, below the chest, at the elbows, between the legs and at knees and ankles. Body shadows stay when clothes are added (under sleeves, below hems), with fold shadows on top, and each pleat gets its own thin shadow.",
+   "page": "https://animeartacademy.com/p/how-to-draw-anime-shading"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Building shadows in layers: form shadow in neutral grey on a Multiply layer, then recoloured (a desaturated blue under warm sun). Ambient sky light is added only inside the shadows, since it is barely visible in direct light; places fully shut off from the sky, such as under the hair or deep beside the neck, receive none and so become the darkest areas of the drawing. Where the light is strong a saturated edge runs along the boundary of shadow and light, warm orange-red on skin and saturated brown on cloth and hair, used only in a small focal area such as the face. A strong light goes on a glow-dodge layer, a weak one on Screen. Detail is concentrated in the lit focal area and shadow areas are left plain; lines standing in direct light are recoloured warm so they are softer than black.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3002"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A top-light routine: use a darker base palette so highlights have room; paint the directly lit areas in white on an Overlay layer, big shapes first; a deep violet Multiply layer in hidden areas such as the back hair and the neck; bounce light in a colour taken from the surroundings, or a cool light tone such as baby blue to contrast with the core shadow; an inner glow made by expanding the inverse of the highlight selection, filling it orange and blurring it on Hard Light or Overlay; rim light where the light hits hardest, on top of the head and the shoulders.",
+   "page": "https://tips.clip-studio.com/en-us/articles/6415"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rim, bloom and dark scenes: the rim is a thin line of light on the edge opposite the shadow side, on an Add-type layer in a tinted bright colour. Bloom is a flattened copy, blurred and set to Screen or Add with opacity lowered until only the bright areas spill. For a moody high-contrast scene a layer is filled with a dark colour on Multiply and the lit areas are masked out of it, leaving a pool of light on the subject. Chromatic aberration is too strong the moment it is noticeable.",
+   "page": "https://www.styleframe.ai/blog/how-to-render-lighting-and-shadow-anime-in-procreate"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lighting that separates a character from its background: backlight the subject so the silhouette stands out; use two light layers, a rim clipped to the character and a brighter glow layer underneath the character, and blur a duplicate of the rim to strengthen the glow. The character's light is warm, saturated and high in value while shadows are cool, desaturated and low in value. A dark-to-transparent gradient on a burn layer makes a fading shadow that ties the figure to the scene. One dodge mode keeps more of the chosen colour, the Add glow mode is brighter and more washed out.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7156"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Gradient overlays as a relight: the same gradient is applied at higher opacity over the foreground and lower opacity over the background. Night: a night-sky gradient on Color Burn at about 70 percent over the background and on Multiply over the character, finished with a light-blue to dark-blue Overlay gradient; warm tones are cooled with a blue Multiply layer at very low opacity; night edge light is a light blue on a dodge layer. Evening: a low-opacity Overlay with yellow in the light and dark blue in the shadow. Two-colour lighting: a red-to-blue gradient strong on the background, about 30 percent over the characters, then Overlay at about 20 percent. Overlay behaves like Screen in light areas and Multiply in dark ones, which is why it suits gradients.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7344"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Finishing effects from the same guide: a dreamy glow by duplicating the art, blurring it and setting the copy to Lighten at about 50 percent, with a second copy on a dodge mode; character separation by blurring a copy of the character, putting it underneath on Multiply and lowering opacity, which gives a soft dark halo; vignette by airbrushing the corners on a Multiply layer; bokeh as soft low-opacity dots behind the character on a Screen-type layer; specks of light from a splatter brush in yellow on a dodge layer over background and characters; light rays as a low-opacity glow gradient with smudged edges. Dodge modes are kept at low opacity so the glow does not blind.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7344"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Backgrounds that boost the character: keep the background's value clearly away from the subject's (foreground lighter and background darker, or the reverse when the background is nearer the light) and check in greyscale; desaturate the background a little; contrast shape language, sharp background shapes behind a round character; offset the subject from centre with space on the side it moves toward. Depth: distant things have less detail and contrast, with haze between layers; background blur grows as the shot tightens, from slight in a medium-long shot to extreme in a close-up; falling particles go both in front of and behind the character; distant foliage is reduced to plain silhouettes. Background highlights are kept minimal, with flares and dust motes only near the light source.",
+   "page": "https://tips.clip-studio.com/en-us/articles/7156"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A finished chibi illustration walk-through: a 2.5-head body trending toward a sphere, simplifying or exaggerating one signature trait. Skin gets soft shadow at the edges and in recesses, then sharpened cast shadows from hair and clothes; blush is airbrushed lightly on Multiply. Eyes: darker tones inside the iris, a reflected colour block at the bottom of the pupil, shade under the lashes, highlights strengthened last. Hair gets a light gradient over the top before the locks are cut in. Clothing: a gradient over the local colour, a first Multiply shadow, a second darker shadow in greyish purple, highlights and warm tones on Overlay. Line colours are sampled from the highlights, shadows and ambient light. The background is lighter or simpler than the character, and a tone curve brightens the whole at the end.",
+   "page": "https://tips.clip-studio.com/en-us/articles/10486"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model sheet exists so that many drawings look as if one artist made them: it shows head and body from several angles (model rotation), hands and feet, several basic expressions, and written notes on structure, proportion, attire and body language, down to head shape, hair length and the size and position of eyes and mouth. A drawing that follows it is on model, one that departs is off model; how strictly it is enforced varies, and it trades expressiveness against consistency.",
+   "page": "https://en.wikipedia.org/wiki/Model_sheet"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A model pack in six sheets: construction, head turnaround, body turnaround, colour, expressions, poses. The turnaround needs at least front, back, profile and three-quarter. Front and profile are made from the construction drawing; horizontal guide lines are drawn through the eye centres, eyebrows, chin and shoulders; the three-quarter view is sketched between them and adjusted until all views agree, and the back is derived from the front. The body turnaround reuses these with the same guide lines. The expression sheet has about six basics (joy, sadness, anger, surprise, suspicion, boredom) drawn on the same structural base, with eyes, brows and mouth doing most of the work; the pose sheet has at least four or five full-length poses held to the construction sheet's dimensions.",
+   "page": "https://www.clipstudio.net/how-to-draw/archives/164740"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Clothes on a chibi body: clothing lines are extended past the body outline so the outfit looks worn and not painted on, and the garment follows the body's contours so it does not look flat; another page asks for fabric thickness and a few folds even on a tiny body. For a lineless look, colour is painted on a layer clipped over the line art so the original lines are kept.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4870"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Mouth and face detail by mood: for shock or anger the mouth is placed very low so it nearly touches the face outline; a bubbly talkative character gets a big mouth and a shy or low-energy one a small mouth; teeth are omitted unless needed; forward-facing ears sit lower than the eyebrows. As a colouring aid, thin coloured guide lines are drawn inside the outline to mark where light (red) and shadow (blue) will go before filling.",
+   "page": "https://tips.clip-studio.com/en-us/articles/4863"
+  }
+ ],
+ "skills": [
+  {
+   "name": "chibi-head-count-landmark-table",
+   "title": "Pick 2, 2.5 or 3 heads and place every landmark from that row of the table",
+   "vi": "Chọn 2, 2,5 hoặc 3 đầu rồi đặt mọi mốc cơ thể theo đúng hàng của bảng tỉ lệ",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Fix a chibi body's proportions by head count before drawing, and know what has to change when the count changes.",
+   "steps": [
+    "Choose the count from the job: 2 heads for a mascot that mostly stands, 2.5 as the default for acting, 3 when clothes and hands must read.",
+    "Draw the head box and stack the body below it: 1 head of body at 2 heads, 1.5 at 2.5, 2 at 3.",
+    "At 2 heads split the body box in half: top half torso, bottom half legs; elbows and knees sit at the quarter lines.",
+    "At 2.5 heads use neck 1/8 head, torso 3/4 head tall and 3/4 wide, hips 2/3 head wide, legs 1/2 head tall and 1/4 wide.",
+    "At 3 heads use face, torso and legs 1:1:1 with the hips halfway between chin and ground, and allow a slight S-curve and a slimmer body.",
+    "Going shorter, also lower the features on the face, round the eyes and head outline, round the hair ends and remove some clumps and details.",
+    "Judge the balance on the bare body before hair is added, then re-check in two or three other poses."
+   ],
+   "why": "Cuteness comes from the head taking a third to a half of the height; each count has its own consistent set of lengths, and mixing rows (a 3-head body under a 2-head face) is what reads as off.",
+   "pitfalls": [
+    "An ordinary body under a large head, or a defined waist and long torso, looks like a doll.",
+    "A figure that drifts to 3-4 heads: shorten the legs first.",
+    "Hair volume hides a body that is too long or makes a correct one look short.",
+    "Very low counts (under 2) limit posing; enlarge the eyes slightly and lower the centre of gravity if used."
+   ],
+   "tools": [
+    "head-unit grid (four squares per head)",
+    "stacked head boxes"
+   ],
+   "params": {
+    "2_heads": "head 1 : body 1; torso 1/2, legs 1/2; almost no neck",
+    "2.5_heads": "head 1 : body 1.5; neck 1/8, torso 3/4 x 3/4, hips 2/3 wide, legs 1/2 tall x 1/4 wide",
+    "3_heads": "face 1 : torso 1 : legs 1; hips halfway chin to ground",
+    "head_shape": "about 1.1 times as wide as tall",
+    "head_to_torso_alt": "1 : 0.8 with the rest split 1:1 at the waist (second source)"
+   },
+   "requires": [
+    "char-head-height-proportions"
+   ],
+   "evidence": [
+    {"obs": 0, "what": "head is a third to a half of the height"},
+    {"obs": 1, "what": "what 2, 2.5 and 3 heads each allow"},
+    {"obs": 2, "what": "1:1 and 1:1:1 ratios; what changes going shorter"},
+    {"obs": 3, "what": "measured 2.5-head base"},
+    {"obs": 5, "what": "two-head halving construction"},
+    {"obs": 6, "what": "trade-off, bare-body check, test across poses"},
+    {"obs": 7, "what": "1 : 0.8 head to torso"},
+    {"obs": 12, "what": "named mistakes"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "chibi-limb-length-caps",
+   "title": "Cap chibi limbs: fingertips stop at the hips, legs stay near half a head, no drawn joints",
+   "vi": "Giới hạn tay chân chibi: đầu ngón tay dừng ở hông, chân khoảng nửa đầu, không vẽ khớp",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Stop arms and legs looking too long or rubbery on a short body.",
+   "steps": [
+    "Set arm length (shoulder to fingertip) to about 3/4 head at 2.5 heads; check that the hanging fingertip is at the hip line.",
+    "Split the arm 1:1 into upper arm and forearm-plus-hand and keep that split in every pose.",
+    "Keep legs about 1/2 head tall at 2.5 heads (longer only on a 3-head base), with a small gap between them.",
+    "Draw each limb as a short tube that tapers slightly toward a rounded end; keep the thickness family consistent across arms and legs.",
+    "Bend a limb as one soft curve; do not draw an elbow or knee corner.",
+    "End the arm in a mitten about 1/4 head long with at most a small thumb; feet are small ovals or wedges about 1/4 head wide, turned slightly out."
+   ],
+   "why": "On a 2 to 3 head figure the limbs are the first thing to break the proportion: a little extra length reads as an older body, and drawn joints add age and stiffness.",
+   "pitfalls": [
+    "Arms reaching the knees.",
+    "Limbs changing length between poses because no joint rule was fixed.",
+    "Over-defined hands with separate fingers on a 2-head body.",
+    "Long thin tubes with uniform curvature read as rubber hose; keep them short and slightly tapered."
+   ],
+   "tools": [],
+   "params": {
+    "arm_length": "about 0.75 head at 2.5 heads; fingertip at hip line",
+    "upper_to_lower_arm": "1 : 1",
+    "leg": "0.5 head tall, 0.25 head wide at 2.5 heads",
+    "hand": "mitten about 0.25 head",
+    "foot": "about 0.25 head wide"
+   },
+   "requires": [
+    "chibi-head-count-landmark-table"
+   ],
+   "evidence": [
+    {"obs": 3, "what": "leg and foot sizes"},
+    {"obs": 4, "what": "arm length, mitten, fingertips at hips, fixes"},
+    {"obs": 6, "what": "1:1 arm joint rule"},
+    {"obs": 12, "what": "tapering tubes, no elbows or knees, arms above hips"},
+    {"obs": 13, "what": "merged cylinders, merged fingers, consistent thickness"},
+    {"obs": 9, "what": "hand as the narrow end of the arm"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "chibi-face-layout-low-and-measured",
+   "title": "Lay out the chibi face low on the head with measured eye width, gap and mouth",
+   "vi": "Bố trí mặt chibi thấp trên đầu, đo bề rộng mắt, khoảng cách hai mắt và vị trí miệng",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Place features so the face reads cute and the eyes are equal and not cross-eyed.",
+   "steps": [
+    "Put the eye line at or below the middle of the head, leaving the top half for forehead and hair.",
+    "Mark eye, gap, eye along the line before drawing: each eye about 1/4 to 1/3 of head width, the gap between half and one eye width.",
+    "Make the eyes taller than wide, but stop before the face turns flat (about 1.5 times the width is a safe upper start).",
+    "Place the mouth just below the eyes, about halfway to the chin, small, with its corners inside the pupils.",
+    "Omit the nose or use one dot; keep ears small, level with the eyes.",
+    "Put the eyebrows above the eyes, each a little longer than its eye, free to move a long way.",
+    "In three-quarter view narrow the far eye and move it toward the far edge.",
+    "Check that each iris sits the same distance from its inner corner."
+   ],
+   "why": "A large cranium over low features is the baby-face cue; marking widths first avoids the unequal eyes and mismatched iris offsets that the eye notices at once.",
+   "pitfalls": [
+    "Eyes too high: no forehead, the character ages.",
+    "Eyes too close together; or so tall and narrow that the face flattens.",
+    "Unequal iris offsets give a cross-eyed look."
+   ],
+   "tools": [
+    "crosshair on the head",
+    "eye, gap, eye marks"
+   ],
+   "params": {
+    "eye_line": "at to slightly below head midline (lower for fewer heads)",
+    "eye_width": "0.25-0.33 of head width (sources differ)",
+    "eye_gap": "0.5-1.0 eye width (sources differ)",
+    "mouth": "halfway from eye line to chin, about 1/8 head wide at rest"
+   },
+   "requires": [],
+   "evidence": [
+    {"obs": 5, "what": "eyes in the top quarter of the lower half"},
+    {"obs": 9, "what": "low face, brows past the eye, mouth corners under pupils"},
+    {"obs": 10, "what": "eye line, mouth, ears, three-quarter view"},
+    {"obs": 11, "what": "eye size and spacing figures and their disagreement"},
+    {"obs": 7, "what": "eyes not too narrow or too tall"},
+    {"obs": 18, "what": "cross-eyed fault"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "eye-iris-layer-stack",
+   "title": "Colour an eye as a fixed stack: base, dark top, lid shadow band, warm lower pool, highlight on top",
+   "vi": "Tô mắt theo chồng lớp cố định: nền, tối phía trên, dải bóng mí, quầng ấm phía dưới, đốm sáng trên cùng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Give big chibi eyes depth and sparkle with a handful of flat or graded shapes.",
+   "steps": [
+    "Choose four shades of one hue from light to dark; colour the eye outline and lashes with the darkest instead of black.",
+    "Fill the iris with a mid shade.",
+    "Darken the top third (gradient or a flat darker cap), slightly cooler than the base.",
+    "Add a soft shadow band under the upper lash across both the white and the iris, about a third of the eye high.",
+    "Pool a lighter, warmer, more saturated shape in the bottom third; optionally a few short light strokes along the bottom rim.",
+    "Optionally add a small pupil and a few thin darker radial lines in the lower iris.",
+    "Put the main highlight last, above everything including the lash line: near the top edge on the light side, same side in both eyes; for chibi add a second smaller dot lower down on the opposite side.",
+    "Scatter two or three tiny coloured dots near the highlight only on hero close-ups."
+   ],
+   "why": "The lid shades the top of the eyeball and light passing through the iris brightens the bottom, so dark-top, bright-bottom reads as a wet sphere; a single dominant highlight gives a clear light direction.",
+   "pitfalls": [
+    "Several equal highlights look glassy.",
+    "Highlights mirrored left-right instead of on the same side.",
+    "A hard-edged lid shadow reads as eyeliner.",
+    "Pure black lashes and outline look pasted on."
+   ],
+   "tools": [
+    "clipped layers on the iris base",
+    "Multiply, Screen/Add, Overlay"
+   ],
+   "params": {
+    "top_shadow": "top third, Multiply 50-70%",
+    "lower_glow": "bottom third, Screen/Add 30-50%",
+    "saturation_push": "Overlay 20-40% where the glow sits",
+    "white_shadow_band": "about 1/3 of eye height, about 40%",
+    "highlight_size": "about 15% of iris width when calm, 25-30% when surprised or cheerful"
+   },
+   "requires": [
+    "light-eye-catch-light"
+   ],
+   "evidence": [
+    {"obs": 18, "what": "layer stack with modes and percentages"},
+    {"obs": 19, "what": "dark top, radial lines, lash colour, carved highlight, coloured dots"},
+    {"obs": 20, "what": "four-shade chibi eye, lines recoloured"},
+    {"obs": 22, "what": "same-position dots and lower glow"},
+    {"obs": 41, "what": "reflected colour at the bottom, shade under lashes"},
+    {"obs": 10, "what": "dark top, light bottom; large highlight plus smaller one"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "eye-lash-taper-and-lid-crop-by-mood",
+   "title": "Draw the upper lash as one tapered stroke and set the mood by how much lid covers the iris",
+   "vi": "Vẽ mi trên bằng một nét thuôn và chỉnh cảm xúc bằng mức mí che tròng mắt",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make eyes carry expression through lash weight, lid position and highlight size without redesigning the eye.",
+   "steps": [
+    "Draw the upper lash as a single arc, thin at the inner corner and about four times thicker at the outer corner; add two or three short flicks at the outer end.",
+    "Leave the lower lid as a faint short mark or nothing at rest.",
+    "Calm: let the lid hide about a quarter of the iris.",
+    "Surprise: uncover the iris fully and show a sliver of white above it; lighten the lash and enlarge the highlight.",
+    "Anger: hide 35-40% with a straight lid angled down toward the nose; thicken the lash; shrink or remove the highlight.",
+    "Sadness: about 20% crop, drop the outer corner, move the highlight low, show the lower lid softly.",
+    "Joy: about 10% crop and push the lower lid up as a light curve; for full joy replace the eye with an upward arc.",
+    "Apply the same crop to both eyes."
+   ],
+   "why": "The upper lid is the heaviest line on the face and frames the eye; lid crop and highlight size are what the viewer reads as arousal and mood, and they can be changed without touching the iris design.",
+   "pitfalls": [
+    "A closed oval outline of even weight looks dead.",
+    "A full fan of lashes clutters a small face.",
+    "Different crop on the two eyes unless a wink or skew is intended."
+   ],
+   "tools": [],
+   "params": {
+    "lash_taper": "about 1 : 4 inner to outer (3 px to 12 px on a 2000 px canvas)",
+    "crop_calm": "25-30%",
+    "crop_surprised": "0-5%",
+    "crop_angry": "35-40%",
+    "crop_sad": "about 20%",
+    "crop_cheerful": "about 10%, lower lid up about 15%"
+   },
+   "requires": [
+    "face-lid-rest-follow-and-overlap"
+   ],
+   "evidence": [
+    {"obs": 16, "what": "crop and highlight table per mood"},
+    {"obs": 17, "what": "lash taper, flicks, lower lid"},
+    {"obs": 15, "what": "arc eyes for joy, tiny pupils for surprise, eye shape and character"},
+    {"obs": 2, "what": "lower lashes as dots at two heads"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "chibi-blush-and-mouth-placement",
+   "title": "Use blush shapes and mouth size and height as chibi mood controls",
+   "vi": "Dùng má hồng và cỡ, độ cao của miệng làm nút điều khiển cảm xúc chibi",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Add warmth and readable mood to a face that has no nose and tiny features.",
+   "steps": [
+    "Default blush: two soft ovals on the cheeks just below the outer half of each eye, in a muted warm tone, blended into the skin.",
+    "Add one or two small lighter dots on each blush as sparkle, or three short diagonal strokes for an embarrassed blush.",
+    "Rest mouth: small, close under the eyes.",
+    "Open joy: wide open mouth with arc eyes.",
+    "Shock or anger: drop the mouth low until it nearly touches the chin outline.",
+    "Worry: small wavy mouth with brows raised in the middle.",
+    "Scale mouth size to personality: larger for a talkative character, smaller for a shy one; leave out teeth."
+   ],
+   "why": "With the nose gone, blush fills the empty mid-face and signals softness, and mouth height and size are cheap, high-contrast signals at small scale.",
+   "pitfalls": [
+    "Saturated hard-edged blush circles look like stickers.",
+    "A mouth placed too low at rest lengthens the face."
+   ],
+   "tools": [],
+   "params": {
+    "blush": "two blurred ovals plus 1-2 light dots, or 3 diagonal strokes"
+   },
+   "requires": [
+    "face-chibi-readable-simplification"
+   ],
+   "evidence": [
+    {"obs": 15, "what": "expression shorthand and blush lines"},
+    {"obs": 21, "what": "blush circles blurred, lighter dots"},
+    {"obs": 45, "what": "mouth height and size by mood"},
+    {"obs": 8, "what": "blush in place of a nose"},
+    {"obs": 41, "what": "light blush on Multiply"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "hair-chibi-locks-tones-shine-band",
+   "title": "Build chibi hair from five to eight locks, three working tones and one broken shine band",
+   "vi": "Dựng tóc chibi từ năm đến tám lọn, ba sắc độ chính và một dải bóng ngắt quãng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Make hair read as volume with a glossy finish without drawing strands.",
+   "steps": [
+    "Mark landmarks: hairline, parting, where the bangs end, the anchor of any tail.",
+    "Draw the outer hair shape clearly outside the skull.",
+    "Split it into five to eight locks of unequal width; reduce the bangs to about three pointed shapes; round the ends at two heads.",
+    "Fill with a base that is not the brightest or most saturated version of the colour.",
+    "Put a slightly darker, hue-shifted tone on the lower hair, the under-layers and between locks.",
+    "Cut a few darker shadow shapes from the chosen light; keep the darkest tone for a few accents such as behind the neck.",
+    "Lay one curved band of lighter base colour across the crown following the skull's curve, and break it with two or three gaps where locks separate.",
+    "Optionally add a few pure white strokes above the line art on a hero frame."
+   ],
+   "why": "At small size hair is read as one mass with a silhouette; a band that follows the skull tells the eye the mass is round, and gaps keep it from looking like a painted stripe.",
+   "pitfalls": [
+    "Individual strands turn into noise.",
+    "A shine band drawn straight or unbroken flattens the head.",
+    "A base colour already at maximum brightness leaves no room for the shine.",
+    "Hair longer than the body or dragging on the ground."
+   ],
+   "tools": [
+    "clipped shade layers",
+    "glow/dodge layer for shine"
+   ],
+   "params": {
+    "locks": "5-8, bangs about 3 shapes",
+    "tones": "5 picked, base = second lightest, darkest used sparingly",
+    "shine": "lighter version of the base, one band with gaps"
+   },
+   "requires": [
+    "hair-hairline-parting-big-masses",
+    "hair-volume-offset-above-skull"
+   ],
+   "evidence": [
+    {"obs": 14, "what": "5-8 locks, outer shape outside skull, single shine band"},
+    {"obs": 13, "what": "bangs to about three triangles"},
+    {"obs": 21, "what": "five tones and their use"},
+    {"obs": 23, "what": "landmarks, volume, base not too bright, hue-shifted shade, two light layers"},
+    {"obs": 22, "what": "band follows the head with gaps"},
+    {"obs": 41, "what": "light gradient over the top first"},
+    {"obs": 2, "what": "rounded ends, fewer clumps at two heads"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "chibi-costume-three-tier-simplify",
+   "title": "Simplify a costume for chibi by three tiers: silhouette pieces, needed garments, small accents",
+   "vi": "Giản lược trang phục cho chibi theo ba bậc: mảng tạo dáng, món cần có, chi tiết nhỏ",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Keep an outfit recognisable and uncluttered at 2 to 3 heads, including accessories that still read when tiny.",
+   "steps": [
+    "List the outfit's parts and sort them: tier 1 changes the silhouette, tier 2 is a distinct garment the character needs, tier 3 is small personality detail.",
+    "Draw tier 1 first and enlarge it slightly; treat hair as tier 1.",
+    "Add tier 2 as flat blocks of colour with hems that extend a little past the body outline to show thickness.",
+    "Keep only one or two tier-3 items; draw each as a flat silhouette in one colour, shorter and thicker than in reality.",
+    "Rebuild any complex part from about half as many pieces.",
+    "Reduce folds to a few shapes at real stress points (waist, elbow bend, hem); drop buckles, small patterns and seams.",
+    "Limit to two main colours; any extra colour gets a small area.",
+    "Repeat the character's primary shape in the accessories."
+   ],
+   "why": "The style drops fine detail in favour of general shapes and emphasises signature traits; a viewer recognises the character from silhouette pieces and colour blocks, not from trim.",
+   "pitfalls": [
+    "Copying every detail of the full-size design crowds the figure.",
+    "Clothes drawn exactly on the body outline look painted on.",
+    "Thin realistic props vanish next to thick limbs."
+   ],
+   "tools": [],
+   "params": {
+    "part_reduction": "example 7 parts to 4",
+    "main_colours": "2",
+    "tier3_items_kept": "1-2 (heuristic, not from source)"
+   },
+   "requires": [
+    "cloth-folds-from-tension-points"
+   ],
+   "evidence": [
+    {"obs": 13, "what": "three-tier priority, fewer pieces, flat silhouettes"},
+    {"obs": 14, "what": "few colour blocks, drop small folds, thicker props"},
+    {"obs": 27, "what": "two main colours, accessories, repeating shape language"},
+    {"obs": 0, "what": "detail dropped, signature traits emphasised"},
+    {"obs": 44, "what": "lines extend past the body, fabric thickness"},
+    {"obs": 26, "what": "accessories repeat the primary shape"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "appeal-contrast-and-asymmetry-audit",
+   "title": "Audit a design for appeal: size hierarchy, straight against curve, and every pair offset",
+   "vi": "Rà soát sức hút của thiết kế: thứ bậc lớn-vừa-nhỏ, thẳng đối cong, và làm lệch mọi cặp đối xứng",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Turn a correct but bland chibi into one with a readable, attractive design and pose.",
+   "steps": [
+    "Name the dominant shape (usually the head and hair mass), the medium shapes (torso, skirt or coat, a tail of hair) and the small accents (hands, feet, an accessory); make their sizes clearly different.",
+    "For each long contour check it has a straight run against a curve: for example a straighter back against a rounded belly, a straight outer leg against a curved inner one.",
+    "List every left-right pair: eyes, brows, shoulders, hips, hands, feet, hair masses, accessories.",
+    "Offset one member of each pair in the pose by tilt, height, spacing or angle; tilt the head a little off the body's axis.",
+    "Fill the pose black: check the outline alone still says who it is and what the mood is; clear tangents and leave gaps between arm and body.",
+    "Check the negative shapes round the figure are unequal.",
+    "Give the pose an attitude through stance or face; exaggerate one idea only."
+   ],
+   "why": "The eye is drawn to contrast (big versus small, straight versus curved, thick versus thin) and reads mirror symmetry as lifeless; the model sheet stays symmetric, the performance does not.",
+   "pitfalls": [
+    "Evenly sized parts: nothing dominates.",
+    "All curves makes a blob, all straights makes it stiff.",
+    "A neutral stance with a neutral face.",
+    "Asymmetry built into the model itself, which then has to be tracked in every view."
+   ],
+   "tools": [
+    "black silhouette pass"
+   ],
+   "params": {
+    "head_tilt": "3-8 degrees off the body axis as a default (heuristic, not from source)"
+   },
+   "requires": [
+    "char-shape-language-pick",
+    "char-silhouette-test"
+   ],
+   "evidence": [
+    {"obs": 24, "what": "silhouette pass, asymmetry audit, contrast list, symmetry for sheets only"},
+    {"obs": 25, "what": "dominant, subordinate, accent; straights against curves; negative space"},
+    {"obs": 26, "what": "shape meanings, angular on round, lopsided combinations"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "line-chibi-weight-map-round-ends",
+   "title": "Give chibi line art a weight map: heavy silhouette, thin interior, accents at overlaps, gaps in the light, rounded ends",
+   "vi": "Lập bản đồ độ dày nét cho chibi: viền ngoài đậm, nét trong mảnh, nhấn ở chỗ chồng, hở ở phía sáng, đầu nét tròn",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Make the lines themselves show depth and light and suit a round, soft character.",
+   "steps": [
+    "Draw the outer silhouette with the heaviest line.",
+    "Draw face features, hair-lock divisions and folds with clearly thinner lines.",
+    "Thicken the line where one form overlaps another and at the pinch where two strokes meet (under bangs, in a fold, under the chin).",
+    "Thicken lower edges and edges away from the light; thin the edges facing the light and allow small gaps there.",
+    "Break long contours at natural rest points and end each stroke thin so the join disappears.",
+    "Use rounded stroke ends on short marks (mouth, blush strokes, fold ticks) and reserve sharp tapers for hair tips and lashes.",
+    "Give the focal character heavier contours than props and background.",
+    "Let fills run slightly under the lines."
+   ],
+   "why": "Uniform line weight flattens a drawing; weight that follows overlap and shadow gives depth cheaply, and round ends match the round shape language of the style.",
+   "pitfalls": [
+    "A thick outline of the same weight everywhere, including edges that should recede.",
+    "Interior lines as heavy as the silhouette crowd a small face.",
+    "A hairline gap between fill and line."
+   ],
+   "tools": [
+    "pressure or per-point thickness",
+    "vector line-width correction"
+   ],
+   "params": {
+    "ratios": "not given by the pages read; silhouette 1.0, overlaps 0.7, interior 0.4-0.5 of the maximum is a starting map (heuristic, not from source)"
+   },
+   "requires": [
+    "line-weight-hierarchy-cleanup"
+   ],
+   "evidence": [
+    {"obs": 28, "what": "lower edges, foreground heavier, gaps in light, break and thin-tip joins, fill overlap"},
+    {"obs": 29, "what": "thick silhouette, thin interior, rounded ends, thickening where strokes meet"},
+    {"obs": 7, "what": "overlapping lines thicker"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "line-colour-hold-recipes",
+   "title": "Tint each line from the fill it borders: darker and more saturated, softest where the light hits",
+   "vi": "Nhuộm mỗi nét theo màu mảng nó viền: đậm và bão hoà hơn, dịu nhất ở chỗ hứng sáng",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Remove the pasted-on look of black outlines while keeping forms separated.",
+   "steps": [
+    "For each outline take the local fill colour it encloses.",
+    "Derive the line colour by lowering lightness and raising saturation; keep the hue or nudge it toward the shadow colour.",
+    "Use the eye recipe for the face: lash and eye outline in the darkest shade of the iris or hair hue.",
+    "Hold interior lines (hair-lock divisions, folds, mouth, nose dot) closer to the fill than the silhouette line.",
+    "Where the hair outline is held, hold the face's interior lines too so they do not jump out.",
+    "Warm and lighten line segments that stand in direct light; sample from the shadow or ambient colour for lines in shade.",
+    "Apply the scene's glow or grade layers above the lines as well, so lines are relit with the fills."
+   ],
+   "why": "A line that shares the hue of its fill reads as the edge of the form turning away instead of a separate black wire; saturation keeps it from looking grey and dirty.",
+   "pitfalls": [
+    "Lines lightened without added saturation look washed out.",
+    "Holding only some parts leaves the remaining black lines too prominent.",
+    "A line colour so close to the fill that forms merge at small size; keep the silhouette line darkest."
+   ],
+   "tools": [
+    "clipped layer over the line art",
+    "blurred copy of the fills clipped to the lines"
+   ],
+   "params": {
+    "global_tint_example": "reddish grey 6B5563 on Multiply 50% plus 9D738A on Color Burn 70%",
+    "blurred_fill_method": "Gaussian blur strength 12 on the merged fills, then saturation up or luminosity down",
+    "derived_line": "lightness about 45-60% of the fill's, saturation +15-25% (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-coloured-line-art"
+   ],
+   "evidence": [
+    {"obs": 30, "what": "four recipes with values"},
+    {"obs": 31, "what": "shade of the local colour, multi-tone holds, hair and face lines"},
+    {"obs": 20, "what": "eye lines in the darkest iris shade"},
+    {"obs": 34, "what": "lines in direct light recoloured warm"},
+    {"obs": 41, "what": "line colours sampled from highlight, shadow and ambient"},
+    {"obs": 21, "what": "glow layers duplicated above the lines"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cel-shadow-two-tier-shape-design",
+   "title": "Design cel shadows as a few bold shapes in two tinted tiers, each with a named cause",
+   "vi": "Thiết kế bóng cel thành vài mảng lớn với hai bậc màu có sắc, mỗi mảng có nguyên nhân rõ",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Shade a chibi so it gains volume without the clutter of many small shadows.",
+   "steps": [
+    "Fix one light direction for hair, face and clothes.",
+    "Tier 1: place only the big shapes: the fringe's shadow on the forehead, one large shape from jaw to collar, the side of the body and limbs away from the light, under the skirt or coat hem, under each sleeve.",
+    "For each shape name what blocks the light; delete any shape with no blocker.",
+    "Darken the underside of each casting part as well, so cast and form shadow join into one shape.",
+    "Tier 2: inside tier 1 only, add a smaller, darker or more saturated tone where two forms meet and no ambient light enters: under the hair at the neck, under the jaw, at cloth overlaps, between the legs.",
+    "Colour the tiers by temperature: cool violet-blue under warm light, warm brown-magenta under cool light; never grey or black.",
+    "Keep edges hard; soften only the cheek or a glossy surface if at all.",
+    "Leave shadow areas plain and put detail in the lit focal area."
+   ],
+   "why": "Flat shadows are read as shapes, so their design and count matter more than their accuracy; the second tier marks occlusion, which is where real scenes are darkest.",
+   "pitfalls": [
+    "Shading every fold and lock equally.",
+    "A thin line under the chin instead of a mass.",
+    "Removing body shadows when clothes are added.",
+    "Grey shadows that muddy the colours."
+   ],
+   "tools": [
+    "Multiply layer clipped to the flats",
+    "hard brush or lasso fill"
+   ],
+   "params": {
+    "tier1": "Multiply about 50% of a saturated blue-violet as default",
+    "tier2_colour": "greyish purple or a more saturated darker step",
+    "shape_count": "6-10 tier-1 shapes on a whole chibi (heuristic, not from source)"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "light-occlusion-contact-accents"
+   ],
+   "evidence": [
+    {"obs": 32, "what": "two tiers, tinting rule, placement, fewer bolder shapes"},
+    {"obs": 33, "what": "blocker rule, underside rule, neck mass, darkest places"},
+    {"obs": 34, "what": "occluded areas darkest; detail in the lit area"},
+    {"obs": 41, "what": "first shadow then greyish-purple second shadow"},
+    {"obs": 35, "what": "deep violet in back hair and neck"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "cel-night-warm-key-cool-fill-stack",
+   "title": "Light a night shot in order: cool wash, warm key pool, ambient fill in shadow only, saturated edge, tinted rim",
+   "vi": "Chiếu sáng cảnh đêm theo thứ tự: phủ lạnh, vùng sáng ấm, ánh môi trường chỉ trong bóng, mép bão hoà, viền sáng có màu",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Make a small character glow warmly in a cool night scene while staying part of it.",
+   "steps": [
+    "Start from local colours that are a little darker than daytime so lights have headroom.",
+    "Wash character and background with a cool dark tone (Multiply), stronger on the background than on the character.",
+    "Cut the warm key out of that wash: lit planes facing the lamp return to warm, saturated, lighter colour.",
+    "Inside the shadow side add the cool ambient fill as a lighter cool tone on planes facing the sky or snow; leave fully enclosed places (under hair, under chin) without it.",
+    "Run a thin saturated orange-red edge along the light-shadow boundary on the face only.",
+    "Add a thin rim on the edge opposite the key in pale cyan or light blue; on the key side a warmer rim on top of head and shoulders.",
+    "Put a soft warm glow shape under the character layer where the lamp is, and a faint warm bounce on nearby ground.",
+    "Finish with a cool-to-warm gradient overlay, weaker on the character than on the background."
+   ],
+   "why": "Under a warm key the shadows are filled by the cooler sky, and ambient light is only visible where the key is absent; ordering the layers this way keeps the warm pool as the brightest, most saturated thing in frame.",
+   "pitfalls": [
+    "Fill light added on lit areas flattens the key.",
+    "White rim or highlight instead of a tinted one.",
+    "The same wash strength on figure and background loses separation.",
+    "Saturated terminator edge used all over the body."
+   ],
+   "tools": [
+    "Multiply wash with the lit area masked out",
+    "dodge/Add layers for rim and glow",
+    "Overlay gradient"
+   ],
+   "params": {
+    "night_gradient": "about 70% on the background, lighter on the character",
+    "relight_over_character": "about 20-30% when the background gets a strong coloured gradient",
+    "highlight_tint": "pale yellow for warm sources, light cyan for cool"
+   },
+   "requires": [
+    "colour-light-vs-local-night-lamp",
+    "colour-warm-cool-contrast",
+    "cel-shadow-two-tier-shape-design"
+   ],
+   "evidence": [
+    {"obs": 36, "what": "dark Multiply fill with the lit pool masked out; thin tinted rim"},
+    {"obs": 34, "what": "ambient only in shadow, occluded areas none, saturated edge on the face"},
+    {"obs": 35, "what": "darker base, bounce colour from surroundings, rim on head and shoulders"},
+    {"obs": 37, "what": "warm saturated light versus cool desaturated shadow; glow under the character"},
+    {"obs": 38, "what": "night gradients and blue edge light"},
+    {"obs": 22, "what": "tinted highlights"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "finish-gradient-bloom-vignette-pass",
+   "title": "Run a finishing pass: gradient over character, glow on the lit side, bloom, particles, vignette",
+   "vi": "Chạy lượt hoàn thiện: gradient trên nhân vật, quầng sáng phía hứng sáng, bloom, hạt sáng, tối bốn góc",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Lift flat cel colouring to an illustrated look with a small fixed set of overlays.",
+   "steps": [
+    "Per-part gradient: lighten the top of the hair and darken toward the feet or the far side, a small shift over each local colour.",
+    "Glow on the lit side: a soft warm shape over character fills and lines, clipped to the character.",
+    "Whole-frame gradient overlay in the scene's two light colours, weaker over the character than the background.",
+    "Bloom: bright areas only, blurred and added back at low strength.",
+    "Light particles: soft low-opacity discs behind the character, a few sharper specks in front, concentrated near the light source.",
+    "Vignette: darken the corners softly.",
+    "Optional soft dark halo: a blurred darker copy of the character's silhouette directly behind it.",
+    "Check the result once in greyscale and at phone size."
+   ],
+   "why": "Gradients and glow add the slow value change that flat fills lack, bloom and particles say that light is in the air, and vignette plus halo push attention to the figure.",
+   "pitfalls": [
+    "Glow at full strength washes out the colours; keep dodge-type layers low.",
+    "Bloom of the whole image instead of the bright areas turns it milky.",
+    "Particles spread evenly over the frame compete with the character.",
+    "An effect that is noticed as an effect is too strong."
+   ],
+   "tools": [
+    "Overlay gradient",
+    "blurred duplicate on Screen/Add/Lighten",
+    "Multiply airbrush at the corners"
+   ],
+   "params": {
+    "dreamy_copy": "blurred duplicate on Lighten about 50%",
+    "character_vs_background_gradient": "higher on one, lower on the other; night example 70% background",
+    "vignette": "Multiply at corners, strength not given; 10-20% darkening is a start (heuristic, not from source)"
+   },
+   "requires": [
+    "comp-glare-node-threshold-glow",
+    "gp-gradient-fill-color-ramp"
+   ],
+   "evidence": [
+    {"obs": 38, "what": "gradient overlays split between foreground and background"},
+    {"obs": 39, "what": "blurred copy glow, halo, vignette, bokeh, specks, rays"},
+    {"obs": 36, "what": "bloom from a blurred flattened copy"},
+    {"obs": 21, "what": "yellow glow and orange dodge over fills and lines"},
+    {"obs": 41, "what": "gradient over the hair top and over clothing; tone curve at the end"},
+    {"obs": 40, "what": "particles near the light, in front and behind"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "scene-bokeh-blur-and-shape-contrast-behind-character",
+   "title": "Support a small character with a background that differs in value, shape, sharpness and saturation",
+   "vi": "Nâng nhân vật nhỏ bằng nền khác về sắc độ, hình dạng, độ nét và độ bão hoà",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Keep a 2 to 3 head figure the clear subject when it occupies a small part of the frame.",
+   "steps": [
+    "Decide whether the figure is the light shape on dark or the dark on light, and keep the area directly behind it in the opposite value group.",
+    "Use background shapes from the opposite family to the character: straight or pointed shapes behind a round chibi.",
+    "Lower background saturation slightly and keep its highlights few.",
+    "Blur or simplify the background more as the shot tightens: nearly sharp in a wide shot, strongly simplified in a close-up.",
+    "Add out-of-focus light discs behind the character, clustered near the light source, low in opacity, mixed sizes.",
+    "Put a few particles in front of the character too, larger and softer.",
+    "Reduce far elements to flat silhouettes with haze between planes.",
+    "Add a backlight rim or a soft glow behind the figure if the values are still close."
+   ],
+   "why": "Separation comes from difference; when several differences (value, shape family, sharpness, saturation) point the same way the eye finds the figure immediately, even at phone size.",
+   "pitfalls": [
+    "Background value equal to the character's: the figure dissolves.",
+    "Bokeh discs brighter than the character's highlights.",
+    "The same level of detail and sharpness everywhere."
+   ],
+   "tools": [
+    "greyscale check",
+    "Gaussian blur on background planes",
+    "Screen/Add layer for light discs"
+   ],
+   "params": {
+    "blur_by_shot": "medium-long slight, medium more, medium close-up very blurred, close-up extreme (no numbers given)"
+   },
+   "requires": [
+    "scene-background-subordinate-to-character",
+    "colour-character-background-separation"
+   ],
+   "evidence": [
+    {"obs": 40, "what": "value separation, shape contrast, desaturation, blur by shot size, particles, silhouettes"},
+    {"obs": 39, "what": "bokeh, specks, halo"},
+    {"obs": 37, "what": "backlight rim and glow under the character"},
+    {"obs": 41, "what": "background lighter or simpler than the character"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "char-sheet-guide-lines-and-outfit-variants",
+   "title": "Keep a character on model across views, expressions and outfits with shared guide lines and a fixed base",
+   "vi": "Giữ nhân vật đúng mẫu qua các góc nhìn, biểu cảm và trang phục bằng đường dóng chung và phần gốc cố định",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Guarantee that a new outfit or expression changes only what it should.",
+   "steps": [
+    "Make a construction sheet first: head-unit grid, landmark heights, widths, joint rule.",
+    "Draw front and profile from it; rule horizontal guides through eye centres, brows, chin, shoulders, and for the body waist, hips, hem, knees, ground.",
+    "Fit the three-quarter view between them on the same guides; derive the back from the front.",
+    "Draw the expression sheet (about six: joy, sadness, anger, surprise, suspicion, boredom) on one unchanged head base, changing only eyes, brows and mouth.",
+    "Draw four or five full-body poses and measure each against the construction sheet.",
+    "For each outfit, redraw only the costume layers on the same bare body and head; keep hair, face, skin and proportions identical; record each outfit's colours on its own colour sheet and draw its back view to match the front.",
+    "Write the notes down: eye size and position, hair length, which side any asymmetric item is on.",
+    "Check every new drawing by overlaying it on the sheet."
+   ],
+   "why": "Consistency comes from the sheet being the single reference; guide lines carried across views make differences measurable, and separating body from costume keeps an outfit change from leaking into proportions.",
+   "pitfalls": [
+    "Drawing a new outfit from scratch and letting head size or leg length drift.",
+    "Expressions drawn on heads of different sizes.",
+    "Asymmetric details flipped in the back view.",
+    "Dark garments drawn so dark the construction lines cannot be seen on the sheet."
+   ],
+   "tools": [
+    "horizontal guide lines",
+    "construction layer under each view"
+   ],
+   "params": {
+    "views": "front, three-quarter, profile, back",
+    "expressions": "about 6",
+    "poses": "4-5"
+   },
+   "requires": [
+    "char-model-sheet-turnaround",
+    "char-stay-on-model"
+   ],
+   "evidence": [
+    {"obs": 42, "what": "purpose and contents of a model sheet; on and off model"},
+    {"obs": 43, "what": "six sheets, guide lines, expression and pose counts"},
+    {"obs": 27, "what": "outfit turnaround: colour per layer, back matches front, dark colours"},
+    {"obs": 24, "what": "symmetry kept for the sheet"},
+    {"obs": 6, "what": "fixed joint rules; judge on the bare body"},
+    {"obs": 7, "what": "full body drawn under the clothes"}
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "head-count",
+   "def": "A figure's total height expressed in multiples of its own head height; chibi figures use about 2 to 3."
+  },
+  {
+   "name": "super-deformed",
+   "def": "A style that shrinks the body to a third to a half of normal anime proportion, enlarges head and eyes, and drops fine detail while exaggerating signature traits."
+  },
+  {
+   "name": "mitten-hand",
+   "def": "A hand drawn as one rounded block with at most a separate thumb, used when the figure is too small for fingers."
+  },
+  {
+   "name": "lid-crop",
+   "def": "The share of the iris hidden by the upper eyelid; the main control for how alert or intense an eye looks."
+  },
+  {
+   "name": "shine-band",
+   "def": "A single curved, broken strip of lighter colour across the hair that follows the skull and stands for all the hair's specular reflection."
+  },
+  {
+   "name": "big-medium-small",
+   "def": "A hierarchy of one dominant shape, a few subordinate ones and small accents, used so that a design has a clear focus and varied rhythm."
+  },
+  {
+   "name": "straight-against-curve",
+   "def": "Pairing a straight run on one side of a form with a curve on the other, so the form has both structure and softness."
+  },
+  {
+   "name": "colour-hold",
+   "def": "Line art recoloured from black to a colour related to the fill it borders, so the outline sinks into the form."
+  },
+  {
+   "name": "shadow-tier",
+   "def": "One flat tone of shadow; cel colouring uses one main tier and often a second, smaller and darker, inside it for occluded places."
+  },
+  {
+   "name": "ambient-fill",
+   "def": "Light from the sky or surroundings that tints shadow areas; visible only where the key light is absent and missing from fully enclosed places."
+  },
+  {
+   "name": "bloom",
+   "def": "A soft spill of light round bright areas, made by blurring the bright parts of the image and adding them back."
+  },
+  {
+   "name": "on-model",
+   "def": "Drawn in agreement with the character's model sheet in proportion, structure and detail; the opposite is off-model."
+  }
+ ],
+ "apply_to_code": [
+  "Proportion table in head units: store one row per head count and build the template only from it. For 2.5 heads with H = head height: head width 1.1 H; neck 0.125 H; torso 0.75 H wide and tall; hips 0.67 H wide; leg 0.5 H tall and 0.25 H wide; foot 0.25 H wide; arm 0.75 H shoulder to fingertip split 1:1; mitten 0.25 H. Add assertions run on every pose: the fingertip of a hanging arm is not below the hip line, total height is within 3% of 2.5 H, leg length does not exceed 0.5 H (0.67 H on a 3-head row; that value is a heuristic, not from source). Limbs are closed tapered capsules: width at the wrist or ankle about 80% of the width at the root (taper amount heuristic), bent by curving the centre line as one arc with no corner point.",
+  "Face layout constants: eye line at 0.50-0.55 of head height from the top; eye width 0.25-0.30 of head width, eye height 1.3-1.5 times its width, gap 0.6-0.8 eye width (inside the range the sources span); mouth centre halfway from eye line to chin, rest width about 0.12 head width, corners never outside the pupils; no nose or a single dot. Compute both iris centres from the same offset to the inner eye corner so gaze stays parallel. In three-quarter view scale the far eye's width by about 0.7 and shift it toward the far contour (factor heuristic).",
+  "Eye as an ordered stack of closed fills, drawn bottom to top inside the eye-white mask: white; lid-shadow band on the white (top third, cool grey at low alpha); iris base (mid shade); dark cap over the top third of the iris; lighter, warmer, more saturated crescent in the bottom third; optional pupil; upper lash as one stroke whose per-point radius rises about 1:4 from inner to outer corner with two short flicks; then the main highlight (a rounded square or circle about 15% of iris width, 25-30% for surprise or joy) placed up and toward the light on the same side in both eyes, plus one smaller dot on the opposite lower side. The highlight strokes come after the lash in stroke order. Use the hair or iris hue's darkest shade for lash and outline instead of black.",
+  "Expression parameters: add lid_crop (fraction of iris hidden: calm 0.27, surprised 0.0 with white above, angry 0.38 with the lid line tilted down toward the nose, sad 0.2 with the outer corner lowered, cheerful 0.1), lower_lid_raise (0 to 0.15), highlight_scale and mouth_drop (0 at rest to nearly touching the chin for shock or anger) to the pose table, and a blush layer of two soft ovals under the outer half of each eye (radial gradient fill to transparent) with two small light dots, or three short round-capped diagonal strokes for embarrassment. Full joy swaps the eye for an upward arc stroke.",
+  "Hair: generate 5-8 locks of unequal width from the parting, outer contour offset outside the skull; bangs as about three pointed closed shapes. Three fills clipped to the hair mask: base (not the lightest version of the colour), a darker hue-shifted under-tone for back hair and the lower part of each lock, a few darkest accent shapes behind the neck. The shine band is one closed strip following an ellipse arc across the crown, about 6-8% of head height thick (heuristic), cut into three or four segments by gaps at the lock boundaries, coloured as a lighter, slightly warmer version of the base; it must be recomputed from the head's yaw and pitch so it stays wrapped round the skull.",
+  "Line weight map per point: radius = base * w, with w = 1.0 on the outer silhouette, about 0.7 where a stroke marks one body part overlapping another, 0.4-0.5 for interior strokes (face, lock divisions, folds); multiply by about 1.2 on lower edges and edges facing away from the light and 0.7 on edges facing it, and taper the last 10-15% of every stroke toward zero so broken contours join cleanly (all ratios heuristic; the sources give the ordering, not the numbers). Add a short thickened wedge where two strokes meet under the fringe, under the chin and at fold pinches. Use round caps on short marks. Line colour per stroke comes from its fill: same hue, lightness about half, saturation raised; silhouette strokes the darkest, interior strokes one step closer to the fill; strokes on the lit side shifted warm.",
+  "Shadow shapes: allow at most about 6-10 tier-1 shapes per character, each generated from a named occluder (fringe on forehead, head on neck and collar as one mass, sleeve on arm, hem on legs, far-side body strip) and clipped to the receiving part with a layer mask. Tier 2 is drawn only inside tier 1 at contacts: under the hair at the neck, under the jaw, cloth overlaps, between the legs. Colours: tier 1 = fill multiplied by a tinted tone (cool violet-blue under a warm key, warm brown-magenta under a cool key) at roughly half strength; tier 2 = one further darker, more saturated step. Shadow shapes are flat with hard edges; no detail strokes are placed inside them.",
+  "Night lighting order for layers: (1) cool Multiply-style tint on all background layers and a weaker one on the character (layer Tint or a blend layer); (2) lit planes of the character facing the lamp drawn as warm lighter fills clipped to each part; (3) a lighter cool fill on shadow-side planes facing sky or snow, never under hair or chin; (4) a thin saturated orange-red strip along the light-shadow boundary on the face only; (5) rim strips 2-4% of head width (heuristic) along the contour opposite the key in pale cyan and along head top and shoulders in pale yellow; (6) a radial gradient glow object behind the character at the lamp position and a faint warm ellipse on the ground. Highlights and rims are tinted, never pure white.",
+  "Finishing pass as fixed scene objects in front of the orthographic camera: a full-frame gradient plane (two light colours, Overlay-like blend, low opacity, with a second weaker copy masked to the character); a vignette plane with a radial gradient from transparent centre to dark corners at roughly 10-20% (heuristic); 10-20 soft radial-gradient discs of mixed size on a layer behind the character, clustered near the light source, and 3-5 larger fainter ones on a layer in front; a blurred darker copy of the character silhouette placed directly behind it as a halo; compositor glare with a threshold so only highlights, rims and lamps bloom. Render one greyscale thumbnail per shot and assert a clear luminance step between the character's mean value and the patch directly behind it.",
+  "Model and outfit data: keep one bare-body template (proportion row, head, face, hair, skin palette) and express each outfit as a separate list of costume shapes plus its own palette and a three-tier tag per shape; at 2 heads draw tier 1 and 2 and at most two tier-3 items. Hem and cuff contours are offset outward from the body contour by a small thickness so clothes sit on the body. Generate a sheet per outfit automatically (front, three-quarter, profile, back on shared horizontal guides at eye, chin, shoulder, waist, hem, ground, plus six expressions on the identical head) and compare landmark heights between outfits; any difference outside costume shapes is a bug."
+ ],
+ "open_questions": [
+  "Eye width and gap for chibi differ between pages (eye 1/4 to 1/3 of head width; gap from half an eye to one eye). Which values look best for this character at phone size needs a side-by-side render.",
+  "No page read gives numeric line-weight ratios between silhouette, overlap and interior lines for chibi; the ratios in apply_to_code are my starting values.",
+  "The lid-crop and highlight-size table per mood comes from a single tutorial page and could not be confirmed on a second page.",
+  "A detailed written chibi expression chart could not be read: animeoutline.com's 16-expression page and the Envato Tuts+ chibi tutorial both returned HTTP 403.",
+  "Ambient occlusion as a painted accent is described only in general terms (occluded places are darkest); no page gave sizes or opacities for the accent shapes.",
+  "Gradient overlay strengths are given only for a few examples (about 70% on a night background, 20-30% over characters); nothing was found on how strong a per-part gradient on a flat fill should be.",
+  "Bokeh is described as soft low-opacity discs on a Screen-type layer; disc size, count and brightness relative to the character were not given.",
+  "How to reproduce Overlay, Color Burn and Glow Dodge style blends with Grease Pencil layer blend modes (which offer fewer modes) or in the compositor is not covered by these pages.",
+  "Whether a hue-shifted shine band and coloured lines survive H.264 compression at 9:16 phone resolution, or need more contrast than the illustration tutorials use.",
+  "No page addressed how model sheets document several outfits for one character beyond drawing a turnaround per outfit; the body-plus-costume-layer rule in the skill is an inference from the bare-body-first advice."
+ ]
+}

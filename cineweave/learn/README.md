@@ -375,6 +375,19 @@ quy trình trên; phần mới:
 - Bản nét mất khoảng 9 giờ trên máy 4 nhân không GPU. `samples/jingle_loop_render.ipynb` chạy cùng việc này trên Colab,
   lưu khung vào Google Drive để chạy lại thì làm tiếp.
 
+### Bản 2 của việc học: nguồn mở, quy trình mới và ngân hàng ý tưởng
+
+- **Crawler** `tools/crawl.py`: gom hỏi đáp điểm cao qua API chính thức của Stack Exchange thành gói đọc trong
+  `cache/crawl/<chủ-đề>/pack.md` (không commit). `python tools/crawl.py pack <chủ-đề> "tag:grease-pencil;animation" ...`.
+  YouTube và Reddit chặn truy cập tự động, Blender Artists cấm bot AI trong robots.txt, nên không dùng ba nguồn này.
+- **Bảy ghi chú mới** trong `notes/`: ba từ gói hỏi đáp (`doc-qa-*`), bốn từ bài viết (video ngắn, truyện mini và diễn
+  không lời, điệu nhảy, thiết kế chibi và ánh sáng).
+- **Ba quy trình mới** ở `memory/tier3/` (trạng thái `draft`, chưa thực hành): `shortform-episode-hook-beats-reward`,
+  `dance-loop-groove-layers`, `chibi-look-upgrade-pass`.
+- **Ngân hàng ý tưởng** `memory/ideas.json`: 12 ý tập phim cho Sao theo bốn khuôn (vòng nhảy, biến hình, gag ba nhịp,
+  khoảnh khắc ấm áp); mỗi ý có mở đầu, phần thưởng, thứ cần dựng thêm và quy trình dùng. Ý nào người dùng duyệt thì đổi
+  `status` thành `approved`.
+
 ## 4. Cài đặt
 
 ```bash

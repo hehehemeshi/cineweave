@@ -28,6 +28,11 @@ corrections the user already asked for (proportions, arm layering, shading).
 
 ## The flow
 
+0. **Idea.** With no script yet, pick or write an entry in `cineweave/learn/memory/ideas.json` and follow the playbook
+   `shortform-episode-hook-beats-reward` (premise table → beat sheet with seconds → frame-1 hook → reward). A dance uses
+   `dance-loop-groove-layers`; a look upgrade of the character uses `chibi-look-upgrade-pass`. To learn more first:
+   `python tools/crawl.py pack <topic> "tag:..."` builds a read pack from open Q&A; a reader agent turns it into a note
+   (`briefs/reader.md`), then `python -m mem3 build && python -m mem3 train`.
 1. **Recall.** From `cineweave/learn`: `python -m mem3 query "<what the film needs>"` and read the playbooks it
    returns (`memory/tier3/*.md`); `short-film-flow-script-to-final` is the one for this flow.
 2. **Script.** A short table like `studio/short_script.md`: shot, frames (24 per second), camera, action, emotion.

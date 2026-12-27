@@ -1,0 +1,952 @@
+{
+ "source": {
+  "id": "doc:qa-animation-motion",
+  "kind": "doc",
+  "title": "Motion lessons from Stack Exchange Q&A: lag, rolling, ground contact, hose limbs, mirrored cycles, retiming, custom bounces, loops, audio-first lip sync, pacing and export",
+  "channel": "Blender, Video Production and Graphic Design Stack Exchange (user answers, CC BY-SA), read from local crawl packs",
+  "url": "https://blender.stackexchange.com/questions/tagged/animation",
+  "area": "animation",
+  "software_seen": "none seen (text only; answers refer to Blender 2.7x-2.8x, After Effects, ffmpeg, gifsicle, GIMP)",
+  "pages": [
+   "https://blender.stackexchange.com/questions/43373/how-do-i-rig-a-bb-8-robot",
+   "https://blender.stackexchange.com/questions/119677/how-can-i-rig-a-cylinder-so-that-when-its-rotated-its-end-cap-will-not-penetrat",
+   "https://blender.stackexchange.com/questions/116124/how-to-rig-a-cartoon-style-hose-limb-cartoon-arm",
+   "https://blender.stackexchange.com/questions/43720/how-to-mirror-a-walk-cycle",
+   "https://blender.stackexchange.com/questions/36774/copy-animation-from-rig-to-rig",
+   "https://blender.stackexchange.com/questions/14236/low-fps-on-animation-playback",
+   "https://blender.stackexchange.com/questions/47427/how-can-i-modify-the-frame-rate-without-changing-overall-animation-speed",
+   "https://blender.stackexchange.com/questions/74283/how-to-change-the-speed-of-an-animation",
+   "https://blender.stackexchange.com/questions/14402/inserting-frames-into-time-line",
+   "https://blender.stackexchange.com/questions/327/is-it-possible-to-set-a-global-blender-preference-so-that-all-keyframed-motion-i",
+   "https://blender.stackexchange.com/questions/134773/animation-customize-bounce-interpolation",
+   "https://blender.stackexchange.com/questions/40894/how-to-apply-cycles-modifier-in-graph-editor",
+   "https://blender.stackexchange.com/questions/198779/how-may-i-get-a-single-stripe-of-color-to-flow-along-an-object",
+   "https://blender.stackexchange.com/questions/10643/how-can-i-create-a-smooth-looping-animation-for-cloth-simulation",
+   "https://blender.stackexchange.com/questions/196739/how-can-i-get-this-curtain-to-open-and-close-realistically",
+   "https://video.stackexchange.com/questions/10506/in-cartoons-what-is-created-first-video-or-sounds",
+   "https://video.stackexchange.com/questions/7178/whiteboard-animation-how-to-zoom-and-draw-a-motion",
+   "https://video.stackexchange.com/questions/23398/how-do-i-make-this-object-orbit-around-the-center-without-making-it-turn",
+   "https://video.stackexchange.com/questions/14592/footprint-or-breadcrumb-animation",
+   "https://video.stackexchange.com/questions/16641/evolving-lines-with-mirror-effect",
+   "https://video.stackexchange.com/questions/16636/how-do-you-edit-out-pauses-in-youtube-videos",
+   "https://video.stackexchange.com/questions/5833/ogv-format-plays-properly-on-my-computer-but-transcoding-drops-duplicate-fram",
+   "https://video.stackexchange.com/questions/24479/how-to-encode-for-youtube-with-ffmpeg",
+   "https://video.stackexchange.com/questions/5318/how-does-youtube-encode-my-uploads-and-what-codec-should-i-use-to-upload",
+   "https://video.stackexchange.com/questions/19675/is-there-a-way-to-improve-quality-for-videos-with-snow-confetti-lcd-in-backgroun",
+   "https://graphicdesign.stackexchange.com/questions/20908/how-to-remove-every-second-frame-from-an-animated-gif",
+   "https://graphicdesign.stackexchange.com/questions/3152/how-to-make-an-animated-gif-with-a-transparent-background-without-overlap",
+   "https://graphicdesign.stackexchange.com/questions/39613/whats-the-best-way-to-animate-an-illustration-for-the-web"
+  ]
+ },
+ "summary": "Notes from question-and-answer threads, mostly about 3D rigs in Blender, kept only where the idea transfers to a 2D character drawn by code. The useful material is mechanical rather than artistic: making a part lag by following a delayed copy of its parent, spinning a rolling shape from its travel, tilting about the contact edge, bending a limb as one arc, deriving the second side of a cycle by a mirrored half-cycle offset, retiming by scaling key times, building bounces by hand, repeating cycles with offset, and three ways to close a loop (modulo phase, cross-fade, or not looping). The video threads add 'audio first' for lip sync, jump-cut pacing and a concrete upload encode. The packs did not cover frame-rate choice, animating on twos, cutting to music or detailed walk and lip-sync craft, so those remain open.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To make a head trail behind a rolling body when it starts or stops, the answer parents a helper to the body control with a time-delayed follow (Blender's old 'Slow Parent' option): the helper sits where the control was a moment ago, and that delayed position drives the head's tilt around the body centre. Acceleration therefore shows as lag, and no physics simulation has to be baked. (The crawled text stops before the offset values, so no numbers are available.)",
+   "page": "https://blender.stackexchange.com/questions/43373/how-do-i-rig-a-bb-8-robot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A rolling ball is driven from its own travel: the spin angle in radians equals the distance moved divided by the radius, so travelling pi times the radius gives half a turn. The sign is chosen so the top moves in the travel direction. The author adds that combining two such drivers on two axes did not give exact results in later tests, although it looked convincing; a single axis is plain geometry.",
+   "page": "https://blender.stackexchange.com/questions/43373/how-do-i-rig-a-bb-8-robot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the same rig the body copies only the location of a control object instead of being parented to it, which leaves its rotation free for the roll. Position ('where it is') and spin ('how it turns') are kept on separate channels.",
+   "page": "https://blender.stackexchange.com/questions/43373/how-do-i-rig-a-bb-8-robot"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An upright object that tilts about its centre pushes one edge through the floor. The accepted fix is to rotate it about the edge that stays in contact. For things with two contact edges (a foot, a chair, a box) a 'rocker' chain is used: a front pivot and a back pivot, each allowed to rotate only between 0 and 90 degrees in its own direction, so the object can rock either way but never dips below the ground.",
+   "page": "https://blender.stackexchange.com/questions/119677/how-can-i-rig-a-cylinder-so-that-when-its-rotated-its-end-cap-will-not-penetrat"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second answer keeps a tilted object on the ground without trigonometry: after applying the rotation, find the lowest point of the shape in world space and move the object up (or down) by exactly that amount so the lowest point rests on the floor height.",
+   "page": "https://blender.stackexchange.com/questions/119677/how-can-i-rig-a-cylinder-so-that-when-its-rotated-its-end-cap-will-not-penetrat"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three ways are offered for a cartoon 'hose' arm that bends as a smooth curve instead of a hinge: (1) segmented bendy bones (for example 6 segments each for upper and lower arm) whose ease-in and ease-out round the elbow; (2) the same with stretch constraints, so shoulder, elbow and hand can be placed independently and the arm lengthens to reach; (3) the limb follows a spline curve. The elbow is flexed slightly in the rest pose so the solver knows which way to bend, and a pole target fixes where the elbow points.",
+   "page": "https://blender.stackexchange.com/questions/116124/how-to-rig-a-cartoon-style-hose-limb-cartoon-arm"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A walk cycle is built on one side only: the keys of the left limbs are copied and pasted mirrored at the frame where the half cycle ends, so the right side performs the same motion flipped left-to-right and half a cycle later. Doing this by hand with sign changes is called tedious and error-prone.",
+   "page": "https://blender.stackexchange.com/questions/43720/how-to-mirror-a-walk-cycle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A finished animation (an action) can be assigned to a second character if its controls have the same names. Both characters then share one action, so editing it changes both; a single-user copy must be made before giving one of them variations.",
+   "page": "https://blender.stackexchange.com/questions/36774/copy-animation-from-rig-to-rig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 15-second walk was timed while the preview could only reach 16 fps; it looked right there but was much too fast at the 24 fps render rate. Timing has to be judged at the real frame rate, and the advice is to lighten the preview (hide helpers, simplify, bake simulations) until it plays in real time.",
+   "page": "https://blender.stackexchange.com/questions/14236/low-fps-on-animation-playback"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blender's time remapping retimes a whole finished scene without changing fps: an old:new pair of 100:50 makes everything happen in half the frames (twice as fast) and 100:200 makes it last twice as long.",
+   "page": "https://blender.stackexchange.com/questions/47427/how-can-i-modify-the-frame-rate-without-changing-overall-animation-speed"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To speed up a 39-frame walk the accepted answer scales all key times together in the Dope Sheet rather than raising the scene frame rate; changing fps speeds up everything in the file and does not survive export to another program.",
+   "page": "https://blender.stackexchange.com/questions/74283/how-to-change-the-speed-of-an-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Extra time at the head of a shot is made by selecting every key and shifting it (20 frames in the example). A follow-up warns that hidden channels are skipped unless they are made visible first, which leaves parts of the scene out of sync.",
+   "page": "https://blender.stackexchange.com/questions/14402/inserting-frames-into-time-line"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "New keys default to Bezier interpolation: the value barely changes near each key and moves fastest midway. That suits organic moves; for mechanical or constant-speed motion the interpolation is switched to linear, per key or as the default for new curves.",
+   "page": "https://blender.stackexchange.com/questions/327/is-it-possible-to-set-a-global-blender-preference-so-that-all-keyframed-motion-i"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The ready-made Bounce easing cannot be edited (no extra small bounces, no change of decay). Two ways out: stay in Bezier and break the handles ('free') so each ground contact is a sharp V and each arc is shaped by hand, or sample the built-in curve to one key per frame, switch those keys back to Bezier and edit them. The answer notes the real contact moment often falls between whole frames.",
+   "page": "https://blender.stackexchange.com/questions/134773/animation-customize-bounce-interpolation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Cycles curve modifier repeats a set of keys indefinitely and can add the offset between first and last key on every repeat, so a value keeps climbing step after step. To change only a late repeat (the 20th in the question) it must be baked to real keys; baking with a frame step equal to the spacing of the original keys (22 in the answer) avoids a key on every frame. Listed costs: custom handle shapes are lost, all channels are baked on the same frames, and keys are cleaned automatically.",
+   "page": "https://blender.stackexchange.com/questions/40894/how-to-apply-cycles-modifier-in-graph-editor"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A single stripe that runs along a tube and loops: take the coordinate along the tube's length (measured before the tube is bent, so the stripe follows the bend), subtract an animated offset, multiply by a whole number to get that many stripes, take the result modulo 1, and compare it with 0.5 using a tolerance; the tolerance is the stripe width.",
+   "page": "https://blender.stackexchange.com/questions/198779/how-may-i-get-a-single-stripe-of-color-to-flow-along-an-object"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Simulated cloth does not return to its first frame, so the loop jumps. Proposed fix with a cached 100-frame simulation: play two copies of the cache; the first fades its influence from 1 to 0 over frames 95 to 100 while a second copy, started at frame 95, fades from 0 to 1 over the same frames. The asker reported the mesh rotating and scaling during the blend when the two copies were not in the same space.",
+   "page": "https://blender.stackexchange.com/questions/10643/how-can-i-create-a-smooth-looping-animation-for-cloth-simulation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same answer's first choice is simpler: simulate for the whole length of the film and do not loop at all.",
+   "page": "https://blender.stackexchange.com/questions/10643/how-can-i-create-a-smooth-looping-animation-for-cloth-simulation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A curtain that opens realistically does not squash evenly. Each ring is limited to a maximum distance from the next, so pulling the lead ring moves it alone until the gap reaches that limit, then the next ring starts to follow, and so on down the rail; the cloth is pinned at the ring points and hangs between them. Scaling all ring positions together was rejected as looking wrong.",
+   "page": "https://blender.stackexchange.com/questions/196739/how-can-i-get-this-curtain-to-open-and-close-realistically"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In cartoon production either an animatic or the voice track comes first, and final animation is always done to the final audio. Syllables can be located by eye in the audio waveform (software can also suggest mouth shapes); the moments that need a particular mouth shape become keys and the rest is in-betweened.",
+   "page": "https://video.stackexchange.com/questions/10506/in-cartoons-what-is-created-first-video-or-sounds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In whiteboard stop-motion a moving drawing is erased and drawn again in a new place for every frame. Looking frame by frame, the line's thickness and straightness differ slightly each time, which is what shows that it was redrawn.",
+   "page": "https://video.stackexchange.com/questions/7178/whiteboard-animation-how-to-zoom-and-draw-a-motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a smooth camera move over artwork the answers suggest shooting larger than the delivery size (1920x1080 for a 1280x720 film, or still photos for more) and doing the pan and zoom as a crop afterwards. A drawing recorded at 5 frames per second and played at 30 runs six times faster than life.",
+   "page": "https://video.stackexchange.com/questions/7178/whiteboard-animation-how-to-zoom-and-draw-a-motion"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To orbit an item around a centre without it turning, parent it to a rotating null at the centre and give the item a rotation equal to minus the parent's rotation; its own orientation then stays fixed while its position circles.",
+   "page": "https://video.stackexchange.com/questions/23398/how-do-i-make-this-object-orbit-around-the-center-without-making-it-turn"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Footprint or breadcrumb trail: marks appear one after another along a path, never move once placed, and fade out by transparency as they age (a 'string of pearls' that drags along is explicitly not wanted). One answer duplicates a shape along the path and animates the number of copies.",
+   "page": "https://video.stackexchange.com/questions/14592/footprint-or-breadcrumb-animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A line that grows across the screen looks smooth when it tapers: narrow at the advancing tip and gradually wider behind it.",
+   "page": "https://video.stackexchange.com/questions/16641/evolving-lines-with-mirror-effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Jump cuts remove dead pauses so the pace stays high and attention is held. The answers insist it is done by hand, because some silent moments carry a gesture, a face or a dramatic pause and must stay, and because shots may be reordered for the story. To avoid clicks at each cut, only the audio gets a short transition; the picture cuts hard.",
+   "page": "https://video.stackexchange.com/questions/16636/how-do-you-edit-out-pauses-in-youtube-videos"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A screen recording at 15 fps with 22050 Hz audio lost sync and dropped duplicate (still) frames when transcoded. The answers blame the unusual frame and sample rates; forcing the frame rate explicitly and using the yuv420p pixel format produced a file that stayed in sync.",
+   "page": "https://video.stackexchange.com/questions/5833/ogv-format-plays-properly-on-my-computer-but-transcoding-drops-duplicate-fram"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An ffmpeg recipe for an upload master: H.264 (libx264) at CRF 18, pixel format yuv420p, a key frame forced every half second, at most 2 consecutive B-frames, AAC stereo audio at 48 kHz, and the 'faststart' flag so the index sits at the front of the file.",
+   "page": "https://video.stackexchange.com/questions/24479/how-to-encode-for-youtube-with-ffmpeg"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The video site re-encodes every upload, so the upload is treated as a master: suggested H.264 bitrates are about 4-5 Mbit/s for 720p, 8-9 for 1080p and 15-25 for 4K, and flat 'cartoon' pictures with few colours can use much less. A second thread says CRF 18 is roughly visually lossless and constant-quality encoding is preferable to a fixed bitrate.",
+   "page": "https://video.stackexchange.com/questions/5318/how-does-youtube-encode-my-uploads-and-what-codec-should-i-use-to-upload"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Falling snow, confetti or a flickering screen in the background is hard to compress: it takes most of the available bitrate and the main subject turns soft. Remedies given: a higher or variable bitrate, less of the busy material in frame, a tighter framing so the subject fills more of the picture, and uploading at a higher resolution because the site gives larger formats more bitrate.",
+   "page": "https://video.stackexchange.com/questions/19675/is-there-a-way-to-improve-quality-for-videos-with-snow-confetti-lcd-in-backgroun"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Dropping every second frame of an animation halves its file size and its frame count. With GIFs the frames must first be 'unoptimised' so each one is a complete picture, because optimised frames store only the difference from the previous frame.",
+   "page": "https://graphicdesign.stackexchange.com/questions/20908/how-to-remove-every-second-frame-from-an-animated-gif"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Transparent animation frames must replace one another; if they are stacked, the previous drawing stays visible under the new one.",
+   "page": "https://graphicdesign.stackexchange.com/questions/3152/how-to-make-an-animated-gif-with-a-transparent-background-without-overlap"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a detailed or long animation that needs no interaction, video is the recommended delivery format; GIFs of the same content run to several megabytes and are commonly served as video instead.",
+   "page": "https://graphicdesign.stackexchange.com/questions/39613/whats-the-best-way-to-animate-an-illustration-for-the-web"
+  }
+ ],
+ "skills": [
+  {
+   "name": "anim-lag-delayed-follow-helper",
+   "title": "Make a part lag by following where its parent was a moment ago",
+   "vi": "Cho một bộ phận trễ lại bằng cách bám theo vị trí cũ của phần dẫn",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Head, hat, bag or pom-pom that should trail when the body starts moving and catch up when it stops, without simulation.",
+   "steps": [
+    "Keep the driver (body) position as a function of frame.",
+    "Sample that function a few frames earlier to get a delayed position for the follower.",
+    "Use the difference between the delayed and the current position to tilt or shift the follower about its attachment point.",
+    "When the driver holds still the difference shrinks to zero and the follower settles on its own."
+   ],
+   "why": "Lag proportional to recent movement is what acceleration looks like; a delayed copy of the motion gives it for free and stays deterministic.",
+   "pitfalls": [
+    "A constant offset is not lag: it must vanish when the driver stops.",
+    "Too long a delay detaches the part from the body."
+   ],
+   "tools": [
+    "Blender (old versions): Slow Parent",
+    "Copy Location constraint"
+   ],
+   "params": {
+    "delay": "not given in the pack; 2-4 frames at 24 fps is a starting point (heuristic, not from source)"
+   },
+   "requires": [
+    "anim-overlap-chain-offset",
+    "anim-follow-through-drag-settle"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "delayed-follow helper drives head tilt"
+    },
+    {
+     "obs": 2,
+     "what": "location and rotation on separate channels"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-roll-angle-from-distance",
+   "title": "Spin a rolling shape by distance travelled divided by radius",
+   "vi": "Quay vật lăn theo quãng đường chia bán kính",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Balls, wheels, snowballs and rolling props whose spin must match their travel so they do not skate.",
+   "steps": [
+    "Measure the distance travelled along the ground since the start.",
+    "Angle in radians = distance / radius; turn opposite to the travel direction on screen (clockwise when moving right).",
+    "Drive position and rotation separately so the roll never disturbs the path.",
+    "To keep a rider or label upright on an orbiting item, counter-rotate it by minus the parent rotation."
+   ],
+   "why": "A rolling circle lays its circumference on the ground; any other ratio reads as slipping.",
+   "pitfalls": [
+    "Mixing degrees and radians.",
+    "Two-axis rolling built from two independent drivers is only approximate."
+   ],
+   "tools": [
+    "Blender: driver on rotation from location",
+    "After Effects: expression parent rotation * -1"
+   ],
+   "params": {
+    "angle": "theta = d / r (radians); d = pi*r is half a turn"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "angle = distance / radius"
+    },
+    {
+     "obs": 2,
+     "what": "separate location from spin"
+    },
+    {
+     "obs": 22,
+     "what": "counter-rotation keeps orientation"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-tilt-about-contact-edge",
+   "title": "Tilt a grounded shape about its contact edge, or re-seat it on its lowest point",
+   "vi": "Nghiêng vật quanh mép chạm đất, hoặc đặt lại theo điểm thấp nhất",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "A character, boot, box or tree that leans or rocks while standing on the ground line.",
+   "steps": [
+    "Decide which edge stays on the ground for this lean (toe side or heel side).",
+    "Rotate about that edge, not about the centre.",
+    "For rocking both ways use two pivots and clamp each to its own half range.",
+    "Or: rotate freely, then find the lowest point and shift the whole shape so that point sits on the ground height."
+   ],
+   "why": "Rotation about the centre lowers one corner below the floor; the eye reads that as sinking or floating.",
+   "pitfalls": [
+    "Switching pivot mid-move without matching position causes a pop."
+   ],
+   "tools": [
+    "Blender: pivot bones with Limit Rotation 0-90",
+    "scripted lowest-point lift"
+   ],
+   "params": {
+    "pivot_range": "0 to 90 degrees per pivot"
+   },
+   "requires": [
+    "scene-figure-scale-on-ground-plane"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "rocker with front and back pivots"
+    },
+    {
+     "obs": 4,
+     "what": "lift by lowest point"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "char-rubber-hose-limb-arc",
+   "title": "Bend a cartoon limb as one smooth arc with an optional stretch",
+   "vi": "Uốn tay chân kiểu ống cao su thành một cung trơn, có thể giãn",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Simple or chibi characters whose arms and legs read better as soft curves than as hinged segments.",
+   "steps": [
+    "Place shoulder, elbow hint and hand.",
+    "Run a smooth curve through them with eased ends so the bend spreads along the limb.",
+    "Keep a slight default flex so the bend direction is never ambiguous.",
+    "Let the hand target pull the limb longer than rest length when a pose needs the reach."
+   ],
+   "why": "A distributed bend keeps the silhouette clean; a small rest bend avoids the limb flipping.",
+   "pitfalls": [
+    "A perfectly straight rest limb can bend the wrong way.",
+    "Unlimited stretch breaks proportions."
+   ],
+   "tools": [
+    "Blender: Bendy Bones, Stretch To, Spline IK"
+   ],
+   "params": {
+    "segments": "6 per limb section in the example",
+    "stretch_limit": "not in source; up to about 1.15x is a cautious start (heuristic, not from source)"
+   },
+   "requires": [
+    "char-construct-from-volumes"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "three hose-limb setups"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-mirror-side-half-cycle-offset",
+   "title": "Author one side of a cycle and derive the other mirrored, half a cycle later",
+   "vi": "Làm một bên của chu kỳ rồi lấy bên kia bằng đối xứng, lệch nửa chu kỳ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Walks, runs, skips and arm swings where left and right repeat the same motion in opposition.",
+   "steps": [
+    "Key only the left arm and leg for a full cycle.",
+    "Obtain the right side by reading the left-side values at phase + 0.5 and flipping the left-right sign.",
+    "If two characters share a cycle, copy it before giving one of them a variation."
+   ],
+   "why": "It halves the work and guarantees both steps match.",
+   "pitfalls": [
+    "Exact mirroring gives a mechanical, twinned walk; add small asymmetries afterwards.",
+    "A shared cycle edited for one character changes the other."
+   ],
+   "tools": [
+    "Blender: Paste mirrored keyframes (Shift+Ctrl+V)",
+    "Action Editor"
+   ],
+   "params": {
+    "phase_offset": "0.5 cycle"
+   },
+   "requires": [
+    "anim-walk-cycle-frame-layout"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "mirrored paste at the half-cycle frame"
+    },
+    {
+     "obs": 7,
+     "what": "shared action and single-user copy"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-retime-scale-keys-check-true-fps",
+   "title": "Retime by scaling key times, and judge timing only at the real frame rate",
+   "vi": "Đổi nhịp bằng cách co giãn thời điểm key, và chỉ duyệt nhịp ở đúng tốc độ khung",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "An action that feels too slow or fast, or a shot that needs extra frames at the head.",
+   "steps": [
+    "Preview at the delivery frame rate; lighten the scene until it plays in real time.",
+    "To change speed multiply all key times by new/old about a fixed start frame; leave fps alone.",
+    "To add a lead-in add the same number of frames to every key, including hidden ones.",
+    "After scaling, snap keys back to whole frames and re-check contacts."
+   ],
+   "why": "Frame rate is a property of the delivery; durations are the animation. Changing fps to fix one action changes everything.",
+   "pitfalls": [
+    "Timing approved in a slow preview is too fast in the render.",
+    "Forgetting channels when shifting."
+   ],
+   "tools": [
+    "Blender: Dope Sheet S / G",
+    "Render settings > Dimensions > Time Remapping (old / new)"
+   ],
+   "params": {
+    "remap_examples": "100:50 doubles speed, 100:200 halves it"
+   },
+   "requires": [
+    "anim-timing-first-then-spacing"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "16 fps preview misled timing"
+    },
+    {
+     "obs": 9,
+     "what": "old:new remap"
+    },
+    {
+     "obs": 10,
+     "what": "scale keys rather than fps"
+    },
+    {
+     "obs": 11,
+     "what": "shift every key"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-custom-bounce-subframe-contact",
+   "title": "Build bounces by hand with sharp contact keys; do not trust a preset",
+   "vi": "Tự dựng đường nảy với key chạm đất nhọn, không dựa vào preset",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Any bounce that needs its own count, decay or extra small hops.",
+   "steps": [
+    "Place a key at every ground contact and every apex.",
+    "Make contacts sharp (velocity reverses instantly) and apexes smooth.",
+    "Allow contact times to fall between frames: compute height from continuous time and sample per frame.",
+    "Use linear interpolation only for mechanical, constant-speed parts."
+   ],
+   "why": "Preset bounce easings fix the number and decay of bounces; hand-built curves follow the planned arcs.",
+   "pitfalls": [
+    "Rounded contact makes the ball look as if it sinks into the ground.",
+    "Snapping every contact to a whole frame distorts the rhythm of short bounces."
+   ],
+   "tools": [
+    "Blender Graph Editor: free handles; sample keyframes"
+   ],
+   "params": {
+    "contact": "sharp V, apex smooth"
+   },
+   "requires": [
+    "anim-bounce-plan-arcs-and-frames",
+    "anim-bounce-decay-restitution"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "preset bounce cannot be customised"
+    },
+    {
+     "obs": 12,
+     "what": "Bezier default versus linear"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-cycle-offset-repeat-then-bake",
+   "title": "Repeat a cycle with accumulating offset, and bake only when one repeat must differ",
+   "vi": "Lặp chu kỳ có cộng dồn độ lệch, chỉ bake khi một lần lặp cần khác đi",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Travelling walks, climbing, or any repeated action that advances each time.",
+   "steps": [
+    "Define one cycle and the offset between its last and first key.",
+    "For repeat k add k times the offset to the cycle value.",
+    "Keep it procedural while every repeat is identical.",
+    "When one repeat needs a change, expand to explicit keys at the cycle key spacing and edit only that repeat."
+   ],
+   "why": "Procedural repeats stay editable in one place; baking early multiplies the work.",
+   "pitfalls": [
+    "Baking on every frame makes later edits impractical.",
+    "Baking discards hand-shaped easing."
+   ],
+   "tools": [
+    "Blender: F-Curve Cycles modifier (Repeat with Offset)",
+    "Bake Action with frame step"
+   ],
+   "params": {
+    "bake_step": "equal to the spacing of the original keys (22 in the example)"
+   },
+   "requires": [
+    "anim-walk-in-place-vs-travelling"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "cycles modifier with offset and baking"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "fx-travelling-band-modulo-loop",
+   "title": "Run a stripe or pulse along a shape with a modulo phase",
+   "vi": "Cho một vạch sáng chạy dọc hình bằng pha modulo",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Chasing lights on a string, a glint running along a ribbon, energy pulses that must loop.",
+   "steps": [
+    "Give every point a position u from 0 to 1 along the unbent length.",
+    "phase = (u - t/period) * count modulo 1, with count a whole number.",
+    "Light the point when phase is within a tolerance of 0.5.",
+    "Make the loop length a whole number of periods."
+   ],
+   "why": "Modulo makes the band re-enter as it leaves, so the loop closes exactly.",
+   "pitfalls": [
+    "A fractional count leaves a visible seam.",
+    "Measuring u after bending skews the band."
+   ],
+   "tools": [
+    "Blender shader: Generated coordinate, Math Modulo, Compare"
+   ],
+   "params": {
+    "band_width": "tolerance around 0.5",
+    "count": "integer"
+   },
+   "requires": [
+    "fx-loop-closure",
+    "fx-fairy-lights-patterns"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "stripe by subtract, multiply, modulo, compare"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "anim-loop-crossfade-tail-into-head",
+   "title": "Close a non-repeating motion by cross-fading its tail into its head",
+   "vi": "Khép vòng một chuyển động không tuần hoàn bằng cách hoà đoạn cuối vào đoạn đầu",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Noise-driven or simulated motion (flag, scarf, hair in wind) that must loop.",
+   "steps": [
+    "Generate more motion than the loop length.",
+    "Over the last few frames blend from the current pass to a second pass that restarts there.",
+    "Blend both passes in the same coordinate space.",
+    "If no loop is really needed, generate the full length instead."
+   ],
+   "why": "A short blend hides the mismatch between last and first frame.",
+   "pitfalls": [
+    "Blending in different spaces makes the shape swell or turn.",
+    "Too short a blend still pops."
+   ],
+   "tools": [
+    "Blender: two Mesh Cache modifiers with keyed influence"
+   ],
+   "params": {
+    "blend": "5 frames out of 100 in the example"
+   },
+   "requires": [
+    "fx-loop-closure"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "two caches cross-faded over frames 95-100"
+    },
+    {
+     "obs": 17,
+     "what": "simulate full length instead"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "anim-sequential-pull-max-gap",
+   "title": "Drag a row of items one after another with a maximum-gap rule",
+   "vi": "Kéo một dãy vật lần lượt theo quy tắc khoảng cách tối đa",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Curtain rings, a string of beads or lights, a train of toys, a scarf tip pulled by its base.",
+   "steps": [
+    "Move the lead item by keys.",
+    "For each next item: if it is farther than the maximum gap from the one before, pull it to exactly that gap; otherwise leave it.",
+    "Hang the connecting shape (cloth, string) between the items."
+   ],
+   "why": "Items start moving one by one as slack is taken up, which reads as a real connected chain.",
+   "pitfalls": [
+    "Scaling all positions together moves everything at once and looks mechanical."
+   ],
+   "tools": [
+    "Blender: Limit Distance constraint, vertex hooks"
+   ],
+   "params": {
+    "gap": "the rest spacing of the items"
+   },
+   "requires": [
+    "anim-overlap-chain-offset"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "rings limited to a maximum distance"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "lipsync-audio-first-waveform-keys",
+   "title": "Record audio first and key mouths on syllables read from the waveform",
+   "vi": "Thu tiếng trước rồi đặt key miệng theo âm tiết đọc từ dạng sóng",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Any shot with speech or singing.",
+   "steps": [
+    "Lock the final audio (or at least an animatic with scratch audio) before animating.",
+    "Mark the frame of each syllable from the waveform peaks.",
+    "Put the matching mouth shape on those frames.",
+    "Fill the frames between with in-betweens or holds."
+   ],
+   "why": "Animation can follow sound exactly; sound cannot be bent to finished drawings.",
+   "pitfalls": [
+    "Animating to a temporary track that later changes length."
+   ],
+   "tools": [
+    "audio waveform view",
+    "automatic phoneme detection tools"
+   ],
+   "params": {},
+   "requires": [
+    "lipsync-mouth-chart-minimal-set",
+    "lipsync-timing-hold-lead-skip"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "audio or animatic first; syllables from the waveform"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "fx-footprint-trail-spawn-and-fade",
+   "title": "Leave a trail of marks that appear in sequence, stay put and fade by age",
+   "vi": "Để lại vệt dấu hiện lần lượt, đứng yên và mờ dần theo tuổi",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Footprints in snow, sparkle trails, dotted route lines.",
+   "steps": [
+    "Fix the mark positions along the path in advance.",
+    "Show mark i from its birth frame.",
+    "Set opacity from age and remove the mark when it reaches zero.",
+    "For a growing line, keep the tip thin and widen behind it."
+   ],
+   "why": "Marks that do not move read as left behind; marks that slide read as attached to the mover.",
+   "pitfalls": [
+    "Animating the positions of the marks."
+   ],
+   "tools": [
+    "array along a path with animated count",
+    "stroke taper"
+   ],
+   "params": {
+    "fade": "by alpha, not by colour blend"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "marks appear, stay, fade"
+    },
+    {
+     "obs": 24,
+     "what": "tapered growing line"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "edit-jump-cut-keep-meaningful-pauses",
+   "title": "Cut dead air for pace but keep pauses that carry acting",
+   "vi": "Cắt khoảng lặng chết để giữ nhịp nhưng giữ lại khoảng dừng có diễn xuất",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Tightening a short film in the edit.",
+   "steps": [
+    "Mark every stretch where nothing changes.",
+    "Remove it unless it holds a gesture, a look or a deliberate beat.",
+    "Cut the picture hard; give the sound a very short fade across each cut."
+   ],
+   "why": "Pace holds attention, but a pause with intent is content.",
+   "pitfalls": [
+    "Automatic silence removal deletes dramatic pauses.",
+    "Audio clicks at hard cuts."
+   ],
+   "tools": [
+    "video editor with unlinked audio"
+   ],
+   "params": {},
+   "requires": [
+    "anim-holds-and-moving-holds"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "jump cuts done by hand; audio-only transition"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "pipeline-h264-upload-master",
+   "title": "Encode the upload as a high-quality H.264 master at a standard frame rate",
+   "vi": "Xuất bản gốc H.264 chất lượng cao ở tốc độ khung chuẩn để tải lên",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Final export of a film for a video site that will re-encode it.",
+   "steps": [
+    "Render at a standard frame rate and state it explicitly when encoding.",
+    "Encode with constant quality rather than a fixed bitrate.",
+    "Use the yuv420p pixel format, 48 kHz stereo AAC audio and the faststart flag.",
+    "Treat the file as a master: quality above what looks necessary today."
+   ],
+   "why": "Every re-encode loses detail, so the first encode should lose as little as possible; odd rates cause drift.",
+   "pitfalls": [
+    "Unusual frame or sample rates lose sync.",
+    "Still frames dropped as duplicates."
+   ],
+   "tools": [
+    "ffmpeg: -c:v libx264 -crf 18 -bf 2 -vf format=yuv420p -force_key_frames expr:gte(t,n_forced/2) -c:a aac -ar 48000 -movflags +faststart"
+   ],
+   "params": {
+    "crf": "18",
+    "keyframe_interval": "0.5 s",
+    "bitrate_guide": "4-5 Mbit/s 720p, 8-9 Mbit/s 1080p, 15-25 Mbit/s 4K; flat cartoon needs less"
+   },
+   "requires": [
+    "pipeline-video-colour-range-and-tags"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "recipe"
+    },
+    {
+     "obs": 28,
+     "what": "site re-encodes; bitrates; CRF 18"
+    },
+    {
+     "obs": 26,
+     "what": "non-standard rates drift"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "pipeline-particle-density-vs-bitrate",
+   "title": "Budget busy particles against compression",
+   "vi": "Cân lượng hạt chuyển động với sức nén video",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Shots with snowfall, confetti, sparkles or flicker behind the character.",
+   "steps": [
+    "Keep fine moving particles sparse, or confine them to part of the frame.",
+    "Frame tighter so the character occupies more of the picture.",
+    "Upload at a larger resolution to get a higher bitrate tier."
+   ],
+   "why": "Random motion everywhere cannot be predicted by the encoder, so it takes the bits the character needs.",
+   "pitfalls": [
+    "A beautiful dense snowfall that turns the face blocky after upload."
+   ],
+   "tools": [
+    "variable or constant-quality bitrate"
+   ],
+   "params": {},
+   "requires": [
+    "fx-snow-depth-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "snow and confetti consume bitrate"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "delayed-follow",
+   "def": "A follower placed where its driver was a short time earlier, so that its offset is proportional to recent motion and vanishes at rest."
+  },
+  {
+   "name": "rolling-without-slipping",
+   "def": "Spin angle in radians equals distance travelled divided by radius."
+  },
+  {
+   "name": "contact-pivot",
+   "def": "The point or edge of a grounded object that stays on the floor and about which it must rotate."
+  },
+  {
+   "name": "rubber-hose-limb",
+   "def": "A limb drawn as one smooth curve without a hard joint, optionally stretching to reach."
+  },
+  {
+   "name": "time-remap",
+   "def": "Rescaling when things happen (old frames to new frames) without changing the frame rate."
+  },
+  {
+   "name": "free-handle",
+   "def": "A curve handle whose two sides are independent, allowing a sharp corner such as a bounce contact."
+  },
+  {
+   "name": "cycle-with-offset",
+   "def": "A repeated key pattern in which each repeat starts from the value where the previous one ended."
+  },
+  {
+   "name": "modulo-phase",
+   "def": "A position-minus-time value wrapped to 0-1, used to make a pattern travel and loop exactly."
+  },
+  {
+   "name": "loop-crossfade",
+   "def": "Blending the end of a motion into its beginning so the last frame leads into the first."
+  },
+  {
+   "name": "jump-cut",
+   "def": "A hard cut inside one continuous take that removes time to raise the pace."
+  },
+  {
+   "name": "constant-quality-encoding",
+   "def": "Encoding to a quality target (CRF) and letting the bitrate vary with picture complexity."
+  }
+ ],
+ "apply_to_code": [
+  "Lag: store the root position per frame; for head, hat pom-pom and scarf end compute d = root(f - k) - root(f) with k = 2-4 frames (heuristic, not from source) and add a tilt or shift proportional to d. Because d is zero whenever the root has been still for k frames, no extra settle keys are needed for small moves.",
+  "Rolling props (snowball, wheel, ornament): rotation = -(x - x0) / r radians, computed in the same function that sets x, never keyed separately. For a label or face that must stay upright on an orbiting object, subtract the parent angle.",
+  "Ground contact when the pose table leans the body: after building all outline points for the frame, take y_min of the feet shapes and translate the whole character by (ground_y - y_min). For a deliberate rock, rotate about the toe point for forward lean and the heel point for backward lean, each clamped to its own sign.",
+  "Limbs: generate each arm and leg as a quadratic or cubic Bezier through shoulder, a bend control and hand instead of two straight segments; keep the bend control at least a small fixed distance off the straight line so the curve never flips; allow hand targets to lengthen the limb a little.",
+  "Cycles: define pose(phase) for the left side only; right side = mirror(pose((phase + 0.5) % 1)). A travelling walk adds stride * floor(cycles) to root x. Emit explicit per-frame poses only for the one cycle that needs a custom change.",
+  "Retiming: keep every pose time in the table as seconds or as a fraction of the action, convert to frames with the scene fps at draw time, and scale those times to retime; do not change scene fps to fix one action. Review renders must play at the delivery fps.",
+  "Bounces: compute height from continuous time with contact times as real numbers (not rounded), then sample per frame; this keeps short late bounces from collapsing onto the same frame. No easing through the contact: velocity flips sign there.",
+  "Chasing lights and glints: brightness_i = 1 if abs(((u_i - f / period) * n) % 1 - 0.5) < w else 0, with integer n and loop length a multiple of period.",
+  "Looping wind noise on hair or scarf: evaluate noise for L + b frames and for the last b frames output mix(noise(f), noise(f - L), (f - (L - b)) / b); b = 5 of 100 in the source example.",
+  "Strings of items (fairy lights being pulled, curtain, beads): iterate from the lead item and clamp each follower to a maximum distance from the previous one, per frame, then draw the connecting curve through the resulting points.",
+  "Export: ffmpeg with libx264 CRF 18, yuv420p, 48 kHz AAC, faststart, explicit -r equal to the scene fps. Keep snowfall sparse or in depth tiers so compression does not soften the face."
+ ],
+ "open_questions": [
+  "The packs contain nothing on choosing 24 versus 30 versus 60 fps, or on animating on twos inside a 60 fps file; the only related facts are 'judge timing at the true rate' and 'dropping every second frame halves the rate'.",
+  "Nothing on cutting to music or beat-matching was present (the only editing answer is about jump cuts in talking videos).",
+  "No walk-cycle weight, overlap or lip-sync mouth-shape content beyond mirroring a cycle and 'audio first'.",
+  "What delay and gain make a delayed-follow head lag read well on a chibi with a large head? The source text was cut before its numbers.",
+  "The remark 'keep the keyframe interval under 5' in one answer has no unit; the half-second key frame recipe was used instead."
+ ]
+}

@@ -1,0 +1,936 @@
+{
+ "source": {
+  "id": "doc:qa-grease-pencil-practice",
+  "kind": "doc",
+  "title": "Grease Pencil in practice: questions and answers on line thickness, fills and materials, colour in renders, cuts, camera cadence and the Python API (Blender Stack Exchange)",
+  "channel": "Blender Stack Exchange (user content, CC BY-SA; read from a local pack fetched through the official API)",
+  "url": "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames",
+  "area": "blender-gp",
+  "software_seen": "Blender 2.7x to 5.0 depending on the answer; most answers predate the Grease Pencil v3 rewrite of 4.3, each observation says which",
+  "pages": [
+   "https://blender.stackexchange.com/questions/142190/how-do-i-access-grease-pencil-data",
+   "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames",
+   "https://blender.stackexchange.com/questions/193028/grease-pencil-minimum-thickness",
+   "https://blender.stackexchange.com/questions/250029/how-to-adjust-the-thickness-of-the-lines-depending-on-the-distance-to-the-camera",
+   "https://blender.stackexchange.com/questions/140264/edit-grease-pencil-strength",
+   "https://blender.stackexchange.com/questions/123717/blender-2-8-grease-pencil-fill-brush-not-working",
+   "https://blender.stackexchange.com/questions/124387/how-assign-different-material-to-strokes-in-grease-pencil-mode",
+   "https://blender.stackexchange.com/questions/168209/how-to-edit-material-of-grease-pencil-stroke-across-all-keyframes",
+   "https://blender.stackexchange.com/questions/180808/blender-2-82-2d-grease-pencil-colours-seem-dimmed-in-renders",
+   "https://blender.stackexchange.com/questions/140179/export-grease-pencil-lines-with-a-transparent-background",
+   "https://blender.stackexchange.com/questions/155450/how-to-render-gease-pencil-in-cycles-in-blender-2-8",
+   "https://blender.stackexchange.com/questions/130499/refract-grease-pencil-object",
+   "https://blender.stackexchange.com/questions/155489/how-to-record-this-drawing-effect",
+   "https://blender.stackexchange.com/questions/184817/how-do-i-draw-onto-video-with-grease-pencil-in-the-vse",
+   "https://blender.stackexchange.com/questions/213303/proper-greasepencil-animation-workflow-how-to-manage-scenes",
+   "https://blender.stackexchange.com/questions/281569/how-to-set-camera-to-move-every-second-frame-to-get-12fps-animation-feeling-a",
+   "https://blender.stackexchange.com/questions/46875/grease-pencil-animation-tweening",
+   "https://blender.stackexchange.com/questions/100514/how-to-ease-grease-pencil-animations-between-different-keyframes",
+   "https://blender.stackexchange.com/questions/133630/how-do-i-merge-2-grease-pencil-vertices",
+   "https://blender.stackexchange.com/questions/48992/how-to-add-points-to-a-grease-pencil-stroke-or-make-new-one-with-python-script",
+   "https://blender.stackexchange.com/questions/36140/convert-curves-to-grease-pencil",
+   "https://blender.stackexchange.com/questions/244063/how-can-i-convert-a-grease-pencil-object-to-curve-or-mesh-without-operators",
+   "https://blender.stackexchange.com/questions/287267/convert-grease-pencil-strokes-to-an-extruded-mesh-preserving-stroke-thickness",
+   "https://blender.stackexchange.com/questions/135534/is-there-a-way-to-convert-an-imported-svg-into-a-grease-pencil-layer",
+   "https://blender.stackexchange.com/questions/199864/annotation-vs-grease-pencil",
+   "https://blender.stackexchange.com/questions/143090/how-to-disable-x-ray-for-annotations-grease-pencil-in-2-8",
+   "https://blender.stackexchange.com/questions/19113/how-to-remove-unlink-all-the-grease-pencil-layers",
+   "https://blender.stackexchange.com/questions/99000/grease-pencil-workflow-for-composition-or-storyboarding",
+   "https://blender.stackexchange.com/questions/115243/blender-2-8-greasepencil-poly-and-surface-drawing"
+  ]
+ },
+ "summary": "Notes from 29 of 38 Blender Stack Exchange questions about Grease Pencil, read from a local pack. Most answers are short and written for Blender 2.7 to 3.x, so interface names and above all Python calls differ from the v3 API; only one script (per-point radius across selected frames) uses the current frame.drawing shape. The useful material is practical troubleshooting: why rendered colours look dim (view transform, layer lights), why a fill or a line is invisible (fill alpha, point strength), how to change line weight or material on many keyframes at once, how to taper a tip to zero, how to tie thickness to camera distance, how to step a camera on twos, and how to organise cuts with scenes and blank keyframes. The pack has almost nothing on render speed, lights and shadows, glow, masks or the Noise and Time Offset modifiers; those gaps are listed in open_questions.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An accepted answer (written for Blender 2.8x) lays out the nesting of Grease Pencil data: object data, then layers, then frames, then strokes, then stroke points. Layers are reached by name or index, frames and strokes by index. Each point carries a location plus pressure, strength and UV rotation, and the answer points to foreach_get for reading one attribute of all points in one call. In that old API strokes sit directly on the frame (frame.strokes); see the next item for the current shape.",
+   "page": "https://blender.stackexchange.com/questions/142190/how-do-i-access-grease-pencil-data"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A recent answer (score 2, the only code in the pack that matches the Grease Pencil v3 API) walks the data as object.data.layers, then layer.frames, then frame.drawing.strokes, then stroke.points, and changes point.radius. So in the current API a frame owns a drawing and the drawing owns the strokes, and per-point width is called radius. It filters with frame.select so that only keyframes selected in the Dope Sheet are touched.",
+   "page": "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same script thickens lines by adding 0.01 to the radius of every point of every stroke on the chosen frames. The size of that step suggests radius is a small value in scene units, not pixels (my reading; the answer does not state the unit).",
+   "page": "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Thickness modifier limited to a vertex group still changed strokes on frames the asker had not put in the group. One answer (score 2) explains that a vertex group created through Geometry Nodes is read as weight 1 wherever nothing was assigned, instead of 0, and works around it with a Geometry Nodes setup that writes 0 to the group everywhere a value was not set by hand.",
+   "page": "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The asker's own second attempt was to copy the strokes that need a different weight to a separate layer and put a Thickness modifier on that layer only. It gave better control than the vertex-group route, but the unwanted frames still had to be cleaned by hand.",
+   "page": "https://blender.stackexchange.com/questions/333307/adjusting-grease-pencil-stroke-thickness-across-multiple-frames"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In Blender 2.8x/2.9 an asker could not make a stroke end thinner than a visible minimum by any route tried: Alt+S in Edit Mode, Sculpt Mode, a modifier, the layer's Stroke Thickness adjustment or scaling the object. The complaint came from a close-up on a character built at 1 unit = 1 metre, where the neck line stayed too thick.",
+   "page": "https://blender.stackexchange.com/questions/193028/grease-pencil-minimum-thickness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A later answer (score 1, demonstrated in Blender 5.0.1) gets a needle-sharp stroke end in Edit Mode: pivot on Median Point, Proportional Editing on with the Sharp falloff, select only the tip point, press Alt+S (the radius-scale shortcut) and type 0. The tip radius becomes zero and the neighbouring points are scaled down progressively inside the proportional circle, giving a taper.",
+   "page": "https://blender.stackexchange.com/questions/193028/grease-pencil-minimum-thickness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Accepted answer (score 8) for line weight that depends on distance from the camera, on a Line Art object without baking: add a vertex group, add a Vertex Weight Proximity modifier and a Thickness modifier that both use that group, tick Weighted in the Thickness modifier and tune the proximity modifier's Lowest and Highest distances. It notes there is less control over the starting thickness this way.",
+   "page": "https://blender.stackexchange.com/questions/250029/how-to-adjust-the-thickness-of-the-lines-depending-on-the-distance-to-the-camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Second answer to the same question (score 4): bake the Line Art first, assign all points to a new vertex group, set the camera as the Target Object of the Vertex Weight Proximity modifier and tick Multiply Weights so existing thickness variation survives; then a Thickness modifier with Weighted and the group under Influence, and a second Thickness modifier stacked on top to add a constant offset.",
+   "page": "https://blender.stackexchange.com/questions/250029/how-to-adjust-the-thickness-of-the-lines-depending-on-the-distance-to-the-camera"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Strokes that look washed out even though the material is opaque were drawn with a low per-point strength. The accepted fix is the Strength brush in Sculpt Mode. Another answer uses an Opacity modifier with Uniform on and Strength 1 to force full opacity on everything it filters.",
+   "page": "https://blender.stackexchange.com/questions/140264/edit-grease-pencil-strength"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same answer describes the non-uniform Opacity factor as an offset, not a multiplier: a value f between 0 and 1 lowers opacity by 1 - f, a value between 1 and 2 raises it by f - 1. Applied to fills it can only lower opacity, never raise it. (Answer for 2.8x; the asker also saw that the Noise modifier can randomise strength and that applying it crashed in that version.)",
+   "page": "https://blender.stackexchange.com/questions/140264/edit-grease-pencil-strength"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In Blender 2.8 the Fill tool appeared to do nothing because a freshly created drawing material has its fill colour at alpha 0: the bucket click only added an invisible fill stroke. The accepted answer (score 14) is to make a dedicated fill material with fill alpha above 0 and to switch its stroke part off.",
+   "page": "https://blender.stackexchange.com/questions/123717/blender-2-8-grease-pencil-fill-brush-not-working"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To move existing strokes to another material without redrawing: select them in Edit Mode, pick the target material slot and press Assign under the slot list, or use Stroke > Assign Material.",
+   "page": "https://blender.stackexchange.com/questions/124387/how-assign-different-material-to-strokes-in-grease-pencil-mode"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A material change made in Edit Mode only affected the drawing on the current frame. The fix given (score 1): select all points, select every keyframe and the layer channel in the Dope Sheet, switch on Multiframe in the header, then assign the material; it is then applied on all selected keyframes.",
+   "page": "https://blender.stackexchange.com/questions/168209/how-to-edit-material-of-grease-pencil-stroke-across-all-keyframes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "White Grease Pencil fills came out grey in the final render while the viewport looked right. The cause was the scene's Color Management view transform being Filmic (the default at the time, 2.82); switching View Transform to Standard made rendered colours match the picked ones.",
+   "page": "https://blender.stackexchange.com/questions/180808/blender-2-82-2d-grease-pencil-colours-seem-dimmed-in-renders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same answer adds a second cause of darkened colours: each layer has a Use Lights checkbox (under the layer's Opacity in the object data tab). With it on, the layer is shaded by ordinary scene lights; with it off the layer shows its authored colours regardless of lighting.",
+   "page": "https://blender.stackexchange.com/questions/180808/blender-2-82-2d-grease-pencil-colours-seem-dimmed-in-renders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For line art on a transparent background, tick Transparent under Film in the render properties and render PNG frames; only the drawing has alpha.",
+   "page": "https://blender.stackexchange.com/questions/140179/export-grease-pencil-lines-with-a-transparent-background"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In Blender 2.8 with Cycles, Grease Pencil strokes were missing from the image while it was rendering and were added only once the render had finished. Accepted self-answer (score 9). It implies the strokes are drawn as a separate pass laid over the path-traced image.",
+   "page": "https://blender.stackexchange.com/questions/155450/how-to-render-gease-pencil-in-cycles-in-blender-2-8"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Also 2.8: a Grease Pencil drawing placed behind a glass (refractive) mesh material in Eevee was neither distorted nor tinted and looked as if it were in front of the glass, while a textured plane in Alpha Clip mode was refracted correctly. The single answer (score 2) says Grease Pencil was not integrated with Eevee's shading at that time. An image plane with Alpha Blend behaved like the drawing.",
+   "page": "https://blender.stackexchange.com/questions/130499/refract-grease-pencil-object"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand-drawing-itself effect: draw the picture, then add a Build modifier, which reveals each stroke progressively along its length. A second answer notes that Grease Pencil objects are true 3D objects, so they can be rendered through a tracked camera as a transparent PNG sequence and composited over live footage.",
+   "page": "https://blender.stackexchange.com/questions/155489/how-to-record-this-drawing-effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Annotations cannot be exported in a video. To draw over footage, draw with a Grease Pencil object in a separate scene and add that scene to the Video Sequencer as a Scene strip, with a transparent background and the strip's blend mode set to Alpha Over.",
+   "page": "https://blender.stackexchange.com/questions/184817/how-do-i-draw-onto-video-with-grease-pencil-in-the-vse"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To end a shot without keying the visibility of many objects, one answer (score 2) puts a nearly empty drawing keyframe at the end of the shot (they use a single dot outside the camera frame), which acts as an off switch for that object from that frame on.",
+   "page": "https://blender.stackexchange.com/questions/213303/proper-greasepencil-animation-workflow-how-to-manage-scenes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Another answer (score 2) keeps one .blend with a Blender Scene per set and an extra 'edit' scene that pulls the others in as strips for cutting. Cutting back and forth and switching scenes is instant, but the edit scene's preview plays at only about 4 fps and audio/timing are harder to handle.",
+   "page": "https://blender.stackexchange.com/questions/213303/proper-greasepencil-animation-workflow-how-to-manage-scenes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Details from that workflow: the edit scene's preview has to be set to Material Preview or Rendered, otherwise vertex-paint colours are not shown; a character with all its mouth shapes can live in its own scene and be brought into each set; audio is laid out in the first scene's sequencer and the other scenes start as copies of it, with final audio coming from the edit scene only; a rough animatic is rendered first and used as a guide track.",
+   "page": "https://blender.stackexchange.com/questions/213303/proper-greasepencil-animation-workflow-how-to-manage-scenes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To make a camera move 'on twos' while the timeline stays at 24 fps: select the camera's keyframes in the Graph Editor and add a Stepped Interpolation F-Curve modifier with a step size of 2 (sidebar, Modifiers tab). The modifier belongs to a single channel, so copy it and paste it to all the other channels; any channel keyed later needs it added too. Accepted answer, score 7.",
+   "page": "https://blender.stackexchange.com/questions/281569/how-to-set-camera-to-move-every-second-frame-to-get-12fps-animation-feeling-a"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Old (2.7x) answers on in-betweening: drawings are separate keyframes per layer shown in the Dope Sheet's Grease Pencil mode, and the usual method is to duplicate a keyframe and adjust the copy by small amounts. An Interpolate tool creates one in-between from the two neighbouring drawings, Sequence fills the whole gap, and Remove Breakdowns deletes the generated frames; it needs stroke Edit Mode.",
+   "page": "https://blender.stackexchange.com/questions/46875/grease-pencil-animation-tweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same thread's alternative, converting two drawings to curves and joining them as shape keys, only works when both have the same number of points and it drops stroke thickness and colour. Morphing between drawings therefore depends on matching point counts.",
+   "page": "https://blender.stackexchange.com/questions/46875/grease-pencil-animation-tweening"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Grease Pencil drawings do not blend between keyframes on their own: the picture jumps when the next keyframe is reached. For object-level motion a second answer contrasts interpolation types: Linear moves the same amount every frame (a drifting cloud), Bezier starts slowly, speeds up and slows again (a door swinging).",
+   "page": "https://blender.stackexchange.com/questions/100514/how-to-ease-grease-pencil-animations-between-different-keyframes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stroke > Join (Ctrl+J in Edit Mode) links two strokes only at end points; a point in the middle of a stroke cannot be joined to. Joining two strokes that start at the same spot leaves a duplicated point that must be dissolved. From 2.92 there is an Automerge option while drawing.",
+   "page": "https://blender.stackexchange.com/questions/133630/how-do-i-merge-2-grease-pencil-vertices"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Legacy scripts for building strokes (2.7 and 3.2 versions shown): frame.strokes.new(), set the stroke to 3D space (draw_mode in 2.7, display_mode in 3.2), stroke.points.add(count), then write .co on each point. The points collection cannot be appended to or copied point by point; a count must be added first. The 3.2 version creates the object with bpy.ops.object.gpencil_add(type='EMPTY') and uses layers.new(name, set_active=True) and frames.new(1). None of these stroke calls exist in the v3 API used from Blender 4.3 on.",
+   "page": "https://blender.stackexchange.com/questions/48992/how-to-add-points-to-a-grease-pencil-stroke-or-make-new-one-with-python-script"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 2.7-era script turns a curve into Grease Pencil strokes by first converting the curve to a mesh and then creating one two-point stroke per mesh edge, transforming vertex positions by the object's world matrix (with the old '*' operator). The datablock was attached to the scene (scene.grease_pencil), which is what annotations are today.",
+   "page": "https://blender.stackexchange.com/questions/36140/convert-curves-to-grease-pencil"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawn line can be imitated with an ordinary curve: full fill and a bevel depth give it thickness, and a flat material makes it read as ink.",
+   "page": "https://blender.stackexchange.com/questions/36140/convert-curves-to-grease-pencil"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "to_mesh and to_curve fail on Grease Pencil objects with 'Object does not have geometry data' (Blender 3.x), and the convert operator handles one layer at a time and needs a 3D viewport context. The accepted answer builds the result by hand: loop layers, frames and strokes, append each point position to a vertex list and add an edge between consecutive points, then mesh.from_pydata(vertices, edges, ()).",
+   "page": "https://blender.stackexchange.com/questions/244063/how-can-i-convert-a-grease-pencil-object-to-curve-or-mesh-without-operators"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For a curve the same answer makes one POLY spline per stroke, adds len(points) - 1 spline points because a new spline already has one, and writes each coordinate as four numbers with 1 as the last. It can emit one object per layer or flatten all layers, takes the layer name from layer.info (the pre-4.3 property) and assumes the drawing has a single frame.",
+   "page": "https://blender.stackexchange.com/questions/244063/how-can-i-convert-a-grease-pencil-object-to-curve-or-mesh-without-operators"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Converting strokes to curves or meshes keeps only the centre line, so varying width is lost. Since Blender 3.4.1 the draw tool has an Outline option that produces the perimeter of the stroke including pressure width; overlapping pieces are trimmed with the Cutter and a Simplify modifier reduces points. Filling such a perimeter as a mesh can fail at stroke caps and self-intersections. A fallback is SVG export, an external stroke-to-path conversion, and re-import as curves.",
+   "page": "https://blender.stackexchange.com/questions/287267/convert-grease-pencil-strokes-to-an-extruded-mesh-preserving-stroke-thickness"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Importing an SVG into a Grease Pencil layer was only possible indirectly (2.8): import it as curves, then convert those with a script.",
+   "page": "https://blender.stackexchange.com/questions/135534/is-there-a-way-to-convert-an-imported-svg-into-a-grease-pencil-layer"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Annotations are notes for the artist: they cannot be rendered or animated and have none of the size and material controls. Grease Pencil objects are the renderable, animatable kind.",
+   "page": "https://blender.stackexchange.com/questions/199864/annotation-vs-grease-pencil"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Annotation layers are also bpy.data.grease_pencils datablocks (default name 'Annotations'); their layers are indexed from 0 at the bottom of the list and have a show_in_front flag that can only be switched off from Python in 2.8x.",
+   "page": "https://blender.stackexchange.com/questions/143090/how-to-disable-x-ray-for-annotations-grease-pencil-in-2-8"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ways to get rid of drawings in old versions: hide the whole datablock, hide a layer, delete a layer or delete a frame. A script answer removes every layer of every datablock by calling layers.remove inside a loop over the same collection.",
+   "page": "https://blender.stackexchange.com/questions/19113/how-to-remove-unlink-all-the-grease-pencil-layers"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To draw at a chosen depth and angle in 3D, place a helper mesh where the lines should lie and set stroke placement to Surface, then hide or move the mesh. Keep separate elements on separate layers so they can be selected and edited independently, and use onion skinning to compare neighbouring frames. In 2.8 the placement choice sits in a dropdown in the Draw Mode header (a second question confirms this).",
+   "page": "https://blender.stackexchange.com/questions/99000/grease-pencil-workflow-for-composition-or-storyboarding"
+  }
+ ],
+ "skills": [
+  {
+   "name": "cam-stepped-on-twos-fcurve-modifier",
+   "title": "Step the camera on twos with a Stepped Interpolation F-Curve modifier",
+   "vi": "Cho camera nhảy mỗi hai khung bằng F-Curve modifier Stepped Interpolation",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Keep a smoothly keyed camera move in step with character drawings exposed on twos, without re-keying the camera.",
+   "steps": [
+    "Key the camera move normally (eased keys).",
+    "In the Graph Editor select the camera's channels and add an F-Curve modifier of type Stepped Interpolation with step size 2.",
+    "Copy that modifier and paste it to every other animated channel of the camera (and of the camera data, e.g. orthographic scale, if that is keyed).",
+    "When a new channel is keyed later, add the modifier to it as well.",
+    "From Python: for each fcurve of the camera's action, fc.modifiers.new('STEPPED') and set frame_step = 2 (API names are mine, not from the source; verify in bpy 5.3)."
+   ],
+   "why": "The stepped modifier holds the evaluated value for N frames, so the camera changes on the same frames as the drawings and the two cadences stop fighting.",
+   "pitfalls": [
+    "The modifier is per channel; a channel without it keeps moving on ones and produces a visible judder against the others.",
+    "If drawings change on odd frames and the camera steps on even frames they are still out of phase; align the step offset with the frames where drawings are keyed (my inference, not in the source)."
+   ],
+   "tools": [
+    "Graph Editor > sidebar > Modifiers > Stepped Interpolation",
+    "copy / paste F-Curve modifiers buttons"
+   ],
+   "params": {
+    "step_size": "2 frames for twos at 24 fps (3 for threes: my extension)"
+   },
+   "requires": [
+    "anim-timing-ones-twos-threes",
+    "cam-ease-camera-keys"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "stepped modifier, step 2, copy to all channels"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "pipeline-standard-view-transform-for-flat-colour",
+   "title": "Render flat 2D colour with the Standard view transform and layer lights off",
+   "vi": "Render màu phẳng 2D với view transform Standard và tắt đèn trên layer",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Make rendered fill and line colours equal the colours written in materials, instead of coming out dimmed or greyed.",
+   "steps": [
+    "Set the scene's Color Management > View Transform to Standard before rendering 2D work.",
+    "On every Grease Pencil layer that should be flat, turn Use Lights off.",
+    "Leave Use Lights on only for layers that are deliberately lit by scene lights.",
+    "Verify with a test frame: sample a pure white fill in the output; it should be 255,255,255."
+   ],
+   "why": "Film-style view transforms compress highlights for photographic scenes, which pulls saturated and white flat colours down; lit layers are additionally multiplied by whatever light reaches them.",
+   "pitfalls": [
+    "The viewport can look right while the render is dim, because the two were using different settings in the reported case.",
+    "The source names Filmic (Blender 2.82). Later versions default to a different film-style transform; the same fix should apply but that is not stated in the source."
+   ],
+   "tools": [
+    "Render Properties > Color Management > View Transform",
+    "Object Data > Layers > Use Lights"
+   ],
+   "params": {
+    "view_transform": "Standard",
+    "white_check": "rendered white fill reads 255 (check is mine, not from source)"
+   },
+   "requires": [
+    "gp-flat-unlit-render-and-antialiasing"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "Filmic dims whites; Standard fixes"
+    },
+    {
+     "obs": 15,
+     "what": "layer Use Lights checkbox"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-batch-edit-all-drawings-by-loop",
+   "title": "Change line weight or material on many keyframes with one loop over layers, frames and drawings",
+   "vi": "Đổi độ dày nét hoặc vật liệu trên nhiều keyframe bằng một vòng lặp qua layer, frame, drawing",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Apply a late correction (thicker outline, different material) to an already animated character without redrawing each frame.",
+   "steps": [
+    "Iterate object.data.layers, then layer.frames, then frame.drawing.strokes, then stroke.points.",
+    "Filter in code: by layer name, by frame number range (or frame.select), by stroke material index or cyclic flag.",
+    "For weight, add to or multiply point.radius; multiplying keeps the taper, adding thickens thin ends more in proportion.",
+    "For material, set the stroke's material index on every matching stroke of every frame.",
+    "Interactive equivalent: select all points, select the keyframes and the layer channel in the Dope Sheet, enable Multiframe, then assign."
+   ],
+   "why": "Each keyframe owns an independent drawing, so an edit made on one frame never reaches the others unless every drawing is visited.",
+   "pitfalls": [
+    "Without Multiframe (or a loop) the change lands on the current keyframe only.",
+    "Drawings can be shared between frames in v3; a naive loop may then apply an additive change twice to the same drawing. Track visited drawings (my caution, not from the source).",
+    "The source script is one answer with a low score; it matches the v3 names but was not tested here on 5.3."
+   ],
+   "tools": [
+    "Dope Sheet (Grease Pencil mode)",
+    "Edit Mode > Multiframe"
+   ],
+   "params": {
+    "radius_step_in_source": "+0.01 per point",
+    "filter_in_source": "frame.select"
+   },
+   "requires": [
+    "gp-drawing-stroke-buffer-api",
+    "gp-keyframe-operators-and-multiframe"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "v3 loop over frame.drawing.strokes"
+    },
+    {
+     "obs": 2,
+     "what": "radius += 0.01"
+    },
+    {
+     "obs": 13,
+     "what": "Multiframe for material across keyframes"
+    },
+    {
+     "obs": 12,
+     "what": "Assign material to selected strokes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-taper-stroke-end-to-zero-radius",
+   "title": "Taper a stroke end to a sharp point by scaling the tip radius to zero with falloff",
+   "vi": "Vuốt nhọn đầu nét bằng cách đưa bán kính điểm cuối về 0 có falloff",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Give hair strands, eyelashes and the ends of open contour lines a pointed finish instead of a blunt round end.",
+   "steps": [
+    "Pick the end point of the stroke.",
+    "Scale its radius to 0.",
+    "Scale the neighbouring points down by a falloff that is steep near the tip (the UI recipe uses Proportional Editing with the Sharp falloff).",
+    "Choose how far along the stroke the taper reaches (the proportional circle size in the UI).",
+    "In code: radius[i] = base * f(distance_from_end / taper_length) with f(0) = 0 and f(1) = 1."
+   ],
+   "why": "A point radius of zero collapses the line to nothing at the tip, and the falloff turns the last part of the stroke into a wedge.",
+   "pitfalls": [
+    "Older versions (2.8x/2.9) clamped the visible width to a minimum, so the tip stayed blunt; the recipe was shown working in 5.0.1.",
+    "Layer-level thickness offsets or a Thickness modifier with uniform thickness will re-inflate the tip."
+   ],
+   "tools": [
+    "Edit Mode: Alt+S (scale radius)",
+    "Proportional Editing, falloff Sharp",
+    "Pivot: Median Point"
+   ],
+   "params": {
+    "tip_radius": "0",
+    "taper_length": "not given; 15-25% of stroke length is a starting value (heuristic, not from source)"
+   },
+   "requires": [
+    "line-weight-hierarchy-cleanup"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "Alt+S to 0 with Sharp proportional falloff"
+    },
+    {
+     "obs": 5,
+     "what": "minimum-width complaint in old versions"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "gp-thickness-by-camera-distance",
+   "title": "Vary line weight with distance from the camera using Vertex Weight Proximity and a weighted Thickness modifier",
+   "vi": "Đổi độ dày nét theo khoảng cách tới camera bằng Vertex Weight Proximity và Thickness có trọng số",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Make lines of far objects thinner and near objects heavier automatically, for depth, when layers sit at real distances from a perspective camera.",
+   "steps": [
+    "Create a vertex group on the Grease Pencil object (assign all points, or leave it for the modifier to fill).",
+    "Add a Vertex Weight Proximity modifier: that group, Target Object = the camera, Lowest and Highest set to the near and far distances of the scene.",
+    "Tick Multiply Weights if existing weight variation should be preserved.",
+    "Add a Thickness modifier, tick Weighted, and choose the same group under Influence.",
+    "Optionally stack a second Thickness modifier to add a constant offset."
+   ],
+   "why": "The proximity modifier converts distance to a 0-1 weight per point and the weighted Thickness modifier scales width by that weight.",
+   "pitfalls": [
+    "Answers were written for Blender 3.x Line Art objects; modifier names and options may differ after the 4.3 rewrite (the proximity modifier may be named differently or replaced by Geometry Nodes). Check before relying on it.",
+    "With an orthographic camera and hand-ordered layers there is no real distance; set the per-layer radius scale directly in code instead.",
+    "Vertex-group weights on Grease Pencil can read as 1 where unassigned (see the frame-leak pitfall)."
+   ],
+   "tools": [
+    "Vertex Weight Proximity modifier",
+    "Thickness modifier (Weighted)",
+    "vertex group"
+   ],
+   "params": {
+    "lowest_highest": "near and far distance from the camera, scene specific"
+   },
+   "requires": [
+    "gp-thickness-opacity-modifiers",
+    "gp-modifier-stack-and-influence-filters"
+   ],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "non-baked variant"
+    },
+    {
+     "obs": 8,
+     "what": "baked variant, camera target, Multiply Weights, second Thickness"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-vertex-group-filter-leaks-across-frames",
+   "title": "Do not trust a vertex-group filter to isolate strokes on some frames only",
+   "vi": "Đừng tin bộ lọc vertex group để tách nét chỉ trên một số khung",
+   "area": "blender-gp",
+   "kind": "pitfall",
+   "goal": "Avoid a modifier unexpectedly changing drawings on frames that were never assigned to its vertex group.",
+   "steps": [
+    "When a modifier must act on certain strokes only, prefer a filter by layer or material over a vertex group.",
+    "If only some frames should change, move those strokes to their own layer for those frames, or bake the change into point radius by code.",
+    "If a vertex group must be used, write weight 0 explicitly on every drawing where it should not act."
+   ],
+   "why": "Unassigned points on other drawings were reported to evaluate as weight 1 for a group created in Geometry Nodes, so the modifier treated them as fully selected.",
+   "pitfalls": [
+    "Single answer, cause described tentatively by its author; behaviour may be a bug that changes between versions."
+   ],
+   "tools": [
+    "Thickness modifier > Influence",
+    "Geometry Nodes (to write explicit zero weights)"
+   ],
+   "params": {},
+   "requires": [
+    "gp-modifier-stack-and-influence-filters",
+    "gp-point-weights-by-code"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "group reads as 1 where unassigned"
+    },
+    {
+     "obs": 4,
+     "what": "separate layer gives better control"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "gp-fill-invisible-alpha-and-strength-check",
+   "title": "Diagnose invisible fills and washed-out lines: fill alpha, stroke toggle, point strength",
+   "vi": "Chẩn đoán màu tô không hiện và nét nhạt: alpha của fill, công tắc stroke, strength của điểm",
+   "area": "blender-gp",
+   "kind": "pitfall",
+   "goal": "Find out quickly why a coded fill does not show or why lines look grey and translucent.",
+   "steps": [
+    "Fill not visible: check that the material's fill is enabled and its fill colour alpha is above 0; a new material starts with a transparent fill.",
+    "Use a dedicated fill material with the stroke part switched off, and a separate line material.",
+    "Lines look faint: check the per-point strength/opacity that was written; it multiplies the material alpha.",
+    "Quick global fix for faint lines: Opacity modifier, Uniform on, Strength 1.",
+    "Remember that on fills the Opacity modifier can only reduce, not raise, opacity."
+   ],
+   "why": "Visibility is the product of material alpha and per-point opacity; either one at a low value hides the mark even though the geometry exists.",
+   "pitfalls": [
+    "Adding more fill strokes on top does nothing if the material fill alpha is 0.",
+    "The description of the Opacity factor as an offset comes from one 2.8x answer and differs in wording from the manual-based note already in memory; treat the exact arithmetic as unverified."
+   ],
+   "tools": [
+    "Material > Fill > Base Color alpha",
+    "Sculpt Mode > Strength brush",
+    "Opacity modifier (Uniform, Strength)"
+   ],
+   "params": {
+    "fill_alpha": "> 0 (1.0 for opaque flats)",
+    "uniform_strength": "1.0"
+   },
+   "requires": [
+    "gp-material-stroke-and-fill-components",
+    "gp-thickness-opacity-modifiers"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "default fill alpha 0; dedicated fill material"
+    },
+    {
+     "obs": 9,
+     "what": "Strength brush / Opacity modifier uniform"
+    },
+    {
+     "obs": 10,
+     "what": "factor semantics; fills only decrease"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-legacy-api-snippet-translation",
+   "title": "Recognise pre-4.3 Grease Pencil script snippets and translate them before use",
+   "vi": "Nhận ra đoạn mã Grease Pencil trước 4.3 và chuyển đổi trước khi dùng",
+   "area": "blender-gp",
+   "kind": "pitfall",
+   "goal": "Stop old forum code from being pasted into a bpy 5.3 script where it fails or silently targets annotations.",
+   "steps": [
+    "Treat as legacy any snippet with frame.strokes, strokes.new(), stroke.points.add(n), point.co, point.pressure/strength, stroke.line_width, display_mode / draw_mode, layer.info, scene.grease_pencil or bpy.ops.object.gpencil_add.",
+    "Map frame.strokes to frame.drawing.strokes.",
+    "Map per-point width (pressure x line_width) to point.radius.",
+    "Map strokes.new() + points.add(n) to the drawing-level add-strokes call already recorded in gp-drawing-stroke-buffer-api.",
+    "Map layer.info to the layer's name, and replace '*' matrix products with '@'.",
+    "Run the translated snippet on a throw-away object and read back point count, radius and material index before trusting it."
+   ],
+   "why": "The object type was rewritten in Blender 4.3; almost every code answer in this Q&A set predates that and uses names that no longer exist.",
+   "pitfalls": [
+    "bpy.data.grease_pencils in old code may hold annotation datablocks; do not assume it is the character.",
+    "Only frame.drawing.strokes, stroke.points and point.radius are confirmed by the pack; the other v3 targets in this mapping come from earlier notes in memory and must be checked against studio/API-NOTES.md."
+   ],
+   "tools": [
+    "Python console: dir() on a drawing and a stroke"
+   ],
+   "params": {
+    "confirmed_v3_names_in_pack": "layer.frames, frame.select, frame.drawing.strokes, stroke.points, point.radius"
+   },
+   "requires": [
+    "gp-drawing-stroke-buffer-api",
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "2.8x hierarchy with frame.strokes"
+    },
+    {
+     "obs": 29,
+     "what": "strokes.new / points.add / .co, 2.7 and 3.2"
+    },
+    {
+     "obs": 30,
+     "what": "scene.grease_pencil and '*' matrix product"
+    },
+    {
+     "obs": 1,
+     "what": "current shape: frame.drawing.strokes, point.radius"
+    },
+    {
+     "obs": 33,
+     "what": "layer.info"
+    },
+    {
+     "obs": 37,
+     "what": "annotation datablocks in bpy.data.grease_pencils"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-points-to-mesh-or-curve-by-hand",
+   "title": "Export stroke centre lines to a mesh or curve by reading points, without operators",
+   "vi": "Xuất đường tâm của nét sang mesh hoặc curve bằng cách đọc điểm, không dùng operator",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Get drawing geometry into another object type in a headless script, where convert operators have no viewport context.",
+   "steps": [
+    "Loop layers, the wanted frame's drawing, and strokes.",
+    "Mesh: append every point position to a vertex list and add an edge between each consecutive pair within a stroke; build with mesh.from_pydata(vertices, edges, ()).",
+    "Curve: create a POLY spline per stroke, add len(points) - 1 points (a new spline already has one) and write (x, y, z, 1) to each.",
+    "Decide whether to emit one object per layer or to flatten all layers into one.",
+    "Link the new object to the same collection as the source."
+   ],
+   "why": "Grease Pencil objects did not expose to_mesh / to_curve, and the convert operator needs a 3D View area, so reading points directly is the context-free route.",
+   "pitfalls": [
+    "Only centre lines are transferred: width, colour and fills are lost.",
+    "For width-preserving geometry an outline (perimeter) must be generated first; filling it can fail at caps and self-intersections.",
+    "The source script loops every frame into the same object and uses pre-4.3 names; pick one frame and use frame.drawing.strokes."
+   ],
+   "tools": [
+    "mesh.from_pydata",
+    "curve.splines.new('POLY')"
+   ],
+   "params": {
+    "spline_points_to_add": "len(stroke points) - 1",
+    "w_coordinate": "1"
+   },
+   "requires": [
+    "gp-data-model-points-strokes-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "manual mesh build; to_mesh fails; operator needs context"
+    },
+    {
+     "obs": 33,
+     "what": "POLY spline, n-1 points, w=1"
+    },
+    {
+     "obs": 34,
+     "what": "centre line loses width; outline perimeter"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "pipeline-shots-as-scenes-with-edit-scene",
+   "title": "Split a film into one Blender scene per set and cut them in an edit scene with Scene strips",
+   "vi": "Chia phim thành mỗi bối cảnh một scene và cắt dựng trong scene 'edit' bằng Scene strip",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Cut between locations without keying visibility on dozens of objects, and overlay drawn animation on other footage.",
+   "steps": [
+    "Build each set (and optionally each character with its mouth shapes) in its own Scene of one .blend.",
+    "Create an 'edit' scene and add each set scene to its sequencer as a Scene strip; trim strips to make the cuts.",
+    "For overlays, give the drawing scene a transparent film and set the strip's blend mode to Alpha Over.",
+    "Lay out audio in one scene first and start other scenes as copies of it; export final audio from the edit scene.",
+    "Render a rough animatic early and keep it in the edit scene as a guide.",
+    "Inside one scene, end an object's presence with a blank drawing keyframe instead of visibility keys."
+   ],
+   "why": "Scene strips keep every set editable while the cut lives in one timeline, and a blank keyframe is a single key per layer instead of many visibility curves.",
+   "pitfalls": [
+    "The edit scene preview was reported at about 4 fps; do timing checks on rendered proxies, not on live scene strips.",
+    "Set the strip/preview shading to Material Preview or Rendered, or vertex-colour work does not show.",
+    "Annotations never reach the output; only Grease Pencil objects do."
+   ],
+   "tools": [
+    "Video Sequencer > Add > Scene",
+    "strip Blend: Alpha Over",
+    "Film > Transparent"
+   ],
+   "params": {
+    "edit_scene_preview_fps_reported": "about 4"
+   },
+   "requires": [
+    "cam-cut-with-marker-bound-cameras",
+    "gp-export-png-sequence-alpha"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "scene per set + edit scene, 4 fps preview"
+    },
+    {
+     "obs": 23,
+     "what": "preview shading, audio, animatic, character scene"
+    },
+    {
+     "obs": 20,
+     "what": "Scene strip, transparent, Alpha Over"
+    },
+    {
+     "obs": 21,
+     "what": "blank keyframe as off switch"
+    },
+    {
+     "obs": 36,
+     "what": "annotations not renderable"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "gp-overlay-not-in-light-transport",
+   "title": "Treat Grease Pencil as an overlay pass: no refraction, added after a Cycles render",
+   "vi": "Coi Grease Pencil là lớp phủ: không khúc xạ, được thêm sau khi Cycles render xong",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Avoid designing a shot that needs drawings to be seen through glass, reflected or refracted by 3D materials.",
+   "steps": [
+    "Do not place a refractive or glossy mesh in front of drawn artwork expecting distortion or tinting.",
+    "For a 'behind dirty glass' look, render the drawing to an image sequence and map it on a plane, or do the distortion in the compositor.",
+    "Fake reflections and window tints with extra drawn layers (blend mode, tint, opacity).",
+    "When mixing with a path-traced render, judge the frame only after the render finishes, since strokes are added at the end."
+   ],
+   "why": "In the versions reported, strokes were drawn by a separate engine and combined with the 3D image by depth, so mesh shaders never sampled them.",
+   "pitfalls": [
+    "Both reports are from Blender 2.8; integration may have improved since. Test on 5.3 before ruling a shot out.",
+    "An image plane only refracts when its material uses clipped/hashed alpha, not blended alpha, in the reported test."
+   ],
+   "tools": [
+    "image-sequence plane",
+    "compositor"
+   ],
+   "params": {},
+   "requires": [
+    "gp-visual-effects-scope"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "not refracted behind glass in Eevee 2.8"
+    },
+    {
+     "obs": 17,
+     "what": "lines added after the Cycles render finishes"
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "name": "gp-mesh-edges-or-curves-to-strokes",
+   "title": "Bring curve or SVG guides in as strokes by sampling them to points",
+   "vi": "Đưa curve hoặc SVG vào thành nét bằng cách lấy mẫu thành điểm",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Reuse vector artwork (an SVG logo, a curve-built prop outline) inside a coded Grease Pencil scene.",
+   "steps": [
+    "Import the SVG as curve objects, or start from existing curves.",
+    "Evaluate each curve to a polyline (convert to mesh, or sample the spline in code).",
+    "Transform the points by the source object's world matrix into the Grease Pencil object's space.",
+    "Create one stroke per connected polyline rather than one two-point stroke per edge, and write position, radius and material on every point.",
+    "Mark closed outlines cyclic so they can take a fill."
+   ],
+   "why": "There was no direct SVG or curve to Grease Pencil conversion in the versions discussed, but a stroke is only an ordered point list, so any sampled polyline can become one.",
+   "pitfalls": [
+    "The source script emits a separate two-point stroke per mesh edge, which breaks tapering, caps and fills; chain edges into continuous strokes.",
+    "Source code is 2.7-era; only the idea carries over. Newer Blender versions may ship a direct SVG-to-Grease-Pencil import (not covered by the pack)."
+   ],
+   "tools": [
+    "SVG import as curves",
+    "curve to mesh conversion"
+   ],
+   "params": {},
+   "requires": [
+    "gp-drawing-stroke-buffer-api",
+    "gp-join-and-close-outlines"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "curve to mesh to one stroke per edge"
+    },
+    {
+     "obs": 35,
+     "what": "SVG only via curves and a script"
+    },
+    {
+     "obs": 28,
+     "what": "strokes join only at end points"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "view-transform",
+   "def": "The colour-management setting that maps scene colours to display colours; film-style transforms darken flat whites, Standard leaves authored colours unchanged."
+  },
+  {
+   "name": "stepped-interpolation-modifier",
+   "def": "An F-Curve modifier that holds a channel's value for N frames at a time, turning a smooth move into one that updates every N frames."
+  },
+  {
+   "name": "scene-strip",
+   "def": "A sequencer strip that plays another Blender scene through its camera, used to cut between sets or to overlay drawn animation with Alpha Over."
+  },
+  {
+   "name": "edit-scene",
+   "def": "A scene that contains no artwork, only strips referencing the other scenes, where the cut and final audio live."
+  },
+  {
+   "name": "point-radius",
+   "def": "The per-point half-width of a stroke in the v3 API; zero at a point makes the line vanish there."
+  },
+  {
+   "name": "legacy-gpencil-api",
+   "def": "The pre-4.3 Python interface (frame.strokes, points.add, point.co, layer.info) that no longer matches Grease Pencil v3."
+  },
+  {
+   "name": "annotation",
+   "def": "A viewport note drawn with the annotate tool; stored like old grease pencil data but never rendered or animated."
+  },
+  {
+   "name": "vertex-weight-proximity",
+   "def": "A modifier that sets a vertex group's weights from each point's distance to a target object."
+  },
+  {
+   "name": "blank-keyframe-off-switch",
+   "def": "An empty drawing keyframe placed where an object or layer should disappear, replacing visibility animation."
+  }
+ ],
+ "apply_to_code": [
+  "Flat-colour guarantee in the render setup function: set scene.view_settings.view_transform = 'Standard' and switch layer lights off on every flat layer (property names are mine; the source gives the UI names View Transform and Use Lights). Add a self-check that renders one frame and asserts a known white fill pixel is 255.",
+  "Camera cadence: if the character is redrawn every 2nd frame, give every animated camera channel a Stepped Interpolation F-Curve modifier with step 2 after keying the eased move, including channels on the camera data such as orthographic scale. Re-apply after adding any new keyed channel. Keep the step phase equal to the frames on which drawings are emitted (phase rule is my inference).",
+  "Tapered ends as a radius profile: for open strokes (hair strands, lashes, crease lines) multiply the base radius by a profile that is 0 at the last point and reaches 1 after a taper length; a quadratic profile imitates the 'Sharp' falloff used in the UI recipe. Start with a taper of about 20% of stroke length at each tapered end (heuristic, not from source).",
+  "Global weight retune without redrawing: a helper retune(obj, layer_names, factor=None, add=None, frames=None) that loops layers > frames > frame.drawing.strokes > points and edits point.radius, visiting each drawing once. Use it to test outline-versus-interior ratios on a finished shot.",
+  "Depth weight under an orthographic camera: there is no camera distance to measure, so emulate the proximity recipe in code with one radius multiplier per depth plane (for example 1.0 foreground character, 0.8 midground, 0.6 background; values are heuristics, not from source).",
+  "Material sanity check before render: for each material used by a cyclic fill stroke assert fill is enabled and fill alpha > 0; for each line stroke assert point opacity/strength was written and is 1.0 unless a fade is intended. This catches the two commonest 'nothing shows' causes.",
+  "Filtering modifiers: scope Thickness, Tint and Opacity modifiers by layer or material, not by vertex group, because group weights were reported to leak onto unassigned drawings. If a subset of strokes needs different treatment on some frames, emit them on their own layer for those frames.",
+  "Shot ends and cuts: inside one scene, end a prop or FX layer by inserting an empty drawing keyframe at the cut frame. For multi-location films keep one scene per set and assemble with Scene strips; check timing on rendered frames because live scene-strip preview is slow.",
+  "When borrowing forum code, run it through the legacy checklist first (frame.strokes, points.add, .co, layer.info, display_mode, gpencil_add are all pre-4.3) and rewrite against frame.drawing; never paste as is.",
+  "Do not plan shots where drawn artwork must be refracted or reflected by 3D materials; draw the reflection or tint as an extra layer, or use the compositor."
+ ],
+ "open_questions": [
+  "Render speed: the pack contains nothing on Grease Pencil render time (SSAA samples, resolution, engine choice, per-frame redraw cost, stroke or point counts). The only speed remarks are a 4 fps preview for scene strips and having to wait for a Cycles render to finish before strokes appear.",
+  "Lights and shadows on Grease Pencil: apart from the layer Use Lights checkbox, nothing on how scene lights shade strokes and fills, on shadow casting, or on light types. Still needs a 5.3 test.",
+  "Glow and other visual effects: no question in the pack covers Glow, Blur, Rim or Shadow effects or the compositor Glare node.",
+  "Masks: no question covers layer masks or holdout materials.",
+  "Noise and Time Offset modifiers: Noise appears only as a remark that it can randomise strength (and crashed on Apply in 2.8x); Time Offset is not mentioned. Build is mentioned in one line without parameters.",
+  "Thickness space: nothing on screen-space versus world-space stroke thickness or how line width relates to camera orthographic scale and render resolution in v3.",
+  "Is the minimum visible stroke width still clamped in 5.3 (the 2.8x complaint), and at what pixel size does a thin line start to shimmer at 1080x1920?",
+  "Exact bpy 5.3 names for: the Stepped F-Curve modifier type and step property, the layer 'Use Lights' property, and whether a Vertex Weight Proximity modifier still exists for Grease Pencil objects.",
+  "Does the Opacity modifier factor act as an offset (as one 2.8x answer says) or as a multiplier in 5.3, and can it raise fill opacity now?",
+  "Do Grease Pencil vertex-group weights still default to 1 on unassigned drawings in 5.3?"
+ ]
+}

@@ -1,0 +1,1108 @@
+{
+ "source": {
+  "id": "doc:qa-design-colour-composition",
+  "kind": "doc",
+  "title": "Design lessons from Stack Exchange Q&A: cute versus imposing proportions, face identity, near-black, tonal ramps, gradients, chroma, distinct colours, focal point and balance, and non-photoreal line and stipple looks",
+  "channel": "Graphic Design and Blender Stack Exchange (user answers, CC BY-SA), read from local crawl packs",
+  "url": "https://graphicdesign.stackexchange.com/questions/tagged/color-theory",
+  "area": "color",
+  "software_seen": "none seen (text only; answers refer to Photoshop, Illustrator, Inkscape, GIMP, Blender Freestyle and shader nodes)",
+  "pages": [
+   "https://graphicdesign.stackexchange.com/questions/19437/im-trying-to-make-my-character-look-big-strong-and-imposing-but-it-always-en",
+   "https://graphicdesign.stackexchange.com/questions/31/tips-and-resources-for-beginning-designers",
+   "https://graphicdesign.stackexchange.com/questions/352/is-there-a-good-resource-or-tool-to-help-build-a-palette-color-scheme-around-col",
+   "https://graphicdesign.stackexchange.com/questions/37520/how-does-one-generate-a-palette-similar-to-the-ones-in-googles-material-design",
+   "https://graphicdesign.stackexchange.com/questions/50800/what-is-the-purpose-of-using-a-very-dark-color-for-text-instead-of-a-pure-black",
+   "https://graphicdesign.stackexchange.com/questions/15142/which-is-easier-on-the-eyes-dark-on-light-or-light-on-dark",
+   "https://graphicdesign.stackexchange.com/questions/49000/how-can-the-dress-optical-illusion-be-accurately-reproduced-on-other-images",
+   "https://graphicdesign.stackexchange.com/questions/36997/why-is-pure-blue-darker-than-pure-green",
+   "https://graphicdesign.stackexchange.com/questions/13417/is-there-a-single-text-color-that-is-acceptable-on-both-dark-and-light-backgroun",
+   "https://graphicdesign.stackexchange.com/questions/140875/how-can-i-detect-if-a-color-is-gray",
+   "https://graphicdesign.stackexchange.com/questions/15995/given-a-color-scheme-how-do-i-apply-it-to-a-website-design",
+   "https://graphicdesign.stackexchange.com/questions/29369/why-is-it-that-this-color-gradient-is-so-much-more-attractive-than-others",
+   "https://graphicdesign.stackexchange.com/questions/119961/how-do-i-make-this-color-combination-more-readable",
+   "https://graphicdesign.stackexchange.com/questions/15494/how-to-make-a-color-appear-the-same-on-different-backgrounds",
+   "https://graphicdesign.stackexchange.com/questions/272/how-often-is-the-golden-ratio-actually-used-in-modern-design",
+   "https://graphicdesign.stackexchange.com/questions/26460/how-or-why-do-your-eyes-move-away-from-a-focal-point-to-other-elements",
+   "https://graphicdesign.stackexchange.com/questions/9184/how-can-a-design-be-balanced-and-yet-have-a-focal-point",
+   "https://graphicdesign.stackexchange.com/questions/36553/when-designing-what-techniques-can-be-used-for-determining-if-the-right-amount",
+   "https://graphicdesign.stackexchange.com/questions/49527/is-there-a-name-term-or-practice-for-off-centering-things-based-on-volume-rath",
+   "https://graphicdesign.stackexchange.com/questions/29534/why-do-yellow-and-red-look-good-together-in-this-photo",
+   "https://graphicdesign.stackexchange.com/questions/159600/what-elements-of-this-design-make-it-look-better-than-mine",
+   "https://graphicdesign.stackexchange.com/questions/1524/what-are-the-traditional-rules-for-drop-shadow-direction-light-source",
+   "https://graphicdesign.stackexchange.com/questions/3682/where-can-i-find-a-large-palette-set-of-contrasting-colors-for-coloring-many-d",
+   "https://graphicdesign.stackexchange.com/questions/45577/create-hatching-in-inkscape",
+   "https://graphicdesign.stackexchange.com/questions/65459/how-was-this-image-designed",
+   "https://graphicdesign.stackexchange.com/questions/71816/how-are-these-swirly-line-frames-made",
+   "https://graphicdesign.stackexchange.com/questions/25964/how-to-make-rounded-corners-from-shapes-drawn-with-lines",
+   "https://graphicdesign.stackexchange.com/questions/16183/how-to-capture-likeness-in-a-portrait",
+   "https://graphicdesign.stackexchange.com/questions/22483/what-kind-of-illustration-and-how-i-can-achieve-this-effect",
+   "https://blender.stackexchange.com/questions/143884/how-can-stipple-shading-be-replicated-in-blender",
+   "https://blender.stackexchange.com/questions/159028/scientific-illustration-non-photorealistic-rendering-of-sparse-wireframe-with-d",
+   "https://blender.stackexchange.com/questions/80242/how-can-i-improve-the-realism-of-my-pencil-texture-lines-in-freestyle",
+   "https://blender.stackexchange.com/questions/373/how-to-draw-line-between-intersecting-meshes-in-freestyle",
+   "https://blender.stackexchange.com/questions/41218/how-to-set-distance-of-freestyle-line-rendering",
+   "https://blender.stackexchange.com/questions/116010/how-to-have-freestyle-render-change-to-outline-only-at-a-distance",
+   "https://blender.stackexchange.com/questions/38725/adjusting-freestyle-in-the-blender-compositor",
+   "https://blender.stackexchange.com/questions/244219/blender-3-0-geometry-nodes-how-to-edit-vertex-normals",
+   "https://blender.stackexchange.com/questions/204875/lines-inside-mesh"
+  ]
+ },
+ "summary": "Notes from graphic-design question threads plus the toon and line-rendering threads of the Blender pack. Colour answers give usable rules: avoid pure black and white, build tonal ramps at fixed hue, keep gradients within about a sixth of the colour wheel and decide which end is lighter, measure greyness by Lab chroma, keep identity colours a minimum perceptual distance apart, and never set saturated red on blue. Composition answers explain why the eye leaves a focal point (it jumps to the next strongest thing), how asymmetric balance and the optical centre work, and how a dark value hole plus an echoed accent fixes attention. One character thread ties cuteness to head and eye size, and a portrait thread lists the measurements that carry likeness. The Blender threads supply non-photoreal recipes: stipple by threshold layers, three-pass pencil lines, line weight and detail by distance. The packs had no material on vertical framing, shadow-shape design or character line-weight hierarchy.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A statue meant to look big and menacing read as cute because its head was oversized for the body. Cute characters exaggerate head and eye size, copying baby proportions; the accepted advice is to shrink the head (about 80% was suggested) and the eyes, move toward adult body proportions, and lengthen the arms.",
+   "page": "https://graphicdesign.stackexchange.com/questions/19437/im-trying-to-make-my-character-look-big-strong-and-imposing-but-it-always-en"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The other answer adds 'definition' rather than changing proportions: brows that protrude more, wrinkles at the bridge of the nose for a snarl, lines around the cheekbones for age, and visible muscle tone on the body so it stops looking soft. A small mirror is recommended for studying one's own expressions.",
+   "page": "https://graphicdesign.stackexchange.com/questions/19437/im-trying-to-make-my-character-look-big-strong-and-imposing-but-it-always-en"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Beginner rules from the top-voted answer: no more than 4-5 colours in total, consistent margins, sizes and placement, remove everything not needed, make the primary purpose obvious, and leave generous empty space.",
+   "page": "https://graphicdesign.stackexchange.com/questions/31/tips-and-resources-for-beginning-designers"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Palette tools start from one chosen colour plus a scheme type and generate the rest; the recommended one also previews the palette under different kinds of colour blindness.",
+   "page": "https://graphicdesign.stackexchange.com/questions/352/is-there-a-good-resource-or-tool-to-help-build-a-palette-color-scheme-around-col"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Material-style tonal ramps are monochromatic: the hue is kept and saturation and lightness are moved together. One answer steps saturation and brightness by a constant fraction (value plus or minus 5% of itself) per swatch. The lightest and darkest swatches are near white and near black but still carry some of the base colour, and the ramp looks more saturated than a pure lightness change.",
+   "page": "https://graphicdesign.stackexchange.com/questions/37520/how-does-one-generate-a-palette-similar-to-the-ones-in-googles-material-design"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Designers prefer a very dark grey or tinted dark (for example #001c00) to pure #000: almost nothing in nature is fully black, shadows are never completely black, and pure black overpowers neighbouring colours. On an emissive screen pure black on pure white is the maximum possible contrast and is tiring; the aim is to meet the minimum contrast, not to maximise it. Printed pages are off-white for the same reason.",
+   "page": "https://graphicdesign.stackexchange.com/questions/50800/what-is-the-purpose-of-using-a-very-dark-color-for-text-instead-of-a-pure-black"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A quoted 1980 study found people read dark characters on a light background 26% more accurately than the reverse. The explanation given is halation: on a dark screen the pupil opens and bright text blurs, particularly with astigmatism.",
+   "page": "https://graphicdesign.stackexchange.com/questions/15142/which-is-easier-on-the-eyes-dark-on-light-or-light-on-dark"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Perceived colour depends on what surrounds it and on the light the viewer assumes: the same two colours (#879abd and #715e3a) read as blue and black under an assumed bright warm light and as white and gold under an assumed shadow. The checker-shadow illusion shows the same for greys.",
+   "page": "https://graphicdesign.stackexchange.com/questions/49000/how-can-the-dress-optical-illusion-be-accurately-reproduced-on-other-images"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Converting to grey by perceived brightness weights green far above blue (0.299 R + 0.587 G + 0.114 B in one tool; another thread gives 0.2126, 0.7152, 0.0722), so pure blue comes out roughly half as light as pure green. Simply removing saturation gives both the same grey, which hides the difference.",
+   "page": "https://graphicdesign.stackexchange.com/questions/36997/why-is-pure-blue-darker-than-pure-green"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A mid grey near #777 is tolerable as text on both black and white; orange-red #FF4500 was found to stay readable on most backgrounds that are not themselves red or orange.",
+   "page": "https://graphicdesign.stackexchange.com/questions/13417/is-there-a-single-text-color-that-is-acceptable-on-both-dark-and-light-backgroun"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "HSV or HSL saturation is a poor measure of how grey a colour looks: two colours with equal saturation and lightness can read as grey and as brown-red. The recommended measure is chroma in LCH, or the length of the (a, b) vector in CIELAB, which is zero for neutral grey. Even so, greys can look coloured next to a strong opposite colour.",
+   "page": "https://graphicdesign.stackexchange.com/questions/140875/how-can-i-detect-if-a-color-is-gray"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Assigning roles from a given palette: take the two most contrasting colours for background and text (lighter as background), then choose the next element's colour so it contrasts with both, reuse colours already placed before introducing another, and avoid filling large areas with the darkest colour. Five swatches ended up as a four-role scheme.",
+   "page": "https://graphicdesign.stackexchange.com/questions/15995/given-a-color-scheme-how-do-i-apply-it-to-a-website-design"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A gradient that spans about one sixth of the colour wheel (golden yellow to pink) reads as one colour shifting; spans of more than a quarter turn read as a march through several colours and feel harsh when squeezed into a small area. For a chosen end colour, start from a neighbouring hue.",
+   "page": "https://graphicdesign.stackexchange.com/questions/29369/why-is-it-that-this-color-gradient-is-so-much-more-attractive-than-others"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same thread compares luminance at the two ends: darker at the bottom and lighter at the top is perceived as lighting up, the reverse as dimming, and equal luminance as a pure hue change.",
+   "page": "https://graphicdesign.stackexchange.com/questions/29369/why-is-it-that-this-color-gradient-is-so-much-more-attractive-than-others"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Bright red text on a mid blue background (rgb 50,101,152) has a contrast ratio of only 1.52:1 against the guideline minimums of 4.5:1 for normal text and 3:1 for large text (7:1 and 4.5:1 for the stricter level). Saturated red and blue together also produce chromostereopsis, a false depth effect that is unpleasant. Suggested fixes: make one colour much lighter (pink, white or pale yellow on the blue).",
+   "page": "https://graphicdesign.stackexchange.com/questions/119961/how-do-i-make-this-color-combination-more-readable"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "There is no general formula that makes one colour look the same on different backgrounds: any simple lightness compensation passes through a point where foreground and background are equal. Each background needs its own adjusted version (a darker yellow on white, for example).",
+   "page": "https://graphicdesign.stackexchange.com/questions/15494/how-to-make-a-color-appear-the-same-on-different-backgrounds"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On the golden ratio: no objective evidence that it does what is claimed, although using any consistent proportion gives a design a plan.",
+   "page": "https://graphicdesign.stackexchange.com/questions/272/how-often-is-the-golden-ratio-actually-used-in-modern-design"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Only a tiny central spot of vision is sharp; the eyes make several fast jumps a second and choose the next target from the blurred surround, which registers only movement and strong shapes or colours. A focal point is therefore a starting point: secondary areas must stand out clearly enough to be picked up, and lines or a clear hierarchy act as stepping stones.",
+   "page": "https://graphicdesign.stackexchange.com/questions/26460/how-or-why-do-your-eyes-move-away-from-a-focal-point-to-other-elements"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second answer gives a test for the viewing order: if the main focal point were removed, what would the next one be? In its example the repeated yellow accents, ranked by dominance, form a diagonal path through the layout. It also notes that viewers look where depicted people are looking.",
+   "page": "https://graphicdesign.stackexchange.com/questions/26460/how-or-why-do-your-eyes-move-away-from-a-focal-point-to-other-elements"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Balance does not need symmetry: a large element close to the centre line is balanced by a small one far from it, like weights on a lever, and colour or texture change how heavy an element feels. Symmetry reads as order; asymmetry as interest.",
+   "page": "https://graphicdesign.stackexchange.com/questions/9184/how-can-a-design-be-balanced-and-yet-have-a-focal-point"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Decoration test: an added element stays only if it has a purpose such as drawing attention, setting a mood or making information easier to read.",
+   "page": "https://graphicdesign.stackexchange.com/questions/36553/when-designing-what-techniques-can-be-used-for-determining-if-the-right-amount"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The optical centre of a frame lies a little above the geometric centre, and shapes with uneven mass must be shifted to look centred: a play triangle in a box was moved about 15% toward its point.",
+   "page": "https://graphicdesign.stackexchange.com/questions/49527/is-there-a-name-term-or-practice-for-off-centering-things-based-on-volume-rath"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Analysis of a film still: every perspective line converges on the figure's torso; in greyscale the dark car interior is a 'value hole' from which the lighter figure emerges; and a bright colour at the frame edges, a dark field, then the same bright colour as a small spot in the middle pulls the eye to that spot. The red-yellow pairing works because of this staging and contrast, not as a colour rule.",
+   "page": "https://graphicdesign.stackexchange.com/questions/29534/why-do-yellow-and-red-look-good-together-in-this-photo"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Why one layout looked more professional than another: the gaps between elements were all the same or multiples of one unit, and every corner used the same rounding. Also noted: all-capitals labels shout, and a white fill on a light grey ground pushes an element forward.",
+   "page": "https://graphicdesign.stackexchange.com/questions/159600/what-elements-of-this-design-make-it-look-better-than-mine"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Shadow direction: the firm rule is consistency across all objects; by convention the light comes from the upper left (one tool's default angle is 120 degrees), giving shadows to the lower right.",
+   "page": "https://graphicdesign.stackexchange.com/questions/1524/what-are-the-traditional-rules-for-drop-shadow-direction-light-source"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For colours that must be told apart, ease of discrimination follows distance in a perceptual colour space; one cited study found correct identification falling quickly below 40 CIELUV units and built a 25-colour set separated by at least 51.6. Kelly's 22-colour list is ordered so that taking the first n gives the most contrast, and its first nine also work for colour-deficient viewers. A practical remark: pure yellow is too close to white, and pure blue is so dark it needs a lighter starting point.",
+   "page": "https://graphicdesign.stackexchange.com/questions/3682/where-can-i-find-a-large-palette-set-of-contrasting-colors-for-coloring-many-d"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand-made shade ladder from the second answer: four steps per hue by lowering the strong channel from ff to b0, 87 and 55.",
+   "page": "https://graphicdesign.stackexchange.com/questions/3682/where-can-i-find-a-large-palette-set-of-contrasting-colors-for-coloring-many-d"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Flat hatching is one line turned into a repeating pattern and used as the fill of a closed shape; the pattern is then rotated and scaled to set the direction and spacing of the lines.",
+   "page": "https://graphicdesign.stackexchange.com/questions/45577/create-hatching-in-inkscape"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An image hidden in horizontal stripes: the stripes are about one pixel thicker wherever the hidden picture is dark, so line thickness alone carries tone and the picture appears when viewed small.",
+   "page": "https://graphicdesign.stackexchange.com/questions/65459/how-was-this-image-designed"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Ornamental swirl frames are not drawn point by point: one piece is drawn, then mirrored and rotated, and smooth curves are assembled from adjoining arcs with snapping.",
+   "page": "https://graphicdesign.stackexchange.com/questions/71816/how-are-these-swirly-line-frames-made"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Corners can only be rounded after separate line segments are joined into one path; slightly round corners also come from round caps and joins on the stroke.",
+   "page": "https://graphicdesign.stackexchange.com/questions/25964/how-to-make-rounded-corners-from-shapes-drawn-with-lines"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Likeness is won at low detail: block in the head shape and feature positions, check the likeness, then add feature shapes, then key shading, then fine detail, checking at every level. Copying fine detail onto wrong foundations never produces a likeness. To find errors, blur the drawing or step back.",
+   "page": "https://graphicdesign.stackexchange.com/questions/16183/how-to-capture-likeness-in-a-portrait"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Measurements said to identify a face: head shape, jawline length, forehead height, distance between the eyes, depth of the eye sockets, cheekbone shape, nose length and width, and chin length from lower lip to jaw.",
+   "page": "https://graphicdesign.stackexchange.com/questions/16183/how-to-capture-likeness-in-a-portrait"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pictogram styles vary in few ways: number of colours (one, or 2-5), outline versus solid shape, level of detail, and mood. Fragile small details vanish at small sizes and only add clutter; the advice is to work on a coarse grid and zoom out often.",
+   "page": "https://graphicdesign.stackexchange.com/questions/22483/what-kind-of-illustration-and-how-i-can-achieve-this-effect"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stipple shading as layers: take the lit brightness of the surface, choose several thresholds, and for each threshold cover everything darker with a layer of dots. Layers stack, so the darkest zones receive every layer. Each layer's dot pattern is shifted so dots do not land on top of each other; dot size and dot spacing must be tuned together; an occlusion term can add dots in crevices. A variant quantises the tone into bands first.",
+   "page": "https://blender.stackexchange.com/questions/143884/how-can-stipple-shading-be-replicated-in-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Technical-illustration look from three line sets: chosen edges drawn solid where visible, the same edges dashed where hidden behind the form, and the outer contour in a thicker line.",
+   "page": "https://blender.stackexchange.com/questions/159028/scientific-illustration-non-photorealistic-rendering-of-sparse-wireframe-with-d"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A hand-drawn pencil line: thin lines (thickness about 6, well under 10, instead of 20) drawn two or three times with a small spatial noise so the passes separate, plus thickness that varies along the stroke. Another answer uses three line sets that differ slightly: the second and third have their ends shortened by 2 and 4 units, each has a different texture spacing (0.1, 0.2, 0.3) and all are at 50% opacity.",
+   "page": "https://blender.stackexchange.com/questions/80242/how-can-i-improve-the-realism-of-my-pencil-texture-lines-in-freestyle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Automatic outlines are not drawn where two forms pass through each other; the line has to be added on purpose.",
+   "page": "https://blender.stackexchange.com/questions/373/how-to-draw-line-between-intersecting-meshes-in-freestyle"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Line weight by depth: thickness is mapped from distance to the camera between the nearest and farthest object, thick near and thin far. Advice: start with an exaggerated range (1 to 50) to see the effect, then reduce. Related answers measure distance from a chosen focus object instead, thickening or fading lines away from it to imitate depth of field.",
+   "page": "https://blender.stackexchange.com/questions/41218/how-to-set-distance-of-freestyle-line-rendering"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Distant objects become too dense with interior lines. Fix: two line sets split at one distance (range minimum equal to maximum gives a hard switch); the far set draws only outlines.",
+   "page": "https://blender.stackexchange.com/questions/116010/how-to-have-freestyle-render-change-to-outline-only-at-a-distance"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lines are rendered as their own transparent pass and combined with the colour pass afterwards, so line look can be changed without re-rendering the picture.",
+   "page": "https://blender.stackexchange.com/questions/38725/adjusting-freestyle-in-the-blender-compositor"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stylised tree: many small leaf cards are scattered on a blob, but each card takes its shading direction from the blob beneath it, so the whole crown lights as one rounded mass rather than as noisy separate leaves.",
+   "page": "https://blender.stackexchange.com/questions/244219/blender-3-0-geometry-nodes-how-to-edit-vertex-normals"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A figure made of lines instead of surfaces: random lines are generated inside the volume and kept within it; long stray connections are deleted, positions are randomised a little, and flat ribbon-like lines give a sketchier look than round tubes.",
+   "page": "https://blender.stackexchange.com/questions/204875/lines-inside-mesh"
+  }
+ ],
+ "skills": [
+  {
+   "name": "char-cute-vs-imposing-head-eye-scale",
+   "title": "Dial cute versus imposing with head and eye size",
+   "vi": "Chỉnh độ dễ thương hay uy lực bằng cỡ đầu và mắt",
+   "area": "sketch",
+   "kind": "principle",
+   "goal": "Deciding how a new character or a variant (older sibling, villain, guardian) should read next to a chibi lead.",
+   "steps": [
+    "Treat head-to-body and eye-to-head ratios as the cuteness controls.",
+    "For a stronger, older or threatening read reduce the head and the eyes and lengthen the arms.",
+    "Add definition lines (brow ridge, nose-bridge wrinkles, cheekbones) only for the non-cute read.",
+    "Keep the lead at her cute ratios so the contrast between characters is visible."
+   ],
+   "why": "Large heads and eyes copy infant proportions, which viewers read as cute regardless of other details.",
+   "pitfalls": [
+    "Adding horns or scowls to a big-headed design still gives a cute result.",
+    "Definition lines on a chibi face age it."
+   ],
+   "tools": [
+    "proportion chart in head units"
+   ],
+   "params": {
+    "head_scale_for_imposing": "about 0.8 of the cute head"
+   },
+   "requires": [
+    "char-head-height-proportions",
+    "age-child-versus-adult-cues"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "oversized head reads cute; shrink to about 80%"
+    },
+    {
+     "obs": 1,
+     "what": "definition lines"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "char-identity-landmark-measurements",
+   "title": "Lock the measurements that carry a face identity and check them at low detail",
+   "vi": "Khoá các số đo làm nên nhận diện khuôn mặt và kiểm ở mức ít chi tiết",
+   "area": "sketch",
+   "kind": "workflow",
+   "goal": "Keeping a persistent character recognisable across shots, outfits and angles.",
+   "steps": [
+    "Record head shape, jaw length, forehead height, eye spacing, eye depth, cheek shape, nose size and chin length as fixed ratios.",
+    "Build every drawing from those first; add detail only after they match.",
+    "Compare a blurred or tiny render with the model sheet."
+   ],
+   "why": "Identity sits in a handful of large relationships, not in detail.",
+   "pitfalls": [
+    "Fixing likeness by adding detail.",
+    "Changing eye spacing or forehead height with an expression."
+   ],
+   "tools": [
+    "blur or squint check"
+   ],
+   "params": {
+    "count": "8 measurements listed"
+   },
+   "requires": [
+    "char-stay-on-model",
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "list of identifying measurements"
+    },
+    {
+     "obs": 31,
+     "what": "low detail first; blur to find errors"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-near-black-off-white-extremes",
+   "title": "Keep pure black and pure white out of the palette",
+   "vi": "Không dùng đen tuyệt đối và trắng tuyệt đối trong bảng màu",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Choosing line, shadow, snow and background colours for screen viewing.",
+   "steps": [
+    "Replace #000 with a very dark colour tinted toward the scene.",
+    "Replace #fff with an off-white.",
+    "Check that important pairs still pass the minimum contrast."
+   ],
+   "why": "Pure black overpowers its neighbours and the black-on-white extreme is harsh on an emissive screen.",
+   "pitfalls": [
+    "Lifting darks so far that contrast minimums fail."
+   ],
+   "tools": [],
+   "params": {
+    "example_dark": "#001c00 was the questioned near-black"
+   },
+   "requires": [
+    "colour-coloured-line-art",
+    "colour-contrast-ratio-for-small-screens"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "near-black preferred; not maximum contrast"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-tonal-ramp-fixed-hue",
+   "title": "Derive tints and shades of a local colour as a fixed-hue ramp",
+   "vi": "Suy ra các sắc độ sáng tối của một màu bằng thang giữ nguyên hue",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Generating shadow, base and highlight variants, or a full ramp, for each local colour by code.",
+   "steps": [
+    "Convert the base colour to hue, saturation and lightness or brightness.",
+    "Step saturation and brightness together by a constant fraction per swatch.",
+    "Keep some hue even in the lightest and darkest swatch.",
+    "Verify the steps by luminance, since blue and yellow ramps behave differently."
+   ],
+   "why": "Moving saturation with lightness keeps the ramp colourful; lightness alone turns chalky or muddy.",
+   "pitfalls": [
+    "Ramps for yellow run into white quickly; ramps for blue start dark."
+   ],
+   "tools": [
+    "HSL or HSB conversion"
+   ],
+   "params": {
+    "step": "value * (1 +/- 0.05) per swatch in the example",
+    "channel_ladder": "ff, b0, 87, 55"
+   },
+   "requires": [
+    "colour-measure-value-by-luminance"
+   ],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "monochromatic ramp, 5% steps"
+    },
+    {
+     "obs": 26,
+     "what": "four-step channel ladder"
+    },
+    {
+     "obs": 8,
+     "what": "hues differ in lightness"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-gradient-hue-span-luminance-direction",
+   "title": "Limit a gradient to a sixth of the wheel and choose which end is lighter",
+   "vi": "Giới hạn dải chuyển màu trong một phần sáu vòng màu và chọn đầu nào sáng hơn",
+   "area": "color",
+   "kind": "principle",
+   "goal": "Sky, glow and backdrop gradients.",
+   "steps": [
+    "Pick the destination colour, then a start colour from a neighbouring hue.",
+    "Keep the hue difference at or under about 60 degrees; avoid more than 90.",
+    "Compute luminance at both ends and decide the direction on purpose."
+   ],
+   "why": "A small hue span reads as one colour changing; the luminance direction reads as light growing or fading.",
+   "pitfalls": [
+    "Wide spans compressed into a short distance look like stripes.",
+    "Equal luminance ends look flat."
+   ],
+   "tools": [
+    "luminance formula"
+   ],
+   "params": {
+    "hue_span": "about 1/6 turn works; over 1/4 turn reads as several colours"
+   },
+   "requires": [
+    "gp-gradient-fill-color-ramp",
+    "colour-measure-value-by-luminance"
+   ],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "one sixth versus more than a quarter turn"
+    },
+    {
+     "obs": 13,
+     "what": "luminance direction"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-measure-chroma-lab-greyness",
+   "title": "Measure how grey or colourful a colour is by Lab chroma",
+   "vi": "Đo độ xám hay độ rực của màu bằng chroma trong Lab",
+   "area": "color",
+   "kind": "tool",
+   "goal": "Automated palette checks: is this background muted enough, is this accent the most colourful thing in frame.",
+   "steps": [
+    "Convert sRGB to CIELAB.",
+    "Chroma = sqrt(a^2 + b^2); zero is neutral grey.",
+    "Compare chroma between character, accent and background instead of HSV saturation."
+   ],
+   "why": "HSV saturation is tied to screen channels, not to perception; equal saturation can look grey in one hue and coloured in another.",
+   "pitfalls": [
+    "A neutral can still look tinted beside a strong opposite colour."
+   ],
+   "tools": [
+    "CIELAB or LCH conversion"
+   ],
+   "params": {},
+   "requires": [
+    "colour-measure-value-by-luminance",
+    "colour-simultaneous-contrast-compensate"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "chroma in LCH or Lab"
+    },
+    {
+     "obs": 7,
+     "what": "context shifts perceived colour"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "colour-distinct-identity-set-min-distance",
+   "title": "Give characters and key props identity colours a minimum distance apart",
+   "vi": "Cho nhân vật và đạo cụ chính các màu nhận diện cách nhau một khoảng tối thiểu",
+   "area": "color",
+   "kind": "technique",
+   "goal": "Casts of several characters or colour-coded objects that must be told apart at phone size.",
+   "steps": [
+    "Compute pairwise distance between identity colours in a perceptual space.",
+    "Raise any pair that is too close by changing hue or lightness.",
+    "Order additions so each new colour is far from all earlier ones.",
+    "Avoid pure yellow on light grounds and lighten blues."
+   ],
+   "why": "Discrimination depends on perceptual distance, not on RGB difference.",
+   "pitfalls": [
+    "Many bright colours cannot all be distinct; drop the brightness requirement first."
+   ],
+   "tools": [
+    "CIELUV or CIELAB distance"
+   ],
+   "params": {
+    "min_distance": "about 40 CIELUV units; one published set uses at least 51.6"
+   },
+   "requires": [
+    "colour-palette-ownership-per-scene"
+   ],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "distance thresholds and ordered sets"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-role-assignment-from-palette",
+   "title": "Assign palette colours to roles by contrast, largest areas first",
+   "vi": "Gán màu trong bảng cho từng vai theo độ tương phản, vùng lớn trước",
+   "area": "color",
+   "kind": "workflow",
+   "goal": "Turning a 4-5 colour palette into background, main shape, accent and detail.",
+   "steps": [
+    "Give the two most contrasting colours to the ground and to the thing that must read.",
+    "Pick each further role so it contrasts with both of those.",
+    "Reuse placed colours before adding a new one.",
+    "Do not flood large areas with the darkest colour."
+   ],
+   "why": "Roles decided by contrast keep the reading order stable.",
+   "pitfalls": [
+    "Using every swatch somewhere just because it exists."
+   ],
+   "tools": [],
+   "params": {
+    "palette_size": "4-5 colours at most"
+   },
+   "requires": [
+    "colour-limited-palette-scheme",
+    "colour-60-30-10-area-budget"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "background and text first, then accents"
+    },
+    {
+     "obs": 2,
+     "what": "limit of 4-5 colours"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "colour-saturated-red-blue-vibration",
+   "title": "Do not set saturated red against saturated blue at similar lightness",
+   "vi": "Không đặt đỏ bão hoà lên xanh dương bão hoà khi độ sáng gần nhau",
+   "area": "color",
+   "kind": "pitfall",
+   "goal": "Red costume or red text over a blue night background.",
+   "steps": [
+    "Measure the luminance contrast of the pair.",
+    "If it is low, lighten one side strongly or separate them with a light or dark edge.",
+    "Never use the pair for text."
+   ],
+   "why": "Low luminance contrast plus the eye focusing red and blue at different depths makes the edge shimmer.",
+   "pitfalls": [
+    "Trying to fix it with outlines or glow alone."
+   ],
+   "tools": [
+    "contrast-ratio checker"
+   ],
+   "params": {
+    "measured_example": "1.52:1 for red on rgb(50,101,152)"
+   },
+   "requires": [
+    "colour-contrast-ratio-for-small-screens",
+    "colour-festive-red-green-separation"
+   ],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "red on blue, 1.52:1, chromostereopsis"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "text-caption-dark-on-light-neutral-fallback",
+   "title": "Set on-screen words dark on a light plate; use a mid neutral when the ground varies",
+   "vi": "Đặt chữ tối trên nền sáng, dùng màu trung tính khi nền thay đổi",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Hook text, titles and captions over animation.",
+   "steps": [
+    "Prefer dark text on a light plate.",
+    "If light text on dark is required, make it larger and heavier.",
+    "When one colour must sit on both light and dark areas, test a mid grey or a strong orange-red.",
+    "Avoid all-capitals unless shouting is intended."
+   ],
+   "why": "Dark-on-light was measured as more accurately read; bright text on dark blurs for many viewers.",
+   "pitfalls": [
+    "Thin white text on a dark busy frame."
+   ],
+   "tools": [],
+   "params": {
+    "reading_gain": "26% in the cited study",
+    "neutral": "#777",
+    "accent_fallback": "#FF4500"
+   },
+   "requires": [
+    "colour-contrast-ratio-for-small-screens",
+    "scene-vertical-ui-safe-box"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "dark on light read more accurately"
+    },
+    {
+     "obs": 9,
+     "what": "colours usable on both grounds"
+    },
+    {
+     "obs": 23,
+     "what": "capitals shout"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-optical-centre-offset",
+   "title": "Centre by eye: slightly above the middle, and shifted toward the lighter side of the shape",
+   "vi": "Canh giữa theo mắt: hơi cao hơn tâm hình học và lệch về phía nhẹ của hình",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Placing a character, logo or symbol that should look centred.",
+   "steps": [
+    "Place the visual mass a little above the geometric centre of the frame.",
+    "For shapes with uneven mass, shift toward the thin or pointed side until it looks centred.",
+    "Balance a heavy element near the centre with a small one far from it."
+   ],
+   "why": "The eye centres by mass, not by bounding box.",
+   "pitfalls": [
+    "Centring by bounding box makes pointed or leaning shapes look off."
+   ],
+   "tools": [],
+   "params": {
+    "triangle_shift": "about 15% of its width toward the point",
+    "vertical_raise": "not quantified in source; 2-4% of frame height is a start (heuristic, not from source)"
+   },
+   "requires": [
+    "scene-balance-negative-space-margins"
+   ],
+   "evidence": [
+    {
+     "obs": 21,
+     "what": "optical centre and 15% shift"
+    },
+    {
+     "obs": 19,
+     "what": "small far element balances large near one"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-accent-chain-eye-path",
+   "title": "Lay a chain of accents, ranked by strength, along the order things should be seen",
+   "vi": "Xếp chuỗi điểm nhấn mạnh dần yếu theo thứ tự muốn người xem nhìn",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Shots where the viewer must notice a second and third thing after the character.",
+   "steps": [
+    "Rank what should be seen first, second, third.",
+    "Give each a patch of the same accent colour or contrast, weaker at each step.",
+    "Test by hiding the first focal point: the eye should land on the second.",
+    "Point the character's gaze at the next thing."
+   ],
+   "why": "The eye jumps to whatever stands out most in blurred peripheral vision; stepped accents make that jump predictable.",
+   "pitfalls": [
+    "Two accents of equal strength split attention.",
+    "Elements with no purpose compete for jumps."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [
+    "scene-guide-eye-lines-detail-framing",
+    "colour-value-contrast-focal-point"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "peripheral vision picks the next target"
+    },
+    {
+     "obs": 18,
+     "what": "remove-A test and accent path"
+    },
+    {
+     "obs": 20,
+     "what": "every element needs a purpose"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-value-hole-echoed-accent-focus",
+   "title": "Frame the subject in a dark value hole and echo its colour at the frame edge",
+   "vi": "Đặt chủ thể trong vùng tối và lặp lại màu của nó ở rìa khung",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Making a small character the unmistakable focus of a busy frame.",
+   "steps": [
+    "Put a dark, low-detail area directly behind the subject.",
+    "Make the subject the lightest or most saturated thing inside it.",
+    "Repeat the subject colour in a larger, calmer area near the frame edge.",
+    "Aim background lines at the subject.",
+    "Check in greyscale."
+   ],
+   "why": "Edge colour, then dark field, then the same colour as a small spot sends the eye to the spot.",
+   "pitfalls": [
+    "The echoed colour at the edge stronger than the subject."
+   ],
+   "tools": [
+    "greyscale check"
+   ],
+   "params": {},
+   "requires": [
+    "colour-value-contrast-focal-point",
+    "colour-squint-and-greyscale-check"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "value hole and echoed bright colour"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "comp-spacing-unit-rhythm",
+   "title": "Use one spacing unit and one corner radius across a layout",
+   "vi": "Dùng một đơn vị khoảng cách và một bán kính bo góc cho cả bố cục",
+   "area": "scene",
+   "kind": "principle",
+   "goal": "Title cards, caption plates, end cards and any graphic overlay.",
+   "steps": [
+    "Choose a spacing unit.",
+    "Set every gap and margin to that unit or a whole multiple.",
+    "Use the same corner rounding on every plate and button.",
+    "Lift a plate forward with a lighter fill than the ground."
+   ],
+   "why": "Repeated intervals are sensed as rhythm and read as deliberate.",
+   "pitfalls": [
+    "Near-equal but different gaps look accidental."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [
+    "scene-balance-negative-space-margins"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "consistent gaps and rounding"
+    },
+    {
+     "obs": 2,
+     "what": "consistency"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "npr-stipple-threshold-dot-layers",
+   "title": "Shade with stacked dot layers switched on by tone thresholds",
+   "vi": "Đánh bóng bằng các lớp chấm chồng nhau, bật theo ngưỡng sắc độ",
+   "area": "color",
+   "kind": "technique",
+   "goal": "A textured print or storybook look instead of a flat shadow tone.",
+   "steps": [
+    "Decide 3-4 tone thresholds.",
+    "For each threshold scatter dots over every area darker than it.",
+    "Offset each layer so dots never coincide.",
+    "Tune dot size and spacing together.",
+    "Add extra dots in creases and contact areas."
+   ],
+   "why": "Dot density rises with darkness because darker zones collect more layers.",
+   "pitfalls": [
+    "Same dot grid on every layer gives no extra darkness.",
+    "Dots that fade in size rather than thinning out look mechanical."
+   ],
+   "tools": [
+    "Blender shader: Voronoi dots with Greater Than thresholds"
+   ],
+   "params": {
+    "layers": "4 in the example"
+   },
+   "requires": [
+    "colour-cel-shadow-one-tone",
+    "gp-dots-squares-texture-strokes"
+   ],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "threshold layers of dots"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "line-sketchy-three-pass-overlap",
+   "title": "Fake a pencil outline with three thin, slightly different passes",
+   "vi": "Giả nét chì bằng ba lượt nét mảnh hơi khác nhau",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "A hand-drawn feel for outlines without frame-by-frame redrawing.",
+   "steps": [
+    "Draw the outline thin.",
+    "Repeat it twice more with a small positional noise.",
+    "Start and end each pass at slightly different places.",
+    "Lower the opacity of each pass to about half.",
+    "Vary thickness along each stroke."
+   ],
+   "why": "Overlapping imperfect passes build an irregular dark line like repeated pencil strokes.",
+   "pitfalls": [
+    "One thick textured line shows its repeating texture.",
+    "Large noise turns into scribble."
+   ],
+   "tools": [
+    "Blender Freestyle: Spatial Noise, Tip Remover, Along Stroke thickness"
+   ],
+   "params": {
+    "passes": "3",
+    "opacity": "0.5 each",
+    "end_trim": "2 and 4 units on passes two and three",
+    "thickness": "about 6 where 20 was too heavy"
+   },
+   "requires": [
+    "gp-noise-line-boil",
+    "line-weight-hierarchy-cleanup"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "three passes, noise, trimmed ends, half opacity"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "line-thickness-detail-by-distance",
+   "title": "Thin the line and drop interior lines as things recede",
+   "vi": "Làm mảnh nét và bỏ nét bên trong khi vật ở xa",
+   "area": "scene",
+   "kind": "technique",
+   "goal": "Scenes with near, middle and far elements drawn with outlines.",
+   "steps": [
+    "Map line thickness from depth between the nearest and farthest element.",
+    "Beyond a chosen depth draw the silhouette only.",
+    "Optionally thin or fade lines with distance from the subject to imitate focus.",
+    "Add a line explicitly wherever one form passes in front of or through another."
+   ],
+   "why": "Constant-weight lines make distant things as loud as near ones; dense far detail turns to noise.",
+   "pitfalls": [
+    "Starting subtle: exaggerate first to see the effect, then reduce."
+   ],
+   "tools": [
+    "Blender Freestyle: Distance from Camera / Distance from Object modifiers, two line sets"
+   ],
+   "params": {
+    "far_switch": "hard threshold (range min = max)"
+   },
+   "requires": [
+    "line-weight-hierarchy-cleanup",
+    "colour-hold-by-depth-and-effect"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "thickness mapped from distance"
+    },
+    {
+     "obs": 39,
+     "what": "far set draws outlines only"
+    },
+    {
+     "obs": 37,
+     "what": "intersection lines must be added"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "line-hatch-pattern-clipped",
+   "title": "Hatch a shape with one repeated line clipped to its outline",
+   "vi": "Gạch bóng một hình bằng một nét lặp lại, cắt theo đường bao",
+   "area": "sketch",
+   "kind": "technique",
+   "goal": "Shadow areas or textures drawn as parallel lines.",
+   "steps": [
+    "Define the closed shadow shape.",
+    "Generate parallel lines at a chosen angle and spacing across its bounds.",
+    "Clip the lines to the shape.",
+    "Vary thickness where a darker tone is needed."
+   ],
+   "why": "A repeated unit gives an even tone; thickness or spacing changes modulate it.",
+   "pitfalls": [
+    "Changing angle between frames makes the hatching crawl."
+   ],
+   "tools": [
+    "Inkscape: Object to Pattern"
+   ],
+   "params": {
+    "thickness_modulation": "about 1 px was enough to carry an image in stripes"
+   },
+   "requires": [
+    "gp-layer-mask-clip-shading"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "line pattern as fill"
+    },
+    {
+     "obs": 28,
+     "what": "stripe thickness carries tone"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "baby-schema-proportion",
+   "def": "Large head and eyes relative to the body, read as cute."
+  },
+  {
+   "name": "near-black",
+   "def": "A very dark, usually tinted, colour used in place of pure black."
+  },
+  {
+   "name": "halation",
+   "def": "Bright shapes on a dark ground spreading and blurring in the eye."
+  },
+  {
+   "name": "tonal-ramp",
+   "def": "A series of lighter and darker versions of one hue."
+  },
+  {
+   "name": "chroma",
+   "def": "Perceptual colourfulness; distance from neutral grey in Lab or LCH."
+  },
+  {
+   "name": "chromostereopsis",
+   "def": "A false sense of depth between saturated red and blue areas."
+  },
+  {
+   "name": "saccade",
+   "def": "A fast jump of the eye from one fixation to the next."
+  },
+  {
+   "name": "optical-centre",
+   "def": "The point that looks central, slightly above the geometric centre."
+  },
+  {
+   "name": "asymmetric-balance",
+   "def": "Balance in which unequal elements offset each other by distance from the centre."
+  },
+  {
+   "name": "value-hole",
+   "def": "A dark, quiet area that makes a lighter subject inside it stand out."
+  },
+  {
+   "name": "stippling",
+   "def": "Shading by dots whose density rises with darkness."
+  },
+  {
+   "name": "line-set",
+   "def": "A group of lines selected by a rule (visible, hidden, contour, near, far) and styled together."
+  }
+ ],
+ "apply_to_code": [
+  "Proportion parameters: expose head_height / body_height and eye_height / head_height in the character table. The chibi lead keeps her large values; a guardian or antagonist variant multiplies head size by about 0.8, reduces the eye ratio and lengthens arms. Brow-ridge and cheek lines exist only as optional strokes for non-cute characters.",
+  "Identity lock: store eight face ratios (head outline shape, jaw length, forehead height, eye spacing, eye inset, cheek width, nose size, chin length) as constants on the character; expression and view functions may not change them. A test renders the face very small (about 64 px; heuristic, not from source) and compares against the model sheet.",
+  "Palette constants: no material uses (0,0,0) or (1,1,1). Outline = the darkest ramp step of the neighbouring fill or a tinted near-black; snow and eye highlights = off-white.",
+  "ramp(base, k): convert to HSV, multiply S and V by (1 + 0.05 k) with clamping, keep H; use k < 0 for shadow steps and k > 0 for lights, then confirm the luminance order with 0.2126 R + 0.7152 G + 0.0722 B on linear values.",
+  "Sky and glow gradients: assert that the hue difference between ramp ends is at most 60 degrees and set the lighter end where the light is meant to come from (lighter at the horizon for a night sky, lighter at the top for a 'lighting up' beat).",
+  "Palette lint run on every shot: Lab chroma of the background below that of the character's accent; pairwise distance between identity colours above a threshold; red against blue only when their luminance contrast is at least 3:1.",
+  "Placement: centre_y of a 'centred' character = frame centre plus a small upward offset; for a leaning or pointed silhouette centre on the area centroid of the filled shapes, not on the bounding box.",
+  "Focus recipe for a small character in a 9:16 frame: a dark low-detail fill behind her, her coat colour repeated in a large calm shape near the top or bottom edge, and background strokes angled toward her; verify with a greyscale thumbnail.",
+  "Overlay text: caption plate is light with dark text, plate margins and gaps come from one unit u (u, 2u, 3u), every plate has the same corner radius.",
+  "Line passes: the outline function can emit 3 strokes per contour: full length; trimmed 2 units; trimmed 4 units; each with per-point offsets from seeded noise and opacity 0.5, and per-point thickness varied along the stroke.",
+  "Depth-aware line: thickness = lerp(t_near, t_far, depth01) per object layer; layers beyond a depth threshold skip interior strokes and draw the silhouette only; where an arm crosses the torso always draw the crossing edge.",
+  "Texture shading option: for each shadow tone threshold scatter seeded dots inside the masked shadow shape, one layer per threshold with a different seed, or fill the shape with clipped parallel strokes at a fixed angle; keep seeds and angle constant across frames so the texture does not crawl."
+ ],
+ "open_questions": [
+  "The design pack has no thread on composing for a vertical 9:16 frame; only general balance, optical centre and focal-point answers.",
+  "No thread on shadow shapes for cel shading or on line-weight hierarchy for character line art; the line-art questions were about vector tools (hatching, rounded corners, ornaments).",
+  "Only one character-design thread exists (cute versus imposing); nothing on silhouette, shape language or costume.",
+  "How far above the geometric centre the optical centre sits is not quantified in the answer.",
+  "Do the CIELUV distance thresholds (40, 51.6), measured for flat data marks, hold for small character shapes over a painted background?",
+  "Stipple and hatch textures on a character redrawn every frame: hold the pattern in screen space or attach it to the body part?"
+ ]
+}

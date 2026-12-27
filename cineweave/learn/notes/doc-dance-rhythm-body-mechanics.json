@@ -1,0 +1,620 @@
+{
+ "source": {
+  "id": "doc:dance-rhythm-body-mechanics",
+  "kind": "doc",
+  "title": "Animating dance and rhythmic full-body movement for a short-legged cartoon character: beat timing, groove, knee direction, basic moves and phrase structure (written web sources)",
+  "channel": "Wikipedia, dance-teaching pages and openly readable animation tutorials",
+  "url": "https://tips.clip-studio.com/en-us/articles/11090",
+  "area": "animation",
+  "software_seen": "none (written articles read 2026-12-27; some examples refer to Clip Studio Paint at 12 fps, Flipbook, After Effects and Procreate)",
+  "pages": [
+   "https://tips.clip-studio.com/en-us/articles/11108",
+   "https://tips.clip-studio.com/en-us/articles/11090",
+   "https://klangley.wordpress.com/2006/09/02/timing-animation-to-music-2/",
+   "https://www.styleframe.ai/blog/how-to-add-music-to-procreate-animation",
+   "https://www.magicboat.net/mobile/en/blog/anime-music-video-beat-sync",
+   "https://en.wikipedia.org/wiki/Mickey_Mousing",
+   "https://en.wikipedia.org/wiki/Click_track",
+   "https://domisports.com/training/guide/tanzen-hiphop-groove-bounce",
+   "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners",
+   "https://en.wikipedia.org/wiki/Plié",
+   "https://en.wikipedia.org/wiki/Turnout_(ballet)",
+   "https://industridance.com/articles/parallel-position-in-dance/",
+   "https://en.wikipedia.org/wiki/Grapevine_(dance_move)",
+   "https://en.wikipedia.org/wiki/Glossary_of_dance_moves",
+   "https://en.wikipedia.org/wiki/Shimmy",
+   "https://fuegodance.com/blogs/all/beginners-guide-line-dancing-steps",
+   "https://sfconservatoryofdance.org/blog/how-to-isolate-body-movements-in-dance/",
+   "https://sfconservatoryofdance.org/blog/how-to-do-head-isolations-in-dance/",
+   "https://sfconservatoryofdance.org/blog/how-to-do-hip-hop-body-waves/",
+   "https://dancewithceech.com/blog/mastering-the-art-of-waving-a-fluid-funk-style-dance-move",
+   "https://sfconservatoryofdance.org/blog/how-to-make-a-simple-dance-routine/",
+   "https://www.lodance.app/blog/how-to-count-music-for-dancing",
+   "https://en.wikipedia.org/wiki/Choreography",
+   "https://animeartmagazine.com/learning-about-legs-and-their-natural-range-of-movement-part-2/",
+   "https://gvaat.com/blog/how-to-draw-the-knee-bent-straight-step-by-step/",
+   "https://artprof.org/learn/tutorials-media/drawing/drawing-foreshortened-legs/",
+   "https://www.chibi.pics/blog/how-to-draw-chibi-legs-beginner-guide"
+  ]
+ },
+ "summary": "The pages fall into three groups. Animation and editing pages explain how to lay music out in frames (bar sheets, frames per beat, half-beat subdivisions), and say that a movement must already be travelling before the accent so that it arrives on the beat or a frame or two ahead of it, then holds. Dance-teaching pages describe the groove (a soft knee bounce on every beat or only on 2 and 4, with the heels down), the rule that a bending knee points the same way as the toes of that foot, isolations of head, shoulders, chest and hips, sequential waves, and a handful of basic steps with their counts. Choreography pages say to build in eight-count phrases from four to six moves, repeat a motif, vary it by mirroring or changing the arms, and save the biggest shape for the musical peak. The most useful point for a front-view short-legged character is the knee rule: with the toes facing the viewer the knees travel toward the viewer, so the bend is drawn as a shorter leg with an overlap, and knees may only spread sideways as far as the feet are turned out. Little was found on hair, skirt or face acting that is specific to dance.",
+ "observations": [
+  {"t0": null, "t1": null, "mode": "said", "text": "An animator timing a scene to a song of about 90 beats per minute worked with 16 frames per beat (the totals imply 24 fps) and 32 frames for a two-beat measure. Mixing up one and two beats per measure made the frame total on the first bar sheets fall far short of the song's length; comparing the summed frames with the real duration exposed the mistake.", "page": "https://klangley.wordpress.com/2006/09/02/timing-animation-to-music-2/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Counting the half beats ('1-and-2-and') was what allowed actions to be placed precisely. In the example's last measure the character spins for 8 frames, snaps into a pose and holds it for the other 24 frames of the 32-frame measure; walk steps land on the beat every 16 frames. The result was checked by stepping through the sound frame by frame against the bar sheet.", "page": "https://klangley.wordpress.com/2006/09/02/timing-animation-to-music-2/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A bar sheet, as used by early cartoon studios, is a layout with one small square per beat in each measure plus the tempo. A metronome fixed the tempo for each scene and the frames were lined up with the beat (figures such as twelve or sixteen frames per measure are quoted), so that scenes made separately still matched the music.", "page": "https://en.wikipedia.org/wiki/Click_track"},
+  {"t0": null, "t1": null, "mode": "said", "text": "In tightly synchronised cartoon scoring the action is often timed to music that already exists: the animator works from an exposure sheet with the beats marked frame by frame. Copying the rhythm of an action exactly in the music (or the reverse) reinforces the action.", "page": "https://en.wikipedia.org/wiki/Mickey_Mousing"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Advice for syncing drawn animation to a track: if a hit feels slightly off, slide the animation one or two frames earlier against the audio and compare, because a visual hit that lands just before the sound tends to feel tighter. Retime rather than redraw; a drift of a few frames is noticeable on hits; judge sync by looping the section at full speed, since slow playback hides errors; keep the frame rate constant and the audio on its own track.", "page": "https://www.styleframe.ai/blog/how-to-add-music-to-procreate-animation"},
+  {"t0": null, "t1": null, "mode": "said", "text": "The visible action should begin before the musical accent so the motion is already building when the beat arrives; the impact itself (a stop, a landing, a pose snap, eyes opening) is what coincides with the accent. An action that only starts at the accent reads as late.", "page": "https://www.magicboat.net/mobile/en/blog/anime-music-video-beat-sync"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A mapping from sound events to picture events: kick or bass hit to a landing or foot plant; snare to a pose snap, a hand move or an eye change; a rising cymbal or build to accelerating, upward or gathering motion; a short silence to a held, still character with effects dropped; the arrival of the chorus to a change in at least two properties at once (for example framing and motion).", "page": "https://www.magicboat.net/mobile/en/blog/anime-music-video-beat-sync"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Not every percussion hit deserves a big change. The page suggests roughly five to twelve primary sync points in a three-minute track, with lighter accents (a glance, a light change) for the rest, and three levels of sync: structural (new section), action (strong accents) and texture (secondary rhythm). Keep one dominant motion at a time, hold some sections back, and reserve the strongest silhouette for the biggest musical payoff; if everything is at maximum nothing reads as the climax. Do not start a new action just before the end.", "page": "https://www.magicboat.net/mobile/en/blog/anime-music-video-beat-sync"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A vertical dance video workflow: import the song, put labels on the audio track at the rhythm points so the number of frames available for each move is visible, and plan the dance as four pattern sets that each loop. At 12 fps a 30-second song is 360 frames and a pattern repeating every beat had 11 frames. One beat is made into a clip, copied and fitted to the next beat marker. Faster music needs fewer in-betweens.", "page": "https://tips.clip-studio.com/en-us/articles/11108"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Dance poses are planned first as stick-figure skeletons laid out like a comic strip, one per pose. For a move that changes only one leg, the previous key drawing is copied and just the legs are altered; when warping a drawing into an in-between the body is pinned first and then head, hair and legs are moved.", "page": "https://tips.clip-studio.com/en-us/articles/11108"},
+  {"t0": null, "t1": null, "mode": "said", "text": "The simplest dance is two poses that differ strongly, in the example arms up versus a half squat with hands at the waist. Each change gets a squashed copy of the pose just before it as a quick anticipation and a stretched copy on the way into the next pose, with a gap of held frames between the two groups to make the rhythm. The example loop is about 10 frames at 12 fps; adding more two-pose pairs gives a six-pose dance.", "page": "https://tips.clip-studio.com/en-us/articles/11090"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A hip-sway loop from one drawing uses three keys: standing, hips left, hips right, with a copy of the standing pose between the two side poses. When the centre of the body is pushed sideways the hands are nudged the same way so they do not stretch, a neck point keeps the head upright and the feet are rotated so they stay planted. Each in-between sits halfway between its neighbours.", "page": "https://tips.clip-studio.com/en-us/articles/11090"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A drawn hand-swing loop uses two keys in which the arms swap places plus a passing drawing where both hands are level. Extra overshoot drawings are added just before each move ends so the hands feel springy. The hips get their own keys, offset from the arms (the hip change falls on frame 8 of a 16-frame loop) and with a small overlapping drawing before the move starts. Only the moving part is redrawn, and the face sits on its own layer so expressions can be swapped independently.", "page": "https://tips.clip-studio.com/en-us/articles/11090"},
+  {"t0": null, "t1": null, "mode": "said", "text": "The basic groove is a bounce: on each beat the knees give a little and the body sinks, then returns. The heels stay on the floor, so it is not a hop; the page compares it to a nod made with the whole body.", "page": "https://domisports.com/training/guide/tanzen-hiphop-groove-bounce"},
+  {"t0": null, "t1": null, "mode": "said", "text": "The opposite groove, the rock or up-groove, lifts chest and shoulders slightly on the beat instead of sinking. Styles often combine the two: bounce in the legs, rock in the upper body.", "page": "https://domisports.com/training/guide/tanzen-hiphop-groove-bounce"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Most hip-hop beats stress counts 2 and 4 (the snare). Beginners bounce on every count first, then only on 2 and 4; the half-time version is described as looking more controlled. Suggested practice tempo is about 90-100 BPM.", "page": "https://domisports.com/training/guide/tanzen-hiphop-groove-bounce"},
+  {"t0": null, "t1": null, "mode": "said", "text": "The pulse keeps running underneath a step while the weight moves from foot to foot. Once it is steady it is varied: a deeper sink now and then, a shoulder roll, a pause on one beat. Listed faults: hopping instead of bouncing, grooving too fast, moving only the legs with a stiff chest, shoulders and neck, and bouncing off the beat.", "page": "https://domisports.com/training/guide/tanzen-hiphop-groove-bounce"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A second page gives the same bounce: feet hip-width apart, knees soft, bend and straighten on each count so the body is at its lowest on the beat, counts 1 to 8, chest relaxed and arms loose. An up-bounce (rising on the beat) is the alternative once the down-bounce is easy.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Rock: while the knees keep bouncing, the chest pushes forward on 1 with the shoulders following and pulls back on 2 with the upper back rounding a little. Keep it small at first; the fault is an upper body that floats stiffly above the legs.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Step-touch: step to the right on 1, bring the left foot beside it and touch on 2 without putting weight on it, step left on 3, touch the right on 4, and again for 5-8. The bounce is added next, then an arm swing in time. The usual fault is putting weight on the touching foot.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Kick ball change: a low, relaxed kick forward on 1, the ball of the kicking foot set down behind the other heel on the 'and', weight back onto the other foot on 2: three movements in two beats.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Body roll in four counts: chest forward on 1, stomach on 2, hips on 3, bend the knees and return to standing on 4, so the bulge travels down the body like a wave. Rushing it makes it jerky.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Small-jump and travelling basics: a criss-cross is four small jumps, landing with feet crossed on 1, apart on 2, crossed the other way on 3, apart on 4, each landing soft with bent knees, and small jumps look cleaner than big ones. In a run-in-place step the knee lifts on the 'and' and the foot comes down in front on the count while the other foot slides back. A two-fist circle in front of the chest takes two counts per circle and the body sways with it.", "page": "https://melodymakers.ae/blog/hip-hop-dance-moves-for-beginners"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A plie is a smooth bend of the knees with the upper body upright. In the turned-out ballet form the knees open outward, but only along the line of the toes (tracking over the foot), and the heels stay down in the shallow version. Alignment is stacked: head over shoulders, shoulders over hips, hips over knees, knees over feet, pelvis neutral. A bend of this kind is the start of several jumping steps.", "page": "https://en.wikipedia.org/wiki/Plié"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Turnout is a rotation of the whole leg at the hip, so the feet and the knees turn outward together; it is measured as the angle between the feet with heels touching, and the full 180 degrees is rarely reached. A foot turned out while the knee still faces forward (rotation taken at the knee) is named as a fault that looks worse and risks injury.", "page": "https://en.wikipedia.org/wiki/Turnout_(ballet)"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Parallel position: feet side by side pointing forward, knees facing the same way as the toes. The check is a line from the centre of each knee to the second toe of the same foot, verified from the front in a mirror or on video while moving and in the bent position. The common fault is an 'almost parallel' stance in which the knees drift slightly open over a small unintended turnout, especially when switching between turned-out and parallel shapes.", "page": "https://industridance.com/articles/parallel-position-in-dance/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Grapevine: step to the side, cross the other foot behind, step to the side again, then tap or lift the free foot beside the standing one; mirror it back. Wikipedia gives the underlying four-step pattern as side, behind, side, across in front, and an eight-count version with a tap on 4 and on 8; the crossing step is usually marked with a slight dip.", "page": "https://en.wikipedia.org/wiki/Grapevine_(dance_move)"},
+  {"t0": null, "t1": null, "mode": "said", "text": "More line-dance basics: heel dig (weight on one foot, the other reaches forward and sets the heel on the floor, then returns; fast music may use two quick digs), shuffle (step, close without weight, step: three steps in two beats) and a quarter pivot on the ball of the foot to face a new side. Dances are built from eight-count blocks; one example sequence is eight counts stepping right, eight left, eight of heel steps on the spot and eight of steps on the spot with a quarter turn, then the whole thing repeats.", "page": "https://fuegodance.com/blogs/all/beginners-guide-line-dancing-steps"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Glossary definitions: a kick lifts the knee first and then flicks the lower leg out with the ankle stretched; a ball change shifts weight onto the ball of one foot and back; a chasse is step-together-step; a body roll moves the body like a wave from head to legs; a grapevine is side, cross behind, side, close.", "page": "https://en.wikipedia.org/wiki/Glossary_of_dance_moves"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Shimmy: the body is held still except the shoulders, which alternate quickly, one going forward as the other goes back.", "page": "https://en.wikipedia.org/wiki/Shimmy"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Isolation means one body part moves while the rest stays quiet. The parts trained are head and neck, shoulders (rolls, lifts, single-side pops), chest and ribs (forward, back, left, right, circles, a 'box' through four points) and hips. A counting drill: move on 1, hold on 2, return on 3, reset on 4. The named fault is 'leaking': shoulders rising during a chest move, or the head shifting during hip work. Reduce the range before adding speed.", "page": "https://sfconservatoryofdance.org/blog/how-to-isolate-body-movements-in-dance/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Hip drop: one hip goes down while the other side releases, without the posture collapsing. Shoulder alternations lift one shoulder then the other without the chest rolling forward. Knee bends and ankle detail are added to grounded movement.", "page": "https://sfconservatoryofdance.org/blog/how-to-isolate-body-movements-in-dance/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Head isolations: slide side to side with the chin level, forward and back, diagonals, circles and a box pattern, with shoulders level and the torso a stable base. To hit a beat the head travels and then stops sharply and holds the end position without wobble; a still torso with one precise head hit reads better than a large move with no contrast. Accents are matched to a snare, a bass drop or a breath in the phrase.", "page": "https://sfconservatoryofdance.org/blog/how-to-do-head-isolations-in-dance/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "A body wave is a segmented hand-over of motion, not a sway: chest lifts, upper ribs settle, ribcage follows, stomach carries it, hips finish (tilting forward for a sharp accent, down for a soft one); the reverse wave starts at the hips. Knees stay soft. It should start on a drum hit or vocal accent. Faults: going fast before it is clean, driving it with the arms, skipping the middle so it breaks into chest and hips, over-arching the back. It comes in small, medium and full sizes and combines with a step-touch or an arm hit.", "page": "https://sfconservatoryofdance.org/blog/how-to-do-hip-hop-body-waves/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "An arm wave is the illusion of a high point travelling outward along the arm: shoulder lifts, then the elbow becomes the high point as the shoulder releases, then the wrist as the elbow settles, then the hand and fingers finish in a clean line. Only one joint leads at a time while the rest of the arm keeps its line. It is learned as one position per count over four counts, then the count is shortened without skipping positions. Faults: the whole arm rising, two joints rising together, the wrist arriving early, and the arm ending somewhere different from where it began.", "page": "https://dancewithceech.com/blog/mastering-the-art-of-waving-a-fluid-funk-style-dance-move"},
+  {"t0": null, "t1": null, "mode": "said", "text": "To make a simple routine, map the song into intro, verse, chorus and perhaps a bridge and give each a role: smaller, controlled movement in the verse and bigger, more memorable steps in the chorus. Work one eight-count phrase at a time, one action per beat or group of beats, from only four to six basic moves that mix travelling steps, stationary poses and upper-body accents.", "page": "https://sfconservatoryofdance.org/blog/how-to-make-a-simple-dance-routine/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Repetition makes a routine look intended: reuse the chorus material each time the chorus returns, keep one signature move as a motif, and vary repeats by changing the arm positions or mirroring to the other side. Freeze or return to a pose on strong musical moments and stop clearly at the end of each phrase. Bridge shapes with a step or two, a shoulder roll or an arm circle rather than jumping between them. Faults: overloading, skipped transitions, and adding new steps where repeating a stronger phrase would serve better.", "page": "https://sfconservatoryofdance.org/blog/how-to-make-a-simple-dance-routine/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Counting: the beat is the steady pulse, a measure in 4/4 holds four beats, and dancers count two measures as one eight-count (1-2-3-4, 5-6-7-8); music is usually built in sections of 8 or 16 counts. Beat one is the anchor to find first.", "page": "https://www.lodance.app/blog/how-to-count-music-for-dancing"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Compositional ideas named for choreography: theme and variation, repetition, and devices such as mirroring, retrograde (a sequence performed in reverse order), canon and changes of level (higher and lower). Dynamics are described by pairs: fast or slow, hard or soft, long or short.", "page": "https://en.wikipedia.org/wiki/Choreography"},
+  {"t0": null, "t1": null, "mode": "said", "text": "For drawing a bending leg, treat the knee as the centre of a compass: the ankle swings on an arc of fixed radius, so draw the leg extended first and swing it to keep the shin length. Seen from an angle that arc becomes an oval because of foreshortening. The knee is a one-direction hinge.", "page": "https://animeartmagazine.com/learning-about-legs-and-their-natural-range-of-movement-part-2/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "From the front a bent knee reads as a boxy, angular form the full width of the leg, whereas a straight knee is shaped by the muscles. The kneecap sits a little above the joint line and can be indicated with a few short strokes or a small rounded mark; draw the second knee by comparing every mark with the first.", "page": "https://gvaat.com/blog/how-to-draw-the-knee-bent-straight-step-by-step/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Depth in a foreshortened leg is shown by overlaps (one form drawn in front of the next) and by drawing the nearer parts larger; the page recommends pushing the foreshortening rather than drawing it strictly accurately, and uses the kneecap and the shin as landmarks.", "page": "https://artprof.org/learn/tutorials-media/drawing/drawing-foreshortened-legs/"},
+  {"t0": null, "t1": null, "mode": "said", "text": "Short cartoon legs are simplified to stubby tapered cylinders with tiny oval or boot-shaped feet. A bent leg is made with a joint marker and a slight overlap of the two shapes; a skirt hides most leg detail; the listed faults are legs drawn too long and a pose whose silhouette does not read as balanced.", "page": "https://www.chibi.pics/blog/how-to-draw-chibi-legs-beginner-guide"}
+ ],
+ "skills": [
+  {
+   "name": "dance-beat-grid-frames-from-tempo",
+   "title": "Lay the music out as a beat grid in frames, with half beats, before posing anything",
+   "vi": "Trải nhạc thành lưới phách tính bằng khung hình (có cả nửa phách) trước khi đặt dáng",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Know exactly which frame every count and every 'and' falls on, so poses are placed by count and not by eye.",
+   "steps": [
+    "Find the tempo and the first downbeat; group beats into measures and measures into eight-counts.",
+    "Convert to frames: frames per beat = fps * 60 / BPM; write a bar sheet with one cell per beat and the frame number in each.",
+    "Add the half beats ('and') as their own cells.",
+    "Sum the frames of all measures and compare with the real length of the audio; a mismatch means the beats-per-measure or tempo is wrong.",
+    "Write each action against the counts it occupies (for example 'spin 8 frames, hold 24').",
+    "Verify by stepping through the sound frame by frame and by looping at full speed."
+   ],
+   "why": "Dance is read against the pulse; studios have timed cartoon action to a metronome-derived frame grid since the first sound cartoons because separately made scenes then stay in sync.",
+   "pitfalls": [
+    "Confusing beats per measure halves or doubles every duration.",
+    "Judging sync at slow playback hides errors that a full-speed loop shows.",
+    "A variable frame rate or a drifting grid shows up first on hits."
+   ],
+   "tools": ["bar sheet", "exposure sheet with beats marked", "metronome", "labels on the audio track"],
+   "params": {
+    "example_24fps": "90 BPM gives 16 frames per beat, 32 per two-beat measure (source)",
+    "example_12fps": "30 s song = 360 frames; 11 frames for a one-beat pattern (source)",
+    "bar_sheet": "one cell per beat, tempo noted; 12 or 16 frames per measure quoted for early cartoons"
+   },
+   "requires": ["anim-timing-ones-twos-threes"],
+   "evidence": [
+    {"obs": 0, "what": "90 BPM, 16 frames per beat, total-length check"},
+    {"obs": 1, "what": "half-beat subdivision, frame-by-frame verification"},
+    {"obs": 2, "what": "bar sheet and metronome"},
+    {"obs": 3, "what": "exposure sheet with beats marked"},
+    {"obs": 8, "what": "labels on rhythm points, frames per beat at 12 fps"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-hit-arrive-on-beat-then-hold",
+   "title": "Hit a beat: start moving before it, arrive on it (or a frame or two early), then hold",
+   "vi": "Trúng phách: bắt đầu chuyển động trước phách, tới dáng đúng phách (hoặc sớm một hai khung), rồi giữ",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make an accent pose feel locked to the music instead of trailing it.",
+   "steps": [
+    "Put the accent pose (the stop, the landing, the snap) on the beat frame, not the start of the move.",
+    "Back-time the move: the anticipation and travel occupy the frames before the beat, often the preceding 'and'.",
+    "Give a quick squash or opposite-direction pose just before the travel, and a stretched or overshoot drawing just before arrival.",
+    "After arrival hold the pose (still or as a moving hold) for the rest of the count or measure.",
+    "If it still feels late, slide the whole track of keys one or two frames earlier and compare on a loop; never let the hit land after the sound."
+   ],
+   "why": "The eye reads the moment of arrival, and a picture that lands slightly ahead of the sound is perceived as tighter than one that lands on or after it; an action that begins on the beat reaches its pose late.",
+   "pitfalls": [
+    "Starting the move on the beat.",
+    "No hold after the hit, so poses blur into each other and the rhythm disappears.",
+    "Wobble in the held pose; a clean stop is what sells the accent."
+   ],
+   "tools": ["global key offset", "looped playback"],
+   "params": {
+    "lead": "1-2 frames earlier than the audio (source, frame rate not stated; the page discusses 24 and 30 fps projects)",
+    "example": "8 frames of travel then 24 frames held in a 32-frame measure at 24 fps (source)",
+    "two_pose_bop": "squash before, stretch into, gap of held frames between (source)"
+   },
+   "requires": ["anim-anticipation-before-action", "anim-holds-and-moving-holds", "anim-take-anticipation-accent-settle"],
+   "evidence": [
+    {"obs": 4, "what": "shift one or two frames earlier; loop check"},
+    {"obs": 5, "what": "action begins before the accent, impact on it"},
+    {"obs": 1, "what": "spin 8 frames, pose held 24"},
+    {"obs": 10, "what": "squash as anticipation, stretch into the pose, held gap"},
+    {"obs": 32, "what": "travel then sharp stop and hold to hit an accent"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "dance-groove-bounce-on-beat-or-half-time",
+   "title": "Run a knee bounce under everything: lowest on the beat, heels down, every count or only 2 and 4",
+   "vi": "Giữ nhịp nhún gối bên dưới mọi động tác: thấp nhất đúng phách, gót không rời đất, nhún mỗi phách hoặc chỉ phách 2 và 4",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Give a dancing character a continuous pulse so that even simple steps look like dancing.",
+   "steps": [
+    "Stand with feet about hip-width apart and knees soft, never locked.",
+    "On every count let the knees give so the body reaches its lowest point on the beat, then return before the next one.",
+    "Keep both heels on the floor; the feet do not leave the ground.",
+    "Let chest, shoulders and neck follow loosely; optionally lift the chest on the beat (rock) against the sinking legs.",
+    "For a calmer or more controlled feel, bounce only on 2 and 4.",
+    "Keep the pulse going while steps and arms are layered on top; vary it occasionally with one deeper sink or one skipped beat."
+   ],
+   "why": "The groove is the base layer the viewer feels as rhythm; without it correct steps look stiff, with it simple ones look good.",
+   "pitfalls": [
+    "Hopping: the feet leave the floor.",
+    "Only the legs move while the upper body is rigid.",
+    "Bounce too fast or drifting off the beat.",
+    "An up-bounce and a down-bounce mixed by accident."
+   ],
+   "tools": [],
+   "params": {
+    "accent_counts": "all of 1-8, or 2 and 4 for half-time",
+    "practice_tempo": "90-100 BPM",
+    "depth": "not given by the sources; 3-6 percent of standing hip height per beat is a starting range (heuristic, not from source)"
+   },
+   "requires": ["anim-balance-cog-over-feet"],
+   "evidence": [
+    {"obs": 13, "what": "knees give on each beat, heels down, not a hop"},
+    {"obs": 14, "what": "rock lifts chest on the beat; combined with bounce"},
+    {"obs": 15, "what": "every count versus 2 and 4"},
+    {"obs": 16, "what": "pulse continues under steps; variation and faults"},
+    {"obs": 17, "what": "hip-width stance, body drops on the beat"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-knee-points-where-toes-point",
+   "title": "Bend each knee in the direction its foot points; knees open sideways only as far as the feet are turned out",
+   "vi": "Gối gập theo hướng mũi bàn chân; gối chỉ mở ngang khi bàn chân xoay ra tương ứng",
+   "area": "animation",
+   "kind": "principle",
+   "goal": "Decide where the knee goes in any bend so the legs look aligned and not bow-legged or knock-kneed.",
+   "steps": [
+    "Read the foot direction first: forward (parallel) or turned out by some angle.",
+    "Place the bending knee on the line from the hip over the second toe of that foot.",
+    "Parallel feet: both knees travel straight forward, away from the hips, with no sideways opening.",
+    "Turned-out feet: the whole leg rotates at the hip, so knee and foot open by the same angle and the bend opens sideways along the toe line.",
+    "Keep heels down in a shallow bend and the body stacked: head, shoulders, hips over the feet.",
+    "Check from the front on both legs, at rest and at the deepest point of the bend."
+   ],
+   "why": "The knee is a hinge and the leg rotates as one unit from the hip, so the knee cannot point somewhere the foot does not; dance teaching treats a mismatch between the two as the basic alignment fault.",
+   "pitfalls": [
+    "Feet forward but knees spreading sideways: reads as bow-legged (the 'almost parallel' fault).",
+    "Feet turned out but knees facing forward: rotation taken at the knee.",
+    "Alignment that drifts when switching between parallel and turned-out shapes."
+   ],
+   "tools": ["front-view check: knee centre over second toe"],
+   "params": {
+    "check_line": "centre of knee to second toe of the same foot",
+    "turnout": "angle between the feet; 180 degrees is the rarely reached maximum"
+   },
+   "requires": [],
+   "evidence": [
+    {"obs": 23, "what": "knees follow the line of the toes; stacked alignment"},
+    {"obs": 24, "what": "feet and knees turn out together from the hip; mismatch is a fault"},
+    {"obs": 25, "what": "parallel: knee to second toe, checked from the front; almost-parallel fault"},
+    {"obs": 17, "what": "the groove bounce is done on hip-width feet with soft knees"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-front-view-forward-knee-bend",
+   "title": "Draw a forward knee bend from the front as a shorter leg with an overlap, not as knees pushed sideways",
+   "vi": "Vẽ gối gập ra trước (nhìn chính diện) bằng chân ngắn lại và hình chồng lên nhau, không đẩy gối sang ngang",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Show a bounce or squat on a short-legged character seen from the front without the bow-legged look.",
+   "steps": [
+    "Keep the feet planted and lower the hips straight down between them.",
+    "Leave the knee on (or very near) the straight line from hip to ankle in the picture; the bend goes toward the viewer.",
+    "Let the drawn leg simply get shorter: thigh and shin both foreshorten while their true lengths stay fixed.",
+    "Show depth with an overlap: draw the knee and lower thigh as the nearer, slightly larger form in front of the shin, with a short curved overlap line.",
+    "Mark the kneecap with one small rounded stroke that sits a little above the joint line and moves down the leg silhouette as the bend deepens.",
+    "Give the bent knee a squarer, wider shape than the straight one.",
+    "If a sideways opening is wanted for appeal, turn the feet out by the matching amount in the same pose."
+   ],
+   "why": "With the toes toward the viewer the knee travels along the line of sight, so the only honest picture cues are shortening, overlap and size; a sideways knee offset tells the viewer the leg is rotated outward. This combination of the sources' alignment rule with their foreshortening advice is an inference, not a statement found on one page.",
+   "pitfalls": [
+    "Offsetting both knees outward in proportion to the crouch while the feet face forward.",
+    "Keeping the leg outline identical and only moving the body down, so the bend is invisible.",
+    "On very short legs a skirt or coat hem may hide the bend entirely; then the hip drop and the hem must carry it."
+   ],
+   "tools": ["overlap line", "kneecap mark", "comparison of left and right knee"],
+   "params": {
+    "knee_lateral_offset": "zero for parallel feet; grows with the turnout angle of the foot",
+    "near_form_scale": "not given by the sources; knee form 5-10 percent wider at the deepest bend is a starting value (heuristic, not from source)"
+   },
+   "requires": ["dance-knee-points-where-toes-point", "char-construct-from-volumes"],
+   "evidence": [
+    {"obs": 39, "what": "shin swings on a fixed-radius arc; arc flattens to an oval under foreshortening"},
+    {"obs": 40, "what": "bent knee from the front is boxy and full width; kneecap mark above the joint"},
+    {"obs": 41, "what": "overlaps and larger near forms show depth; push it"},
+    {"obs": 42, "what": "short cartoon legs bend with a joint marker and slight overlap"},
+    {"obs": 25, "what": "knee over second toe seen from the front"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "dance-step-touch-and-grapevine",
+   "title": "Travel sideways with step-touch and grapevine: weight on the stepping foot, a weightless touch to close",
+   "vi": "Di chuyển ngang bằng step-touch và grapevine: dồn trọng lượng lên chân bước, chân chạm không chịu lực",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Animate the two commonest side-to-side patterns with the right counts and weight changes.",
+   "steps": [
+    "Step-touch: step right on 1 and move the hips over that foot; on 2 bring the left foot beside it and touch without weight; mirror on 3 and 4; repeat for 5-8.",
+    "Grapevine: side on 1, cross the other foot behind on 2, side on 3, tap or lift the free foot beside the standing one on 4; mirror for 5-8.",
+    "Mark the crossing step of the grapevine with a slight dip.",
+    "Keep the bounce running through every step.",
+    "Add an arm swing in time only after the feet and bounce work."
+   ],
+   "why": "A touch that carries no weight leaves that foot free to step back the other way, which is what makes the pattern reversible every two or four counts.",
+   "pitfalls": [
+    "Hips staying in the middle, or settling over the touching foot.",
+    "Feet sliding while they carry weight.",
+    "Dropping the pulse during the travel."
+   ],
+   "tools": [],
+   "params": {
+    "step_touch_counts": "1 step, 2 touch, 3 step, 4 touch",
+    "grapevine_counts": "1 side, 2 behind, 3 side, 4 tap; 5-8 mirrored"
+   },
+   "requires": ["dance-groove-bounce-on-beat-or-half-time", "anim-walk-foot-plant-no-slide", "char-weight-shift-contrapposto"],
+   "evidence": [
+    {"obs": 19, "what": "step-touch counts; touch takes no weight"},
+    {"obs": 26, "what": "grapevine steps, eight-count form, dip on the cross"},
+    {"obs": 11, "what": "hips over to one side, feet rotated to stay planted"},
+    {"obs": 16, "what": "pulse continues while weight shifts"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-taps-kicks-and-small-jumps",
+   "title": "Footwork accents: heel dig, low kick, kick ball change and small soft jumps",
+   "vi": "Điểm nhấn bằng chân: chạm gót, đá thấp, kick ball change và nhảy nhỏ tiếp đất mềm",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Add leg accents that read clearly on a short-legged character without large travel.",
+   "steps": [
+    "Heel dig: keep the weight on one foot, reach the other forward and set its heel down on the count, bring it back on the next; two quick digs on fast music.",
+    "Kick: lift the knee first, then flick the lower leg out; keep it low and relaxed.",
+    "Kick ball change: kick on 1, ball of that foot down just behind on the 'and', weight back to the other foot on 2.",
+    "Small jump (criss-cross): land crossed on 1, apart on 2, crossed the other way on 3, apart on 4; bend the knees on every landing.",
+    "Keep jumps small; height is not what makes them read."
+   ],
+   "why": "These moves put a clear event on the count or the half count while the supporting leg keeps the weight, so they can be dropped into any phrase.",
+   "pitfalls": [
+    "High, tense kicks.",
+    "Stiff-legged landings.",
+    "Moving the weight onto the tapping or digging foot."
+   ],
+   "tools": [],
+   "params": {
+    "kick_ball_change": "three movements in two beats (1, and, 2)",
+    "shuffle": "step, close, step in two beats"
+   },
+   "requires": ["anim-jump-mechanics", "dance-knee-points-where-toes-point"],
+   "evidence": [
+    {"obs": 20, "what": "kick ball change counts; low relaxed kick"},
+    {"obs": 22, "what": "criss-cross jumps, soft bent-knee landings, small jumps cleaner"},
+    {"obs": 27, "what": "heel dig, shuffle, quarter pivot"},
+    {"obs": 28, "what": "kick = knee lift then lower-leg flick; ball change"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-isolation-one-part-moves",
+   "title": "Isolate: move one of head, shoulders, chest or hips and keep the others still",
+   "vi": "Tách khối: chỉ một trong đầu, vai, ngực, hông chuyển động, các khối còn lại đứng yên",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make accents crisp and readable by contrast between a moving part and a quiet body.",
+   "steps": [
+    "Start from a neutral, stacked stance.",
+    "Pick one part and one direction: head slide or tilt, one shoulder lift, chest forward/back/side, one hip dropped.",
+    "Move on a count, hold on the next, return on the third, rest on the fourth; shorten later.",
+    "Hold every other part at its value for the duration; in particular keep shoulders level under a head move and hips quiet under a chest move.",
+    "For a shimmy, alternate the two shoulders forward and back quickly with everything else still.",
+    "Use a small range; add speed only when the move is clean."
+   ],
+   "why": "The viewer notices a change against stillness; when everything moves a little, no single accent reads.",
+   "pitfalls": [
+    "Leaking: shoulders rising with the chest, head drifting with the hips.",
+    "Leaning the whole body instead of moving the part.",
+    "Wobble after the stop."
+   ],
+   "tools": ["chest box drill", "head box drill"],
+   "params": {
+    "drill_counts": "move 1, hold 2, return 3, reset 4",
+    "shimmy": "shoulders alternate forward and back, body still"
+   },
+   "requires": ["torso-two-masses-tilt-lean-twist"],
+   "evidence": [
+    {"obs": 30, "what": "isolated parts, counting drill, leaking fault"},
+    {"obs": 31, "what": "hip drop and shoulder alternation without chest roll"},
+    {"obs": 32, "what": "head directions, sharp stop, still torso"},
+    {"obs": 29, "what": "shimmy definition"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-wave-high-point-travels",
+   "title": "Body roll and arm wave: pass one high point from segment to segment, one count each",
+   "vi": "Uốn sóng thân và sóng tay: chuyền một điểm nhô lần lượt qua từng đoạn, mỗi đoạn một phách",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Animate a smooth wave through the torso or along an arm.",
+   "steps": [
+    "Order the segments. Torso, downward: chest, ribs or stomach, hips, knees. Arm, outward: shoulder, elbow, wrist, hand.",
+    "On each count push only the current segment to its peak while the previous one releases to neutral.",
+    "Hold all later segments on their starting line until their turn; the hand must not move before the wrist.",
+    "Finish in a clean line that matches the starting line of the limb or spine.",
+    "Start with one segment per count over four counts; compress the timing afterwards without dropping a position.",
+    "Launch the wave on an accent (a drum hit or a vocal entry)."
+   ],
+   "why": "The wave is an illusion of one bump travelling; it only appears when exactly one segment is displaced at a time and the hand-over is evenly timed.",
+   "pitfalls": [
+    "Two neighbouring segments peaking together: the wave vanishes.",
+    "Skipping the middle segment: it breaks into two separate moves.",
+    "Driving a body wave with the arms.",
+    "The limb ending off its starting line."
+   ],
+   "tools": [],
+   "params": {
+    "body_roll_counts": "1 chest, 2 stomach, 3 hips, 4 knees bend and return",
+    "arm_wave_counts": "1 shoulder, 2 elbow, 3 wrist, 4 hand"
+   },
+   "requires": ["anim-overlap-chain-offset", "dance-isolation-one-part-moves"],
+   "evidence": [
+    {"obs": 21, "what": "four-count body roll"},
+    {"obs": 33, "what": "segmented transfer, faults, start on an accent"},
+    {"obs": 34, "what": "arm wave joint order, one joint leads, faults"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-hip-sway-loop-with-offset-arms",
+   "title": "Build a sway loop from centre, left and right hip keys, with arms and hips offset in time",
+   "vi": "Dựng vòng lặp lắc hông từ ba dáng giữa, trái, phải; tay và hông lệch thời điểm nhau",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make a short looping dance from very few poses that still feels fluid.",
+   "steps": [
+    "Pose three keys: neutral, hips shifted left, hips shifted right; put a neutral between the two sides.",
+    "When the hips move, carry the hands with them, keep the head upright from the neck and keep both feet where they were.",
+    "Place in-betweens halfway first, then adjust spacing.",
+    "Key the arms as two swapped poses with a level passing pose, and add an overshoot just before each arm stop.",
+    "Offset hip keys from arm keys (in the example by half the loop) and let the hips begin slightly before the arms.",
+    "Swap the face independently of the body on its own track."
+   ],
+   "why": "Two or three poses alone look mechanical; offsetting the layers and adding overshoot is what turns the same poses into a dance.",
+   "pitfalls": [
+    "Hips, arms and head all changing on the same frame.",
+    "Feet drifting with the hips.",
+    "Loop ends that do not match."
+   ],
+   "tools": [],
+   "params": {
+    "example_loop": "16 frames at 12 fps, hip change at frame 8 (source)"
+   },
+   "requires": ["anim-pose-to-pose-keys-breakdowns", "fx-loop-closure", "anim-overlap-chain-offset"],
+   "evidence": [
+    {"obs": 11, "what": "three hip keys, hands carried, feet planted"},
+    {"obs": 12, "what": "arm swap keys, overshoot, hip offset, separate face layer"},
+    {"obs": 9, "what": "copy the previous key and change only the part that moves"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "dance-choreo-eight-count-phrases-repeat-vary",
+   "title": "Build choreography from eight-count phrases: few moves, a motif, repeats that vary, a peak held back",
+   "vi": "Dựng bài nhảy từ các câu 8 phách: ít động tác, một mô-típ, lặp có biến tấu, dành cao trào cho cuối",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Plan 15-60 seconds of dance that looks intended and builds, instead of a string of unrelated moves.",
+   "steps": [
+    "Map the track into sections (intro, verse, chorus, bridge, ending) and count the eight-counts in each.",
+    "Choose four to six basic moves: some travelling, some stationary poses, some upper-body accents; choose one as the motif.",
+    "Write phrase A as one eight-count, one action per beat or pair of beats; write a contrasting phrase B.",
+    "Give quiet sections small, controlled movement and the chorus the bigger shapes; reuse the chorus phrase each time it returns.",
+    "Vary each repeat by one thing only: mirror it, change the arms, change the level, reverse the order, or halve or double the pulse.",
+    "End phrases with a clear stop or pose, and put a one- or two-beat bridge between different shapes.",
+    "Save the largest silhouette, the jump or the freeze for the biggest musical moment, and keep the bars before it restrained."
+   ],
+   "why": "Repetition is what lets a viewer recognise a pattern in a few seconds, variation keeps it alive, and a peak only reads if the material around it is smaller.",
+   "pitfalls": [
+    "Too many different moves; adding a new step where a repeat would be stronger.",
+    "No transitions between shapes.",
+    "Everything at full size, so there is no climax.",
+    "Starting a new action in the last beat before the end."
+   ],
+   "tools": ["section map", "phrase table"],
+   "params": {
+    "phrase": "8 counts = two 4/4 measures; sections usually 8 or 16 counts",
+    "move_budget": "4-6 basic moves",
+    "line_dance_example": "four eight-counts: right, left, heel steps in place, steps in place with a quarter turn"
+   },
+   "requires": ["dance-beat-grid-frames-from-tempo", "scene-thumbnail-board-animatic"],
+   "evidence": [
+    {"obs": 35, "what": "section map, eight-count at a time, four to six moves"},
+    {"obs": 36, "what": "motif, repeat chorus, vary by arms or mirror, freezes, transitions"},
+    {"obs": 38, "what": "theme and variation, mirroring, retrograde, levels, dynamics"},
+    {"obs": 7, "what": "restraint, strongest silhouette for the biggest payoff"},
+    {"obs": 27, "what": "dance built from four eight-count blocks"},
+    {"obs": 37, "what": "eight-count and section sizes"},
+    {"obs": 8, "what": "four looping pattern sets"}
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "dance-map-sound-events-to-actions",
+   "title": "Assign picture events by sound: kick to feet, snare to snaps, build to rising motion, silence to stillness",
+   "vi": "Gán sự kiện hình theo âm: trống kick cho chân, snare cho dáng bật, đoạn dồn cho chuyển động đi lên, khoảng lặng cho đứng yên",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Decide what the character does on each kind of musical event so the sync has levels.",
+   "steps": [
+    "Mark kicks, snares, rises, silences, vocal entries and section starts on the beat grid.",
+    "Put foot plants, landings and bounces on kicks; pose snaps, head or hand accents and eye changes on snares.",
+    "Under a rise, accelerate or lift: arms climbing, body rising onto the toes, faster small moves.",
+    "On a silence, hold a still pose and drop secondary motion.",
+    "At a section change alter at least two things together (pose family and framing, or level and tempo of movement).",
+    "Choose a few primary sync points per section and treat the rest lightly."
+   ],
+   "why": "Matching the weight of the picture event to the weight of the sound event gives hierarchy; syncing everything equally flattens it.",
+   "pitfalls": [
+    "A big change on every hit.",
+    "Several competing motions on one accent."
+   ],
+   "tools": [],
+   "params": {
+    "primary_sync_points": "about 5-12 in a three-minute track (source, written for edited music videos)"
+   },
+   "requires": ["dance-hit-arrive-on-beat-then-hold"],
+   "evidence": [
+    {"obs": 6, "what": "sound-to-picture mapping"},
+    {"obs": 7, "what": "primary versus light accents, three sync levels"},
+    {"obs": 15, "what": "snare on 2 and 4 carries the groove accent"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "dance-layer-pulse-steps-upper-face",
+   "title": "Build a dance in layers: pulse, then feet and weight, then chest and head, then arms, then face",
+   "vi": "Dựng điệu nhảy theo lớp: nhịp nhún, rồi chân và trọng tâm, rồi ngực và đầu, rồi tay, rồi mặt",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Keep a dance coherent by adding one layer at a time on a base that already works.",
+   "steps": [
+    "Animate the bounce alone for the whole phrase and check it against the music.",
+    "Add the foot pattern and the hip shift over each supporting foot, without changing the pulse.",
+    "Add the upper-body groove: chest forward and back or lifting on the beat, head following loosely or accenting.",
+    "Add arm patterns last (swing, circle taking two counts, wave, clap), slightly offset from the hips.",
+    "Put expressions on their own track and change them at phrase boundaries or on accents.",
+    "Plan every pose first as a stick skeleton in a strip, one per count."
+   ],
+   "why": "Dance teachers add bounce, then steps, then arms in that order; the same order keeps each animation layer checkable on its own.",
+   "pitfalls": [
+    "Upper body floating stiffly above bouncing legs.",
+    "Arms added before the weight shift works, hiding its faults."
+   ],
+   "tools": ["stick-figure pose strip"],
+   "params": {
+    "fist_circle": "one circle per two counts, body swaying with it"
+   },
+   "requires": ["dance-groove-bounce-on-beat-or-half-time", "dance-step-touch-and-grapevine"],
+   "evidence": [
+    {"obs": 19, "what": "step, then bounce, then arm swing"},
+    {"obs": 18, "what": "rock on top of the bounce; stiff upper body fault"},
+    {"obs": 16, "what": "pulse under steps"},
+    {"obs": 12, "what": "hips, arms and face on separate layers"},
+    {"obs": 9, "what": "stick skeleton per pose, comic-strip plan"},
+    {"obs": 22, "what": "fist circle over two counts"}
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "dance-fault-checklist",
+   "title": "Check a finished dance against the usual faults",
+   "vi": "Soát điệu nhảy đã xong theo danh sách lỗi thường gặp",
+   "area": "animation",
+   "kind": "pitfall",
+   "goal": "Catch the standard dance faults before delivery.",
+   "steps": [
+    "Loop each phrase at full speed with sound: does any hit land after the beat?",
+    "Feet: do the heels leave the floor during a plain bounce, or does a weight-bearing foot slide?",
+    "Knees, from the front: does each knee sit over its own second toe at the deepest bend, on both legs?",
+    "Weight: are the hips over the stepping foot, never over a touching foot?",
+    "Upper body: is it moving with the pulse, and do isolations leak into neighbouring parts?",
+    "Waves: does exactly one segment peak at a time and does the limb return to its line?",
+    "Structure: is there a repeated motif, a clear stop at phrase ends and one moment bigger than the rest?"
+   ],
+   "why": "These are the faults the teaching pages name most often; each one is visible in a single looped viewing if looked for separately.",
+   "pitfalls": [
+    "Checking at slow speed only.",
+    "Checking arms and ignoring legs."
+   ],
+   "tools": ["looped playback with audio", "front-view knee-to-toe line"],
+   "params": {},
+   "requires": ["dance-knee-points-where-toes-point", "dance-hit-arrive-on-beat-then-hold"],
+   "evidence": [
+    {"obs": 4, "what": "loop at full speed; hits must not be late"},
+    {"obs": 16, "what": "hopping, legs-only, off-beat faults"},
+    {"obs": 25, "what": "knee to second toe check from the front"},
+    {"obs": 19, "what": "weight on the touching foot"},
+    {"obs": 30, "what": "leaking movement"},
+    {"obs": 34, "what": "wave faults"},
+    {"obs": 36, "what": "overloading and missing transitions"}
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {"name": "eight-count", "def": "Two 4/4 measures counted 1 to 8; the unit in which dancers and choreographers write phrases."},
+  {"name": "and-count", "def": "The half beat between two counts, spoken 'and'; where preparations and quick weight changes usually sit."},
+  {"name": "backbeat", "def": "Counts 2 and 4 of a 4/4 measure, usually carried by the snare; the natural place for the groove accent."},
+  {"name": "groove-bounce-and-rock", "def": "The continuous pulse under a dance: bounce sinks through the knees on the beat, rock lifts the chest on the beat."},
+  {"name": "half-time", "def": "Marking only every second beat (for example 2 and 4) so the movement feels half as fast over the same music."},
+  {"name": "parallel-position", "def": "Feet side by side pointing forward with each knee over the second toe of its own foot."},
+  {"name": "turnout", "def": "Outward rotation of the whole leg at the hip, turning foot and knee by the same angle."},
+  {"name": "demi-plie", "def": "A shallow, smooth knee bend with heels on the floor and the body upright, knees travelling along the line of the toes."},
+  {"name": "touch-step", "def": "Placing a foot on the floor without transferring weight to it, leaving it free to step next."},
+  {"name": "isolation", "def": "Moving one body part (head, shoulders, chest or hips) while the rest of the body stays still."},
+  {"name": "motif", "def": "A signature move or shape that returns through a dance, varied by mirroring, arms, level or timing."},
+  {"name": "bar-sheet", "def": "A chart with one cell per beat per measure and the tempo, used to line frames of animation up with music."}
+ ],
+ "apply_to_code": [
+  "Beat grid from the shared tempo map: never accumulate an integer frames-per-beat. For beat index b compute its time from the tempo map and the frame as round(t * 60). At a constant tempo frames per beat = 3600 / BPM at 60 fps (90 BPM = 40, 100 BPM = 36, 120 BPM = 30). Expose helper lookups for count (1-8), the 'and' of each count, and phrase index, and key the pose table by (phrase, count) rather than by frame so a tempo change only moves the frames.",
+  "Arrival rule for accent poses: a pose-table key means 'be fully in this pose at the beat'. The smoothing must therefore finish at the beat frame minus a lead, not start there. Use a lead of 1-2 frames in the source's terms; at 60 fps try 3-5 frames, about 50-80 ms (conversion is a heuristic, not from source), expose it as one global offset and tune it on a looped preview. Spend the preceding half beat on travel (with an opposite-direction anticipation in its first third) and hold the pose, as a moving hold, until the next travel begins.",
+  "Groove as a separate additive channel: crouch_bounce(t) with its minimum hip height exactly on the beat frame minus the lead, returning to standing height by the half beat; a per-phrase switch chooses every beat or only counts 2 and 4. Feet stay planted (zero vertical offset) while this channel alone is active. Depth is not given by the sources; start at 3-6 percent of hip height (heuristic, not from source). Add an optional opposite-phase chest lift for the rock, and let the head follow with a small delay.",
+  "Knee placement in the front view: compute the knee from the foot's facing, not from the crouch depth. With toes toward the camera the knee stays on the hip-to-ankle line (lateral offset 0) and the bend is shown by the shorter hip-to-foot distance. Only when the foot is turned out by an angle a may the knee leave that line, by about thigh_length * sin(bend) * sin(a) toward the outside of that leg (geometry is a derivation, not from source). Any term that pushes the knee sideways in proportion to crouch alone should be removed or multiplied by the turnout.",
+  "Drawing the forward bend on stubby legs: when crouch > 0 draw each leg as two closed shapes instead of one tube, the thigh-and-knee shape in front of the shin shape, the front one a little wider at the knee, plus one short curved overlap stroke and a small kneecap arc that slides down the leg outline as the bend deepens. Make the bent knee outline squarer than the straight one. If the coat or skirt hem covers the knees, lower the hem with the hips and let the visible shin shorten.",
+  "Leg checks to add beside the arm check: (1) knee-over-toe: lateral knee offset from the hip-ankle line must have the sign and rough size implied by that foot's turnout, and be near zero for forward feet; (2) left and right knees symmetric in a symmetric pose; (3) planted-foot slide under a tolerance while the foot bears weight; (4) hip x over the supporting foot on step counts and never over a foot flagged as 'touch'; (5) heels at ground height during a plain bounce; (6) thigh and shin lengths constant in 3D terms, so the drawn hip-to-foot distance never exceeds their sum.",
+  "Pose-table vocabulary: store basic moves as reusable count-indexed rows with a mirror flag: step-touch (1 step, 2 touch), grapevine (side, behind, side, tap), heel dig, low kick (knee lift on the 'and', flick on the count), kick ball change (1, and, 2), criss-cross jump (crossed, apart), body roll (chest, stomach, hips, knees), arm wave (shoulder, elbow, wrist, hand), shimmy, clap. Each row sets a supporting-foot flag per count so the hip shift and the checks can be derived automatically. Clap patterns were not described in the sources; placing claps on 2 and 4 follows from the backbeat only (heuristic).",
+  "Isolation and waves in the smoother: give every joint channel its own key times. For an isolation freeze all other channels at their current values for the duration of the accent; for a wave offset the peak of each successive segment by one count (later a fraction of a count) and make sure only one segment is at peak in any frame. Offset arm channels from hip channels by a small constant delay so they never all change on the same frame.",
+  "Choreography generator: build the dance as a list of eight-count phrases labelled A, B, A', ...; A' is A with exactly one transform (mirror, arm variant, level change, reversed order, half-time or double-time bounce). Map quiet sections to small-range phrases and the chorus to the widest silhouettes; reserve one pose (largest silhouette, jump or freeze) for the single biggest musical moment, hold a still pose on silences, and end each phrase with a held pose of at least half a beat."
+ ],
+ "open_questions": [
+  "How many frames early should a hit land? Only one read page gives a figure (1-2 frames, frame rate unstated). A search summary attributed '2-4 frames early, never late' and 'alternate 12 and 13 frame gaps when a beat falls between frames' to an Animator Island article, but that page could not be opened, so those figures are unverified.",
+  "No page read describes how to draw a forward knee bend on a two- or three-head-tall character from the front; the technique recorded here combines the dance alignment rule with general foreshortening advice. It needs a drawn test, including the case where the coat hem hides the knees.",
+  "Bounce depth, hip-shift distance and head-accent angles as proportions of body size: none of the sources give numbers.",
+  "Secondary motion specific to dance (hair, hat, skirt reacting to a per-beat bounce, and how to stop it turning into constant jitter at fast tempos) was not covered by any page that opened.",
+  "Facial acting while dancing (when to change expression, eye direction during turns, mouth shapes when singing along) was hardly covered: one page only says to keep the face on its own layer.",
+  "Two-step and clap patterns were not described with counts on any page that opened; the two-step counts seen in a search summary were not confirmed on a read page.",
+  "Changing tempo inside one piece (ritardando, a half-time section, a drop): the pages treat tempo as constant.",
+  "Line of action and silhouette rules for dance poses specifically, and arm leading by elbow or wrist with drag: the existing general skills apply, but no dance-specific written source was found."
+ ]
+}
