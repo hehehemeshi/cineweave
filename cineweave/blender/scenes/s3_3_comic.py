@@ -35,14 +35,35 @@ SUB = {"ride_home": "ragnald_ride", "ragnald_boy": "ragnald_ride", "ragnald_tell
 def build():
     st = Stage(NAME, fps=FPS, res=RES, samples=4, layers=40)
     sc, L = st.sc, st.lines
-    hold, eye, cam, span = st.hold, st.eye, st.cam, st.span
+    hold, span = st.hold, st.span
+    # mép trên, mép dưới của từng phông (toạ độ v; tranh ngang được vẽ nối thêm trời và đất)
+    EDGE = {"yard_gold": (-0.267, 1.392), "yard_dusk": (-0.214, 1.392), "room": (0.0, 1.356), "door_gold": (0.0, 1.356)}
+    names = {}
+
+    def plate(n):
+        pl = st.plate(n)
+        names[id(pl)] = EDGE.get(n, (0.0, 1.0))
+        return pl
+
+    def eye(f, pl, u, v, w, **kw):
+        """Đặt máy, không cho khung thò ra ngoài mép trên, mép dưới của phông."""
+        lo, hi = names[id(pl)]
+        half = w * st.tall / pl.H / 2 + 0.003
+        if lo + half > hi - half:                                         # khung cao hơn cả tranh: thu hẹp vừa đúng
+            half = (hi - lo) / 2
+            w = (half - 0.003) * 2 * pl.H / st.tall
+        st.eye(f, pl, u, min(max(v, lo + half), hi - half), w, **kw)
+
+    def cam(f, pl, u, ground, w, at=0.74, **kw):
+        eye(f, pl, u, ground - (at - 0.5) * w * st.tall / pl.H, w, **kw)
+
     have = lambda n: n if (ART / "ch" / f"{n}.png").exists() else SUB[n]
     A = [span(ln) for ln in L]
 
     def fig(pl, U, tint):
         return lambda name, k=1.0, **kw: st.C(have(name), U * k * TALL[name], pl, tint, **{"key": name, **kw})
 
-    gold = st.plate("yard_gold")
+    gold = plate("yard_gold")
     U = 0.200                                                             # người đứng ở v = 0.955 (giếng cao ngang hông)
     Y = fig(gold, U, GOLD)
 
@@ -70,7 +91,7 @@ def build():
     cam(252, gold, hu(252) - 0.030, 0.925, 0.210, at=0.82, soft=0.3)
 
     # ================= sh3 (14s): bà Ashild đứng ở cửa nhà, chạy ra; hai bàn tay nâng mặt Ermyn
-    door = st.plate("door_gold")
+    door = plate("door_gold")
     D = fig(door, 0.385, GOLD)
     CUT3 = 322
     props = json.loads((ART / "ch" / "props.json").read_text())
@@ -106,7 +127,7 @@ def build():
     X0, X1 = 519, 552
     cam(G4, gold, 0.315, 0.935, 0.230, at=0.78)
     cam(X0 - 1, gold, 0.310, 0.930, 0.200, at=0.80)
-    gal = st.plate("gallows")
+    gal = plate("gallows")
     eye(X0, gal, 0.500, 0.480, 0.900)
     eye(X1, gal, 0.500, 0.520, 0.780)
     cam(X1 + 1, gold, 0.305, 0.905, 0.130, at=0.90, soft=0.5)
@@ -127,7 +148,7 @@ def build():
     two(589, a5 + 26, 0.300, 0.285)
     near(a5 + 27, b5 + 6, RP)
     near(b5 + 7, a6 + 10, EP)
-    grave = st.plate("grave" if (ART / "bg" / "grave.jpg").exists() else "gate")
+    grave = plate("grave" if (ART / "bg" / "grave.jpg").exists() else "gate")
     V0, V1 = a6 + 11, a6 + 64
     eye(V0, grave, 0.500, 0.560, 0.900)
     eye(V1, grave, 0.500, 0.580, 0.640)
@@ -167,7 +188,7 @@ def build():
     cam(1476, gold, 0.480, 0.940, 0.180, at=0.84)
 
     # ================= sh8 (14s): Ermyn đặt Chén lên chỗ cũ trên bếp; Gerwin gọt vạch ở cột cửa
-    room = st.plate("room")
+    room = plate("room")
     room.veil(ART / "bg" / "room_shade.png")
     P0 = 1544
     flat.Glow(room, 0.270, 0.560, 0.26, color=(1.0, 0.50, 0.14), strength=0.16, name="fire").show(1477).flicker(1477, P0 - 1, seed=8, step=3, depth=0.25).show(P0, False)
@@ -181,7 +202,7 @@ def build():
     cam(1644, door, 0.430, 0.940, 0.310, at=0.80)
 
     # ================= sh9 (10s): hoàng hôn: Ragnald đưa con về, cậu bé vẫy tay; Fell ngồi bên giếng nhìn theo
-    dusk = st.plate("yard_dusk")
+    dusk = plate("yard_dusk")
     Q = fig(dusk, U, DUSK)
     away = Q("ragnald_boy")
     away.show(1645).cut(1645).walk(1645, 1764, (0.560, 0.930), (0.860, 0.835), scale=(1.0, 0.66), step=6, bob=0.002, rock=0.5, flip=True).show(1765, False)
