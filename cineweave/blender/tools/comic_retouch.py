@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
+PAPER = {"ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
          "odric_lamp": [(93, 216), (925, 1589)], "odric_mule": [(515, 657), (228, 839), (266, 880)],

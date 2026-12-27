@@ -123,7 +123,7 @@ def build():
     cam(a3 - 4, gold, 0.480, 0.845, 0.235, at=0.74)
     cam(a3 - 3, gold, 0.420, 0.840, 0.150, at=0.84, soft=0.4)
     cam(G4 - 1, gold, 0.420, 0.840, 0.140, at=0.84, soft=0.4)
-    hold(Y("gerwin_sling", key="gs4"), G4, 588, 0.300, 0.935, flip=True, sway=0.1)
+    hold(Y("gerwin_sling", key="gs4"), G4, 588, 0.300, 0.935, sway=0.1)
     X0, X1 = 519, 552
     cam(G4, gold, 0.315, 0.935, 0.230, at=0.78)
     cam(X0 - 1, gold, 0.310, 0.930, 0.200, at=0.80)
@@ -197,7 +197,7 @@ def build():
     cam(1477, room, 0.250, 0.985, 0.420, at=0.80)
     cam(P0 - 1, room, 0.240, 0.960, 0.340, at=0.86)
     marks = notches(P0, 1644)
-    hold(D("gerwin_pare"), P0, 1644, 0.530, 0.965, sway=0.5, beat=5)
+    hold(D("gerwin_pare"), P0, 1644, 0.530, 0.965, flip=True, sway=0.5, beat=5)
     cam(P0, door, 0.440, 0.965, 0.400, at=0.77)
     cam(1644, door, 0.430, 0.940, 0.310, at=0.80)
 
