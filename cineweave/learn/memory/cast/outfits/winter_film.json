@@ -191,7 +191,7 @@
      4.706,
      0.27
     ],
-    "len": 0.96,
+    "len": 0.86,
     "w": 0.25
    },
    {
@@ -204,7 +204,7 @@
     "w": 0.28
    }
   ],
-  "scarf_tilt": -0.16,
+  "scarf_tilt": -0.08,
   "belt": {
    "y": [
     3.545,
@@ -304,7 +304,8 @@
    "len": 0.54,
    "hw": 0.142,
    "ht": 0.074,
-   "curl": 18.0
+   "curl": 18.0,
+   "plain": true
   },
   "scarf_knot": {
    "kind": "wrap",
@@ -324,5 +325,5 @@
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
  ],
- "version": 4
+ "version": 5
 }

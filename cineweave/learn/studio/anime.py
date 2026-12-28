@@ -381,6 +381,7 @@ def eye_shapes(F, e):
     # hàng mi trên: một nét đặc mảnh ở khoé trong, dày dần ra ngoài, kết bằng một đuôi mi thuôn chìa khỏi khoé ngoài
     th = E["lash"] * (0.50 + 0.50 * np.clip((x + 1) / 1.35, 0, 1) ** 1.1) * (0.55 + 0.45 * o) * (1 - 0.35 * joy)
     th = th * (1 - 0.45 * np.clip((x - 0.72) / 0.28, 0, 1) ** 1.5)
+    th = th * (1 + E.get("lash_closed", 0.0) * (1 - o))       # mắt nhắm: hai hàng mi chập lại thành một cung DÀY, không phải nét chỉ
     top = np.stack([X, up + th], axis=1)
     out["lash_top"] = top
     wing = np.array([hw * (1.17 + 0.03 * o), up[-1] + th[-1] * 0.10 - 0.012 * joy])
@@ -624,7 +625,15 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
     st = st or {}
     L = np.asarray(light, float)
     cast2 = -L[:2] / max(L[2], 0.35)                           # hướng bóng đổ trên khung hình ứng với 1 đơn vị khe hở
-    skull = H.skull.moved(xf)
+    jd = (F.get("film") or {}).get("jaw_drop", 0.0) * float(np.clip(e.get("mouth", 0.0), 0, 1))
+    if jd > 1e-4:
+        # Mở miệng là HÀM DƯỚI hạ xuống: cằm tụt, nửa dưới mặt dài ra. Miệng mở trên một cái cằm đứng yên là hình dán.
+        gs = np.array(H.skull.g, float)
+        yy = gs[..., 1] + H.PIV
+        gs[..., 1] -= jd * np.clip((0.19 - yy) / 0.19, 0, 1) ** 0.8
+        skull = so.Loft(gs).moved(xf)
+    else:
+        skull = H.skull.moved(xf)
     head = so.soften(skull.outline(), 0.004)
     fwd = xf.dir((0, 0, 1))
     facing = float(fwd[2])
@@ -1350,18 +1359,27 @@ class Character:
             m = unary_union([mit.outline(), thumb_p])
             m = so.soften(m.buffer(0.03, join_style=1).buffer(-0.03, join_style=1), 0.012)   # màng da giữa ngón cái và thân găng
             art.fill(m, "mitt")
-            art.shade(so.smooth(mit.dark(L, 0.0), 0.03), "mitt", within=m)
+            # mảng bóng rời nhỏ giữa mặt găng (khối ngón cụp tự che một đốm) đọc thành vết bẩn: chỉ giữ mảng bóng lớn
+            if M.get("plain"):
+                # găng trơn: bóng khối là một vành lưỡi liềm ở phía xa nguồn sáng (khối ngón cụp tự che thành một mảng sẫm rời
+                # giữa mặt găng, đọc như vết bẩn)
+                l2 = L[:2] / max(np.linalg.norm(L[:2]), 1e-6)
+                art.shade(so.smooth(m.difference(affinity.translate(m, l2[0] * 0.045, l2[1] * 0.045)), 0.008), "mitt", within=m)
+            else:
+                art.shade(so.smooth(mit.dark(L, 0.0), 0.03), "mitt", within=m)
             # găng len: đường tách ngón cái, gân cổ găng, vài hàng gân len ngắn trên mu găng
             tp = thumb_p
             for ln in so.lines(tp.exterior.intersection(mit.outline().buffer(-0.006)), 0.03):
                 art.line(np.asarray(ln.coords), lw=LW["detail"], taper=(0.3, 0.3), zone=(0.3, 0.3))
             d2, u2 = d[:2], up[:2]
-            for q in (-0.5, -0.17, 0.17, 0.5):                 # gân len ở mu găng: mấy nét ngắn chạy dọc theo các ngón
+            # găng liền ngón không có vạch chia ngón: bốn vạch dọc với một vạch ngang đọc thành cái lược
+            for q in (() if M.get("plain") else (-0.5, -0.17, 0.17, 0.5)):                 # gân len ở mu găng: mấy nét ngắn chạy dọc theo các ngón
                 a0 = (W + d * (M["len"] * (0.40 + 0.06 * abs(q))))[:2] + u2 * q * M["hw"]
                 art.line(np.array([a0, a0 + d2 * M["len"] * 0.26]), lw=0.36, col="mitt_rib", taper=(0.2, 0.2), clip=m.buffer(-0.012),
                          zone=(0.3, 0.3))
             kn = np.array([(W + d * (M["len"] * 0.42) + up * q * M["hw"])[:2] for q in (-0.62, 0.0, 0.62)])     # nếp ở hàng khớp
-            art.line(kn + d2 * np.array([0.0, 0.012, 0.0])[:, None], lw=0.36, col="mitt_rib", taper=(0.2, 0.2), clip=m.buffer(-0.012))
+            if not M.get("plain"):
+              art.line(kn + d2 * np.array([0.0, 0.012, 0.0])[:, None], lw=0.36, col="mitt_rib", taper=(0.2, 0.2), clip=m.buffer(-0.012))
 
         def arm_parts(front):
             """front = False (sau thân), True (trước thân), "top" (tay giơ lên: vẽ sau khăn và đầu, trước các lọn tóc trước)."""
@@ -1935,6 +1953,18 @@ class Character:
             art.shade(td.buffer(0.012).intersection(bp), "coat", within=bp)
         else:
             art.shade(so.smooth(belt.dark(L, 0.0), 0.02), "coat", within=bp)
+        if self.B.get("belt_gathers"):
+            # Đai SIẾT áo: vải dồn thành các nếp ngắn toả ra trên và dưới đai, dày ở sát đai rồi tắt dần. Không có nếp thì đai
+            # là một dải băng dán ngang thân.
+            for k_, lo_ in enumerate((-66, -47, -30, -17, 19, 33, 49, 68)):
+                for up_ in (1, -1):
+                    ln_ = 0.075 + 0.035 * ((k_ * 7 + (3 if up_ > 0 else 0)) % 5) / 4
+                    yb = (y1 + 0.012) if up_ > 0 else (y0 - 0.012)
+                    ya_ = yb + up_ * np.linspace(0, ln_, 6)
+                    la_ = lo_ + np.linspace(0, 1, 6) ** 1.5 * (5.0 if lo_ > 0 else -5.0) * up_
+                    pts_, nrm_ = self._coat_surf(ya_, la_, 0.004)
+                    if (Xb.dir(nrm_)[:, 2] > 0.25).all():
+                        art.line(P2(Xb(pts_)), lw=0.62, taper=(1.0, 0.08), zone=(0.25, 0.35))
         # đường diễu chạy sát hai mép đai (mép vải dày có hai đường), đỉa đai ở hai bên hông sau, hai khuy trên đai lưng
         lon = np.arange(0, 361, 5.0)
         for yy in (y0 + 0.028, y1 - 0.028):

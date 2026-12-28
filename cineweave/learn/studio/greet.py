@@ -67,6 +67,8 @@ T = dict(
     smile=track([(1, 0.05, "io"), (72, 0.05, "io"), (90, 0.85, "io"), (240, 0.9, "io")]),
     mouth=track([(1, 0, "io"), (66, 0, "out"), (71, 0.32, "io"), (80, 0.25, "io"), (92, 0.7, "io"), (176, 0.72, "io"),
                  (196, 0.3, "io"), (240, 0.25, "io")]),
+    # mày lúc cười: thả lỏng, đầu mày hơi nhấc (đầu mày thấp + đuôi mày cao đọc thành nghiêm hay kênh kiệu)
+    brow_tilt=track([(1, 0, "io"), (72, 0, "io"), (92, 0.45, "io"), (240, 0.45, "io")]),
     brow=track([(1, 0, "io"), (60, 0, "out"), (67, 0.9, "io"), (100, 0.55, "io"), (240, 0.45, "io")]),
     # mắt liếc về phía máy quay TRƯỚC khi đầu quay (mắt dẫn đầu), rồi nhìn thẳng máy quay
     gaze=track([(1, (0.0, 0.05), "io"), (54, (0.0, 0.05), "out"), (59, (0.7, 0.0), "io"), (66, (0.5, 0.0), "io"),
@@ -106,19 +108,22 @@ def arm_at(f):
     return dict(w=tuple(w), hint=_HINT(f), flop=flop, hd_mix=_UP(f), top=f >= TOP_FROM, palm=1.0 if f >= TOP_FROM else 0.0)
 
 
+LEAN0 = 4.5     # thân hơi ngả về máy quay: các vòng ngang (đai, gấu áo, khăn) thành cung, hết thẳng như thước kẻ
+
+
 def pose_at(f):
     breath = 0.008 * math.sin(2 * math.pi * f / 76.0)
     sway = 0.5 * math.sin(2 * math.pi * f / 130.0 + 0.6)
     th = _swing(f - 2)                                                       # thân đáp lại tay vẫy, trễ hai khung
     by = T["body_yaw"](f)
-    p = dict(an.POSE, pos=(0.012 * T["roll"](f), T["bounce"](f) + 0.010 * abs(math.sin(th * 4.3))), body_yaw=by, lean=T["lean"](f),
+    p = dict(an.POSE, pos=(0.012 * T["roll"](f), T["bounce"](f) + 0.010 * abs(math.sin(th * 4.3))), body_yaw=by, lean=T["lean"](f) + LEAN0,
              body_roll=sway - math.degrees(th) * 0.045 + T["roll"](f), shrug=T["shrug"](f) + breath,
              head_yaw=T["head_yaw"](f), head_pitch=T["head_pitch"](f), twist=T["twist"](f),
              skirt_lag=T["body_yaw"](max(f - 3, 1)) - by,
              head_roll=T["head_roll"](f) + sway * 0.6 + math.degrees(th) * 0.10,
              arms={SIDE: arm_at(f)})
     e = dict(an.EXPR, open=T["eye"](f), joy=T["joy"](f), wide=T["wide"](f), squint=T["squint"](f), smile=T["smile"](f),
-             mouth=T["mouth"](f), brow=T["brow"](f), gaze=T["gaze"](f))
+             mouth=T["mouth"](f), brow=T["brow"](f), brow_tilt=T["brow_tilt"](f), gaze=T["gaze"](f))
     return p, e
 
 
