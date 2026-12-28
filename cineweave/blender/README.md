@@ -11,7 +11,7 @@ Hai file đó là bản gốc. Hỏi theo nghĩa, bằng tiếng Việt, thì d�
 Vector và các bảng dựng ra không nằm trong git: máy mới, hoặc sau khi sửa bản gốc, thì dựng lại.
 
 ```bash
-pip install sentence-transformers torch          # thư viện; lần đầu chạy tự tải hai model
+bash tools/setup.sh                              # cài mọi thứ và dựng chỉ mục lần đầu
 cd ../learn && python -m mem3 build && python -m mem3 train
 python -m mem3 query "miệng vẫn mở khi không nói"
 ```
@@ -87,7 +87,7 @@ Các thử nghiệm trước, giữ lại để tham khảo:
 
 ## Chạy
 
-Cần Python 3.13 và `pip install bpy` (Blender 5.3 dạng module, render bằng Cycles trên CPU), `ffmpeg`.
+Hướng truyện tranh: `bash tools/setup.sh` cài đủ (Python 3.13, các bản ghi trong `requirements.txt`, `ffmpeg`, `fluidsynth`, phông chữ). Các hướng trước cần cài thêm như ghi ở từng mục.
 
 ```bash
 # hướng truyện tranh 9:16 (cần thêm: opencv-contrib-python-headless, torch; phụ đề dùng phông Liberation Serif)

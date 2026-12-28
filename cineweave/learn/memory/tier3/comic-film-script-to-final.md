@@ -17,8 +17,7 @@ mới xem vài khung, hình ba tay nằm trong phim đã giao, lời dẫn khôn
 
 **0. Chuẩn bị máy** (sk:comic-container-survival)
 - Xem cái gì còn: tranh, giọng, tiếng động, phim giao có trong git; khung hình `out/` thì không.
-- Cài: Python 3.13 với `bpy`, `opencv-contrib-python-headless`, `torch`, `kokoro-onnx`, `soundfile`, `onnx`, `scipy`, `kaggle`;
-  `ffmpeg`; `apt-get install fluidsynth fluid-soundfont-gm`.
+- Cài: `bash tools/setup.sh` (thư viện, `ffmpeg`, `fluidsynth`, phông chữ, chỉ mục memory).
 - Đoạn tóm tắt lấy khung từ các phim trước: máy mới thì render lại các phim đó trước (`film.py render <cảnh>`).
 - CỬA: còn đủ đĩa (mỗi phim khoảng 3–7 GB khung hình), biết phim nào phải render lại.
 
