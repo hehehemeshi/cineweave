@@ -444,8 +444,12 @@ python turn.py render --pass colour --jobs 4 --force
   **Bản 2 cũng chưa đạt (2026-12-28)**: "người vẫn không giống người lắm"; trên thẻ hỏi người dùng chọn cả bốn vùng (cổ
   và khăn, vai và thân, tay và bàn tay, mặt và tóc) và "tỉ lệ thực hơn". Bản 3 (mới có khung tĩnh): hồ sơ `sao_film` +
   `winter_film`, đầu 0,84 (khoảng 7 đầu), vai liền thân, đai vai nhấc khi giơ tay, khăn dẹt lộ cổ có đầu khăn rủ trước
-  ngực. Bảng so: `samples/anime_greet_figure_v3.jpg`, `samples/anime_greet_figure_v3_close.jpg`. Video 60 fps trong
-  `samples/` vẫn là bản 2. Bản 3 chưa được duyệt.
+  ngực. Bản 4 (sau khi tự soi từng vùng bằng `studio/review.py`): đầu khăn chui ra từ dưới một nếp quấn thay cho cục
+  nút tròn, bỏ mảng bóng lạc trên bắp tay, thêm nếp kéo từ nách tay giơ. Bảng so: `samples/anime_greet_figure_v4.jpg`,
+  `samples/anime_greet_figure_v4_close.jpg`. Tự soi bản 4: cổ-khăn, vai-thân, ánh sáng đạt; tay-bàn tay và mặt-tóc
+  mình chấm CHƯA đạt. Video 60 fps trong `samples/` vẫn là bản 2. Bản 3 và bản 4 chưa được duyệt.
+- **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
+  ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

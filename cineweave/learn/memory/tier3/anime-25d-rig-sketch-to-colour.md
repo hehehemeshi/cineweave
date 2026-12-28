@@ -278,6 +278,18 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
       tay bồng; `shoulder_lift`: giơ tay thì đầu vai nhấc lên.
     - Khăn: vòng khăn tròn đều như phao và che hết cổ. Làm dẹt (thành ngoài gần thẳng), hạ thấp cho lộ cổ dưới cằm, cho
       MỘT ĐẦU KHĂN RỦ TRƯỚC NGỰC có nút ở gốc (`scarf_knot`); đầu khăn nằm trước cả cánh tay giơ lên.
+59. **Tự soi bằng công cụ, không bằng cảm giác (`studio/review.py`, 2026-12-28)**. Vòng lặp: xuất khung tĩnh -> ĐO SỐ
+    theo bảng chuẩn `memory/cast/style_spec.json` (đơn vị chiều cao đầu) -> cắt TỪNG VÙNG ở cỡ điểm ảnh gốc (cổ-khăn,
+    vai-thân, tay-bàn tay, mặt-tóc, cả khung) -> mở từng ảnh, trả lời các câu hỏi của vùng đó -> ghi `verdict` ->
+    `review.py close` (mã thoát 1 nếu còn số đo trượt, vùng chưa soi hoặc vùng trượt). Người dùng vẫn là người duyệt
+    cuối; vùng nào mình chấm trượt thì nói rõ khi gửi.
+    - Lần đầu dùng đã lộ ba lỗi của bản 3 mà xem cả khung không thấy: nút khăn là một CỤC TRÒN, một mảng bóng hình
+      mũi tên lạc trên bắp tay (dải bóng khối của thân bị cắt vào gốc tay), thân áo không có nếp kéo.
+    - Sửa (bản 4, trang phục `winter_film` v2): `scarf_knot.kind = "wrap"`: không có cục nút, vòng khăn quấn ĐÈ lên gốc
+      đầu khăn (vẽ lại phần vòng khăn phía trên một nếp chéo, nét nếp, bóng nếp); gốc tay chỉ nhận bóng khăn đổ xuống
+      vai; `drag_folds`: ba nếp căng toả từ nách tay giơ về hàng khuy và đai, vẽ TRƯỚC khuy.
+    - Bảng chuẩn lớn dần: mỗi lỗi người duyệt chê thành một câu hỏi mới trong vùng tương ứng. Hình 6 đầu cũ trượt 5 số
+      đo (cao 6,0 đầu, vai 1,30 đầu, găng 0,54 đầu, tay không thuôn, cổ hẹp).
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

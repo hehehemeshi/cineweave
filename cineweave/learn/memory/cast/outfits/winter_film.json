@@ -188,10 +188,10 @@
    {
     "at": [
      0.13,
-     4.66,
+     4.76,
      0.27
     ],
-    "len": 0.86,
+    "len": 0.96,
     "w": 0.25
    },
    {
@@ -307,23 +307,21 @@
    "curl": 18.0
   },
   "scarf_knot": {
+   "kind": "wrap",
    "at": [
-    0.135,
-    4.705,
+    0.14,
+    4.7,
     0.29
    ],
-   "r": [
-    0.105,
-    0.085,
-    0.065
-   ],
-   "tail": 0
-  }
+   "tail": 0,
+   "tilt": 16
+  },
+  "drag_folds": true
  },
  "notes": [
   "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
  ],
- "version": 1
+ "version": 2
 }

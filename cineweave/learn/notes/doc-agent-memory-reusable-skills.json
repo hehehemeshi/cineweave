@@ -1,0 +1,1518 @@
+{
+ "source": {
+  "id": "doc:agent-memory-reusable-skills",
+  "kind": "doc",
+  "title": "Memory for agents that work across many sessions, and turning successful runs into reusable skills (written web sources)",
+  "channel": "Framework documentation, paper pages and openly readable articles",
+  "url": "https://docs.langchain.com/oss/python/langgraph/memory",
+  "area": "pipeline",
+  "software_seen": "none (written pages read 2026-12-28: LangGraph / LangMem, Letta, LlamaIndex, Qdrant and sentence-transformers documentation; arXiv pages for CoALA, Generative Agents, Voyager, Reflexion, ExpeL, Agent Workflow Memory, MemGPT, LongMemEval, LoCoMo, Mem0, MemoryBank; Wikipedia; three DeepLearning.AI course landing pages read for their outlines only)",
+  "pages": [
+   "https://docs.langchain.com/oss/python/langgraph/memory",
+   "https://docs.langchain.com/oss/python/langgraph/add-memory",
+   "https://www.langchain.com/blog/memory-for-agents",
+   "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+   "https://arxiv.org/html/2309.02427",
+   "https://lilianweng.github.io/posts/2023-06-23-agent/",
+   "https://arxiv.org/html/2304.03442",
+   "https://arxiv.org/html/2305.16291",
+   "https://voyager.minedojo.org/",
+   "https://arxiv.org/html/2303.11366",
+   "https://arxiv.org/html/2308.10144",
+   "https://arxiv.org/html/2409.07429",
+   "https://arxiv.org/html/2310.08560",
+   "https://docs.letta.com/guides/agents/memory-blocks",
+   "https://docs.letta.com/guides/agents/archival-memory",
+   "https://docs.letta.com/guides/agents/sleep-time-agents",
+   "https://developers.llamaindex.ai/python/framework/module_guides/deploying/agents/memory/",
+   "https://arxiv.org/html/2410.10813",
+   "https://arxiv.org/abs/2402.17753",
+   "https://arxiv.org/abs/2504.19413",
+   "https://arxiv.org/abs/2305.10250",
+   "https://en.wikipedia.org/wiki/Forgetting_curve",
+   "https://en.wikipedia.org/wiki/Memory_consolidation",
+   "https://en.wikipedia.org/wiki/Case-based_reasoning",
+   "https://en.wikipedia.org/wiki/Contrastive_Language-Image_Pre-training",
+   "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+   "https://openai.com/index/clip/",
+   "https://qdrant.tech/documentation/concepts/filtering/",
+   "https://en.wikipedia.org/wiki/Perceptual_hashing",
+   "https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents",
+   "https://www.deeplearning.ai/courses/building-adaptive-ai-agents",
+   "https://community.deeplearning.ai/t/new-course-enroll-in-building-adaptive-ai-agents/894827",
+   "https://www.deeplearning.ai/courses/building-ai-assistants-with-on-device-memory",
+   "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  ]
+ },
+ "summary": "Notes from written sources on how an agent keeps and refines knowledge across sessions and how a successful run becomes a reusable skill. The framework documentation gives the vocabulary: short-term memory inside one thread against long-term memory across threads; episodic (what happened), semantic (what is known) and procedural (what is executed) stores; writing in the hot path against writing in a background pass; a small pinned part of the context against a large searched part. The papers give mechanisms with numbers: retrieval scored by recency, importance and relevance and periodic reflection with cited evidence (Generative Agents); a short written lesson after each failure (Reflexion); a rule list maintained by votes (ExpeL); a library of verified code indexed by description (Voyager); workflows induced from successful traces (Agent Workflow Memory); paging between context and storage (MemGPT). Benchmarks show where memory fails - updates overwritten, facts not found, no abstention - and that each part should be justified by ablation. Image-text embeddings make past pictures searchable but are weak on fine detail. The most useful part for this project is the gate: nothing becomes a rule, a playbook step or a skill until an independent verdict - here the reviewer - has accepted it, while every rejected version is kept as a searchable case.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The LangGraph memory guide splits memory by how far recall reaches. Short-term memory belongs to one thread (one conversation): it is part of the agent state, saved by a checkpointer after each step so the thread can be resumed, and it can hold more than messages (uploaded files, retrieved documents, generated artefacts). Long-term memory is shared across threads and sessions and is saved under custom namespaces instead of a thread id. The guide says there is no single right design and reduces it to two questions: which type of memory, and when to write it.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A long message history is itself a problem: it may not fit the context window, and even when it fits the model tends to do worse, gets pulled towards stale or off-topic content, and answers slower and at higher cost. The application is expected to remove or forget stale material on purpose. The companion how-to page (docs.langchain.com/oss/python/langgraph/add-memory) lists the usual ways: trim (send only a recent slice; older context silently leaves the model's view), delete specific messages (risk: an invalid history, for example a tool result without its call), and summarise older messages into a running summary (keeps the gist, costs one more model call, loses detail).",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three kinds of long-term memory are named, following the CoALA paper. Semantic memory holds facts and concepts (agent example: facts about a user). Episodic memory holds past experiences (agent example: past agent actions). Procedural memory holds rules and instructions; for an agent it is the combination of model weights, agent code and prompt, and in practice the prompt is the part that gets changed. The page warns that 'semantic memory' (what is stored) is not the same thing as 'semantic search' (how something is found).",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Semantic memory can be kept as a profile or as a collection. A profile is one continuously updated JSON document of key-value pairs; every update must be given the previous profile, and the larger it grows the more error-prone regeneration becomes (remedies: split it into several documents, patch instead of rewrite, enforce the schema). A collection is many narrow documents; new items are easy to add and little is lost, which tends to give higher recall later, but the model must also update or delete old items and tends to either insert too much or update too much, search gets harder, and relations between items can be missed.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Episodic memory is most often used as few-shot examples: past input-output sequences are shown to the model, because showing a worked case usually steers behaviour better than describing it. The hard part named by the page is selecting the examples that are most relevant to the current input; a store, or a dataset with custom retrieval logic tied to evaluation, are the two options given.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Procedural memory is updated by reflection (also called meta-prompting): the agent is handed its current instructions together with recent conversations or explicit user feedback and asked to rewrite the instructions. The instructions live in the store under a namespace and key; one node reads them to act, another node reads them, proposes new ones from the conversation and writes them back. The page recommends this for tasks where good instructions are hard to state up front, and its example is a writer agent whose prompt was rewritten from users' critiques of its output.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "When to write: 'in the hot path' means the agent saves a memory during the run, usually through a tool. The memory is usable at once and the user can be told that something was saved, but deciding what to save adds latency and competes with the real task, which can lower the amount or quality of what is saved. 'In the background' means a separate task writes memories during or after the run: no latency, memory logic kept apart from task logic, more focused extraction; the cost is that other threads do not see the new memory until the job has run, so its trigger matters (a delay that is pushed back when new events arrive, a cron schedule, or a manual trigger).",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Long-term memories are stored as JSON documents addressed by a namespace (like a folder; a tuple that often holds a user or organisation id and an application label, so it is hierarchical) plus a key (like a file name). The store offers put, get and search; a search can combine a filter on document content with a natural-language query ranked by vector similarity. The in-memory store of the example is a plain dictionary and is meant to be replaced by a database-backed store.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The LangChain blog post on agent memory insists that memory is application-specific: what should be remembered, and in what form, depends on the product (a coding assistant remembers preferred libraries, a research agent remembers which industries were studied). It also gives a rule for choosing a type: episodic examples work best when there is a clearly correct way to do a thing; semantic facts are more useful when there is no single right way or the tasks keep changing. A third write route besides hot path and background is user feedback: when the user marks an interaction as good, that interaction is saved as an example to recall later.",
+   "page": "https://www.langchain.com/blog/memory-for-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LangMem describes every memory operation with one pattern: take one or more conversations plus the current memory state, ask a model how to extend or consolidate that state, return the new state (the core functions are side-effect free and storage-agnostic). For a collection the model has to reconcile new information with what is already believed: delete or invalidate records that are now wrong, update or merge the rest. Extracting too much hurts search precision, extracting too little hurts recall, and the balance is tuned through the instructions. A profile is preferred when only the latest state matters and when a person should be able to read and edit it.",
+   "page": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In LangMem a collection memory is ranked by three things together: similarity of meaning to the query, the memory's importance, and its strength, where strength comes from how recently and how often the memory was used. An episode is stored with four fields - observation (the situation), thoughts (the reasoning that led to the action), action, and result (including why the approach worked) - so that a later run can adapt the case instead of only copying the output. Procedural memory starts from a base system prompt and is refined by a prompt optimiser that receives the current prompt and trajectories paired with feedback such as a user score (the documented example uses the 'metaprompt' kind with 3 reflection steps). Background ('subconscious') formation after a conversation ends is described as giving higher recall of what was extracted, at the price of delay.",
+   "page": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "CoALA (Cognitive Architectures for Language Agents) organises an agent around memory modules. Working memory holds what is in use in the current decision cycle (new input, goals, results of reasoning and retrieval); every prompt is built from it and every model output is parsed back into it, so it is the hub. Episodic memory stores records of the agent's own earlier runs. Semantic memory stores knowledge about the world and about the agent, and may be fixed reference material or grow as the agent writes inferences into it. Procedural memory has an implicit part (the model weights) and an explicit part (the agent's code: action procedures and decision logic), which the designer has to write first.",
+   "page": "https://arxiv.org/html/2309.02427"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "CoALA separates external 'grounding' actions (acting on the world, talking to people, running code) from internal actions on memory: retrieval reads long-term memory into working memory, reasoning reads and writes working memory, learning writes long-term memory. What learning writes depends on the store: new experiences go to episodic memory to be retrieved later as examples; knowledge distilled from experience, such as a reflection on a failed attempt, goes to semantic memory; prompt templates, code and reusable skills are updates to procedural memory. Each cycle proposes candidate actions, evaluates them, selects one and executes it.",
+   "page": "https://arxiv.org/html/2309.02427"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "CoALA rates writing to procedural memory as much riskier than writing to episodic or semantic memory: a code or prompt change can introduce bugs, and a self-modifying agent can drift away from what its designers intended. Its advice to builders: give write access per memory only where it is needed (in its shop-assistant example the customer history is writable while the inventory and the code stay read-only), keep the action space small, review or restrict procedural updates, defer learning where possible (summarise an episode before storing it), and bring a human in when the agent is unsure.",
+   "page": "https://arxiv.org/html/2309.02427"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lilian Weng's survey of LLM agents maps human memory onto an agent: sensory memory corresponds to embeddings of raw input (text, images), short-term memory to what sits in the context window, long-term memory to an external vector store queried at run time. Lookup is maximum inner product search; exact search is slow, so approximate nearest-neighbour indexes (LSH, ANNOY, HNSW, FAISS, ScaNN) trade a small loss of accuracy for a large gain in speed. The same article notes that Reflexion keeps at most three reflections in the prompt and creates them from two worked examples of a failed run paired with a good reflection.",
+   "page": "https://lilianweng.github.io/posts/2023-06-23-agent/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Generative Agents keep one long-term 'memory stream': a list of natural-language records, each with its text, the time it was created and the time it was last accessed. Three kinds of record share the stream: observations (what the agent perceived, including its own actions), reflections and plans.",
+   "page": "https://arxiv.org/html/2304.03442"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Retrieval from the memory stream scores every record on three components. Recency is an exponential decay with factor 0.995 per simulated hour since the record was last retrieved. Importance is a 1-10 rating that the model assigns once, when the record is created (1 for mundane routine, 10 for a life-changing event; the paper's examples score tidying a room 2 and asking someone on a date 8). Relevance is the cosine similarity between the record's embedding and the embedding of the current query. Each component is min-max scaled to 0-1 and the three are added with all weights equal to 1; the best-scoring records that fit in the context are passed to the prompt.",
+   "page": "https://arxiv.org/html/2304.03442"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reflection in Generative Agents is periodic, not per event. It starts when the summed importance of recent records passes 150, which happened two or three times per simulated day. The model reads the 100 most recent records and proposes 3 high-level questions; each question is used as a retrieval query (earlier reflections can be retrieved too); from the retrieved records the model writes 5 insights, each citing the numbered records that support it. An insight is stored as a new record with pointers to its evidence, so reflections stack into a tree whose leaves are raw observations and whose upper nodes are more abstract.",
+   "page": "https://arxiv.org/html/2304.03442"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Generative Agents evaluation is an ablation: the same interview questions were answered by the full architecture, by versions without reflection, without reflection and planning, and without any memory access, plus a human-written baseline, and 100 human judges ranked the answers. Ratings (TrueSkill mean) fell in that order: 29.89 full, 26.88 no reflection, 25.64 no reflection or planning, 22.95 human-written, 21.21 no memory. The error analysis names two memory faults: failing to retrieve a record that exists (an agent recalled what was discussed at an event but not that the event was happening), and embellishment (adding details that were never observed, drawn from the model's general knowledge).",
+   "page": "https://arxiv.org/html/2304.03442"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Voyager's skill library stores executable programs. A program is added only after self-verification confirms that the task it was written for was completed. The entry's key is the embedding of a short text description of the program (written by a cheaper model); the value is the program itself; the entries live in a vector database.",
+   "page": "https://arxiv.org/html/2305.16291"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To use the library on a new task, Voyager first has a model write a general suggestion for how to solve the task, combines that with the current environment feedback, and uses the result as the query; the top 5 skills come back and are placed in the code-generation prompt next to the primitive API. The prompt also instructs the model to write each new function generic and reusable so that later skills can call it; complex skills are built by composing simpler ones, which is how abilities compound.",
+   "page": "https://arxiv.org/html/2305.16291"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Voyager refines a program with three kinds of feedback fed into the next prompt: what the environment reported (for example, being short of a material), execution errors from running the code (for example, calling something that does not exist), and a self-verification verdict. For self-verification a separate model instance acts as critic: it receives the task and the agent's current state, says whether the task is achieved and, if not, suggests how to complete it. The project page gives the same retrieval size as the paper: the top 5 skills.",
+   "page": "https://voyager.minedojo.org/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Voyager allows at most 4 rounds of code refinement per task; if the task is still unsolved the curriculum proposes a different one. Ablations: removing self-verification cut the number of discovered items by 73% (the most important of the feedback types); without the skill library progress plateaus in later stages; replacing the automatic curriculum by a random one cut discoveries by 93%. Handing Voyager's library to a different agent also improved that agent. Listed failure modes: the critic itself can be wrong (it missed a success signal), and the generator can propose impossible tasks or call functions that are not in the API.",
+   "page": "https://arxiv.org/html/2305.16291"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reflexion improves an agent between attempts without changing weights. Three roles: the Actor produces the attempt; the Evaluator scores it (exact match for question answering, hand-written heuristics for decision tasks, a model as judge, or self-written unit tests for programming); the Self-Reflection model turns the sparse verdict plus the trajectory into a short lesson in words. The current trajectory is the short-term memory; the list of lessons from earlier trials is the long-term memory. The loop repeats until the Evaluator passes the attempt or a maximum number of trials is reached.",
+   "page": "https://arxiv.org/html/2303.11366"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Reflexion lesson store is deliberately tiny: a sliding window of usually 1 to 3 reflections (3 for the household decision tasks, 1 for programming), because all of them are placed in the prompt and must fit. The authors name vector or SQL databases as the natural extension when more than a handful must be kept.",
+   "page": "https://arxiv.org/html/2303.11366"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reflexion results and limits. With reflections a ReAct agent solved 130 of 134 household tasks, and code generation reached 91.0% pass@1 on HumanEval against 80.1% for the base model. Ablations show both halves are needed: on question answering, adding only the most recent trajectory (plain episodic memory) did not help, while adding the written reflection gave 8 points more; on 50 hard programming problems, dropping the test-based evaluator lowered accuracy from 0.60 to 0.52, dropping the reflection left it at 0.60, and the full method reached 0.68. Limits: the agent can stay stuck in a local minimum when a creative change of approach is needed (no gain on a shopping benchmark after four trials), and everything depends on the evaluator - self-written tests passed wrong solutions 16.3% of the time on one benchmark against 1.4% on another.",
+   "page": "https://arxiv.org/html/2303.11366"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "ExpeL learns from a pool of its own experiences in three stages. Gathering: each training task is attempted, and on failure the agent reflects and retries (up to 3 retries); every trajectory, failed or successful, is kept in the pool. Insight extraction: a stronger model reads the pool in two ways - a failed and a successful trajectory of the same task side by side, which exposes the specific mistake, and small groups of successful trajectories from different tasks (4 to 8 at a time), which expose shared good practice. Inference: a new task gets the whole insight list plus the most similar successful trajectories as examples, and a single attempt.",
+   "page": "https://arxiv.org/html/2308.10144"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "ExpeL maintains its insight list with four operations chosen by the extracting model: ADD a new insight (it starts with an importance count of 2), EDIT an existing one (count +1), UPVOTE one it agrees with (count +1) and DOWNVOTE one the new evidence contradicts (count -1). An insight whose count reaches zero is removed. The stated purpose is robustness: a rule drawn from a run that succeeded by luck or in a poor way gets voted out later.",
+   "page": "https://arxiv.org/html/2308.10144"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "ExpeL retrieves past successful trajectories with a nearest-neighbour search over embeddings of the task description, taking the top 2 to 6 depending on the benchmark. Choosing by task similarity beat both choosing by similarity of the reasoning text and random choice on the household benchmark (59.0% against 48.5% and 42.5%). Which memory matters more depends on the task: for multi-hop questions the insight list alone did better than retrieved examples alone (36% against 31%), for household tasks the retrieved examples did better (55% against 50%).",
+   "page": "https://arxiv.org/html/2308.10144"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "ExpeL's insight-design ablation on multi-hop questions: no insights 28.0%, hand-written insights 32.0%, insights extracted by a weaker model 32.0%, insights extracted by the stronger model 39.0%; appending the raw self-reflections to the insights lowered the score to 29.0%, which the authors link to wrong statements inside reflections. Insights extracted only from the fixed starting examples gave no gain: the agent's own varied successes and failures were needed. Insights moved to a different task helped more when re-grounded with a few examples of the target task (70% against 65%).",
+   "page": "https://arxiv.org/html/2308.10144"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Agent Workflow Memory stores 'workflows' induced from past runs. A workflow has a one-line description of its goal and an ordered list of steps; each step records the state the agent should be seeing, the reasoning for the next action, and the action as an executable call. During induction, values specific to the example are replaced by named placeholders such as {product-name} or {search-term}, so one workflow serves many tasks. The induction prompt asks for repeated sub-routines rather than whole tasks, at least two steps each, and forbids near-duplicate or overlapping workflows.",
+   "page": "https://arxiv.org/html/2409.07429"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "AWM can induce workflows online, with no training set: after each task a model-based evaluator gives a binary success label, and only trajectories judged successful are turned into workflows and added to memory before the next task. Later workflows build on earlier ones (a 'find a place by name' routine became a step of a later one). On a web benchmark this raised success from 23.5% to 35.5% and shortened runs to 5.9 steps, with gains visible within about 40 tasks. Other findings: writing workflows as text or as code made no real difference; exposing workflows as callable actions was used in only 18.5% of tasks; mixing offline-induced and online-induced sets did worse than either alone.",
+   "page": "https://arxiv.org/html/2409.07429"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "MemGPT treats the context window like RAM and outside storage like disk. The main context has three parts: read-only system instructions (which also explain the memory tiers and the memory functions), a fixed-size working context of key facts that only function calls can change, and a first-in-first-out queue of recent messages whose first entry is a recursive summary of what was evicted. External context has recall storage (the full, searchable message history) and archival storage (a read/write database of arbitrary text). The model moves data between tiers itself through function calls; search results are paginated so one search cannot overflow the window.",
+   "page": "https://arxiv.org/html/2310.08560"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "MemGPT manages overflow with two thresholds. At about 70% of the window a 'memory pressure' warning is inserted so the model can save what matters to working context or archival storage. At 100% the queue manager evicts about half of the queued messages and regenerates the recursive summary from the old summary plus the evicted messages; evicted messages stay in recall storage. On a multi-session consistency test this lifted accuracy from 32.1% to 92.5% for one base model.",
+   "page": "https://arxiv.org/html/2310.08560"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Letta (the framework that grew out of MemGPT) pins 'memory blocks' into the context window. A block has a label, a description (the main guidance for how the agent reads and writes it), a value and a size limit in characters (the examples use 4000 and 5000); the prompt shows each block with its current and maximum size. A block can be read-only, for reference material the agent must not damage, and one block can be attached to several agents so all of them see an update. Writing a block's value from outside replaces the whole content, so with two writers the last one wins.",
+   "page": "https://docs.letta.com/guides/agents/memory-blocks"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Letta's archival memory is a vector database that is never pinned: the agent calls an insert tool (content plus optional tags) and a search tool (query, optional tag filter, paging). The documentation's division of labour: blocks for information that must always be visible or changes often; archival memory for stable reference material of unlimited size (resolved tickets tagged by product and issue type, paper summaries tagged by topic); conversation search for uncurated history. Agents cannot easily edit or delete archival entries.",
+   "page": "https://docs.letta.com/guides/agents/archival-memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Letta's background consolidation ('dreaming', configured as sleep-time) uses background subagents that review recent conversations, consolidate useful lessons and update memory without interrupting the active work. It is triggered after a set number of completed agent steps or when the context window is compacted. An optional setting has a second background conversation review and revise the proposed memory updates before they are applied, at the cost of more tokens.",
+   "page": "https://docs.letta.com/guides/agents/sleep-time-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LlamaIndex's Memory class combines a first-in-first-out chat buffer with long-term 'memory blocks' under one token budget. Defaults: token_limit 30000 for short and long term together, chat_history_token_ratio 0.7 (the share the chat history may use), token_flush_size 3000 (how much leaves the buffer per flush). Flushed messages go to blocks: a static block (fixed content, always included), a fact-extraction block (a model extracts facts; the example caps them at 50 and summarises when over the cap) and a vector block (stores message batches and retrieves those similar to the recent context). Each block has a priority: 0 is never dropped, and higher numbers are truncated first when the total exceeds the budget.",
+   "page": "https://developers.llamaindex.ai/python/framework/module_guides/deploying/agents/memory/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LongMemEval tests five long-term memory abilities with 500 hand-curated questions: extracting a detail from a long history, reasoning across several sessions, noticing that a fact was updated, reasoning about time, and abstaining when the asked-for information was never given. Histories are about 115 thousand tokens (roughly 50 sessions) in the standard set and about 1.5 million tokens (500 sessions) in the large one. Compared with being given only the relevant evidence, models that read the whole history lost roughly 30% to 66% of their accuracy.",
+   "page": "https://arxiv.org/html/2410.10813"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LongMemEval splits a memory system into indexing, retrieval and reading and reports what helped at each point. Value: storing small units (single rounds) beat storing whole sessions for a strong reader; replacing content by summaries or extracted facts generally lost information. Key: indexing each item by its original text plus the facts extracted from it raised retrieval recall by 9.4% and answer accuracy by 5.4% on average. Query: extracting a time range from the question and filtering by date raised recall on time questions by about 7-11%, but only with a strong extractor. Reading: presenting retrieved items as structured JSON and having the model write notes on each item before answering was the strongest setup; a weak reading step cost up to 10 points even with perfect retrieval.",
+   "page": "https://arxiv.org/html/2410.10813"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LongMemEval's test of two commercial assistants with built-in memory found accuracy 37% and 64% below reading the same short history directly. The failure patterns: one system often overwrote key information as it compressed its memory over time, the other often missed facts that were only implied. Scoring used a model as judge that agreed with human experts on more than 97% of cases, and retrieval was scored separately with recall@k and NDCG@k.",
+   "page": "https://arxiv.org/html/2410.10813"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two further evaluation abstracts (low detail, abstracts only). LoCoMo: conversations of about 300 turns and 9 thousand tokens over up to 35 sessions, tested by question answering, event summarisation and multimodal dialogue; long-context models and retrieval both help but stay far below people, especially on long-range time and cause. Mem0 (arxiv.org/abs/2504.19413): a memory layer that extracts, consolidates and retrieves salient facts reports a 26% relative gain in judged answer quality over a baseline memory system, about 91% lower p95 latency and more than 90% fewer tokens than passing the full history.",
+   "page": "https://arxiv.org/abs/2402.17753"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The forgetting curve describes retention falling quickly at first when nothing is reviewed; the simplest model is R = e^(-t/S), with R retrievability, t time and S the stability of the memory. Each successful recall flattens the curve (raises S), so the next review can come later; stronger original learning also slows forgetting. MemoryBank (abstract, arxiv.org/abs/2305.10250) applies this to an agent: a stored memory is weakened or reinforced according to the time elapsed and its significance, instead of being kept at full strength forever.",
+   "page": "https://en.wikipedia.org/wiki/Forgetting_curve"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Memory consolidation in the brain has a fast and a slow phase. New memories are first held in a fast-changing store (the hippocampus) and are fragile; over days to years repeated reactivation, much of it during sleep, strengthens the slow-changing store (cortex) until the memory no longer depends on the fast one. In reconsolidation, recalling a consolidated memory makes it temporarily unstable, so it has to be stabilised again and can be updated at that moment. One theory on the page holds that detailed episodic memories keep needing the fast store while general (semantic) knowledge can live without it.",
+   "page": "https://en.wikipedia.org/wiki/Memory_consolidation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Case-based reasoning solves a new problem from stored cases in four steps: retrieve the relevant cases, reuse the old solution with adjustments, revise it by testing and fixing, retain the result as a new case. A case holds the problem, its solution and usually notes on how the solution was reached. Unlike rule induction it generalises late - only when a problem arrives and only as far as that problem needs. The standing criticism is that a few remembered cases are anecdotal evidence, so a generalisation drawn from them has no statistical backing.",
+   "page": "https://en.wikipedia.org/wiki/Case-based_reasoning"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "CLIP trains an image encoder and a text encoder together so that an image and its caption land near each other in one shared vector space: within a batch of pairs, each image must pick its own caption and each caption its own image (a symmetric contrastive loss with a learned temperature). The original models were trained on 400 million image-caption pairs from the web. Released variants differ in embedding size: 512 for ViT-B/32 and ViT-B/16, 768 for ViT-L/14. Input is 224 x 224 pixels for most variants: the shorter side is resized with bicubic interpolation and the centre square is cropped, so anything outside the centre square of a tall frame is not seen. Similar means a large dot product between vectors.",
+   "page": "https://en.wikipedia.org/wiki/Contrastive_Language-Image_Pre-training"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Sentence Transformers library wraps CLIP for search: load 'sentence-transformers/clip-ViT-B-32', pass PIL images or strings to model.encode(), and compare with model.similarity(). Because both kinds of input share one space the same index answers text-to-image, image-to-text and image-to-image queries; the page's worked notebooks cover image-to-image search over about 25 thousand photos, finding duplicates and near-duplicates, clustering similar images, and text queries in more than 50 languages through a multilingual text model.",
+   "page": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The CLIP announcement lists what the embeddings are weak at: systematic or abstract tasks such as counting objects or judging distance (barely above chance), fine-grained distinctions between closely related categories, and images unlike the web photos it was trained on (88% on handwritten digits where people reach about 99.75%). Zero-shot results also shift with how the text prompt is worded.",
+   "page": "https://openai.com/index/clip/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Qdrant's filtering page explains why a vector index needs structured fields next to the vectors: an embedding cannot express every property of an item, so each point carries a payload and a search can require conditions on it. Clauses combine as must (all), should (at least one) and must_not (none), with exact-match conditions ('match', 'match any') and numeric or date ranges; fields used in filters should get a payload index, ideally before data is loaded.",
+   "page": "https://qdrant.tech/documentation/concepts/filtering/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A perceptual hash is a short fingerprint designed so that similar images give similar hashes - the opposite of a cryptographic hash, where any small change scrambles the output. It is used to find near-duplicates and for reverse image search. Known weaknesses: unrelated images can collide, and small deliberate edits can change or preserve a hash, so a match is a hint and not a proof.",
+   "page": "https://en.wikipedia.org/wiki/Perceptual_hashing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Course outline only (landing page; lessons are video and were not read). 'Agent Memory: Building Memory-Aware Agents' (DeepLearning.AI with Oracle, intermediate, 2 h 2 min) treats memory as external, persistent, structured infrastructure. Lessons: why agents need memory (18 min); constructing a memory manager that stores and retrieves several memory types (22 min); scaling tool use with semantic tool memory, i.e. retrieving tools by meaning so the context does not bloat as tools multiply (17 min); memory operations - extraction, consolidation and self-updating write-back (23 min); a memory-aware agent that loads earlier context at start-up and improves across sessions (20 min).",
+   "page": "https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Course outline only (landing page plus the forum announcement at community.deeplearning.ai; no lesson content read). 'Building Adaptive AI Agents' (DeepLearning.AI with Oracle, intermediate, 1 h 3 min) names three places an agent can adapt. Behaviour: a skill-induction pipeline turns the agent's traces - conversations, tool calls, errors and fixes - into reusable skills, and a person approves each skill before it is reused (lesson 'Trajectory-to-Skill Learning', 6 min). Knowledge: a graph linking code files by imports, calls and files edited together in git history, navigated instead of keyword search (10 + 14 min). Model: when to adapt the model itself, for example by fine-tuning (14 min).",
+   "page": "https://www.deeplearning.ai/courses/building-adaptive-ai-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Course outline only (landing page; lessons are video and were not read). 'Building AI Assistants with On-Device Memory' (DeepLearning.AI with Qdrant, intermediate, 1 h 4 min): each memory is a vector that can be searched by meaning, tagged with context and deleted on request, stored locally so the assistant works offline on an ordinary computer. Stated outcomes: build memory that stores, retrieves, filters and forgets experiences with local vector search; recall from text notes, voice recordings and images; teach the assistant to recognise a new object from a few photos without retraining a model. Lessons include 'Building the Memory' (6 min), 'Learning Through Memory' (5 min) and an optional hybrid of on-device and cloud memory.",
+   "page": "https://www.deeplearning.ai/courses/building-ai-assistants-with-on-device-memory"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anthropic's skill-authoring guide describes a skill as a folder with a SKILL.md whose front matter has a name (at most 64 characters; lowercase letters, digits, hyphens) and a description (at most 1,024 characters, written in the third person, saying what the skill does and when to use it - it is the only thing the agent sees when choosing among possibly 100+ skills). Loading is progressive: names and descriptions are preloaded, the body is read only when the skill is triggered, further files only when needed, and scripts are run without being loaded. Keep the body under 500 lines, link reference files directly from SKILL.md (one level deep), give reference files over 100 lines a table of contents, and keep dated information in a separate 'old patterns' section.",
+   "page": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same guide recommends building evaluations before writing a skill: run the agent on representative tasks without the skill and write down the specific failures, create three scenarios that test those gaps, measure the baseline, write the minimum instructions that close the gaps, then iterate. Skills are refined with two agent instances - one helps write the skill, a fresh one uses it on real tasks - and the author watches where the user instance struggles, ignores a file or forgets a rule. For fragile, quality-critical work the guide prescribes low freedom (exact scripts), a copyable checklist of steps, a run-validator / fix / repeat loop, scripts for deterministic checks, and verifiable intermediate files that are validated before execution.",
+   "page": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  }
+ ],
+ "skills": [
+  {
+   "name": "agent-memory-three-stores-by-type",
+   "title": "Keep episodic, semantic and procedural memory as three separate stores",
+   "vi": "Tách trí nhớ thành ba kho: sự kiện đã trải qua, tri thức, và cách làm",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Decide where a new piece of knowledge belongs so that it can be found, trusted and changed in the right way across sessions.",
+   "steps": [
+    "Ask of each item: is it something that happened (a run, a verdict, a failure) -> episodic; a fact or a distilled lesson that holds beyond one run -> semantic; an instruction, checklist, prompt or piece of code the agent executes -> procedural.",
+    "Keep the context window (working memory) as a fourth, temporary place: only what the current step needs.",
+    "Let knowledge move upward only: episodes are raw material, lessons are distilled from episodes, procedures are written from lessons that have been confirmed.",
+    "Choose episodic examples when one clearly correct way exists; choose semantic rules when the task keeps changing.",
+    "Give each store its own write rule: episodic is append-only, semantic is reconciled, procedural is changed only after review."
+   ],
+   "why": "The three kinds differ in how they are used (replayed as examples, quoted as grounding, executed) and in how dangerous a wrong entry is; mixing them makes a single bad run look like a rule.",
+   "pitfalls": [
+    "Writing a lesson from one attempt straight into the instructions.",
+    "Confusing semantic memory (what is stored) with semantic search (how anything is found).",
+    "Treating the conversation history as the long-term memory: it is thread-scoped and degrades as it grows."
+   ],
+   "tools": [
+    "namespace + key document store",
+    "vector search with metadata filter"
+   ],
+   "params": {
+    "stores": "episodic = past runs; semantic = facts and distilled knowledge; procedural = weights + agent code + prompt",
+    "most_often_changed_procedural_part": "the prompt / instruction text"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "three types and agent examples"
+    },
+    {
+     "obs": 11,
+     "what": "working, episodic, semantic, procedural modules"
+    },
+    {
+     "obs": 12,
+     "what": "what learning writes to each store"
+    },
+    {
+     "obs": 8,
+     "what": "when episodic vs semantic helps"
+    },
+    {
+     "obs": 0,
+     "what": "thread-scoped vs cross-thread"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-hot-path-vs-background-write",
+   "title": "Choose between writing memory during the task and writing it afterwards",
+   "vi": "Chọn lúc ghi trí nhớ: ghi ngay trong lúc làm hay ghi nền sau khi xong",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Get memories written reliably without slowing or distracting the task that is running.",
+   "steps": [
+    "Write in the hot path only what the very next step needs or what would be lost if the session ended (a verdict just received, a file path, a decision).",
+    "Leave extraction of lessons, merging and re-indexing to a background pass with its own prompt and no other duty.",
+    "Give the background pass an explicit trigger: end of a run, a number of completed steps, context compaction, a quiet period, or a manual call.",
+    "Let the background pass see the conversation plus the current memory state and return the new state (extend, update, invalidate).",
+    "For risky stores add a second review of the proposed update before it is applied."
+   ],
+   "why": "Saving while working adds latency and competes with the task, which lowers both; a separate pass is more focused and recalls more, but its result arrives late, so the trigger decides how stale other sessions are.",
+   "pitfalls": [
+    "A background pass that never runs because nothing triggers it.",
+    "Relying on the working agent to remember to save: under load it saves less and worse.",
+    "Other threads acting on memory that the background pass has not updated yet."
+   ],
+   "tools": [
+    "memory-save tool call (hot path)",
+    "scheduled or event-triggered consolidation job"
+   ],
+   "params": {
+    "background_triggers": "debounced delay after last event | cron | manual | every N agent steps | on context compaction",
+    "optional_second_review": "costs extra tokens"
+   },
+   "requires": [
+    "agent-memory-three-stores-by-type"
+   ],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "trade-offs and triggers"
+    },
+    {
+     "obs": 10,
+     "what": "background formation: higher recall, delayed"
+    },
+    {
+     "obs": 9,
+     "what": "state in, state out pattern"
+    },
+    {
+     "obs": 36,
+     "what": "background subagents, triggers, second review"
+    },
+    {
+     "obs": 8,
+     "what": "user feedback as a third write route"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-episode-record-schema",
+   "title": "Record each attempt as a structured episode, failures included",
+   "vi": "Ghi mỗi lần thử thành một bản ghi có cấu trúc, kể cả lần hỏng",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Make a past attempt reusable later: retrievable by situation, comparable with other attempts, and usable as evidence for a rule.",
+   "steps": [
+    "Store one record per attempt with fixed fields: the situation (what was asked, what state things were in), the reasoning that led to the action, the action taken, the result, and why it worked or failed.",
+    "Add time created and time last used, a verdict (and who gave it), and tags for the part of the problem concerned.",
+    "Keep failed attempts in the same pool as successful ones.",
+    "Keep the original words of any external feedback next to the agent's own interpretation.",
+    "Never edit a record after the fact; add a new record that points to the old one."
+   ],
+   "why": "A failure placed beside the success for the same task exposes the specific mistake, and a case with its reasoning can be adapted to a new situation where a bare output could only be copied.",
+   "pitfalls": [
+    "Storing only successes: the contrast that reveals the mistake is lost.",
+    "Storing only a summary: detail needed later is gone, and summaries overwrite earlier facts.",
+    "Free prose with no tags: the record cannot be filtered by the part it concerns."
+   ],
+   "tools": [
+    "append-only JSONL",
+    "tags / payload fields for filtering"
+   ],
+   "params": {
+    "episode_fields": "observation, thoughts, action, result (+ why)",
+    "record_metadata": "created, last_accessed, kind",
+    "case_fields": "problem, solution, how the solution was reached"
+   },
+   "requires": [
+    "agent-memory-three-stores-by-type"
+   ],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "four-field episode"
+    },
+    {
+     "obs": 15,
+     "what": "text + created + last accessed"
+    },
+    {
+     "obs": 26,
+     "what": "pool keeps failures and successes; fail/success pairs"
+    },
+    {
+     "obs": 44,
+     "what": "what a case holds"
+    },
+    {
+     "obs": 39,
+     "what": "summaries lose information"
+    },
+    {
+     "obs": 35,
+     "what": "tags on insert, tag filter on search"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-retrieval-score-recency-importance-relevance",
+   "title": "Rank memories by recency, importance and relevance together",
+   "vi": "Xếp hạng trí nhớ bằng ba điểm: độ mới, độ quan trọng, độ liên quan",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Bring back the few records that matter for the current step when similarity of wording alone would return trivia or stale items.",
+   "steps": [
+    "Relevance: cosine similarity between the embedding of the record and of the current query.",
+    "Importance: a score fixed when the record is written (ask the model for 1-10, low for routine, high for events that should change behaviour).",
+    "Recency: exponential decay from the time the record was last retrieved, so that using a memory refreshes it.",
+    "Scale each of the three to 0-1 over the candidates and add them (equal weights are the published starting point).",
+    "Pass only the top records that fit the budget."
+   ],
+   "why": "Each signal fails alone: similarity ignores whether the item mattered, importance ignores the question, recency forgets old but decisive events; the sum behaves closer to what a person would recall.",
+   "pitfalls": [
+    "Decay measured in the wrong unit (wall-clock hours for an agent that works in sessions).",
+    "Importance assigned by the same model that made the mistake, with no outside signal.",
+    "A relevant record that exists but is not retrieved is the typical memory fault; test for it."
+   ],
+   "tools": [
+    "embedding model",
+    "min-max normalisation"
+   ],
+   "params": {
+    "recency_decay": "0.995 per simulated hour since last retrieval",
+    "importance_scale": "1-10, assigned at creation",
+    "weights": "1 : 1 : 1 after min-max scaling to 0-1",
+    "alternative_strength": "recency and frequency of use (LangMem)"
+   },
+   "requires": [
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "three components, decay 0.995, 1-10, weights 1"
+    },
+    {
+     "obs": 10,
+     "what": "similarity + importance + strength"
+    },
+    {
+     "obs": 18,
+     "what": "failure to retrieve as an observed error"
+    },
+    {
+     "obs": 14,
+     "what": "vector store, approximate search"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-reflection-insights-cite-evidence",
+   "title": "Reflect periodically and store insights that cite their evidence",
+   "vi": "Định kỳ đúc kết: mỗi điều rút ra phải dẫn tới các bản ghi làm bằng chứng",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Turn a pile of raw episodes into a few higher-level statements that can be retrieved and trusted, without losing the link to what was observed.",
+   "steps": [
+    "Trigger on accumulated importance, not on every event.",
+    "Read the most recent batch of records and ask what the few most salient questions about them are.",
+    "Use each question as a retrieval query over the whole store, earlier insights included.",
+    "Write a small number of insights from the retrieved records; each insight lists the ids of the records that support it.",
+    "Store the insight as a new record pointing to its evidence, so later insights can build on it."
+   ],
+   "why": "Agents with reflection were judged clearly better than the same agents without it; the citations keep an abstract statement checkable against the raw record and make it possible to withdraw it when the evidence is superseded.",
+   "pitfalls": [
+    "Insights with no citations cannot be audited and invite embellishment.",
+    "Reflecting after every event produces noise and cost.",
+    "Appending raw self-reflections to curated insights lowered results in one study: filter before use."
+   ],
+   "tools": [
+    "importance accumulator",
+    "retrieval over episodes and earlier insights"
+   ],
+   "params": {
+    "trigger": "sum of importance of recent records > 150 (about 2-3 times per simulated day)",
+    "window": "100 most recent records",
+    "questions": "3",
+    "insights": "5, each with cited record numbers"
+   },
+   "requires": [
+    "agent-memory-retrieval-score-recency-importance-relevance",
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 17,
+     "what": "trigger 150, 100 records, 3 questions, 5 cited insights, trees"
+    },
+    {
+     "obs": 18,
+     "what": "no-reflection condition rated lower; embellishment"
+    },
+    {
+     "obs": 14,
+     "what": "survey restates 100 records and 3 questions"
+    },
+    {
+     "obs": 29,
+     "what": "raw reflections added to insights hurt"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-verbal-lesson-after-failure",
+   "title": "Write a short verbal lesson after each failed attempt and feed it to the next attempt",
+   "vi": "Sau mỗi lần hỏng viết một bài học ngắn bằng lời, đưa vào lần thử kế tiếp",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Improve from one attempt to the next on the same task without retraining anything.",
+   "steps": [
+    "Get a verdict from an evaluator that is separate from the generator (a check, a test, a judge, a person).",
+    "On failure, give the verdict and the trajectory to a reflection step and ask for a lesson: what went wrong and what to do differently.",
+    "Append the lesson to a small list kept for that task.",
+    "Put only the last one to three lessons into the next attempt's prompt.",
+    "Stop after a fixed number of trials; if the lessons repeat, change the approach instead of trying again."
+   ],
+   "why": "A pass/fail signal is too sparse to act on; a sentence that names the cause is a direction. Replaying the failed trajectory alone did not help in the ablation, the written lesson did.",
+   "pitfalls": [
+    "A weak evaluator: lessons are only as good as the verdict they start from.",
+    "Local minimum: the same idea is retried with small variations.",
+    "Keeping every lesson in the prompt: the window fills and old lessons distract."
+   ],
+   "tools": [
+    "separate evaluator",
+    "sliding window of lessons"
+   ],
+   "params": {
+    "lessons_kept_in_prompt": "1-3 (3 for decision tasks, 1 for programming)",
+    "reflection_prompt_examples": "2 worked examples of failed run + good lesson",
+    "gain_from_lesson_over_replay": "+8 points on question answering"
+   },
+   "requires": [
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "actor, evaluator, self-reflection"
+    },
+    {
+     "obs": 24,
+     "what": "1-3 lessons, sliding window"
+    },
+    {
+     "obs": 25,
+     "what": "ablations and limits"
+    },
+    {
+     "obs": 14,
+     "what": "up to three kept; two-shot reflection prompt"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-insight-list-with-votes",
+   "title": "Maintain a rule list with add, edit, upvote and downvote counts",
+   "vi": "Giữ một danh sách quy tắc có điểm phiếu: thêm, sửa, tán thành, phản đối",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Grow a compact list of general rules from many runs while letting wrong or lucky rules die out.",
+   "steps": [
+    "Feed the extractor a failed and a successful attempt of the same task, and separately small groups of successes from different tasks.",
+    "Show it the current list and let it choose one operation per finding: add a rule, edit a rule, agree with a rule, disagree with a rule.",
+    "Give a new rule a small starting count; raise the count on agreement or edit, lower it on disagreement.",
+    "Delete a rule when its count reaches zero.",
+    "At task time give the whole (short) list to the agent, together with a few retrieved examples."
+   ],
+   "why": "A rule drawn from one success may come from luck or from a poor way of succeeding; counts let later evidence confirm or remove it, and rules learned from the agent's own varied runs beat hand-written ones.",
+   "pitfalls": [
+    "Extracting rules only from a fixed handful of examples gave no gain.",
+    "A weak model as extractor produced rules no better than hand-written ones.",
+    "Letting the list grow without merging near-duplicates."
+   ],
+   "tools": [
+    "rule list with counters"
+   ],
+   "params": {
+    "initial_count": "2",
+    "upvote_or_edit": "+1",
+    "downvote": "-1",
+    "remove_at": "0",
+    "success_group_size": "4-8 trajectories"
+   },
+   "requires": [
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 27,
+     "what": "four operations and counts"
+    },
+    {
+     "obs": 26,
+     "what": "pairs and groups as extraction input"
+    },
+    {
+     "obs": 29,
+     "what": "learned vs hand-written, extractor strength"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-skill-library-verified-code-keyed-by-description",
+   "title": "Store verified programs in a skill library indexed by the embedding of their description",
+   "vi": "Thư viện kỹ năng: lưu đoạn mã đã kiểm chứng, tra bằng mô tả của nó",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Let abilities accumulate: a solved task becomes a callable function that later tasks find and build on.",
+   "steps": [
+    "Write each solution as a generic, parameterised function meant to be reused.",
+    "Add it to the library only after an independent check confirms the task was completed.",
+    "Generate a short description of what the function does; index the function by the embedding of that description.",
+    "For a new task, first draft a plain-language suggestion of how to solve it, then query the library with it.",
+    "Put the few best matches into the prompt and build the new solution by calling them."
+   ],
+   "why": "Code is exact, composable and does not fade, so the library protects against forgetting; indexing by description lets a task phrased in new words still find the function.",
+   "pitfalls": [
+    "Adding unverified code: every later task that retrieves it inherits the bug.",
+    "Functions with scene-specific constants baked in cannot be reused.",
+    "A library with near-duplicate entries returns five versions of the same thing."
+   ],
+   "tools": [
+    "vector index of descriptions",
+    "function store"
+   ],
+   "params": {
+    "key": "embedding of a generated description",
+    "value": "the program",
+    "retrieved_per_task": "top 5",
+    "refinement_rounds_before_giving_up": "4"
+   },
+   "requires": [
+    "agent-skill-verify-before-promote"
+   ],
+   "evidence": [
+    {
+     "obs": 19,
+     "what": "add after verification; key and value"
+    },
+    {
+     "obs": 20,
+     "what": "query from suggestion; top 5; generic functions"
+    },
+    {
+     "obs": 21,
+     "what": "project page confirms top 5 and the critic"
+    },
+    {
+     "obs": 22,
+     "what": "4 rounds; plateau without library; transfer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-skill-verify-before-promote",
+   "title": "Promote a run to a reusable skill only after an independent verdict",
+   "vi": "Chỉ nâng một lần chạy thành kỹ năng dùng lại sau khi có phán quyết độc lập",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Keep the procedural store clean: nothing becomes a standing instruction or a library entry on the generator's own say-so.",
+   "steps": [
+    "Separate the roles: the one who made the attempt does not give the verdict.",
+    "Use the strongest evaluator available for the domain: a deterministic check, a test, a critic model given the task and the resulting state, or a person.",
+    "Only attempts judged successful are turned into skills, workflows or instruction changes.",
+    "Keep the verdict and the evaluator's words with the promoted item.",
+    "Where a person is the final judge, hold the item as a candidate until the person has approved it."
+   ],
+   "why": "Removing the verification step was the single most damaging ablation for the skill-library agent, and a procedural write is the riskiest kind of memory write because every later run executes it.",
+   "pitfalls": [
+    "The evaluator can be wrong in both directions (missed success, passed failure); weak self-written checks passed wrong work one time in six on one benchmark.",
+    "Treating 'no complaint yet' as approval.",
+    "Self-modification that drifts from what the owner wanted."
+   ],
+   "tools": [
+    "critic model",
+    "tests / measurable checks",
+    "human approval step"
+   ],
+   "params": {
+    "drop_without_verification": "-73% discovered items (skill-library agent)",
+    "false_pass_rate_of_weak_checks": "16.3% vs 1.4% on two programming benchmarks"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "73% drop; critic can be wrong"
+    },
+    {
+     "obs": 21,
+     "what": "critic gets task and state"
+    },
+    {
+     "obs": 31,
+     "what": "evaluator label gates induction"
+    },
+    {
+     "obs": 13,
+     "what": "procedural writes are riskiest; review them"
+    },
+    {
+     "obs": 25,
+     "what": "evaluator quality and false passes"
+    },
+    {
+     "obs": 51,
+     "what": "human approves each skill (outline)"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-skill-induce-workflow-from-successful-run",
+   "title": "Induce a reusable workflow from a successful run by abstracting its specifics",
+   "vi": "Rút quy trình dùng lại từ một lần chạy thành công: thay giá trị riêng bằng biến",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Turn a trace of one success into a routine that applies to the next, different task.",
+   "steps": [
+    "Take only runs judged successful.",
+    "Cut the run into sub-routines that are likely to recur, not one routine for the whole task.",
+    "For each, write a one-line goal and an ordered list of steps; per step record the state expected, the reason for the action, and the action.",
+    "Replace example-specific values with named placeholders.",
+    "Reject a candidate that duplicates or overlaps an existing workflow; prefer extending the existing one.",
+    "Add it to memory before the next task so later workflows can use it as a step."
+   ],
+   "why": "Routines at sub-task granularity recur across tasks where whole-task recipes do not, and placeholders are what make a trace general; gains appeared after a few dozen tasks.",
+   "pitfalls": [
+    "One-step 'workflows' and whole-task recipes: both reuse badly.",
+    "Leaving concrete values in the steps.",
+    "Merging two separately induced sets without reconciling them did worse than either alone."
+   ],
+   "tools": [
+    "success evaluator",
+    "induction prompt over the trace"
+   ],
+   "params": {
+    "min_steps": "2",
+    "step_fields": "state description, reasoning, action",
+    "format": "text or code: no real difference measured",
+    "gain": "23.5% -> 35.5% task success; visible within about 40 tasks"
+   },
+   "requires": [
+    "agent-skill-verify-before-promote"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "workflow structure, placeholders, granularity"
+    },
+    {
+     "obs": 31,
+     "what": "online induction, snowball, results, ablations"
+    },
+    {
+     "obs": 51,
+     "what": "traces -> skills pipeline (outline only)"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-skill-retrieve-few-by-task-similarity",
+   "title": "Retrieve a handful of skills or examples by similarity of the task",
+   "vi": "Lấy về vài kỹ năng hoặc ví dụ theo độ giống của nhiệm vụ",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Pick which past cases and skills enter the prompt for a new task.",
+   "steps": [
+    "Describe the new task in a sentence or two (optionally with a first idea of how to solve it).",
+    "Search skills and successful episodes by similarity to that task description, not to the wording of some intermediate reasoning.",
+    "Take a small fixed number.",
+    "Use rules for what always applies and retrieved cases for what depends on the situation; measure which of the two helps your kind of task.",
+    "When nothing is close, say so instead of forcing the nearest match."
+   ],
+   "why": "Task-level similarity beat reasoning-level similarity and random choice by a wide margin, and showing relevant worked cases steers behaviour better than describing it.",
+   "pitfalls": [
+    "Too many retrieved items: a weak reader gets worse beyond a few thousand tokens.",
+    "Retrieving by surface wording of the feedback instead of by the task.",
+    "No abstention: an irrelevant example is followed anyway."
+   ],
+   "tools": [
+    "nearest-neighbour search over task descriptions"
+   ],
+   "params": {
+    "skills_per_task": "5",
+    "examples_per_task": "2-6",
+    "task_similarity_vs_random": "59.0% vs 42.5% success"
+   },
+   "requires": [
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "task similarity best; k 2-6; rules vs examples by task"
+    },
+    {
+     "obs": 20,
+     "what": "top 5 by suggestion"
+    },
+    {
+     "obs": 4,
+     "what": "selection is the hard part"
+    },
+    {
+     "obs": 38,
+     "what": "abstention as a memory ability"
+    },
+    {
+     "obs": 39,
+     "what": "weak readers degrade with more retrieved tokens"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-context-budget-pinned-vs-searched",
+   "title": "Split memory into a small pinned part and a large searched part under a token budget",
+   "vi": "Chia trí nhớ: phần nhỏ luôn nằm trong ngữ cảnh, phần lớn chỉ tra khi cần",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep the context window useful over long work: the essentials always visible, everything else one search away.",
+   "steps": [
+    "Pin a few labelled blocks with a size limit each: who or what is being worked on, standing rules, current state.",
+    "Give every block a description that says what belongs in it; mark reference blocks read-only.",
+    "Keep recent messages in a first-in-first-out buffer with a share of the budget.",
+    "Before the window is full, save what matters; when it is full, evict the oldest part and replace it by a running summary, keeping the originals searchable outside.",
+    "Rank what may be dropped: some blocks never, others in a fixed order.",
+    "Page through search results; never let one search flood the window."
+   ],
+   "why": "Models degrade on long histories even when they fit; a small always-visible core plus on-demand search gave large gains in cross-session consistency.",
+   "pitfalls": [
+    "Rewriting a whole pinned block from two places: the last write wins and the other change is lost.",
+    "Pinned blocks that grow without limit.",
+    "Summaries as the only copy of evicted material."
+   ],
+   "tools": [
+    "labelled memory blocks with character limits",
+    "FIFO buffer",
+    "archival vector store with tags"
+   ],
+   "params": {
+    "pressure_warning": "about 70% of the window",
+    "flush": "at 100%: evict about 50% of the queue, update recursive summary",
+    "llamaindex_defaults": "token_limit 30000; chat_history_token_ratio 0.7; token_flush_size 3000",
+    "priority": "0 = never dropped; higher number = truncated first",
+    "block_limit_examples": "4000-5000 characters"
+   },
+   "requires": [
+    "agent-memory-three-stores-by-type"
+   ],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "main vs external context"
+    },
+    {
+     "obs": 33,
+     "what": "70% warning, 100% flush, 50% eviction"
+    },
+    {
+     "obs": 34,
+     "what": "label, description, limit, read-only, shared, last write wins"
+    },
+    {
+     "obs": 35,
+     "what": "pinned vs searched division"
+    },
+    {
+     "obs": 37,
+     "what": "defaults and priorities"
+    },
+    {
+     "obs": 1,
+     "what": "long histories degrade"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-consolidate-reconcile-and-forget",
+   "title": "Consolidate on a schedule: reconcile new with old, demote what is unused, never lose the source",
+   "vi": "Củng cố định kỳ: đối chiếu cái mới với cái cũ, hạ bậc thứ không dùng, không làm mất bản gốc",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Stop long-term memory from filling with duplicates, contradictions and stale items, without destroying information that may be needed.",
+   "steps": [
+    "Run consolidation as its own pass with the new episodes and the current memory state as input.",
+    "For each new finding choose: add, merge into an existing item, update the existing item, or mark the existing item invalid.",
+    "When a fact changes, record the change explicitly (old value, new value, when) instead of silently overwriting.",
+    "Give items a strength that decays with time and is restored by use; rank and prune by it.",
+    "Cap derived stores (fact lists, rule lists) and summarise or merge when over the cap.",
+    "Keep the raw episode file untouched; forgetting means lower rank or archived status first, deletion only on request.",
+    "Re-check an item at the moment it is retrieved and used: that is the cheapest time to correct it."
+   ],
+   "why": "Over-extraction hurts precision and under-extraction hurts recall; systems that compress memory in place were seen to overwrite key information, while a fast raw store feeding a slow distilled one keeps both detail and generality.",
+   "pitfalls": [
+    "Summaries or extracted facts replacing the originals.",
+    "Two contradictory values both left active.",
+    "Deleting on a timer alone: an old item may be the decisive one."
+   ],
+   "tools": [
+    "consolidation prompt (state in, state out)",
+    "strength / decay field",
+    "status field: active | superseded | archived"
+   ],
+   "params": {
+    "forgetting_model": "R = e^(-t/S); recall raises S",
+    "fact_cap_example": "50 facts, summarise when over",
+    "strength_inputs": "recency and frequency of use, plus importance"
+   },
+   "requires": [
+    "agent-memory-hot-path-vs-background-write",
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "delete/invalidate, update/consolidate; precision vs recall"
+    },
+    {
+     "obs": 42,
+     "what": "decay and reinforcement"
+    },
+    {
+     "obs": 43,
+     "what": "fast store to slow store; update on recall"
+    },
+    {
+     "obs": 40,
+     "what": "overwriting key information"
+    },
+    {
+     "obs": 39,
+     "what": "summaries lose information"
+    },
+    {
+     "obs": 37,
+     "what": "fact cap and summarising"
+    },
+    {
+     "obs": 3,
+     "what": "over-insert vs over-update"
+    },
+    {
+     "obs": 52,
+     "what": "forget / delete on request (outline)"
+    },
+    {
+     "obs": 50,
+     "what": "extraction, consolidation, write-back loop (outline only)"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-memory-index-small-units-with-fact-keys",
+   "title": "Index small units, add extracted facts to the key, filter by structured fields, read with notes",
+   "vi": "Lập chỉ mục theo đơn vị nhỏ, thêm dữ kiện rút ra vào khoá tra, lọc theo trường có cấu trúc",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Raise the chance that the right past record is found and then actually used.",
+   "steps": [
+    "Store one exchange or one event per item, not a whole session.",
+    "Keep the original text as the value; build the search key from the original text plus short facts extracted from it.",
+    "Store structured fields beside the vector (date, kind, tags) and filter on them before or with the similarity search.",
+    "For questions about time, extract a date range from the query and filter by it.",
+    "Hand retrieved items to the reader as structured data, and have it note what each item says before it answers."
+   ],
+   "why": "An embedding cannot express every property of an item, coarse items bury the relevant line, and even perfect retrieval is wasted by a careless reading step.",
+   "pitfalls": [
+    "Using condensed facts as the only stored value.",
+    "A weak model extracting the time range gives wrong filters.",
+    "Unindexed filter fields make filtered search slow."
+   ],
+   "tools": [
+    "vector store with payload filter (must / should / must_not, match, range)",
+    "fact extraction at write time"
+   ],
+   "params": {
+    "fact_augmented_key_gain": "+9.4% recall, +5.4% answer accuracy (average)",
+    "time_filter_gain": "about +7 to +11% recall on time questions",
+    "reading_loss_if_careless": "up to 10 points"
+   },
+   "requires": [
+    "agent-memory-episode-record-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "value, key, query, reading findings"
+    },
+    {
+     "obs": 48,
+     "what": "payload filters next to vectors"
+    },
+    {
+     "obs": 7,
+     "what": "content filter plus similarity query"
+    },
+    {
+     "obs": 35,
+     "what": "tags"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-memory-image-embedding-lookup-of-past-frames",
+   "title": "Find similar past images with a shared image-text embedding, filtered by metadata",
+   "vi": "Tra ảnh cũ giống ảnh hiện tại bằng vector ảnh-chữ dùng chung, kèm lọc theo nhãn",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Recall visual experience: given a new picture, find earlier pictures like it and what was said about them.",
+   "steps": [
+    "Embed every kept image with an image-text model and store the vector with fields describing it (what it shows, verdict, where it came from).",
+    "Embed whole images and also crops of the regions that get judged, since the model sees a small centre-cropped version.",
+    "To look up, embed the new image (or a text description) and search by dot product on normalised vectors, with a filter on the fields.",
+    "Read the notes attached to the neighbours; use them as cases, not as a score.",
+    "Use a perceptual hash beside the embedding to catch near-identical images."
+   ],
+   "why": "Image and text live in one space, so the same index answers 'pictures like this one' and 'pictures of a night street with a lantern'; no retraining is needed to add a new example.",
+   "pitfalls": [
+    "The embedding is weak at counting, fine-grained differences and images unlike its web-photo training data: it will not tell a correct hand from a wrong one.",
+    "Tall frames lose top and bottom in the centre crop.",
+    "Hash and embedding matches are hints; unrelated images can collide."
+   ],
+   "tools": [
+    "sentence-transformers 'clip-ViT-B-32' (model.encode, model.similarity)",
+    "PIL",
+    "vector store with payload",
+    "perceptual hash"
+   ],
+   "params": {
+    "embedding_size": "512 (ViT-B/32, ViT-B/16), 768 (ViT-L/14)",
+    "input": "224 x 224, shorter side resized (bicubic), centre crop",
+    "training_pairs": "400 million image-caption pairs"
+   },
+   "requires": [
+    "agent-memory-index-small-units-with-fact-keys"
+   ],
+   "evidence": [
+    {
+     "obs": 45,
+     "what": "shared space, sizes, preprocessing"
+    },
+    {
+     "obs": 46,
+     "what": "library calls; image-to-image, duplicates, clustering"
+    },
+    {
+     "obs": 47,
+     "what": "counting, fine-grained, out-of-distribution"
+    },
+    {
+     "obs": 48,
+     "what": "filter by payload"
+    },
+    {
+     "obs": 49,
+     "what": "near-duplicate fingerprint and its limits"
+    },
+    {
+     "obs": 52,
+     "what": "multimodal on-device memory (outline)"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-memory-evaluate-by-ablation-and-outcome",
+   "title": "Evaluate memory by whether it changes the outcome, with ablations",
+   "vi": "Đánh giá trí nhớ bằng kết quả cuối: bật tắt từng phần để xem có khác không",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Know whether a memory component earns its place, and which part of the chain (write, find, read) is failing.",
+   "steps": [
+    "Fix a set of tasks and an outcome measure that someone other than the generator judges.",
+    "Run the full system, then the same system with one memory component removed at a time (no lessons, no library, no retrieval, no memory).",
+    "Score retrieval separately (was the right record in the top k) from the end result (was the task done).",
+    "Include the hard cases: a fact that was later updated, a question needing several past sessions, a time-dependent question, and a question whose answer is not in memory.",
+    "Compare against an oracle run that is handed exactly the right records, to see how much is lost in finding and how much in reading.",
+    "Keep a component only if removing it makes the outcome worse."
+   ],
+   "why": "Published systems justify each memory part this way, and the ablations are not always intuitive: replaying a past trajectory did nothing where a written lesson helped, and raw reflections added to curated rules hurt.",
+   "pitfalls": [
+    "Measuring only retrieval metrics: a found record can still be ignored.",
+    "No abstention cases: the system learns to always answer from the nearest memory.",
+    "An evaluation set that predates the newest memories cannot see them."
+   ],
+   "tools": [
+    "ablation runs",
+    "recall@k / NDCG@k for retrieval",
+    "judge (model or person) for outcome"
+   ],
+   "params": {
+    "abilities_to_cover": "extraction, multi-session, knowledge update, temporal, abstention",
+    "full_history_vs_oracle_loss": "about 30-66% of accuracy",
+    "judge_agreement_with_experts": ">97% (model judge in one benchmark)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "five conditions ranked by judges"
+    },
+    {
+     "obs": 22,
+     "what": "component ablations"
+    },
+    {
+     "obs": 25,
+     "what": "replay vs lesson; evaluator ablation"
+    },
+    {
+     "obs": 29,
+     "what": "insight ablations"
+    },
+    {
+     "obs": 38,
+     "what": "five abilities; oracle comparison"
+    },
+    {
+     "obs": 40,
+     "what": "retrieval scored apart from answers"
+    },
+    {
+     "obs": 41,
+     "what": "other benchmarks (abstracts)"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-skill-file-progressive-disclosure",
+   "title": "Write a skill file that is found by its description and loads detail only when needed",
+   "vi": "Viết file kỹ năng: được tìm ra nhờ phần mô tả, chi tiết chỉ nạp khi cần",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Package a confirmed way of working so a fresh agent session discovers it at the right moment and follows it.",
+   "steps": [
+    "Start from observed failures: run the task without the skill, note what went wrong, write three test scenarios, measure the baseline.",
+    "Write the description in the third person with what the skill does, when to use it, and the words a request is likely to contain.",
+    "Keep the body short: the steps in order, a checklist to copy and tick, and the validate / fix / repeat loop.",
+    "Move long reference material, growing lists and examples to separate files linked directly from the main file.",
+    "Put deterministic checks in scripts that are run, not read.",
+    "Have a fresh agent instance use the skill on a real task; watch what it skips or misreads and revise."
+   ],
+   "why": "Only the name and description are in context when the agent chooses, and every line of the body competes with the task once loaded; a checklist with a validation loop is what stops a step being skipped.",
+   "pitfalls": [
+    "A vague description: the skill never triggers.",
+    "References nested two levels deep are read only partially.",
+    "Dated instructions mixed into the current method."
+   ],
+   "tools": [
+    "SKILL.md front matter (name, description)",
+    "reference files one level deep",
+    "validator scripts"
+   ],
+   "params": {
+    "name": "<= 64 characters; lowercase letters, digits, hyphens",
+    "description": "<= 1,024 characters; third person; what + when",
+    "body": "< 500 lines",
+    "table_of_contents": "for reference files over 100 lines",
+    "evaluations": "at least 3 scenarios before writing"
+   },
+   "requires": [
+    "agent-skill-verify-before-promote"
+   ],
+   "evidence": [
+    {
+     "obs": 53,
+     "what": "front matter limits, progressive loading, body length"
+    },
+    {
+     "obs": 54,
+     "what": "evaluation first; two instances; checklists and loops"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-memory-least-privilege-writes-and-read-only-profiles",
+   "title": "Give write access per store and keep reference profiles read-only",
+   "vi": "Phân quyền ghi theo từng kho; hồ sơ tham chiếu để chỉ đọc",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Prevent a working agent from damaging the knowledge every later run depends on.",
+   "steps": [
+    "List the stores and decide for each whether the working agent may append, may edit, or may only read.",
+    "Episodes: append only. Distilled knowledge: edited by the consolidation pass. Instructions, code and reference profiles: read-only during a task.",
+    "Change a profile by patching named fields or by writing a new version, never by regenerating the whole document from memory.",
+    "Split a profile that has grown large into several smaller documents.",
+    "Route changes to read-only stores through a review step, and bring a person in when unsure."
+   ],
+   "why": "A wrong episodic entry misleads one retrieval; a wrong instruction or profile is executed by every run. Whole-document rewrites drop fields and, with two writers, the last one silently wins.",
+   "pitfalls": [
+    "An agent 'fixing' a shared reference in the middle of a task.",
+    "A single ever-growing profile regenerated on each update.",
+    "No record of who changed a procedure and on what evidence."
+   ],
+   "tools": [
+    "read-only flag on blocks",
+    "versioned profile files",
+    "JSON patch instead of rewrite"
+   ],
+   "params": {
+    "writable_by_working_agent": "episodic store only (shop-assistant example)"
+   },
+   "requires": [
+    "agent-memory-three-stores-by-type"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "least privilege; procedural writes riskiest"
+    },
+    {
+     "obs": 34,
+     "what": "read-only blocks; full replacement, last write wins"
+    },
+    {
+     "obs": 3,
+     "what": "profiles become error-prone as they grow; patch or split"
+    },
+    {
+     "obs": 5,
+     "what": "instructions rewritten from feedback"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "episodic-memory",
+   "def": "The store of the agent's own past runs: what the situation was, what it did, what happened, and the verdict."
+  },
+  {
+   "name": "semantic-memory",
+   "def": "The store of facts and distilled knowledge that hold beyond a single run, kept as one updated profile or as a collection of small items."
+  },
+  {
+   "name": "procedural-memory",
+   "def": "What the agent executes - model weights, code, prompts, checklists and skills; the riskiest store to write to."
+  },
+  {
+   "name": "working-memory",
+   "def": "The information in use in the current step, in practice the contents of the context window, rebuilt for each model call."
+  },
+  {
+   "name": "hot-path-write",
+   "def": "Saving a memory during the task itself, usually by a tool call: available at once, but it costs latency and attention."
+  },
+  {
+   "name": "background-consolidation",
+   "def": "A separate pass, triggered after or between runs, that extracts, merges, updates and invalidates memories without slowing the task."
+  },
+  {
+   "name": "retrieval-score",
+   "def": "The combined rank of a memory, typically the sum of normalised recency, importance and relevance to the current query."
+  },
+  {
+   "name": "agent-reflection",
+   "def": "A step in which the agent reads its recent records or a failed attempt and writes a higher-level statement or lesson that is stored for later use."
+  },
+  {
+   "name": "skill-library",
+   "def": "A growing store of verified, reusable programs or workflows, each indexed by a description so that a new task can find and compose them."
+  },
+  {
+   "name": "self-verification",
+   "def": "An independent check - critic model, test or person - of whether an attempt achieved its task, required before the attempt is stored as a skill."
+  },
+  {
+   "name": "memory-block",
+   "def": "A labelled, size-limited section of text pinned in the context window, optionally read-only or shared between agents."
+  },
+  {
+   "name": "shared-embedding-space",
+   "def": "A vector space into which an image encoder and a text encoder both map, so images and descriptions can be compared directly."
+  }
+ ],
+ "apply_to_code": [
+  "Review episodes (new file `memory/reviews.jsonl`, append-only; or the same fields added to `memory/practice.jsonl` records). Write one record for EVERY version shown to the reviewer, rejected ones included: {date, shot, version, stills: [paths], verdict: 'rejected' | 'accepted' | 'pending', reviewer_words: the reviewer's sentence verbatim in the language it was given, regions: [...], cause: what was found to be wrong and how that was confirmed, fix: what was changed (file + parameter), not_the_cause: things tried that did not help, cast: profile id + version, used: [sk:/pb: ids], supersedes: id of the previous version}. Use a closed region vocabulary so a filter works: head, face, eyes, mouth, hair, neck, shoulder, arm, hand, torso, coat, scarf, legs, feet, line, colour, light, shadow, background, motion, timing, scale, composition (list is my proposal). In `mem3/store.py` load them as tier-1 items `rv:NNN` whose text starts with verdict and regions followed by reviewer words, cause and fix, so BM25 finds 'shoulder' or 'vai' and the embedder finds the meaning; link them with the existing `practiced` relation to what was used and with `uses` to the cast asset. The prose notes of 2026-12-26..28 in `practice.jsonl` already hold this content and can be back-filled into the fields.",
+  "Separate the agent's own judgement from the reviewer's verdict. `practice.jsonl` has 32 'mixed' against 14 'win' and many notes end with 'the user has not reviewed it yet'; `Retriever.prior()` currently rewards 'win' whatever its origin. Add `verdict` (reviewer) beside `outcome` (self-assessed) and let the prior count only reviewer-accepted records as wins and reviewer-rejected ones as fails; 'pending' counts as nothing. This is the same gate the skill-library and workflow papers use (store only what an independent check passed).",
+  "Lesson after each rejection (Reflexion pattern). Immediately after a rejection, before touching code, write a 1-3 sentence `lesson` into the review record: what was assumed, what the reviewer saw, and which check would have caught it (example from the log: 'the figure was lit from the camera side while the visible lantern is behind her; compare the key-light direction with every light source painted in the background before rendering'). When the same shot is attempted again, put the last 3 lessons of that shot at the top of the brief; older ones are reached through retrieval only. If two consecutive lessons name the same cause, stop iterating on parameters and change the approach (the local-minimum warning).",
+  "Promotion ladder with a gate at each rung: review episode -> candidate rule -> playbook step -> skill checklist / code check. (1) A fix found after a rejection is written as a candidate (`memory/tier3/_candidates.json`: rule text, regions, evidence [rv ids], votes 2). (2) Only when the reviewer ACCEPTS a version that contains the fix does the candidate become a numbered step or an 'avoid' line in the relevant `memory/tier3/<id>.md`, with the rv ids in brackets and the playbook front matter gaining `evidence: [...]`; the front-matter `status` (today `draft` or `practiced`) gets a third value `accepted`, set only when a shot made with the playbook passed review. (3) A rule confirmed in two accepted shots (threshold is a heuristic, not from source) moves into `cineweave/skills/anime-shot/` - as a checklist line, or better as a function in `studio/checks.py` with a unit test. Nothing from a rejected or pending version is written into a SKILL.md, a playbook step or a cast profile.",
+  "A checklist that grows from rejections: `cineweave/skills/anime-shot/review-checklist.md`, linked directly from SKILL.md section 1 (one level deep, so it is read whole; SKILL.md itself stays short). One line per past cause: the check as a yes/no question, how to test it (a `checks.py` function, or 'look at still N at 200%'), the regions, the rv ids it came from, and a vote count kept the ExpeL way: start at 2, +1 whenever the check catches a fault before review or the reviewer repeats the complaint, -1 when it flagged something the reviewer then accepted, merge or archive at 0. First lines can come straight from the log: light direction on the figure agrees with the visible sources in the background; head-to-shoulder ratio and the joins between solids read as a person; no hair lock crosses the face because wind and facing direction coincide; skin has its own shadow colour (blue-violet shadow on skin read as a bruise); the upper arm is not horizontal in a wave. Run the checklist on the stills before every hand-over and record which lines fired in the review record. Keep it to about 25 lines by merging (heuristic, not from source).",
+  "Recall before drawing, in three bands (extend `python -m mem3 query` or the skill's step 1). Pinned, always in the brief and small: the cast profile `rules`, the review checklist, the last 3 lessons of this shot. Searched, top 5: playbooks and skills as now. Cases, top 3: review episodes filtered by `regions` overlapping the regions the shot stresses (a waving shot -> arm, hand, shoulder), ranked by the existing rerank score plus two new terms - importance (reviewer rejection 8-10, reviewer acceptance 6, self-found fault 3-5; my scale, not from source) and recency decayed per work session rather than per hour (for example 0.9 per session since last retrieved; heuristic). Show a rejected case with its accepted successor when one exists, labelled 'do not repeat' / 'this passed'. Update `last_accessed` on every retrieval so used memories stay strong. If no case scores above a floor, print 'no similar past review' instead of the nearest one.",
+  "Image lookup of past stills: `memory/index/frames.npy` + `frames.jsonl`. For every still attached to a review record, and for a crop of each judged region (face, hands, shoulder line, scarf - 9:16 frames lose top and bottom in the 224 px centre crop, so always add crops), store a CLIP image embedding (sentence-transformers `clip-ViT-B-32`, 512 numbers, runs on CPU like the other three models) with payload {rv id, verdict, shot, frame, region, character + version, outfit, pass: sketch | colour | finish}. Before a still goes to the reviewer: embed it and its crops, take the 5 nearest past stills with the same region, and if most are 'rejected' read their reviewer_words first. Text queries reach the same index ('night street warm lantern behind the figure'). Treat the neighbours as cases to read, never as a quality score: the embedding is trained mostly on photographs and is weak at counting and fine proportion, so finger count, eye tilt and head-to-shoulder ratio stay with measured checks in `studio/checks.py`. A perceptual hash of each still tells whether a re-render actually changed the picture. Which encoder separates flat-colour line art best is untested here - verify on a dozen accepted/rejected pairs before relying on it.",
+  "Cast profiles are the semantic 'profile' memory and are read-only during a shot. `memory/cast/characters/*.json` already carry `version` and `rules`; add `changelog: [{version, date, change, evidence: [rv ids]}]` and `accepted_in: [shots]`. A proportion or palette change asked for by the reviewer becomes a new version or a derived profile (as `sao_film` was derived without touching `sao_anime`) and is marked accepted only after the reviewer passes a shot drawn with it; rejected parameter sets stay in the review episodes, where they serve as negative cases. Edit by changing named fields, not by regenerating the file. Outfits, props and `emotions.json` follow the same rule, so a character keeps one identity across films.",
+  "When to consolidate and what to forget. Hot path (same turn): append the review record and the lesson. Background pass after each verdict: update votes, reconcile the checklist, back-fill `cause`. Background pass when a shot is accepted: write ONE case summary for the whole chain v1..vn (problem -> causes -> final fix -> what did not work), mark the intermediate versions `superseded_by`, and let default retrieval return the summary first with the raw versions behind it. Every 10 new review records, or when `python -m mem3 cluster` proposes it (interval is a heuristic), look for causes that recur across shots and raise them to candidates. Forget by demotion, not deletion: `status: archived` for superseded intermediate versions, lessons contradicted by a later acceptance, checklist lines at 0 votes, near-duplicate episodes (same region + cause) and render-timing trivia of an older pipeline. Never archive reviewer words, accepted stills or accepted profile versions. When a value changes (a hairline height, a gap-fill width), write 'was X, now Y, because rv:NNN' so the old value cannot resurface as if current.",
+  "Measure that the memory changes the outcome. (a) Retrieval: add review-recall questions to `memory/evalset.json` - the query is a past reviewer sentence, the gold is the review record or rule that fixed it; report recall@5 with and without the region filter, and include a few questions whose answer is not in memory to test that the system says so. (b) Outcome: per shot log versions-until-accepted and the repeated-cause rate (a rejection whose region + cause matches an earlier record); the repeated-cause rate is the number that must fall. (c) Ablation on a re-draw of an old rejected still: brief with the full recall, without lessons, without the checklist, without the image lookup; count checklist lines that fire and, where possible, ask the reviewer to rank the stills blind. Keep a component only if removing it makes things worse."
+ ],
+ "open_questions": [
+  "The three DeepLearning.AI courses were read as landing-page outlines only (lessons are video). How the skill-induction pipeline of 'Building Adaptive AI Agents' formats a skill and what its approval step looks like, and how the on-device course teaches recognition of a new object from a few photos, are not known from written sources.",
+  "The Oracle developer blog post about the agent-memory course and the Letta blog article on agent memory both returned HTTP 403 to the page reader and were skipped; the Letta page at docs.letta.com/concepts/memgpt no longer describes MemGPT (it is an SDK landing page), so Letta's own tool names for editing memory blocks were not confirmed.",
+  "Recency decay 0.995 per hour, the reflection threshold 150 and equal weights come from a social simulation with hourly events. The right decay unit and weights for an agent that works in sessions days apart, with a few dozen review records, have to be found by the ablation above.",
+  "Which image encoder separates accepted from rejected flat-colour character stills: CLIP is documented as weak on fine-grained differences and on images unlike web photos. Self-supervised image-only encoders or an embedding of measured features (proportions from the pose table) may do better; no page read compares them on drawings.",
+  "Whether `intfloat/multilingual-e5-small` retrieves Vietnamese reviewer sentences by body region well enough, or whether the region tag filter has to carry that work; the multilingual CLIP text model mentioned by the sentence-transformers page was not named there.",
+  "How to find the cause of a rejection automatically. The sources assume an evaluator that returns a verdict and a critique; here the reviewer's words are short ('does not look like a person'), and the log shows that asking with numbered regions on an image worked. Whether a critic model looking at the still can propose regions reliably is untested.",
+  "How many accepted uses should be required before a rule moves from playbook to SKILL.md or code; the sources gate on one verified success (skill library) or on vote counts (insight list) but give no number for human-reviewed creative work.",
+  "The reading step: LongMemEval found structured JSON plus notes-before-answer strongest for question answering. Whether the same holds when the 'answer' is drawing code, and how many retrieved cases a drawing brief can carry before they distract, is not covered."
+ ]
+}

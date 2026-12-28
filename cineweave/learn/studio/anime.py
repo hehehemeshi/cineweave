@@ -1157,7 +1157,7 @@ class Character:
                 hd = hd * (1 - m_) + hf * m_
                 hd = hd / max(np.linalg.norm(hd), 1e-9)
             arms.append(dict(side=side, S=Xb(sh), E=Xb(el), W=Xb(wr), hd=Xb.dir(hd), top=bool(ov.get("top")),
-                             palm=float(ov.get("palm", 0.0))))
+                             palm=float(ov.get("palm", 0.0)), lift=float(np.clip((wr[1] - sh[1] + 0.9) / 1.3, 0, 1))))
         r0, r1, r2 = B["arm_r"]
 
         def elbow_half(a, which):
@@ -1360,7 +1360,7 @@ class Character:
                     root = Point(a["S"][:2]).buffer(r0 * 2.0)
                     hide = [torso.buffer(-0.010).intersection(root)]
                     if top:                             # vòng khăn che gốc tay; đầu khăn rủ trước ngực nằm TRƯỚC cả cánh tay
-                        over = unary_union([scarf.intersection(root.buffer(0.2))] + drawn.get("tails", []))
+                        over = unary_union([scarf.intersection(root.buffer(0.2))] + [t for t in drawn.get("tails", []) if t is not None])
                         g = so.soften(g.difference(over), 0.002)
                         hide.append(over.buffer(0.006))
                     join = unary_union(hide).buffer(0.004)
@@ -1370,7 +1370,7 @@ class Character:
                     nax = np.array([-uax[1], uax[0]])
                     c0 = a["S"][:2] + uax * r0 * 0.55
                     seam_half = so.poly(np.array([c0 - nax * 3, c0 + nax * 3, c0 + nax * 3 - uax * 3, c0 - nax * 3 - uax * 3]))
-                    join_dark = drawn.get("torso_dark")
+                    join_dark = drawn.get("torso_under")
                     join_dark = None if join_dark is None else join_dark.intersection(seam_half).intersection(torso)
                 if fr:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
                     off = cast2 * 0.075
@@ -1461,10 +1461,37 @@ class Character:
                 art.shade(gu, "hair", within=gu, tone="sh2")
             for i, (kind, l, sp, g, left, right) in enumerate(geo[name]):
                 if kind == "tail":
-                    self._tail(art, sp, l, L, st.get("t", 0.0), self.tails.index(l))
+                    g = self._tail(art, sp, l, L, st.get("t", 0.0), self.tails.index(l))
                     drawn.setdefault("tails", []).append(g)
                     kspec = B.get("scarf_knot")           # nút khăn riêng của trang phục: ở gốc đuôi khăn số kspec["tail"]
-                    if (l is self.tails[kspec["tail"]]) if kspec else (name == "B" and l is tails[-1][1]):
+                    if kspec and kspec.get("kind") == "wrap":
+                        if l is self.tails[kspec["tail"]]:
+                            # Không có cục nút: vòng khăn quấn ĐÈ lên gốc đầu khăn, nên đầu khăn chui ra từ dưới một nếp chéo
+                            # của vòng khăn. Vẽ lại phần vòng khăn phía trên nếp (che gốc dải), nét nếp và bóng nếp đổ lên dải.
+                            K = Xc(kspec["at"])[:2]
+                            u = (sp[3] - sp[0])[:2]
+                            u = u / max(np.linalg.norm(u), 1e-6)
+                            nn = np.array([-u[1], u[0]])
+                            ang = math.radians(kspec.get("tilt", 16.0))
+                            d = nn * math.cos(ang) + u * math.sin(ang)
+                            dn = np.array([d[1], -d[0]])
+                            dn = dn if dn @ u > 0 else -dn                      # phía xuôi theo đầu khăn
+                            half = so.poly(np.array([K - d * 2, K + d * 2, K + d * 2 - dn * 2, K - d * 2 - dn * 2]))
+                            band = g.buffer(0.03)
+                            cover = scarf.intersection(band).intersection(half)
+                            if not cover.is_empty and cover.area > 1e-4:
+                                art.fill(cover, "scarf", line=False)
+                                if drawn.get("scarf_dark") is not None:
+                                    art.shade(drawn["scarf_dark"].intersection(cover), "scarf", within=cover)
+                                edge = LineString([K - d * 2, K + d * 2]).intersection(scarf.intersection(g.buffer(0.07)))
+                                for ln in so.lines(edge, 0.03):
+                                    art.line(np.asarray(ln.coords), lw=0.9, taper=(0.55, 0.55))
+                                art.shade(so.poly(np.array([K - d * 2, K + d * 2, K + d * 2 + dn * 0.04, K - d * 2 + dn * 0.04]))
+                                          .intersection(g), "scarf", within=g)
+                                c2 = K - dn * 0.06 + d * 0.02          # một nếp nhỏ song song trên vòng khăn
+                                art.line(np.array([c2 - d * 0.10, c2 - dn * 0.012, c2 + d * 0.11]), col="scarf_trace", lw=LW["detail"] * 1.15,
+                                         taper=(0.3, 0.3), clip=scarf.buffer(-0.01))
+                    elif (l is self.tails[kspec["tail"]]) if kspec else (name == "B" and l is tails[-1][1]):
                         kn = so.ellipsoid(tuple(kspec["at"]) if kspec else (0.0, 4.735, -0.345),
                                           tuple(kspec["r"]) if kspec else (0.15, 0.13, 0.10), ny=18, n=36).moved(Xc)
                         kp = so.soften(kn.outline(), 0.004)
@@ -1552,10 +1579,30 @@ class Character:
         under = affinity.translate(scarf, off[0], off[1]).intersection(torso).difference(scarf)
         form_dark = so.close(coat.dark(L, 0.0), 0.04)
         drawn["torso_dark"] = so.smooth(unary_union([form_dark, under]), 0.012)
+        drawn["torso_under"] = so.smooth(under, 0.012)
         art.shade(drawn["torso_dark"], "coat", within=torso)
         # bóng tầng hai: chỉ ở chỗ vừa khuất sáng vừa bị lớp trên che (dưới vòng khăn ở phía tối) -> giữ nhỏ
         art.shade(so.smooth(under.intersection(form_dark), 0.006), "coat", within=torso, tone="sh2")
-        self._coat_details(art, Xb, torso, L)
+        if B.get("drag_folds") and Xb.dir((0, 0, 1))[2] > 0.3:
+            # Nếp kéo: tay giơ lên kéo vải thân áo, các nếp căng toả từ nách về phía hàng khuy và đai (vải bị kéo giữa hai
+            # điểm neo: nách và chỗ đai siết). Tay càng giơ cao nếp càng dài.
+            by1 = B["belt"]["y"][1]
+            for a in arms:
+                if a["lift"] < 0.3:
+                    continue
+                k = (a["lift"] - 0.3) / 0.7
+                A = a["S"][:2] + np.array([-a["side"] * r0 * 0.45, -r0 * 1.05])
+                for tgt, ln_, bow, lw_ in (((0.02, by1 + 0.03), 0.86, 0.045, 0.6), ((a["side"] * 0.27, by1 + 0.02), 0.80, -0.035, 0.55),
+                                           ((-a["side"] * 0.22, by1 + 0.30), 0.70, 0.04, 0.5)):
+                    Tg = Xb(self._coat_surf(tgt[1], 0.0)[0] + (tgt[0], 0, 0))[:2]
+                    v = Tg - A
+                    dist = max(np.linalg.norm(v), 1e-6)
+                    v = v / dist
+                    nv = np.array([-v[1], v[0]])
+                    q = np.linspace(0.16, min(ln_ * (0.6 + 0.4 * k), 0.9), 9)[:, None] * dist
+                    pts = A[None, :] + v[None, :] * q + nv[None, :] * bow * np.sin(np.linspace(0, math.pi, 9))[:, None]
+                    art.line(pts, col="coat_trace", lw=lw_, taper=(0.35, 0.1), clip=torso.buffer(-0.012), zone=(0.15, 0.5))
+        self._coat_details(art, Xb, torso, L)       # khuy và nẹp vẽ sau nếp kéo: nếp không chạy đè lên khuy
         self._belt(art, Xb, L)
         arm_parts(front=True)
         # cổ
@@ -1569,7 +1616,8 @@ class Character:
         drawn["neck_top"] = neck.intersection(jaw.buffer(0.12))
         # khăn quàng: vòng quanh cổ
         art.fill(scarf, "scarf", lw=1.05)
-        art.shade(unary_union(so.polys(so.smooth(ring.dark(L, 0.0), 0.035), 0.012)), "scarf", within=scarf)
+        drawn["scarf_dark"] = unary_union(so.polys(so.smooth(ring.dark(L, 0.0), 0.035), 0.012))
+        art.shade(drawn["scarf_dark"], "scarf", within=scarf)
         self._scarf_folds(art, Xc, scarf)
         draw_slot("B")
         # đầu
@@ -1658,6 +1706,7 @@ class Character:
             if len(run) >= 4 and run[-1] - run[0] == len(run) - 1:
                 art.line(P2(sp[run] + b[run] * (w[run, None] * q)), lw=0.36, col="scarf_rib", taper=(0.2, 0.2), clip=g.buffer(-0.008),
                          zone=(0.3, 0.3))
+        return g
 
     def _scarf_folds(self, art, Xb, scarf):
         """Hai nếp quấn chéo quanh vòng khăn: đường trên bề mặt vòng khăn, chỉ vẽ phần quay về máy quay."""

@@ -900,6 +900,56 @@ class TestGreetShot(unittest.TestCase):
         scarf_top = max(pts[:, 1].max() for col, pts in fills if col == "scarf")
         self.assertGreater(float(neck[:, 1].max()), scarf_top + 0.02)
 
+    def test_scarf_end_comes_out_from_under_a_wrap_and_the_raised_arm_drags_the_coat(self):
+        g = self.greet
+        C = g.character()
+        self.assertEqual(C.B["scarf_knot"]["kind"], "wrap")               # không còn cục nút tròn
+        seen = []
+        orig = type(g.art_at(1)[0]).line
+
+        def line(art, pts, **kw):
+            seen.append((kw.get("col"), kw.get("zone"), len(np.asarray(pts))))
+            return orig(art, pts, **kw)
+        Art = type(g.art_at(1)[0])
+        Art.line = line
+        try:
+            g.art_at(220)
+            up = [x for x in seen if x == ("coat_trace", (0.15, 0.5), 9)]
+            seen.clear()
+            g.art_at(20)
+            down = [x for x in seen if x == ("coat_trace", (0.15, 0.5), 9)]
+        finally:
+            Art.line = orig
+        self.assertEqual((len(up), len(down)), (3, 0))                    # nếp kéo chỉ có khi tay giơ lên
+
+    def test_self_review_measures_first_and_never_passes_a_region_unseen(self):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import review
+        g, t = self.greet, self.turn
+        sp = review.spec()
+        film = review.judge(review.measure(g.character()), sp)
+        self.assertTrue(all(v["ok"] for v in film.values()), {k: v["value"] for k, v in film.items() if not v["ok"]})
+        old = review.judge(review.measure(t.character()), sp)             # hình 6 đầu trượt đúng các mục người dùng chê
+        self.assertFalse(old["heads_tall"]["ok"])
+        self.assertFalse(old["shoulder_width_heads"]["ok"])
+        box, fm = review.frame_boxes(g, 220)
+        self.assertEqual(set(box), {"face_hair", "neck_scarf", "shoulders_torso", "arms_hands"})
+        self.assertGreater(fm["neck_visible_heads"], sp["frame_measures"]["neck_visible_heads"]["min"])
+        px = review.to_px(box["face_hair"], g.T["cam"](220), (1080, 1920))
+        self.assertTrue(0 <= px[0] < px[2] <= 1080 and 0 <= px[1] < px[3] <= 1920)
+        rec = dict(measures=film, frames={"220": dict(measures={}, regions={
+            "neck_scarf": dict(image="x.png", verdict=None, note=""), "whole": dict(image="y.png", verdict="pass", note="")})})
+        self.assertEqual(len(review.summary(rec)), 1)                     # vùng chưa soi thì chưa xong
+        rec["frames"]["220"]["regions"]["neck_scarf"]["verdict"] = "fail"
+        self.assertEqual(len(review.summary(rec)), 1)
+        rec["frames"]["220"]["regions"]["neck_scarf"]["verdict"] = "unknown"
+        self.assertEqual(len(review.summary(rec)), 1)                     # chưa rõ cũng chưa xong
+        rec["frames"]["220"]["regions"]["neck_scarf"]["verdict"] = "pass"
+        self.assertEqual(review.summary(rec), [])
+        past = review.history("greet", "shoulders_torso")                 # nhật ký duyệt: lời người duyệt giữ nguyên văn
+        self.assertTrue(past and all(r["reviewer_words"] or r["cause"] for r in past))
+        self.assertTrue(all(set(r["regions"]) <= set(review.REGIONS) for r in review.history()))
+
 
 if __name__ == "__main__":
     unittest.main()

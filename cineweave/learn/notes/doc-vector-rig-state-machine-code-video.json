@@ -1,0 +1,1480 @@
+{
+ "source": {
+  "id": "doc:vector-rig-state-machine-code-video",
+  "kind": "doc",
+  "title": "Vector character rigs with joysticks and layered state machines (Rive docs and related written sources) and frame-pure video rendering by code (Remotion docs)",
+  "channel": "Rive documentation, Remotion documentation, School of Motion course outlines, Spine, Unity, Live2D manuals, Moho forum",
+  "url": "https://rive.app/docs/editor/state-machine/state-machine",
+  "area": "pipeline",
+  "software_seen": "none (written documentation read 2026-12-28: Rive editor and runtime docs, Remotion 4.x docs; shorter reads of the Spine runtime guide, Unity manual, Live2D Cubism manual and a Moho forum thread; two paid course landing pages for their public outlines only)",
+  "pages": [
+   "https://rive.app/docs/editor/manipulating-shapes/manipulating-shapes.md",
+   "https://rive.app/docs/editor/manipulating-shapes/bones",
+   "https://rive.app/docs/editor/manipulating-shapes/meshes.md",
+   "https://rive.app/docs/editor/manipulating-shapes/solos.md",
+   "https://rive.app/docs/editor/animate-mode/animating-draw-order.md",
+   "https://rive.app/docs/editor/constraints/constraints-overview.md",
+   "https://rive.app/docs/editor/constraints/ik-constraint.md",
+   "https://rive.app/docs/editor/constraints/distance-constraint.md",
+   "https://rive.app/docs/editor/constraints/translation-constraint.md",
+   "https://rive.app/docs/editor/manipulating-shapes/joysticks.md",
+   "https://rive.app/docs/editor/animate-mode/timeline.md",
+   "https://rive.app/docs/editor/animate-mode/interpolation-easing.md",
+   "https://rive.app/docs/editor/state-machine/state-machine",
+   "https://rive.app/docs/editor/state-machine/states.md",
+   "https://rive.app/docs/editor/state-machine/transitions.md",
+   "https://rive.app/docs/editor/state-machine/inputs.md",
+   "https://rive.app/docs/editor/data-binding/migration-guide.md",
+   "https://rive.app/docs/editor/fundamentals/components.md",
+   "https://rive.app/docs/runtimes/web/state-machines.md",
+   "https://rive.app/docs/runtimes/web/low-level-api-usage.md",
+   "https://rive.app/docs/runtimes/cpp/state-machines.md",
+   "https://rive.app/docs/runtimes/cpp/rendering-loop.md",
+   "https://rive.app/docs/runtimes/web/data-binding.md",
+   "https://www.remotion.dev/docs/rive/remotionrivecanvas.md",
+   "https://www.schoolofmotion.com/courses/rive-academy-kickstart",
+   "https://www.schoolofmotion.com/courses/rive-academy-volume-2",
+   "https://esotericsoftware.com/spine-applying-animations",
+   "https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-blend-trees/blend-tree-2dblending",
+   "https://docs.live2d.com/en/cubism-editor-manual/standard-parameter-list/",
+   "https://docs.live2d.com/en/cubism-editor-manual/parameter/",
+   "https://lostmarble.net/forum/viewtopic.php?t=37023",
+   "https://www.remotion.dev/docs/the-fundamentals",
+   "https://www.remotion.dev/docs/compositions.md",
+   "https://www.remotion.dev/docs/flickering.md",
+   "https://www.remotion.dev/docs/random.md",
+   "https://www.remotion.dev/docs/interpolate.md",
+   "https://www.remotion.dev/docs/easing.md",
+   "https://www.remotion.dev/docs/spring.md",
+   "https://www.remotion.dev/docs/multiple-fps.md",
+   "https://www.remotion.dev/docs/sequence.md",
+   "https://www.remotion.dev/docs/series.md",
+   "https://www.remotion.dev/docs/transitions/transitionseries.md",
+   "https://www.remotion.dev/docs/passing-props.md",
+   "https://www.remotion.dev/docs/schemas.md",
+   "https://www.remotion.dev/docs/calculate-metadata.md",
+   "https://www.remotion.dev/docs/delay-render.md",
+   "https://www.remotion.dev/docs/cli/render.md",
+   "https://www.remotion.dev/docs/performance.md",
+   "https://www.remotion.dev/docs/distributed-rendering.md",
+   "https://www.remotion.dev/docs/visualize-audio.md",
+   "https://www.remotion.dev/docs/captions/create-tiktok-style-captions.md"
+  ]
+ },
+ "summary": "Notes from written documentation on Rive and Remotion, read for what carries over to a code-drawn 2D pipeline. The Rive pages describe a vector rig (bone hierarchies with per-vertex weights, IK and copy/limit constraints, a joystick that turns two numbers into a whole pose) and a state machine that decides which clips play: parallel layers, transitions with conditions, duration and exit time, 1D and additive blend states, and typed inputs through which code drives the rig. Spine, Unity, Live2D and a Moho thread add track layering, 2D blend spaces, standard parameter ranges and the usual slide-then-swap head turn. The Remotion pages describe video as a pure function of the frame number: compositions with size, fps and length, range mapping with easing and springs, shots with local clocks, transitions that overlap, parameters with a schema, seeded randomness and chunked parallel rendering, plus audio spectra and caption timing. The most valuable link between the two halves is that a state machine is history-dependent while a render must be frame-pure, so the machine has to be replayed with a fixed step and cached before frames are drawn in parallel.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rive's rigging overview frames a rig as work done before animating so that the animator keys a few controls instead of every vertex or facial feature. Its tool table: bones to move parts as a hierarchy and to bend a vector path (sleeve, tail) by binding its vertices; a mesh to warp an image; an IK constraint when the end of a limb must reach something (a foot on the ground); distance or follow-path constraints to keep an object near another or on a path; translation, rotation, scale or transform constraints to copy another object; and a joystick to pose a face or turn a head from one control.",
+   "page": "https://rive.app/docs/editor/manipulating-shapes/manipulating-shapes.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A bone chain is built by clicking: each new bone becomes the child of the one before. Only the first (root) bone has X and Y position; every other bone is described just by its length and its rotation relative to the parent, so moving the root moves the chain and moving a joint changes the length and angle of the bones that meet there. Bones are used in two different ways that can be mixed in one rig: an element parented to a bone follows its position, rotation and scale without changing shape (rigid parts such as a hand or a shoe), while a bound element is deformed. Binding attaches bones to the vertices and Bezier handles of a vector path (a primitive rectangle or ellipse has to be converted to a custom path first) or to the vertices of an image mesh. A weight is the share of a vertex's motion taken from one bone; the weights on a vertex always add up to 100% and a vertex and its handles can be weighted separately. Vertices close to a joint bend most smoothly when both neighbouring bones influence them. Auto-weights assign by nearest bone, with a Blend setting (higher spreads the mix wider, lower keeps each vertex with its nearest bone) and an Influences limit of 1 to 4 bones per vertex; Smooth evens weights between neighbouring vertices.",
+   "page": "https://rive.app/docs/editor/manipulating-shapes/bones"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A mesh lets a raster image (or a component instance drawn as a flat image) deform: a contour of vertices is triangulated, and moving one vertex distorts only the pixels inside the triangles that touch it. The default contour is four vertices making two triangles; anything outside the contour is not drawn. Forced edges are added by hand where the triangles must follow a seam or crease (the page's snake example bulged until edges were forced to run across the body). More vertices give smoother bending but are harder to edit. Vertex positions can be keyed directly or driven by bones, and the same mesh keeps working when the image under it is swapped for one with the same structure.",
+   "page": "https://rive.app/docs/editor/manipulating-shapes/meshes.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Solo is a group that shows exactly one of its children, the active child. Children that are not active are neither drawn nor updated, which the page says is cheaper than animating opacity. Keying the active child on a timeline switches instantly at that key. Listed uses: swappable skins (hats), a character rigged from several angles with one rig per Solo child switched as it turns, and frame-by-frame animation with one drawing per child. From code the active child is chosen by binding it to an enum whose values match the children's names and order.",
+   "page": "https://rive.app/docs/editor/manipulating-shapes/solos.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Draw order can be animated without changing the hierarchy through rules of the form 'draw above (or below) this target', where the target has to be a drawable shape and not a group. Keys on these rules are hold keys because an order cannot be interpolated, and two rules that put two objects above each other are flagged as a cycle that cannot be resolved.",
+   "page": "https://rive.app/docs/editor/animate-mode/animating-draw-order.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A constraint drives an object's properties from a target object, either by copying them or by limiting them. Every constraint has a Strength: 0% does nothing, 100% applies it fully and values between blend the object's own transform with the constrained result. Several constraints on one object are applied top to bottom and can be reordered; each can be switched off without deleting it. Example uses given: eyes that follow a target, feet that stay on the floor while the knees bend by themselves, wheels that all turn together.",
+   "page": "https://rive.app/docs/editor/constraints/constraints-overview.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Forward kinematics poses a chain by rotating each bone, children following parents; inverse kinematics places a target at the end and solves the rotations that reach it. Setup: a bone chain, a target group, an IK constraint added to the last bone it should affect, and a Bone Count that says how far up the chain the solver reaches. Invert Direction flips which way the middle joint bends. Strength can be keyed, which blends between FK and IK or between two IK targets; with two IK constraints at 100% the lower one in the list wins. A leg can carry one IK for the foot and one for the leg bones, with the leg's target parented to the foot's target so moving the foot target carries both.",
+   "page": "https://rive.app/docs/editor/constraints/ik-constraint.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The distance constraint has three modes around one distance value (drawn as a circle round the target): Closer keeps the object within that distance, so it is dragged along when the target moves too far; Further keeps it outside, so an approaching target pushes it away; Exact holds it at that distance.",
+   "page": "https://rive.app/docs/editor/constraints/distance-constraint.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The translation constraint can copy position from a target and/or clamp it, and the two functions are enabled separately. Copy is per axis (X and Y) with a numeric rate, there is an Offset from the source, Min and Max limits, and the source, destination and limits can each be read in world or local space. Strength 50% applies half of the target's value. (The rotation constraint page lists the same controls for angle, and the transform constraint copies position, rotation and scale together.)",
+   "page": "https://rive.app/docs/editor/constraints/translation-constraint.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A joystick is a small on-stage control with one handle. Each axis is assigned a timeline, and the handle's position along that axis sets the playback position of that timeline, so dragging the handle scrubs it. With only an X timeline the control behaves as a slider. Each axis has an Invert toggle. The handle's X and Y are ordinary keyable properties, so a densely keyed timeline (the page's example is a ship's 3D rotation) is reused inside other animations by keying two numbers. Handle Source ties the handle to another object's position, for example a cursor-follower while a state machine runs. The stated example of use is moving a character's eyes and head together.",
+   "page": "https://rive.app/docs/editor/manipulating-shapes/joysticks.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Rive timeline is one animation made of keys. Its type sets what happens at the end: One-Shot (default) stops, Loop restarts, Ping-Pong plays forward then backward. The default frame rate that keys snap to is 60. Quantize makes the timeline play at its own frame rate instead of being re-evaluated on every frame the app draws, for stepped motion like a sprite sheet; it is off by default. Playback speed defaults to 1x and a negative speed plays backward.",
+   "page": "https://rive.app/docs/editor/animate-mode/timeline.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Interpolation is stored on the key where a change starts and holds until the next key. Types: Hold (keeps the value, then jumps), Linear (default for new keys), Cubic (shaped by two handles, written as four numbers like a CSS cubic-bezier; never passes the keyed values), Cubic Value (edited in the graph editor and allowed to overshoot a key before settling) and Elastic (overshoots and oscillates like a spring, with Amplitude for how far, Period for how quickly it settles, and ease in, out or both for where the oscillation sits).",
+   "page": "https://rive.app/docs/editor/animate-mode/interpolation-easing.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A state machine joins timelines with logic: it decides which animation plays, when it changes and how it blends into the next. The graph has states (what is playing, usually one timeline or a blend of several), transitions (connections with conditions) and layers. It can be driven by data binding (conditions read view model properties set by the app), by listeners (pointer, keyboard and other interactions), by time (a transition waits for a timeline to finish or reach a point) and by legacy inputs. Every artboard starts with one state machine and the app picks which one to run. A layer is its own graph and plays one state at a time; layers run simultaneously. The documented example puts a character's idle and walk on one layer and blinking on another. If two layers animate the same property the layer lower in the list wins; if they animate different properties the order does not matter. A layer can be disabled without deleting it, and a console logs frames, layer and state changes, transitions and fired events during playback.",
+   "page": "https://rive.app/docs/editor/state-machine/state-machine"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Every layer has three built-in states. Entry is where the layer starts and may lead to several states with conditions choosing between them (a switch that starts On or Off from a bound value). Any State is the origin of transitions that may fire whatever state the layer is in (a costume change), which avoids wiring a transition from every state. Exit stops the whole layer, leaving its objects where the last animation put them, while other layers continue; an exited layer can be restarted through Any State. Play-once pattern: put the timeline on its own layer and add a transition to Exit with Exit Time 100%. A Single state plays one timeline with a Speed (1x normal, 2x double, negative backward). A state can also run actions when it starts or ends, such as setting a bound property or reporting an event.",
+   "page": "https://rive.app/docs/editor/state-machine/states.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 1D blend state mixes timelines from one number. Each timeline is pinned to a value where it plays at full strength, and as the number moves between two pinned values the state crossfades between those two (an Empty timeline at 0 and a Full one at 100 for a health bar). Blend states in general are suggested for anything driven by a changing value, a face rig included. Blends work best when each timeline keys only the properties it needs. 'Capture Base State' (on for new blends) restarts each frame from the original values of the keyed properties before mixing, so the result depends only on the current number; with it off the mix is laid over whatever was there, so the result can depend on what played before.",
+   "page": "https://rive.app/docs/editor/state-machine/states.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An Additive blend state stacks several timelines, each with its own amount from 0 to 100, to combine independent motions; the page's example is mixing smile, frown and surprise poses on one face. Each amount is either a fixed value (for a base pose that is always applied), a view model property set by the app, or a legacy input.",
+   "page": "https://rive.app/docs/editor/state-machine/states.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A transition has a path, conditions, properties and optional actions. A path is one-directional, so going back needs a second transition; several transitions between the same two states, each with its own conditions, give OR logic, while several conditions on one transition must all hold (AND). A condition is a source value (a view model property, an event, a built-in such as artboard width, or an object's property), an operator (equals, not equals, greater, less, and the or-equal forms) and a comparison value that can itself be bound. A transition with no condition fires as soon as it is reached, which makes the machine race through states. A transition can run the same kind of actions when it starts or finishes.",
+   "page": "https://rive.app/docs/editor/state-machine/transitions.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Transition properties: Duration is 0 by default, so the change snaps; the page suggests something like 0.2 s for a smoother change. Exit Time says how much of the current state must have played before leaving, as a time or a percentage (100% lets the animation finish). 'Pause Source When Exiting' freezes the outgoing animation during the transition. 'Allow exit during transition' lets the machine leave a transition that has not finished (a hover that is cancelled). The transition's own interpolation is linear by default and can be cubic. 'Randomize Exit' on a state picks among its outgoing transitions by weight: weights 3 and 1 give 75% and 25%.",
+   "page": "https://rive.app/docs/editor/state-machine/transitions.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Legacy state machine inputs come in three types: a boolean (true or false), a trigger (like a boolean that is true only for a moment; the editor has a Fire button to test it) and a number. Inputs of a nested component can be exposed so the parent artboard sets them through a listener, an event or a key on its own timeline. The page marks the whole system as deprecated in favour of data binding and recommends inputs only for quick prototypes.",
+   "page": "https://rive.app/docs/editor/state-machine/inputs.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Data binding replaces both inputs and runtime events. A view model property can be a float, boolean, trigger, string, enum, colour, nested view model, list, image or artboard, where inputs only covered numbers, booleans and triggers. Bound properties can drive transitions, blend states and any bindable property, be reshaped by converters and be shared by many elements. The page's rule of thumb: use a constraint when one object is linked directly to another and the relation is purely spatial; use a bound property when the value comes from code, several elements depend on it, or logic sits in between (one bound rotation value driving all wheels and reused elsewhere).",
+   "page": "https://rive.app/docs/editor/data-binding/migration-guide.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A component is a reusable artboard with its own graphics, timelines, state machine and data; instances are placed inside other artboards (nested) and edits to the source reach all instances. An instance runs a chosen state machine (with Speed and Quantize) and/or timelines. A timeline on an instance is either Simple (Mix for how much it contributes when mixed with other animations, Speed, Playing) or Remap, where Time sets the playhead directly as 0% to 100% of the animation. A bitmap cache draws a component from a stored image when its contents do not change (resolution 1x by default, capped at 2048 pixels per side). Converting objects to a component moves their keys into a new timeline but does not copy state machines.",
+   "page": "https://rive.app/docs/editor/fundamentals/components.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "At runtime a state machine plays by being advanced once per frame by the time since the previous frame (about 16.67 ms at 60 frames a second); each advance evaluates keys, transitions and data-binding changes. The runtime deliberately gives code little direct access to the current state, so that the designer can rework the graph without breaking the app: code controls it indirectly by changing bound properties that transition conditions read. Pausing keeps the position, stopping restarts from the entry state, and a machine with nothing left to change 'settles' and stops advancing until an input or data change wakes it.",
+   "page": "https://rive.app/docs/runtimes/web/state-machines.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With the low-level web API the app owns the loop. For a linear animation the order is: advance the animation by some seconds, apply it with a mix value, advance the artboard, draw. Applying blends the animation's values with the values already on the objects, so two animations that key the same property can be mixed. For a state machine the order is advance the state machine, advance the artboard, draw; no mix value is passed because transitions decide the mix. The step need not be real elapsed time: half of it plays at half speed, double plays at double speed, a negative step runs backward. Several artboards, or copies of one, can be drawn in one canvas, and code can read the transforms of nodes and bones.",
+   "page": "https://rive.app/docs/runtimes/web/low-level-api-usage.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the C++ runtime 'advance and apply' with a time step runs the state machine, animations, layout and data bindings and writes the result to the artboard; it is called before every draw and returns true while something is still animating and false once everything has settled. A step of 0 re-solves without moving time. After each advance the code can list which layer states changed (by name and type), which is the hook for reacting to states defined in the file. Values, triggers and reactions go through data binding.",
+   "page": "https://rive.app/docs/runtimes/cpp/state-machines.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The C++ rendering-loop page states that state machines and animations are deterministic when advanced with fixed time steps, and recommends an accumulator: add the real elapsed time (capped, 0.25 s in the sample, so a stall does not cause a burst of catch-up steps), then advance in constant steps (1/120 s in the sample) while enough time has accumulated, then draw once. This makes playback reproducible at any display frame rate.",
+   "page": "https://rive.app/docs/runtimes/cpp/rendering-loop.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From code, a view model instance is created (blank, the default one, by index or by name) and bound to the state machine; its properties are read, set or observed by name or by a slash-separated path through nested view models. A value that has been set does not reach the bound elements until the next advance of the state machine or artboard, and observers are called when an advance applies a change. Enum values are strings. An artboard-typed property swaps a whole component at runtime, which the page proposes for skinning systems with exchangeable body parts, clothing and accessories.",
+   "page": "https://rive.app/docs/runtimes/web/data-binding.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion ships a canvas component that draws a Rive file in step with Remotion's frame clock. Its documented props choose the file, an artboard and an animation by name or index, plus fit and alignment, and it takes the usual timing props (from, duration, trim, playback rate, loop, freeze); a ref exposes the linear animation instance, artboard and renderer. No state-machine prop is listed, i.e. in a frame-driven video the Rive content is played as a timeline scrubbed by frame.",
+   "page": "https://www.remotion.dev/docs/rive/remotionrivecanvas.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Public outline of School of Motion's Rive Academy Kickstart (paid; only the landing page was read): design basics and Figma import, animation tools and graph editor, preparing several timelines specifically so a state machine can combine them, a lesson on Rive's mental model before any interaction is built, layered interactions in the state machine, polishing, and a developer hand-off lesson. Listed as intermediate, about 6.5 hours, five projects. The order itself is the takeaway: timelines first, logic second.",
+   "page": "https://www.schoolofmotion.com/courses/rive-academy-kickstart"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Public outline of Rive Academy Volume 2 (paid; landing page only): a bones lesson on hierarchies that let simple interactions drive complex character movement; joysticks and constraints for cursor tracking, keeping artwork inside bounds and hover effects; a 'complex state machines' lesson on multi-layer machines, communication between nested artboards and switching content; audio triggering and sync; about 12 hours. No technique detail is public.",
+   "page": "https://www.schoolofmotion.com/courses/rive-academy-volume-2"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spine's runtime guide describes layering with numbered tracks. Tracks are applied in ascending order and a higher track overrides a lower one only for the properties it keys, so a 'shoot' clip that keys just the arm and gun plays over a walk or run on track 0. An alpha on the higher track mixes it with what is below (a limp whose alpha rises with damage). Crossfade durations are stored per pair of animations with a default. Each frame the state is updated with the time delta and then applied to the skeleton. An 'empty' animation is a placeholder used to fade a track in from, or out to, the setup pose; a track that simply ends snaps its properties back unless such a fade is queued.",
+   "page": "https://esotericsoftware.com/spine-applying-animations"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Unity's manual lists four ways to blend clips from two parameters. Simple Directional: clips that point in different directions, at most one per direction, optionally one at the origin. Freeform Directional: several clips may share a direction (walk and run forward) and exactly one clip must sit at (0, 0). Freeform Cartesian: the two axes mean unrelated things, such as turning speed and forward speed. Direct: the weight of every child is set by hand, suggested for facial shapes. Each clip is given a position in parameter space; a clip has full weight when the parameter point is exactly on it and the others have zero, and influence falls off with distance. The page gives no formula.",
+   "page": "https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-blend-trees/blend-tree-2dblending"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Live2D's standard parameter list gives every control an ID with minimum, default and maximum: head angle X, Y and Z from -30 to 30 (default 0; positive X turns the head to the right, positive Y looks up, positive Z tilts right); each eye's openness 0 to 1 with default 1 and a separate eye-smile 0 to 1; eyeball X and Y -1 to 1; brow height, spacing, angle and form each -1 to 1; mouth form -1 to 1 (positive is a smile) and mouth open 0 to 1; body angle X, Y, Z -10 to 10; breath 0 to 1; hair front, side and back -1 to 1; shoulder shrug -10 to 10.",
+   "page": "https://docs.live2d.com/en/cubism-editor-manual/standard-parameter-list/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In Live2D a parameter is a named control for one movement, and shapes are stored as keys at chosen parameter values (closed and open for the mouth) with the editor interpolating between them. The manual advises keeping parameter IDs and ranges identical across models so that animation data made for one model can be reused on another.",
+   "page": "https://docs.live2d.com/en/cubism-editor-manual/parameter/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Moho forum thread on turnarounds describes the usual compromise. The front view and both three-quarter views live on one control that slides the facial features sideways and reshapes the head outline, so the head turns smoothly through that range. The profile is a separate set of drawings reached by a switch (a cut), which goes unnoticed when it happens during a fast move or between two strong poses. Mouths: one switch set for the front range and a separate one for the side view; within a mouth pose the lips, teeth and tongue are separate layers so the control can slide teeth and tongue for depth. Warning from the thread: a morph control cannot interpolate between the members of a switch, so the mouth setup has to be chosen to fit.",
+   "page": "https://lostmarble.net/forum/viewtopic.php?t=37023"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion's model: a video is a function from a frame number to an image. A composition has four properties: width and height in pixels, fps, and durationInFrames. Frames count from 0 and the last frame is durationInFrames - 1; the length in seconds is durationInFrames / fps. One hook returns the current frame, another returns the four properties.",
+   "page": "https://www.remotion.dev/docs/the-fundamentals"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A composition pairs a component with those video properties and has an id it is rendered by. The docs register the same component twice, 1920x1080 and 1080x1920, both 150 frames at 30 fps (5 seconds): format is a parameter of the registration, not of the drawing code.",
+   "page": "https://www.remotion.dev/docs/compositions.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion renders by opening several browser tabs that each take screenshots of different frames. Tabs share no state, so anything that animates on its own clock breaks. The checklist: the component shows the same picture every time it is asked for a given frame; it does not rely on frames being rendered in order; it does not move while the video is paused; it uses no randomness except the seeded helper. Forcing concurrency 1 is described as a workaround that is much slower, still gives no real timing guarantee (results differ between machines) and rules out distributed rendering. Assets and fonts must be awaited or a loading state gets captured.",
+   "page": "https://www.remotion.dev/docs/flickering.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion's random helper takes a seed, a number or a string, and returns the same value between 0 and 1 for the same seed. The docs build per-item seeds from strings that include the item index (one for x, one for y). The plain language random function gives different values in each parallel render instance, which is why random values kept in component state work in preview and break in the render.",
+   "page": "https://www.remotion.dev/docs/random.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "interpolate maps an input through an input range to an output range, with more than two points allowed (fade in, hold, fade out in one call). Outside the range the default is to keep extrapolating: a scale animated 0 to 1 over frames 0 to 20 reaches 2 at frame 40 unless the right side is clamped. Other out-of-range modes wrap or return the input. The input does not have to be time; a spring value can be re-mapped to pixels. An easing function reshapes progress inside the active segment, and an array of easings, one per segment (length = number of keys minus one), gives each segment its own curve. Outputs can be numbers or tuples of numbers.",
+   "page": "https://www.remotion.dev/docs/interpolate.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two options make stepped animation without changing the frame rate. posterize: n quantises the input before interpolating, so with 3 the frames 0, 1, 2 all use the value for frame 0 and frames 3, 4, 5 use the value for frame 3. A step easing holds the previous value until the next keyframe and is required when the outputs are strings or booleans that cannot be blended.",
+   "page": "https://www.remotion.dev/docs/interpolate.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Easing module provides linear, quad (t squared), cubic (t cubed), poly(n), sin, circle, exp, a cubic bezier matching CSS timing functions, back (pulls back slightly before going forward), bounce, and elastic(bounciness), where 1 overshoots a little once, 0 does not overshoot and N overshoots about N times. Wrappers run a curve forwards (in), backwards (out) or symmetrically (inOut: forwards for half the duration, then backwards).",
+   "page": "https://www.remotion.dev/docs/easing.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "spring is a physics-based primitive evaluated as a function of the frame: it needs the frame and the fps and goes from 0 to 1 by default. Config defaults: mass 1 (lower is faster), damping 10 (how hard it decelerates; raise it to remove the bounce), stiffness 100, overshoot clamping off. It starts at frame 0, so a later start is made by passing frame minus an offset or the delay option. durationInFrames stretches the curve to an exact length. The companion measuring function notes that a spring never truly ends and counts it as finished when it stays within a threshold of the target, 0.005 by default.",
+   "page": "https://www.remotion.dev/docs/spring.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "To let one composition render at 30 or 60 fps, timings are written in seconds multiplied by fps (animate from 1 * fps to 2 * fps, show for 3 * fps) and fps is passed to every spring; hard-coded frame numbers change speed when the rate changes. The rate itself can be picked from an input prop when metadata is calculated. A frame-rate converter wrapper is discouraged.",
+   "page": "https://www.remotion.dev/docs/multiple-fps.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A sequence places content on the timeline and gives its children a local clock: inside a sequence that starts at frame `from`, the current-frame hook returns the frame counted from that start. Sequences nest and their offsets add (a start of 60 inside a start of 30 begins at 90). durationInFrames limits how long the children exist. Further timing props: trimBefore skips the beginning of the child timeline, playbackRate changes the children's speed (rate 2, start 30, trim 10: composition frame 40 gives child frame 30) and nested rates multiply, freeze pins the children to one frame, loop repeats the selected range. The stated order of operations is from, trimBefore, durationInFrames, playbackRate, loop.",
+   "page": "https://www.remotion.dev/docs/sequence.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A series lays sequences end to end so that each scene starts when the previous one ends; every scene needs a duration (only the last may be unbounded). A scene's offset shifts it and everything after it: positive leaves a gap, negative starts it early so it overlaps the previous scene. A registered composition component can still be used as an ordinary component, which is how several scenes are chained into one longer composition.",
+   "page": "https://www.remotion.dev/docs/series.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A transition series is a series with transitions or overlays between scenes. During a transition both scenes are rendered at once, so the total gets shorter by the transition's length: scenes of 40 and 60 frames with a 30-frame transition last 70 frames; 40 + 60 + 90 with transitions of 30 and 45 last 115. An overlay is drawn on top of a cut, centred on the cut point by default, and changes no timing. A transition is a timing (linear with optional easing, or a spring) plus a presentation (slide by default), and a transition placed first or last animates a scene's entrance or exit.",
+   "page": "https://www.remotion.dev/docs/transitions/transitionseries.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A composition is parametrised by props. Default props are mandatory and define the shape of the data; input props passed at render time (inline JSON or a JSON file on the command line, or an option of the render call) override them, and they must be a JSON-serialisable object. When rendering through the API the same input props are given both to the call that selects the composition and to the call that renders it.",
+   "page": "https://www.remotion.dev/docs/passing-props.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A schema for the props is written with Zod and its top level must be an object. During a render the input props are merged over the defaults shallowly (a top-level key replaces the whole default value, nested objects included) and the merged result is validated before metadata is calculated; in version 4 invalid props log a warning per field and the render continues, in version 5 the render fails.",
+   "page": "https://www.remotion.dev/docs/schemas.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "calculateMetadata is a function attached to a composition that may return durationInFrames, width, height, fps and transformed props, and may be async. It is called a single time whatever the render concurrency, in its own tab, and its result must be plain JSON-serialisable data. Typical uses are fetching data once and setting the duration from the length of an audio or video file. It must finish within the render timeout.",
+   "page": "https://www.remotion.dev/docs/calculate-metadata.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "delayRender returns a handle that blocks the screenshot of a frame until continueRender is called with it; if that does not happen within 30 seconds (configurable) the render fails. Several handles can be open, a label names the culprit in the timeout message, a retries option re-attempts the frame from scratch, and cancelRender aborts. The page recommends doing data fetching in calculateMetadata where possible because it runs once instead of once per parallel tab.",
+   "page": "https://www.remotion.dev/docs/delay-render.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Render command options relevant to a frame pipeline: --frames takes one frame (a still), a range such as 0-9, an open range such as 100-, or a comma list of frames and ranges; --concurrency is the number of tabs rendering in parallel, from 1 up to the CPU thread count, or a percentage; --sequence writes an image sequence instead of a video; the intermediate image format is JPEG by default because it is faster, PNG when transparency is needed; --props passes the input props; --scale changes output resolution.",
+   "page": "https://www.remotion.dev/docs/cli/render.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Performance advice: find the best concurrency with the benchmark command, because too many parallel tabs give diminishing returns and can overload the machine; blur, shadow and gradient effects use the GPU and become bottlenecks on cloud machines without one, so replace them with precomputed images; cache expensive computation; PNG frames are slower than JPEG; lower resolution renders faster; a verbose log lists the slowest frames, and the first frames of each thread are slow because of initialisation.",
+   "page": "https://www.remotion.dev/docs/performance.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Blueprint for a distributed render: a main routine reads the composition's length, splits the frames into chunks that all hold the same number of frames except the last, and gives each chunk's frame range to another machine. Every chunk must be rendered with identical options and the same input props and written to its own file; the chunks are then concatenated in order. Frame ranges run from 0 to durationInFrames - 1. Unequal chunk sizes can cause audio artefacts with AAC; the page prescribes special per-chunk audio settings (a seamless-concatenation flag, or uncompressed PCM for very short chunks) and writing audio to separate files that are joined at the end.",
+   "page": "https://www.remotion.dev/docs/distributed-rendering.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "visualizeAudio turns loaded audio data into a spectrum for one frame: an array of numberOfSamples amplitudes between 0 and 1 (the count must be a power of two such as 32 or 64), low frequencies at the left. The frame argument is the position in the audio track, so it has to be corrected when the audio was shifted or trimmed on the timeline. Smoothing, on by default, averages the current, previous and next frame. Left-hand values are usually far larger than the rest, so a logarithmic remap is suggested before drawing. A small sample count is recommended when only rough lows, mids and highs are needed.",
+   "page": "https://www.remotion.dev/docs/visualize-audio.md"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion's caption helper groups word tokens with millisecond timings into 'pages'. One number controls the grouping: a page is closed once its duration exceeds combineTokensWithinMilliseconds, so a large value puts many words on a page and a small one gives word-by-word display. An optional silence threshold starts a new page when the gap between two captions is at least that long (it compares timestamps, not audio), and a page's duration runs until the next page starts. Each page has text, a start in ms, a duration in ms and its tokens.",
+   "page": "https://www.remotion.dev/docs/captions/create-tiktok-style-captions.md"
+  }
+ ],
+ "skills": [
+  {
+   "name": "rig-state-joystick-2d-pose-blend",
+   "title": "Drive a head or face from one 2D control: X scrubs one pose track, Y another",
+   "vi": "Điều khiển đầu hoặc mặt bằng một cần 2D: trục X tua một dải dáng, trục Y tua dải khác",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Replace many hand-keyed face and head tracks with two numbers that can be keyed, scripted or tied to a target, so a head turn or an expression sweep is one curve instead of a dozen.",
+   "steps": [
+    "Author one 'timeline' per axis: a short sequence of full pose-parameter sets from one extreme to the other (for X: looking left, centre, looking right; for Y: down, centre, up).",
+    "Let the control value on each axis pick a position along that timeline; the centre of the control is the middle of the timeline.",
+    "Make each axis timeline touch only the parameters it needs, so the two axes do not fight over the same parameter.",
+    "Key or script only the two control values; everything on the face follows.",
+    "Add an invert flag per axis instead of re-authoring a mirrored timeline.",
+    "Optionally bind the control to a target point (where the character looks) instead of keying it."
+   ],
+   "why": "A densely keyed pose sweep is hard to reuse inside other animations; turning its playback position into a parameter makes it reusable everywhere and keeps related features (eyes, head, hair mass) moving together.",
+   "pitfalls": [
+    "Both axis timelines keying the same parameter: the result depends on evaluation order.",
+    "Authoring only the two extremes: the middle of a head turn needs its own pose because features do not travel in straight lines.",
+    "Treating the control as an acting tool on its own; it still needs eased, overlapping keys on X and Y."
+   ],
+   "tools": [
+    "Rive: Joystick tool (J), X and Y timeline dropdowns, Invert toggle, Handle Source"
+   ],
+   "params": {
+    "control_range": "handle X and Y; mapping of the handle range to timeline time is not stated in the docs, -1..1 with 0 at the timeline midpoint is my convention (heuristic, not from source)",
+    "origin_default": "0.5, 0.5 (centre of the control)",
+    "slider_mode": "assign only one axis"
+   },
+   "requires": [
+    "anim-head-turn-three-poses-arc"
+   ],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "axes scrub timelines; slider; invert; keyable handle; handle source"
+    },
+    {
+     "obs": 0,
+     "what": "joystick listed for posing a face or turning a head"
+    },
+    {
+     "obs": 30,
+     "what": "two-parameter blend spaces and their constraints"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "rig-state-head-turn-slide-then-swap",
+   "title": "Turn a 2D head by sliding features through front and three-quarter, then swap drawings for profile",
+   "vi": "Quay đầu 2D: trượt các nét mặt từ chính diện tới ba phần tư, rồi đổi hẳn bộ hình khi sang nghiêng",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Get a smooth turn where interpolation works and a clean switch where it cannot, without building a full 3D head.",
+   "steps": [
+    "Put front and both three-quarter views on one continuous yaw control: features slide sideways and the head outline reshapes.",
+    "Keep the profile as its own drawing set (its own rig), reached by an instant switch.",
+    "Place the switch inside a fast part of the move or between two strong poses, never in a hold.",
+    "Give the mouth one shape set for the front range and a separate set for the side view.",
+    "Split each mouth into lips, teeth and tongue so inner parts can shift a little with the turn.",
+    "Only the active view is drawn and updated; inactive views cost nothing."
+   ],
+   "why": "Sliding features approximates rotation only while the face is seen mostly from the front; beyond about three-quarter the silhouette changes topology (nose and far eye cross the outline), which only a new drawing solves.",
+   "pitfalls": [
+    "Trying to interpolate between two members of a switch set: discrete drawings do not blend.",
+    "A view switch during a slow move or a held pose is seen as a pop.",
+    "Hidden artwork (far cheek, back hair) showing at the extremes of the slide."
+   ],
+   "tools": [
+    "Rive: Solo with one rig per child",
+    "Moho: Smart Bone slide plus Switch layer"
+   ],
+   "params": {
+    "standard_head_range": "Live2D convention: head angle X, Y, Z each -30..30, default 0",
+    "body_range": "Live2D convention: body angle -10..10",
+    "switch_point": "past three-quarter view (threshold not given numerically by the sources)"
+   },
+   "requires": [
+    "anim-head-turn-three-poses-arc",
+    "acting-eyes-lead-the-head-turn"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "front range on one control, profile by switch, mouth sets per view"
+    },
+    {
+     "obs": 3,
+     "what": "one rig per Solo child, switched as the character turns; inactive not updated"
+    },
+    {
+     "obs": 31,
+     "what": "standard angle ranges"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "rig-state-solo-swap-hold-keys",
+   "title": "Swap discrete parts (mouth shapes, hands, outfits, draw order) with hold keys, never with a crossfade",
+   "vi": "Đổi các phần rời rạc (khẩu hình, bàn tay, trang phục, thứ tự vẽ) bằng khoá giữ, không pha trộn",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Change which drawing is shown, or what is in front, at an exact frame.",
+   "steps": [
+    "Group the alternatives so that exactly one is active; give each a name.",
+    "Key the active member; the value is held until the next key and then jumps.",
+    "Drive the choice from an enumerated value whose names match the alternatives, not from a free string or a bare index.",
+    "Treat draw-order changes the same way: a rule 'above/below this shape' keyed with hold interpolation.",
+    "In a keyed-curve system mark such tracks as stepped so no in-between value is ever produced."
+   ],
+   "why": "Shapes with different topology and front/behind relations have no meaningful in-between; an enum prevents invalid values and survives renaming better than indices.",
+   "pitfalls": [
+    "Fading opacity between two mouths shows both at once.",
+    "Two draw-order rules that put two shapes above each other cannot be resolved.",
+    "Index-based selection breaks when a new alternative is inserted."
+   ],
+   "tools": [
+    "Rive: Solo, Draw Order rules, enum bound to Solo Active",
+    "Remotion: step easing for strings and booleans"
+   ],
+   "params": {
+    "interpolation": "hold / step only"
+   },
+   "requires": [
+    "lipsync-mouth-chart-minimal-set"
+   ],
+   "evidence": [
+    {
+     "obs": 3,
+     "what": "one active child, instant switch, enum binding"
+    },
+    {
+     "obs": 4,
+     "what": "draw order keys are hold keys; cycles"
+    },
+    {
+     "obs": 39,
+     "what": "step easing required for strings and booleans"
+    },
+    {
+     "obs": 11,
+     "what": "Hold interpolation"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "rig-state-ik-target-and-constraints",
+   "title": "Pin limb ends with IK targets and link parts with copy, limit and distance constraints",
+   "vi": "Ghim đầu chi bằng đích IK và nối các bộ phận bằng ràng buộc sao chép, giới hạn, khoảng cách",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Keep feet on the ground and hands on props while the body moves, and make dependent parts follow without keys.",
+   "steps": [
+    "Build the limb as a chain; choose how many bones the solver may rotate.",
+    "Place a target at the end of the chain and animate the target, not the joints.",
+    "Pick the bend direction of the middle joint explicitly (knee forward, elbow back).",
+    "Animate the constraint strength between 0 and 100% to hand over between free rotation and the pinned target, or between two targets.",
+    "For a leg, parent the leg target to the foot target so one move carries both.",
+    "Use copy constraints with a rate below 100% for parts that follow partially, clamp with min and max, and use a distance constraint to keep one object within, beyond or exactly at a radius from another.",
+    "When an object has several constraints, fix their order: they apply in sequence and the last at full strength wins."
+   ],
+   "why": "A foot or hand in contact is defined by where it is, not by joint angles; solving the angles from the target keeps the contact fixed when the hips or shoulders move.",
+   "pitfalls": [
+    "A target beyond the chain's reach straightens the limb and makes it pop.",
+    "Wrong bend direction gives a backwards knee.",
+    "Switching between FK and IK in one frame without matching poses causes a jump; ramp the strength."
+   ],
+   "tools": [
+    "Rive: IK constraint (Bone Count, Invert Direction, Strength)",
+    "Rive: Translation / Rotation / Transform / Distance constraints"
+   ],
+   "params": {
+    "strength": "0% none, 50% half of the target's value, 100% full",
+    "distance_modes": "Closer (stay within), Further (stay beyond), Exact",
+    "copy": "per-axis rate, offset, min/max, world or local space"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "FK vs IK, bone count, invert, strength blending, nested targets"
+    },
+    {
+     "obs": 1,
+     "what": "chain hierarchy: only the root has a position; rigid parenting vs binding"
+    },
+    {
+     "obs": 5,
+     "what": "strength, order, use cases"
+    },
+    {
+     "obs": 7,
+     "what": "three modes"
+    },
+    {
+     "obs": 8,
+     "what": "copy rate, offset, limits, spaces"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "rig-state-layered-state-machine",
+   "title": "Split a character's animation logic into parallel layers: body, face, blink, extras",
+   "vi": "Tách logic diễn hoạt của nhân vật thành các lớp chạy song song: thân, mặt, chớp mắt, phần phụ",
+   "area": "animation",
+   "kind": "workflow",
+   "goal": "Let independent behaviours run at the same time without multiplying states (walk x blink x talk).",
+   "steps": [
+    "List the behaviours that can overlap in time; give each its own layer.",
+    "Inside a layer allow exactly one active state at a time.",
+    "Make each layer's clips key only the parameters that layer owns (blink keys only the lids).",
+    "Where two layers must touch the same parameter, decide the order: the later layer overrides.",
+    "Use a partial amount on an upper layer to mix it over the base instead of replacing it.",
+    "Give one-shot behaviours (intro, a gesture) their own layer that stops when finished.",
+    "Log state changes per layer while testing."
+   ],
+   "why": "One state at a time per layer keeps each graph small; simultaneity comes from stacking layers, and property-level override means a layer that keys only the arm does not disturb the walk underneath.",
+   "pitfalls": [
+    "A clip that keys every parameter 'just in case' silently overrides lower layers.",
+    "Putting blink and walk in the same layer forces a state for every combination.",
+    "A finished upper layer that keeps holding its last values over the base; fade it out or stop it."
+   ],
+   "tools": [
+    "Rive: state machine Layers tab",
+    "Spine: AnimationState tracks with alpha"
+   ],
+   "params": {
+    "override_rule": "same property: lower in the list (later) wins; different properties: order irrelevant",
+    "example_split": "layer 1 idle/walk, layer 2 blink"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 12,
+     "what": "one state per layer, layers simultaneous, lower layer wins"
+    },
+    {
+     "obs": 29,
+     "what": "tracks in ascending order, per-property override, alpha"
+    },
+    {
+     "obs": 13,
+     "what": "Exit stops a finished layer"
+    },
+    {
+     "obs": 28,
+     "what": "multi-layer state machines taught as the advanced topic"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "rig-state-transitions-conditions-exit-time",
+   "title": "Define every change of state as a transition with a condition, a duration and an exit time",
+   "vi": "Mô tả mỗi lần đổi trạng thái bằng một chuyển tiếp có điều kiện, thời lượng và thời điểm thoát",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Make state changes happen for a stated reason, blend over a stated time and not cut a gesture short.",
+   "steps": [
+    "Draw a one-way transition for each allowed change; add the return path separately.",
+    "Attach at least one condition: value, operator, comparison.",
+    "Combine conditions on one transition for AND; add a second transition between the same states for OR.",
+    "Set a duration; 0 snaps, a fraction of a second blends.",
+    "Set an exit time when the current clip must reach a point (100% to finish it) before leaving.",
+    "Decide whether the outgoing clip keeps playing or pauses during the blend.",
+    "Decide whether the transition itself may be interrupted.",
+    "Use an 'any state' origin for changes allowed from everywhere, and weighted random exits for variety."
+   ],
+   "why": "Conditions keep the machine from racing through states; exit time protects the readable part of a gesture; duration is the crossfade between two poses.",
+   "pitfalls": [
+    "A transition with no condition fires immediately and the state is skipped.",
+    "Exit time on a looping clip delays the change by up to one loop (my inference, not from source).",
+    "Zero duration between very different poses is a visible pop."
+   ],
+   "tools": [
+    "Rive: transition Conditions, Duration, Exit Time, Pause Source When Exiting, Allow exit during transition, Randomize Exit"
+   ],
+   "params": {
+    "duration_default": "0 (snap)",
+    "duration_example": "0.2 s",
+    "exit_time": "time or percent; 100% = play the whole clip",
+    "random_exit_example": "weights 3 and 1 -> 75% and 25%"
+   },
+   "requires": [
+    "rig-state-layered-state-machine"
+   ],
+   "evidence": [
+    {
+     "obs": 16,
+     "what": "path, conditions, AND/OR, unconditioned transitions"
+    },
+    {
+     "obs": 17,
+     "what": "duration, exit time, pause source, interruption, random exit"
+    },
+    {
+     "obs": 13,
+     "what": "Entry with conditions, Any State, Exit"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "rig-state-blend-1d-and-additive",
+   "title": "Blend poses from numbers: a 1D blend along one value, an additive stack of weighted poses",
+   "vi": "Pha dáng theo con số: pha 1D dọc một giá trị, và chồng cộng các dáng có trọng số",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Produce continuous variation (how wide the smile, how fast the walk) from a few authored poses.",
+   "steps": [
+    "1D: pin each authored pose or clip to a value on one axis; at a value between two pins, crossfade those two neighbours.",
+    "Additive: give each pose an amount from 0 to 100 and lay them over a base pose; use a fixed amount for the base.",
+    "Author each pose so it changes only the parameters it is about.",
+    "Start every evaluation from the same base values before mixing, so the result is a function of the current numbers only.",
+    "Expose the driving numbers as named parameters that keys, a script or code can set."
+   ],
+   "why": "A value-driven mix removes the need for a state per intensity, and restarting from the base each frame makes the output independent of what played earlier.",
+   "pitfalls": [
+    "Mixing on top of the previous frame's result makes the pose depend on history.",
+    "Additive amounts that sum far above 100 push parameters out of range; clamp the result.",
+    "Blending poses that key unrelated parameters changes things the blend was not meant to touch."
+   ],
+   "tools": [
+    "Rive: blend state Type 1D / Additive, Capture Base State, Mix by value / view model"
+   ],
+   "params": {
+    "additive_amount": "0-100 per pose",
+    "one_d_example": "poses pinned at 0 and 100",
+    "capture_base_state": "on by default for new 1D blends",
+    "weight_curve": "docs say 'crossfades'; linear weights between neighbours are my assumption (heuristic, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 14,
+     "what": "1D pins, crossfade, capture base state"
+    },
+    {
+     "obs": 15,
+     "what": "stacked poses with amounts, face example"
+    },
+    {
+     "obs": 30,
+     "what": "direct blending for facial shapes; full weight on the pinned point"
+    },
+    {
+     "obs": 20,
+     "what": "Mix and Remap controls on instance timelines"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "rig-state-inputs-as-film-events",
+   "title": "Control a rig through a small set of typed inputs and script the film as timed input changes",
+   "vi": "Điều khiển rig qua một bộ đầu vào có kiểu và viết phim như chuỗi thay đổi đầu vào theo thời gian",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Write a long performance as a short list of events instead of hand-keying every track.",
+   "steps": [
+    "Define the inputs: booleans for modes (is walking), numbers for amounts (smile, look X), triggers for one-off actions (wave, blink), enums for choices (outfit, mouth shape).",
+    "Let conditions and blends read those inputs; nothing outside the rig touches the states directly.",
+    "Write the performance as rows of (time, input, value).",
+    "Each step: apply the changes due, then advance the machine, then draw; a change takes effect at the next advance.",
+    "Let states set values or report events when they start or end (a footstep, 'gesture finished') for anything that must stay in sync.",
+    "Wrap a rigged part as a component with its own machine and expose only its inputs to the parent."
+   ],
+   "why": "Hiding the state graph behind inputs lets the rig be reworked without touching the script, and a list of events is far shorter and more editable than per-frame tracks.",
+   "pitfalls": [
+    "Reaching into the rig to force a state bypasses its transitions and breaks when the graph changes.",
+    "Expecting a value to show in the same step it was set, before an advance.",
+    "A trigger that is read by no transition at that moment is lost."
+   ],
+   "tools": [
+    "Rive: view model properties (number, boolean, trigger, enum, artboard)",
+    "Rive: state and transition actions, exposed inputs on components"
+   ],
+   "params": {
+    "input_types": "boolean, number, trigger (legacy inputs); plus string, enum, colour, list, image, artboard as view model properties",
+    "apply_order": "set values -> advance -> draw"
+   },
+   "requires": [
+    "rig-state-layered-state-machine",
+    "rig-state-transitions-conditions-exit-time"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "boolean, trigger, number; exposing inputs of nested components"
+    },
+    {
+     "obs": 19,
+     "what": "property types; constraint vs bound value"
+    },
+    {
+     "obs": 21,
+     "what": "indirect control through bound properties"
+    },
+    {
+     "obs": 25,
+     "what": "values apply at the next advance; enums are strings; artboard swap"
+    },
+    {
+     "obs": 13,
+     "what": "a state can set a value or report an event when it starts or ends"
+    },
+    {
+     "obs": 23,
+     "what": "reading which states changed after an advance"
+    },
+    {
+     "obs": 27,
+     "what": "course order: timelines first, then the state machine"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "rig-state-fixed-step-advance-deterministic",
+   "title": "Advance stateful animation in fixed time steps so every run gives the same frames",
+   "vi": "Đẩy hoạt hình có trạng thái bằng bước thời gian cố định để lần chạy nào cũng ra cùng khung hình",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Make a state machine or simulation reproducible, so its result at frame N can be recomputed or cached.",
+   "steps": [
+    "Choose one step length and never vary it (the sample uses 1/120 s).",
+    "Each output frame, run as many whole steps as the frame's time span contains, then draw once.",
+    "Cap the time fed in after a stall so the loop does not try to catch up in a burst.",
+    "To get the state at an arbitrary frame, replay from the start with the same inputs, or store the state per frame once and read it back.",
+    "Stop stepping a part that reports it has settled; wake it when an input changes.",
+    "Control speed by scaling the step (half step for half speed), not by skipping frames."
+   ],
+   "why": "A state machine's result depends on its history; with a variable step the history differs between runs and machines, with a fixed step it is the same sequence of operations every time.",
+   "pitfalls": [
+    "Advancing by measured wall-clock time makes renders differ between machines.",
+    "Starting a worker in the middle of the timeline without replaying or loading the state.",
+    "Using a step that does not divide the output frame time, which makes the number of steps per frame alternate (my inference, not from source)."
+   ],
+   "tools": [
+    "Rive C++ runtime: advance-and-apply with a fixed-step accumulator"
+   ],
+   "params": {
+    "sample_step": "1/120 s",
+    "sample_cap": "0.25 s per rendered frame",
+    "runtime_step_60fps": "about 16.67 ms per frame",
+    "steps_per_frame": "at 24 fps a 1/120 s step gives 5 steps per frame, at 60 fps 2 (my arithmetic)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "deterministic at fixed steps; accumulator, 1/120 s, 0.25 s cap"
+    },
+    {
+     "obs": 23,
+     "what": "advance returns whether still animating; zero step"
+    },
+    {
+     "obs": 22,
+     "what": "custom step sizes for speed"
+    },
+    {
+     "obs": 21,
+     "what": "advance once per frame; settle"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "rig-state-parameter-sheet-standard-ranges",
+   "title": "Give the rig a parameter sheet with fixed names, ranges and defaults shared by all characters",
+   "vi": "Lập bảng tham số cho rig với tên, khoảng giá trị và mặc định cố định, dùng chung cho mọi nhân vật",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Make animation data (tracks, clips, events) reusable across characters and safe to blend.",
+   "steps": [
+    "List every control with an id, minimum, default and maximum.",
+    "Use symmetric ranges with default 0 for things that go both ways (angles, gaze, brow, mouth form) and 0..1 for openness and amounts.",
+    "State what the positive direction means for each control.",
+    "Keep ids and ranges identical on every character; change only how each character's drawing responds.",
+    "Clamp after every blend and validate incoming tracks against the sheet.",
+    "Author shapes at chosen values of a parameter and interpolate between them."
+   ],
+   "why": "A shared, bounded parameter space is what lets one clip or event script drive different characters and keeps blended values meaningful.",
+   "pitfalls": [
+    "Per-character parameter names make every clip single-use.",
+    "Unbounded parameters let additive blends produce impossible poses.",
+    "Leaving the sign convention unstated (is positive yaw screen-left or character-left)."
+   ],
+   "tools": [
+    "Live2D Cubism: Standard Parameter List"
+   ],
+   "params": {
+    "head_angle_xyz": "-30..30, default 0",
+    "eye_open": "0..1, default 1",
+    "eyeball_xy": "-1..1",
+    "brow": "-1..1 (height, spacing, angle, form)",
+    "mouth_form": "-1..1 (+ smile)",
+    "mouth_open": "0..1",
+    "body_angle": "-10..10",
+    "breath": "0..1",
+    "hair_front_side_back": "-1..1"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "standard ids with min, default, max and sign"
+    },
+    {
+     "obs": 32,
+     "what": "keys at parameter values; shared ids for reuse"
+    },
+    {
+     "obs": 19,
+     "what": "one bound value shared by many elements"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "code-video-frame-pure-render",
+   "title": "Write every frame as a pure function of the frame number",
+   "vi": "Viết mỗi khung hình như một hàm thuần của số khung",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Allow frames to be rendered in any order, in parallel, on any machine, and re-rendered singly.",
+   "steps": [
+    "Derive everything drawn in a frame from the frame number and the shot's parameters.",
+    "Check: asking for the same frame twice gives the same picture.",
+    "Check: rendering frame 200 without having rendered 1 to 199 gives the same picture.",
+    "Check: nothing moves when the frame number does not change.",
+    "Replace every random call by a seeded one.",
+    "Wait explicitly for anything loaded (data, images, fonts) before the frame is captured, with a timeout.",
+    "Do one-time work (fetching, measuring an audio file) once before the frames, not in each worker."
+   ],
+   "why": "Parallel workers share no memory and take frames out of order; only output that depends on nothing but the frame number survives that, and the same property is what makes chunked and distributed rendering possible.",
+   "pitfalls": [
+    "Animation driven by a timer, a wall clock or accumulated per-frame state.",
+    "Rendering with one worker to hide the problem: slower, and still not guaranteed correct.",
+    "Capturing a frame while an asset is still loading."
+   ],
+   "tools": [
+    "Remotion: current-frame hook, delayRender / continueRender, calculateMetadata"
+   ],
+   "params": {
+    "frame_numbering": "0 .. durationInFrames - 1",
+    "load_timeout_default": "30 s"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 34,
+     "what": "video as a function of the frame; numbering"
+    },
+    {
+     "obs": 36,
+     "what": "parallel tabs, four criteria, concurrency-1 workaround"
+    },
+    {
+     "obs": 49,
+     "what": "blocking a frame until data is ready; 30 s timeout"
+    },
+    {
+     "obs": 48,
+     "what": "one-time work runs once regardless of concurrency"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-seeded-random",
+   "title": "Take every random value from a seed built out of stable names",
+   "vi": "Lấy mọi giá trị ngẫu nhiên từ một hạt giống ghép bằng các tên cố định",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep random-looking variation (snow positions, line wobble, blink times) identical across workers and re-renders.",
+   "steps": [
+    "Never call an unseeded generator in drawing code.",
+    "Build the seed from stable identifiers: what it is for plus the item index, for example 'x-12' and 'y-12'.",
+    "Compute the value directly from the seed each time it is needed; do not store it in per-process state.",
+    "Use a different seed string for each independent quantity.",
+    "Reserve truly random values for one-time setup that runs once before rendering."
+   ],
+   "why": "Each parallel instance has its own generator state, so an unseeded value differs per worker and the picture flickers between frames rendered by different workers.",
+   "pitfalls": [
+    "Random values created once and kept in memory work in a single-process preview and break in the render.",
+    "Re-using one seed for x and y makes them correlated.",
+    "Including the frame number in the seed when the quantity should stay fixed over time."
+   ],
+   "tools": [
+    "Remotion: random(seed)"
+   ],
+   "params": {
+    "seed_type": "number or string",
+    "output_range": "0..1"
+   },
+   "requires": [
+    "code-video-frame-pure-render"
+   ],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "seeded helper, string seeds per item, parallel instances differ"
+    },
+    {
+     "obs": 36,
+     "what": "no randomness except the seeded helper"
+    },
+    {
+     "obs": 17,
+     "what": "weighted random exits: randomness used inside the rig itself"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-interpolate-clamp-ease-posterize",
+   "title": "Map frame to value with ranges: clamp the ends, ease per segment, quantise for held drawings",
+   "vi": "Ánh xạ khung sang giá trị bằng các khoảng: kẹp hai đầu, easing theo từng đoạn, lượng tử hoá để giữ hình",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Express a keyed parameter track as a pure function with explicit behaviour outside its keys and an optional stepped look.",
+   "steps": [
+    "List key times and key values of equal length.",
+    "Choose what happens before the first and after the last key; clamp unless continuation is wanted.",
+    "Give each segment its own easing when the motion differs (ease out of a pose, linear into an impact).",
+    "Write key times as seconds multiplied by fps so the track survives a frame-rate change.",
+    "For animation on twos or threes, quantise the input frame to multiples of 2 or 3 before evaluating.",
+    "For discrete values use step interpolation.",
+    "Re-map any driver, not just time: a spring value or an audio level can be the input."
+   ],
+   "why": "Default extrapolation silently continues a ramp past its last key, and stepping the input instead of the output keeps the held drawings exactly on the curve.",
+   "pitfalls": [
+    "Unclamped ranges: a 0-to-1 ramp over 20 frames is 2 at frame 40.",
+    "Hard-coded frame numbers change speed when fps changes.",
+    "Quantising some tracks and not others so parts of one drawing update on different frames by accident."
+   ],
+   "tools": [
+    "Remotion: interpolate (extrapolate, easing array, posterize)",
+    "Remotion: Easing"
+   ],
+   "params": {
+    "extrapolate_default": "extend (use clamp)",
+    "posterize_3": "frames 0-2 use frame 0, 3-5 use frame 3",
+    "easing_array_length": "number of keys - 1",
+    "elastic": "bounciness 1 overshoots once, 0 never, N about N times"
+   },
+   "requires": [
+    "anim-timing-ones-twos-threes"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "ranges, extrapolation default, per-segment easing, non-time input"
+    },
+    {
+     "obs": 39,
+     "what": "posterize and step easing"
+    },
+    {
+     "obs": 40,
+     "what": "easing catalogue and wrappers"
+    },
+    {
+     "obs": 42,
+     "what": "seconds times fps"
+    },
+    {
+     "obs": 11,
+     "what": "interpolation stored on the key that starts the segment"
+    },
+    {
+     "obs": 10,
+     "what": "Quantize: a timeline played at its own frame rate for stepped motion"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-spring-as-frame-function",
+   "title": "Use a closed-form spring of the frame for arrivals and settles",
+   "vi": "Dùng lò xo dạng hàm của số khung cho động tác tới đích và lắng",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Get overshoot-and-settle motion without carrying simulation state from frame to frame.",
+   "steps": [
+    "Evaluate the spring from (frame - start frame) and fps; it runs 0 to 1.",
+    "Map 0..1 onto the parameter with a range mapping.",
+    "Tune damping first: higher removes bounce; then stiffness for speed; lower mass is faster.",
+    "Clamp overshoot when the value must not pass its target (an eyelid closing).",
+    "Stretch the curve to an exact frame count when the timing is fixed by the shot.",
+    "Treat the spring as finished when it stays within a small threshold of the target."
+   ],
+   "why": "Because the spring is a function of elapsed frames, any frame can be computed on its own, unlike a step-by-step simulation.",
+   "pitfalls": [
+    "Default settings bounce; that reads as rubbery on a head or hand.",
+    "Forgetting the start offset makes every spring begin at frame 0.",
+    "Different fps passed to different springs desynchronises them."
+   ],
+   "tools": [
+    "Remotion: spring, measureSpring",
+    "Rive: Elastic interpolation (Amplitude, Period)"
+   ],
+   "params": {
+    "defaults": "mass 1, damping 10, stiffness 100, overshootClamping false",
+    "range": "0 -> 1 by default",
+    "settle_threshold": "0.005 of the travel"
+   },
+   "requires": [
+    "code-video-frame-pure-render"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "parameters, defaults, delay, stretch, threshold"
+    },
+    {
+     "obs": 11,
+     "what": "elastic interpolation with amplitude and period"
+    },
+    {
+     "obs": 38,
+     "what": "re-mapping a spring value"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-shots-as-sequences-local-time",
+   "title": "Build a film from shots with local clocks: sequences, a series, overlapping transitions",
+   "vi": "Dựng phim từ các cảnh có đồng hồ riêng: sequence, series và chuyển cảnh chồng lấn",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Let each shot be written as if it started at frame 0 and be moved, trimmed, retimed or reordered without editing its animation.",
+   "steps": [
+    "Give every shot a start and a duration on the parent timeline; inside it, time is the frame minus the start.",
+    "Chain shots in a series so each starts where the previous ends; use an offset for a gap or an overlap.",
+    "Nest when a shot has parts; offsets add.",
+    "Retime with the timing operations in a fixed order: place, trim the beginning, select the duration, change the rate, loop.",
+    "For a transition, overlap two shots and render both during the overlap; subtract every transition from the total length.",
+    "Use an overlay centred on the cut when the cut should stay a cut.",
+    "Freeze a shot at one local frame for a held ending."
+   ],
+   "why": "Local time makes shots independent units; the film's length and each shot's start then follow from arithmetic on durations instead of from hand-maintained frame numbers.",
+   "pitfalls": [
+    "Forgetting that transitions shorten the total, so audio runs past the picture.",
+    "Animation computed in the parent keeps the parent's clock when a child is retimed.",
+    "Looping something with no finite duration."
+   ],
+   "tools": [
+    "Remotion: Sequence, Series, Loop, TransitionSeries, Freeze"
+   ],
+   "params": {
+    "local_frame": "trimBefore + (frame - from) * playbackRate (from the docs' worked example)",
+    "nested_start": "60 inside 30 -> 90",
+    "transition_total": "sum of shot durations - sum of transition durations (40 + 60 - 30 = 70)",
+    "order_of_operations": "from, trimBefore, durationInFrames, playbackRate, loop"
+   },
+   "requires": [
+    "code-video-frame-pure-render"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "local clock, nesting, trim, rate, freeze, loop, order"
+    },
+    {
+     "obs": 44,
+     "what": "end-to-end scenes, offset, chaining components"
+    },
+    {
+     "obs": 45,
+     "what": "overlap shortens the total; overlays; timing plus presentation"
+    },
+    {
+     "obs": 26,
+     "what": "timing props applied to embedded animation"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-shot-props-schema",
+   "title": "Describe a shot as validated data: defaults, overrides, computed duration",
+   "vi": "Mô tả một cảnh bằng dữ liệu có kiểm tra: mặc định, ghi đè, thời lượng tính ra",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Render many variants (format, fps, character, text, audio) from one piece of drawing code, and fail early on bad input.",
+   "steps": [
+    "Declare the shot's parameters with a complete set of defaults.",
+    "Accept overrides as a plain serialisable object, from a file or the command line.",
+    "Merge overrides over defaults at the top level only.",
+    "Validate the merged object against a schema before any frame is rendered.",
+    "Compute derived metadata once: duration from the audio length, size and fps from the requested format.",
+    "Pass the same resolved parameters to every worker.",
+    "Register the same drawing code under several formats instead of branching inside it."
+   ],
+   "why": "Separating data from drawing code makes shots reproducible and comparable, and a single resolution step guarantees all parallel workers agree.",
+   "pitfalls": [
+    "A shallow merge replaces a whole nested object when one of its fields is overridden.",
+    "Resolving parameters inside each worker repeats expensive work and can give different answers.",
+    "Non-serialisable values in the parameters cannot be handed to other processes."
+   ],
+   "tools": [
+    "Remotion: defaultProps, input props, Zod schema, calculateMetadata"
+   ],
+   "params": {
+    "composition_fields": "width, height, fps, durationInFrames",
+    "example": "150 frames at 30 fps = 5 s, registered at 1920x1080 and 1080x1920",
+    "merge": "shallow, overrides win"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 46,
+     "what": "defaults, input props, JSON, same props to select and render"
+    },
+    {
+     "obs": 47,
+     "what": "schema, shallow merge, validation before metadata"
+    },
+    {
+     "obs": 48,
+     "what": "computed duration, size, fps; runs once"
+    },
+    {
+     "obs": 35,
+     "what": "one component registered in two formats"
+    },
+    {
+     "obs": 42,
+     "what": "fps chosen from an input prop"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-chunked-parallel-render",
+   "title": "Render in equal frame-range chunks with identical settings, then join in order",
+   "vi": "Render theo từng đoạn khung bằng nhau với cùng thiết lập, rồi nối theo thứ tự",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Use all cores or several machines for a long film and re-render any range alone.",
+   "steps": [
+    "Resolve the film's length and parameters once in a coordinating process.",
+    "Split the frames into ranges of equal size; only the last may be shorter.",
+    "Give each worker its range, the same parameters and options, and its own output location.",
+    "Find the worker count by measurement; more is not always faster.",
+    "Write frames as an image sequence, lossless only where transparency or exactness is needed.",
+    "Join the chunks in order and add audio once at the end.",
+    "Log time per frame to find slow frames; precompute expensive effects as images."
+   ],
+   "why": "Frame-pure output makes chunks independent, and identical settings per chunk make the joins invisible.",
+   "pitfalls": [
+    "Different options in one chunk show as a seam.",
+    "Encoding compressed audio per chunk can leave artefacts at the joins.",
+    "Too many workers overload memory and crash the render.",
+    "The first frames of each worker are slow because of start-up; do not judge speed from them."
+   ],
+   "tools": [
+    "Remotion: render --frames, --concurrency, --sequence, benchmark",
+    "Remotion: frame-range chunks and chunk concatenation"
+   ],
+   "params": {
+    "frame_ranges": "inclusive, 0 .. durationInFrames - 1",
+    "concurrency_max": "CPU thread count (or a percentage)",
+    "intermediate_format": "JPEG default (faster), PNG for transparency"
+   },
+   "requires": [
+    "code-video-frame-pure-render",
+    "code-video-shot-props-schema"
+   ],
+   "evidence": [
+    {
+     "obs": 52,
+     "what": "equal chunks, identical options, ordered concatenation, audio handling"
+    },
+    {
+     "obs": 50,
+     "what": "frame ranges, concurrency, image sequence, image format"
+    },
+    {
+     "obs": 51,
+     "what": "benchmarking concurrency, GPU effects, slow frames"
+    },
+    {
+     "obs": 36,
+     "what": "determinism enables distributed rendering"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "code-video-audio-driven-params",
+   "title": "Turn audio and word timings into per-frame parameter values and events",
+   "vi": "Biến âm thanh và mốc thời gian của từng từ thành giá trị tham số và sự kiện theo khung",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Sync mouth, accents and on-screen text to the soundtrack without hand timing.",
+   "steps": [
+    "Load the audio once and compute, for each frame, a small spectrum: a power-of-two number of bands, values 0 to 1.",
+    "Index the analysis by the position in the audio, correcting for any offset or trim of the clip.",
+    "Average each frame with its neighbours to stop jitter.",
+    "Compress the low bands (logarithm) before use, since they dominate.",
+    "Map a band or the overall level to a parameter through a clamped range.",
+    "For speech, take word timings in milliseconds, convert to frames, and group words into pages by a maximum page duration; break a page early at a long silence.",
+    "Set the film's duration from the audio length."
+   ],
+   "why": "A per-frame table computed from the audio is itself a pure function of the frame, so audio-driven motion stays compatible with parallel rendering.",
+   "pitfalls": [
+    "Using the timeline frame instead of the audio-relative frame after shifting the clip.",
+    "Driving a mouth directly from raw level without smoothing or a minimum hold makes it chatter.",
+    "Whole-file analysis of a long track in every worker; window it or precompute once."
+   ],
+   "tools": [
+    "Remotion: visualizeAudio, useWindowedAudioData",
+    "Remotion: createTikTokStyleCaptions"
+   ],
+   "params": {
+    "bands": "power of two, e.g. 32 or 64; fewer for lows/mids/highs only",
+    "value_range": "0..1, low frequencies first",
+    "smoothing": "average of previous, current, next frame",
+    "page_grouping": "close a page when its duration exceeds a set number of milliseconds",
+    "ms_to_frame": "round(ms / 1000 * fps) (my formula)"
+   },
+   "requires": [
+    "lipsync-timing-hold-lead-skip"
+   ],
+   "evidence": [
+    {
+     "obs": 53,
+     "what": "per-frame spectrum, power-of-two bands, smoothing, audio-relative frame"
+    },
+    {
+     "obs": 54,
+     "what": "pages from word tokens, silence breaks, ms timings"
+    },
+    {
+     "obs": 48,
+     "what": "duration from the audio file"
+    },
+    {
+     "obs": 28,
+     "what": "audio triggering and sync listed as a course topic"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "joystick-control",
+   "def": "A two-axis handle whose X and Y positions each set the playback position of an assigned pose timeline, so two numbers pose many features at once."
+  },
+  {
+   "name": "blend-state",
+   "def": "A state that mixes several clips at once from a driving number instead of playing one clip."
+  },
+  {
+   "name": "additive-blend",
+   "def": "Stacking several poses over a base, each with its own amount, so independent changes combine."
+  },
+  {
+   "name": "state-machine-layer",
+   "def": "One of several graphs in a state machine that run simultaneously, each with exactly one active state; later layers override earlier ones per property."
+  },
+  {
+   "name": "transition-condition",
+   "def": "A test (value, operator, comparison) that must hold before a state machine may follow a transition."
+  },
+  {
+   "name": "exit-time",
+   "def": "The amount of the current clip, as time or percentage, that must have played before a transition may leave it."
+  },
+  {
+   "name": "solo-switch",
+   "def": "A group in which exactly one child is shown and updated, used to swap skins, views or drawings."
+  },
+  {
+   "name": "ik-constraint",
+   "def": "A solver that rotates the bones of a chain so its end reaches a target, with a strength that blends it against manual rotation."
+  },
+  {
+   "name": "typed-input",
+   "def": "A named boolean, number, trigger or enum through which code controls a rig without touching its states."
+  },
+  {
+   "name": "frame-pure-rendering",
+   "def": "Producing each frame only from its frame number and fixed parameters, so frames can be rendered in any order and in parallel."
+  },
+  {
+   "name": "seeded-random",
+   "def": "A pseudorandom value computed from an explicit seed, identical in every process."
+  },
+  {
+   "name": "fixed-timestep",
+   "def": "Advancing stateful animation in constant time increments so that replaying the same inputs gives the same result."
+  }
+ ],
+ "apply_to_code": [
+  "Head/face 'joystick' in the Python rig: add a control track pair (jx, jy), each -1..1, and two pose tables keyed by control value, e.g. X = [(-1, pose_left), (0, pose_front), (1, pose_right)] for head_yaw, gaze x, hair-mass shift, far-cheek and ear offsets, and Y = [(-1, down), (0, level), (1, up)] for head_pitch, gaze y, brow height. Evaluate params = base + (X_table(jx) - base) + (Y_table(jy) - base), with the two tables owning disjoint parameters. The film then keys two curves where turn.py currently keys head_yaw, head_pitch, gaze and twist separately. The -1..1 range and the 'add both deltas' rule are my convention; the docs only say each axis scrubs a timeline (heuristic, not from source). Past about three-quarter yaw switch to the profile drawing set with a stepped track, on a frame inside the fast part of the turn.",
+  "Layered state machine as a pre-pass, not inside the renderer: layers body, face, eyes/blink, hair-accent. Each layer owns a disjoint subset of the pose/expression parameters; a state is a clip (a function local_frame -> values for that subset); a transition has a condition on inputs, a duration and an optional exit time. The film script is a list of events (frame, input, value), e.g. (48, 'walking', True), (120, 'wave', trigger), (150, 'smile', 0.9). One process replays the events from frame 1 with a fixed step and writes a table frame -> full parameter dict to disk; the parallel render processes only read row f. This is the same pattern the hair simulation already uses (simulate once, look up per frame), and it costs little because no drawing happens in the replay. Merge rule when subsets overlap: the later layer overwrites.",
+  "Blend states on parameter dicts: 1D blend = pick the two clips pinned either side of the driving value v and mix w = (v - v0) / (v1 - v0), always starting from the neutral POSE/EXPR dict so the result depends only on v (linear weight is my assumption). Additive blend = EXPR_base + sum_i a_i * (EXPR_i - EXPR_base) with a_i in 0..1 for smile, frown, surprise and so on, then clamp every parameter to the range on the parameter sheet (eye open 0..1, mouth open 0..1, head angles within their limits). Blend joint angles, never drawn point positions.",
+  "Transitions in frames: duration 0 is a cut between poses, so give pose changes a default of about 0.2 s = 5 frames at 24 fps or 12 at 60 fps (0.2 s is the docs' example; the frame counts are my conversion) with an ease, and express durations in seconds so the 24 and 60 fps outputs match. Use exit time 100% for one-shot gestures so a wave or a take finishes before the body layer returns to idle. Put blinks on their own layer as a one-shot clip that exits, fired by a trigger at times drawn from a seeded generator (2-10 s apart per the existing blink note), and fire an extra one from the body layer's 'turn started' action.",
+  "Frame-pure rule for studio scripts: a frame's drawing may read only (shot description, frame number, cached tables). No module-level value may be changed while drawing a frame. Every random draw gets a seed built from stable names, e.g. random.Random(f'{shot}:{layer}:{i}'), and for hand-drawn wobble held on twos add the held frame number to the seed so both frames of a pair are identical. Do not seed from Python's built-in hash() of a string: it is salted per process, so two render processes would disagree (Python behaviour, not from source); use the string itself as the seed or a crc32/sha digest. Stateful things (spring hair, the state machine) are computed once into a per-frame cache keyed by the same shot description; where possible replace a small stateful settle by a closed-form damped spring of (frame - start).",
+  "Multi-shot film: keep a list of shots [(name, duration_s, transition_in_s)], compute starts by summing durations and subtracting transitions (40 + 60 - 30 = 70 frames in the docs' example), and write shot_at(f) -> (shot, local frame) so each shot's tracks are authored from local frame 0 (the pipeline counts from 1: convert at one place only). During an overlap render both shots for those frames and mix them in the compositing step; trims and speed changes are local = trim + (f - start) * rate. A held ending is the shot evaluated at a fixed local frame.",
+  "Shot description as data: one JSON object per shot with defaults in code, e.g. {name, fps: 24, size: [1080, 1920], duration_s, character, outfit, events: [...], camera: [...], audio, seed}. Merge overrides at the top level, validate types and ranges once in the parent process before any Blender process starts, compute the frame count from the audio length with one ffprobe call in the parent, and pass the resolved JSON file path to every worker. 9:16 and 16:9, or 24 and 60 fps, are then two descriptions that share the drawing code.",
+  "Parallel rendering: split the frame range into equal chunks (only the last shorter), start one Blender process per chunk with the same resolved description and its own output folder, and choose the process count by timing a short range with 2, 4, 6, ... processes rather than using every core. Keep PNG where the compositing step needs alpha. Encode video once from the complete image sequence and add the audio track once at the end with ffmpeg, instead of encoding audio per chunk. Because frames are pure, a fix to frames 300-340 re-renders only that range.",
+  "Audio-driven timing: in the parent process compute a table level[f] from the WAV with numpy (window centred on the frame's time, FFT into 32 or 64 bands, values scaled 0..1, each frame averaged with its two neighbours, low bands log-compressed) and store it next to the shot description. Use it for accents (a small squash on a beat) or as a rough mouth-open value passed through the existing two-frame minimum hold. For dialogue, convert word timings to frames with round(ms / 1000 * fps) and emit them as events for the face layer (mouth shape enum, emphasis trigger); group words into caption pages by a maximum page length for on-screen text.",
+  "What does not transfer, and why. (1) Rive's runtime clock, pointer listeners, hit testing and 'settle' optimisation exist for interactive apps; in a film the only clock is the frame number and the only inputs are the scripted events. (2) A state machine is history-dependent, so it cannot be asked for frame N directly; it has to be replayed or cached, and a blend that mixes onto the previous result must be avoided. (3) Bone weights on Bezier vertices and image meshes solve the problem of deforming fixed artwork; this pipeline regenerates every shape from parameters each frame, so only the ideas of hierarchy, IK targets and partial-follow constraints carry over. (4) Remotion's React components, CSS layout, browser tabs, asset-loading handles, cloud functions and visual editor are specific to rendering web pages; only the frame-pure model, timing arithmetic, props and chunking carry over. (5) Crossfades do not apply to discrete things (mouth shapes, hand drawings, draw order, view switches): those need stepped tracks. (6) Default springs and elastic eases bounce too much for anatomy; they suit props, text and small settles, and do not replace the chain simulation for long hair."
+ ],
+ "open_questions": [
+  "The Rive joystick page does not say how the handle range maps to timeline time (which end is frame 0, whether the centre is the midpoint) or how the X and Y timelines combine when both key the same property; the conventions used in apply_to_code are assumptions.",
+  "Exact weight curve of a 1D blend between two pinned timelines (linear?) and of a transition's mix over its duration are not specified in the pages read.",
+  "No readable source gave numeric parallax offsets per facial feature for a slider-driven head turn (how far the nose, eyes, ears and hair mass shift per degree of yaw); these still have to be derived from the turnaround sheet.",
+  "The lesson contents of School of Motion's Rive Academy courses are behind a paywall; only the public outlines were read, so nothing here is confirmed as their method.",
+  "Godot's AnimationTree documentation (blend spaces, state machine travel) returned HTTP 429 twice and was not read; Unity's page gives no formula for 2D blend weights. A concrete algorithm for blending three or more poses placed in a 2D parameter space is still open.",
+  "What step length to use for the state-machine pre-pass when the same shot is rendered at 24 and at 60 fps: a 1/120 s step divides both evenly, but whether transitions authored in seconds then look identical at both rates needs a test render.",
+  "How to express exit time for a looping clip whose length changes with a speed parameter (walk cycle at varying pace) so that a gesture always starts on a contact pose.",
+  "Remotion's Caption type page returned 404 in its Markdown form, so the exact field names of a caption token were not confirmed.",
+  "Whether a per-frame parameter cache or a full replay in each worker is cheaper for a 1000-frame film was not measured."
+ ]
+}

@@ -138,6 +138,12 @@ leave slivers beside the drawn bang shadows). Check stills at full size in at le
   torso with a sleeve seam instead of an outlined ball; shoulder lifts with a raised arm; flat scarf band that shows
   the neck, one scarf end with a knot hanging down the chest). `GREET_CHAR=sao_anime` rebuilds the old 6-head figure.
   The turn shot keeps `sao_anime`.
+- SELF-REVIEW LOOP before anything is sent (from `studio/`):
+  `../.venv/bin/python review.py run greet 40,96,128,220 --out <dir> [--stills <dir with f<N>.png>]` measures the
+  figure against `memory/cast/style_spec.json` (head units) and cuts every region at native pixel size. Open EACH crop,
+  answer that region's questions, then `review.py verdict <dir> <region|all> pass|fail "note"` and
+  `review.py close <dir>` (exit 1 while a number is out of range, a region is unseen or failed). Tell the user which
+  regions you failed yourself. When she names a new fault, add it as a question to that region in the spec.
 - 60 fps: add `--fps 60` to `range`, `render` or `encode`; every output frame is its own drawing. Rendering is CPU
   only (compositing is 90% of the time), about 2.7 GB RAM per job.
 

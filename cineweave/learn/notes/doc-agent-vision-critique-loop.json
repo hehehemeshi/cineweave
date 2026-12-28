@@ -1,0 +1,1465 @@
+{
+ "source": {
+  "id": "doc:agent-vision-critique-loop",
+  "kind": "doc",
+  "title": "Agents that look at their own output: the generate, look, judge, fix loop with vision models, rubrics, stopping rules and human checkpoints (written web sources)",
+  "channel": "Hugging Face Agents Course and docs, Anthropic engineering articles, LangGraph docs, written guides and paper abstracts on model judges",
+  "url": "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure",
+  "area": "pipeline",
+  "software_seen": "none (written pages read 2026-12-28; code names refer to smolagents, LangGraph, LlamaIndex Workflows, Vertex AI Gen AI evaluation and the Claude API; the DeepLearning.AI course was read from its landing page only)",
+  "pages": [
+   "https://huggingface.co/learn/agents-course/unit1/what-are-agents",
+   "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure",
+   "https://huggingface.co/learn/agents-course/unit1/thoughts",
+   "https://huggingface.co/learn/agents-course/unit1/actions",
+   "https://huggingface.co/learn/agents-course/unit1/observations",
+   "https://huggingface.co/learn/agents-course/unit1/tools",
+   "https://huggingface.co/learn/agents-course/unit2/smolagents/code_agents",
+   "https://huggingface.co/learn/agents-course/unit2/smolagents/tools",
+   "https://huggingface.co/learn/agents-course/unit2/smolagents/vision_agents",
+   "https://huggingface.co/blog/smolagents-can-see",
+   "https://huggingface.co/learn/agents-course/unit2/smolagents/multi_agent_systems",
+   "https://huggingface.co/docs/smolagents/reference/agents",
+   "https://huggingface.co/docs/smolagents/tutorials/building_good_agents",
+   "https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks",
+   "https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph",
+   "https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph",
+   "https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent",
+   "https://huggingface.co/learn/agents-course/unit2/llama-index/workflows",
+   "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+   "https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+   "https://docs.langchain.com/oss/python/langgraph/interrupts",
+   "https://www.langchain.com/blog/reflection-agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "https://claude.com/blog/building-agents-with-the-claude-agent-sdk",
+   "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "https://hamel.dev/blog/posts/llm-judge/",
+   "https://eugeneyan.com/writing/llm-evaluators/",
+   "https://huggingface.co/learn/cookbook/en/llm_judge",
+   "https://arxiv.org/abs/2404.12272",
+   "https://arxiv.org/abs/2303.17651",
+   "https://arxiv.org/abs/2402.11436",
+   "https://arxiv.org/abs/2310.08541",
+   "https://www.deeplearning.ai/short-courses/ai-agents-for-image-and-video-generation/",
+   "https://huggingface.co/docs/transformers/model_doc/siglip",
+   "https://cloud.google.com/blog/products/ai-machine-learning/evaluate-your-gen-media-models-on-vertex-ai/",
+   "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/rubric-metric-details",
+   "https://arxiv.org/abs/2303.11897",
+   "https://arxiv.org/abs/2312.14867",
+   "https://platform.claude.com/docs/en/build-with-claude/vision",
+   "https://huggingface.co/blog/visheratin/vlm-resolution-curse",
+   "https://huggingface.co/learn/agents-course/bonus-unit2/what-is-agent-observability-and-evaluation",
+   "https://arxiv.org/abs/2310.01798"
+  ]
+ },
+ "summary": "Notes from written pages on building an agent that produces a picture or a clip, looks at the result with a vision model, judges it against explicit criteria and repeats until it passes or stops. The Hugging Face Agents Course supplies the mechanics: the thought-action-observation cycle, tools and their descriptions, code agents, images attached to a step as observations, a check function that shows the output to a vision model before the answer is accepted, and graphs with state and conditional edges for loops. Anthropic's articles and the LangGraph docs give the evaluator-optimizer pattern, the rule that verification should be rules first, visual feedback second and a model judge last, and the need for stopping conditions and human checkpoints. Writing on model judges adds how to make the judgement trustworthy: binary verdicts with critiques, one judge per dimension, an 'unknown' option, calibration against a person, and the known failure modes (leniency, self-preference, drifting criteria, details lost to downscaling). The most useful part for this pipeline is the ordering: measure by code, then look at full-resolution crops against a frozen checklist, write a verdict per criterion, fix within a capped number of rounds, and send what remains to the human with the evidence.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An agent is a model that reasons and plans (the 'brain') joined to a set of capabilities it can act with (the 'body', i.e. its tools). A language model on its own only emits text: when a chat product returns a picture, the model has called an image tool. The course lays out a ladder of agency: output that changes nothing, a router, a tool caller, a multi-step agent that decides for itself whether to go round again, and finally one agent starting another. A render-and-check loop sits on the 'multi-step' rung.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/what-are-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The work of an agent is a Thought, Action, Observation cycle that behaves like a while loop: it runs until the goal is met. Thought picks the next step, Action calls a tool with arguments, Observation is the tool's result placed back into the prompt. If the observation reports an error or incomplete data the agent goes round again with a corrected action. The rules of the cycle, the behaviour wanted and the list of tools are all written into the system prompt.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The course lists kinds of thought. Two matter for self-checking: 'goal setting', which means fixing the acceptance criteria before starting the work, and 'self-reflection', which means noticing that an approach failed and changing strategy. Plain step-by-step reasoning (chain of thought) uses no outside information; ReAct interleaves reasoning with tool calls and their results, and is the form suited to tasks that depend on what the environment returns.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/thoughts"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Actions follow 'stop and parse': the model writes the action in a fixed format (JSON or a code block), stops generating, and an outside parser reads it and runs the tool. Stopping hands control back to the program and keeps the output parseable. Code actions can hold loops, conditionals and reusable functions and call libraries directly, but running model-written code is a security risk and needs a sandbox or safeguards.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/actions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An observation is the signal the environment sends back after an action: status and error messages, changed files or data, measured values, API results. The observation phase has three steps: parse the action, execute it, append the result to the context. Whatever is not appended does not exist for the next thought.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/observations"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tool is a function with one clear purpose. A usable tool has a text description, the callable, typed arguments and, where possible, a typed output; these descriptions are placed in the system prompt and are the only thing the model knows about the tool, so they must state exactly what the tool does and what input it expects. A decorator can build the description from the function name, type hints and docstring so that description and code cannot drift apart.",
+   "page": "https://huggingface.co/learn/agents-course/unit1/tools"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A smolagents CodeAgent run: the system prompt and the task are stored as steps; then, repeatedly, the stored steps are turned into chat messages, the model writes a completion, the code action is parsed out and executed, and the result is logged as an ActionStep. Functions registered as step callbacks run at the end of every step. Variables survive from step to step. Code actions are preferred to JSON actions partly because code can hold and pass objects such as images. The full example caps the run at max_steps=10.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/code_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In smolagents a tool is either a decorated function (clear name, type hints, a docstring with an Args section describing every argument) or a Tool subclass with name, description, inputs (type and description per input), output_type and a forward method. Writing the allowed values of an argument into the docstring steers the agent toward valid calls. In the image-generation example the agent first rewrites the user's prompt into a better one and only then calls the image tool.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/tools"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Giving an agent sight, way one: pass images when the run starts (agent.run(task, images=[...])). They are stored with the task and stay available for the whole run. The course tested this with a strong vision-language model (GPT-4o) and warns that the examples need one; the agent in the example is limited to 20 steps.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/vision_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Giving an agent sight, way two: a step callback captures a fresh picture after every step and stores it on that step as its observation image. The browser example waits 1.0 s for the page to settle, takes a PNG screenshot, attaches a copy to the step, and deletes the images of steps two or more behind the current one so that the context does not fill with stale pictures; a text line (the current URL) is appended next to the image.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/vision_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The smolagents vision announcement adds three cautions. Text extracted from a page loses position, colour and icons, which is why the agent needs the picture at all. The screenshot is taken once at the end of a whole code action, so states in between are never seen. And the demo task fails on weaker models: the stronger vision models succeed more often. Its advice is to proceed in several small steps, each followed by a look, instead of one long action.",
+   "page": "https://huggingface.co/blog/smolagents-can-see"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Splitting work between a manager agent and managed agents keeps each agent's memory small (fewer tokens, lower latency and cost) and lets each use a model suited to its role: in the course example a reasoning model manages, a coder model browses, and a vision-capable model is used only for checking the picture.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/multi_agent_systems"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "smolagents accepts final_answer_checks: functions run on the result before it is accepted. The course's check first asserts that the expected image file exists (failing with a message that says exactly what to save and where), then sends the image plus a short summary of the agent's steps to a vision model, asks it to list its reasons first and then answer PASS or FAIL, and raises an exception carrying the feedback when the answer is FAIL; otherwise it returns True. The example prompt tells the judge to be lenient when the plot mostly solves the task, which is a deliberate choice for that demo, not a rule.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/multi_agent_systems"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "smolagents reference: max_steps defaults to 20; final_answer_checks is a list of functions that receive the final answer, the agent's memory and the agent and return a boolean; planning_interval makes the agent insert a planning step every n steps; step_callbacks are called at each step; instructions are added to the system prompt; memory can be replayed step by step for debugging.",
+   "page": "https://huggingface.co/docs/smolagents/reference/agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "smolagents' guide to good agents starts from 'simplest is best': every model call is a chance for an error, so cut the number of calls, merge tools that are always used together into one, and base logic on deterministic functions instead of agent decisions wherever that is possible.",
+   "page": "https://huggingface.co/docs/smolagents/tutorials/building_good_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same guide compares the model to someone shut in a room who only receives notes under the door: it knows nothing that is not in its prompt. Tools should therefore print everything useful, raise errors that name the expected format (the example error spells out the date format to use), and return results as readable sentences with units instead of a bare list of numbers. The test question is how easily a first-time user could correct their own mistake from the tool's output alone.",
+   "page": "https://huggingface.co/docs/smolagents/tutorials/building_good_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Debugging order given by the guide: first try a stronger model; then give more information or more specific instructions (in the task, in the standing instructions, or in the tool description, depending on what the information is about); changing the prompt templates is possible but generally not advised; last, add periodic planning steps, in which no tool is called and the model only updates its list of known facts and its plan (planning_interval=3 in the example; the course uses 4 and 5).",
+   "page": "https://huggingface.co/docs/smolagents/tutorials/building_good_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LangGraph's building blocks: State is a typed dictionary holding everything that must be tracked between steps; a node is a function that receives the state and returns updates to it; an edge joins two nodes; a conditional edge calls a routing function that reads the state and returns the name of the next node (its return type lists the allowed names). START and END are built in; the graph is compiled and then invoked with an initial state.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The course frames a trade between freedom and control. A code agent may call several tools in one action and invent its own procedure, which makes it flexible but less predictable. A graph fixes the sequence and the junctions, and suits tasks whose steps are known in advance, that must keep state between steps, that mix deterministic logic with model calls, or that need a human to step in.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The first-graph example is a fixed workflow, not an agent: read, classify, route by a function that returns one of two labels, then either stop or draft a reply. Its last node does not send anything; it presents the draft to a person for review. Every run can be recorded as a trace through a callback handler, so each node's input and output can be inspected afterwards.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the document-analysis example the vision model is wrapped as a tool: the image file is read, base64-encoded and sent with a short text instruction that says to return only the extracted content; on any exception the tool returns an empty string. The graph loops assistant, tools, assistant until the model answers without requesting a tool. Messages are accumulated, not overwritten, so tool results stay in context across iterations, and parallel tool calls are switched off so that one tool runs per turn.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LlamaIndex Workflows are steps triggered by typed events. A loop is made by letting a step return either the event for the next step or a 'loop' event that sends control back to the same step; branching uses the same union-of-return-types mechanism. A Context object stores values shared by all steps, and a workflow is created with a timeout.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/llama-index/workflows"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LangGraph's evaluator-optimizer example: the state holds the output, the topic, a feedback string and a grade. The evaluator is a model call forced to return a schema with two fields, a grade limited to two literal values and a feedback text. The generator node checks whether feedback exists and, if it does, is asked to produce a new output that takes the feedback into account. A routing function maps the passing grade to END and the failing grade back to the generator. The docs place the pattern where success criteria are clear and several rounds are expected.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A LangGraph graph that reaches its maximum number of steps before any stop condition raises a recursion-limit error. The usual cause is a cycle with no exit; a graph that is merely long can raise the limit through the recursion_limit entry of the invoke config. The loop's own stop rule and this hard limit are two different safeguards.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "LangGraph's interrupt() pauses a graph inside a node, saves the state through a checkpointer under a thread id and hands a payload to the caller; the graph resumes when it is invoked again with a resume command whose value becomes the return value of the interrupt. Documented uses: approve or reject an action, or let a reviewer edit content that then replaces it in state. On resume the node starts again from its first line, so anything done before the interrupt must be safe to repeat.",
+   "page": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Basic reflection is two model calls in a loop: a generator, and a reflector that criticises the output in the role of a teacher. The example stops after a fixed amount of back-and-forth (the code ends when the message list passes 6 entries) and returns the last generation. The stated weakness: the critique is not anchored to anything outside the model, so the final result may be little better than the first draft.",
+   "page": "https://www.langchain.com/blog/reflection-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Reflexion makes the critique more useful by grounding it: the critic must cite outside evidence gathered with tools and must list explicitly what is missing from the answer and what is superfluous. The example caps the loop at 5 iterations. Its weakness is that it follows a single path, so an early mistake colours everything after it. Tree search (generate 5 candidates, score them, keep the best branch) avoids that but depends entirely on the quality of the scores; it suits tasks where tests can do the scoring. All these methods buy quality with extra compute and time.",
+   "page": "https://www.langchain.com/blog/reflection-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anthropic's article separates workflows (model calls arranged along code paths fixed in advance) from agents (the model directs its own steps and tool use) and advises starting with the simplest thing that works. The evaluator-optimizer workflow has one call produce and another assess and return feedback, in a loop. It fits when the criteria are clear and refinement is measurably worth it; the two signs of fit are that the output gets better when a person points out what is wrong, and that a model is able to produce that kind of comment.",
+   "page": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two neighbouring patterns from the same article: prompt chaining can put a programmatic 'gate' between steps that checks the intermediate result before the next step runs; parallelization either splits a job into independent sections (for example one call per aspect being evaluated) or runs the same check several times and votes, with the vote threshold tuned to trade false alarms against misses. Giving each consideration its own call tends to work better than one call that handles all of them.",
+   "page": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "For agents the article requires three controls: at every step the agent must take feedback from the environment (tool results, code execution) as its ground truth about progress; it may pause for human feedback at checkpoints or when stuck; and a stopping condition such as a maximum number of iterations keeps it under control. Autonomy costs more and lets errors compound. On tools: the team spent more effort on tool definitions than on the main prompt, and removed a recurring mistake by changing the tool so the mistake was impossible (always requiring absolute file paths), a mistake-proofing approach the article calls poka-yoke.",
+   "page": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Anthropic's agent-SDK article gives the loop as gather context, take action, verify work, repeat, and ranks three ways to verify. Rules: the best feedback names which rule failed and why (linting is the model case). Visual feedback: render or screenshot the output and give the picture back to the model, checking layout (position and spacing), styling (colours, formatting), content hierarchy and whether anything looks broken or cramped, with the warning that one screenshot shows one viewport only. A second model as judge: for fuzzy criteria only; described as generally not very robust and slow.",
+   "page": "https://claude.com/blog/building-agents-with-the-claude-agent-sdk"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same article on improving an agent: read its failures and ask what it lacked. If it misreads the task, information is missing or hard to find; if it fails at the same thing repeatedly, add a formal rule that detects the failure; if it cannot repair its own errors, give it a more useful tool; if quality wobbles as features are added, build a representative test set. Sub-agents get their own context and return only the relevant findings to the caller.",
+   "page": "https://claude.com/blog/building-agents-with-the-claude-agent-sdk"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Three kinds of grader. Code-based (exact checks, tests, static analysis, outcome checks): fast, cheap, objective, reproducible, easy to debug, but brittle when a valid result differs from what the check expects, and blind to nuance. Model-based (rubric scoring, natural-language assertions, pairwise comparison, several judges): flexible and able to handle open-ended output, but not deterministic, costlier, and in need of calibration against people. Human: the reference standard and the means of calibrating the other two, but slow and expensive. Verdicts can be combined as all-must-pass, as a weighted score over a threshold, or mixed.",
+   "page": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Advice for model-based graders: write a clear structured rubric; grade each dimension with its own isolated judge call; give the judge a way out such as answering 'Unknown' when the evidence is insufficient, which reduces invented grades; calibrate against human experts until disagreements are rare; allow partial credit on multi-part tasks. Grade the outcome, meaning the actual final state, not the path taken and not the agent's own statement that it succeeded.",
+   "page": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Further eval practice from the same article: results vary between runs, so distinguish 'at least one of k tries passes' from 'all k tries pass' (a 75% per-try rate gives about 42% for three passes in a row). Keep capability tests (start hard, low pass rate) apart from regression tests (should stay near 100%), and move a capability test into the regression set once it passes reliably. Start with 20 to 50 cases taken from real failures. Test both cases where a behaviour should occur and cases where it should not. Read the transcripts: graders have bugs too (one benchmark rejected '96.12' because it expected more decimals), and a failure should look fair when a person reads it.",
+   "page": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A practitioner's method for building a model judge starts from one domain expert who gives each example a binary pass or fail on one question (was the desired outcome achieved?) together with a written critique detailed enough for a newcomer to understand. Scales of 1 to 5 are rejected as uncalibrated and not actionable; so is tracking many dimensions at once. About 30 examples are enough to start, continuing until no new failure type appears.",
+   "page": "https://hamel.dev/blog/posts/llm-judge/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same method on validating the judge: the judge prompt cannot be written well before real outputs have been looked at; agreement with the expert is tracked while the prompt is revised (over 90% after three rounds in the case described); because failures are often rare, the rate of true passes and the rate of true failures must be reported separately (a judge that always says pass scores 95% agreement when 5% of cases fail and catches nothing); labelled examples are split so that those used inside the prompt are never those used for measuring; the strongest affordable model is used as judge; the process is repeated after any material change, and people can be reduced to a sample but not removed.",
+   "page": "https://hamel.dev/blog/posts/llm-judge/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A survey of model-evaluator studies: scoring one output directly suits objective questions (is it faithful or not), while comparing two outputs is more reliable for subjective qualities such as tone. Binary outputs are preferred because recall and precision can then be measured. Documented biases: leniency (in one study a model judge averaged 4.7 where people gave 2.9), preference for the item in a given position, preference for longer answers, and preference for the judge's own output (win rates 10% and 25% above what people gave for two models). Small wording changes to the instructions changed the verdicts.",
+   "page": "https://eugeneyan.com/writing/llm-evaluators/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "From the same survey: specific, refined criteria agreed with human annotators most, general criteria least; grading about 20 outputs first helped people sharpen their criteria; a panel of three smaller judges matched people better than one large judge at about a seventh of the cost; and in a consistency-checking study the evaluator recognised over 95% of the good cases but only 30 to 60% of the bad ones, i.e. a judge is much better at confirming a pass than at finding a fault.",
+   "page": "https://eugeneyan.com/writing/llm-evaluators/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A Hugging Face cookbook experiment on judge prompts: with a bare prompt asking for a 0 to 10 score, correlation with human ratings was 0.567 (the two human raters themselves correlated at only 0.563 before disagreeing examples were dropped). Asking for a written evaluation before the score, using a 1 to 4 integer scale and describing what each value means raised it to 0.843. Further tips: give a reference answer when one exists, use an additive scale (one point per atomic criterion met) when the judgement splits into criteria, and request structured output so parsing is trivial. About 30 human-labelled examples are suggested for checking a judge.",
+   "page": "https://huggingface.co/learn/cookbook/en/llm_judge"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A study of people building evaluators names 'criteria drift': criteria are needed to grade outputs, yet grading outputs changes the criteria, and some criteria only arise from the particular outputs seen, so they cannot be completely fixed in advance. Its other point is that evaluators written by a model inherit the model's faults and need validating against human grades themselves.",
+   "page": "https://arxiv.org/abs/2404.12272"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Self-Refine uses one model three ways, generate, give feedback on its own output, and refine using that feedback, repeated, with no training; over 7 tasks the abstract reports roughly 20 points of absolute improvement over one-shot generation by the same model.",
+   "page": "https://arxiv.org/abs/2303.17651"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A study across six models finds that models favour their own output when judging it ('self-bias'). Self-refinement made the text more fluent and understandable while amplifying that bias; a larger model and, above all, accurate feedback from outside reduced the bias and brought real gains. A separate paper (arXiv 2310.01798, abstract read) reports that on reasoning tasks models struggle to correct themselves without external feedback and sometimes get worse.",
+   "page": "https://arxiv.org/abs/2402.11436"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Idea2Img applies the loop to pictures: a multimodal model repeatedly rewrites the prompt for an image generator, looks at the draft images, and gives directional feedback for the next rewrite. Both steps are conditioned on a memory of how that particular generator behaves, built up through the trials. The authors report better images than direct generation in a user preference study.",
+   "page": "https://arxiv.org/abs/2310.08541"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Landing page of the DeepLearning.AI short course 'AI Agents for Image and Video Generation' (with Google; 1 h 34 min; intermediate; 9 video lessons, 6 code examples). Lesson order: introduction; overview of generative media; prompt engineering for image generation; prompt engineering for video generation; evaluation techniques; image generation agent; video generation agent; building a media agent with AI (and a lab); conclusion. Only this page was read; the lessons are video and were not opened.",
+   "page": "https://www.deeplearning.ai/short-courses/ai-agents-for-image-and-video-generation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Claims on the same landing page: evaluation is presented as the main bottleneck because no single correct answer exists to compare with; three evaluation techniques are taught, image-text similarity scores (SigLIP), model-based judges, and structured rubrics; the image agent turns brand guidelines into mock-ups and generates, evaluates and iterates until a quality bar is passed; the video agent plans scenes, makes reference frames, animates them and checks consistency across scenes over time; the finished techniques are packaged as reusable agent skills.",
+   "page": "https://www.deeplearning.ai/short-courses/ai-agents-for-image-and-video-generation/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "SigLIP is an image-text model with separate encoders trained with a pairwise sigmoid loss. In use, each image-text pair gets its own probability (sigmoid of the pair's logit) that the text matches the image, independent of the other candidate texts. The documentation's usage notes: pad texts to the maximum length as in training, and wrap labels in the sentence template 'This is a photo of {label}.' to reproduce the pipeline's results. It gives one number per caption, with no account of which part matched.",
+   "page": "https://huggingface.co/docs/transformers/model_doc/siglip"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Google's rubric-based autorater (Gecko) works in three stages. A language model breaks the generation prompt into the things to verify: entities, their attributes and the relations between them. For each it writes a question with a fixed expected answer (for example 'is the cup steaming?' expecting yes). A model then answers every question from the generated image or video, and the results are aggregated. The output keeps every question, its category and its verdict, so the report says which element was wrong instead of giving one opaque score; the article's argument is that a single score cannot tell why a generation failed.",
+   "page": "https://cloud.google.com/blog/products/ai-machine-learning/evaluate-your-gen-media-models-on-vertex-ai/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Vertex AI's documentation distinguishes adaptive rubric metrics, where a rubric is generated for each prompt and the response is then validated against it, from static ones with a fixed rubric. The two stages can be run separately and a pre-made rubric can be supplied instead of a generated one. The score is the pass rate: the share of rubric items the response passes. The text-to-image and text-to-video metrics turn the prompt into questions and answer them from the media.",
+   "page": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/rubric-metric-details"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "TIFA measures how faithfully a generated image follows its text by generating question-answer pairs from the text and letting a visual question-answering model answer them from the image; it needs no reference image. Its benchmark has 4K texts and 25K questions in 12 categories. Reported finding: generators do well on colour and material and poorly on counting, spatial relations and combining several objects.",
+   "page": "https://arxiv.org/abs/2303.11897"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "VIEScore uses a multimodal model as an explaining judge of generated images without any training. Its rank correlation with human ratings is about 0.4 where two humans reach about 0.45; it is on a par with people for generation tasks, weaker for image-editing tasks, and markedly weaker when run on an open-source model.",
+   "page": "https://arxiv.org/abs/2312.14867"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Claude's vision documentation: an image costs ceil(width/28) x ceil(height/28) visual tokens. Each model has a native limit; larger images are scaled down, keeping aspect ratio, before the model sees them. Newer models (the high-resolution tier) accept up to 2,576 px on the long edge and 4,784 visual tokens; other models 1,568 px and 1,568 tokens. From the table: 1920x1080 is not resized on the high-resolution tier (2,691 tokens) but becomes 1456x819 on the standard tier; 3840x2160 becomes 2576x1449 even on the high-resolution tier; 1000x1000 is never resized.",
+   "page": "https://platform.claude.com/docs/en/build-with-claude/vision"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same documentation, limitations and handling: mistakes are more likely on low-quality, rotated or very small images (under 200 px); coordinates and locations reported by the model are approximate and must be verified; resizing can make small text illegible; context that matters should not be cropped away just to enlarge a detail; when several images are sent, each should be introduced with a short label ('Image 1:', 'Image 2:') so they can be referred to; a request holding more than 20 images falls under a stricter per-image size limit.",
+   "page": "https://platform.claude.com/docs/en/build-with-claude/vision"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A write-up on the 'resolution curse': many vision-language models pass the picture through an encoder with a small fixed input (384x384 in the example) while test images are thousands of pixels wide (4240x2832), so small details vanish. In one example a logo of about 30x90 px inside a 3213x3024 photo was misread until the image was processed as many more crops with more tokens. Looking at crops of the region in question recovers what the whole-image view loses.",
+   "page": "https://huggingface.co/blog/visheratin/vlm-resolution-curse"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The course's bonus unit on observability: a trace is one complete task and spans are its individual steps (a model call, a tool call); latency, cost and errors are tracked per span. Offline evaluation runs the agent on a curated set with known answers and is called the minimum before release; online evaluation watches real use. The two form a loop: failures found in real use are added to the offline set, the agent is improved, and the set is run again. A model can also score outputs automatically as one of the metrics.",
+   "page": "https://huggingface.co/learn/agents-course/bonus-unit2/what-is-agent-observability-and-evaluation"
+  }
+ ],
+ "skills": [
+  {
+   "name": "agent-render-look-measure-fix-loop",
+   "title": "Run generation as a fixed render, measure, look, verdict, fix loop",
+   "vi": "Chạy việc vẽ theo vòng cố định: render, đo, nhìn, phán quyết, sửa",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Use for any frame or shot the agent produces itself: the picture is not 'done' until it has been rendered, measured, looked at and judged against written criteria.",
+   "steps": [
+    "Write down the goal and the acceptance criteria for this frame before generating (see agent-acceptance-criteria-before-render).",
+    "Act: run the code that renders the frame to an image file.",
+    "Observe, part 1: run the code checks on the data and on the image; record every result as text.",
+    "Observe, part 2: look at the rendered image (whole frame, then crops) and answer the checklist questions.",
+    "Write one verdict per criterion; the frame passes only if every blocking criterion passes.",
+    "If something fails, turn the failed criteria into a short fix list, change the parameters or code, and go back to the render step.",
+    "Stop on pass, on the iteration cap, or on no improvement (see agent-iteration-cap-and-stop-rules), then hand over to the human with the evidence."
+   ],
+   "why": "An agent only knows what comes back as an observation; a render that is never looked at is an action without an observation. Fixing the order as a small workflow (generator, evaluator, routing back) makes the checking step impossible to skip, which a free-form agent is prone to do.",
+   "pitfalls": [
+    "Declaring success from the code or the log ('the script ran') instead of from the rendered pixels and the measurements.",
+    "One long action that renders many shots and is looked at once at the end: intermediate states are never seen.",
+    "Letting the loop decide its own order each time; checks get dropped when the context is long."
+   ],
+   "tools": [
+    "evaluator-optimizer workflow",
+    "LangGraph StateGraph with a conditional edge",
+    "smolagents final_answer_checks"
+   ],
+   "params": {
+    "loop_shape": "generate -> evaluate (grade + feedback) -> route: pass = end, fail = back to generate",
+    "accept_rule": "all blocking criteria PASS (binary), no UNKNOWN left unresolved"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "multi-step agent decides whether to go round again; pictures come from tools"
+    },
+    {
+     "obs": 1,
+     "what": "while-loop of thought, action, observation"
+    },
+    {
+     "obs": 3,
+     "what": "action written, generation stops, program runs it"
+    },
+    {
+     "obs": 27,
+     "what": "evaluator-optimizer definition and when it fits"
+    },
+    {
+     "obs": 22,
+     "what": "generator, evaluator, routing function"
+    },
+    {
+     "obs": 30,
+     "what": "gather, act, verify, repeat"
+    },
+    {
+     "obs": 12,
+     "what": "check run before a result is accepted"
+    },
+    {
+     "obs": 18,
+     "what": "fixed graph when the steps are known"
+    },
+    {
+     "obs": 10,
+     "what": "one look per long action misses intermediate states"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-acceptance-criteria-before-render",
+   "title": "Derive a per-shot rubric of yes/no questions from the brief before rendering",
+   "vi": "Lập bảng tiêu chí dạng câu hỏi có/không từ đề bài trước khi render",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Turn a shot description into checkable items, so the evaluation is fixed before the output exists and each failure names an element.",
+   "steps": [
+    "Break the shot brief into entities (who and what is in frame), attributes (pose, outfit, expression, colour, time of day) and relations (who is in front, where the light is, where a hand rests).",
+    "Write one question per item with its expected answer, phrased so that a look at the frame can answer yes or no.",
+    "Add the standing checklist that applies to every frame (anatomy regions, light, proportions) to the shot-specific questions.",
+    "Mark each question as blocking or advisory, and note which ones a code check can answer.",
+    "Store the rubric with the shot; evaluate later against this stored version, not against a list rewritten after seeing the render."
+   ],
+   "why": "A single overall score cannot say what went wrong; per-element questions give verdicts that point at the thing to fix. Fixing the acceptance criteria first is also what the course calls goal setting, and it protects against bending the criteria toward whatever was produced.",
+   "pitfalls": [
+    "Questions that cannot be answered from the picture ('does it feel alive?') mixed in with checkable ones.",
+    "Generating the rubric after looking at the render: it will describe the render.",
+    "Known weak spots of generated images are counting, spatial relations and several objects together: write explicit questions for those."
+   ],
+   "tools": [
+    "Gecko-style prompt decomposition",
+    "adaptive rubric (generated per prompt) plus static rubric (same for every frame)"
+   ],
+   "params": {
+    "question_form": "closed question + expected answer, e.g. 'Is the scarf tail on screen-left of the body? expected: yes'",
+    "score": "pass rate = passed items / all items; blocking items must all pass"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 47,
+     "what": "decompose prompt, question per element, per-question verdicts"
+    },
+    {
+     "obs": 48,
+     "what": "adaptive vs static rubric, pass rate"
+    },
+    {
+     "obs": 2,
+     "what": "goal setting = acceptance criteria first"
+    },
+    {
+     "obs": 49,
+     "what": "question-answer faithfulness; weak categories"
+    },
+    {
+     "obs": 45,
+     "what": "structured rubrics as one of three techniques"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-binary-verdict-per-criterion-with-evidence",
+   "title": "Write a pass/fail verdict with a critique for every criterion",
+   "vi": "Viết phán quyết đạt/không đạt kèm nhận xét cho từng tiêu chí",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Make the judgement actionable and auditable: each criterion gets its own verdict, the reasoning comes before the verdict, and 'cannot tell' is allowed.",
+   "steps": [
+    "For each criterion write first what is visible in the image (the evidence), then the verdict.",
+    "Use three values only: PASS, FAIL, UNKNOWN (the image does not show enough to decide).",
+    "For a FAIL add what is wrong, where (region or crop), and what change would fix it.",
+    "Return the verdicts in a fixed structure (one record per criterion) so that code can route on them.",
+    "Aggregate by rule, not by impression: any blocking FAIL fails the frame; UNKNOWN triggers a closer crop or goes to the human."
+   ],
+   "why": "Binary verdicts force a decision and can be compared with a person's verdicts; numeric scales drift and cannot be acted on. Reasoning before the verdict and a described scale measurably improved agreement with people; an explicit 'unknown' keeps the judge from inventing a grade.",
+   "pitfalls": [
+    "A 1-10 'quality' score: uncalibrated, and the next step cannot be derived from it.",
+    "Verdict first, justification after: the justification then defends the verdict.",
+    "A terse critique ('arm looks off') that the fixing step cannot use.",
+    "Asking the judge to be lenient 'if mostly right' when the goal is a quality bar."
+   ],
+   "tools": [
+    "structured output schema (grade + feedback)",
+    "additive scale: one point per atomic criterion"
+   ],
+   "params": {
+    "verdict_values": "PASS | FAIL | UNKNOWN",
+    "record": "{criterion_id, region, evidence, verdict, fix}",
+    "cookbook_gain": "correlation with humans 0.567 -> 0.843 after reasoning-first, small integer scale, described values (one experiment)"
+   },
+   "requires": [
+    "agent-acceptance-criteria-before-render"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "binary judgement plus detailed critique"
+    },
+    {
+     "obs": 39,
+     "what": "reasoning before score, described scale, additive criteria, structured output"
+    },
+    {
+     "obs": 33,
+     "what": "escape hatch 'Unknown', structured rubric"
+    },
+    {
+     "obs": 22,
+     "what": "grade with literal values plus feedback field"
+    },
+    {
+     "obs": 12,
+     "what": "reasons first, then PASS or FAIL; lenient wording is a demo choice"
+    },
+    {
+     "obs": 37,
+     "what": "binary preferred; leniency bias"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-numeric-gates-before-visual-judge",
+   "title": "Run code checks as gates before any visual judgement",
+   "vi": "Chạy phép kiểm bằng mã làm cổng trước khi đánh giá bằng mắt",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Let deterministic measurement decide everything it can decide; spend the look only on what cannot be measured.",
+   "steps": [
+    "List which criteria are measurable from the data or the pixels (sizes, ratios, order, positions, counts, colours).",
+    "Implement each as a check that fails with a message naming the rule, the measured value and the expected range.",
+    "Run these checks first; if any fails, fix and re-render without doing the visual pass.",
+    "Only when all gates pass, do the visual pass for what is left (shape quality, readability, appeal).",
+    "When the visual pass keeps finding the same kind of fault, turn that fault into a new code check."
+   ],
+   "why": "Code checks are fast, cheap, reproducible and say exactly which rule failed; a model judge is slower, varies between runs and leans toward passing. Fewer model decisions means fewer chances for error, and feedback that names the failed rule is the most useful kind.",
+   "pitfalls": [
+    "A check that is too strict rejects a valid drawing (brittleness): read failures before trusting them.",
+    "Treating passing checks as proof the frame looks right; they cover only what they measure.",
+    "A bug in a check hides or invents failures: give every check a known-good and a known-bad case."
+   ],
+   "tools": [
+    "unit tests on geometry",
+    "programmatic gate between workflow steps",
+    "linter-style rule feedback"
+   ],
+   "params": {
+    "order": "code gates -> visual checklist -> human",
+    "check_message": "rule name + measured value + expected range"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 32,
+     "what": "strengths and weaknesses of code vs model graders"
+    },
+    {
+     "obs": 14,
+     "what": "deterministic functions over agentic decisions"
+    },
+    {
+     "obs": 30,
+     "what": "rules first; model judge least robust"
+    },
+    {
+     "obs": 28,
+     "what": "programmatic gate between steps"
+    },
+    {
+     "obs": 31,
+     "what": "repeated failure becomes a formal rule"
+    },
+    {
+     "obs": 34,
+     "what": "grader bugs; read failures"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-full-resolution-crops-per-region",
+   "title": "Judge details on full-resolution crops, never on a shrunken overview",
+   "vi": "Soi chi tiết trên ô cắt ở độ phân giải gốc, không soi trên ảnh thu nhỏ",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Make sure the pixels the judge sees actually contain the detail being judged (fingers, eye shapes, line ends).",
+   "steps": [
+    "Know the viewer's limit: the long-edge and token limit above which an image is scaled down before the model sees it.",
+    "Use the whole frame only for whole-frame questions (composition, silhouette, where the light comes from).",
+    "For each region on the checklist cut a crop from the original render, sized so it is under the limit and the region fills most of it; leave a margin of surrounding context.",
+    "If the region is very small on screen, render or crop it larger instead of judging a few dozen pixels.",
+    "Send crops one region at a time with a text label saying what the crop shows and where it sits in the frame.",
+    "Do not rely on positions or measurements read off the image by the model; take those from code."
+   ],
+   "why": "Vision models work on a limited pixel budget: an oversized image or a contact sheet is downscaled first, and small details are the first to disappear. Reported errors rise for very small images. A crop puts the full pixel budget on the region in question.",
+   "pitfalls": [
+    "Judging a grid of many frames in one image: each frame arrives at a fraction of its size.",
+    "Cropping so tightly that the context needed to judge (the neck for the head, the arm for the hand) is gone.",
+    "Unlabelled crops: the judge misattributes which body part or which frame it is looking at.",
+    "Trusting a 'looks fine' on a view where the detail was under 200 px."
+   ],
+   "tools": [
+    "PIL crop from the original PNG",
+    "labelled multi-image message"
+   ],
+   "params": {
+    "claude_high_res_tier": "long edge <= 2576 px and <= 4784 visual tokens, else downscaled",
+    "claude_standard_tier": "long edge <= 1568 px and <= 1568 visual tokens, else downscaled",
+    "token_cost": "ceil(w/28) * ceil(h/28)",
+    "small_image_risk": "under 200 px: mistakes more likely",
+    "generic_encoder_example": "384x384 input for a 4240x2832 image"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "tiers, limits, resize table, token formula"
+    },
+    {
+     "obs": 52,
+     "what": "small images, approximate coordinates, labels, keep context"
+    },
+    {
+     "obs": 53,
+     "what": "small details lost; crops recover them"
+    },
+    {
+     "obs": 9,
+     "what": "fresh image attached per step"
+    },
+    {
+     "obs": 20,
+     "what": "image sent with a narrow text instruction"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-one-judge-call-per-dimension",
+   "title": "Judge each region or dimension in its own pass, and repeat doubtful ones",
+   "vi": "Mỗi vùng hoặc mỗi chiều đánh giá một lượt riêng, lượt nào ngờ thì lặp lại",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Stop one global impression from covering up a local fault, and get a steadier verdict on borderline items.",
+   "steps": [
+    "Split the checklist into groups that can be judged independently (one body region, the lighting, the proportions).",
+    "Give each group its own look with only its questions and its crop.",
+    "Keep the groups' verdicts separate until the final aggregation.",
+    "For a borderline or UNKNOWN item, look again (new crop, or a second independent pass) and take the stricter or the majority verdict according to a rule chosen in advance."
+   ],
+   "why": "A call that handles one consideration does better than one call handling all of them, and isolated judges per dimension are the recommended way to use model graders. Repeated independent judgements trade cost for confidence, with the vote threshold setting how many false alarms versus misses are accepted.",
+   "pitfalls": [
+    "One prompt with twenty questions and the whole frame: later questions inherit the mood of the first answers.",
+    "Averaging verdicts across regions, so a broken hand is outvoted by a good face.",
+    "Voting used to rescue a failing item by re-asking until it passes."
+   ],
+   "tools": [
+    "sectioning (parallel aspect checks)",
+    "voting with a threshold",
+    "panel of judges"
+   ],
+   "params": {
+    "vote_rule": "decide before looking: e.g. any FAIL in 2 passes = FAIL for blocking criteria (heuristic, not from source)"
+   },
+   "requires": [
+    "agent-binary-verdict-per-criterion-with-evidence"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "sectioning and voting; one consideration per call"
+    },
+    {
+     "obs": 33,
+     "what": "isolated judge per dimension"
+    },
+    {
+     "obs": 38,
+     "what": "panel of three judges; judges miss faults more than they miss passes"
+    },
+    {
+     "obs": 34,
+     "what": "runs differ; all-of-k is stricter than one-of-k"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-fresh-context-critic",
+   "title": "Critique with a fresh context and ground the critique in outside facts",
+   "vi": "Phê bình bằng ngữ cảnh mới và neo lời phê vào dữ kiện bên ngoài",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Reduce the tendency of a generator to approve its own work, and make critique something that actually improves the next attempt.",
+   "steps": [
+    "Give the critic the image, the rubric and the references, but not the generator's reasoning or its claim that the fix worked.",
+    "Where possible make the critic a separate call or sub-agent with its own context that returns only the verdict table.",
+    "Require the critique to cite something external for each point: a measurement, a rule from the style specification, a reference sheet, the previous render.",
+    "Ask explicitly for what is missing and for what should not be there.",
+    "Compare against the previous iteration side by side when the question is 'did the fix help?'."
+   ],
+   "why": "Critique that rests only on the model's own opinion often leaves the result little better, and models tend to favour their own output; self-refinement was found to polish surface fluency while amplifying that bias. Accurate external feedback is what reduced it. Grading the actual outcome instead of the agent's report is the same rule seen from the evaluation side.",
+   "pitfalls": [
+    "The same context that just wrote 'fixed the shoulder' being asked 'is the shoulder fixed?'.",
+    "A critic persona with no references: fluent, confident, ungrounded comments.",
+    "Following a single line of revisions after an early wrong diagnosis; go back to the last good version instead."
+   ],
+   "tools": [
+    "sub-agent with isolated context",
+    "Reflexion-style grounded critique",
+    "pairwise before/after comparison"
+   ],
+   "params": {
+    "critique_must_list": "missing elements + superfluous elements + source of each claim"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 25,
+     "what": "ungrounded reflection may barely improve"
+    },
+    {
+     "obs": 26,
+     "what": "citations, missing and superfluous; single-path weakness"
+    },
+    {
+     "obs": 42,
+     "what": "self-bias amplified by self-refine; external feedback helps"
+    },
+    {
+     "obs": 37,
+     "what": "self-preference in win rates; pairwise for subjective qualities"
+    },
+    {
+     "obs": 31,
+     "what": "sub-agents with their own context"
+    },
+    {
+     "obs": 33,
+     "what": "grade the outcome, not the agent's statement"
+    },
+    {
+     "obs": 11,
+     "what": "separate model used only for the picture check"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-iteration-cap-and-stop-rules",
+   "title": "Give the loop a cap, a no-progress rule and an escalation path",
+   "vi": "Đặt trần số vòng lặp, luật dừng khi không tiến triển và đường chuyển cho người",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Keep a self-correcting loop from running forever, oscillating, or quietly lowering its bar to get out.",
+   "steps": [
+    "Set a maximum number of render-evaluate rounds per frame before starting.",
+    "Count rounds in the loop state; the routing step reads the counter as well as the verdicts.",
+    "Stop with success when all blocking criteria pass.",
+    "Stop with 'stuck' when the set of failing criteria has not shrunk since the previous round, or when a fix for one criterion breaks another that had passed.",
+    "On cap or stuck: keep the best version so far, write down what still fails and what was tried, and hand it to the human instead of continuing.",
+    "Keep a separate hard limit in the runner as a backstop against a loop that never reaches its own stop rule."
+   ],
+   "why": "Sources agree that loops need an explicit stopping condition such as a maximum number of iterations; errors compound and cost grows with every round. Published examples use small fixed caps. Pausing for a person when blocked is part of the pattern, not a failure of it.",
+   "pitfalls": [
+    "No counter in the state: the only stop is the framework's step limit, which ends in an error and loses the result.",
+    "Passing by exhaustion: the last version is returned as if accepted when the cap is hit.",
+    "Relaxing a criterion inside the loop so that the frame passes."
+   ],
+   "tools": [
+    "max_steps / max iterations",
+    "recursion limit as backstop",
+    "interrupt for human review"
+   ],
+   "params": {
+    "caps_seen_in_examples": "basic reflection example stops once the message list passes 6 entries (about 3 rounds, reader's reading); Reflexion example 5; smolagents max_steps default 20, examples 10-20",
+    "suggested_cap_per_frame": "3 fix rounds, then escalate (heuristic, not from source)"
+   },
+   "requires": [
+    "agent-render-look-measure-fix-loop"
+   ],
+   "evidence": [
+    {
+     "obs": 29,
+     "what": "maximum iterations; pause for human when blocked; compounding errors"
+    },
+    {
+     "obs": 25,
+     "what": "fixed number of rounds"
+    },
+    {
+     "obs": 26,
+     "what": "cap of 5"
+    },
+    {
+     "obs": 13,
+     "what": "max_steps default 20"
+    },
+    {
+     "obs": 23,
+     "what": "hard step limit and cycles without exit"
+    },
+    {
+     "obs": 21,
+     "what": "loop event back to the same step; timeout"
+    },
+    {
+     "obs": 24,
+     "what": "pause and resume with a person's answer"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-feedback-into-next-attempt",
+   "title": "Carry the failed criteria into the next attempt as specific, limited changes",
+   "vi": "Đưa các tiêu chí chưa đạt vào lần thử sau thành thay đổi cụ thể và có giới hạn",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Make each round of the loop respond to the last verdict instead of regenerating blindly.",
+   "steps": [
+    "Keep the feedback in the loop's state next to the current output; the generating step reads it first.",
+    "Translate each FAIL into the parameter or code location responsible, using the measured value where there is one.",
+    "Change only what the failed criteria call for; leave passing regions untouched.",
+    "Record the change made (what, from, to) alongside the round number.",
+    "After re-rendering, re-run all gates and re-check the criteria that passed before as well as the ones that failed.",
+    "Keep a short memory of what this generator tends to get wrong and which fixes worked, and read it at the start of the next job."
+   ],
+   "why": "In the evaluator-optimizer pattern the generator is explicitly given the evaluator's feedback; without it the second attempt is a second draw from the same distribution. Small steps each followed by an observation are easier to diagnose than one large change, and a memory of the generator's quirks is what made iterative image refinement work.",
+   "pitfalls": [
+    "Rewriting the whole drawing routine in response to one failed region.",
+    "Re-checking only the failed criterion, so regressions elsewhere go unseen.",
+    "Feedback kept only in conversation and lost when context is trimmed."
+   ],
+   "tools": [
+    "state field for feedback",
+    "change log per iteration"
+   ],
+   "params": {
+    "change_log_record": "{round, criterion_id, parameter, old, new, result}"
+   },
+   "requires": [
+    "agent-binary-verdict-per-criterion-with-evidence"
+   ],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "generator checks for feedback and uses it"
+    },
+    {
+     "obs": 17,
+     "what": "state holds what must be tracked between steps"
+    },
+    {
+     "obs": 43,
+     "what": "feedback plus memory of the generator's characteristics"
+    },
+    {
+     "obs": 41,
+     "what": "feedback then refine, repeated"
+    },
+    {
+     "obs": 10,
+     "what": "several small steps, each followed by a look"
+    },
+    {
+     "obs": 4,
+     "what": "what is not appended does not exist for the next thought"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-calibrate-judge-against-human",
+   "title": "Calibrate the visual judge against the human reviewer's verdicts",
+   "vi": "Hiệu chỉnh mắt đánh giá của agent theo phán quyết của người duyệt",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Find out whether the agent's own PASS means what the reviewer means by acceptable, and tighten the checklist until it does.",
+   "steps": [
+    "Collect frames the reviewer has already judged, with the reviewer's reason for each rejection; include accepted frames as well as rejected ones.",
+    "Run the agent's checklist on them without showing the reviewer's verdicts.",
+    "Count separately how many of the reviewer's rejections the checklist caught and how many of the reviewer's acceptances it passed.",
+    "For every rejection the checklist missed, add or sharpen a criterion so that it would have been caught.",
+    "Keep a few of these frames out of the tuning and use them only for measuring.",
+    "Repeat after any change to the drawing style, the checklist or the viewing model."
+   ],
+   "why": "Model judges lean toward passing and are much better at confirming good cases than at finding bad ones, so overall agreement hides the number that matters: the share of real faults caught. Judges need calibration against people, and a person's critiques are what the criteria should be built from.",
+   "pitfalls": [
+    "Reporting only agreement when most frames pass anyway.",
+    "Tuning the checklist on the same frames used to measure it.",
+    "Assuming the developer's taste stands in for the reviewer's.",
+    "Skipping recalibration after switching the viewing model."
+   ],
+   "tools": [
+    "labelled set of past reviews",
+    "true-pass and true-fail rates"
+   ],
+   "params": {
+    "starting_set": "about 30 judged examples (20-50 across sources)",
+    "always_pass_trap": "with 5% failures an always-pass judge reaches 95% agreement and catches nothing",
+    "leniency_example": "model judge mean 4.7 vs human 2.9 in one study",
+    "missed_faults": "evaluator caught only 30-60% of bad cases in one study"
+   },
+   "requires": [
+    "agent-binary-verdict-per-criterion-with-evidence"
+   ],
+   "evidence": [
+    {
+     "obs": 36,
+     "what": "separate pass and fail rates; split of labelled examples; repeat after changes"
+    },
+    {
+     "obs": 35,
+     "what": "one expert, critiques, about 30 examples"
+    },
+    {
+     "obs": 37,
+     "what": "leniency and other biases"
+    },
+    {
+     "obs": 38,
+     "what": "specific criteria agree best; faults caught at 30-60%"
+    },
+    {
+     "obs": 39,
+     "what": "about 30 labelled examples to check a judge"
+    },
+    {
+     "obs": 32,
+     "what": "humans calibrate model graders"
+    },
+    {
+     "obs": 50,
+     "what": "model judge about 0.4 vs human-human 0.45"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-freeze-checklist-guard-criteria-drift",
+   "title": "Freeze the checklist during a run and change it only between runs",
+   "vi": "Khoá bảng tiêu chí trong một lượt chạy, chỉ sửa giữa các lượt",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Let criteria improve from what is seen without letting them slide toward whatever the generator produces.",
+   "steps": [
+    "Keep the checklist as a versioned file, each item with an id, a question, a pass condition and whether it is blocking.",
+    "During a render-fix loop evaluate against one fixed version.",
+    "When looking at outputs suggests a new criterion or a clearer wording, note it separately instead of applying it mid-loop.",
+    "Between runs, review the notes, update the checklist, bump the version, and re-evaluate the frames judged under the old version.",
+    "Never delete or loosen a blocking item because a frame cannot pass it; send that conflict to the human."
+   ],
+   "why": "Grading outputs legitimately changes what one thinks the criteria are, and some criteria only appear after seeing particular outputs. If that change happens inside the loop, the evaluator is no longer an independent check, and small wording changes alone shift verdicts.",
+   "pitfalls": [
+    "Rewording a criterion in the same round in which it failed.",
+    "Criteria so general ('good anatomy') that any render can be argued to pass.",
+    "Different frames of one shot judged under different checklist versions."
+   ],
+   "tools": [
+    "versioned checklist file",
+    "list of pending criteria"
+   ],
+   "params": {
+    "checklist_item": "{id, region, question, pass_condition, blocking, how: code|look|human}"
+   },
+   "requires": [
+    "agent-acceptance-criteria-before-render"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "criteria shaped by grading; depend on outputs seen"
+    },
+    {
+     "obs": 36,
+     "what": "prompt cannot be written before seeing data; repeat the process"
+    },
+    {
+     "obs": 38,
+     "what": "specific criteria; grading about 20 first refines them"
+    },
+    {
+     "obs": 37,
+     "what": "wording changes verdicts"
+    },
+    {
+     "obs": 34,
+     "what": "balanced cases; fair-looking failures"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "agent-human-checkpoint-and-handoff",
+   "title": "Put human checkpoints in the loop and hand over evidence, not a claim",
+   "vi": "Đặt điểm dừng cho người duyệt và giao bằng chứng thay vì lời khẳng định",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Decide what the agent may accept on its own and what must wait for a person, and make the person's review quick.",
+   "steps": [
+    "List in advance which decisions are the reviewer's: taste and appeal, style direction, any change to the criteria, final approval.",
+    "Pause at fixed points (for example after the first approved key frame and before a long render) instead of only at the end.",
+    "At a pause, present everything needed on one page: the frame, the crops, the verdict table, the measurements, what changed since last time and what is still UNKNOWN or failing.",
+    "Ask a question that can be answered directly: approve, reject with a reason, or edit a value.",
+    "Store the answer and the reason; feed the reason into the checklist and the tests before continuing.",
+    "Make the step before a pause safe to repeat, since resuming may run it again."
+   ],
+   "why": "Agents are expected to return to the person for judgement and to pause at checkpoints; human review stays the reference that automated graders are calibrated against and cannot be removed, only reduced to the cases that need it. Review is faster and more reliable when all context is in front of the reviewer.",
+   "pitfalls": [
+    "Reporting 'all checks passed' without the pictures.",
+    "Asking for approval only after an expensive full render.",
+    "Losing the reviewer's reason, so the same fault returns in the next shot."
+   ],
+   "tools": [
+    "LangGraph interrupt() with a checkpointer",
+    "review page with crops and verdict table"
+   ],
+   "params": {
+    "handoff_contents": "frame + region crops + per-criterion verdicts + measurements + change log + open items"
+   },
+   "requires": [
+    "agent-iteration-cap-and-stop-rules"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "pause, payload, resume; approve or edit; re-run on resume"
+    },
+    {
+     "obs": 29,
+     "what": "human checkpoints"
+    },
+    {
+     "obs": 19,
+     "what": "last node presents the draft for review"
+    },
+    {
+     "obs": 35,
+     "what": "frictionless review, critique per judgement"
+    },
+    {
+     "obs": 36,
+     "what": "people reduced to a sample, not removed"
+    },
+    {
+     "obs": 32,
+     "what": "human grading as the reference"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-vision-observation-in-step-memory",
+   "title": "Attach the fresh render to the step that produced it and drop stale images",
+   "vi": "Gắn ảnh render mới vào đúng bước tạo ra nó và bỏ ảnh cũ",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep what the agent 'sees' in step with the current state of the work without filling its context with old pictures.",
+   "steps": [
+    "After each render action, load the output image and add it to that step's observation, together with a text line (file, frame number, what was changed).",
+    "Wait until the output is complete before capturing it.",
+    "Keep the latest image and, when comparing, the one before it; remove older images from context but keep their text verdicts.",
+    "Label every image so that verdicts written later can refer to it unambiguously.",
+    "Take a look after each small action instead of once after a long script."
+   ],
+   "why": "Images are large; the course example deliberately clears screenshots older than two steps to keep processing lean, while the text record of what was found stays. An observation taken only at the end of a long action hides the intermediate states.",
+   "pitfalls": [
+    "Judging from an image of an earlier round because several similar pictures are in context.",
+    "Dropping the verdict text along with the image.",
+    "Capturing before the file has finished writing."
+   ],
+   "tools": [
+    "smolagents step_callbacks",
+    "observation images on an ActionStep"
+   ],
+   "params": {
+    "keep_images_for_steps": "current and previous (older than current-2 removed in the example)",
+    "settle_wait": "1.0 s in the browser example"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 9,
+     "what": "callback, wait, attach, remove old images"
+    },
+    {
+     "obs": 8,
+     "what": "images given at start stay for the run"
+    },
+    {
+     "obs": 6,
+     "what": "callbacks run at the end of each step"
+    },
+    {
+     "obs": 10,
+     "what": "screenshot only at end of a whole action"
+    },
+    {
+     "obs": 52,
+     "what": "label each image"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-tool-descriptions-and-actionable-errors",
+   "title": "Write render and check tools so their output tells the agent how to fix the problem",
+   "vi": "Viết công cụ render và kiểm tra sao cho đầu ra chỉ cho agent cách sửa",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Shorten the loop by making every tool result self-explanatory and every likely mistake hard to make.",
+   "steps": [
+    "Give each tool one purpose, typed arguments and a docstring that states formats, units and allowed values.",
+    "Have checks report in sentences: which rule, measured value with unit, expected range, which object.",
+    "Make errors say what input was expected, not only that something failed.",
+    "Remove recurring mistakes by design: fixed argument forms, absolute paths, enumerated options.",
+    "Merge steps that are always run together into one tool call.",
+    "Try the tools on many inputs and read where the agent misuses them, then revise the descriptions."
+   ],
+   "why": "The model knows a tool only through its description and its output. Teams report that effort on tool definitions paid off more than effort on the main prompt, and that redesigning a tool so an error cannot occur works better than warning against it.",
+   "pitfalls": [
+    "A check that returns False with no reason.",
+    "A bare list of numbers as output with no names or units.",
+    "Two tools whose descriptions overlap so the agent picks the wrong one."
+   ],
+   "tools": [
+    "@tool docstrings with Args",
+    "poka-yoke arguments"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "description, typed arguments, generated from code"
+    },
+    {
+     "obs": 7,
+     "what": "Args section, allowed values"
+    },
+    {
+     "obs": 15,
+     "what": "print useful detail, errors name expected format, readable output"
+    },
+    {
+     "obs": 29,
+     "what": "tool effort and mistake-proofing with absolute paths"
+    },
+    {
+     "obs": 14,
+     "what": "merge tools, fewer calls"
+    },
+    {
+     "obs": 16,
+     "what": "tool-specific guidance belongs in the tool description"
+    },
+    {
+     "obs": 12,
+     "what": "assert message says what to save and where"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-failure-to-regression-test",
+   "title": "Turn every fault the reviewer finds into a permanent check",
+   "vi": "Biến mỗi lỗi người duyệt tìm ra thành một phép kiểm lâu dài",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Make sure a fault found once by a person is found by the pipeline ever after.",
+   "steps": [
+    "When the reviewer rejects a frame, write the fault as a criterion with a pass condition.",
+    "If it can be measured, add a code test that fails on the rejected version and passes on the corrected one.",
+    "If it can only be seen, add a checklist question and keep the rejected frame as a labelled example of FAIL.",
+    "Add the opposite case too (a frame where the feature is correct) so the check is not one-sided.",
+    "Keep new, still-failing targets apart from the regression set that must always pass; move a target into the regression set once it passes reliably."
+   ],
+   "why": "Evaluation is a loop in which failures seen in real use are added to the offline set. A repeated failure calls for a formal rule, and a test per fix keeps the fix from being undone. One-sided checks push the generator to overdo the feature.",
+   "pitfalls": [
+    "Fixing the frame but not adding the check.",
+    "A regression test written only from the corrected frame, never shown to fail on the faulty one.",
+    "Mixing aspirational tests with must-pass tests so the suite is always red."
+   ],
+   "tools": [
+    "unit tests",
+    "labelled example frames",
+    "capability vs regression suites"
+   ],
+   "params": {
+    "starter_size": "20-50 cases drawn from real failures"
+   },
+   "requires": [
+    "agent-numeric-gates-before-visual-judge"
+   ],
+   "evidence": [
+    {
+     "obs": 54,
+     "what": "failures from use go into the offline set"
+    },
+    {
+     "obs": 31,
+     "what": "repeated failure becomes a formal rule"
+    },
+    {
+     "obs": 34,
+     "what": "capability vs regression, 20-50 cases, both-sided cases"
+    },
+    {
+     "obs": 36,
+     "what": "write a test per fix; repeat after changes"
+    },
+    {
+     "obs": 32,
+     "what": "code-based checks are reproducible"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "agent-choose-evaluator-by-criterion-type",
+   "title": "Pick the kind of evaluator from the kind of criterion",
+   "vi": "Chọn loại bộ đánh giá theo loại tiêu chí",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Avoid using a vision judge for what a ruler can do, or a similarity score for what needs a close look.",
+   "steps": [
+    "Measurable facts (lengths, ratios, order, angles, colours): code check.",
+    "'Is the described content present at all?': an image-text similarity score or a rubric question on the whole frame; treat it as a coarse gate.",
+    "Presence and correctness of named elements, attributes and relations: rubric questions answered from the image, one verdict each.",
+    "Subjective qualities (appeal, which of two versions reads better): compare two images side by side, then leave the final word to the human.",
+    "Consistency across frames of a shot: compare frames with each other, not each frame with the brief."
+   ],
+   "why": "Direct yes/no scoring suits objective questions and pairwise comparison suits subjective ones. A similarity model gives one number per caption with no indication of which part matched, while rubric methods report the failed element. Model judges reach roughly the agreement that two people reach with each other on image generation, which is useful but not decisive.",
+   "pitfalls": [
+    "Reading a high similarity score as proof that details are right.",
+    "Asking a model for an absolute appeal score.",
+    "Checking each frame alone and missing a costume or proportion change between frames."
+   ],
+   "tools": [
+    "SigLIP-style image-text score",
+    "rubric questions (Gecko, TIFA style)",
+    "pairwise comparison"
+   ],
+   "params": {
+    "viescore_agreement": "about 0.4 rank correlation with humans vs 0.45 between humans"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "course outline: evaluation techniques taught before the image and video agents (landing page only)"
+    },
+    {
+     "obs": 45,
+     "what": "three techniques: similarity, model judge, rubric; temporal consistency for video"
+    },
+    {
+     "obs": 46,
+     "what": "independent per-pair probability, one number"
+    },
+    {
+     "obs": 47,
+     "what": "per-element verdicts vs one opaque score"
+    },
+    {
+     "obs": 37,
+     "what": "direct scoring for objective, pairwise for subjective"
+    },
+    {
+     "obs": 32,
+     "what": "code vs model vs human"
+    },
+    {
+     "obs": 50,
+     "what": "agreement level; weaker on editing"
+    },
+    {
+     "obs": 49,
+     "what": "counting, spatial relations and composition are weak spots"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "thought-action-observation-cycle",
+   "def": "The agent loop in which the model decides a step, a tool executes it, and the result is appended to the context, repeated until the goal is met."
+  },
+  {
+   "name": "evaluator-optimizer-loop",
+   "def": "A workflow in which one call produces an output and another judges it against criteria and returns feedback, routed back to the producer until the judge accepts."
+  },
+  {
+   "name": "grounded-critique",
+   "def": "Criticism that cites something outside the critic's own opinion (a measurement, a rule, a reference, a tool result), as opposed to free reflection."
+  },
+  {
+   "name": "final-answer-check",
+   "def": "A validation function run on an agent's result before it is accepted; it returns true or raises with feedback, and may itself call a vision model."
+  },
+  {
+   "name": "rubric-verdict",
+   "def": "One pass/fail answer to one closed question about the output; the set of verdicts, not a single score, is the evaluation, and the score is the pass rate."
+  },
+  {
+   "name": "code-based-vs-model-based-grader",
+   "def": "Deterministic checks are cheap and exact but brittle; model judges handle open-ended qualities but vary and need calibration against people."
+  },
+  {
+   "name": "judge-leniency",
+   "def": "The tendency of a model judge to pass or score highly, so that it confirms good outputs far more reliably than it detects faulty ones."
+  },
+  {
+   "name": "self-bias",
+   "def": "A model's preference for its own output when asked to evaluate it, which self-refinement can amplify."
+  },
+  {
+   "name": "criteria-drift",
+   "def": "The shifting of evaluation criteria while outputs are being graded, because seeing outputs changes what the grader thinks the criteria are."
+  },
+  {
+   "name": "stopping-condition",
+   "def": "An explicit rule that ends a loop: success, a maximum number of iterations, no progress, or a hand-over to a person."
+  },
+  {
+   "name": "human-in-the-loop-checkpoint",
+   "def": "A planned pause at which the saved state is shown to a person whose approval or edit is needed before the loop continues."
+  },
+  {
+   "name": "vision-pixel-budget",
+   "def": "The limit on resolution or visual tokens a vision model processes; larger images are downscaled first, so small details must be shown as crops."
+  }
+ ],
+ "apply_to_code": [
+  "Loop order for one key frame, fixed in code and not left to choice: (1) build the drawing from the JSON profile and pose table; (2) run the geometry unit tests that concern this frame on the built data; (3) render the PNG; (4) run pixel checks on the PNG; (5) look at the full frame, then at each region crop, answering the checklist; (6) write the verdict table; (7) if any blocking item fails, edit the profile values or the drawing code and return to (1). Steps (2) and (4) are gates: if they fail, skip (5) and fix first.",
+  "Numeric checks before the look, each returning a sentence with rule, measured value and expected range: proportions in head units (total height, shoulder line, elbow, wrist, crotch, knee as multiples of head height against the character profile); neck width and shoulder width as fractions of head width; arm segment lengths equal left and right and constant across frames; fill and line draw order per layer (near arm above torso, far arm below); the angle from each lit form to the visible light source against the side on which its highlight and shadow were drawn; shadows falling away from the source. Whatever the unit tests already measure is not re-judged by eye.",
+  "Fixed visual checklist per region, the same ids on every frame, each answered PASS / FAIL / UNKNOWN with one line of evidence. Neck: does it attach under the skull and behind the jaw, with both sides reaching the shoulders? Shoulders: are both ends at one consistent slope and does the far shoulder narrow with the view? Arms: do upper and lower arm read as two tapered segments meeting at an elbow, with no detached or overlapping outline? Hands: thumb on the correct side, the hand reading as one shape with the forearm entering the wrist? Face: features on the centre line for this head angle, far eye narrower in three-quarter view? Hair: does the mass sit on the skull with a hairline, with no gap between hair and head? Light: is every highlight on the side facing the visible lamp, lantern or window, and is no form lit from a source that is not in the scene? Proportions: does the figure read at the head count in the profile next to the reference sheet?",
+  "Crops at full resolution: a 1080x1920 frame has 39 x 69 = 2,691 visual tokens on Claude's formula and is shown unscaled only to high-resolution-tier models; a standard-tier viewer receives it at about 819x1456 (the documented table gives the landscape case 1920x1080 -> 1456x819; the portrait figure is the same rule applied by the reader). A 2x2 sheet of four such frames (2160x3840) is reduced to about 1449x2576 even on the high-resolution tier, so each frame arrives at roughly two-thirds scale (derived by the reader from the documented resize rule). Therefore: full frame only for composition and light direction; one crop per region cut from the original PNG, at most about 1500 px on the long edge, with a margin of context around the region (heuristic margin about 15-20% of the crop, not from source); if the region is under about 200 px on screen, render that region larger or enlarge the crop with nearest or Lanczos scaling before looking (enlarging is the reader's workaround, not from source). Label each crop in text: frame number, region, where it sits.",
+  "Verdict record written to a file per frame and per round, never only in conversation: {frame, round, checklist_version, criterion_id, region, how: 'code'|'look', measured, expected, evidence, verdict, fix}. The routing rule reads this file: all blocking verdicts PASS means accept; any FAIL means fix; any UNKNOWN means take a closer crop once, and if still UNKNOWN mark it for the human. Do not compute an overall 'quality score'.",
+  "Fixes are parameter edits in the JSON profile or pose table where one exists, and code edits only when no parameter covers the fault. One round changes only what the failed criteria name; the change log records {round, criterion_id, parameter, old, new}. After re-rendering, run every gate again and re-look at all regions touched by the change plus their neighbours, not just the failed item, so a repaired shoulder that breaks the sleeve is caught.",
+  "Cap and stop rules: at most 3 fix rounds per key frame (heuristic, not from source; the loop examples read stop after about 3 rounds or cap at 5). Stop early as 'stuck' if the set of failing criteria is the same as in the previous round, or if a round turns a previous PASS into a FAIL twice. On cap or stuck, keep the best round by count of blocking passes, do not relabel it as accepted, and hand it over with the list of what still fails and what was tried.",
+  "Critic separation: after a fix, the look is done from the PNG and the checklist alone, without re-reading the reasoning that led to the fix. For blocking regions that have failed before, show the previous and the new crop side by side, labelled, and answer 'which one meets criterion X?' before answering the absolute question. Where sub-agents are available, give one the crops, the checklist and the reference sheet and take back only its verdict table.",
+  "For a shot, not just a frame: run the full loop on the key frames first; then sample the in-between frames and compare them with each other for consistency (segment lengths, head count, costume parts present, light side unchanged). A rendered frame is looked at after each change to the shot, never only after the whole sequence has rendered.",
+  "What still goes to the human reviewer: (a) appeal, style and whether the drawing reaches the intended art standard, which no source claims a model judge settles; (b) acting and timing choices; (c) every UNKNOWN left after a closer crop and every frame that hit the cap; (d) any proposal to add, reword or relax a checklist item; (e) final approval before a long render. The hand-over is one page: frame, region crops, verdict table, measurements, change log, open items, with a question that can be answered by approve, reject plus reason, or a value. Each rejection reason becomes a new test or checklist item, with the rejected frame kept as a labelled FAIL example and an accepted frame as its PASS counterpart."
+ ],
+ "open_questions": [
+  "The lessons of the DeepLearning.AI course are video and were not read: the actual rubric wording, the similarity thresholds used with SigLIP and the number of iterations its agents allow are unknown. Only the public outline is recorded.",
+  "No source read measures how well a vision-language model detects drawing faults in flat-colour 2D character art (a broken wrist, a neck set wrong, light on the wrong side). The agreement figures found are for photographic or general generated images; the catch rate on this pipeline's frames has to be measured against the reviewer's own rejections.",
+  "What crop size and enlargement give the most reliable verdicts on thin outlines and small shapes such as fingers and eyelashes was not found in any source; the crop sizes in apply_to_code come from the documented resize limits plus heuristics.",
+  "How many repeated looks are needed for a stable verdict on a borderline criterion, and whether a stricter-of-two or a majority-of-three rule is better for anatomy faults, is not given by the sources.",
+  "Which of the reviewer's criteria can be stated as closed questions at all: an overall quality bar and style consistency across a film need to be decomposed with the reviewer into checkable items, or kept as human-only.",
+  "Temporal checks for animation (flicker, popping parts, volume changes between frames) were only named on the course landing page; no written method for model-based judging of frame sequences was read. Code checks on the pose data are the available substitute.",
+  "The summarised LangGraph evaluator-optimizer example shows no iteration counter; whether current LangGraph offers a built-in per-loop cap other than the recursion limit was not confirmed (the default value of that limit was not stated on the page read)."
+ ]
+}
