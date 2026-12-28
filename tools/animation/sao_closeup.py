@@ -3,8 +3,8 @@ from cineweave.animation.character import cast
 from cineweave.animation.core import char, gpkit as gk
 cid=sys.argv[1]; out=sys.argv[2]
 F=dict(turn=0.0,yaw=0.0,far_mid=1.0,near_mid=1.0)
-P=[dict(F,arm_f=(-66,-80),arm_n=(-114,-100)), dict(F,arm_f=(-66,-80),arm_n=(168,132)), dict(F,arm_f=(28,48),arm_n=(152,132)), dict(F,arm_f=(-55,-118),arm_n=(-114,-100))]
-gk.setup_scene(2400,1300,frames=(1,1),frame_width=12.0,bg="#f3ead8",samples=8)
+P=[dict(F,arm_f=(-66,-80),arm_n=(-114,-100)), dict(F,arm_f=(-66,-80),arm_n=(162,112)), dict(F,arm_f=(22,68),arm_n=(158,112)), dict(F,arm_f=(-22,-138),arm_n=(-158,-42))]
+gk.setup_scene(2400,1300,frames=(1,1),frame_width=12.0,bg="#dfe9f2",samples=8)
 d=gk.frame(gk.layer(gk.gp_object("c"),"c"),1)
 ch=cast.load(cid,"daily")
 for i,kw in enumerate(P):

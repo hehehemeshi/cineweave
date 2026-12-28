@@ -1,0 +1,193 @@
+{
+ "source": {
+  "id": "doc:constructional-drawing-style-spec",
+  "kind": "doc",
+  "title": "Constructional drawing for cartoon characters: simple solids, sausage limbs, added masses, line weight",
+  "channel": "Written pages on cartoon construction and inking; student notes and a community critique guide about Drawabox lessons 1-2",
+  "url": "https://arenagbs.wordpress.com/2017/04/21/character-construction/",
+  "area": "sketch",
+  "software_seen": "none (written pages read 2026-12-28; drawabox.com itself refused automated access, so its lessons are known only second-hand)",
+  "pages": [
+   "https://lyz-code.github.io/blue-book/drawing/drawing/",
+   "https://pastebin.com/ggmPxnzF",
+   "https://blog.meta.id.au/p/drawabox-lesson-2/",
+   "https://arenagbs.wordpress.com/2017/04/21/character-construction/",
+   "https://thedrawingpath.com/cartoon.html",
+   "https://johnkstuff.blogspot.com/2008/11/inking-advanced-pt-1-logical-line.html",
+   "https://flaptrapsart.com/line-art-techniques/",
+   "https://tips.clip-studio.com/en-us/articles/3783"
+  ]
+ },
+ "summary": "Rules for building a figure from simple solids so that the style owes nothing to an existing character: limbs as constant-width sausages that overlap at the joint, additions as whole forms that wrap the body, one declared line system, poses checked as silhouettes. The Drawabox lesson pages could not be opened by a program; points attributed to them come from a community critique guide and a student's notes.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A limb segment is two equal round ends joined by a tube of constant width; swelling or pinching along the middle is a named mistake.",
+   "page": "https://pastebin.com/ggmPxnzF"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Contour lines are cross-sections: they hook around the form, follow its minor axis, touch the outline without overshooting and change degree along the length.",
+   "page": "https://pastebin.com/ggmPxnzF"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Forms should interpenetrate, and the intersection line states how they sit together in space.",
+   "page": "https://pastebin.com/ggmPxnzF"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Stacked soft forms sag over what supports them and never float.",
+   "page": "https://blog.meta.id.au/p/drawabox-lesson-2/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An ellipse's degree is the angle between the view line and the circle's plane; the minor axis coincides with the cylinder's axis.",
+   "page": "https://lyz-code.github.io/blue-book/drawing/drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Each mark is one confident stroke; a wrong line is never retraced.",
+   "page": "https://lyz-code.github.io/blue-book/drawing/drawing/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cartoon characters are built from balls and cylinders with depth; clothing and hair are hung on the structure last.",
+   "page": "https://arenagbs.wordpress.com/2017/04/21/character-construction/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A pose starts from one curved line of action; a vertical spine with symmetrical limbs reads as stiff.",
+   "page": "https://arenagbs.wordpress.com/2017/04/21/character-construction/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A character or pose should read as a solid black shape; cast members should differ in silhouette.",
+   "page": "https://thedrawingpath.com/cartoon.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Line weight is a declared style choice (single weight, variable, or none) kept consistent across the cast.",
+   "page": "https://thedrawingpath.com/cartoon.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cartoon inking hierarchy: heaviest line on the outer silhouette, thinner for subdivisions, thinnest for details that wrap the form.",
+   "page": "https://johnkstuff.blogspot.com/2008/11/inking-advanced-pt-1-logical-line.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Lines that end in open space taper to a point; fold lines are thin at both ends and thicker in the middle.",
+   "page": "https://tips.clip-studio.com/en-us/articles/3783"
+  }
+ ],
+ "skills": [
+  {
+   "name": "construct-from-solids-style-spec",
+   "title": "Build a child character from simple solids and check it by rule",
+   "vi": "Dựng nhân vật từ khối cơ bản và soát theo luật",
+   "goal": "A figure whose construction can be verified by rule instead of by taste, with no borrowed design.",
+   "steps": [
+    "Build big to small: head ball, torso mass, then limbs as constant-width sausages overlapping at each joint.",
+    "Make sleeve and torso one silhouette: no interior outline where the arm joins the body.",
+    "Add cuffs, socks, shoes and hair as whole forms that wrap the part they sit on, flush with it rather than ringed around it.",
+    "Use one declared line system: thin even outline, taper only on strokes that end in open space.",
+    "In a front view draw feet facing the viewer, mirrored about the centre line.",
+    "Fill every key pose black and confirm arms and legs are separable from the torso and head."
+   ],
+   "why": "Six versions were judged acceptable by eye and rejected by the user; rules a program or a separate critic can check do not drift with the maker's opinion.",
+   "pitfalls": [
+    "Outlining an arm fully so it reads as a tube pasted on the chest.",
+    "Cuffs or socks wider than the limb (rings, balloons).",
+    "Side-view shoes on a front-view body.",
+    "Editing a placed form's outline with flat patches."
+   ],
+   "tools": [
+    "cast.limb_soft",
+    "tools/animation/review_sheet.py",
+    "characters/sao7.json"
+   ],
+   "confidence": 0.6,
+   "area": "sketch",
+   "kind": "recipe",
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": ""
+    },
+    {
+     "obs": 1,
+     "what": ""
+    },
+    {
+     "obs": 2,
+     "what": ""
+    },
+    {
+     "obs": 6,
+     "what": ""
+    },
+    {
+     "obs": 8,
+     "what": ""
+    },
+    {
+     "obs": 9,
+     "what": ""
+    },
+    {
+     "obs": 10,
+     "what": ""
+    },
+    {
+     "obs": 11,
+     "what": ""
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "name": "sausage-limb",
+   "def": "A limb segment drawn as two equal round ends joined by a constant-width tube, overlapping its neighbour at the joint."
+  },
+  {
+   "name": "declared-line-system",
+   "def": "One stated rule for outline weight and taper, applied to every character in the cast."
+  }
+ ],
+ "apply_to_code": [
+  "characters/sao7.json follows the spec: sleeve merged with torso, flush cuffs, straight sock bands, front-view shoes.",
+  "tools/animation/review_sheet.py renders the four test poses with their black silhouettes for the silhouette check."
+ ],
+ "open_questions": [
+  "Drawabox lesson text was not read directly (HTTP 403 for programs); a person should confirm the sausage and added-mass rules on the site.",
+  "Drawabox limits heavier line to overlaps while cartoon inking wants a heavier silhouette; the project currently uses a thin even line and has not chosen further."
+ ]
+}

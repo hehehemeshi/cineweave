@@ -1,0 +1,203 @@
+{
+ "source": {
+  "id": "doc:vision-critic-loop-and-agent-memory",
+  "kind": "doc",
+  "title": "Generate, look, criticise, revise: a separate visual critic, human-calibrated, and what to remember after each attempt",
+  "channel": "Hugging Face Agents Course and smolagents docs, DeepLearning.AI course descriptions, Anthropic engineering blog, arXiv papers, Remotion and Rive docs",
+  "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+  "area": "workflow",
+  "software_seen": "none (written pages read 2026-12-28; DeepLearning.AI lessons are video, only the public syllabus was read)",
+  "pages": [
+   "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure",
+   "https://huggingface.co/learn/agents-course/unit2/smolagents/vision_agents",
+   "https://huggingface.co/docs/smolagents/tutorials/building_good_agents",
+   "https://huggingface.co/docs/smolagents/tutorials/memory",
+   "https://www.deeplearning.ai/short-courses/ai-agents-for-image-and-video-generation/",
+   "https://www.deeplearning.ai/short-courses/agent-memory-building-memory-aware-agents",
+   "https://www.deeplearning.ai/short-courses/building-adaptive-ai-agents/",
+   "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+   "https://arxiv.org/html/2502.17651v2",
+   "https://arxiv.org/html/2602.16455",
+   "https://arxiv.org/html/2602.06013v1",
+   "https://arxiv.org/html/2604.22891",
+   "https://hamel.dev/blog/posts/llm-judge/",
+   "https://www.remotion.dev/docs/the-fundamentals",
+   "https://www.remotion.dev/docs/license/pricing",
+   "https://www.remotion.dev/docs/renderer/render-still",
+   "https://rive.app/docs/editor/manipulating-shapes/bones",
+   "https://rive.app/docs/runtimes/advanced-topic/format",
+   "https://rive.app/pricing"
+  ]
+ },
+ "summary": "A maker judging its own drawing leans towards approval. The fix is a separate critic that sees only the render, the reference and a pass/fail rubric, lists defects before giving verdicts, and is calibrated on renders the human already rejected. Only the human's approval turns a run into a reusable skill. Remotion and Rive were assessed as alternatives to Grease Pencil: neither removes the real weakness (construction rules and the critic).",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Agents grading their own work skew positive, most on subjective visual work; a separate sceptical evaluator is easier to get right, and even it stays lenient unless calibrated.",
+   "page": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Named criteria with hard thresholds: one failure fails the round and returns specific feedback; keep the best result so far because scores do not rise steadily.",
+   "page": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pass/fail with a written critique tracks expert judgement better than 1-5 scales; the judge prompt is tuned against one human's verdicts until it agrees on held-out cases.",
+   "page": "https://hamel.dev/blog/posts/llm-judge/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Give the critic the reference and the render together and ask what is right in the reference but wrong in the render; separate visual and code critics beat a combined one.",
+   "page": "https://arxiv.org/html/2502.17651v2"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Defects are caught more reliably when made visible in pixels; the first refinement round removes most errors.",
+   "page": "https://arxiv.org/html/2602.16455"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Pairwise comparison agrees with people more than absolute scores; judge each pair in both orders and force a choice.",
+   "page": "https://arxiv.org/html/2602.06013v1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Prefer deterministic checks over model decisions wherever a rule can be computed.",
+   "page": "https://huggingface.co/docs/smolagents/tutorials/building_good_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An agent works in a think, act, observe cycle; images can be supplied as observations at each step.",
+   "page": "https://huggingface.co/learn/agents-course/unit2/smolagents/vision_agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Memory splits into raw episodes and distilled facts; tools and skills are procedural memory and only the relevant ones are loaded.",
+   "page": "https://www.deeplearning.ai/short-courses/agent-memory-building-memory-aware-agents"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Traces of actions, errors and fixes are distilled into skills, each approved by a person before reuse.",
+   "page": "https://www.deeplearning.ai/short-courses/building-adaptive-ai-agents/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Remotion renders a React component per frame number, headless on Linux without a GPU; it has no bone or skinning system; free for teams of up to three.",
+   "page": "https://www.remotion.dev/docs/the-fundamentals"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rive has bones, constraints and state machines, but the only documented way to author a .riv file is its editor.",
+   "page": "https://rive.app/docs/runtimes/advanced-topic/format"
+  }
+ ],
+ "skills": [
+  {
+   "name": "independent-visual-critic-loop",
+   "title": "Separate visual critic with a defect-first rubric, calibrated on human-rejected renders",
+   "vi": "Người chấm độc lập: liệt kê lỗi trước, chấm đạt hay không sau",
+   "area": "workflow",
+   "goal": "Stop self-approval: no character sheet goes to the user on the maker's own judgement.",
+   "steps": [
+    "Render the review sheet: fixed test poses plus their black silhouettes.",
+    "Hand a fresh critic only the sheet, the user's reference image and the rubric; never the drawing code or the maker's reasoning.",
+    "The critic lists every defect with location first, then marks each rubric item pass or fail; any listed defect is a fail.",
+    "Include versions the user already rejected, unlabelled: the critic must fail them or its prompt is not ready.",
+    "Fix the top items, re-render, repeat at most five rounds; if the same item fails twice, change the construction method.",
+    "A critic pass means ready for the user to look at, not approved; record the user's verdict in her own words.",
+    "Promote a recipe to a skill only after the user approves the image."
+   ],
+   "why": "Versions 5 and 6 and the first motion test were sent as acceptable and rejected; on first use the critic failed all four versions including the one the user called the right direction, and named concrete faults the maker had missed.",
+   "pitfalls": [
+    "Letting the critic weigh defects into an overall pass.",
+    "Showing the critic the maker's explanation.",
+    "Treating a critic pass as the user's approval."
+   ],
+   "tools": [
+    "tools/animation/review_sheet.py",
+    "tools/animation/sao_closeup.py"
+   ],
+   "confidence": 0.7,
+   "kind": "recipe",
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": ""
+    },
+    {
+     "obs": 1,
+     "what": ""
+    },
+    {
+     "obs": 2,
+     "what": ""
+    },
+    {
+     "obs": 3,
+     "what": ""
+    },
+    {
+     "obs": 4,
+     "what": ""
+    },
+    {
+     "obs": 5,
+     "what": ""
+    },
+    {
+     "obs": 6,
+     "what": ""
+    },
+    {
+     "obs": 9,
+     "what": ""
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "name": "critic-calibration-set",
+   "def": "Renders the human rejected, kept so that a critic prompt can be tested: it must fail every one."
+  },
+  {
+   "name": "human-gated-skill",
+   "def": "A recipe becomes reusable only after the human approved its output, never on a model's pass."
+  }
+ ],
+ "apply_to_code": [
+  "tools/animation/review_sheet.py builds the critic's input; the reference image is kept in the ignored cache, not in the repo.",
+  "Decision: stay on Blender Grease Pencil; a Remotion still-frame test is a later, optional experiment for flat cut-out characters."
+ ],
+ "open_questions": [
+  "Geometric checks (left/right symmetry, limb width consistency between poses, hand outside head outline) are not yet coded.",
+  "The critic is the same model family as the maker; a different judge model was not available."
+ ]
+}
