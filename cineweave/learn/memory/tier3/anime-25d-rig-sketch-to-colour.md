@@ -254,6 +254,20 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     chạng vạng, đèn và dây đèn là đốm sáng ngoài vùng nét; lõi đèn là lớp CHE, quầng là lớp cộng (cộng cả lõi thì cháy
     trắng). PIL nhân alpha trước khi nội suy ảnh RGBA nên lớp cộng sáng phải là ảnh RGB. Gió đổi hướng theo cảnh: mặt
     quay ngược chiều gió để tóc bay ra sau, không vắt ngang mặt.
+55. **Đèn chính của hình vẽ phải là một nguồn sáng CÓ TRONG CẢNH** (bản vẫy tay đầu tiên bị trả lại 2026-12-28: "hơi
+    giả, đổ bóng không khớp thực tế"). Lỗi: phông chỉ có đèn SAU LƯNG nhân vật nhưng hình vẽ được chiếu từ phía máy quay
+    bên phải, sáng đều từ đầu tới gấu áo như ban ngày. Trước khi vẽ bóng: liệt kê các nguồn sáng nhìn thấy trong khung
+    và vị trí của chúng so với nhân vật; hướng `LIGHT` = (vị trí đèn - mặt nhân vật). Muốn mặt được chiếu thì đặt một đèn
+    nhìn thấy được ở phía trước (đèn lồng `finish.NEAR_LAMP`, lớp phông `world="dusk_lamp"`), không bịa một nguồn vô hình.
+56. **Đèn gần thì sáng giảm theo khoảng cách** (`finish.DUSK_LAMP["lamp"]`): phần ĐƯỢC CHIẾU của mỗi chất liệu trộn dần
+    về màu bóng của chính nó theo (d0/d)^power tính từ vị trí đèn, nên mặt và vai sáng nhất, gấu áo chìm vào ánh trời.
+    Mảng màu lớn không còn phẳng đều. Đèn sau lưng chỉ cho VIỀN mảnh ở mép quay về chúng (`rims`: hướng, độ mạnh,
+    màu, bề rộng cho từng đèn). Tuyết bay quanh đèn sáng và ấm hơn. Kính đèn là chỗ sáng nhất khung.
+    Ngược sáng thuần (không có đèn trước) đúng vật lý nhưng mặt xám tím, không hợp cảnh chào vui: đã thử và bỏ.
+57. **Xuất 60 khung/giây**: `python greet.py render --pass refine --jobs 4 --fps 60`. Khung xuất n lấy thời điểm
+    `tf(n) = 1 + (n-1)*24/60` trên trục 24 của cảnh; mỗi khung là một hình vẽ riêng (không on twos), tóc và khăn nội
+    suy giữa hai bước mô phỏng (`sim_state`). Thư mục và tệp có đuôi `_60fps`. Số đo trên máy 4 vCPU: Blender 1,4
+    giây/khung, khâu ghép `finish.composite` 13 giây/khung (một luồng), 2,7 GB RAM mỗi tiến trình; không dùng GPU.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

@@ -134,7 +134,7 @@ POST = dict(
     description=(
         "Dusk, falling snow, warm lamps. Sao is waiting, looking the other way. Her eyes catch someone she knows, her "
         "head follows, and her hand comes out from behind her back into a big mitten wave.\n\n"
-        "2D animation made in Blender with Grease Pencil, every frame drawn by code at 24 fps."),
+        "2D animation made in Blender with Grease Pencil, every frame drawn by code, 60 fps."),
     tags=["#anime", "#animation", "#2danimation", "#blender", "#greasepencil", "#winter", "#cozy", "#shorts"])
 B.NAME, B.SCRIPT, B.POST = "greet", os.path.abspath(__file__), POST
 B.T, B.pose_at, B.gust, B.LIGHT = T, pose_at, gust, LIGHT
@@ -142,8 +142,17 @@ B.T, B.pose_at, B.gust, B.LIGHT = T, pose_at, gust, LIGHT
 B.WIND = np.array([1.0, 0.05, 0.12]) / np.linalg.norm([1.0, 0.05, 0.12])
 B.ONES = ((56, 104),)                             # nhận ra, quay đầu, vung tay: vẽ từng khung
 B.PREV_BG = "#3b4677"
-B.LOOK = dict(finish.DUSK)
-B.PAL_LOOK = lambda pal: finish.scene_palette(pal, finish.DUSK_SET)
+# Ba cách chiếu sáng của cảnh (đổi bằng biến môi trường GREET_LOOK): hướng đèn chính của hình vẽ, màu khâu ghép, bộ màu
+LOOKS = dict(
+    front=dict(light=(0.52, 0.58, 0.63), look=finish.DUSK, set=finish.DUSK_SET),              # bản đầu: đèn từ phía máy quay
+    lamp=dict(light=(-0.52, 0.66, 0.54), look=finish.DUSK_LAMP, set=finish.DUSK_SET),          # đèn lồng gần, trên bên trái
+    back=dict(light=(0.74, 0.40, -0.54), look=finish.DUSK_BACK, set=finish.DUSK_BACK_SET))     # ngược sáng theo đèn sau lưng
+LOOK_NAME = os.environ.get("GREET_LOOK", "lamp")
+_LK = LOOKS[LOOK_NAME]
+LIGHT = np.array(_LK["light"]) / np.linalg.norm(_LK["light"])
+B.LIGHT = LIGHT
+B.LOOK = dict(_LK["look"])
+B.PAL_LOOK = lambda pal: finish.scene_palette(pal, _LK["set"])
 art_at, held, palette, sim, character = B.art_at, B.held, B.palette, B.sim, B.character
 
 

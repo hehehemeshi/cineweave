@@ -316,6 +316,53 @@ def paint_world_dusk():
     return layers
 
 
+NEAR_LAMP = dict(pos=(-0.60, 6.26, 0.95), glass=(0.060, 0.085))      # đèn lồng treo gần máy quay, góc trên bên trái khung
+
+
+def paint_near_lamp():
+    """Đèn lồng treo ở góc trên bên trái, gần máy quay hơn nhân vật: NGUỒN SÁNG CHÍNH nhìn thấy được của cảnh chiều tối.
+    Hai lớp: quầng (cộng sáng) và thân đèn (che)."""
+    if "near_lamp" in _CACHE:
+        return _CACHE["near_lamp"]
+    W, H = int((X1 - X0) * PXU), int((Y1 - Y0) * PXU)
+    yy = Y1 - (np.arange(H, dtype=np.float32) + 0.5) / PXU
+    xx = X0 + (np.arange(W, dtype=np.float32) + 0.5) / PXU
+    Xg, Yg = np.meshgrid(xx, yy)
+    lx, ly, _ = NEAR_LAMP["pos"]
+    gw, gh = NEAR_LAMP["glass"]
+    d2 = (Xg - lx) ** 2 + (Yg - ly) ** 2
+    halo = (np.exp(-d2 / (2 * 0.13 ** 2)) * 0.95 + np.exp(-d2 / (2 * 0.42 ** 2)) * 0.36 + np.exp(-d2 / (2 * 1.2 ** 2)) * 0.12)
+    halo = halo[..., None] * _rgb("#ff9a4c")
+    S = 3
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    big = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    px = lambda x, y: ((x - X0) * PXU * S, (Y1 - y) * PXU * S)
+    dark = (24, 24, 46, 255)
+    # tay treo cong từ mép trái vào, móc, nắp, khung và đế đèn
+    arm = [px(lx - 1.2 + 1.2 * u, ly + gh + 0.20 + 0.16 * math.sin(math.pi * u * 0.5)) for u in np.linspace(0, 1, 24)]
+    d.line(arm, fill=dark, width=int(0.026 * PXU * S))
+    d.line([px(lx, ly + gh + 0.36), px(lx, ly + gh + 0.05)], fill=dark, width=int(0.012 * PXU * S))
+    d.polygon([px(lx - gw * 1.55, ly + gh), px(lx + gw * 1.55, ly + gh), px(lx + gw * 0.5, ly + gh + 0.075),
+               px(lx - gw * 0.5, ly + gh + 0.075)], fill=dark)
+    d.polygon([px(lx - gw * 0.80, ly - gh), px(lx + gw * 0.80, ly - gh), px(lx + gw * 0.55, ly - gh - 0.035),
+               px(lx - gw * 0.55, ly - gh - 0.035)], fill=dark)
+    d.polygon([px(lx - gw * 1.25, ly + gh), px(lx + gw * 1.25, ly + gh), px(lx + gw * 0.80, ly - gh), px(lx - gw * 0.80, ly - gh)],
+              fill=(255, 236, 190, 255))
+    for sx in (-1, 0, 1):                                              # ba nan khung
+        d.line([px(lx + sx * gw * 1.25, ly + gh), px(lx + sx * gw * 0.80, ly - gh)], fill=dark, width=int(0.009 * PXU * S))
+    im = big.resize((W, H), Image.LANCZOS)
+    a = np.asarray(im, np.float32) / 255.0
+    rgb = a[..., :3]
+    glass = (rgb[..., 0] > 0.6).astype(np.float32)
+    core = np.exp(-(((Xg - lx) / (gw * 0.9)) ** 2 + ((Yg - ly) / (gh * 0.9)) ** 2))
+    rgb = rgb * (1 - glass[..., None]) + _mix(_rgb("#ffd88f"), _rgb("#fffdf2"), np.clip(core * 1.7, 0, 1)) * glass[..., None]
+    layers = [dict(name="near_halo", rgba=np.clip(halo, 0, 1), add=True, k=1.0, blur=0.0015),
+              dict(name="near_lamp", rgba=np.dstack([rgb * a[..., 3:4], a[..., 3]]), k=1.0, blur=0.0012)]
+    _CACHE["near_lamp"] = layers
+    return layers
+
+
 def _view(rgba, k, cam, cam0, res):
     """Cắt một lớp phông theo máy quay. k nhỏ = ở xa: dịch và phóng ít hơn mặt phẳng nhân vật (thị sai)."""
     W, Hh = res
@@ -336,7 +383,10 @@ def background(cam, cam0, res, world="day"):
     """Phông nền đã ghép cho một khung (RGB float 0..1). world: 'day' (ngày tuyết) hoặc 'dusk' (chiều tối đèn ấm)."""
     H = res[1]
     out = np.zeros((res[1], res[0], 3), np.float32)
-    for L in (paint_world_dusk() if world == "dusk" else paint_world()):
+    layers = paint_world() if world == "day" else paint_world_dusk()
+    if world == "dusk_lamp":
+        layers = list(layers) + paint_near_lamp()
+    for L in layers:
         v = _view(L["rgba"], L["k"], cam, cam0, res)
         v = _blur(v, L["blur"] * H)
         if L.get("add"):
@@ -443,6 +493,24 @@ DEFAULT.update(world="day", soft_col="#8f9bd6", warm_col="#ffe2b8", warm=0.35, r
 DUSK = dict(world="dusk", soft_col="#6a70c4", soft=0.26, warm_col="#ffb26a", warm=0.45, rim_col="#ffc98a", rim=0.55,
             hair_glow_col="#ffb48c", hair_cool="#a9a4e0", hair_warm="#ffc890", snow_far="#c8cdf6", snow_near="#ffe3bd",
             snow_gain=0.80, ambient=0.08, key_wash=0.30, key_col="#ffad66", bloom=0.60, vignette=0.24, glow=0.9)
+DEFAULT.update(lamp=None, rims=None, edge=0.0, lift=0.0, lift_col="#b7a6e8")
+# Chiều tối, ĐÈN LỒNG GẦN bên trái là đèn chính (nhìn thấy trong khung): sáng giảm theo khoảng cách tới đèn, bóng đổ về
+# bên phải và xuống dưới; các đèn đường sau lưng chỉ cho một viền sáng mảnh ở mép phải.
+DUSK_LAMP = dict(DUSK, world="dusk_lamp", key_wash=0.0, warm=0.0, rim=0.0, soft=0.22,
+                 lamp=dict(pos=NEAR_LAMP["pos"], d0=1.75, power=1.55, floor=0.16, gain=0.86, col="#ffb469"),
+                 rims=(((0.93, 0.36), 0.50, "#ffb877", 0.0026), ((-0.90, 0.44), 0.30, "#ffd9a6", 0.0022)), edge=0.6)
+# Chiều tối, NGƯỢC SÁNG: không có đèn nào phía trước, nhân vật nằm trong ánh trời; đèn sau lưng bên phải cho mảng sáng
+# hẹp ở mép phải, đèn bên trái cho viền mảnh. Không đổ bóng thêm ở khâu ghép (bóng rơi về phía máy quay).
+DUSK_BACK = dict(DUSK, key_wash=0.0, warm=0.25, rim=0.0, soft=0.16, cast=0.0, wrap=0.22, wrap_lit=0.0,
+                 rims=(((0.93, 0.36), 0.85, "#ffb46c", 0.0042), ((-0.92, 0.38), 0.55, "#ffc890", 0.0030)), edge=0.6,
+                 lift=0.34)
+# Bộ màu ngược sáng: phần bóng là tông chính của hình (ánh trời tím + tuyết hắt), sáng hơn bóng của cảnh có đèn chính
+DUSK_BACK_SET = dict(lit=(1.0, 0.80, 0.58), shade=(0.64, 0.62, 0.86), line=(0.56, 0.52, 0.76),
+                     lit_keys=dict(white=(0.98, 0.93, 0.86), teeth=(0.98, 0.93, 0.86), iris=(1.0, 0.90, 0.78), skin=(1.0, 0.86, 0.70)),
+                     shade_keys=dict(skin=(0.78, 0.69, 0.82), blush=(0.84, 0.70, 0.80), scarf=(0.74, 0.80, 0.88),
+                                     mitt=(0.74, 0.80, 0.88), white=(0.78, 0.78, 0.94), trim=(0.74, 0.73, 0.92),
+                                     mouth=(0.78, 0.66, 0.78), tongue=(0.82, 0.70, 0.82), coat=(0.66, 0.60, 0.84)),
+                     keep=("glint", "iris_glow"))
 # Bộ màu theo cảnh (không phủ một lớp màu lên cả khung): phần sáng nhân màu đèn, phần bóng đổi sang xanh tím và tối hơn.
 DUSK_SET = dict(lit=(0.97, 0.84, 0.69), shade=(0.56, 0.56, 0.82), line=(0.60, 0.56, 0.80),
                 lit_keys=dict(white=(0.98, 0.93, 0.86), teeth=(0.98, 0.93, 0.86), iris=(1.0, 0.90, 0.78), skin=(0.99, 0.89, 0.79)),
@@ -591,6 +659,29 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
         fall = _smooth(-(xg + 0.55 * yg), -0.75, 0.55)
         C = _mix(C, _screen(C, _rgb(o["key_col"]) * 0.42), fall * (tone != 1) * (tone != 3) * o["key_wash"])
 
+    if o["lamp"]:                                   # đèn gần: độ sáng của phần ĐƯỢC CHIẾU giảm theo khoảng cách tới đèn
+        lp = o["lamp"]
+        sc = W / cam[2]
+        Xw = cam[0] + (np.arange(W, dtype=np.float32)[None, :] + 0.5 - W / 2) / sc
+        Yw = cam[1] - (np.arange(Hh, dtype=np.float32)[:, None] + 0.5 - Hh / 2) / sc
+        dist = np.sqrt((Xw - lp["pos"][0]) ** 2 + (Yw - lp["pos"][1]) ** 2 + lp["pos"][2] ** 2)
+        inten = np.clip((lp["d0"] / dist) ** lp["power"], lp["floor"], 1.0)
+        pal = o["pal"] or {}
+        litm = ((tone == 0) | (tone == 2)).astype(np.float32) * (1 - inten) * lp["gain"]
+        done = np.zeros((Hh, W), np.float32)
+        for k, mk in M.items():
+            v = pal.get(k)
+            if not (isinstance(v, (list, tuple)) and len(v) > 1):
+                continue
+            r = _rgb(v[1]) / np.maximum(_rgb(v[0]), 1e-3)
+            C = _mix(C, C * r, litm * mk)
+            done = np.maximum(done, mk)
+        C = _mix(C, C * _rgb("#9a94c8"), litm * (1 - done) * 0.8)
+        C = _mix(C, _screen(C, _rgb(lp["col"]) * 0.30), ((tone == 0) | (tone == 2)) * _smooth(inten, 0.55, 1.0) * 0.55)
+    if o["lift"]:                                   # ngược sáng: ánh trời và tuyết hắt nâng phần bóng, mạnh ở trên, tắt dần xuống
+        yy2 = np.linspace(0, 1, Hh, dtype=np.float32)[:, None]
+        C = _mix(C, _screen(C, _rgb(o["lift_col"]) * 0.42), A * (1 - _smooth(yy2, 0.25, 0.95)) * o["lift"])
+
     # ---- 4. ánh hắt của nền lên mép nhân vật
     if o["wrap"]:
         wrapm = np.clip(_blur(1 - A, 0.005 * Hh) * 1.4, 0, 1) * A
@@ -603,11 +694,14 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
         C = _mix(C, _screen(C, _blur(bg, 0.03 * Hh)), wrapm * o["wrap"])
 
     # ---- 5. ánh sáng viền ở mép quay về mặt trời
-    dr = o["rim_w"] * Hh
-    rim = np.clip(A - _shift(A, -Lp[0] * dr, -Lp[1] * dr), 0, 1) * A
-    rim = np.clip(_blur(rim, 0.9) * 1.25, 0, 1)
-    rim_col = np.broadcast_to(_rgb(o["rim_col"]), C.shape)
-    C = _mix(C, _screen(C, rim_col), rim * o["rim"])
+    for dv, amt, colr, wr in (o["rims"] or ((Lp * (1, -1), o["rim"], o["rim_col"], o["rim_w"]),)):
+        if not amt:
+            continue
+        dv = np.asarray(dv, float) / np.linalg.norm(dv)                # hướng về đèn trên khung (x phải, y lên)
+        dr = wr * Hh
+        rim = np.clip(A - _shift(A, -dv[0] * dr, dv[1] * dr), 0, 1) * A
+        rim = np.clip(_blur(rim, 0.9) * 1.25, 0, 1)
+        C = _mix(C, _screen(C, np.broadcast_to(_rgb(colr), C.shape)), rim * amt)
 
     # ---- 5b. quầng của các điểm sáng được vẽ sẵn (đốm sáng mắt, vệt bóng tóc, đáy tròng mắt): lõi giữ nguyên,
     #          thêm một thân sáng hẹp và một quầng rộng màu ấm (mặt nạ "ánh sáng xuyên")
@@ -621,13 +715,26 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
 
     # ---- 6. ghép lên phông; tuyết xa nằm sau nhân vật
     far = _snow_layer(f, res, cam, 150, 0.0065, 0.50, 61, 0.0006, 0.5)
-    bgs = _screen(bg, far[..., None] * 0.85 * o["snow_gain"] * _rgb(o["snow_far"]))
+    lampg = 0.0
+    if o["lamp"]:                                   # bông tuyết bay quanh đèn bắt ánh đèn: sáng và ấm hơn
+        lampg = np.exp(-((Xw - o["lamp"]["pos"][0]) ** 2 + (Yw - o["lamp"]["pos"][1]) ** 2) / (2 * 0.75 ** 2))
+        far = np.clip(far * (1 + 1.6 * lampg), 0, 1)
+    snow_far = _mix(np.broadcast_to(_rgb(o["snow_far"]), bg.shape), _rgb("#ffd7a0"), np.clip(lampg * 1.3, 0, 1)) if o["lamp"] \
+        else _rgb(o["snow_far"])
+    bgs = _screen(bg, far[..., None] * 0.85 * o["snow_gain"] * snow_far)
+    if o["edge"]:                                   # mép hình mềm đi nửa điểm ảnh, hết vẻ "hình dán" trên phông nhoè
+        A = _blur(A, o["edge"])
+        C = _mix(C, _blur(C, o["edge"]), np.full((Hh, W), 0.5, np.float32))
     out = bgs * (1 - A[..., None]) + C * A[..., None]
 
     # ---- 7. tuyết giữa và tuyết sát ống kính (to, nhoè)
     mid = _snow_layer(f, res, cam, 60, 0.012, 0.85, 62, 0.0012, 1.0)
     near = _snow_layer(f, res, cam, 11, 0.045, 1.35, 63, 0.011, 1.6)
-    out = _screen(out, mid[..., None] * 0.92 * o["snow_gain"] * _mix(_rgb(o["snow_far"]), _rgb(o["snow_near"]), 0.5))
+    if o["lamp"]:
+        mid = np.clip(mid * (1 + 1.4 * lampg), 0, 1)
+        out = _screen(out, mid[..., None] * 0.92 * o["snow_gain"] * _mix(snow_far, _rgb(o["snow_near"]), 0.5))
+    else:
+        out = _screen(out, mid[..., None] * 0.92 * o["snow_gain"] * _mix(_rgb(o["snow_far"]), _rgb(o["snow_near"]), 0.5))
     out = _screen(out, near[..., None] * 0.55 * _rgb(o["snow_near"]))
 
     # ---- 8. nhoè sáng: lớp khuếch tán cả khung + quầng quanh vùng sáng nhất
@@ -647,7 +754,8 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
         yg = (np.linspace(-1, 1, Hh, dtype=np.float32)[:, None]) ** 2
         out = out * (1 - o["vignette"] * _smooth(xg * 0.55 + yg * 0.75, 0.35, 1.25))[..., None]
     if o["grain"]:
-        g = np.random.default_rng(9000 + int(f)).normal(0, o["grain"], (Hh, W)).astype(np.float32)
+        seed = 9000 + int(f) if float(f).is_integer() else 9000 + int(round(f * 1000))      # khung lẻ (60 fps): hạt riêng từng khung
+        g = np.random.default_rng(seed).normal(0, o["grain"], (Hh, W)).astype(np.float32)
         out = out + _blur(g, 0.6)[..., None] * 1.6
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
 

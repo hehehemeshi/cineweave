@@ -125,8 +125,41 @@ def pose_at(f):
     return p, e
 
 
+OUT_FPS = None        # None: xuất đúng FPS (24, on twos). 60: khung xuất n ứng với thời điểm tf(n) trên trục 24 khung/giây,
+                      # mỗi khung xuất là một hình vẽ riêng (không giữ hình), tóc và khăn nội suy giữa hai bước mô phỏng
+
+
+def out_fps():
+    return OUT_FPS or FPS
+
+
+def n_out():
+    """Số khung của bản xuất."""
+    return END if not OUT_FPS else int(round(END * OUT_FPS / FPS))
+
+
+def tf(n):
+    """Khung xuất n (từ 1) -> vị trí trên trục thời gian 24 khung/giây của cảnh (số thực khi OUT_FPS khác FPS)."""
+    return n if not OUT_FPS else 1 + (n - 1) * FPS / OUT_FPS
+
+
+def sim_state(h):
+    """Trạng thái tóc và khăn ở vị trí h của trục thời gian; h lẻ thì nội suy giữa hai khung mô phỏng kề nhau."""
+    fr = sim(END).frames
+    h = min(max(float(h), 1.0), float(END))
+    a = int(math.floor(h))
+    if h == a:
+        return fr[a]
+    A, Bn, u = fr[a], fr[min(a + 1, END)], h - a
+    mix = lambda x, y: x * (1 - u) + y * u
+    return dict(locks=[mix(x, y) for x, y in zip(A["locks"], Bn["locks"])], tails=[mix(x, y) for x, y in zip(A["tails"], Bn["tails"])],
+                bang=[tuple(mix(np.asarray(x, float), np.asarray(y, float))) for x, y in zip(A["bang"], Bn["bang"])], t=mix(A["t"], Bn["t"]))
+
+
 def held(f):
     """Khung hình vẽ thật sự dùng cho khung f: on twos, riêng đoạn ONES thì từng khung."""
+    if OUT_FPS:
+        return f
     for a, b in (ONES if isinstance(ONES[0], (tuple, list)) else (ONES,)):
         if a <= f <= b:
             return f
@@ -251,7 +284,7 @@ def art_at(f):
     h = held(f)
     p, e = pose_at(h)
     art = an.Art()
-    info = C.draw(art, p, e, LIGHT, sim(max(h, 1)).frames[h])
+    info = C.draw(art, p, e, LIGHT, sim_state(max(h, 1)))
     return art, info
 
 
@@ -603,7 +636,7 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
     import bpy
     import gpkit as gk
     cam0 = T["cam"](1)
-    sc = gk.setup_scene(res[0], res[1], FPS, (min(frames), max(frames)), frame_width=cam0[2],
+    sc = gk.setup_scene(res[0], res[1], out_fps(), (min(frames), max(frames)), frame_width=cam0[2],
                         bg=PAPER if pass_ == "sketch" else "#dbe9f6", samples=samples)
     sc.render.dither_intensity = 0.4 if pass_ == "colour" else 0.0
     film = pass_ in FILMISH                           # bản phim: chỉ nhân vật trên nền trong suốt, phông và tuyết do finish.py ghép
@@ -620,13 +653,14 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
     done = set()
     sim(max(frames))
     for f in sorted(frames):
-        h = held(f)
-        if h in done:
+        h = held(tf(f))
+        key = f if OUT_FPS else h
+        if key in done:
             continue
-        done.add(h)
+        done.add(key)
         art, _ = art_at(h)
-        d = gk.frame(lay, h if h >= min(frames) else min(frames))
-        gp_batch(d, strokes_sketch(art, mats, u, seed=h) if pass_ == "sketch" else
+        d = gk.frame(lay, key if key >= min(frames) else min(frames))
+        gp_batch(d, strokes_sketch(art, mats, u, seed=int(key)) if pass_ == "sketch" else
                  strokes_colour(art, pal, mats, u, skip=("blush",) if film else (), refine=pass_ == "refine"))
     if pass_ == "colour":
         b = (-2.2, 1.6, 2.2, 8.0)
@@ -635,13 +669,13 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
             ob = gk.gp_object(f"snow{i}", depth=depth)
             sl = gk.layer(ob, "snow", opacity=(0.75, 0.9, 0.8)[i])
             for f in sorted(frames):
-                gp_batch(gk.frame(sl, f), snow_strokes(f, i, n, size, speed, 40 + i, mats["fill"], b))
+                gp_batch(gk.frame(sl, f), snow_strokes(tf(f), i, n, size, speed, 40 + i, mats["fill"], b))
             if blur:
                 gk.blur(ob, size=blur, samples=4)
     # máy quay
     cam = sc.camera
     for f in sorted(frames):
-        cx, cy, w = cam_fixed or T["cam"](f)
+        cx, cy, w = cam_fixed or T["cam"](tf(f))
         cam.location = (cx, -50.0, cy)
         cam.data.ortho_scale = w * max(res) / res[0]
         cam.keyframe_insert("location", frame=f)
@@ -654,15 +688,16 @@ def build(frames, pass_="colour", res=RES, samples=8, cam_fixed=None):
 
 
 def frames_dir(pass_, draft):
-    return os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}_frames")
+    return os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}{f'_{OUT_FPS}fps' if OUT_FPS else ''}_frames")
 
 
 def film_finish(f, ch_path, out_path, res=RES, pass_="film"):
     """Khâu hậu kỳ của bản phim cho khung f: ghép ảnh nhân vật (nền trong suốt) với phông vẽ bằng mã, sáng viền, tuyết.
     pass_='refine': thêm các bước của bản hoàn thiện (finish.REFINE)."""
     import finish
-    art, _ = art_at(f)
-    return finish.finish_file(ch_path, art, T["cam"](f), f, out_path, cam0=T["cam"](1),
+    t = tf(f)
+    art, _ = art_at(t)
+    return finish.finish_file(ch_path, art, T["cam"](t), t, out_path, cam0=T["cam"](1),
                               opts=dict(finish.REFINE if pass_ == "refine" else {}, pal=palette(), **LOOK))
 
 
@@ -686,8 +721,8 @@ def render_range(a, b, pass_, draft):
 
 def encode(pass_, draft):
     import gpkit as gk
-    path = os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}.mp4")
-    return gk.encode_frames(frames_dir(pass_, draft), path, FPS, 1, END, crf=17)
+    path = os.path.join(OUT, f"{NAME}_{pass_}{'_draft' if draft else ''}{f'_{OUT_FPS}fps' if OUT_FPS else ''}.mp4")
+    return gk.encode_frames(frames_dir(pass_, draft), path, out_fps(), 1, n_out(), crf=17)
 
 
 def main():
@@ -695,6 +730,10 @@ def main():
     cmd = argv[0] if argv else "sheet"
     pass_ = argv[argv.index("--pass") + 1] if "--pass" in argv else "colour"
     draft = "--draft" in argv
+    global OUT_FPS
+    if "--fps" in argv and cmd in ("range", "render", "encode"):          # xuất ở tốc độ khung khác 24 (ví dụ --fps 60)
+        v = int(argv[argv.index("--fps") + 1])
+        OUT_FPS = None if v == FPS else v
     os.makedirs(OUT, exist_ok=True)
     if cmd == "sheet":
         import preview
@@ -748,18 +787,19 @@ def main():
     elif cmd == "render":
         fd = frames_dir(pass_, draft)
         chunk, procs = 40, []
-        todo = [f for f in range(1, END + 1) if "--force" in argv or not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
+        N = n_out()
+        todo = [f for f in range(1, N + 1) if "--force" in argv or not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
         starts = sorted({(f - 1) // chunk * chunk + 1 for f in todo})
         jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else 3
         while starts or procs:
             while starts and len(procs) < jobs:
                 a = starts.pop(0)
-                cmdl = [sys.executable, SCRIPT, "range", str(a), str(min(a + chunk - 1, END)), "--pass", pass_] + \
-                       (["--draft"] if draft else [])
+                cmdl = [sys.executable, SCRIPT, "range", str(a), str(min(a + chunk - 1, N)), "--pass", pass_] + \
+                       (["--draft"] if draft else []) + (["--fps", str(OUT_FPS)] if OUT_FPS else [])
                 procs.append(subprocess.Popen(cmdl, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
             procs[0].wait()
             procs = [p for p in procs if p.poll() is None]
-        missing = [f for f in range(1, END + 1) if not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
+        missing = [f for f in range(1, N + 1) if not os.path.exists(os.path.join(fd, f"f{f:04d}.png"))]
         print("missing", missing)
         if not missing:
             print(encode(pass_, draft))

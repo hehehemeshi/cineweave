@@ -434,8 +434,13 @@ python turn.py render --pass colour --jobs 4 --force
   giây, bối cảnh "Chiều tối đèn ấm", chỉ xuất bản hoàn thiện. `studio/greet.py` dùng lại máy của `turn.py` (nạp một bản
   riêng, cảnh turn không đổi): Sao đứng chờ nhìn sang trái, mắt liếc rồi đầu quay, tay bên gần vung từ sau lưng lên và
   vẫy năm nhịp, mắt cười, rồi lắng. Mới trong mã: tay đặt riêng và lớp vẽ tay giơ lên (`anime.POSE["arms"]`), bộ màu
-  theo cảnh và phông chiều tối có đèn (`finish.scene_palette`, `finish.DUSK`, `paint_world_dusk`). Mẫu:
-  `samples/anime_greet_refine.mp4`, `samples/anime_greet_frames.jpg`. Chưa được duyệt.
+  theo cảnh và phông chiều tối có đèn (`finish.scene_palette`, `finish.DUSK`, `paint_world_dusk`). Mẫu (bản 2):
+  `samples/anime_greet_refine_60fps.mp4`, `samples/anime_greet_frames.jpg`.
+  **Bản đầu bị trả lại (2026-12-28)**: "hơi giả, đổ bóng không khớp thực tế". Nguyên nhân tìm ra: đèn trong phông nằm
+  sau lưng nhưng hình vẽ được chiếu từ phía máy quay và sáng đều như ban ngày. Bản 2: đèn lồng nhìn thấy được ở góc
+  trên bên trái là đèn chính, sáng giảm theo khoảng cách, bóng đổ về phải và xuống dưới, đèn sau lưng chỉ cho viền
+  (`finish.DUSK_LAMP`, `GREET_LOOK=lamp`). Bảng so: `samples/anime_greet_light_v2.jpg`. Cũng từ ngày này cảnh xuất
+  được ở 60 khung/giây (`--fps 60`): `samples/anime_greet_refine_60fps.mp4`. Bản 2 chưa được duyệt.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

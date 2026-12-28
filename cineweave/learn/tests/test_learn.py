@@ -796,6 +796,80 @@ class TestGreetShot(unittest.TestCase):
         self.assertGreater(int(warm.sum()), 150)                          # đèn: đốm sáng ấm
         self.assertLess(int(((lum(day) > 0.75) & (day[..., 0] > day[..., 2] + 0.15)).sum()), 20)
 
+    def test_key_light_comes_from_the_lantern_that_is_visible_in_frame(self):
+        import finish
+        g = self.greet
+        self.assertEqual(g.LOOK_NAME, "lamp")
+        lamp = np.asarray(finish.NEAR_LAMP["pos"], float)
+        to_lamp = lamp - np.array([0.2, 5.3, 0.1])                        # từ mặt nhân vật tới đèn
+        self.assertGreater(float(g.LIGHT @ (to_lamp / np.linalg.norm(to_lamp))), 0.93)
+        cam, res = g.T["cam"](1), (270, 480)
+        bg = finish.background(cam, cam, res, "dusk_lamp")
+        sc = res[0] / cam[2]
+        x, y = int((lamp[0] - cam[0]) * sc + res[0] / 2), int(res[1] / 2 - (lamp[1] - cam[1]) * sc)
+        self.assertTrue(0 < x < res[0] and 0 < y < res[1])                # đèn nằm trong khung
+        lum = lambda im: im @ np.array([0.30, 0.59, 0.11], np.float32)
+        patch = lum(bg)[y - 6:y + 7, x - 5:x + 6]                         # kính đèn (có nan khung tối chạy qua giữa)
+        self.assertGreater(float(patch.max()), 0.92)                      # kính đèn là chỗ sáng nhất
+        self.assertGreaterEqual(float(patch.max()), float(lum(bg).max()) - 0.03)
+        plain = lum(finish.background(cam, cam, res, "dusk"))
+        self.assertLess(float(plain[y - 6:y + 7, x - 5:x + 6].max()), 0.6)
+
+    def test_lamp_light_falls_off_down_the_coat_and_shadows_fall_away_from_the_lamp(self):
+        import finish
+        import preview
+        g = self.greet
+        f, res = 128, (270, 480)
+        art, _ = g.art_at(f)
+        cam = g.T["cam"](f)
+        M, tone = finish.mattes(art, cam, res)
+        alpha = np.clip(sum(m.astype(np.float32) for m in M.values()), 0, 1)
+        rgb = np.asarray(preview.render(art, g.palette(), cam, size=res, bg="#000000").convert("RGB"))
+        ch = np.dstack([rgb, (alpha * 255).astype(np.uint8)])
+        base = dict(finish.REFINE, pal=g.palette(), **finish.DUSK_LAMP)
+        lum = lambda im: im.astype(np.float32) @ np.array([0.30, 0.59, 0.11], np.float32)
+        on = lum(finish.composite(ch, art, cam, f, opts=base))
+        off = lum(finish.composite(ch, art, cam, f, opts=dict(base, lamp=None)))
+        lit = M["coat"] & (tone == 0)
+        rows = np.where(lit.any(axis=1))[0]
+        cut = rows[0] + (rows[-1] - rows[0]) // 3
+        top, low = lit.copy(), lit.copy()
+        top[cut:] = False
+        low[:rows[-1] - (rows[-1] - rows[0]) // 3] = False
+        r_top = float(on[top].mean() / off[top].mean())
+        r_low = float(on[low].mean() / off[low].mean())
+        self.assertGreater(r_top, r_low + 0.12)                           # gần đèn sáng hơn hẳn gấu áo
+        # bóng khối của thân áo nằm ở nửa xa đèn (đèn ở bên trái khung)
+        sh = M["coat"] & (tone == 1)
+        cx = np.where(M["coat"].any(axis=0))[0].mean()
+        xs = np.where(sh)[1]
+        self.assertGreater(float((xs > cx).mean()), 0.6)
+
+    def test_60_fps_output_draws_every_frame_at_its_own_time(self):
+        g, t = self.greet, self.turn
+        B = g.B
+        self.assertEqual((t.n_out(), t.tf(7), t.out_fps()), (240, 7, 24))     # cảnh 24 khung/giây không đổi
+        try:
+            B.OUT_FPS = 60
+            self.assertEqual((B.n_out(), B.out_fps()), (600, 60))
+            self.assertEqual(B.tf(1), 1.0)
+            self.assertAlmostEqual(B.tf(251), 101.0)                      # 250 khung xuất = 100 khung của trục 24
+            self.assertEqual(B.held(10.4), 10.4)                          # không giữ hình
+            a, _ = B.art_at(B.tf(251))
+            B.OUT_FPS = None
+            b, _ = B.art_at(101)
+            self.assertEqual(len(a.items), len(b.items))
+            self.assertTrue(all(np.allclose(np.asarray(x["pts"]), np.asarray(y["pts"])) for x, y in zip(a.items, b.items)))
+            B.OUT_FPS = 60
+            w = [g.pose_at(B.tf(n))[0]["arms"][g.SIDE]["w"][1] for n in range(226, 232)]   # đoạn vung tay lên
+            self.assertTrue(all(y1 > y0 for y0, y1 in zip(w, w[1:])))     # mỗi khung xuất tay lên cao thêm một chút
+            self.assertIn("60fps", B.frames_dir("refine", False))
+        finally:
+            B.OUT_FPS = None
+        self.assertNotIn("60fps", B.frames_dir("refine", False))
+        s0, s1, sm = B.sim_state(120), B.sim_state(121), B.sim_state(120.5)
+        self.assertTrue(np.allclose(sm["locks"][0], (s0["locks"][0] + s1["locks"][0]) / 2))
+
 
 if __name__ == "__main__":
     unittest.main()

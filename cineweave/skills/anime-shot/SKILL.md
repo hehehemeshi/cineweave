@@ -127,6 +127,14 @@ leave slivers beside the drawn bang shadows). Check stills at full size in at le
   shadows stay rosy. Lamp cores are covering discs, halos are additive RGB layers.
 - Commands: `python greet.py prev 1 240 13`, `python greet.py still 128 --pass refine --to x.png`,
   `python greet.py render --pass refine --jobs 4 --force`.
+- LIGHT CHECK before any shading (the first version of this shot was rejected on 2026-12-28 as fake, shadows not
+  matching reality): list the light sources visible in the frame and where they stand relative to the character; the
+  drawing's key light direction is (lamp position - face). To light a face from the front, put a visible lamp in front
+  (`finish.NEAR_LAMP`, `world="dusk_lamp"`); never light from a source the picture does not show. A near lamp falls
+  off with distance (`finish.DUSK_LAMP["lamp"]`); lamps behind give thin rims only (`rims`).
+  `GREET_LOOK=front|lamp|back` selects the lighting set-up; `lamp` is the default.
+- 60 fps: add `--fps 60` to `range`, `render` or `encode`; every output frame is its own drawing. Rendering is CPU
+  only (compositing is 90% of the time), about 2.7 GB RAM per job.
 
 ## 5c. Detail and film finish (from the second 2026-12-26 study)
 
