@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"clasp": [(882, 1261)], "ragnald_sword": [(573, 841)], "home_pair": [(312, 378), (349, 660), (399, 1429), (563, 1394), (209, 1455), (314, 1481), (122, 651)], "ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
+PAPER = {"ashild_embrace": [(235, 610), (961, 1456), (326, 1423), (301, 275), (335, 250), (1054, 301)], "ride_home": [(698, 998), (221, 526)], "clasp": [(882, 1261)], "ragnald_sword": [(573, 841)], "home_pair": [(312, 378), (349, 660), (399, 1429), (563, 1394), (209, 1455), (314, 1481), (122, 651)], "ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
          "ermyn_pardon": [(148, 620)], "ermyn_niche": [(238, 745)], "ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
@@ -512,6 +512,35 @@ def wulfric_well(im):
     return im, (0, 0)
 
 
+def ashild_embrace(im):
+    """Hai chỗ còn màu giấy: đầu ngón tay trên má và khe dưới cằm Ermyn -> màu da."""
+    for x0, y0, x1, y1 in ((886, 222, 914, 280), (944, 332, 980, 370)):
+        part = im[y0:y1, x0:x1]
+        paper = (part[..., :3].min(2) > 195) & (part[..., 3] > 128)
+        part[paper, :3] = (150, 190, 238)
+    return im, (0, 0)
+
+
+def ride_home(im):
+    """Chân ngựa còn sót màu nâu của ảnh mẫu -> xám; áo cậu bé và tóc Gerwin về đúng màu các cảnh khác; bỏ cụm bụi sau vó."""
+    b, g, r = im[..., 0], im[..., 1], im[..., 2]
+    h, w = b.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    y = im[..., :3].mean(2)
+    legs = (yy > 850) & (r - b > 8) & (y < 185)
+    grey = np.clip(y * 1.75, 0, 178)[..., None] * np.array((0.97, 1.0, 1.0))
+    im[legs, :3] = grey[legs]
+    boy = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(boy, [np.array([(570, 335), (640, 335), (680, 340), (712, 372), (640, 392), (650, 452), (704, 440), (700, 480), (640, 530), (560, 520)], np.int32)], 1)
+    blue = (boy > 0) & (b - r > 45)
+    im[blue, :3] = np.clip(im[blue, :3] * np.array((1.38, 1.62, 2.9)), 0, 255)
+    hair = (yy < 200) & (r > 170) & (g - b > 80)
+    im[hair, 1] *= 0.87
+    im[hair, 0] *= 0.75
+    im[(yy > 1100) & ((xx > 1196) | ((yy > 1175) & (xx > 1169))), 3] = 0
+    return im, (0, 0)
+
+
 def ragnald_tell(im):
     """Ragnald kể về mộ của Wynna (s3-3) = ragnald_hope bỏ cái túi (cảnh sau không đeo túi): phủ vạt áo đen, nối thắt lưng."""
     cloth, belt = np.median(im[1120:1180, 440:540, :3].reshape(-1, 3), axis=0), np.median(im[862:884, 396:408, :3].reshape(-1, 3), axis=0)
@@ -559,7 +588,7 @@ def gerwin_pare(im):
 
 HAIR_FALL = (0.70, 0.79, 0.87)
 
-FIX = {f.__name__: f for f in (gerwin_glad, gerwin_pare, fell_drink, ragnald_boy, wulfric_well, ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+FIX = {f.__name__: f for f in (ashild_embrace, ride_home, gerwin_glad, gerwin_pare, fell_drink, ragnald_boy, wulfric_well, ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))

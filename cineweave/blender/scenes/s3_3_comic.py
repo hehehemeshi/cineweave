@@ -107,7 +107,7 @@ def build():
     old.walk(289, CUT3 - 1, (0.500, 0.905), (0.590, 0.985), scale=(0.92, 1.04), step=5, bob=0.004, rock=0.8, flip=True).show(CUT3, False)
     cam(253, door, 0.460, 0.930, 0.380, at=0.76)
     cam(CUT3 - 1, door, 0.480, 0.950, 0.360, at=0.76)
-    hold(Y("ashild_embrace"), CUT3, 420, 0.400, 0.965, flip=True, sway=0.12)
+    hold(Y("ashild_embrace"), CUT3, 420, 0.400, 0.965, sway=0.12)
     dog3 = Y("fell_leap")
     dog3.show(CUT3).cut(CUT3).walk(CUT3, CUT3 + 26, (0.540, 0.955), (0.250, 0.905), scale=(1.0, 0.85), step=4, bob=0.004, rock=1.2, flip=True).show(CUT3 + 27, False)
     cam(CUT3, gold, 0.400, 0.965, 0.230, at=0.78)
