@@ -402,8 +402,10 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
 
 1. **Hồ sơ cắt** `memory/cast/puppet/<id>.json`: vùng cắt trên hình nguồn (mỗi dáng vẽ sẵn một vùng), đa giác của từng
    bộ phận, các khớp (cổ, vai, khuỷu, cổ tay, hông), thứ tự lớp. Toạ độ tính bằng điểm ảnh của hình gốc. Mỗi bộ phận có
-   thể kèm `grow` (loang màu vào phần bị bộ phận khác che), `drop` (bỏ màu của vật nằm sau, ví dụ bím tóc sau bàn tay,
-   khe giấy giữa bàn tay và váy) và `mirror_of` (lật gương để có tay bên kia).
+   thể kèm `grow` (loang màu vào phần bị bộ phận khác che; thêm `column` thì kéo thẳng từng cột lên, dùng cho ống chân
+   chui dưới gấu váy), `drop` (bỏ màu của vật nằm sau, ví dụ bím tóc sau bàn tay, khe giấy giữa bàn tay và váy),
+   `patch` (thay một vùng bằng ảnh lật gương của nửa bên kia, ví dụ vai bên tay giơ lấy lại dáng vai bên tay buông) và
+   `mirror_of` (lật gương cả bộ phận để có tay bên kia).
 2. **Cắt** `python tools/animation/puppet_build.py <id>`: làm nét hình lên 4 lần (`puppet.clean_upscale`: tách lớp nét
    và lớp mảng màu, phóng mềm màu và siết sắc mặt nạ, nền giấy thành trong suốt), cắt bộ phận, ghi gói PNG vào
    `cache/puppet/<id>/` (không commit vì là hình lấy từ tờ mẫu) và một tờ xem nhanh các bộ phận.

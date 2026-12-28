@@ -17,52 +17,55 @@ def _bump(t, a, b):
 
 
 def idle(t):
-    """Đứng thở: vai nhô nhẹ, đầu đung đưa rất ít."""
+    """Đứng thở: thân nhô lên hạ xuống thấy được, đầu đung đưa theo; tay giữ nguyên dáng vẽ."""
     b = _s(t)
-    return dict(body=(0.0, 0.9 * b, 0.0), head=(1.2 * _s(t, 1, 0.1), 0.0, 0.5 * _s(t, 1, -0.08)),
-                arm_l=dict(rot=-1.5 - 1.5 * b), arm_r=dict(rot=1.5 + 1.5 * b))
+    return dict(body=(0.0, 1.6 * b, 0.0), squash=(1.0 - 0.008 * b, 1.0 + 0.010 * b),
+                head=(1.8 * _s(t, 1, 0.12), 0.0, 0.8 * _s(t, 1, -0.1)))
 
 
 def wave(t):
-    """Vẫy tay: hai nhịp vẫy mỗi vòng; khuỷu và cổ tay đi trễ hơn vai một chút nên bàn tay lắc mềm."""
-    return dict(arm_r=dict(art="up", rot=3.0 + 8.0 * _s(t, 2), bend=10.0 * _s(t, 2, -0.08), hand=16.0 * _s(t, 2, -0.16)),
-                arm_l=dict(rot=-2.0 + 2.0 * _s(t, 1, 0.2)),
+    """Vẫy tay: bắp tay gần như đứng yên, cẳng tay lắc ở khuỷu, bàn tay đi trễ ở cổ tay; hai nhịp vẫy mỗi vòng."""
+    s = _s(t, 2)
+    return dict(arm_r=dict(art="up", rot=2.0 + 3.0 * s, bend=-8.0 + 18.0 * s, hand=14.0 * _s(t, 2, -0.12)),
                 head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)))
 
 
 def walk(t):
-    """Bước tại chỗ nhìn từ phía trước: hai chân thay nhau nhấc, thân nhún và lắc nhẹ, hai tay đánh so le."""
+    """Giậm chân tại chỗ nhìn từ phía trước: người dồn sang chân trụ, chân kia co lên dưới váy, hai tay đánh ngược nhau."""
     s = _s(t)
-    up_l, up_r = max(0.0, s), max(0.0, -s)
-    return dict(leg_l=dict(lift=11.0 * up_l, rot=-3.0 * up_l), leg_r=dict(lift=11.0 * up_r, rot=3.0 * up_r),
-                body=(1.2 * s, 1.0 - 2.4 * abs(s), 1.2 * s), head=(-1.6 * s, 0.0, 0.6 * abs(s)),
-                arm_l=dict(rot=-4.0 - 8.0 * up_l + 3.0 * up_r), arm_r=dict(rot=4.0 + 8.0 * up_r - 3.0 * up_l))
+    up_l, up_r = max(0.0, s) ** 0.8, max(0.0, -s) ** 0.8
+    return dict(leg_l=dict(lift=15.0 * up_l, rot=-5.0 * up_l), leg_r=dict(lift=15.0 * up_r, rot=5.0 * up_r),
+                body=(2.6 * s, 1.2 - 3.0 * abs(s), 1.6 * s), head=(-2.2 * s, 0.0, 0.8 * abs(s)),
+                arm_l=dict(rot=-4.0 - 8.0 * s), arm_r=dict(rot=4.0 - 8.0 * s))
 
 
 def cheer(t):
-    """Nhảy reo: nhún lấy đà, bật lên giơ hai tay, chạm đất nhún lại."""
-    crouch = _bump(t, 0.0, 0.28) + _bump(t, 0.70, 0.92)
-    air = _bump(t, 0.28, 0.70)
-    pose = dict(offset=(0.0, -30.0 * air), squash=(1.0 + 0.06 * crouch - 0.03 * air, 1.0 - 0.08 * crouch + 0.04 * air),
-                head=(0.0, 0.0, 1.5 * crouch - 1.5 * air), leg_l=-8.0 * air, leg_r=8.0 * air)
-    if 0.24 < t < 0.76:
-        pose.update(arm_l=dict(art="up", rot=10.0 - 18.0 * air), arm_r=dict(art="up", rot=-10.0 + 18.0 * air))
+    """Nhảy reo: khuỵu gối lấy đà (thân hạ xuống, váy che gối), bật lên giơ hai tay, co chân trên không, chạm đất khuỵu lại."""
+    crouch = _bump(t, 0.0, 0.30) + 0.8 * _bump(t, 0.70, 0.94)
+    air = _bump(t, 0.30, 0.70)
+    pose = dict(offset=(0.0, -34.0 * air), body=(0.0, 7.0 * crouch - 2.0 * air, 0.0),
+                squash=(1.0 + 0.02 * crouch - 0.015 * air, 1.0 - 0.025 * crouch + 0.02 * air),
+                head=(0.0, 0.0, 1.5 * crouch - 1.0 * air),
+                leg_l=dict(rot=-10.0 * air, lift=6.0 * air), leg_r=dict(rot=10.0 * air, lift=6.0 * air))
+    if 0.26 < t < 0.74:
+        pose.update(arm_l=dict(art="up", rot=12.0 - 20.0 * air), arm_r=dict(art="up", rot=-12.0 + 20.0 * air))
     else:
-        pose.update(arm_l=dict(rot=-6.0 - 10.0 * crouch), arm_r=dict(rot=6.0 + 10.0 * crouch))
+        pose.update(arm_l=dict(rot=-8.0 - 12.0 * crouch), arm_r=dict(rot=8.0 + 12.0 * crouch))
     return pose
 
 
 def hips(t):
     """Chống hông: dùng thân vẽ sẵn, người lắc nhẹ, đầu nghiêng theo."""
     return dict(body_art="body_hips", arm_l=dict(art=None), arm_r=dict(art=None),
-                body=(0.0, 0.8 * _s(t, 2), 1.5 * _s(t)), head=(3.5 * _s(t, 1, -0.1), 0.0, 0.0))
+                body=(1.5 * _s(t), 1.2 * _s(t, 2), 2.4 * _s(t)), head=(4.5 * _s(t, 1, -0.1), 0.0, 0.6 * _s(t, 2, -0.1)))
 
 
-# tên: (nhãn, thời lượng một vòng tính bằng giây, hàm tư thế)
+# tên: (nhãn, thời lượng một vòng tính bằng giây, hàm tư thế). Thời lượng chọn sao cho ở 24 hình/giây số khung là số chẵn
+# đẹp (48, 36, 18, 24): các vòng lặp ghép cạnh nhau khép kín sau 6 giây.
 ACTIONS = {
     "idle": ("Đứng thở", 2.0, idle),
-    "wave": ("Vẫy tay", 1.6, wave),
-    "walk": ("Bước tại chỗ", 0.8, walk),
-    "cheer": ("Nhảy reo", 1.2, cheer),
+    "wave": ("Vẫy tay", 1.5, wave),
+    "walk": ("Bước tại chỗ", 0.75, walk),
+    "cheer": ("Nhảy reo", 1.0, cheer),
     "hips": ("Chống hông", 2.0, hips),
 }

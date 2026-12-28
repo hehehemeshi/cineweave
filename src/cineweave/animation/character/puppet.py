@@ -116,8 +116,14 @@ def _bleed(rgba):
     return out
 
 
-def _cut(src, part, k, margin):
-    """Một bộ phận = phần của ảnh nguồn nằm trong đa giác, cộng các phép bù trong hồ sơ."""
+def _cut(src, part, k, margin, axis_x=None):
+    """Một bộ phận = phần của ảnh nguồn nằm trong đa giác, cộng các phép bù trong hồ sơ.
+
+    drop   bỏ các điểm mang màu của vật nằm sau (bím tóc sau bàn tay, khe giấy lọt giữa hai nét)
+    patch  thay một vùng bằng ảnh lật gương của nửa bên kia (vai bên tay giơ lấy lại dáng vai bên tay buông)
+    grow   loang màu gần nhất vào vùng bị bộ phận khác che, để khi khớp xoay không hở; với "column": true thì kéo từng cột
+           điểm ảnh thẳng lên (ống chân giữ nguyên bề ngang và nét viền khi chui vào dưới gấu váy)
+    """
     off = (margin, margin)
     rgba = src.copy()
     inside = _poly_mask(src.shape, part["poly"], k, off)
@@ -132,7 +138,16 @@ def _cut(src, part, k, margin):
         keep = lab == 1 + int(np.argmax(ndimage.sum(solid, lab, range(1, n + 1))))
         alpha[~ndimage.binary_dilation(keep, iterations=2)] = 0
     rgba[..., 3] = alpha
+    for pt in part.get("patch", []):
+        region = _poly_mask(src.shape, pt["poly"], k, off)
+        rgba[region] = _mirror(rgba, axis_x, k, margin)[region]
     for g in part.get("grow", []):                                         # bù phần bị che: loang màu gần nhất vào vùng cho phép
+        if g.get("column"):
+            region = ndimage.binary_dilation(_poly_mask(src.shape, g["poly"], k, off), structure=np.ones((2 * k + 1, 1), bool))
+            for y in range(rgba.shape[0] - 2, -1, -1):                     # từ dưới lên: hàng trên lấy lại hàng dưới
+                fill = region[y] & (rgba[y, :, 3] < rgba[y + 1, :, 3])
+                rgba[y, fill] = rgba[y + 1, fill]
+            continue
         region = _poly_mask(src.shape, g["poly"], k, off) & (rgba[..., 3] < 128)
         solid = rgba[..., 3] > 127
         if "from" in g:
@@ -174,7 +189,7 @@ def build(spec, sources, out_dir=None):
     for name, part in spec["parts"].items():
         if "mirror_of" in part:
             continue
-        parts[name] = _cut(hi[part["source"]], part, k, margin)
+        parts[name] = _cut(hi[part["source"]], part, k, margin, spec["axis_x"])
     for name, part in spec["parts"].items():
         if "mirror_of" in part:
             parts[name] = _mirror(parts[part["mirror_of"]], spec["axis_x"], k, margin)

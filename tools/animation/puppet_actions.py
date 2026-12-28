@@ -88,8 +88,9 @@ def main():
     gy = (meta["ground_y"] + meta["margin"]) * meta["scale"] * scale
     w, h = seq[names[0]][0].size
     pad, top = 10, 64
-    total = max(round(ACTIONS[n][1] * a.fps) for n in names)
-    total = round(a.fps * 8.0) if len(names) > 1 else total                  # 8 giây: 4, 5, 10 vòng... đều khép kín
+    total = math.lcm(*(len(seq[n]) for n in names))                          # mọi vòng lặp cùng khép kín ở khung cuối
+    if total > a.fps * 12:
+        total = 2 * max(len(seq[n]) for n in names)
     font = _font(30)
     tmp = os.path.join(out_dir, "_frames")
     os.makedirs(tmp, exist_ok=True)
