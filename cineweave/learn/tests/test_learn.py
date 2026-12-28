@@ -434,5 +434,6 @@ class TestKidCharacter(unittest.TestCase):
             h, (cx, cy), (rx, ry) = j["arm_r"]["hand"], s["head_c"], s["head_r"]
             self.assertGreater(math.hypot((h[0] - cx) / rx, (h[1] - cy) / ry), 1.15, f"{p.name}: tay vẫy chạm đầu")
             rest = kid.joints(s)["arm_l"]["hand"]
-            self.assertLess(abs(rest[1] - s["torso"][1]), 0.25, f"{p.name}: tay buông không ngang gấu áo")
+            self.assertTrue(s["skirt"][3] < rest[1] < s["torso"][1] + 0.1, f"{p.name}: tay buông không nằm giữa gấu áo và gấu váy")
+            self.assertLess(2 * s["torso"][0] / 4.0, 0.20, f"{p.name}: thân quá bè so với chiều cao")
             self.assertLessEqual(s["arm_r"], s["leg_r"], f"{p.name}: tay to hơn chân")

@@ -13,7 +13,7 @@ from cineweave.animation.character import kid
 from cineweave.animation.core import gpkit as gk
 
 POSES = [{}, dict(arm_r=(28.0, 40.0, "open")), dict(arm_l=(30.0, 46.0, "open"), arm_r=(30.0, 46.0, "open")),
-         dict(arm_l=(-36.0, -128.0, "fist"), arm_r=(-36.0, -128.0, "fist"))]
+         dict(arm_l=(-30.0, -125.0, "fist"), arm_r=(-30.0, -125.0, "fist"))]
 BG = "#f4ecd9"
 
 

@@ -2,7 +2,7 @@
  "kind": "kid_character",
  "id": "sao_kid",
  "name": "Sao",
- "version": 9,
+ "version": 10,
  "head_c": [
   0.0,
   3.12
@@ -16,26 +16,26 @@
   -0.1
  ],
  "shoulder": [
-  0.42,
-  2.06
+  0.3,
+  2.1
  ],
- "upper_arm": 0.47,
- "forearm": 0.45,
- "arm_r": 0.14,
- "hand_r": 0.14,
+ "upper_arm": 0.4,
+ "forearm": 0.38,
+ "arm_r": 0.12,
+ "hand_r": 0.125,
  "hand_off": 0.1,
  "torso": [
-  0.45,
-  1.2
+  0.36,
+  1.48
  ],
  "skirt": [
-  0.43,
-  0.76,
-  1.24,
-  0.68
+  0.34,
+  0.62,
+  1.52,
+  0.84
  ],
- "leg_x": 0.26,
- "leg_r": 0.15,
+ "leg_x": 0.23,
+ "leg_r": 0.155,
  "line": 0.0155,
  "colours": {
   "skin": "#ffd9bd",
@@ -59,5 +59,14 @@
  "built_with": [
   "doc:constructional-drawing-style-spec",
   "doc:vision-critic-loop-and-agent-memory"
- ]
+ ],
+ "measured_from_reference": {
+  "note": "Tỉ lệ đo trên ảnh mẫu người dùng gửi, quy về chiều cao toàn thân H: chỉ là số đo cấu trúc, không phải thiết kế.",
+  "chest_width": 0.16,
+  "arm_width": 0.062,
+  "leg_width": 0.084,
+  "top_hem_from_top": 0.63,
+  "skirt_hem_from_top": 0.79,
+  "chin_from_top": 0.43
+ }
 }

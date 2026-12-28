@@ -14,7 +14,7 @@ from shapely.ops import unary_union
 from cineweave.animation.core import gpkit as gk
 
 INK = "#4a2a22"
-POSE = dict(arm_l=(-68.0, -80.0, "fist"), arm_r=(-68.0, -80.0, "fist"), mouth="open")
+POSE = dict(arm_l=(-76.0, -84.0, "fist"), arm_r=(-76.0, -84.0, "fist"), mouth="open")
 _M = {}
 
 
@@ -71,16 +71,16 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     J = joints(S, p)
 
     # 1. tóc sau (bob ngang cằm, không trùm vai)
-    bob = gk.smooth(np.array([(-0.72, 0.76), (-0.96, 0.32), (-1.01, -0.18), (-0.99, -0.52), (-0.86, -0.72), (-0.64, -0.70), (-0.52, -0.52), (0.52, -0.52),
-                              (0.64, -0.70), (0.86, -0.72), (0.99, -0.52), (1.01, -0.18), (0.96, 0.32), (0.72, 0.76), (0.0, 0.96)]) * [hrx / 0.92, hry / 0.84] + hc, closed=True, step=0.02)
+    bob = gk.smooth(np.array([(-0.72, 0.76), (-0.96, 0.32), (-1.0, -0.10), (-0.97, -0.40), (-0.85, -0.58), (-0.66, -0.56), (-0.52, -0.40), (0.52, -0.40),
+                              (0.66, -0.56), (0.85, -0.58), (0.97, -0.40), (1.0, -0.10), (0.96, 0.32), (0.72, 0.76), (0.0, 0.96)]) * [hrx / 0.92, hry / 0.84] + hc, closed=True, step=0.02)
     pen.fill(bob, C["hair"])
     # 2. chân, tất, giày
     lx, lr = S["leg_x"], S["leg_r"]
     for side in (-1, 1):
         x = side * lx
-        leg = [(lr * 1.0, 0.90), (lr * 1.02, 0.70), (lr * 0.94, 0.48), (lr * 0.86, 0.30), (lr * 0.84, 0.16)]
+        leg = [(lr * 1.0, 1.0), (lr * 1.0, 0.78), (lr * 0.95, 0.55), (lr * 0.88, 0.30), (lr * 0.85, 0.16)]
         pen.fill(gk.smooth(np.array([(x + a_, b_) for a_, b_ in leg] + [(x - a_, b_) for a_, b_ in reversed(leg)]), closed=True, step=0.02), C["skin"])
-        sock = [(0.0, 0.475), (lr * 0.55, 0.468), (lr * 0.93, 0.445), (lr * 0.90, 0.30), (lr * 0.87, 0.16)]
+        sock = [(0.0, 0.565), (lr * 0.55, 0.558), (lr * 0.95, 0.535), (lr * 0.90, 0.30), (lr * 0.87, 0.16)]
         pen.fill(gk.smooth(np.array([(x + a_, b_) for a_, b_ in sock] + [(x - a_, b_) for a_, b_ in reversed(sock[1:])]), closed=True, step=0.02), C["sock"])
         shoe = np.array([(-0.17, 0.27), (-0.20, 0.12), (-0.16, 0.02), (0.0, 0.0), (0.19, 0.02), (0.26, 0.11), (0.23, 0.25), (0.12, 0.30),
                          (-0.09, 0.31)]) * [side, 1.0] @ _R(side) + [x + side * 0.02, 0.0]
@@ -102,8 +102,8 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     sx, sy = S["shoulder"]
     ar = S["arm_r"]
     tw, th = S["torso"]                                              # nửa rộng ở gấu, cao độ gấu
-    half = [(0.12, sy + 0.21), (sx * 0.55, sy + 0.17), (sx + ar * 0.30, sy + 0.07), (sx + ar * 0.78, sy - 0.16), (tw + 0.03, sy - 0.50),
-            (tw + 0.02, th + 0.34), (tw + 0.035, th + 0.10), (tw - 0.03, th - 0.015), (tw * 0.5, th - 0.03)]
+    half = [(0.12, sy + 0.21), (sx * 0.55, sy + 0.17), (sx + ar * 0.30, sy + 0.07), (sx + ar * 0.78, sy - 0.16), (tw + 0.005, th + (sy - th) * 0.55),
+            (tw + 0.015, th + (sy - th) * 0.28), (tw + 0.035, th + 0.10), (tw - 0.03, th - 0.015), (tw * 0.5, th - 0.03)]
     body = Polygon(gk.smooth(np.array(half + [(-x_, y_) for x_, y_ in reversed(half)]), closed=True, step=0.02)).buffer(0)
     arms = {}
     for key, j in J.items():
