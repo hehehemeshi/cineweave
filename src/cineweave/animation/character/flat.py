@@ -49,6 +49,10 @@ def blob(kind, w, h, n=48):
     if kind == "bell":                          # váy chuông: đáy phẳng rộng
         e = np.where(s < 0, 0.45, 1.0)
         return np.stack([c * w / 2 * (1 - 0.30 * np.clip(s, 0, 1)), np.sign(s) * np.abs(s) ** e * h / 2], 1)
+    if kind == "dress":                         # váy chữ A: vai hẹp, gấu xoè, đáy gần phẳng
+        base = np.array([(-0.30, 0.50), (0.0, 0.52), (0.30, 0.50), (0.42, 0.0), (0.52, -0.40), (0.46, -0.50), (0.0, -0.52),
+                         (-0.46, -0.50), (-0.52, -0.40), (-0.42, 0.0)]) * [w, h]
+        return gk.resample(gk.smooth(base, closed=True, step=0.03), 0.03, closed=True)
     raise ValueError(kind)
 
 
@@ -79,6 +83,11 @@ class Flat:
                   fill=True, line=True, color=colour, fill_color=colour)
 
 
+def _pts(part):
+    pts = np.array(part["pts"], float)
+    return gk.smooth(pts, closed=True, step=0.04) if part.get("smooth") else pts
+
+
 def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     """Vẽ một nhân vật phẳng. Gốc (0, 0) là mặt đất giữa hai chân. Trả về số hình đóng đã vẽ."""
     p = dict(POSE, **(pose or {}))
@@ -101,7 +110,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         f.fill(blob("round", 0.42, 0.22) + foot + np.array([side * 0.06, -0.02]), S.get("shoe", cloth))
     # đặc điểm phía sau (đuôi, tóc sau)
     for part in S.get("behind", []):
-        f.fill(rot(np.array(part["pts"]) , p["lean"] * 0.6) + (head_c if part.get("on", "head") == "head" else body_c), part["colour"])
+        f.fill(rot(_pts(part), p["lean"] * 0.6) + (head_c if part.get("on", "head") == "head" else body_c), part["colour"])
     # tay: một nét, bàn tay là một hình tròn. Tay buông vẽ sau thân; tay giơ lên vẽ sau cùng để không bị đầu che
     def arm(side, key):
         sh = body_c + rot([side * bw * 0.36, bh * 0.22 * squash], p["lean"])
@@ -118,28 +127,48 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     # thân rồi đầu
     f.fill(rot(blob(S["body"][0], bw / squash, bh * squash), p["lean"]) + body_c, cloth)
     for part in S.get("on_body", []):
-        f.fill(rot(np.array(part["pts"]), p["lean"]) + body_c, part["colour"])
+        if "below" in part:                      # một dải của chính hình thân, từ đường cắt trở xuống (váy, gấu áo)
+            bp = blob(S["body"][0], bw / squash, bh * squash, 96)
+            cut = part["below"] * bh * squash
+            low = bp[bp[:, 1] <= cut]
+            low = low[np.argsort(np.arctan2(low[:, 1] - cut, low[:, 0]))]
+            f.fill(rot(low, p["lean"]) + body_c, part["colour"])
+        else:
+            f.fill(rot(_pts(part), p["lean"]) + body_c, part["colour"])
     f.fill(rot(blob(S["head"][0], hw, hh), p["lean"] * 0.6) + head_c, skin)
     for part in S.get("front", []):
-        f.fill(rot(np.array(part["pts"]), p["lean"] * 0.6) + head_c, part["colour"])
+        f.fill(rot(_pts(part), p["lean"] * 0.6) + head_c, part["colour"])
     # mặt: hai mắt tròn, má, miệng. Không mũi, không môi, không lông mày (trừ khi hồ sơ có)
     ey, ex, er = hh * S.get("eye_y", 0.02), hw * S.get("eye_x", 0.20), S.get("eye_r", 0.075)
     face = lambda q: rot(q, p["lean"] * 0.6) + head_c
+    big = S.get("eye")                        # mắt to kiểu "ngọt": bầu dục đứng, hai đốm sáng (giữ nét của cô bé ban đầu)
     for side in (-1, 1):
         c = face([side * ex + p["look"] * 0.03, ey])
-        if p["eyes"] == "open":
+        if p["eyes"] == "open" and big:
+            f.fill(rot(blob("round", 2 * big["rx"], 2 * big["ry"], 28), p["lean"] * 0.6) + c, S.get("eye_colour", "#3b2420"), outline=False)
+            f.dot(c + np.array([0.035, big["ry"] * 0.42]), big["rx"] * 0.36, "#ffffff")
+            f.dot(c + np.array([-0.045, -big["ry"] * 0.40]), big["rx"] * 0.20, "#ffffff")
+        elif p["eyes"] == "open":
             f.dot(c, er, ink)
             f.dot(c + np.array([0.022, 0.026]), er * 0.30, "#ffffff")
         else:                                    # nhắm / cười: một cung
+            r_ = big["rx"] * 1.05 if big else er * 1.1
             t = np.linspace(0.15, math.pi - 0.15, 12)
-            arc = np.stack([np.cos(t) * er * 1.1, np.sin(t) * er * 0.8 - er * 0.3], 1) * (1 if p["eyes"] == "happy" else [1, -1])
-            f.stick(arc + c, ink, 0.022)
-        f.dot(face([side * (ex + hw * 0.13), ey - hh * 0.16]), hw * 0.065, S.get("cheek", "#ff9aa2"))
+            arc = np.stack([np.cos(t) * r_, np.sin(t) * r_ * 0.75 - r_ * 0.3], 1) * (1 if p["eyes"] == "happy" else [1, -1])
+            f.stick(arc + c, ink, 0.030 if big else 0.022)
+        if big:
+            bl = blob("round", 2 * hw * 0.10, 2 * hw * 0.055, 20)
+            gk.stroke(f.d, f.xf(bl + face([side * (ex + hw * 0.13), ey - hh * 0.17])), radius=0.001, material=_mat(S.get("cheek", "#ff9aa2")),
+                      cyclic=True, fill=True, color=S.get("cheek", "#ff9aa2"), fill_color=S.get("cheek", "#ff9aa2"), fill_opacity=0.6, opacity=0.0)
+        else:
+            f.dot(face([side * (ex + hw * 0.13), ey - hh * 0.16]), hw * 0.065, S.get("cheek", "#ff9aa2"))
     my = ey - hh * 0.25
     if p["mouth"] == "open":
         t = np.linspace(math.pi, 2 * math.pi, 16)
         m = np.stack([np.cos(t) * 0.13, np.sin(t) * 0.14], 1)
         f.fill(face(m + [0.0, my + 0.03]), S.get("mouth", "#c8434f"))
+        if big:                                  # lưỡi hồng trong miệng cười
+            f.dot(face([0.0, my - 0.055]), 0.05, "#f58f96")
     elif p["mouth"] == "o":
         f.fill(face(blob("round", 0.11, 0.13, 18) + [0.0, my - 0.02]), S.get("mouth", "#c8434f"))
     else:

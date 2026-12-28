@@ -15,7 +15,8 @@ BG = ["#bfe6f5", "#fde9a9", "#d7f0c2", "#fbd3dc"]
 
 def main():
     from PIL import Image, ImageDraw, ImageFont
-    specs = [json.loads(p.read_text()) for p in sorted((paths.CAST / "flat").glob("*.json"))]
+    import sys
+    specs = [json.loads(p.read_text()) for p in sorted((paths.CAST / "flat").glob("*.json")) if not sys.argv[1:] or p.stem in sys.argv[1:]]
     W, H, FW = 2400, 660 * len(specs), 15.0
     gk.setup_scene(W, H, frames=(1, 1), frame_width=FW, bg="#ffffff", samples=8)
     d = gk.frame(gk.layer(gk.gp_object("flat"), "flat"), 1)
@@ -29,7 +30,7 @@ def main():
                   fill=True, color="#9bd47a", fill_color="#9bd47a")
         for j, (_, pose) in enumerate(POSES):
             flat.draw(d, s, pose, at=(-3.9 + j * 2.55, y0 + row * 0.19), scale=0.82)
-    png = paths.out("flat_candidates.png")
+    png = paths.out("flat_" + ("_".join(sys.argv[1:]) or "candidates") + ".png")
     gk.render_still(png)
     im = Image.open(png).convert("RGB")
     dr = ImageDraw.Draw(im)
