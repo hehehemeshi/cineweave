@@ -23,7 +23,7 @@ def main(cid="sao_kid", out=None):
     gk.setup_scene(W, H, frames=(1, 1), frame_width=FW, bg=BG, samples=8)
     d = gk.frame(gk.layer(gk.gp_object("kid"), "kid"), 1)
     for i, pose in enumerate(POSES):
-        kid.draw(d, spec, pose, at=(-5.4 + i * 3.6, -2.72), scale=1.24)
+        kid.draw(d, spec, pose, at=((-5.55, -2.35, 1.75, 5.5)[i], -2.72), scale=1.2)
     png = paths.out(f"kid_{cid}.png")
     gk.render_still(png)
     im = Image.open(png).convert("RGB")
