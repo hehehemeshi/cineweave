@@ -490,7 +490,7 @@ class TestPuppet(unittest.TestCase):
                 self.assertIn(key, s["joints"])
 
     def test_actions_loop_and_use_known_keys(self):
-        from cineweave.animation.motion.puppet_actions import ACTIONS
+        from cineweave.animation.motion.puppet_actions import ACTIONS, EXTRA
         known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art"}
 
         def flat(v):
@@ -499,7 +499,8 @@ class TestPuppet(unittest.TestCase):
             if isinstance(v, (tuple, list)):
                 return [x for item in v for x in flat(item)]
             return [v]
-        for name, (label, seconds, fn) in ACTIONS.items():
+        self.assertFalse(set(ACTIONS) & set(EXTRA))
+        for name, (label, seconds, fn) in {**ACTIONS, **EXTRA}.items():
             a, b = fn(0.0), fn(1.0 - 1e-9)
             self.assertLessEqual(set(a), known, name)
             self.assertEqual(sorted(a), sorted(b), name)

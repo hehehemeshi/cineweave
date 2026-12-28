@@ -23,7 +23,9 @@ import puppet_build  # noqa: E402
 
 from cineweave.animation import paths  # noqa: E402
 from cineweave.animation.character import puppet  # noqa: E402
-from cineweave.animation.motion.puppet_actions import ACTIONS  # noqa: E402
+from cineweave.animation.motion.puppet_actions import ACTIONS as DEFAULT, EXTRA  # noqa: E402
+
+ACTIONS = {**DEFAULT, **EXTRA}
 
 PAPER = (246, 237, 219)
 INK = (88, 58, 46)
@@ -62,7 +64,7 @@ def main():
     ap.add_argument("--height", type=int, default=640)
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    names = [n for n in ACTIONS if not a.only or n in a.only.split(",")]
+    names = [n for n in ACTIONS if n in a.only.split(",")] if a.only else list(DEFAULT)
     if not os.path.exists(os.path.join(puppet_build.pack_dir(a.cid), "pack.json")):
         puppet_build.main(a.cid)
     out_dir = os.path.dirname(paths.out(f"puppet/{a.cid}/preview.mp4"))

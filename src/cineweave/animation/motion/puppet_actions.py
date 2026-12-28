@@ -26,12 +26,16 @@ def idle(t):
 def wave(t):
     """Vẫy tay: bắp tay gần như đứng yên, cẳng tay lắc ở khuỷu, bàn tay đi trễ ở cổ tay; hai nhịp vẫy mỗi vòng."""
     s = _s(t, 2)
-    return dict(arm_r=dict(art="up", rot=2.0 + 3.0 * s, bend=-8.0 + 18.0 * s, hand=14.0 * _s(t, 2, -0.12)),
+    return dict(arm_r=dict(art="up", rot=5.0 + 3.0 * s, bend=-6.0 + 16.0 * s, hand=14.0 * _s(t, 2, -0.12)),
                 head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)))
 
 
 def walk(t):
-    """Giậm chân tại chỗ nhìn từ phía trước: người dồn sang chân trụ, chân kia co lên dưới váy, hai tay đánh ngược nhau."""
+    """Giậm chân tại chỗ nhìn từ phía trước: người dồn sang chân trụ, chân kia co lên dưới váy, hai tay đánh ngược nhau.
+
+    Chưa nằm trong bộ mặc định: hình chỉ có dáng nhìn thẳng nên không vẽ được đầu gối đưa ra trước, nhìn như lắc người.
+    Muốn có bước đi thật cần thêm một hình nhân vật nhìn nghiêng.
+    """
     s = _s(t)
     up_l, up_r = max(0.0, s) ** 0.8, max(0.0, -s) ** 0.8
     return dict(leg_l=dict(lift=15.0 * up_l, rot=-5.0 * up_l), leg_r=dict(lift=15.0 * up_r, rot=5.0 * up_r),
@@ -48,7 +52,7 @@ def cheer(t):
                 head=(0.0, 0.0, 1.5 * crouch - 1.0 * air),
                 leg_l=dict(rot=-10.0 * air, lift=6.0 * air), leg_r=dict(rot=10.0 * air, lift=6.0 * air))
     if 0.26 < t < 0.74:
-        pose.update(arm_l=dict(art="up", rot=12.0 - 20.0 * air), arm_r=dict(art="up", rot=-12.0 + 20.0 * air))
+        pose.update(arm_l=dict(art="up", rot=-2.0 - 8.0 * air), arm_r=dict(art="up", rot=2.0 + 8.0 * air))    # tay giơ chỉ xoay lên thêm
     else:
         pose.update(arm_l=dict(rot=-8.0 - 12.0 * crouch), arm_r=dict(rot=8.0 + 12.0 * crouch))
     return pose
@@ -61,11 +65,14 @@ def hips(t):
 
 
 # tên: (nhãn, thời lượng một vòng tính bằng giây, hàm tư thế). Thời lượng chọn sao cho ở 24 hình/giây số khung là số chẵn
-# đẹp (48, 36, 18, 24): các vòng lặp ghép cạnh nhau khép kín sau 6 giây.
+# đẹp (48, 36, 24): các vòng lặp ghép cạnh nhau khép kín sau 6 giây.
 ACTIONS = {
     "idle": ("Đứng thở", 2.0, idle),
     "wave": ("Vẫy tay", 1.5, wave),
-    "walk": ("Bước tại chỗ", 0.75, walk),
     "cheer": ("Nhảy reo", 1.0, cheer),
     "hips": ("Chống hông", 2.0, hips),
+}
+# động tác thử nghiệm: chỉ xuất khi gọi đích danh (--only walk)
+EXTRA = {
+    "walk": ("Bước tại chỗ", 0.75, walk),
 }
