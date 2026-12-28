@@ -96,8 +96,8 @@ def build():
     CUT3 = 322
     props = json.loads((ART / "ch" / "props.json").read_text())
     NT = props["notches_29"]
-    def notches(f0, f1):
-        n = st.C("notches_29", NT["h"], door, GOLD, key=f"notches{f0}")
+    def notches(f0, f1, name="notches_29"):
+        n = st.C(name, NT["h"], door, GOLD, key=f"notches{f0}")
         n.show(f0).cut(f0).at(f0, NT["u"], NT["v"])
         n.show(f1 + 1, False)
         return n
@@ -123,15 +123,15 @@ def build():
     cam(a3 - 4, gold, 0.498, 0.900, 0.270, at=0.76)
     cam(a3 - 3, gold, 0.420, 0.840, 0.150, at=0.84, soft=0.4)
     cam(G4 - 1, gold, 0.420, 0.840, 0.140, at=0.84, soft=0.4)
-    hold(Y("gerwin_sling", key="gs4"), G4, 588, 0.300, 0.935, sway=0.1)
+    hold(Y("gerwin_sling", key="gs4"), G4, 588, 0.350, 0.965, sway=0.1)
     X0, X1 = 519, 552
-    cam(G4, gold, 0.315, 0.935, 0.230, at=0.78)
-    cam(X0 - 1, gold, 0.310, 0.930, 0.200, at=0.80)
+    cam(G4, gold, 0.360, 0.965, 0.230, at=0.78)
+    cam(X0 - 1, gold, 0.355, 0.960, 0.200, at=0.80)
     gal = plate("gallows")
     eye(X0, gal, 0.500, 0.480, 0.900)
     eye(X1, gal, 0.500, 0.520, 0.780)
-    cam(X1 + 1, gold, 0.305, 0.905, 0.130, at=0.90, soft=0.5)
-    cam(588, gold, 0.305, 0.900, 0.118, at=0.90, soft=0.5)
+    cam(X1 + 1, gold, 0.353, 0.935, 0.130, at=0.90, soft=0.5)
+    cam(588, gold, 0.353, 0.930, 0.118, at=0.90, soft=0.5)
 
     # ================= sh5 (22s): Ragnald kể về mộ của Wynna; hình ngôi mộ trong sân nhà nguyện
     (a5, b5), (a6, b6) = A[5], A[6]
@@ -199,10 +199,10 @@ def build():
     hold(R("ermyn_niche"), 1477, P0 - 1, 0.160, 0.985, sway=0.1)
     cam(1477, room, 0.250, 0.985, 0.420, at=0.80)
     cam(P0 - 1, room, 0.240, 0.960, 0.340, at=0.86)
-    marks = notches(P0, 1644)
-    hold(D("gerwin_pare"), P0, 1644, 0.530, 0.965, flip=True, sway=0.5, beat=5)
-    cam(P0, door, 0.440, 0.965, 0.400, at=0.77)
-    cam(1644, door, 0.430, 0.940, 0.310, at=0.80)
+    marks = notches(P0, 1644, "notches_1")
+    hold(D("gerwin_pare"), P0, 1644, 0.482, 0.965, flip=True, sway=0.5, beat=5)
+    cam(P0, door, 0.430, 0.965, 0.400, at=0.77)
+    cam(1644, door, 0.420, 0.880, 0.260, at=0.86)
 
     # ================= sh9 (10s): hoàng hôn: Ragnald đưa con về, cậu bé vẫy tay; Fell ngồi bên giếng nhìn theo
     dusk = plate("yard_dusk")

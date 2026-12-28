@@ -164,6 +164,7 @@ NOTCH = dict(u=0.356, v=0.345, step=0.0125, wide=0.030)                         
 CUT, LIP, FRESH = (30, 24, 26), (176, 186, 196), (150, 200, 236)                         # BGR: rãnh khía, mép sáng của rãnh, gỗ mới gọt
 
 
+LAST = 10                                                                                # s3-3: vết cuối cùng còn lại, ngang mũi dao
 PARED = 12                                                                               # vết bị gọt ở s2-1 (đếm từ trên xuống, từ 0)
 
 
@@ -242,7 +243,8 @@ def cup_shelf(w=1150, h=300, seed=11):
 
 
 PROPS = {"cup_shelf": cup_shelf, "door_shut": door_shut, "bed_shade": bed_shade, "mist_1": lambda: mist(1), "mist_2": lambda: mist(2), "mist_3": lambda: mist(5),
-         "notches_30": lambda: notches(), "notches_29": lambda: notches((PARED,))}
+         "notches_30": lambda: notches(), "notches_29": lambda: notches((PARED,)),
+         "notches_1": lambda: notches([i for i in range(30) if i != LAST])}
 
 
 def main():
