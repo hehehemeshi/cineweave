@@ -119,8 +119,8 @@ def build():
     WELL = (0.520, 0.790)
     hold(Y("fell_drink"), 421, G4 - 1, 0.560, 0.930, scale=0.80, sway=0.3, beat=8)
     hold(Y("wulfric_well"), 421, G4 - 1, 0.405, 0.845, scale=0.88, talk=[L[3]], sway=0.2)
-    cam(421, gold, 0.490, 0.845, 0.250, at=0.74)
-    cam(a3 - 4, gold, 0.480, 0.845, 0.235, at=0.74)
+    cam(421, gold, 0.500, 0.900, 0.285, at=0.76)
+    cam(a3 - 4, gold, 0.498, 0.900, 0.270, at=0.76)
     cam(a3 - 3, gold, 0.420, 0.840, 0.150, at=0.84, soft=0.4)
     cam(G4 - 1, gold, 0.420, 0.840, 0.140, at=0.84, soft=0.4)
     hold(Y("gerwin_sling", key="gs4"), G4, 588, 0.300, 0.935, sway=0.1)
@@ -207,10 +207,10 @@ def build():
     # ================= sh9 (10s): hoàng hôn: Ragnald đưa con về, cậu bé vẫy tay; Fell ngồi bên giếng nhìn theo
     dusk = plate("yard_dusk")
     Q = fig(dusk, U, DUSK)
+    for i, (u, v, k) in enumerate(((0.905, 0.780, 0.46), (0.972, 0.788, 0.48))):
+        hold(Q("soldier_ride", key=f"wait{i}"), 1645, 1764, u, v, scale=k, flip=True, sway=0.1)
     away = Q("ragnald_boy")
     away.show(1645).cut(1645).walk(1645, 1764, (0.690, 1.020), (0.900, 0.872), scale=(1.0, 0.70), step=6, bob=0.002, rock=0.5, flip=True).show(1765, False)
-    for i, (u, v, k) in enumerate(((0.900, 0.790, 0.50), (0.965, 0.796, 0.52))):
-        hold(Q("soldier_ride", key=f"wait{i}"), 1645, 1764, u, v, scale=k, flip=True, sway=0.1)
     hold(Q("fell_sit", key="fell9"), 1645, 1764, 0.555, 1.030, sway=0.15)
     cam(1645, dusk, 0.660, 1.010, 0.330, at=0.80)
     cam(1764, dusk, 0.735, 0.960, 0.420, at=0.76)
