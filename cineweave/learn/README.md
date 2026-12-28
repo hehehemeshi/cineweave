@@ -475,7 +475,10 @@ python turn.py render --pass colour --jobs 4 --force
   phẳng. Người dùng chọn "Sửa tiếp từng mục"; bản 12 và 13: khuỷu liền khi cẳng tay vòng ra sau thân (`elbow_through`), nếp
   nách (`armpit_line`), nếp khuỷu toả từ điểm gập, khe sẫm của mái chỉ ở gần ngọn (`face.film.bang_dark_from`), khuy và khoá
   có chi tiết (`button_detail`, `buckle_prong`), một đầu khăn, bóng cổ lượn cong (`neck_round`), mép bóng đổ mềm
-  (`cast_edge` trong `finish.DUSK_LAMP`). Video trong `samples/` vẫn là bản 7.
+  (`cast_edge` trong `finish.DUSK_LAMP`). Lần chấm độc lập thứ ba trên bản 13 vẫn trượt chuẩn điện ảnh (21 lỗi,
+  `samples/anime_greet_v13_critic_report.md`), nhận định nhích lên "dựng hình sạch cỡ TV, mặt nhìn thẳng ổn". Hai bảng hình
+  bản 13 và câu hỏi cho người chấm ngoài: `samples/anime_greet_v13_critic_*`, `samples/anime_greet_critic_prompt.md`.
+  Video trong `samples/` vẫn là bản 7.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

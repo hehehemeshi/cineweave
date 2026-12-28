@@ -1967,10 +1967,11 @@ class Character:
                 bw_ = 0.045 * max(Xb.dir((0, 0, 1))[2], 0.3)
                 art.fill(so.poly(so.ellipse2(c[:2], bw_, 0.045, 16)).intersection(torso), "trim", lw=LW["detail"], wt=0.4)
                 if B.get("button_detail"):                    # khuy là một vật có vành và lỗ xỏ chỉ, không phải một chấm tròn
-                    rim_ = so.ellipse2(c[:2], bw_ * 0.66, 0.045 * 0.66, 16)
-                    art.line(np.vstack([rim_, rim_[:1]]), lw=0.36, col="trim_line", clip=torso)
+                    # bốn lỗ xỏ chỉ, không vẽ vành trong: hai chấm với một cung vành lộ ở dưới đọc thành mặt cười
                     for sx_ in (-1, 1):
-                        art.fill(so.poly(so.ellipse2((c[0] + sx_ * bw_ * 0.24, c[1]), bw_ * 0.11, 0.0055, 8)), "trim_line", line=False)
+                        for sy_ in (-1, 1):
+                            art.fill(so.poly(so.ellipse2((c[0] + sx_ * bw_ * 0.22, c[1] + sy_ * 0.010), bw_ * 0.10, 0.0048, 8)),
+                                     "trim_line", line=False)
         for f in B["coat_folds"]["skirt"]:                    # nếp ống: bắt đầu dưới đai, rộng dần về gấu
             s = np.linspace(0, 1, 22)
             ys = f["y"][0] + (f["y"][1] - f["y"][0]) * s
