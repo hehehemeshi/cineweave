@@ -291,6 +291,20 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     - Bản 5: vùng tay tự chấm trượt ở bản 4 ("ống tròn đều"). Khuỷu là chỗ ĐỔI KHỐI: `elbow_point` thêm một góc bo nhẹ ở
       mặt ngoài khuỷu khi tay gập (hai chỏm tròn của hai khúc ống chỉ cho khuỷu tròn như ống nước), cẳng tay phình hơn ở
       gần khuỷu rồi thuôn về cổ tay.
+60. **Học từ danh sách khoá người dùng gửi (2026-12-28)**: năm ghi chú `notes/doc-agent-vision-critique-loop`,
+    `doc-agent-memory-reusable-skills`, `doc-gp-rigging-bones-scripting`, `doc-vector-rig-state-machine-code-video`,
+    `doc-drawabox-construction-style-spec`. Bài giảng video/trả phí không mở; drawabox.com, docs.blender.org, Udemy từ
+    chối trình đọc (403) nên hai ghi chú sau học cùng chủ đề từ nguồn viết khác. Đã áp dụng: vòng tự soi (bước 59, skill
+    `self-review`), nhật ký duyệt `memory/reviews.jsonl`, bảng chuẩn có tên lỗi và danh sách khối bị cấm, đường ráp vai
+    đậm ở nách rồi mờ dần (đường giao của hai khối, không vẽ kín), đo độ dốc vai. CHƯA làm (ứng viên cho vòng sau):
+    - tay là loft có bảng tiết diện (rộng x sâu theo trạm) thay cho ống tròn ba bán kính;
+    - so với tỉ lệ theo chiều cao cả người, `sao_film` còn ngắn từ khuỷu tới đầu ngón (~12%) và vai còn hẹp; thử cẳng
+      tay 0,82–0,84, bàn tay 0,56–0,60, vai x 0,50–0,53 (số ước lượng của ghi chú, chưa thử);
+    - bóng đổ bằng tia lên bề mặt nhận; góc nhìn có độ cao mắt để các vòng (gấu áo, đai) mở dần theo chiều sâu;
+    - miệng theo bảng khẩu hình lái bằng mốc âm thanh (Rhubarb) khi có lời thoại; phim dài viết bằng máy trạng thái
+      nhiều lớp (thân, mặt, chớp mắt, tóc) và khung hình thuần theo số khung để chia máy render;
+    - gắn xương Grease Pencil KHÔNG làm render nhanh hơn (dựng nét 0,16 s cho 600 khung, render 1,4 s/khung): giữ cách
+      vẽ lại mỗi khung cho thân.
     - Bảng chuẩn lớn dần: mỗi lỗi người duyệt chê thành một câu hỏi mới trong vùng tương ứng. Hình 6 đầu cũ trượt 5 số
       đo (cao 6,0 đầu, vai 1,30 đầu, găng 0,54 đầu, tay không thuôn, cổ hẹp).
 

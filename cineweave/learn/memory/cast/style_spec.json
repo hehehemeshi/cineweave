@@ -1,7 +1,7 @@
 {
  "id": "figure_film",
  "kind": "style_spec",
- "version": 1,
+ "version": 2,
  "name": "Bảng chuẩn hình người (tỉ lệ phim) để tự soi trước khi gửi",
  "summary": "Bảng chuẩn riêng của dự án, viết bằng số đo và câu hỏi, không lấy từ hình vẽ của ai. Phần số (measures) đo trên hồ sơ nhân vật theo đơn vị chiều cao đầu; phần nhìn (regions) là các câu hỏi phải trả lời trên ảnh cắt cỡ đầy đủ của từng vùng. Mỗi lần người duyệt chê một lỗi mới thì thêm một câu hỏi vào vùng đó (ghi ngày).",
  "note": "Các khoảng số là ước lượng của dự án từ tỉ lệ người thật và hình người khoảng 7 đầu (heuristic), chỉnh khi người duyệt nói khác.",
@@ -11,77 +11,108 @@
     6.7,
     7.6
    ],
-   "what": "chiều cao người / chiều cao đầu"
+   "what": "chiều cao người / chiều cao đầu",
+   "fault": "đầu quá to",
+   "origin": "canon"
   },
   "shoulder_width_heads": {
    "range": [
     1.3,
     1.8
    ],
-   "what": "bề ngang hai mép ngoài vai / chiều cao đầu"
+   "what": "bề ngang hai mép ngoài vai / chiều cao đầu",
+   "fault": "vai hẹp",
+   "origin": "canon"
   },
   "shoulder_to_head_width": {
    "range": [
     1.75,
     2.4
    ],
-   "what": "bề ngang vai / bề ngang đầu"
+   "what": "bề ngang vai / bề ngang đầu",
+   "fault": "vai hẹp so với đầu",
+   "origin": "canon"
   },
   "shoulder_top_below_crown_heads": {
    "range": [
     1.2,
     1.6
    ],
-   "what": "đỉnh vai thấp hơn đỉnh đầu bao nhiêu đầu"
+   "what": "đỉnh vai thấp hơn đỉnh đầu bao nhiêu đầu",
+   "fault": "cổ dài hoặc rụt",
+   "origin": "canon"
   },
   "elbow_vs_waist": {
    "range": [
     -0.22,
     0.22
    ],
-   "what": "khuỷu tay buông so với giữa đai lưng (đầu; âm là thấp hơn)"
+   "what": "khuỷu tay buông so với giữa đai lưng (đầu; âm là thấp hơn)",
+   "fault": "khuỷu lệch eo",
+   "origin": "canon"
   },
   "wrist_vs_half_height": {
    "range": [
     -0.3,
     0.3
    ],
-   "what": "cổ tay buông so với nửa chiều cao người (đầu)"
+   "what": "cổ tay buông so với nửa chiều cao người (đầu)",
+   "fault": "tay dài/ngắn",
+   "origin": "canon"
   },
   "upper_to_forearm": {
    "range": [
     1.05,
     1.3
    ],
-   "what": "dài bắp tay / dài cẳng tay"
+   "what": "dài bắp tay / dài cẳng tay",
+   "fault": "hai khúc tay sai tỉ lệ",
+   "origin": "canon"
   },
   "hand_len_heads": {
    "range": [
     0.55,
     0.85
    ],
-   "what": "dài bàn tay (găng) / chiều cao đầu"
+   "what": "dài bàn tay (găng) / chiều cao đầu",
+   "fault": "bàn tay quá nhỏ/to",
+   "origin": "canon"
   },
   "wrist_to_shoulder_radius": {
    "range": [
     0.5,
     0.75
    ],
-   "what": "bán kính cổ tay / bán kính đầu bắp tay: tay phải thuôn"
+   "what": "bán kính cổ tay / bán kính đầu bắp tay: tay phải thuôn",
+   "fault": "tay ống nước",
+   "origin": "canon"
   },
   "neck_to_head_width": {
    "range": [
     0.36,
     0.5
    ],
-   "what": "bề ngang cổ / bề ngang đầu"
+   "what": "bề ngang cổ / bề ngang đầu",
+   "fault": "cổ quá mảnh/to",
+   "origin": "canon"
   },
   "scarf_to_head_width": {
    "range": [
     0.0,
     1.2
    ],
-   "what": "bề ngang vòng khăn / bề ngang đầu: khăn không to hơn đầu quá một chút"
+   "what": "bề ngang vòng khăn / bề ngang đầu: khăn không to hơn đầu quá một chút",
+   "fault": "khăn vòng phao",
+   "origin": "reviewer"
+  },
+  "shoulder_slope_deg": {
+   "range": [
+    12,
+    25
+   ],
+   "what": "độ dốc đường vai từ gốc cổ xuống đỉnh vai (độ dưới phương ngang)",
+   "fault": "vai ngang phè hoặc xuôi quá",
+   "origin": "canon"
   }
  },
  "frame_measures": {
@@ -119,5 +150,22 @@
    "Đầu, vai, tay có cùng một tỉ lệ người không (không đầu to thân bé)?"
   ]
  },
- "keywords": "bảng chuẩn, style spec, tỉ lệ người, 7 đầu, tự soi, self review, checklist, proportion table, head units, vùng soi"
+ "keywords": "bảng chuẩn, style spec, tỉ lệ người, 7 đầu, tự soi, self review, checklist, proportion table, head units, vùng soi",
+ "primitives": {
+  "allowed": [
+   "khối trứng/loft có tiết diện theo tầng",
+   "ống thuôn có bảng tiết diện",
+   "khối nêm đắp thêm (mỏm khuỷu, bắp vai)",
+   "dải vải (ribbon)",
+   "khối dẹt"
+  ],
+  "forbidden": [
+   "hình cầu viền kín ở khớp (khớp búp bê)",
+   "ống bán kính không đổi (ống nước)",
+   "vòng khăn tròn đều như phao che hết cổ",
+   "cục nút hình cầu",
+   "đường ráp vẽ kín cả vòng",
+   "mảng bóng không nối với vật đổ bóng"
+  ]
+ }
 }

@@ -450,7 +450,11 @@ python turn.py render --pass colour --jobs 4 --force
   Tự soi bản 5: cổ-khăn, vai-thân, tay, ánh sáng đạt; mặt-tóc để "chưa rõ" cho người duyệt quyết (mới chỉ thu nhỏ theo
   đầu). Video 60 fps trong `samples/` vẫn là bản 2. Bản 3, 4, 5 chưa được duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
-  ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi.
+  ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
+  `cineweave/skills/self-review/SKILL.md`.
+- **Khoá học người dùng gửi ngày 2026-12-28**: xem `courses` trong `sources.json` (cái gì đọc được, cái gì không) và năm
+  ghi chú `notes/doc-agent-*`, `doc-gp-rigging-bones-scripting`, `doc-vector-rig-state-machine-code-video`,
+  `doc-drawabox-construction-style-spec` (ghi chú cuối KHÔNG lấy từ drawabox.com: trang từ chối trình đọc).
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.

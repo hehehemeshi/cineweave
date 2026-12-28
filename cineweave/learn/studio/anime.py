@@ -1243,7 +1243,13 @@ class Character:
                 nrm = np.array([-ax[1], ax[0]])
                 tt = np.linspace(-1, 1, 9)
                 seam = S[None, :] + ax[None, :] * (r0 * 0.55 + r0 * 0.38 * (1 - tt ** 2))[:, None] + nrm[None, :] * (tt * r0 * 1.25)[:, None]
-                art.line(seam, lw=LW["detail"], taper=(0.3, 0.3), clip=g.buffer(-0.004), zone=(0.30, 0.45))
+                if B.get("shoulder_join"):
+                    # Đường ráp là đường GIAO của hai khối: đậm ở đầu nách (chỗ viền tay tách khỏi thân, một ngã ba chữ T) rồi
+                    # mờ dần lên đỉnh vai, chỉ vẽ khoảng hai phần ba; vẽ kín cả cung thì lại thành một vòng tròn ở vai.
+                    seam = seam if seam[0, 1] < seam[-1, 1] else seam[::-1]
+                    art.line(seam[:7], lw=0.7, taper=(0.1, 0.95), clip=g.buffer(-0.004), zone=(0.30, 0.45))
+                else:
+                    art.line(seam, lw=LW["detail"], taper=(0.3, 0.3), clip=g.buffer(-0.004), zone=(0.30, 0.45))
 
         def hand(a):
             d = a["hd"]

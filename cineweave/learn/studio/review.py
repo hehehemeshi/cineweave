@@ -54,7 +54,8 @@ def measure(C):
              shoulder_top_below_crown_heads=(top - sh[1] - r[0]) / hs,
              wrist_vs_half_height=(wrist - top / 2) / hs, upper_to_forearm=B["upper_arm"] / B["forearm"],
              hand_len_heads=B.get("mitt", B["hand"])["len"] / hs, wrist_to_shoulder_radius=r[2] / r[0],
-             neck_to_head_width=2 * B["neck_r"] / head_w, scarf_to_head_width=scarf_w / head_w)
+             neck_to_head_width=2 * B["neck_r"] / head_w, scarf_to_head_width=scarf_w / head_w,
+             shoulder_slope_deg=float(np.degrees(np.arctan2(B["neck_base"][1] - (sh[1] + r[0]), sh[0] - B["neck_r"]))))
     if belt is not None:
         m["elbow_vs_waist"] = (elbow - belt) / hs
     return {k: round(float(v), 3) for k, v in m.items()}

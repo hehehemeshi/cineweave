@@ -1,0 +1,1540 @@
+{
+ "source": {
+  "id": "doc:gp-rigging-bones-scripting",
+  "kind": "doc",
+  "title": "Rigging Grease Pencil with bones, switched drawings and drivers; lip sync from audio timing; and Blender Python practice for headless renders (written web sources plus checks in bpy 5.3.1)",
+  "channel": "Rhubarb Lip Sync README, Blender Artists forum threads, Tahoma2D / Moho / Spine manuals, Wikipedia, written Blender Python tutorials",
+  "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+  "area": "blender-gp",
+  "software_seen": "bpy 5.3.1 run headless for the checks marked 'local'; pages read 2026-12-28. docs.blender.org, developer.blender.org, studio.blender.org and udemy.com refused every request (HTTP 403) and were skipped, so no official manual or API page and no course syllabus is behind this note. Forum threads date from 2019 to 2026 and partly describe Blender 2.8-4.2 interfaces.",
+  "pages": [
+   "https://github.com/DanielSWolf/rhubarb-lip-sync",
+   "https://github.com/Premik/blender_rhubarb_lipsync_ng",
+   "https://impossiblekisses.blogspot.com/2007/10/lip-synching-for-animation.html",
+   "https://tahoma2d.readthedocs.io/en/latest/audio_and_lip_synching.html",
+   "https://www.lostmarble.com/moho/manual/switch_layers.html",
+   "https://blenderartists.org/t/instancing-a-greasepencil-frame-or-alternate-workflow-for-lip-syncing/1220453",
+   "https://blenderartists.org/t/animating-grease-pencil-face-with-iphone/1550716",
+   "https://blenderartists.org/t/how-i-rigged-and-animated-color-in-blender/1597825",
+   "https://80.lv/articles/tips-for-rigging-grease-pencil-animations-in-blender",
+   "https://80.lv/articles/the-long-awaited-shape-keys-for-blender-s-grease-pencil-tested-on-a-character-rig",
+   "https://blenderartists.org/t/rigging-grease-pencil-strokes-to-character-armature/1554404",
+   "https://blenderartists.org/t/grease-pencil-armature-weights/1215322",
+   "https://blenderartists.org/t/grease-pencil-rigging-assign-weight-for-the-current-animated-bones-but-not-on-rest-pose/1143294",
+   "https://blenderartists.org/t/rigging-a-multi-layer-grease-pencil-drawing/1341984",
+   "https://chsh2.github.io/nijigp/docs/functionality/animation/rigging",
+   "https://blenderartists.org/t/rigging-in-grease-pencil/1537018",
+   "https://en.wikipedia.org/wiki/Skeletal_animation",
+   "https://en.wikipedia.org/wiki/Morph_target_animation",
+   "https://en.wikipedia.org/wiki/Inverse_kinematics",
+   "https://tahoma2d.readthedocs.io/en/latest/creating_cutout_animation.html",
+   "http://esotericsoftware.com/spine-weights",
+   "http://esotericsoftware.com/blog/Mesh-weight-workflows",
+   "http://esotericsoftware.com/spine-slots",
+   "https://harlepengren.com/learn-how-to-set-up-drivers-in-blender-using-python-api/",
+   "https://blenderartists.org/t/how-to-use-driver-add-for-modifiers/541001",
+   "https://blenderartists.org/t/render-using-python/1345118",
+   "https://github.com/panmari/stanford-shapenet-renderer/blob/master/render_blender.py",
+   "https://blenderartists.org/t/efficient-copying-of-vertex-coords-to-and-from-numpy-arrays/661467",
+   "https://blenderartists.org/t/speed-up-assigning-material-in-material-slots-0-material-from-python-script/1380166",
+   "https://pages.uoregon.edu/lipshitz/Blender/docs/5scriptmesh/",
+   "https://hujacobjiabao.github.io/2022/04/16/blender-python-meshing-1",
+   "https://gist.github.com/CGArtPython/5b230013a62c1a2083e66fc7932ef8b6",
+   "https://pypi.org/project/bpy/"
+  ],
+  "local_sources": [
+   "bpy 5.3.1 wheel: bl_rna property descriptions of the Grease Pencil modifiers, Driver, DriverVariable, DriverTarget, GreasePencil, GreasePencilLayer, GreasePencilDrawing, GreasePencilFrames",
+   "bpy 5.3.1 wheel: scripts/templates_py/background_job.py, driver_functions.py, bmesh_simple.py and scripts/templates_toml/blender_manifest.toml",
+   "headless test scripts run in the session scratch folder (armature and weights, layer bone parent, Time Offset fixed frame, driver, hook, drawing instancing, write timings, 128-pixel Workbench renders)"
+  ]
+ },
+ "summary": "Notes on how a drawn Grease Pencil character can be rigged and on the scripting habits that keep a coded render reliable, for a pipeline that today redraws every frame. The lip-sync part is the most directly usable: Rhubarb turns a voice recording into timed cues over nine lettered mouths, its README says how to draw them so two of them double as in-betweens, and Grease Pencil can show a chart drawing by number with a Time Offset modifier in Fixed Frame mode, which was verified headless together with keyed and driver-fed switching. The bone part collects what practitioners report: bind by vertex groups named after bones, weights stored per drawing and assumed to be in rest pose, bones for limbs but switched drawings for mouths and turns; a coded armature, bone-parented layers and a hook were run in bpy 5.3.1 to pin down names, defaults and traps. The scripting part gives the batch-job launch form, bulk attribute writes, data API over operators, mesh building from formulas and the extension manifest. Measured here, building strokes is under 1 % of render time, so a rig would not make the current films faster; its value is reuse and separate timing.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rhubarb Lip Sync is a command-line tool: it reads one voice recording (WAVE or Ogg Vorbis) and prints a list of timed mouth shapes. It names nine shapes by letter. A to F are the six basic shapes and the minimum a character needs; G, H and X are optional 'extended' shapes.",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The six basic Rhubarb shapes: A = lips closed with slight pressure (P, B, M); B = slightly open with the teeth together (most consonants such as K, S, T, and the EE vowel); C = open (EH as in 'men', AE as in 'bat'); D = wide open (AA as in 'father'); E = slightly rounded (AO as in 'off', ER as in 'bird'); F = puckered lips (UW 'you', OW 'show', W 'way').",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The three extended Rhubarb shapes: G = upper teeth on the lower lip (F, V); H = open about as far as between C and D with the tongue raised behind the upper teeth (long L); X = the idle mouth used in pauses, almost the same as A but relaxed, and it should match the character's normal non-talking face. The option --extendedShapes (default GHX) lists which of them exist; shapes left out are never emitted, and an empty value restricts the output to A-F.",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Two of the basic shapes double as in-betweens, which is how the README tells you to draw them: C is also the passing shape from A or B to D, and E is also the passing shape from C or D to F. So the runs A-C-D, B-C-D, C-E-F and D-E-F must each look like one continuous opening or rounding, and E must not open wider than C.",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rhubarb options that matter for a pipeline: -r / --recognizer is pocketSphinx by default (English only) or phonetic (recognises sounds rather than words, less precise, works for any language); -d / --dialogFile gives the spoken text as a plain file and the README recommends always supplying it; -f / --exportFormat is tsv (default), xml, json or dat; -o writes to a file instead of stdout; --machineReadable prints progress and errors as one JSON object per line on stderr.",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rhubarb output timing is in seconds, truncated to 0.01 s. TSV: one line per cue, 'start<TAB>shape', the first at 0.00, and a final line at the end of the recording that is always a closed mouth. JSON: a metadata object (soundFile, duration) and a mouthCues array of {start, end, value}; every cue ends where the next begins, so the cues tile the whole recording without gaps. The dat export is a frame-based switch file for Moho and OpenToonz: --datFrameRate sets its frame rate (default 24) and --datUsePrestonBlair renames the letters at export time only (A=MBP, B=etc, C=E, D=AI, E=O, F=U, G=FV, H=L, X=rest); the README does not describe the inside of that file.",
+   "page": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Preston Blair phoneme set as retold on an animator's blog has ten mouths: A/I (wide, teeth apart, tongue flat), E (wider, corners up, a bit more closed), U (pushed-out pucker, still open), O (rounder, less pushed out), the consonant mouth for C D G K N R S Th Y Z (lips stretched, teeth nearly closed), F/V (upper teeth on lower lip), L (open with the tongue up), M/B/P (lips pressed), W/Q (tightest 'rosebud' pucker) and rest. M, B and P share one drawing and differ only in how long it is held (M longest, P shortest). Speakers are not symmetrical, so the drawings should not be either.",
+   "page": "https://impossiblekisses.blogspot.com/2007/10/lip-synching-for-animation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Tahoma2D (an OpenToonz fork) applies lip sync as 'Apply Lip Sync Data to Column': expose one drawing of the mouth level, assign one drawing of that level to each phoneme slot, and the tool exposes the right drawing on every frame of the cue, either from the audio (bundled Rhubarb; typing the script improves accuracy) or from a Papagayo-NG DAT file with an 'Insert at Frame' start. Rhubarb's letters are read as Preston Blair names and there is no separate W/Q mouth. 'Extend Rest Drawing to End Marker' fills the remaining frames with the rest mouth. A 3-second clip is 72 frames at 24 fps.",
+   "page": "https://tahoma2d.readthedocs.io/en/latest/audio_and_lip_synching.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Moho's switch layer is a group that shows exactly one sub-layer at a time. A switch data file is plain text: a header line, then one line per change with a frame number and the name of the sub-layer to show; the names in the file must be the names of the sub-layers. With 'Interpolate sub-layers' the switch blends instead of popping, but only if every sub-layer is a vector layer with the same number of control points.",
+   "page": "https://www.lostmarble.com/moho/manual/switch_layers.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The Blender add-on built on Rhubarb (Rhubarb Lipsync NG) works in three steps: capture cues from a sound file (optional dialog file, English only), map every cue type to an Action, then bake. An Action is normally a pose with a single key on its first frame; multi-frame Actions and 'action sheets' (one Action with a different mouth on each frame, addressed by a frame sub-range) are also accepted, and one Action can serve several cue types, for example A and X. Cues that are too short or too long are flagged in red in the cue list. Blender 4.2 and later install the add-on as an extension, older versions as a legacy add-on.",
+   "page": "https://github.com/Premik/blender_rhubarb_lipsync_ng"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Rhubarb Lipsync NG bakes the cues as NLA strips, one strip per cue. Its advice for 2D is a single NLA track with the strip 'In Out Blend Type' set to 'No Blending' (mouths pop); for 3D two tracks, so that neighbouring strips overlap and blend. Strips can afterwards be flattened with the NLA editor's Strip > Bake Action. Re-baking needs the old strips removed first. The README does not mention Grease Pencil.",
+   "page": "https://github.com/Premik/blender_rhubarb_lipsync_ng"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A lip-sync thread on Blender Artists states the reuse problem: duplicating a mouth keyframe in the Grease Pencil Dope Sheet makes an independent copy (there is no linked duplicate there), so a correction to one mouth does not reach its other uses, and one object per mouth shape needs about three visibility keys per phoneme. The fix the poster settled on: keep the few mouth drawings on a handful of source frames, add a Time Offset modifier in Fixed mode and keyframe its frame value; editing a source drawing then changes every place it is shown.",
+   "page": "https://blenderartists.org/t/instancing-a-greasepencil-frame-or-alternate-workflow-for-lip-syncing/1220453"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A face-capture write-up drives Grease Pencil drawings from live 0-to-1 signals: each facial feature is its own Grease Pencil object holding a short run of drawings (frame 0 = mouth closed, frame 5 = fully open), with a Time Offset modifier in Fixed Frame mode and a driver on its Frame value. The driver multiplies the signal by the number of the last drawing (x5); the author used x8 because real signals rarely reach 1.0, so the extreme drawing would otherwise never show.",
+   "page": "https://blenderartists.org/t/animating-grease-pencil-face-with-iphone/1550716"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "In the same write-up the lips go wide or narrow without new drawings: a Lattice deforms the mouth strokes and has two shape keys (wide, narrow), each driven 1:1 by a signal. Smooth blending looked wrong for a drawn style, so the driver expression uses floor and min to quantise the value into jumps of 0.2. A Noise modifier adds line wobble on top without disturbing the driven frame.",
+   "page": "https://blenderartists.org/t/animating-grease-pencil-face-with-iphone/1550716"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A rig write-up switches Grease Pencil variants from a control bone: copy the keyframe once per variant, give each copy its own material, add a Time Offset modifier in Fixed Frame mode, create an Integer custom property on the bone whose Min and Max equal the range of keys, then 'Copy as New Driver' on the property and 'Paste Driver' on the modifier's Frame field. If Min/Max do not match the keys the control can ask for a frame that has no drawing. 'Library Overridable' must be on for the property to stay editable in a linked character.",
+   "page": "https://blenderartists.org/t/how-i-rigged-and-animated-color-in-blender/1597825"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A short news item lists ideas without steps: Time Offset modifiers are described as working like shape keys for frame-by-frame sets and as a fit for facial animation and expression sets on a Grease Pencil rig, and Rigify, Blender's bundled rig generator, can be used with Grease Pencil. The item is a short news piece with no steps or settings.",
+   "page": "https://80.lv/articles/tips-for-rigging-grease-pencil-animations-in-blender"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article dated September 2026 reports a test of shape keys for Grease Pencil from a pull request that was still in development: several stored states of a part with eased transitions. The tester found that once an armature and drivers were added the shape-key values could no longer be edited, that Edit Mode shows one key at a time, and that a fill moved far from its base left gaps. It is not something a 5.3 pipeline can rely on.",
+   "page": "https://80.lv/articles/the-long-awaited-shape-keys-for-blender-s-grease-pencil-tested-on-a-character-rig"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Recipe from a Blender Artists answer for binding strokes to an existing armature: parent the Grease Pencil object to the armature with the 'With Empty Groups' option, which creates one vertex group per deform bone, named after it; then in Edit Mode select strokes or points, choose the bone's group and Assign. The author prefers one bone per whole stroke. The original poster's strokes did not follow simply because the group names differed from the bone names.",
+   "page": "https://blenderartists.org/t/rigging-grease-pencil-strokes-to-character-armature/1554404"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same thread lists every way a Grease Pencil drawing can follow a bone: vertex groups named like the bones, strokes placed inside the bones' envelopes, the whole object parented to one bone, a layer parented to a bone in the layer's properties, and a Draw Mode toggle that puts each newly drawn stroke into the active vertex group. The Armature modifier itself never asks for a bone, exactly like the mesh version. Strokes that are animated another way (interpolation, lattice) go on their own layer.",
+   "page": "https://blenderartists.org/t/rigging-grease-pencil-strokes-to-character-armature/1554404"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Why a painted weight falloff can appear to do nothing: a point's weights are relative to each other, so a point that belongs to only one bone's group follows that bone fully whatever its painted value. A soft bend appears only where points are in two or more groups with graded weights.",
+   "page": "https://blenderartists.org/t/grease-pencil-armature-weights/1215322"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Weights belong to the drawing of a keyframe, not to the object. In one thread a rig 'worked only on frames 16 to 30': painting weights while the playhead sat on another frame had created a keyframe whose drawing carried the weights from there on. The same thread's advice is to use rigged Grease Pencil sparingly because the tool is strongest at frame-by-frame work.",
+   "page": "https://blenderartists.org/t/grease-pencil-armature-weights/1215322"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A drawing that is made while the armature is posed and then assigned to bone groups is treated as if it had been drawn in the rest pose, so it jumps by the pose as soon as the modifier applies. The thread found no workaround and calls it normal armature behaviour: replacement drawings for a rigged part have to be authored in rest-pose coordinates.",
+   "page": "https://blenderartists.org/t/grease-pencil-rigging-assign-weight-for-the-current-animated-bones-but-not-on-rest-pose/1143294"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "One user could weight-paint only one layer of a multi-layer drawing with a single armature and ended up splitting the drawing into several Grease Pencil objects bound to the same armature. Nobody answered, so this is a reported workaround, not an explanation.",
+   "page": "https://blenderartists.org/t/rigging-a-multi-layer-grease-pencil-drawing/1341984"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The NijiGPen add-on documentation says Blender's automatic weights on Grease Pencil usually need heavy manual repair, and offers three alternatives that show what a good binding needs: copy weights from the nearest vertex of a rigged mesh silhouette; create bones from hint strokes (a stick across a limb or a lasso around points) with the options 'Ensure Non-Zero Weights' and 'Bind Single Bone to Stroke'; or make one vertex group per layer, named after the layer, with weight 1 on every point so that one bone drives a whole layer. A Smooth modifier after the Armature modifier calms points that move unnaturally.",
+   "page": "https://chsh2.github.io/nijigp/docs/functionality/animation/rigging"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A practitioner's division of labour for a 2D Grease Pencil character: bones for body and limbs; no bones for the mouth (use interpolation between drawings plus Time Offset); a head turn by interpolating between a left view and the same drawing mirrored in X; a lattice for the blink; water and similar loops by interpolation plus Time Offset. Art imported from SVG converts badly, so strokes and materials should be made natively.",
+   "page": "https://blenderartists.org/t/rigging-in-grease-pencil/1537018"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Skeletal animation in general: a hierarchy of bones, each with a transform relative to the bind (rest) pose; a child's final transform is its parent's multiplied by its own, so moving a thigh carries the shin. Skinning ties each vertex to one or more bones with weights, and the weighted sum of the bone transforms (linear-blend skinning) is what makes a joint bend smoothly. The gain is few parameters to animate; the limits are that a bone only moves a fixed set of points and cannot produce muscle or skin behaviour.",
+   "page": "https://en.wikipedia.org/wiki/Skeletal_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Morph targets (shape keys, blend shapes) store whole alternative point sets and interpolate between them. They give direct control of every point, which suits faces and cloth; the costs are the labour of making each target, storage of every moved point per target, and distortion in the in-betweens because points travel in straight lines. They are normally combined with a skeleton.",
+   "page": "https://en.wikipedia.org/wiki/Morph_target_animation"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Forward kinematics computes the pose from joint values; inverse kinematics starts from where the end of the chain (hand, foot) must be and solves the joints. Animators use IK to keep a foot fixed on the ground or a hand on an object and FK for free swings. A target can have several solutions or none (out of reach), so limits or a preferred bend direction are needed.",
+   "page": "https://en.wikipedia.org/wiki/Inverse_kinematics"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Cut-out rigging in Tahoma2D: every body section is its own column; set each section's pivot before linking it, work from the parent outward one limb at a time, and remember a pivot cannot move during the animation. A 'hook' is a marked point stored on an individual drawing, so a level whose drawings change shape (a bending trunk) can give its children a different attachment point on every drawing. Inside the rig a section can still flip through its own drawings (drawing substitution). The Inverse Kinematics mode drags any point of a limb and rotates the sections above it; a 'pinned centre' stays fixed from the frame where it is set (the planted foot), temporary pins hold a joint for the current frame only, and dragging moves the chain only up to the first pinned centre.",
+   "page": "https://tahoma2d.readthedocs.io/en/latest/creating_cutout_animation.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spine's reference on weights: binding stores each vertex relative to every bound bone at that moment (the bind pose); automatic weights come first, then painting. A vertex's weights always total 100 %, so adding to one bone takes from the others, and adjusting by adding only is the least confusing. 'Smooth' averages with neighbours and should be followed by 'Prune', which caps the bones per vertex and removes weights under a threshold, because every vertex-bone weight is an extra transform to compute.",
+   "page": "http://esotericsoftware.com/spine-weights"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spine's weighting workflow: use the fewest bones that give the motion; weight the highest bone in the hierarchy first and work down; give the two ends of a moving part 100 % to their own bone, then balance the points between (or box-select the middle and smooth); test with a throw-away animation that swings the bones beyond the range the animation will use, in several passes. Storing per-key point positions instead explodes quickly: the page's example is 40 keys x 100 vertices x 4 bones = 16,000 stored positions.",
+   "page": "http://esotericsoftware.com/blog/Mesh-weight-workflows"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Spine separates stacking from the skeleton: every bone can carry several 'slots', the draw order is a flat list of slots, and that order can be keyed, so a hand can pass from in front of the body to behind it during an animation without leaving its parent bone. A slot shows one attachment at a time and the visible attachment is keyed too, which is how replacement drawings are swapped; hiding is done by keying the attachment off, not by setting alpha to zero.",
+   "page": "http://esotericsoftware.com/spine-slots"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "bpy 5.3.1 names. Armature modifier (type id 'GREASE_PENCIL_ARMATURE'): object, use_vertex_groups (default True), use_bone_envelopes (default False), use_deform_preserve_volume, and vertex_group_name with invert_vertex_group to mask the whole effect. Time Offset modifier ('GREASE_PENCIL_TIME'): mode is 'NORMAL', 'REVERSE', 'FIX' (Fixed Frame), 'PINGPONG' or 'CHAIN'; offset is an integer (-32768 to 32767, default 1) that is the frame shift, or in FIX mode the frame to show; frame_scale 0.001 to 100; use_keep_loop (default True); use_custom_frame_range with frame_start / frame_end; segments (segment_start, segment_end, segment_repeat, segment_mode) for CHAIN; tree_node_filter is the layer name the modifier is limited to. The other two rig modifiers are 'GREASE_PENCIL_HOOK' and 'GREASE_PENCIL_LATTICE'.",
+   "page": "local: bpy 5.3.1 wheel, property descriptions read with bl_rna (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of a coded bone rig: an armature made with bpy.data.armatures.new plus edit_bones in Edit Mode, object.vertex_groups.new(name=bone_name), and drawing.set_vertex_weights(group, indices, weights, assign_mode='REPLACE') (assign_mode must be passed by keyword) deformed an 11-point stroke as expected when the pose bone was rotated: the tip went from (2, 0, 0) to (1, 1, 0) and the points weighted to the parent bone stayed. The stored points are untouched; deformed positions are read from object.evaluated_get(depsgraph), and the 128-pixel Workbench render showed the bent stroke. Weights are not listed in drawing.attributes.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Same test: a second keyframe drawing added to the layer without weights was not deformed at all by the Armature modifier; its points rendered at their stored (rest) positions while the first drawing bent.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of layer bone parenting: after view_layer.update(), layer.parent = armature_object and layer.parent_bone = 'lower' left the art where it was drawn, and rotating the pose bone swung the layer about the bone's head in the Workbench render. For a bone lying along world +X with default roll, rotation about the bone's local X axis stayed in the X-Z drawing plane and rotation about local Z turned the art out of the plane (towards the camera axis). The evaluated point positions do not change: the transform is applied per layer.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of Fixed Frame: with drawings keyed at frames 2, 4 and 8, offset 2 or 3 showed the drawing from frame 2, offset 4 or 5 the one from frame 4, offset 8 or 20 the one from frame 8, and offset 0 or 1 showed nothing, whatever the scene frame was. So FIX evaluates the layer as if the scene were at frame 'offset', with the normal hold rule. Without a layer filter it does this to every layer of the object (a second layer keyed at frame 1 vanished at offset 0); with tree_node_filter set to the mouth layer the other layer kept playing normally.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of keyed switching: object.keyframe_insert('modifiers[\"Time\"].offset', frame=n) creates an F-curve on the object with that data path; after setting every key's interpolation to 'CONSTANT', keys (1: 0), (10: 4), (14: 8), (20: 1) showed drawing 0 on frames 1-9, drawing 4 on 10-13, drawing 8 on 14-19 and drawing 1 from 20 on, with no in-between values.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of a driver: fc = obj.driver_add('modifiers[\"Time\"].offset') returns an F-curve; with fc.driver.type = 'SCRIPTED', one variable of type 'SINGLE_PROP' whose targets[0].id is the object and data_path is '[\"mouth_shape\"]' (a custom property set as obj['mouth_shape'] = 6), and the expression equal to the variable name, the modifier showed drawing 6, is_simple_expression was True, and changing the property followed by obj.update_tag() and a frame change showed the new drawing. Driver types: AVERAGE, SUM, SCRIPTED, MIN, MAX. Variable types: SINGLE_PROP, TRANSFORMS, ROTATION_DIFF, LOC_DIFF, CONTEXT_PROP.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of the Hook modifier made by code: strength defaults to 0.5 (range 0 to 1), falloff_type is one of NONE, CURVE, SMOOTH, SPHERE, ROOT, INVERSE_SQUARE, SHARP, LINEAR, CONSTANT, falloff_radius 0 means no limit, subtarget names a bone. The falloff is measured from the modifier's 'center', which stays at (0, 0, 0) when the modifier is created by code: with the hook empty at x = 2 and radius 1.2, moving the empty lifted the points near the origin (1.0, 0.37, 0.07, 0, 0 along the stroke), not the points near the empty.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Headless check of drawing reuse: layer.frames.copy(src, dst, instance_drawing=True) makes both keyframes use one drawing (user_count 2). Assigning new_frame.drawing = other_frame.drawing is accepted but produced a separate copy (user_count stayed 1), so it is not a way to share a drawing.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Timing in bpy 5.3.1 on this machine for one drawing of 200 strokes x 60 points: writing position, radius and opacity through the per-point wrapper took 0.093 s; one add_strokes call per stroke followed by a foreach_get / foreach_set of the whole attribute took 0.005 s; a single add_strokes with all sizes and one foreach_set per attribute took under a millisecond. 600 such drawings (7.2 million points) were built in 0.16 s and added about 136 MB of memory; 100 frame changes took 0.004 s. studio/API-NOTES.md measured 1.4 to 7.5 s to render one 1080x1920 frame, so building strokes is far below 1 % of the job.",
+   "page": "local: headless run in bpy 5.3.1, scripts kept in the session scratch folder (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Blender's own 'background job' template shows the supported shape of a batch script: launch with 'blender --background --factory-startup --python script.py -- <own options>'; --factory-startup keeps user preferences from changing the result and everything after '--' is ignored by Blender and left for the script, which takes sys.argv after the '--' and hands it to argparse. Inside, objects are made with bpy.data.<type>.new and linked with scene.collection.objects.link, view_layer.update() is called once after the scene is assembled, and a still is written by setting render.filepath and calling bpy.ops.render.render(write_still=True).",
+   "page": "local: bpy 5.3.1 wheel, bundled scripts/templates_py and templates_toml (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Blender's 'driver functions' template adds Python functions to bpy.app.driver_namespace so that expressions can call them (its examples are an inverter and a value smoother that keeps state per caller-supplied key); the script must run again in every session that loads the file. In bpy 5.3.1 the namespace already offers floor, clamp, lerp, smoothstep, sin and radians.",
+   "page": "local: bpy 5.3.1 wheel, bundled scripts/templates_py and templates_toml (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "The bundled extension manifest template (blender_manifest.toml) lists the required fields: schema_version, id, version, name, tagline, maintainer, type ('add-on', 'asset-library' or 'theme'), blender_version_min (the template uses 4.2.0) and license as SPDX identifiers. Optional parts: bundled Python wheels, a [permissions] table (files, network, clipboard, camera, microphone) with a one-sentence reason each, and [build] paths_exclude_pattern, whose defaults skip __pycache__, .git and zip files.",
+   "page": "local: bpy 5.3.1 wheel, bundled scripts/templates_py and templates_toml (no web page)"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A written tutorial on drivers from Python: obj.driver_add('location', 2) returns an F-curve for one channel (the index picks x/y/z); the driver object hangs off it as .driver with .expression. Expressions that use only variables and basic maths are 'simple' and skip the full Python interpreter (driver.is_simple_expression); writing bpy.data paths inside the expression raises warnings and loses that. Inputs should be variables: variables.new(), a name, type 'SINGLE_PROP', then the target's id type, id and data path. Calling a function from a text block inside an expression is very slow and needs auto-run of scripts enabled.",
+   "page": "https://harlepengren.com/learn-how-to-set-up-drivers-in-blender-using-python-api/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A forum answer shows the driver call for a modifier setting: call driver_add on the modifier itself with the bare property name (its example is 'render_levels' on a Subdivision Surface modifier), take .driver from the returned F-curve, add a single-property variable whose target id is the object and whose data path is the property to read, and use the variable's name in the expression (there 'floor(width)').",
+   "page": "https://blenderartists.org/t/how-to-use-driver-add-for-modifiers/541001"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The plain render loop given on Blender Artists: for each frame call scene.frame_set(n), set scene.render.filepath to a per-frame name and call bpy.ops.render.render(write_still=True). Leaving the extension off the path lets Blender append the one for scene.render.image_settings.file_format. print() output goes to the terminal that launched Blender, not to the Python console inside it.",
+   "page": "https://blenderartists.org/t/render-using-python/1345118"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A public batch-render script shows the argument idiom in one line, argv = sys.argv[sys.argv.index('--') + 1:], followed by argparse, with the launch form 'blender --background --python script.py -- --views 10 file'. It also shows two traps: argparse options declared with type=bool treat any non-empty string as true, and the script assumes objects named 'Camera' and 'Light' exist in the default scene.",
+   "page": "https://github.com/panmari/stanford-shapenet-renderer/blob/master/render_blender.py"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "foreach_get / foreach_set idiom from a long forum thread: allocate a flat numpy array of length count x items (3 per coordinate), call collection.foreach_get('co', buf) and reshape to (count, 3); to write, flatten and call foreach_set. It only works on bool, int and float properties. Reported gains: about 14 times faster than per-element access; float32 buffers about twice as fast again as float64; replacing a Python-level inner loop by vectorised indexing took a 1-million-polygon job from 3.1 s to 0.8 s. One participant profiled first and found the transfer calls cost 0.07 s each while his own per-element Python maths was the real bottleneck.",
+   "page": "https://blenderartists.org/t/efficient-copying-of-vertex-coords-to-and-from-numpy-arrays/661467"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Measurements from another thread: setting hide_render on 4,320 objects took about 1.02 s in a Python loop and practically nothing with one foreach_set; creating 100 planes took 0.056 s with a mesh each, 0.020 s sharing one mesh datablock, and 0.124 s when an operator (bpy.ops.mesh.separate) was used. print() inside loops is very slow. Changing a material triggers dependency-graph and shader updates that a script cannot switch off, and entering Edit Mode first did not speed up data edits.",
+   "page": "https://blenderartists.org/t/speed-up-assigning-material-in-material-slots-0-material-from-python-script/1380166"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A university scripting tutorial builds meshes from numbers: bpy.data.meshes.new, mesh.from_pydata(vertices, edges, faces), mesh.update(), then an object around the mesh linked into a collection (a mesh alone is never displayed). Its tubePlot(f, tmin, tmax, num_pts) turns any function t -> point into a tube: sample t, estimate the tangent and normal by finite differences (epsilon 0.01), put a ring of vertices around each sample, join consecutive rings with quads and optionally close the last ring onto the first. Operators such as primitive_plane_add act on the current selection and active collection, which is why the data route is safer.",
+   "page": "https://pages.uoregon.edu/lipshitz/Blender/docs/5scriptmesh/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A supershape tutorial shows the grid indexing for a formula surface: two nested loops sample theta in Unum + 1 steps and phi in Vnum + 1 steps into one vertex list; a quad between neighbouring samples is (i, i + 1, i + (Vnum + 1) + 1, i + (Vnum + 1)), and the last vertex of each row is skipped so that no face wraps into the next row. Sampling both ends of the angle range duplicates the seam vertices, which the page removes afterwards with an Edit Mode operator; mesh.update(calc_edges=True) builds the edges.",
+   "page": "https://hujacobjiabao.github.io/2022/04/16/blender-python-meshing-1"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The minimal bmesh sequence from a public gist: bm = bmesh.new(); bm.verts.new(coord) for each point; bm.verts.ensure_lookup_table() before indexing bm.verts[i]; bm.faces.new([verts...]) per face; bm.to_mesh(mesh); mesh.update(); bm.free(). Blender's bundled template does the edit-existing variant: bm.from_mesh(me), change v.co, bm.to_mesh(me), bm.free().",
+   "page": "https://gist.github.com/CGArtPython/5b230013a62c1a2083e66fc7932ef8b6"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The bpy package on PyPI is Blender built as a Python module. Each Blender release supports exactly one Python version (3.13 for the 5.x series), wheels exist for Linux x86-64 (glibc 2.28+), Windows x86-64 and ARM64 and macOS ARM64, and releases outside the current LTS window are removed from PyPI and must then be installed from Blender's own download index.",
+   "page": "https://pypi.org/project/bpy/"
+  }
+ ],
+ "skills": [
+  {
+   "name": "gp-rig-choose-redraw-layer-bone-weights-or-switch",
+   "title": "Choose per part: redraw, rigid layer on a bone, weighted bend, or switched drawings",
+   "vi": "Chọn cách diễn hoạt cho từng bộ phận: vẽ lại, lớp cứng gắn xương, uốn bằng trọng số, hay đổi hình vẽ sẵn",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Decide before building a character which mechanism animates each part, so bones are used only where they pay.",
+   "steps": [
+    "List the parts and ask of each: does its outline change shape, only swing, bend softly, or jump between a few fixed looks?",
+    "Outline changes with the view or the pose (torso turning, hands, hair mass): redraw it per drawing.",
+    "Only swings (a prop, an accessory, a limb segment in a flat style): rigid layer parented to a bone or pivot.",
+    "Bends softly along its length (tail, scarf, a rubber-hose arm): bone weights on the points.",
+    "Jumps between fixed looks (mouth, blink, hand shapes, colour variants): pre-drawn set switched by a frame number.",
+    "Whole-part squash, widen or blink squeeze: a lattice or an array transform over the finished points.",
+    "Keep each mechanism on its own layer or object so that they do not fight."
+   ],
+   "why": "A bone moves a fixed set of points and cannot change a silhouette; a switched drawing can change everything but has no in-betweens; redrawing can do both and costs a drawing per frame. Practitioners therefore mix them by part instead of rigging everything.",
+   "pitfalls": [
+    "Rigging the mouth with bones: forum advice is to switch drawings instead.",
+    "Expecting a rig to turn a character: turns are done by interpolating or switching drawings, not by bones.",
+    "One armature over a many-layered drawing has been reported as hard to weight; splitting into objects was the workaround."
+   ],
+   "tools": [
+    "Armature modifier",
+    "layer parent + parent_bone",
+    "Time Offset modifier",
+    "Lattice modifier"
+   ],
+   "params": {
+    "mouth": "switched drawings",
+    "limbs_body": "bones or redraw",
+    "blink": "lattice or switched drawings",
+    "head_turn": "interpolated or switched drawings"
+   },
+   "requires": [
+    "gp-cutout-rig-armature-lattice-hook",
+    "gp-layer-transform-and-parent-cutout"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "bones for body, drawings + Time Offset for mouth, lattice for blink, mirrored view for turn"
+    },
+    {
+     "obs": 18,
+     "what": "the full list of ways a drawing can follow a bone"
+    },
+    {
+     "obs": 25,
+     "what": "what a bone can and cannot do"
+    },
+    {
+     "obs": 26,
+     "what": "cost and strength of stored alternative shapes"
+    },
+    {
+     "obs": 20,
+     "what": "use rigged Grease Pencil sparingly"
+    },
+    {
+     "obs": 22,
+     "what": "multi-layer drawing split into objects"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-rig-armature-and-weights-by-code-headless",
+   "title": "Build an armature and bind strokes to it entirely by code, headless",
+   "vi": "Dựng bộ xương và gắn nét vẽ vào xương hoàn toàn bằng mã, chạy không giao diện",
+   "area": "blender-gp",
+   "kind": "workflow",
+   "goal": "Get a bendable part (tail, scarf, soft arm) deformed by pose bones in a scripted, GUI-less scene.",
+   "steps": [
+    "Create the armature datablock and object, link it, make it the active object.",
+    "Enter Edit Mode once with bpy.ops.object.mode_set, add edit_bones (head, tail, parent, use_connect), return to Object Mode.",
+    "On the Grease Pencil object create one vertex group per deform bone with exactly the bone's name.",
+    "For every drawing of the layer call drawing.set_vertex_weights(group, indices, weights, assign_mode='REPLACE') for each bone, with weights that sum to 1 per point.",
+    "Add the modifier: obj.modifiers.new(name, 'GREASE_PENCIL_ARMATURE'), set .object to the armature (use_vertex_groups is already True).",
+    "Pose with armature.pose.bones[name].rotation_euler (set rotation_mode first) and keyframe the pose bones.",
+    "Check deformation without rendering: read the position attribute from obj.evaluated_get(depsgraph)."
+   ],
+   "why": "The modifier matches vertex-group names to bone names and blends the bone transforms by the stored weights; the stored points stay in rest pose, so the same drawing serves every pose.",
+   "pitfalls": [
+    "assign_mode is keyword-only; passing it positionally raises TypeError.",
+    "A group whose name differs from the bone does nothing and gives no error.",
+    "A point that is in one group only follows that bone rigidly, whatever its weight value.",
+    "Which local bone axis rotates in the drawing plane depends on the bone's direction and roll: test one bone before writing the pose table (a +X bone with default roll swung in the X-Z plane on local X).",
+    "Edit bones exist only in Edit Mode; this is one of the few places where an operator call is unavoidable."
+   ],
+   "tools": [
+    "bpy.data.armatures.new",
+    "armature.edit_bones.new",
+    "object.vertex_groups.new",
+    "drawing.set_vertex_weights",
+    "modifiers.new(..., 'GREASE_PENCIL_ARMATURE')"
+   ],
+   "params": {
+    "modifier_type": "GREASE_PENCIL_ARMATURE",
+    "use_vertex_groups": "True (default)",
+    "use_bone_envelopes": "False (default)",
+    "assign_mode": "REPLACE | ADD | SUBTRACT, keyword argument"
+   },
+   "requires": [
+    "gp-point-weights-by-code",
+    "gp-cutout-rig-armature-lattice-hook"
+   ],
+   "evidence": [
+    {
+     "obs": 33,
+     "what": "coded armature deformed the stroke headless; keyword argument; evaluated positions"
+    },
+    {
+     "obs": 32,
+     "what": "modifier type id and property names with defaults"
+    },
+    {
+     "obs": 17,
+     "what": "groups named after deform bones, assign strokes to them"
+    },
+    {
+     "obs": 19,
+     "what": "single-group points follow rigidly"
+    },
+    {
+     "obs": 35,
+     "what": "which bone axis stays in the drawing plane"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-weights-extremes-then-blend",
+   "title": "Weight a bendy part: parent bone first, full weight at the ends, then blend the middle and prune",
+   "vi": "Gán trọng số cho bộ phận uốn: xương cha trước, hai đầu 100 %, rồi pha phần giữa và cắt trọng số thừa",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Produce weights that bend cleanly at a joint with the fewest bones and no stray influences.",
+   "steps": [
+    "Use the fewest bones that give the motion wanted.",
+    "Start with the bone highest in the hierarchy and work down the chain.",
+    "Give the points at each end of the part weight 1 to their own bone.",
+    "Blend only the points between the two ends; in code, a ramp across the joint zone; in a tool, select the middle and smooth.",
+    "Keep the sum of weights at 1 on every point.",
+    "Remove tiny weights and cap the number of bones per point (two is enough for a 2D limb).",
+    "Test by swinging each bone further than the animation ever will and look at both extremes."
+   ],
+   "why": "Weights are relative shares of each bone's transform; full weight away from the joint keeps the segments rigid and a short graded zone makes the bend. Every extra influence is an extra transform and a source of points drifting when a distant bone moves.",
+   "pitfalls": [
+    "Adding weight to one bone silently takes it from the others when totals are normalised.",
+    "Automatic weights on strokes usually need heavy correction.",
+    "Smoothing spreads small weights to far points; prune afterwards.",
+    "Whole strokes on one bone are simpler and often enough: a stroke that crosses a joint is what needs blending."
+   ],
+   "tools": [
+    "Weights > Normalize All",
+    "Smooth modifier after the Armature modifier"
+   ],
+   "params": {
+    "end_weight": "1.0 to the part's own bone",
+    "bones_per_point": "at most 2 for a 2D limb (heuristic, not from source)",
+    "blend_zone": "about 15-25 % of the segment length around the joint (heuristic, not from source)",
+    "test_range": "beyond the animated range"
+   },
+   "requires": [
+    "gp-point-weights-by-code"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "fewest bones, parent first, 100 % at extremes, overshoot test"
+    },
+    {
+     "obs": 29,
+     "what": "totals of 100 %, smooth then prune, cost per weight"
+    },
+    {
+     "obs": 19,
+     "what": "falloff needs two groups"
+    },
+    {
+     "obs": 23,
+     "what": "automatic weights need repair; single bone per stroke option; smooth after armature"
+    },
+    {
+     "obs": 17,
+     "what": "one bone per stroke preferred"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-rig-weights-live-in-each-drawing",
+   "title": "Remember that weights live in each drawing: weight every keyframe and author it in rest pose",
+   "vi": "Nhớ rằng trọng số nằm trong từng hình vẽ: gán cho mọi khung khoá và vẽ ở tư thế nghỉ",
+   "area": "blender-gp",
+   "kind": "pitfall",
+   "goal": "Avoid rigs that work on some frames only, or replacement drawings that jump when the bones are posed.",
+   "steps": [
+    "Treat weights as part of a drawing, like its points.",
+    "When code creates a new keyframe drawing on a rigged layer, write the weights again for that drawing.",
+    "Generate replacement drawings in rest-pose coordinates, never in the coordinates of the current pose.",
+    "After building, step through the keys and compare stored and evaluated positions on each one.",
+    "If a rigged layer needs many different drawings, question the rig: redrawing the part may be simpler."
+   ],
+   "why": "The Armature modifier deforms whatever drawing is on screen using that drawing's own weights and assumes its points were authored in rest pose. A drawing without weights is left alone; a drawing authored on a pose is deformed a second time.",
+   "pitfalls": [
+    "A weight edit on the wrong frame in the UI silently creates a new keyframe.",
+    "Unweighted drawings do not raise any error: the part simply stops following the bones.",
+    "Instanced keyframes share weights with their source; independent copies do not update each other."
+   ],
+   "tools": [
+    "drawing.set_vertex_weights",
+    "object.evaluated_get(depsgraph)"
+   ],
+   "params": {
+    "scope_of_weights": "one drawing (keyframe)",
+    "reference_pose": "rest pose"
+   },
+   "requires": [
+    "gp-point-weights-by-code",
+    "gp-frames-api-retime-reuse-tag"
+   ],
+   "evidence": [
+    {
+     "obs": 20,
+     "what": "rig worked on frames 16-30 only"
+    },
+    {
+     "obs": 34,
+     "what": "second drawing without weights was not deformed"
+    },
+    {
+     "obs": 21,
+     "what": "drawing made on a pose jumps when bound"
+    },
+    {
+     "obs": 29,
+     "what": "binding stores points relative to bones at bind time"
+    },
+    {
+     "obs": 40,
+     "what": "instanced keyframes share one drawing; an assigned drawing is a copy"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-rigid-layer-on-bone-axis-check",
+   "title": "Parent rigid layers to bones and check the in-plane rotation axis first",
+   "vi": "Gắn lớp cứng vào xương và kiểm trục xoay nằm trong mặt phẳng vẽ trước khi diễn hoạt",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Swing stiff parts from an armature in a scripted scene without weights, and avoid rotating them out of the drawing plane.",
+   "steps": [
+    "Build the armature in rest pose with each bone's head at the visual pivot (shoulder, elbow, neck base).",
+    "Call bpy.context.view_layer.update().",
+    "Set layer.parent to the armature object and layer.parent_bone to the bone name; the art stays where it was drawn.",
+    "Rotate one pose bone by 90 degrees about each local axis in turn and note which axis keeps the art in the X-Z plane.",
+    "Use only that axis in the pose table; keyframe pose bones, not layers.",
+    "Render one test frame: the transform is per layer and does not show in evaluated point positions."
+   ],
+   "why": "A bone-parented layer inherits the bone's full 3D transform. Only one of the bone's local axes is perpendicular to the drawing plane, and it depends on how the bone was laid out.",
+   "pitfalls": [
+    "Rotating about the wrong local axis tips the art towards the camera; under an orthographic camera it foreshortens into a line instead of swinging.",
+    "Rigid parts open a gap at the joint when rotated far: cover with a round overlap.",
+    "A vertex group per layer with weight 1 plus the Armature modifier is an alternative that also shows in evaluated positions."
+   ],
+   "tools": [
+    "layer.parent",
+    "layer.parent_bone",
+    "pose.bones[name].rotation_euler"
+   ],
+   "params": {
+    "measured_case": "bone along +X, default roll: local X = in plane, local Z = out of plane",
+    "pivot": "bone head"
+   },
+   "requires": [
+    "gp-layer-transform-and-parent-cutout"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "layer bone parenting rendered headless; axis behaviour"
+    },
+    {
+     "obs": 18,
+     "what": "layers can be parented to a bone in layer properties"
+    },
+    {
+     "obs": 23,
+     "what": "one vertex group per layer with weight 1"
+    },
+    {
+     "obs": 28,
+     "what": "set the pivot before linking, parent outward"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-mouth-chart-object-fixed-frame",
+   "title": "Keep a mouth chart on fixed frames and show it with a Time Offset modifier in Fixed Frame mode",
+   "vi": "Đặt bảng khẩu hình ở các khung cố định và chọn hình bằng modifier Time Offset chế độ Fixed Frame",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Reuse a handful of mouth (or blink, hand, prop-state) drawings through a whole shot, with one number per frame deciding which is visible and one place to correct each drawing.",
+   "steps": [
+    "Give the switched part its own Grease Pencil object (or at least its own layer).",
+    "Key one drawing per shape on consecutive frames starting at 0 in a fixed, documented order.",
+    "Add the modifier: obj.modifiers.new('Time', 'GREASE_PENCIL_TIME'), mode = 'FIX'.",
+    "If the object has other layers, set tree_node_filter to the switched layer's name.",
+    "For every change, set modifier.offset to the shape's frame and call obj.keyframe_insert('modifiers[\"Time\"].offset', frame=n).",
+    "Set all keys of that F-curve to 'CONSTANT' interpolation so the value never passes through other shapes.",
+    "Move the object or its layer with the head; the chart itself is never re-keyed."
+   ],
+   "why": "Fixed Frame evaluates the layer as if the scene stood at frame 'offset', so the chart frames become an indexed library and the shot's timing lives in one integer curve. A correction to a chart drawing reaches every use.",
+   "pitfalls": [
+    "An offset before the first chart key shows nothing; an offset between keys shows the earlier drawing.",
+    "Without a layer filter the modifier freezes every layer of the object at that frame.",
+    "Bezier-interpolated offset keys sweep through the shapes in between.",
+    "Min and max of any control that feeds the offset must match the chart's frame range."
+   ],
+   "tools": [
+    "Time Offset modifier > Mode: Fixed Frame > Frame",
+    "object.keyframe_insert",
+    "keyframe.interpolation"
+   ],
+   "params": {
+    "modifier_type": "GREASE_PENCIL_TIME",
+    "mode": "FIX",
+    "offset": "frame number of the chart drawing",
+    "interpolation": "CONSTANT",
+    "chart_order_example": "0 X, 1 A, 2 B, 3 C, 4 D, 5 E, 6 F, 7 G, 8 H (a convention chosen here, not from source)"
+   },
+   "requires": [
+    "gp-time-offset-loops-and-pose-switching",
+    "lipsync-mouth-chart-minimal-set"
+   ],
+   "evidence": [
+    {
+     "obs": 11,
+     "what": "Fixed mode plus keyed frame solved linked mouth reuse"
+    },
+    {
+     "obs": 36,
+     "what": "what each offset shows; effect on unfiltered layers"
+    },
+    {
+     "obs": 37,
+     "what": "keyed offset with CONSTANT interpolation"
+    },
+    {
+     "obs": 32,
+     "what": "Time Offset property names and ranges"
+    },
+    {
+     "obs": 14,
+     "what": "min/max must match the number of keys"
+    },
+    {
+     "obs": 40,
+     "what": "frames.copy with instance_drawing as the other way to share a drawing"
+    },
+    {
+     "obs": 15,
+     "what": "time offset used for facial sets on rigs"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-rhubarb-nine-shape-chart",
+   "title": "Draw the nine Rhubarb mouths (A-F plus G, H, X) so that C and E work as in-betweens",
+   "vi": "Vẽ chín khẩu hình Rhubarb (A-F và G, H, X) sao cho C và E làm được hình chuyển tiếp",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Have a mouth chart whose names match what an automatic recogniser emits, so cues can be applied without a hand-made mapping.",
+   "steps": [
+    "Draw X first: the character's normal closed, relaxed mouth.",
+    "A: the same mouth with the lips pressed (P, B, M).",
+    "B: slightly open, teeth together (most consonants, EE).",
+    "D: the widest opening (AA); then C as the opening halfway from A or B to D (EH, AE).",
+    "F: the tightest pucker (OO, W); then E as the rounding halfway from C or D to F, not wider than C.",
+    "Optional G: upper teeth on the lower lip (F, V); optional H: open like C to D with the tongue up (L).",
+    "Flip through A-C-D, B-C-D, C-E-F and D-E-F and fix any shape that makes a run jump.",
+    "Tell the recogniser which optional shapes exist (--extendedShapes)."
+   ],
+   "why": "The recogniser's cue sequences already contain C and E where the mouth travels, so a chart drawn with those two as true halfway shapes gets smooth transitions from only six drawings.",
+   "pitfalls": [
+    "Drawing E wider than C breaks the C-E-F run.",
+    "X that differs much from A makes every pause pop.",
+    "Leaving G or H undrawn without changing --extendedShapes produces cues with no drawing.",
+    "Perfectly symmetrical mouths look mechanical."
+   ],
+   "tools": [
+    "rhubarb --extendedShapes"
+   ],
+   "params": {
+    "basic": "A B C D E F",
+    "extended": "G H X (default GHX)",
+    "preston_blair_names": "A=MBP, B=etc, C=E, D=AI, E=O, F=U, G=FV, H=L, X=rest"
+   },
+   "requires": [
+    "lipsync-mouth-chart-minimal-set"
+   ],
+   "evidence": [
+    {
+     "obs": 1,
+     "what": "what A-F look like and which sounds they cover"
+    },
+    {
+     "obs": 2,
+     "what": "G, H, X and the extendedShapes option"
+    },
+    {
+     "obs": 3,
+     "what": "C and E as in-betweens, the four runs to check"
+    },
+    {
+     "obs": 5,
+     "what": "dat export and the mapping to Preston Blair names"
+    },
+    {
+     "obs": 6,
+     "what": "the ten Blair mouths; asymmetry; M/B/P differ by hold"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-audio-cues-to-mouth-keys",
+   "title": "Turn an audio timing file into per-frame mouth choices",
+   "vi": "Chuyển tệp thời gian của âm thanh thành lựa chọn khẩu hình cho từng khung",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Drive a mouth chart automatically from a recorded line, with timing rules applied in code.",
+   "steps": [
+    "Run the recogniser on the line's WAV with the dialogue text and JSON output; for a language other than English use the phonetic recogniser.",
+    "Read mouthCues: each has start, end (seconds) and value (shape letter).",
+    "Convert: frame = shot_start + round(start * fps); keep the cue order.",
+    "Apply the animation rules: shift each cue earlier by the chosen lead; merge cues shorter than the minimum hold into a neighbour, but never drop a closed mouth (A).",
+    "Map each letter to the chart index and write one key per change (a pose-table column, or the Time Offset 'offset').",
+    "End on X at the frame where the recording ends and stay there until the next line.",
+    "Check by playing the frames against the audio; fix single cues by hand in the cue list, not in the drawings."
+   ],
+   "why": "The cue list tiles the whole recording with one shape at a time, so a mouth track is just a step function of time; frame conversion and hold rules are pure arithmetic that can be tested without rendering.",
+   "pitfalls": [
+    "Times are truncated to 0.01 s: round to frames once, at the end, to avoid drift.",
+    "Different fps in the cue conversion and in the scene shifts everything.",
+    "The default recogniser is English only.",
+    "Cues of one frame flicker on twos; merge them.",
+    "An add-on route exists (one NLA strip per cue, single track, no blending for 2D), but for scripted scenes a keyed step curve is simpler."
+   ],
+   "tools": [
+    "rhubarb -f json -d dialog.txt -o cues.json voice.wav",
+    "rhubarb -r phonetic",
+    "json.load"
+   ],
+   "params": {
+    "time_unit": "seconds, 0.01 s resolution",
+    "frame": "shot_start + round(start * fps)",
+    "min_hold": "2 frames (from the existing lip-sync timing skill)",
+    "lead": "1-2 frames (from the existing lip-sync timing skill)",
+    "last_cue": "closed mouth at end of audio"
+   },
+   "requires": [
+    "lipsync-timing-hold-lead-skip",
+    "gp-rig-mouth-chart-object-fixed-frame"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "audio in, timed shapes out"
+    },
+    {
+     "obs": 4,
+     "what": "recogniser, dialog file, export format, machine-readable progress"
+    },
+    {
+     "obs": 5,
+     "what": "TSV and JSON structure, 0.01 s, cues tile the recording"
+    },
+    {
+     "obs": 7,
+     "what": "each phoneme's drawing exposed on its frames; 3 s = 72 frames at 24 fps"
+    },
+    {
+     "obs": 8,
+     "what": "frame + name lines drive a one-of-many switch"
+    },
+    {
+     "obs": 9,
+     "what": "cue types mapped to poses, too-short cues flagged"
+    },
+    {
+     "obs": 10,
+     "what": "one strip per cue on a single track without blending for 2D"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-rig-driver-from-custom-property",
+   "title": "Drive a modifier value from a custom property with a simple-expression driver",
+   "vi": "Điều khiển giá trị modifier từ thuộc tính tuỳ biến bằng driver biểu thức đơn giản",
+   "area": "blender-gp",
+   "kind": "tool",
+   "goal": "Expose one named control (mouth shape, expression index, blink amount) that several objects follow.",
+   "steps": [
+    "Create the control as a custom property on a control object or bone: obj['mouth_shape'] = 0.",
+    "Add the driver on the target: fc = target.driver_add('modifiers[\"Time\"].offset') (or call driver_add on the modifier with the bare property name).",
+    "Set fc.driver.type = 'SCRIPTED'.",
+    "Add a variable: v = fc.driver.variables.new(); v.name = 'shape'; v.type = 'SINGLE_PROP'; v.targets[0].id = control object; v.targets[0].data_path = '[\"mouth_shape\"]'.",
+    "Write the expression with the variable name only, plus basic maths: 'shape', 'floor(sig * 5)', 'min(floor(sig * 8), 5)'.",
+    "Check fc.driver.is_simple_expression and is_valid.",
+    "Animate the custom property (constant interpolation for switches)."
+   ],
+   "why": "A driver recomputes a property from other values every evaluation; with variables and plain maths it runs on the fast path without the Python interpreter, and one control can feed any number of targets.",
+   "pitfalls": [
+    "Writing bpy.data paths inside the expression makes it non-simple and raises warnings.",
+    "Functions from text blocks are slow and need script auto-run; functions in bpy.app.driver_namespace must be registered in every process before evaluation.",
+    "A control whose range exceeds the available drawings selects nothing.",
+    "After changing a custom property from Python, tag the owner for update or change frame before reading the result.",
+    "A 0-1 signal that never reaches 1 needs a larger multiplier and a clamp."
+   ],
+   "tools": [
+    "ID.driver_add",
+    "driver.variables.new",
+    "bpy.app.driver_namespace",
+    "Copy as New Driver / Paste Driver"
+   ],
+   "params": {
+    "driver_type": "SCRIPTED (also AVERAGE, SUM, MIN, MAX)",
+    "variable_type": "SINGLE_PROP",
+    "custom_property_path": "[\"name\"]",
+    "quantise_example": "floor(x * 5) / 5 gives steps of 0.2"
+   },
+   "requires": [
+    "gp-rig-mouth-chart-object-fixed-frame"
+   ],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "driver on the Time modifier offset from a custom property, verified"
+    },
+    {
+     "obs": 45,
+     "what": "driver_add returns an F-curve; simple expressions; variables; slow text functions"
+    },
+    {
+     "obs": 46,
+     "what": "driver_add called on a modifier with the bare property name"
+    },
+    {
+     "obs": 14,
+     "what": "integer custom property on a bone, copy/paste driver, min/max"
+    },
+    {
+     "obs": 12,
+     "what": "signal times number of drawings; x8 because signals stay under 1"
+    },
+    {
+     "obs": 13,
+     "what": "floor and min to quantise into 0.2 steps"
+    },
+    {
+     "obs": 43,
+     "what": "registering functions for expressions"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-hook-set-center-by-code",
+   "title": "Create a Hook modifier by code and set its center explicitly",
+   "vi": "Tạo modifier Hook bằng mã và đặt tâm (center) cho đúng",
+   "area": "blender-gp",
+   "kind": "pitfall",
+   "goal": "Pull a local region of a drawing (a cheek, a hair tip, a cloth corner) with an empty or bone from a script.",
+   "steps": [
+    "Create the controller (an Empty, or a bone named in subtarget) at the spot to pull and update the view layer.",
+    "Add the modifier with type 'GREASE_PENCIL_HOOK' and set object.",
+    "Set center to the controller's position in the Grease Pencil object's local space.",
+    "Set strength to 1.0 for full follow (the default is 0.5), choose falloff_type and falloff_radius.",
+    "Limit the effect with vertex_group_name or the layer filter if other art is within the radius.",
+    "Move the controller and compare evaluated positions before trusting the setup."
+   ],
+   "why": "The hook measures its falloff from a stored centre, which the interactive tool fills in from the selection; a modifier made by code keeps the origin as centre, so the wrong end of the drawing moves.",
+   "pitfalls": [
+    "Default center (0, 0, 0): points near the object origin move instead of points near the controller.",
+    "Default strength 0.5 gives half the controller's motion.",
+    "falloff_radius 0 means no distance limit."
+   ],
+   "tools": [
+    "modifiers.new(..., 'GREASE_PENCIL_HOOK')",
+    "modifier.center",
+    "modifier.falloff_radius"
+   ],
+   "params": {
+    "strength": "0-1, default 0.5",
+    "falloff_type": "NONE | CURVE | SMOOTH | SPHERE | ROOT | INVERSE_SQUARE | SHARP | LINEAR | CONSTANT",
+    "center": "default (0, 0, 0)"
+   },
+   "requires": [
+    "gp-cutout-rig-armature-lattice-hook"
+   ],
+   "evidence": [
+    {
+     "obs": 39,
+     "what": "measured falloff around the origin with the default center; defaults and enum"
+    },
+    {
+     "obs": 32,
+     "what": "type id of the hook modifier"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "gp-rig-lattice-shape-keys-stepped",
+   "title": "Reshape a drawn feature with a lattice whose shape keys are driven in steps",
+   "vi": "Biến dạng một chi tiết vẽ bằng lattice có shape key, điều khiển theo bậc",
+   "area": "blender-gp",
+   "kind": "technique",
+   "goal": "Get wide/narrow lips, a blink squeeze or a head squash from one drawing, with a drawn (stepped) feel.",
+   "steps": [
+    "Put the feature on its own object or layer and surround it with a Lattice.",
+    "Add the Lattice modifier ('GREASE_PENCIL_LATTICE', object, strength 1).",
+    "Give the lattice one shape key per extreme (wide, narrow; open, shut).",
+    "Drive or key each shape-key value from 0 to 1.",
+    "Quantise the value (for example to fifths) or key it with constant interpolation on twos so the motion steps like drawings.",
+    "Add line wobble, if wanted, with a Noise modifier after the lattice."
+   ],
+   "why": "A lattice moves every point inside it smoothly, so one drawing can stretch without redrawing; stepping the value hides the computer-smooth interpolation that looks foreign next to drawn frames.",
+   "pitfalls": [
+    "A lattice cannot change which lines exist (teeth appearing, a lid covering the iris): that needs a switched drawing.",
+    "Smooth 1:1 driving looked wrong to the author who tried it on a drawn face.",
+    "Grease Pencil's own shape keys were still under development in late 2026; do not plan on them."
+   ],
+   "tools": [
+    "Lattice modifier",
+    "Lattice shape keys",
+    "driver expression with floor and min"
+   ],
+   "params": {
+    "step": "0.2 of the full range in the source's example",
+    "strength": "1.0 (default)"
+   },
+   "requires": [
+    "gp-cutout-rig-armature-lattice-hook",
+    "gp-rig-driver-from-custom-property"
+   ],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "lattice with two shape keys, stepped by floor/min, noise on top"
+    },
+    {
+     "obs": 24,
+     "what": "lattice used for the blink"
+    },
+    {
+     "obs": 16,
+     "what": "Grease Pencil shape keys not production-ready"
+    },
+    {
+     "obs": 26,
+     "what": "stored shapes interpolate in straight lines"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-rig-keyed-draw-order-separate-from-hierarchy",
+   "title": "Keep stacking order separate from the parent hierarchy and key it when a part crosses over",
+   "vi": "Tách thứ tự chồng lớp khỏi cây cha-con và đặt khoá khi một bộ phận đổi trước/sau",
+   "area": "blender-gp",
+   "kind": "principle",
+   "goal": "Let an arm, hand or prop pass from in front of the body to behind it without breaking what it is attached to.",
+   "steps": [
+    "Record two things per part: what it is attached to (pivot or bone) and where it sits in the stack.",
+    "Store the stack position as its own value in the pose table and allow it to change at a keyframe.",
+    "Change it only on a frame where the part's edge is hidden or the pose changes strongly, so the swap is not seen.",
+    "In a redraw pipeline, emit the parts of each frame in that frame's stack order.",
+    "In a persistent rig, use one object per independently ordered part with its own depth, or split the part across two layers (front and back copies) and switch which is visible."
+   ],
+   "why": "Attachment and visibility order are different relations: a hand is always attached to the forearm but is sometimes in front of the torso and sometimes behind. Systems built for cut-out animation make draw order a separately keyed list for this reason.",
+   "pitfalls": [
+    "Layer order belongs to the object, not to a frame: reordering layers changes the overlap on every frame.",
+    "Mixing '3D Location' ordering into flat art lets lines of lower strokes show through fills.",
+    "Hiding by opacity 0 keeps the part evaluated; switch it off or do not emit it."
+   ],
+   "tools": [
+    "Stroke Depth Order: 2D Layers",
+    "object depth",
+    "drawing.reorder_strokes"
+   ],
+   "params": {
+    "order_key": "integer per part per pose (a convention chosen here, not from source)"
+   },
+   "requires": [
+    "gp-layer-stack-order-2d-layers"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "draw order is a keyed list independent of bones; attachments keyed on and off"
+    },
+    {
+     "obs": 18,
+     "what": "differently animated strokes on their own layer"
+    },
+    {
+     "obs": 28,
+     "what": "sections in separate columns linked by pivots"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "gp-rig-pivots-parent-first-and-planted-ik",
+   "title": "Set pivots parent-first and solve planted hands and feet with inverse kinematics",
+   "vi": "Đặt trục xoay từ cha ra con và giải IK cho tay chân cần trụ một chỗ",
+   "area": "animation",
+   "kind": "technique",
+   "goal": "Build limb chains whose joints stay attached and whose end can be pinned to the ground or an object.",
+   "steps": [
+    "Order the parts from the root (hips or trunk) outward and set each pivot at its joint before attaching the child.",
+    "Where the parent's drawing changes shape, store the attachment point with each parent drawing, not once for the part.",
+    "Animate free swings by setting joint angles down the chain (forward kinematics).",
+    "For a planted foot or a hand on a prop, fix the end point for the frames of contact and compute the joint angles from it.",
+    "For a two-segment limb use the triangle solution: with segment lengths a and b and distance d from root to target, the knee angle follows from the law of cosines; clamp d to a + b when the target is out of reach and pick the bend side explicitly.",
+    "Release the pin on the frame the foot lifts."
+   ],
+   "why": "A pivot fixed at the joint keeps segments connected through any rotation; inverse kinematics turns 'the foot stays here' into joint angles so the body can move over a foot that does not slide.",
+   "pitfalls": [
+    "A pivot set after parts were linked or animated shifts the part.",
+    "A target further away than the limb is long has no solution: the limb must be straight and the foot will leave the pin.",
+    "Two mirror solutions exist for a two-bone chain; an unspecified bend side makes knees flip.",
+    "The triangle formula is the standard closed form, not taken from the pages read: test it on one leg."
+   ],
+   "tools": [
+    "pose table",
+    "gpkit.pivot"
+   ],
+   "params": {
+    "two_bone_knee_angle": "acos((a*a + b*b - d*d) / (2*a*b)) (standard geometry, not from source)",
+    "pin_span": "contact frame to lift-off frame"
+   },
+   "requires": [
+    "gp-layer-transform-and-parent-cutout"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "pivot before linking, parent outward, hooks per drawing; pinned centres hold a foot"
+    },
+    {
+     "obs": 27,
+     "what": "FK versus IK, planted feet, multiple or no solutions"
+    },
+    {
+     "obs": 25,
+     "what": "child transform is parent times own"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "bpy-headless-job-args-and-render-loop",
+   "title": "Run a render job headless with its own arguments and an explicit frame loop",
+   "vi": "Chạy job render không giao diện với tham số riêng và vòng lặp khung tường minh",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Make a long render restartable, parameterised and identical on every machine.",
+   "steps": [
+    "Launch as 'blender --background --factory-startup --python job.py -- --start 1 --end 100 --out dir', or run the same file with a Python that has the bpy module installed.",
+    "In the script take argv = sys.argv[sys.argv.index('--') + 1:] when '--' is present and parse it with argparse.",
+    "Build the scene with bpy.data.<type>.new and collection.objects.link; call view_layer.update() once when the scene is assembled.",
+    "Set the output format once (image_settings.file_format, colour mode).",
+    "Loop: scene.frame_set(n); scene.render.filepath = per-frame path; bpy.ops.render.render(write_still=True).",
+    "Skip frames whose output file already exists so a restarted job continues.",
+    "Print one progress line per frame to stdout and exit non-zero on error."
+   ],
+   "why": "Background mode has no window or user context, factory startup removes personal settings from the result, and an explicit loop gives one file per frame and a natural restart point.",
+   "pitfalls": [
+    "Arguments before '--' are parsed by Blender; after it, only by the script.",
+    "argparse options with type=bool are true for any non-empty string; use store_true flags.",
+    "Scripts that assume default object names break on an empty or factory scene.",
+    "print() goes to the launching terminal, not to any Blender console.",
+    "The bpy wheel is tied to one Python minor version; pin both in the environment."
+   ],
+   "tools": [
+    "blender --background --factory-startup --python",
+    "sys.argv",
+    "argparse",
+    "scene.frame_set",
+    "bpy.ops.render.render(write_still=True)"
+   ],
+   "params": {
+    "separator": "--",
+    "python_for_bpy_5x": "3.13",
+    "resume": "skip existing frame files (a convention chosen here, not from source)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 42,
+     "what": "launch form, factory startup, argv after '--', data-API scene, write_still"
+    },
+    {
+     "obs": 48,
+     "what": "one-line argv idiom, type=bool trap, default-name assumption"
+    },
+    {
+     "obs": 47,
+     "what": "frame_set + filepath + write_still loop; file extension; where print goes"
+    },
+    {
+     "obs": 54,
+     "what": "one Python version per release, available wheels"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "bpy-bulk-point-data-with-foreach-set",
+   "title": "Write stroke data in bulk: one add_strokes, one foreach_set per attribute, float32",
+   "vi": "Ghi dữ liệu nét theo khối: một lần add_strokes, mỗi thuộc tính một lần foreach_set, kiểu float32",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Build or update a drawing's points without a Python loop over points.",
+   "steps": [
+    "Compute all point data for the drawing first as numpy arrays (positions N x 3, radius N, opacity N) and per-stroke arrays (cyclic, material_index, fill ids).",
+    "Call drawing.add_strokes(list_of_point_counts) once.",
+    "For each attribute get or create it in drawing.attributes and call attribute.data.foreach_set(field, flat_float32_array) once ('vector' for positions, 'value' for scalars).",
+    "Call drawing.tag_positions_changed() after writing positions into an existing drawing.",
+    "To animate a fixed set of strokes, keep the drawing and overwrite the position array each frame instead of creating strokes again.",
+    "Profile before optimising further: time the array maths and the writes separately."
+   ],
+   "why": "foreach_set copies a whole buffer into Blender's attribute storage in one call, so the cost no longer scales with Python calls per point. Buffers in the storage type (float32) avoid a conversion.",
+   "pitfalls": [
+    "The buffer must be flat and exactly count x items long.",
+    "Only bool, int and float properties support foreach access.",
+    "Every attribute must be written for new strokes: unwritten radius or opacity can be 0, which is invisible (studio/API-NOTES.md).",
+    "Appending strokes one at a time while re-reading whole attributes is quadratic in stroke count.",
+    "Once writes are vectorised, the remaining time is usually in one's own per-point Python maths."
+   ],
+   "tools": [
+    "drawing.add_strokes",
+    "drawing.attributes[...].data.foreach_set",
+    "numpy.float32",
+    "drawing.tag_positions_changed"
+   ],
+   "params": {
+    "measured_200x60": "per-point wrapper 0.093 s; per-stroke foreach 0.005 s; single batch < 0.001 s",
+    "measured_600_drawings": "0.16 s and about 136 MB for 7.2 million points",
+    "forum_gain": "about 14x over per-element access, float32 about 2x over float64"
+   },
+   "requires": [
+    "gp-drawing-stroke-buffer-api"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "three write styles timed on the same data; 600 drawings; memory"
+    },
+    {
+     "obs": 49,
+     "what": "flat buffer idiom, supported types, measured gains, profile first"
+    },
+    {
+     "obs": 50,
+     "what": "foreach_set against a Python loop on 4,320 objects"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "bpy-data-api-over-operators-in-loops",
+   "title": "Use the data API inside loops; keep operators for the few things only they can do",
+   "vi": "Trong vòng lặp dùng data API; chỉ gọi operator cho vài việc không có cách khác",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Keep scene-building code fast, context-free and safe in background mode.",
+   "steps": [
+    "Create datablocks with bpy.data.<collection>.new and link objects with collection.objects.link.",
+    "Share one datablock between objects that look the same instead of creating a copy per object.",
+    "Set properties directly on datablocks; set the same property on many items with foreach_set.",
+    "Call view_layer.update() once after a batch of changes, when something needs up-to-date matrices.",
+    "Reserve bpy.ops for render, file reset, mode changes needed for edit bones, and file output.",
+    "Remove print calls from inner loops; log per frame."
+   ],
+   "why": "An operator works on the current selection, active object and mode and carries overhead beyond the data change itself; data calls touch exactly one thing. In the measurements read, the operator route was the slowest way to make geometry.",
+   "pitfalls": [
+    "Operators silently act on whatever is selected or active.",
+    "After bpy.ops.wm.read_factory_settings every old Python reference is dead (studio/API-NOTES.md); create things after it.",
+    "Some changes (materials) always trigger dependency updates that cannot be disabled, so batch them.",
+    "Switching to Edit Mode does not speed up data edits."
+   ],
+   "tools": [
+    "bpy.data.*.new",
+    "collection.objects.link",
+    "view_layer.update",
+    "foreach_set"
+   ],
+   "params": {
+    "measured_100_planes": "own mesh 0.056 s; shared mesh 0.020 s; via operator 0.124 s",
+    "measured_flag_4320_objects": "loop 1.02 s; foreach_set about 0 s"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 50,
+     "what": "timings for shared data, operator, loop and foreach; print cost; updates"
+    },
+    {
+     "obs": 42,
+     "what": "data-API creation and one view_layer.update in Blender's own template"
+    },
+    {
+     "obs": 51,
+     "what": "operators depend on selection and active collection"
+    },
+    {
+     "obs": 33,
+     "what": "edit bones as the case that needs a mode-change operator"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "bpy-mesh-from-formula-pydata-or-bmesh",
+   "title": "Build geometry from a formula with from_pydata or bmesh",
+   "vi": "Dựng hình từ công thức bằng from_pydata hoặc bmesh",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Turn a parametric function (a tube along a curve, a surface over two angles) into a mesh by code.",
+   "steps": [
+    "Sample the parameters on a grid and append one vertex per sample.",
+    "Surface: for sample (u, v) with Vnum + 1 samples per row, add the quad (i, i + 1, i + Vnum + 2, i + Vnum + 1), skipping the last sample of each row.",
+    "Tube: at each sample of f(t) estimate tangent and normal by finite differences, place a ring of vertices, and join consecutive rings with quads; close the last ring to the first for a loop.",
+    "Route A: mesh = bpy.data.meshes.new(name); mesh.from_pydata(verts, edges, faces); mesh.update().",
+    "Route B: bm = bmesh.new(); bm.verts.new(co) per vertex; bm.verts.ensure_lookup_table(); bm.faces.new([...]) per face; bm.to_mesh(mesh); bm.free().",
+    "Wrap the mesh in an object and link it to a collection."
+   ],
+   "why": "A parametric shape is a regular grid in parameter space, so faces follow from index arithmetic; the two routes differ only in whether the lists are handed over at once or built element by element.",
+   "pitfalls": [
+    "Sampling both ends of a periodic parameter duplicates the seam; sample one end only or merge afterwards.",
+    "Indexing bm.verts before ensure_lookup_table fails.",
+    "A bmesh that is not freed keeps its memory.",
+    "Strongly non-planar quads shade oddly.",
+    "A mesh without an object linked to a collection is never displayed."
+   ],
+   "tools": [
+    "bpy.data.meshes.new",
+    "Mesh.from_pydata",
+    "Mesh.update(calc_edges=True)",
+    "bmesh.new",
+    "bm.to_mesh",
+    "bm.free"
+   ],
+   "params": {
+    "quad_indices": "(i, i+1, i+Vnum+2, i+Vnum+1)",
+    "finite_difference_epsilon": "0.01 in the source's tube example"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 51,
+     "what": "from_pydata route and the tube-from-function construction"
+    },
+    {
+     "obs": 52,
+     "what": "grid indexing for a two-angle surface, seam duplicates"
+    },
+    {
+     "obs": 53,
+     "what": "bmesh call order and the edit-existing variant"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "bpy-package-tools-as-extension",
+   "title": "Package pipeline tools as an extension with a manifest",
+   "vi": "Đóng gói công cụ của pipeline thành extension có tệp manifest",
+   "area": "pipeline",
+   "kind": "tool",
+   "goal": "Ship helper code so that an interactive Blender can load it, without changing how headless scripts import it.",
+   "steps": [
+    "Keep the reusable code importable as a plain Python package first (headless jobs import it directly).",
+    "For interactive use add a folder with __init__.py and a blender_manifest.toml.",
+    "Fill the required manifest fields: schema_version, id, version, name, tagline, maintainer, type = 'add-on', blender_version_min, license (SPDX).",
+    "Declare [permissions] (files, network, ...) only if needed, each with a one-sentence reason.",
+    "List bundled third-party wheels under wheels if the code needs them.",
+    "Zip the folder; default build rules leave out __pycache__, .git and zip files."
+   ],
+   "why": "Since Blender 4.2 add-ons are distributed as extensions described by a manifest file; the manifest replaces ad-hoc metadata and states version limits and permissions explicitly.",
+   "pitfalls": [
+    "Versions before 4.2 need the legacy add-on form.",
+    "The pages that describe the build and validate commands could not be read; check them before relying on a command line.",
+    "An extension is for the interactive application; a bpy-module job gains nothing from it."
+   ],
+   "tools": [
+    "blender_manifest.toml"
+   ],
+   "params": {
+    "type": "add-on | asset-library | theme",
+    "blender_version_min": "4.2.0 in the template",
+    "license": "SPDX identifiers"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 44,
+     "what": "required and optional manifest fields from the bundled template"
+    },
+    {
+     "obs": 9,
+     "what": "a current add-on installs as an extension from 4.2 and as a legacy add-on before"
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "bind-pose",
+   "def": "The rest arrangement of bones and points at the moment they are bound; every later deformation is computed as a change from it."
+  },
+  {
+   "name": "skinning-weights",
+   "def": "Per-point shares, summing to 1, that say how much of each bone's transform a point receives."
+  },
+  {
+   "name": "linear-blend-skinning",
+   "def": "Deforming a point by the weighted sum of where each influencing bone would carry it."
+  },
+  {
+   "name": "inverse-kinematics",
+   "def": "Solving joint angles from the required position of the end of a chain, used to keep feet and hands planted."
+  },
+  {
+   "name": "driver",
+   "def": "A rule that recomputes one property from other properties each time the scene is evaluated."
+  },
+  {
+   "name": "simple-expression",
+   "def": "A driver expression made only of variables and basic maths, which Blender evaluates without the Python interpreter."
+  },
+  {
+   "name": "mouth-cue",
+   "def": "One entry of a lip-sync timing list: a start time, an end time and the mouth shape to show in between."
+  },
+  {
+   "name": "preston-blair-phoneme-set",
+   "def": "A classic set of about ten cartoon mouth drawings (AI, E, O, U, etc, FV, L, MBP, WQ, rest) used as names by lip-sync tools."
+  },
+  {
+   "name": "drawing-substitution",
+   "def": "Showing one of several pre-made drawings of a part at a time, chosen per frame by an index or name."
+  },
+  {
+   "name": "draw-order-key",
+   "def": "A keyed change of which part is drawn in front, kept separate from what the part is attached to."
+  },
+  {
+   "name": "morph-target",
+   "def": "A stored alternative position for every point of a shape, blended with the base by a 0-to-1 value (also called shape key)."
+  },
+  {
+   "name": "background-mode",
+   "def": "Running Blender without a window or user context, as a batch process controlled only by a script and its arguments."
+  }
+ ],
+ "apply_to_code": [
+  "Verdict for the current pipeline (pose table -> fresh strokes every frame, 2.5D solids projected to fills and lines): keep redrawing the body. Bones would give free in-betweens and one stored drawing per part, but they cost weights on every drawing, rest-pose authoring, an axis convention per bone, and they cannot change a silhouette, which the projected solids do on every turn. They also save nothing measurable: 600 drawings of 200 strokes x 60 points were built in 0.16 s here, against 1.4-7.5 s to render each frame.",
+  "Adopt the mouth chart from audio timing. Per character (and per head angle that is used) generate the nine Rhubarb mouths once as stroke templates, with C drawn halfway A/B->D and E halfway C/D->F. Add a 'mouth' column to the pose table filled from the cue list: frame = shot_start + round(start * fps) - lead, cues under 2 frames merged into a neighbour except A. Run rhubarb with -f json and the dialogue text; use -r phonetic for lines that are not English.",
+  "Where a shot holds the body (twos or threes, or a long hold), put the mouth in its own Grease Pencil object: chart drawings keyed at frames 0-8, a 'GREASE_PENCIL_TIME' modifier with mode 'FIX', and one CONSTANT-interpolated key on modifiers[\"Time\"].offset per cue. The body layer then holds its drawing while the mouth changes on ones or twos, and the body does not have to be rebuilt just because the mouth moved. Parent the mouth object to the head pivot. Set tree_node_filter if the object has any other layer.",
+  "Reuse drawings instead of regenerating identical ones: blink (open, half, shut) and effect loops as frames.copy(src, dst, instance_drawing=True) or as a second Fixed-Frame object; in the redraw path cache the numpy arrays per (part, pose key) and write them again. Do not assign frame.drawing to share a drawing: it copies.",
+  "Depth ordering rules: keep stroke_depth_order '2D' and let the solids' depth sort decide the emit order of parts inside one frame; add an explicit integer order field per part to the pose table for the cases the sort cannot know (an arm that must pass in front on a given frame) and change it only on a frame where the edge is hidden. Things that need their own effect or their own timing (mouth object, glow) are separate objects with distinct depth.",
+  "Use array transforms where a rig would use hooks and lattices: a head squash, a cheek pull or a hair-tip drag is a weighted offset on the point arrays before writing (weight = smooth falloff of distance to a centre, like the hook's falloff_radius), quantised in time to the drawing rate. If a real Hook modifier is ever created by code, set center and strength explicitly: the defaults are the origin and 0.5.",
+  "Drivers are worth little in a scripted render because the script already knows every value: write keys with CONSTANT interpolation instead. Use a driver only to fan one control out to several objects (a 'mood' index that switches mouth set, brow set and eye set together), always as a SINGLE_PROP variable with a simple expression, and never rely on a custom driver function that the render process has not registered.",
+  "For planted feet and hands add a two-bone inverse-kinematics step to the pose solver rather than bones: fix the ankle point for the contact span, compute the knee from the two segment lengths and the hip-to-ankle distance, clamp at full extension and state the bend side (formula is standard geometry, heuristic here, not from source).",
+  "Scripting practice for 600-frame renders: one process per chunk of frames started with its own arguments after '--' and factory settings; scene built once per process with the data API; strokes written with one add_strokes and one float32 foreach_set per attribute; operators only for render and file reset; one view_layer.update() after setup; a frame_set + write_still loop that skips existing files so a crash costs one chunk; one log line per frame; bpy pinned to the Python version it was built for. Optimise render settings before build code: the build is already under 1 % of the time."
+ ],
+ "open_questions": [
+  "None of the three course pages could be read (both Udemy landing pages and the Blender Studio course page answered HTTP 403), so no syllabus is recorded here; the outline of those courses is still unknown.",
+  "The Blender manual and Python API reference (docs.blender.org), the developer release notes and Blender Studio pages all answered HTTP 403. Not read at all: the manual's own wording on automatic / empty weights and bone envelopes for Grease Pencil, drivers, the NLA, onion skinning, and the API pages 'Best Practice', 'Tips and Tricks', 'Gotchas', 'Quickstart' and the bmesh reference. The API facts above come from the installed bpy 5.3.1 and its bundled templates instead.",
+  "The exact line format of Rhubarb's dat file is not described in its README; JSON or TSV should be used.",
+  "Rhubarb was not run here (the binary is not installed): how well the phonetic recogniser places cues on Vietnamese dialogue, and how often cues shorter than two frames occur at 24 fps, is unmeasured.",
+  "Do bone envelopes (use_bone_envelopes) give usable deformation on thin strokes without any weights, and how do fills behave when the Armature modifier bends their outline?",
+  "Does the Armature modifier with use_deform_preserve_volume change anything for flat X-Z art?",
+  "How do Grease Pencil layer keyframes behave inside NLA strips in 5.3 (can a strip retime drawings, or only F-curve channels such as the Time modifier offset)? Only strip creation on an object was checked.",
+  "Is a driver evaluated on every frame of a bpy.ops.render.render(animation=True) run in background mode exactly as in a frame_set loop? Only the frame_set path was checked.",
+  "What rule does layer.parent_bone use for the parent inverse when the bone is already posed at assignment (rest matrix or current pose matrix)? The check here assigned the parent in rest pose.",
+  "The extension build and validate command lines were seen only in a search-result summary of a page that could not be opened; they are unverified."
+ ]
+}
