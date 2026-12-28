@@ -877,7 +877,9 @@ class TestGreetShot(unittest.TestCase):
         C, C6 = g.character(), t.character()
         self.assertEqual((g.CHAR, C6.hs), ("sao_film", 1.0))              # cảnh quay đầu vẫn dùng Sao 6 đầu
         heads = (C.B["chin_y"] + C.hs) / C.hs
-        self.assertTrue(6.8 < heads < 7.2, heads)
+        self.assertTrue(6.7 < heads < 7.2, heads)
+        neck = (C.B["chin_y"] - C.B["shoulder"][1] - C.B["arm_r"][0]) / C.hs      # cằm xuống đỉnh vai: khoảng 1/3 đầu, không phải nửa đầu
+        self.assertTrue(0.25 < neck < 0.40, neck)
         Xb, Xh = C.frames(an.POSE)
         skull = C.H.skull.moved(Xh).outline()
         x0, y0, x1, y1 = skull.bounds

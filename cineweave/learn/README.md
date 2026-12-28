@@ -451,9 +451,13 @@ python turn.py render --pass colour --jobs 4 --force
   `face.film` và `body.neck_light` của `sao_film`): bóng tóc mái thành dải hẹp ôm mép mái thay cho các tam giác to trên
   trán; đường bao tóc có túm tóc lệch nhau thay cho vòm trơn như mũ; mảng bóng bên mũi nhỏ lại và thêm mặt dưới mũi; cổ
   có bên sáng phía đèn, dải bóng khối bên khuất và bóng cằm cong theo hàm thay cho tô bóng kín. Mắt và tỉ lệ mặt giữ
-  nguyên kiểu đã duyệt. Bảng so: `samples/anime_greet_face_v6.jpg` (trước/sau), `samples/anime_greet_figure_v6.jpg` (hai
-  khung cỡ đầy đủ). Còn yếu: mảng bóng mũi vẫn phẳng, tóc hai bên còn ít lọn. Video 60 fps trong `samples/` vẫn là
-  bản 2. Bản 3 đến 6 chưa được duyệt.
+  nguyên kiểu đã duyệt. Bảng so: `samples/anime_greet_face_v6.jpg` (trước/sau). Còn yếu: mảng bóng mũi vẫn phẳng, tóc
+  hai bên còn ít lọn. **Bản 6 chưa đạt**: "tỉ lệ cổ quá dài nối đầu và thân". Đo lại: từ cằm xuống đỉnh vai là 0,50 đầu
+  (người thật khoảng 1/3 đầu) mà bảng chuẩn không có số đo này nên vòng tự soi cho qua. Bản 7: `chin_y` 5,0 → 4,87 (cằm
+  xuống đỉnh vai 0,34 đầu, người còn 6,8 đầu), `neck_r` 0,125 → 0,132, vòng khăn dẹt lại (đỉnh 4,94 → 4,795) cho cổ vẫn
+  lộ; bảng chuẩn thêm số đo `chin_to_shoulder_top_heads` [0,25–0,40] và siết `shoulder_top_below_crown_heads` còn
+  [1,2–1,42]. Bảng so: `samples/anime_greet_neck_v7.jpg` (trước/sau), `samples/anime_greet_figure_v7.jpg` (hai khung cỡ
+  đầy đủ). Video 60 fps trong `samples/` vẫn là bản 2. Bản 7 chưa được duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

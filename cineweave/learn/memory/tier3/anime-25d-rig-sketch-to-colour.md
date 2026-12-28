@@ -319,6 +319,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     gốc vuông thành bậc trên đường bao. Mọi khoá nằm trong `face.film`, hồ sơ `sao_anime` không có nên cảnh quay đầu
     đã duyệt không đổi.
 
+62. **Cổ quá dài (bản 7, 2026-12-28; chưa được duyệt)**. Người dùng: "tỉ lệ cổ quá dài nối đầu và thân". Nguyên nhân: khi thu
+    đầu còn 0,84 quanh khớp cổ, cằm vẫn ở y 5,0 trong khi đỉnh vai ở 4,58, nên từ cằm xuống đỉnh vai là 0,50 đầu; người
+    thật khoảng 1/3 đầu (thang 8 đầu đặt đường vai ở 1 1/3 đầu). Vòng tự soi đã cho qua vì (a) bảng chuẩn không có số đo
+    cằm–vai, (b) khoảng cho "đỉnh vai dưới đỉnh đầu" rộng tới 1,6, (c) số đo "cổ lộ trên khăn" chỉ đo phần da nhìn thấy,
+    còn khăn cao che phần cổ dài. Sửa: hạ `chin_y` còn 4,87 (0,34 đầu), cổ dày hơn chút, khăn dẹt lại. Bài học: đổi
+    `head_scale` thì phải đo lại khoảng cằm–vai; một số đo "lộ ra bao nhiêu" không thay được số đo chiều dài; mỗi lời
+    chê của người duyệt mà vòng tự soi không bắt được phải thành một số đo mới trong `style_spec.json`.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
