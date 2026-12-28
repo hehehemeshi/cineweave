@@ -467,7 +467,13 @@ class Character:
                        k_ + n_ * r_ * 0.80]
                 pen.line_open(gk.smooth(np.array(arc), step=0.02), lw=0.75, taper=(0.7, 0.7),
                               color=L.shade(legs.get("colour", "skin")) if legs.get("stripes") else char.INK)
-            if legs.get("sock"):
+            if legs.get("sock") and KID:                       # tất ngắn ôm cổ chân, có nếp gập ở miệng tất
+                r_s = P["leg_r"][2] + 0.012
+                pen.shape(tube([j["ankle"] - up * 0.04, j["ankle"] + up * 0.10], [r_s, r_s + 0.01]), legs["sock"], shade_w=0.0, lw=0.9)
+                nn = np.array([-up[1], up[0]])
+                top = j["ankle"] + up * 0.07
+                pen.line_open([top - nn * r_s * 0.9, top + nn * r_s * 0.9], lw=0.6, color=L.shade(legs["sock"]))
+            elif legs.get("sock"):
                 pen.shape(tube([j["ankle"] - up * 0.02, j["ankle"] + up * 0.10], [0.175, 0.182]), legs["sock"], shade_w=0.05,
                           lw=0.9)
             base = j["ankle"] + np.array([0.0, 0.34 - P["ankle_h"]])
@@ -484,6 +490,19 @@ class Character:
                 pen.shape(gk.smooth(place(cf), closed=True, step=0.03), feet["cuff"], shade_w=0.04, lw=0.9)
                 bell = place(np.array([(0.58, 0.345)]))[0]
                 pen.shape(gk.ellipse(bell[0], bell[1], 0.06, n=16), feet["bell"], shade_w=0.0, lw=0.8)
+            elif feet.get("type") == "shoe" and KID and turn < 0.5:
+                # Nhìn thẳng: bàn chân hướng về người xem, mũi hơi chĩa ra ngoài (không phải hai chiếc giày nhìn nghiêng cùng một phía)
+                sd = np.array([j["side"], 1.0])
+                place = lambda q: rot((np.asarray(q, float) * sd) - piv * [0.0, 1.0], -j["toe"] * j["side"]) + base
+                shoe = np.array([(-0.185, 0.21), (-0.215, 0.09), (-0.17, 0.0), (0.02, -0.03), (0.22, -0.01), (0.29, 0.07), (0.27, 0.16),
+                                 (0.17, 0.21)])
+                pen.shape(gk.smooth(place(shoe), closed=True, step=0.03), feet["colour"], shade_w=0.05)
+                pen.line_open(gk.smooth(place(np.array([(-0.19, 0.045), (0.02, 0.012), (0.24, 0.04)])), step=0.02), lw=0.7,
+                              color=L.shade(feet["colour"]))                                   # đường đế
+                pen.line_open(gk.smooth(place(np.array([(-0.175, 0.19), (0.0, 0.225), (0.165, 0.19)])), step=0.02), lw=1.5,
+                              taper=(0.8, 0.8), color=L.shade(feet["colour"]))                 # quai ngang
+                bt = place(np.array([(0.13, 0.20)]))[0]
+                pen.shape(gk.ellipse(bt[0], bt[1], 0.028, n=12), legs.get("sock", "trim"), shade_w=0.0, lw=0.6)   # cúc quai
             elif feet.get("type") == "shoe":
                 shoe = np.array([(-0.19, 0.20), (-0.24, 0.06), (-0.10, -0.02), (0.32, -0.02), (0.45, 0.06), (0.41, 0.17),
                                  (0.22, 0.20), (0.18, 0.24)])
