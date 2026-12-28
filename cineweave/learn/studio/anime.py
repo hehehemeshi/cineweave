@@ -1770,7 +1770,21 @@ class Character:
             e0 = mid + nx * sgn * B["neck_r"] * 0.22
             strip = so.poly(np.array([e0 - ax * 2, e0 + ax * 2, e0 + ax * 2 + nx * sgn * 2, e0 - ax * 2 + nx * sgn * 2]))
             drop = affinity.translate(jaw, cast2[0] * 0.05, -B["neck_light"] * self.hs)
-            art.shade(so.smooth(unary_union([strip, drop]).intersection(neck), 0.006), "skin", within=neck)
+            if B.get("neck_round"):
+                # Bóng cằm rơi lên một TRỤ: mép dưới võng xuống ở giữa cổ (chỗ trụ nhô ra gần cằm nhất) và lượn vào dải bóng
+                # khối ở bên khuất; hai mảng chữ nhật gặp nhau ở góc vuông là bóng trên một cái hộp.
+                jb = jaw.intersection(neck.buffer(0.05))
+                yb = (jb.bounds[1] if not jb.is_empty else nt[1]) - B["neck_light"] * self.hs * 0.45
+                P0 = nt[:2] + ax * ((yb - nt[1]) / max(ax[1], 0.3))
+                rr = B["neck_r"]
+                uu = np.linspace(-1.5 * rr, 1.5 * rr, 41)
+                tq = np.clip((uu * sgn - 0.05 * rr) / rr, 0, 1.6)
+                vv = -0.020 * self.hs * np.clip(1 - (uu / rr) ** 2, 0, 1) - 0.34 * tq * tq       # mép bóng lượn dần xuống bên khuất
+                low = P0[None, :] + nx[None, :] * uu[:, None] + ax[None, :] * vv[:, None]
+                sh_ = so.poly(np.vstack([low, [low[-1] + ax * 3.0, low[0] + ax * 3.0]])).intersection(neck)
+                art.shade(sh_, "skin", within=neck)
+            else:
+                art.shade(so.smooth(unary_union([strip, drop]).intersection(neck), 0.006), "skin", within=neck)
             art.shade(affinity.translate(jaw, cast2[0] * 0.02, -0.035 * self.hs).intersection(neck), "skin", within=neck, tone="sh2")
         else:
             art.shade(neck, "skin")

@@ -498,7 +498,8 @@ DEFAULT.update(lamp=None, rims=None, edge=0.0, lift=0.0, lift_col="#b7a6e8")
 # bên phải và xuống dưới; các đèn đường sau lưng chỉ cho một viền sáng mảnh ở mép phải.
 DUSK_LAMP = dict(DUSK, world="dusk_lamp", key_wash=0.0, warm=0.0, rim=0.0, soft=0.22,
                  lamp=dict(pos=NEAR_LAMP["pos"], d0=1.75, power=1.55, floor=0.16, gain=0.86, col="#ffb469"),
-                 rims=(((-0.74, 0.67), 0.55, "#ffd9a6", 0.0026), ((0.93, 0.36), 0.14, "#ffb877", 0.0018)), edge=0.6)
+                 rims=(((-0.74, 0.67), 0.55, "#ffd9a6", 0.0026), ((0.93, 0.36), 0.14, "#ffb877", 0.0018)), edge=0.6,
+                 cast_edge=(1.5, 1.8))
 # Chiều tối, NGƯỢC SÁNG: không có đèn nào phía trước, nhân vật nằm trong ánh trời; đèn sau lưng bên phải cho mảng sáng
 # hẹp ở mép phải, đèn bên trái cho viền mảnh. Không đổ bóng thêm ở khâu ghép (bóng rơi về phía máy quay).
 DUSK_BACK = dict(DUSK, key_wash=0.0, warm=0.25, rim=0.0, soft=0.16, cast=0.0, wrap=0.22, wrap_lit=0.0,
@@ -633,8 +634,10 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
                     continue
                 d = dist * Hh * frac
                 sh = ndi.shift(np.where(cm, ordm, 0), (Lp[1] * -d, Lp[0] * -d), order=0, mode="constant", cval=0)
-                m = _blur(((sh > ordm) & ~cm).astype(np.float32), 0.8)
-                m = np.clip((m - 0.5) * 4 + 0.5, 0, 1)
+                # mép bóng đổ: nhoè rồi kéo tương phản vừa phải. Kéo mạnh (x4) trả lại mép bậc thang của mặt nạ dịch theo điểm ảnh.
+                es = o.get("cast_edge", (0.8, 4.0))
+                m = _blur(((sh > ordm) & ~cm).astype(np.float32), es[0])
+                m = np.clip((m - 0.5) * es[1] + 0.5, 0, 1)
                 for k in onto:
                     w = m * get(k)
                     if not w.any():
