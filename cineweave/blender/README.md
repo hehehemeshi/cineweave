@@ -3,6 +3,12 @@
 Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
 Blender lo bố cục, máy quay và ghép lớp.
 
+**Làm phim mới hoặc sửa phim cũ thì đọc hai file này trước:**
+- Flow (thứ tự làm, cửa phải qua ở mỗi bước, lệnh): `../learn/memory/tier3/comic-film-script-to-final.md`.
+- Fact (chuẩn người dùng đã duyệt, thứ đã bị loại, giới hạn của công cụ, lỗi từng gặp): `../learn/notes/doc-film-thirtieth-morning.json`.
+
+Các việc lặp lại ở mọi phim (xem thử, render song song, nối, soi phim, kiểm số liệu) gói trong một lệnh: `python tools/film.py`.
+
 ## Hướng hiện tại: truyện tranh động, khung dọc 9:16
 
 Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, nhạc nền, tiếng động, phụ đề, nhép miệng. Phim đầu mở bằng đoạn giới thiệu truyện; các phim sau mở bằng đoạn tóm tắt phần trước (24 tới 29 giây, ô ghi tên và vai trò nhân vật):
@@ -28,7 +34,7 @@ Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, nhạc nền,
 | Lời dẫn dễ hiểu | Lời dẫn gốc trích từ truyện, câu cụt và cổ. `tools/narration.json` giữ lời dẫn viết lại cùng mốc giây của từng câu; `tools/narrate.py` đọc lại lời dẫn, chép nguyên thoại từ bản gốc → `audio/<cảnh>-film.wav/.json` (tiếng và phụ đề của phim) và `audio/<cảnh>-intro.wav/.json`. Bản gốc `audio/<cảnh>.json` giữ nguyên vì cảnh dựng theo mốc của nó |
 | Nhạc nền, tiếng động | `python tools/soundtrack.py <cảnh>` (chạy sau `tools/join_intro.py`; cần `apt-get install fluidsynth fluid-soundfont-gm`) trộn cả đường tiếng rồi thay vào phim, không mã hoá lại hình. Nhạc: `tools/score.py` tự viết bằng mã, một chủ đề "Chén Cổ" cho cả loạt phim, phối theo tâm trạng từng đoạn. Tiếng động: `assets/sounds/`, cắt từ bản thu CC0 (nguồn ghi ở `assets/sounds/NGUON.md`, dựng lại bằng `tools/sounds.py`), thêm ba tiếng tổng hợp ở `tools/sfx.py`. Lúc có người nói, nhạc và tiếng động lùi xuống và nhường riêng dải giọng nói |
 | Đoạn mở đầu | `tools/recap.py` ghép từ khung hình của các phim đã render (`out/<cảnh>-comic/f60/`, bảng `recap` trong `narration.json`), thêm ô tên kiểu truyện tranh; `tools/join_intro.py` nối vào đầu phim → `samples/<cảnh>_truyen-tranh.mp4` |
-| Dựng | `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`, `scenes/s2_3_comic.py`, `scenes/s3_1_comic.py` trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
+| Dựng | `scenes/s?_?_comic.py` (mỗi cảnh một file, đủ 8 cảnh) trên `cwb/comic.py` và `cwb/flat.py`: nhân vật là hình phẳng không bẻ khớp; đổi dáng bằng cách đổi bản vẽ, cộng di chuyển, nhún thở và máy quay; cận cảnh thì phông nền mất nét. Phụ đề nằm ở phần đất phía dưới khung |
 | Cảnh đêm (s1-2) | Hình cắt nhuộm màu theo nguồn sáng (bếp lửa, đuốc, trăng); quầng sáng đuốc bập bùng (`flat.Glow`); xử lý sau render cho đoạn bị đánh ngất: chớp sáng, rung máy, hình nhoè, tối viền, chớp mắt (`cwb/post.py`, hàm `POST` của cảnh) |
 
 Giới hạn hiện nay:
@@ -61,7 +67,7 @@ chạy tại chỗ, Blender ghép thành lớp phẳng và diễn hoạt kiểu 
 | Cử động khớp (đầu, tay, chân) | Có: hình cắt rời thành rối gập khớp (`flat.Puppet`), dùng lại chính khung xương đã vẽ ra nó; chỉ hợp với góc xoay nhỏ |
 | Miệng nói, chớp mắt | Có cho mặt nhìn chính diện: vẽ lại một lần vùng miệng/mắt (`tools/face_variants.py`) rồi đổi hình theo khung; mặt nghiêng cúi chưa làm được |
 | Giọng đọc | Có: Kokoro 82M chạy tại chỗ (`tools/tts.py`), giọng Anh cho người dẫn chuyện và từng nhân vật; miệng mở theo độ to của giọng (`Puppet.lipsync`), không theo từng âm |
-| Tiếng | **Chưa làm**: clip chỉ có phụ đề |
+| Nhạc, tiếng động | Không có ở hướng này |
 
 Các thử nghiệm trước, giữ lại để tham khảo:
 - `samples/storybook_test.mp4`: dựng hoàn toàn từ tranh có sẵn của Arthur Rackham (`storybook_test.py`, `art_pd/`).
@@ -82,11 +88,9 @@ python tools/comic_props.py                    # đạo cụ vẽ bằng mã (c�
 python render_flat.py s1_1_comic --still 760   # xem thử một khung -> out/s1-1-comic/still_0760.png
 python tools/comic_review.py --todo            # hình chưa duyệt; --sheet bảng.png tên... để soát, --ok tên... khi đạt
 python render_flat.py s1_1_comic --fps 60      # render, ghép giọng đọc và phụ đề -> out/s1-1-comic/s1-1-comic.mp4
-# máy 4 nhân: chia đoạn cho ba tiến trình chạy song song (--only tính theo khung 12 hình/giây), xong thì ghép phim
-# lời dẫn mới, đoạn mở đầu, nối thành phim giao (cần khung 60 hình/giây của các phim trước)
-#   python tools/narrate.py s2-1 && python render_flat.py s2_1_comic --fps 60 --encode && python tools/recap.py s2-1 && python tools/join_intro.py s2-1
-seq 1 200 1776 | xargs -P 3 -I{} sh -c 'python render_flat.py s1_2_comic --fps 60 --frames --threads 1 --only {} $(({} + 199))'
-python render_flat.py s1_2_comic --fps 60 --encode  # -> out/s1-2-comic/s1-2-comic.mp4
+# cả phim, máy 4 nhân: render song song, rồi ghép giọng, tóm tắt đầu, lời kết, nhạc -> samples/ (cần khung của các phim trước)
+python tools/film.py render s1-2
+python tools/film.py join s1-2
 python tools/comic_ground.py                   # khung chèn của s2-1 (dấu vó ngựa, bản đồ) -> art/comic/bg/, art/comic/ch/
 # vẽ thêm bản vẽ mới trên Kaggle: khai trong tools/comic_jobs.py, ghép thành file chạy, đẩy lên rồi lấy tranh về
 python tools/comic_jobs.py s2-1-poses --kaggle kaggle_run.py
@@ -113,7 +117,7 @@ python render_flat.py s1_1_flat                           # ghép và render -> 
 
 - `elements.json`: thông số dựng khối của từng Element (id khớp `07-san-xuat/generations.json`).
 - `cwb/`: thư viện (vật liệu, nhân vật khớp, bối cảnh, sân khấu, máy quay).
-- `scenes/s1_1.py` (bản dựng khối), `scenes/s1_1_comic.py`, `scenes/s1_2_comic.py`, `scenes/s2_1_comic.py`, `scenes/s2_2_comic.py`, `scenes/s2_3_comic.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
+- `scenes/s1_1.py` (bản dựng khối), `scenes/s?_?_comic.py`: ai đứng đâu, làm gì, máy đặt ở đâu. Đây là phần duy nhất viết mới cho mỗi cảnh.
 - `layout/s1-1/<shot>/`: `bg_line` (nét), `bg_depth` (độ sâu), `blockout` (tham khảo), `figures.json` (khung bao nhân vật).
 - `ART.md`: quy cách tranh và prompt cho bước 4.
 

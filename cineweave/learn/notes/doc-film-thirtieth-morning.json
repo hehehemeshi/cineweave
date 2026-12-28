@@ -1,0 +1,899 @@
+{
+ "source": {
+  "id": "doc:film-thirtieth-morning",
+  "kind": "session",
+  "title": "Making the eight-film motion comic 'The Thirtieth Morning' in cineweave/blender",
+  "channel": "own production, 2026-12-23 to 2026-12-28",
+  "url": "cineweave/blender/README.md",
+  "area": "pipeline",
+  "software_seen": "Blender 5.3 (bpy), OpenCV compositor, Qwen-Image-Edit-2509 on Kaggle, Kokoro 82M, fluidsynth"
+ },
+ "summary": "What was learned by making eight vertical motion-comic films (132-225 s each) from script to sound. Observations are what happened, with the user's verdicts quoted in Vietnamese; skills are the facts that held across several films. Not from outside sources. The order of work with its gates is the playbook memory/tier3/comic-film-script-to-final.md.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "2026-12-23, scene s1-1 as 3D blocks with toon shading: the user rejected it, 'Dựng kiểu này quá thô', and asked for 2D drawings like an old fairy-tale film."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Public-domain picture-book backdrops combined with generated characters: 'lỗi quá kinh khủng và nhiều'. Patching single faults did not change the verdict; the direction was dropped."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Characters drawn as vector shapes by code: 'vẽ chi mà xấu. ít nhất phải được tranh truyện comic quality chứ'."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "First set of comic drawings: 'Art style nó phải đồng đều nhau chứ?', and later 'có một vài hình nét vẽ bị khác, có hình có cả 2 3 tay'. The boy had been drawn in another line style."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "First s1-2 film, sent after looking at a few stills: 'Tỷ lệ người. Mở miệng không chuẩn xác. Tỉ lệ khung hình.... Tự coi video và tự kiểm tra xem'."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Films encoded at 24 fps showed only 12 different pictures a second: 'hiện tại vẫn thấy giật hè'. A 10 s sample rendered with 60 different pictures a second was approved: 'duyệt 60'."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "With the 60 fps approval: 'có nhiều cảnh nhiều tay, lỗi AI. lúc làm thì vừa làm vừa duyệt lại assets'. A full audit of the drawings already in four films then found ten groups of faults, two of them figures with three arms."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "'tôi thấy video đầu tiên nghe 1 phát chẳng hiểu j hết. các vid sau cũng k có tóm tắt của vid trc'. The narration had been quoted from the prose and nothing introduced the world or the people."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Music and sound effects added under the voice on all eight films: 'Nhạc vừa rồi' (the level is right), 2026-12-28."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The user does not want to run notebooks by hand ('sao toi ai phai chay nua'), so drawing runs are pushed to Kaggle from the session."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "New characters matched the approved style only when an already approved full-colour drawing was the reference image. Flat code-drawn guides came back unchanged or as chibi cartoons."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Typical faults of the image model over about 30 runs: a third arm or hand, two forearms from one shoulder, wrong age (a five-year-old drawn as twelve, a mother drawn old), tears nobody asked for, dog ears pricked instead of floppy, blank eyes, the wounded arm swapped, a duplicate sword."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Things the model kept getting wrong however the prompt was written: wrists tied together, a handclasp between two people, a door that is shut, a sling on the right arm, a bridle gap free of paper. They were composed by code from approved drawings instead."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "On Kaggle's 16 GB T4 cards two reference images at normal size ran out of memory. References reduced to about 512x512 px of area and an output up to 1056x704 (832x1008 and 896x832 also worked) fit; 960 wide with two references did not."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "A 768-1056 px drawing took about 6-8 minutes; a run of 11-14 drawings about 1.5-2 hours."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Kaggle answered 'Maximum batch GPU session count of 2 reached' when other notebooks of the account were running; the weekly GPU quota refreshes Saturday 00:00 UTC; a pushed kernel source over 1 MB is refused with HTTP 400."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Listing the outputs of a finished run answered HTTP 429 for hours. Images printed into the run's log could be read while it was still running. Obeying the Retry-After value (5-35 s) worked; guessing a longer wait did not."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "A watcher waited two hours for a thirteenth drawing that had already failed inside the run."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Cut-outs kept paper-coloured patches in enclosed gaps (arm and body, reins, between boots) and a pale rim around black hair and cloaks that only shows at night."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Global clean-up rules damaged good art: speck removal ate white fur and white hair, plank removal ate a blade and a cape. Rules limited to named drawings and regions did not."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Two cutting jobs running at once lost an entry of boxes.json; a serial re-run restored it."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "In the first s1-2 film the company stood by the house at 3-3.5 times the size of the man in the doorway, and heads in one room differed by up to 1.4 times, because each drawing had been sized by its image height."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Recurring framing faults in the vertical frame: figures cut by both edges, a stray hand or helmet at the edge, a head cropped at the top, a camera that looks past the painted plate, a third of the picture black under an interior."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Correct drawings can still read as an extra limb when staged: another person's hand above a sleeping woman's back, a soldier's leg between a man's legs, a skirt seen through a horse's legs, a double-vision effect."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Loudness-driven mouths flapped and stayed open in pauses. The 'shut' picture of three shouting drawings still showed teeth."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Mouths driven by the start and end time of each sound from the voice model, plus a rule that quiet stretches are shut, passed the frame-by-frame checks made on the speaking lines."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Compositing the flat layers with OpenCV instead of Cycles was many times faster and gave cleaner lines; 60 fps became affordable on 4 CPU cores."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "A render that ended at once with 0 frames meant that a cut-out was not in the review register, not that it was done."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "A partly finished render used stand-in art; those frames had to be found and rendered again."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "An introduction with name cards for the first film, a 24-29 s recap for each later one, plain rewritten narration and a closing card were added to all eight films; text of the whole series was then read in one go for continuity. The user then moved on to the next scene without repeating the complaint."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "The first recap clips ran past cuts and showed the wrong picture for the line being read; naming film, first and last second for every clip fixed it."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "One subtitle was still on screen when the next line began and four lines piled up; the end time is now capped at the start of the next line."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Line-against-picture checks found contradictions: 'folded her hands in her lap' over a walking figure, a man going down the stairs while the text brings him up, 'thirty notches' where twenty-nine are left."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Sound effects synthesised by code were mostly not recognised by an audio-text model (CLAP). Real recordings from FSD50K under CC0, chosen by the same model, were recognised: all but three were in its first two guesses."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Freesound and OpenGameArt disallow automated clients in robots.txt, Wikimedia rate-limits; FSD50K is a published dataset with a licence per clip."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "With one overall voice level, quiet lines were only about 10 dB above the music. Levelling each spoken line, ducking music by 8 dB and cutting 7 dB from 500-4000 Hz while someone speaks kept nearly all speech at least 9 dB above everything else."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Audio joined by concatenating AAC files ran 43-185 ms behind the picture. Placing every wav at the exact start of its picture and encoding once removed it."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "I cannot hear the result. Loudness, margin, silence and CLAP are measured; whether it sounds good was the user's judgement."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "The rendered frames (about 38 GB in out/) are not in git. A recap is built from the 60 fps frames of earlier films, so in a fresh container those films must be rendered again before a new recap; music and effects only need committed files."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Foreground commands were cut at their time limit and background ones after two hours; work split into 120-frame chunks survives that. A second CPU-heavy job at the same time made the pace look worse than it is."
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "shown",
+   "text": "Faults the user has been told about and which remain: figures slide instead of stepping; Wulfric has no apple while riding home; the dog's head is cropped around 2:10 of s3-1."
+  }
+ ],
+ "skills": [
+  {
+   "name": "comic-film-user-bar",
+   "title": "What the finished film has to be",
+   "vi": "Chuẩn của người dùng cho một phim truyện tranh",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Check any plan or result against what the user has already accepted or refused.",
+   "steps": [
+    "Comic-book quality drawings, one line style for people and backdrops.",
+    "Vertical 9:16; rendered at 1080x1920 with 60 different pictures a second.",
+    "English voices and subtitles; mouths that follow the words and close in pauses.",
+    "The first film introduces the world and the people; every later film opens with a recap; every film has closing words.",
+    "Music and effects under the voice at the level of the eight finished films.",
+    "No step that the user has to run; every film reviewed by the maker before it is sent."
+   ],
+   "why": "Each line comes from a refusal or an approval in the user's words, so breaking one costs a whole round.",
+   "pitfalls": [
+    "Do not go back to 3D blocks, mixed public-domain backdrops or code-drawn vector people: all three were refused.",
+    "Patching single faults in a refused direction does not save it."
+   ],
+   "tools": [],
+   "params": {
+    "size": "1080x1920",
+    "fps": "60 distinct pictures/s",
+    "recap": "24-29 s",
+    "outro": "8-12 s"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "2026-12-23, scene s1-1 as 3D blocks with toon shading: the user"
+    },
+    {
+     "obs": 1,
+     "what": "Public-domain picture-book backdrops combined with generated"
+    },
+    {
+     "obs": 2,
+     "what": "Characters drawn as vector shapes by code: 'vẽ chi mà xấu. ít nhất"
+    },
+    {
+     "obs": 3,
+     "what": "First set of comic drawings: 'Art style nó phải đồng đều nhau chứ?',"
+    },
+    {
+     "obs": 5,
+     "what": "Films encoded at 24 fps showed only 12 different pictures a second:"
+    },
+    {
+     "obs": 7,
+     "what": "'tôi thấy video đầu tiên nghe 1 phát chẳng hiểu j hết. các vid sau"
+    },
+    {
+     "obs": 8,
+     "what": "Music and sound effects added under the voice on all eight films:"
+    },
+    {
+     "obs": 9,
+     "what": "The user does not want to run notebooks by hand ('sao toi ai phai"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-style-anchor",
+   "title": "Draw every new picture from an approved one",
+   "vi": "Vẽ hình mới từ một hình đã duyệt",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep one style and one identity over many drawing runs.",
+   "steps": [
+    "Give the model an approved full-colour drawing of the same character as reference; for a new character, an approved drawing of someone else plus a text description.",
+    "State in the prompt: exactly two arms and two hands, age, which arm is wounded, what the hands hold, which way the figure faces.",
+    "Ask for backdrops from the same model and prompt family.",
+    "Order a spare for the hardest poses.",
+    "After two failed redraws compose the picture by code from approved parts."
+   ],
+   "why": "The model copies the look of its reference far more reliably than it follows a style description.",
+   "pitfalls": [
+    "Flat guides or sketches as the only reference: returned as they are, or as cartoons.",
+    "More than two references: out of GPU memory."
+   ],
+   "tools": [
+    "tools/comic_jobs.py",
+    "tools/comic_retouch.py"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 10,
+     "what": "New characters matched the approved style only when an already"
+    },
+    {
+     "obs": 11,
+     "what": "Typical faults of the image model over about 30 runs: a third arm or"
+    },
+    {
+     "obs": 12,
+     "what": "Things the model kept getting wrong however the prompt was written:"
+    },
+    {
+     "obs": 3,
+     "what": "First set of comic drawings: 'Art style nó phải đồng đều nhau chứ?',"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-drawing-gate",
+   "title": "Review each drawing at full size before it is staged",
+   "vi": "Soát từng bản vẽ ở cỡ lớn trước khi đưa vào cảnh",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Stop AI drawing faults before they reach a film.",
+   "steps": [
+    "Open the drawing at full size on a strong background colour.",
+    "Trace every hand back to one shoulder; count fingers, legs, paws and swords.",
+    "Compare face, age, clothes, wounded side and line weight with the character's approved drawing.",
+    "Look for paper left in enclosed gaps, cut-off toes and fingers, blank eyes.",
+    "Repair in code or redraw; then record it with comic_review.py --ok. A changed file must be reviewed again.",
+    "Check generated variants (mouths, recoloured hair, closed eyes) the same way."
+   ],
+   "why": "Two three-armed figures stayed in delivered films until every drawing was opened large; the register makes the check unavoidable because the renderer refuses unreviewed files.",
+   "pitfalls": [
+    "Contact sheets and thumbnails do not count.",
+    "Never run --ok on something you have not opened."
+   ],
+   "tools": [
+    "tools/comic_review.py",
+    "art/comic/reviewed.json"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 6,
+     "what": "With the 60 fps approval: 'có nhiều cảnh nhiều tay, lỗi AI. lúc làm"
+    },
+    {
+     "obs": 11,
+     "what": "Typical faults of the image model over about 30 runs: a third arm or"
+    },
+    {
+     "obs": 18,
+     "what": "Cut-outs kept paper-coloured patches in enclosed gaps (arm and body,"
+    },
+    {
+     "obs": 27,
+     "what": "A render that ended at once with 0 frames meant that a cut-out was"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-kaggle-limits",
+   "title": "Limits of drawing on Kaggle",
+   "vi": "Giới hạn khi vẽ trên Kaggle",
+   "area": "pipeline",
+   "kind": "tool",
+   "goal": "Plan a drawing run that starts, finishes and can be fetched.",
+   "steps": [
+    "Check quota and running sessions first.",
+    "Keep the kernel source under 1 MB: split a run that embeds many references.",
+    "At most two references, both shrunk, output no larger than about 1056x704.",
+    "Fetch pictures from the run's log with peek while it runs; obey Retry-After exactly.",
+    "Compare the list of finished drawings with the list ordered: a failed one never arrives.",
+    "Meanwhile do voice, plates and staging."
+   ],
+   "why": "GPU time is free but shared with the user's other notebooks and refilled weekly.",
+   "pitfalls": [
+    "Leave notebooks of other sessions alone, even when they hold both slots.",
+    "No new notebook without the user's consent; new versions of the existing one are routine."
+   ],
+   "tools": [
+    "tools/kaggle_art.py"
+   ],
+   "params": {
+    "gpu_sessions": "2 per account",
+    "quota_refresh": "Saturday 00:00 UTC",
+    "source": "< 1 MB",
+    "time": "6-8 min per drawing"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 13,
+     "what": "On Kaggle's 16 GB T4 cards two reference images at normal size ran"
+    },
+    {
+     "obs": 14,
+     "what": "A 768-1056 px drawing took about 6-8 minutes; a run of 11-14 drawings"
+    },
+    {
+     "obs": 15,
+     "what": "Kaggle answered 'Maximum batch GPU session count of 2 reached' when"
+    },
+    {
+     "obs": 16,
+     "what": "Listing the outputs of a finished run answered HTTP 429 for hours."
+    },
+    {
+     "obs": 17,
+     "what": "A watcher waited two hours for a thirteenth drawing that had already"
+    },
+    {
+     "obs": 9,
+     "what": "The user does not want to run notebooks by hand ('sao toi ai phai"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-cutout-rules",
+   "title": "Clean cut-outs with narrow rules",
+   "vi": "Tách nền: luật dọn chỉ áp cho hình được nêu tên",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Remove paper and stray marks without eating the drawing.",
+   "steps": [
+    "Look at each cut-out on a dark and on a coloured ground.",
+    "Mark enclosed paper with a point per gap; recolour the rim from the ink inside it.",
+    "Limit every clean-up rule to named drawings and a region.",
+    "Run one cutting job at a time.",
+    "Look again after each rule change, also at drawings that were fine."
+   ],
+   "why": "White fur, white hair and steel have the colour of paper; a global rule cannot tell them apart.",
+   "pitfalls": [
+    "Re-running a prop or cut-out script overwrites later repairs: check git diff."
+   ],
+   "tools": [
+    "tools/comic_cutouts.py"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "Cut-outs kept paper-coloured patches in enclosed gaps (arm and body,"
+    },
+    {
+     "obs": 19,
+     "what": "Global clean-up rules damaged good art: speck removal ate white fur"
+    },
+    {
+     "obs": 20,
+     "what": "Two cutting jobs running at once lost an entry of boxes.json; a"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-people-scale",
+   "title": "Size people by their heads and by the set",
+   "vi": "Cỡ người đo theo đầu và theo cảnh vật",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Keep people the same size across poses, shots and backdrops.",
+   "steps": [
+    "Measure head height (crown to chin) in every drawing of a character.",
+    "Scale each pose so that heads match; crouched and lying poses are never sized by image height.",
+    "Fix a person's height against a door, bed or hearth of the plate, and shrink with depth from there.",
+    "Compare heads of everyone in the same shot and across the cut."
+   ],
+   "why": "The model draws each pose at its own scale, so equal image heights give unequal people.",
+   "pitfalls": [
+    "A helmet or a high hairstyle makes the head look taller: use eye-to-chin then."
+   ],
+   "tools": [
+    "cwb/comic.py",
+    "TALL tables in scenes/"
+   ],
+   "params": {
+    "tolerance": "about 5 % between heads at the same depth (heuristic)"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 21,
+     "what": "In the first s1-2 film the company stood by the house at 3-3.5 times"
+    },
+    {
+     "obs": 4,
+     "what": "First s1-2 film, sent after looking at a few stills: 'Tỷ lệ người. Mở"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-vertical-framing",
+   "title": "Frame for 9:16 and check the edges",
+   "vi": "Bố cục khung dọc và soát mép khung",
+   "area": "pipeline",
+   "kind": "principle",
+   "goal": "Shots that read on a phone without stray fragments.",
+   "steps": [
+    "Stage wide shots in depth, not side by side.",
+    "At each edge a person is either clearly in or fully out.",
+    "Leave room in the direction a face looks; keep faces above the subtitles.",
+    "Treat every '!!' camera warning from the renderer as a fault.",
+    "Ask of every frame whether someone could be read as having an extra limb because of who stands behind."
+   ],
+   "why": "A correct drawing can still make a wrong picture; the user named framing and scale before anything else in s1-2.",
+   "pitfalls": [
+    "Effects that double the picture also double the hands."
+   ],
+   "tools": [
+    "render_flat.py --half --still"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 22,
+     "what": "Recurring framing faults in the vertical frame: figures cut by both"
+    },
+    {
+     "obs": 23,
+     "what": "Correct drawings can still read as an extra limb when staged: another"
+    },
+    {
+     "obs": 4,
+     "what": "First s1-2 film, sent after looking at a few stills: 'Tỷ lệ người. Mở"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-lipsync-by-sound",
+   "title": "Lip-sync from the sounds, with a mouth that really shuts",
+   "vi": "Nhép miệng theo từng âm, miệng khép phải khép hẳn",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Mouths that agree with what is heard.",
+   "steps": [
+    "Make shut, half and open for each speaking drawing from the drawing itself.",
+    "Enlarge the shut mouth: no teeth, no gap.",
+    "Drive it by the time of each sound: shut on m, b, p and in pauses, open on open vowels, half otherwise.",
+    "Force shut where the voice is quiet.",
+    "Check the first line of each speaker frame by frame on the rendered film."
+   ],
+   "why": "Viewers notice an open mouth in silence before anything else.",
+   "pitfalls": [
+    "Mouths redrawn by the model at another head scale leave halos."
+   ],
+   "tools": [
+    "tools/comic_mouths.py",
+    "Cutout.lipsync"
+   ],
+   "params": {
+    "changes": "12 per second"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "Loudness-driven mouths flapped and stayed open in pauses. The 'shut'"
+    },
+    {
+     "obs": 25,
+     "what": "Mouths driven by the start and end time of each sound from the voice"
+    },
+    {
+     "obs": 4,
+     "what": "First s1-2 film, sent after looking at a few stills: 'Tỷ lệ người. Mở"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-sixty-real-frames",
+   "title": "Render 60 different pictures a second",
+   "vi": "Phim 60 hình/giây phải là 60 hình khác nhau",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "Motion that does not look jerky.",
+   "steps": [
+    "Key the acting on a 12-per-second grid.",
+    "Interpolate between keys with ease, never across a cut.",
+    "Render with --fps 60 in chunks on all cores.",
+    "When unsure about motion, send the user a 5-10 s sample before rendering a whole film."
+   ],
+   "why": "The container frame rate says nothing: 24 fps with 12 distinct pictures looked jerky to the user.",
+   "pitfalls": [
+    "Rendering a whole film to test an idea wastes hours."
+   ],
+   "tools": [
+    "flat.smooth",
+    "cwb/fast.py",
+    "tools/film.py render"
+   ],
+   "params": {
+    "processes": "4, one thread each",
+    "chunk": "120 key frames"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "Films encoded at 24 fps showed only 12 different pictures a second:"
+    },
+    {
+     "obs": 26,
+     "what": "Compositing the flat layers with OpenCV instead of Cycles was many"
+    },
+    {
+     "obs": 39,
+     "what": "Foreground commands were cut at their time limit and background ones"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-story-clear-alone",
+   "title": "Each film must be understood on its own",
+   "vi": "Xem một phim là hiểu, không cần đọc truyện",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "A viewer who opens any episode knows who, where and what is at stake.",
+   "steps": [
+    "Rewrite the narration in short present-day sentences that name the person and the reason; dialogue stays.",
+    "Film 1: introduce place, custom, danger and people with name cards.",
+    "Later films: recap what this episode needs, with clips named by film, first and last second.",
+    "End with a closing line and a card ('To be continued' or 'The End').",
+    "Read all texts of the series in one go; then compare every line with the picture under it.",
+    "Cap each subtitle at the start of the next."
+   ],
+   "why": "Prose quoted from a story assumes a reader who has the page; a listener hears it once.",
+   "pitfalls": [
+    "Numbers and hands: count notches, soldiers and what is held against the text."
+   ],
+   "tools": [
+    "tools/narration.json",
+    "tools/narrate.py",
+    "tools/recap.py"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 7,
+     "what": "'tôi thấy video đầu tiên nghe 1 phát chẳng hiểu j hết. các vid sau"
+    },
+    {
+     "obs": 29,
+     "what": "An introduction with name cards for the first film, a 24-29 s recap"
+    },
+    {
+     "obs": 30,
+     "what": "The first recap clips ran past cuts and showed the wrong picture for"
+    },
+    {
+     "obs": 31,
+     "what": "One subtitle was still on screen when the next line began and four"
+    },
+    {
+     "obs": 32,
+     "what": "Line-against-picture checks found contradictions: 'folded her hands"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-sound-under-voice",
+   "title": "Music and effects stay under the voice",
+   "vi": "Nhạc và tiếng động nằm dưới giọng đọc",
+   "area": "pipeline",
+   "kind": "technique",
+   "goal": "A sound track where every word is clear.",
+   "steps": [
+    "Use real recordings under CC0, with source and licence written down; synthesise only what cannot be found.",
+    "Level each spoken line, then set music and effects against it.",
+    "Duck both and cut the speech band while someone speaks.",
+    "Place every effect at the second its picture appears (film.py marks), and check the frame.",
+    "Build the track from the wav files and copy the video stream.",
+    "Measure margin, loudness, peak and silence; say that you cannot hear it."
+   ],
+   "why": "The voice carries the story; the approved mix is the reference for later films.",
+   "pitfalls": [
+    "Changing the timing of a scene makes the hand-written CUES table wrong.",
+    "Joining AAC files shifts the sound."
+   ],
+   "tools": [
+    "tools/soundtrack.py",
+    "tools/score.py",
+    "tools/sounds.py"
+   ],
+   "params": {
+    "voice": "-17.5 dB per line",
+    "music": "-26.5 dB, -8 dB while speaking",
+    "ambience": "-5 dB while speaking",
+    "speech band cut": "7 dB, 500-4000 Hz",
+    "film": "about -17 LUFS, peak 0.89"
+   },
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "Music and sound effects added under the voice on all eight films:"
+    },
+    {
+     "obs": 33,
+     "what": "Sound effects synthesised by code were mostly not recognised by an"
+    },
+    {
+     "obs": 34,
+     "what": "Freesound and OpenGameArt disallow automated clients in robots.txt,"
+    },
+    {
+     "obs": 35,
+     "what": "With one overall voice level, quiet lines were only about 10 dB above"
+    },
+    {
+     "obs": 36,
+     "what": "Audio joined by concatenating AAC files ran 43-185 ms behind the"
+    },
+    {
+     "obs": 37,
+     "what": "I cannot hear the result. Loudness, margin, silence and CLAP are"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-self-review-encoded",
+   "title": "Watch the encoded film before sending it",
+   "vi": "Tự xem chính file phim trước khi gửi",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Find the faults before the user does.",
+   "steps": [
+    "Extract a frame every 2-2.5 s from the mp4 itself and go shot by shot.",
+    "Open suspicious frames, faces and hands at full size.",
+    "Go through five lists: scale, hands, mouths, edges, line against picture.",
+    "Fix, render only the affected span, look at it and at the joins again.",
+    "Send the film with the faults that remain, in plain words."
+   ],
+   "why": "The refused s1-2 film had been judged from a handful of stills.",
+   "pitfalls": [
+    "A film that passes the numbers can still be wrong to the eye."
+   ],
+   "tools": [
+    "tools/film.py sheet",
+    "tools/film.py frames",
+    "tools/film.py check"
+   ],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 4,
+     "what": "First s1-2 film, sent after looking at a few stills: 'Tỷ lệ người. Mở"
+    },
+    {
+     "obs": 22,
+     "what": "Recurring framing faults in the vertical frame: figures cut by both"
+    },
+    {
+     "obs": 32,
+     "what": "Line-against-picture checks found contradictions: 'folded her hands"
+    },
+    {
+     "obs": 40,
+     "what": "Faults the user has been told about and which remain: figures slide"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "comic-container-survival",
+   "title": "What survives a new container",
+   "vi": "Máy mới thì còn gì, mất gì",
+   "area": "pipeline",
+   "kind": "pitfall",
+   "goal": "Resume the work in a fresh cloud session without surprises.",
+   "steps": [
+    "Commit and push sources, art, audio and finished films as each is done; frames are not committed.",
+    "Before a recap in a fresh container render the earlier films it quotes.",
+    "Split long work into chunks that can be resumed.",
+    "Stop only processes started in this session.",
+    "Keep the Kaggle account name out of the repository."
+   ],
+   "why": "The container is thrown away; 38 GB of frames cannot go into git.",
+   "pitfalls": [
+    "0 rendered frames is a refusal, not a success.",
+    "Never leave stand-in art in a span marked as rendered."
+   ],
+   "tools": [],
+   "params": {},
+   "requires": [],
+   "evidence": [
+    {
+     "obs": 38,
+     "what": "The rendered frames (about 38 GB in out/) are not in git. A recap is"
+    },
+    {
+     "obs": 39,
+     "what": "Foreground commands were cut at their time limit and background ones"
+    },
+    {
+     "obs": 27,
+     "what": "A render that ended at once with 0 frames meant that a cut-out was"
+    },
+    {
+     "obs": 28,
+     "what": "A partly finished render used stand-in art; those frames had to be"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "approved-drawing",
+   "def": "A drawing the user or the full-size review has accepted; the only kind that may serve as a reference or enter a film."
+  },
+  {
+   "name": "review-register",
+   "def": "art/comic/reviewed.json: a hash per cut-out that has been opened at full size; the renderer refuses files that are missing or changed."
+  },
+  {
+   "name": "name-card",
+   "def": "A comic-style box with a person's name and role, shown over a recap clip."
+  }
+ ],
+ "apply_to_code": [
+  "Key at 12 per second, render at 60; interpolate only between two cuts.",
+  "Render processes use one thread each, four at a time, in chunks of 120 key frames.",
+  "Tints are linear-light multiplies: a night tint has to be stronger than it looks as a number.",
+  "Raise pitch-black areas of a night plate a little so that black hair and cloaks keep an outline.",
+  "Never paint lighter colour over base ink when grafting a mouth.",
+  "Drive mouths from phoneme times, then force shut where the envelope is quiet."
+ ],
+ "open_questions": [
+  "Do stepping-leg drawings make walking look right at 60 fps, and how many are needed per person?",
+  "How much faster is the render on Kaggle than on the 4-core container?"
+ ]
+}
