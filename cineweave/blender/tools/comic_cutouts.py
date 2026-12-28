@@ -80,7 +80,7 @@ CH = {
                                                # cảnh s3-3 (buổi trưa trong đại sảnh, rồi đường về và làng Fallbrook)
                                                "wulfric_fall", "folk_old", "folk_man", "ashild", "ermyn_home", "ermyn_listen", "ermyn_pardon", "ermyn_niche",
                                                "fell_drink", "ragnald_bow", "ragnald_boy", "ragnald_kneel", "wulfric_well",
-                                               "gerwin_sling", "gerwin_glad", "gerwin_pare", "home_pair")},
+                                               "gerwin_sling", "gerwin_glad", "gerwin_pare", "home_pair", "clasp", "ragnald_sword")},
     **{n: (f"comic-v12/{n}.jpg", []) for n in ("ragnald_give", "ragnald_torn", "ragnald_go", "odric_powder", "odric_leave", "hands_powder",
                                               "lantern", "hanging", "ermyn_cup", "ermyn_doze", "ermyn_fright", "ermyn_hide", "ermyn_verdict",
                                               "ermyn_window", "wulfric_sour", "fell_howl", "fell_growl", "fell_head")},

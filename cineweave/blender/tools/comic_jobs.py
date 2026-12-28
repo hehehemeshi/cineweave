@@ -994,6 +994,16 @@ RUNS["s3-3-d"] = [[
         "sword. His face is open and moved, his mouth closed, looking to the left." + SAME_M),
 ]]
 
+# hai tấm hết bộ nhớ card ở khổ 960: vẽ lại ở khổ nhỏ hơn, mỗi tấm nhiều nhất hai ảnh mẫu
+SRC["ref_riders"] = "comic-v13/ref_riders.jpg"
+RUNS["s3-3-e"] = [[
+    job("ashild_embrace", "ref_embrace", RUNS["s3-3-d"][0][0]["prompt"], 832, 1008),
+    job("ride_home", ["ragnald_ride", "ref_riders"], "Draw the horse of Picture 1 as a light grey horse, walking slowly to the left, seen from the side, its "
+        "whole body in the picture. The man of Picture 1 is not there. In the saddle sits the yellow-haired, yellow-bearded man from Picture 2 with his blue "
+        "cloak hanging down behind him, one arm in the white linen sling, the other hand on the reins, smiling a little, looking to the left; before him in "
+        "the saddle sits the small boy from Picture 2. The horse has exactly four legs." + PAIR, 896, 832),
+]]
+
 
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt

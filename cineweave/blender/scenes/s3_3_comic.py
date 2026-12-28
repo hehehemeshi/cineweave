@@ -179,13 +179,13 @@ def build():
     # ================= sh7 (20s): Ragnald trả gươm; hai người nắm tay trái
     a10, b10 = A[10]
     GP = (0.400, 0.955)
-    hold(Y("ragnald_sword"), 1237, b10 + 4, 0.580, 0.955, sway=0.12)
+    hold(Y("ragnald_sword"), 1237, b10 + 4, 0.556, 0.955, sway=0.12)
     hold(Y("gerwin_glad"), 1237, b10 + 4, *GP, talk=[L[10]], sway=0.15)
     two(1237, a10 - 5, 0.310, 0.290, 0.490)
     near(a10 - 4, b10 + 4, (GP[0] + 0.004, GP[1]), 0.150, 0.135)
     hold(Y("clasp"), b10 + 5, 1476, 0.480, 0.955, sway=0.12)
-    cam(b10 + 5, gold, 0.480, 0.955, 0.250, at=0.78)
-    cam(1476, gold, 0.480, 0.940, 0.180, at=0.84)
+    cam(b10 + 5, gold, 0.492, 0.955, 0.250, at=0.78)
+    cam(1476, gold, 0.494, 0.940, 0.180, at=0.84)
 
     # ================= sh8 (14s): Ermyn đặt Chén lên chỗ cũ trên bếp; Gerwin gọt vạch ở cột cửa
     room = plate("room")

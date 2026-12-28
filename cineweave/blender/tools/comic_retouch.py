@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"home_pair": [(312, 378), (349, 660), (399, 1429), (563, 1394), (209, 1455), (314, 1481), (122, 651)], "ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
+PAPER = {"clasp": [(882, 1261)], "ragnald_sword": [(573, 841)], "home_pair": [(312, 378), (349, 660), (399, 1429), (563, 1394), (209, 1455), (314, 1481), (122, 651)], "ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
          "ermyn_pardon": [(148, 620)], "ermyn_niche": [(238, 745)], "ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
@@ -620,6 +620,81 @@ def tell():
     (ch / "boxes.json").write_text(json.dumps(boxes, indent=1))
 
 
+def raw(ch, name):
+    """Bản vừa tách nền (giữ lại thành <name>_raw.png ở lần chạy đầu)."""
+    if not (ch / f"{name}_raw.png").exists():
+        (ch / f"{name}.png").rename(ch / f"{name}_raw.png")
+    return cv2.imread(str(ch / f"{name}_raw.png"), -1)
+
+
+def gift():
+    """ragnald_sword: model vẽ vỏ gươm nhọn cả hai đầu; phần bên phải chắn tay thành chuôi có núm tròn."""
+    from pathlib import Path
+    ch = Path(__file__).resolve().parents[1] / "art" / "comic" / "ch"
+    im = raw(ch, "ragnald_sword")
+    y0, y1, up, down = 850, 912, im[848].astype(np.float32), im[914].astype(np.float32)
+    for y in range(y0, y1):                                                  # áo choàng phía sau: nối nếp gấp ở trên với ở dưới
+        t = (y - y0) / (y1 - y0)
+        im[y, 1070:] = (up * (1 - t) + down * t)[1070:]
+        edge = round(1207 + 6 * t)
+        im[y, edge - 6:edge] = (8, 6, 6, 255)
+        im[y, edge:] = 0
+    b, g, r = (im[..., i].astype(int) for i in range(3))
+    red = (r > 70) & (r > g * 2)
+    red[:, :800] = False
+    im[red] = np.dstack([np.full(red.shape, 38), np.full(red.shape, 58), np.full(red.shape, 92), np.full(red.shape, 255)])[red]
+    cv2.rectangle(im, (1060, 860), (1080, 902), (8, 6, 6, 255), -1)
+    cv2.circle(im, (1086, 881), 30, (160, 156, 150, 255), -1, cv2.LINE_AA)
+    cv2.circle(im, (1086, 881), 30, (8, 6, 6, 255), 9, cv2.LINE_AA)
+    pale = im[820:1300, 1096:1110]
+    pale[..., :3] = np.minimum(pale[..., :3], 22)
+    cv2.imwrite(str(ch / "ragnald_sword.png"), im)
+
+
+def hands():
+    """clasp: model cho Gerwin bắt bằng chính cánh tay bị thương, bỏ mất dây treo. Ghép Ragnald và hai bàn tay đang nắm với hình gerwin_glad."""
+    import json
+    from pathlib import Path
+    ch = Path(__file__).resolve().parents[1] / "art" / "comic" / "ch"
+    im = raw(ch, "clasp")
+    pts = lambda p: [np.array(p, np.int32)]
+    ink, cloth = (6, 5, 5, 255), (24, 23, 23, 255)
+    cv2.fillPoly(im, pts([(1086, 885), (1179, 885), (1179, 1100), (1100, 1100)]), (0, 0, 0, 0))          # bao gươm thò sau áo choàng
+    cv2.fillPoly(im, pts([(770, 533), (806, 533), (806, 560), (840, 562), (900, 606), (924, 612), (922, 690), (912, 706), (894, 734), (850, 720),
+                          (806, 700), (800, 612), (776, 612)]), cloth)                                   # chuôi gươm trên thắt lưng (trao gươm rồi)
+    for a, b in (((766, 561), (926, 557)), ((768, 602), (926, 598))):
+        cv2.line(im, a, b, ink, 4, cv2.LINE_AA)
+    cv2.rectangle(im, (786, 566), (834, 598), (40, 190, 235, 255), 6, cv2.LINE_AA)
+    cv2.line(im, (788, 582), (812, 582), (40, 190, 235, 255), 5, cv2.LINE_AA)
+    for a, b in (((806, 610), (800, 712)), ((848, 608), (842, 715)), ((880, 606), (868, 725)), ((924, 606), (915, 704)), ((915, 704), (893, 742))):
+        cv2.line(im, a, b, ink, 4, cv2.LINE_AA)
+    im[:, :478] = 0
+    man = cv2.imread(str(ch / "gerwin_glad__shut.png"), -1)
+    man[480:700, 853:] = 0
+    k, off = 1.362, (851 - 480 * 1.362, 620 - 546 * 1.362)
+    up = 124
+    w, h = int(im.shape[1] * k + off[0]) + 2, int(im.shape[0] * k + off[1]) + up + 2
+    f = im.astype(np.float32)
+    f[..., :3] *= f[..., 3:] / 255
+    lord = cv2.warpAffine(f, np.array([[k, 0, off[0]], [0, k, off[1] + up]], np.float32), (w, h), flags=cv2.INTER_CUBIC)
+    lord = np.clip(lord, 0, 255)
+    base = np.zeros((h, w, 4), np.float32)
+    m = man.astype(np.float32)
+    m[..., :3] *= m[..., 3:] / 255
+    base[up:up + m.shape[0], :m.shape[1]] = m[:h - up]
+    a = base[..., 3:] / 255                                                  # Gerwin đè lên cổ tay: mép ống tay che chỗ nối
+    out = base + lord * (1 - a)
+    out[..., :3] /= np.maximum(out[..., 3:], 1) / 255
+    out = np.clip(out, 0, 255).astype(np.uint8)
+    ys, xs = np.where(out[..., 3] > 20)
+    out = out[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
+    for p in ([(848, 692), (846, 702), (842, 716)], [(842, 746), (846, 758), (850, 772)]):                 # khép viền ống tay ở cổ tay
+        cv2.polylines(out, pts(p), False, ink, 6, cv2.LINE_AA)
+    cv2.imwrite(str(ch / "clasp.png"), out)
+
+
 if __name__ == "__main__":
     tell()
     stand()
+    gift()
+    hands()
