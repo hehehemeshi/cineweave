@@ -2,7 +2,7 @@
  "kind": "kid_character",
  "id": "sao_kid",
  "name": "Sao",
- "version": 14,
+ "version": 15,
  "head_c": [
   0.0,
   3.14
@@ -16,15 +16,15 @@
   2.86
  ],
  "shoulder": [
-  0.43,
-  1.9
+  0.37,
+  1.92
  ],
- "upper_arm": 0.4,
- "forearm": 0.38,
+ "upper_arm": 0.31,
+ "forearm": 0.275,
  "arm_r": [
   0.155,
-  0.145,
-  0.13
+  0.15,
+  0.14
  ],
  "hand_off": 0.105,
  "torso": [
@@ -72,12 +72,13 @@
   "Nhân vật nguyên bản của dự án: tóc bob nâu có mái chia lọn, nơ đỏ, áo len vàng cổ lá sen trắng, váy xanh xếp li, giày đỏ.",
   "Dáng trẻ nhỏ là quả lê: vai hẹp và dốc chừng 25-30 độ, thân rộng dần xuống gấu áo; không vai ngang, không thân hình hộp.",
   "Khối tóc chỉ rộng hơn mặt một chút; má tròn lộ ra trước tóc; mắt ở 2/3 chiều cao đầu, hai mắt gần nhau; có cổ ngắn.",
-  "Tay áo nằm sau thân, vai liền khối, phần tay áo lộ ra bên thân rộng đều từ nách tới cổ tay; bàn tay rộng gần bằng bo tay áo và luôn có ngón cái.",
-  "Tay giơ lên vẽ trước tóc và không chạm tóc; chống hông thì nắm tay đặt ở cạnh eo, hở tam giác nền giữa tay và thân.",
-  "Mỗi màu có một tông tối thứ hai đặt đối xứng ở mặt dưới các khối (dưới cằm, dưới cổ áo, mặt dưới tay áo, sát nách, bo gấu); một cỡ nét nâu ấm, nét trong mảnh hơn nét viền."
+  "Tay áo nằm sau thân, vai dốc chạy liền thành mép ngoài ống tay; tay buông xoè ra chừng 25 độ so với phương đứng nên cả thân là hình chữ A, bo tay ngang gấu áo, bàn tay nằm cạnh mép trên váy; từ khớp vai tới cổ tay dài khoảng 0.6 (ngắn hơn chân).",
+  "Tay rời tư thế buông thì vai nhô lên và ra ngoài; tay giơ vẽ trước tóc, bàn tay không chạm tóc; chống hông thì nhún vai, khuỷu chĩa ra ngoài, cẳng tay ngắn quay vào, nắm tay đặt lên gấu áo và hở một tam giác nền giữa tay với thân.",
+  "Mỗi màu có một tông tối thứ hai đặt đối xứng ở mặt dưới các khối (dưới cằm, dưới cổ áo, mặt dưới tay áo, sát nách, bo gấu); một cỡ nét nâu ấm, nét trong mảnh hơn nét viền.",
+  "Bàn tay: buông là một bầu thuôn có nét móc ngón cái và hai kẽ ngón; nắm là mu tròn với ba đốt ngón và ngón cái nằm trên; xoè là bốn ngón ngắn mập cùng ngón cái. Mái tóc là ba lọn lớn đầu tròn, dừng trên lông mày; mỗi bên tóc chỉ một cụm vệt bóng."
  ],
  "measured_from_reference": {
-  "note": "Số đo cấu trúc trên ảnh tham khảo người dùng gửi, đơn vị = chiều cao toàn thân / 3.96. Chỉ là cách dựng, không phải thiết kế. sleeve_width và hair_width đo lại sau lượt chấm độc lập.",
+  "note": "Số đo cấu trúc trên ảnh tham khảo người dùng gửi, đơn vị = chiều cao toàn thân / 3.96. Chỉ là cách dựng, không phải thiết kế. Tay (độ dài, góc buông, mép ngoài tay áo theo độ cao) đo lại bằng tách màu áo sau lượt chấm độc lập thứ hai.",
   "face_width": 1.43,
   "hair_width": 1.7,
   "eye_centre_from_top": 1.06,
@@ -100,12 +101,29 @@
    0.45,
    0.29
   ],
-  "line_width": 0.028
+  "line_width": 0.028,
+  "arm_joint_to_wrist": 0.6,
+  "hanging_arm_angle_from_vertical_deg": 25,
+  "sleeve_outer_x_by_y": {
+   "1.91": 0.53,
+   "1.78": 0.6,
+   "1.65": 0.65,
+   "1.52": 0.7
+  },
+  "torso_half_width_by_y": {
+   "1.91": 0.39,
+   "1.65": 0.42,
+   "1.40": 0.45
+  }
  },
  "built_with": [
   "doc:constructional-drawing-style-spec",
   "doc:vision-critic-loop-and-agent-memory"
  ],
  "neck_y": 2.275,
- "chest": 0.39
+ "chest": 0.39,
+ "shoulder_lift": [
+  0.07,
+  0.07
+ ]
 }
