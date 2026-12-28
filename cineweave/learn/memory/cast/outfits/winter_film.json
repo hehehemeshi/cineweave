@@ -135,49 +135,49 @@
     0.18
    ],
    [
-    4.614,
+    4.617,
     0.02,
     0.285,
     0.271,
     0.257
    ],
    [
-    4.64,
+    4.646,
     0.02,
     0.318,
     0.302,
     0.286
    ],
    [
-    4.681,
+    4.692,
     0.02,
     0.33,
     0.314,
     0.297
    ],
    [
-    4.721,
+    4.739,
     0.02,
     0.33,
     0.314,
     0.297
    ],
    [
-    4.755,
+    4.778,
     0.02,
     0.32,
     0.304,
     0.288
    ],
    [
-    4.781,
+    4.808,
     0.02,
     0.292,
     0.277,
     0.263
    ],
    [
-    4.795,
+    4.824,
     0.02,
     0.215,
     0.204,
@@ -188,7 +188,7 @@
    {
     "at": [
      0.13,
-     4.692,
+     4.706,
      0.27
     ],
     "len": 0.96,
@@ -197,14 +197,14 @@
    {
     "at": [
      -0.05,
-     4.646,
+     4.653,
      -0.3
     ],
     "len": 1.02,
     "w": 0.28
    }
   ],
-  "scarf_tilt": -0.3,
+  "scarf_tilt": -0.16,
   "belt": {
    "y": [
     3.545,
@@ -310,18 +310,19 @@
    "kind": "wrap",
    "at": [
     0.14,
-    4.657,
+    4.666,
     0.29
    ],
    "tail": 0,
    "tilt": 16
   },
-  "drag_folds": true
+  "drag_folds": true,
+  "scarf_open": true
  },
  "notes": [
   "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
  ],
- "version": 3
+ "version": 4
 }

@@ -3,6 +3,11 @@ name: self-review
 description: Review your own rendered drawing or animation frames before a person sees them, as a fixed loop of measure, look at each region at full size, write a verdict per criterion, fix, and stop after a few rounds; and keep a memory of what the reviewer rejected so the same fault is not sent twice. Uses cineweave/learn/studio/review.py, the measurable style spec in cineweave/learn/memory/cast/style_spec.json and the review log cineweave/learn/memory/reviews.jsonl. Use before sending any still, sheet or video from cineweave/learn, after the user says a drawing "looks fake", "does not look like a person", "còn lệch", "chưa đạt", "không giống người", when asked to "tự soi", "tự kiểm", "self-review", "QA the frames", or when building an agent that must judge its own images.
 ---
 
+> The numeric gate and my own region verdicts are not enough: on 2026-12-28 a film that passed both was rejected for basic
+> drawing mistakes, and a fresh critic agent then listed 21. Before handing stills or a film over, also run an independent
+> critic: give it only the frames (no hypothesis), make it crop at 2x and list defects first with a hard cap on tool calls,
+> fix the worst items, and tell the reviewer which ones remain.
+
 # Self-review: measure → look per region → verdict → fix → hand over
 
 A drawing is not checked by glancing at the whole frame. Small faults (a ball-shaped knot, a stray shadow wedge, a

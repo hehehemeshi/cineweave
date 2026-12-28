@@ -2,7 +2,7 @@
  "id": "sao_film",
  "kind": "character",
  "name": "Sao (tỉ lệ phim, khoảng 7 đầu)",
- "version": 4,
+ "version": 5,
  "summary": "Sao vẽ theo tỉ lệ thực hơn của anime điện ảnh: cùng thân, mặt, tóc và bảng màu với sao_anime nhưng đầu thu còn 0,84 nên người cao khoảng 7 đầu, vai rộng hơn đầu rõ rệt; vai liền với thân áo (không còn chỏm tròn viền kín), đai vai nhấc khi giơ tay, tay áo thuôn về cổ tay. Dựng bằng khối 2,5D (studio/anime.py).",
  "keywords": "Sao, anime, thiếu nữ, 6 đầu, tóc dài, quay đầu, turnaround, model sheet, hồ sơ nhân vật, tỉ lệ cơ thể, head turn, long hair, scarf, 7 đầu, tỉ lệ thực, anime điện ảnh, vai liền thân, film proportions, seven heads",
  "units": "1 đơn vị = chiều cao đầu (cằm tới đỉnh sọ). Gốc toạ độ ở mặt đất giữa hai bàn chân; cằm ở y = 5,0, đỉnh sọ 6,0. Trong toạ độ đầu, y đo từ cằm (0) tới đỉnh sọ (1), z ra phía trước mặt.",
@@ -307,8 +307,8 @@
   "curve_side": 0.6,
   "film": {
    "bang_cast": 0.024,
-   "nose_side": 0.4,
-   "nose_base": 0.44,
+   "nose_side": 0.0,
+   "nose_base": 0.62,
    "tufts": [
     [
      0.96,
@@ -689,7 +689,11 @@
   "shoulder_join": true,
   "shoulder_lift": 0.085,
   "elbow_point": 0.34,
-  "neck_light": 0.105
+  "neck_light": 0.105,
+  "no_root_disc": true,
+  "neck_top": 0.8,
+  "neck_flare": 0.0,
+  "belt_same_dark": true
  },
  "palette": {
   "skin": [

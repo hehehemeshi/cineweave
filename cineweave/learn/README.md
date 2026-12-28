@@ -459,7 +459,13 @@ python turn.py render --pass colour --jobs 4 --force
   [1,2–1,42]. Bảng so: `samples/anime_greet_neck_v7.jpg` (trước/sau), `samples/anime_greet_figure_v7.jpg` (hai khung cỡ
   đầy đủ). Người dùng cho xuất video từ khung tĩnh bản 7 ("Xuất video 60 fps"): `samples/anime_greet_refine_60fps.mp4` giờ là
   bản 7 (600 khung, 1080×1920, 60 khung/giây, xuất 58 phút trên 4 nhân; quét sai khác khung kề nhau không có khung nhảy;
-  soi sáu khung chuyển động ở cỡ gốc). Video bản 7 chưa được duyệt.
+  soi sáu khung chuyển động ở cỡ gốc). **Video bản 7 chưa đạt**: "đưa cho gemini hay chatgpt đánh giá là biết bị sai lỗi vẽ
+  cơ bản đến như nào". Một người chấm độc lập (phiên phụ chỉ thấy bốn khung, liệt kê lỗi trước) nêu 21 lỗi:
+  `samples/anime_greet_v7_critic_report.md`; hai bảng hình và câu hỏi cho người chấm ngoài: `samples/anime_greet_v7_critic_*`.
+  Bản 8 (khung tĩnh, đợt sửa đầu, CHƯA phải bản để duyệt): thân nghiêng theo tay giơ (`roll` trong `greet.py`), khăn là ống có
+  miệng và thành sau gáy (`scarf_open`), bỏ nửa đĩa sẫm ở nách (`no_root_disc`), bóng đai theo ranh sáng tối của thân
+  (`belt_same_dark`), cổ thuôn (`neck_top`), bóng mũi hình nêm, viền sáng chỉ ở phía đèn lồng. Bảng so:
+  `samples/anime_greet_v8_progress.jpg`. Video trong `samples/` vẫn là bản 7.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

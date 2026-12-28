@@ -966,14 +966,16 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
         film = F.get("film") or {}
         u_out = sxn * nz["w"] * (0.06 + (film.get("nose_side", 0.66)) * wk)
         wedge = np.vstack([P2(xf(H.feat(u_in, wv, H._bump(u_in, wv)))), P2(xf(H.feat(u_out, wv, H._bump(u_out, wv))))[::-1]])
-        art.shade(so.smooth(so.poly(wedge), 0.004) if film else so.poly(wedge), "skin", within=head)
+        if film.get("nose_side", 0.66) > 0.05:
+            art.shade(so.smooth(so.poly(wedge), 0.004) if film else so.poly(wedge), "skin", within=head)
         if film.get("nose_base"):
             # Mặt dưới của mũi quay xuống nên khuất sáng: một mảng bóng nhỏ hình hạt đậu dưới đầu mũi, lệch về phía khuất sáng,
             # cho mũi có khối ba mặt (sống, mặt bên, mặt dưới) chứ không chỉ là một miếng nêm phẳng.
             bw = nz["w"] * film["nose_base"]
             tb = np.linspace(0, 2 * math.pi, 22)[:-1]
-            bu = sxn * bw * 0.22 + bw * np.cos(tb)
-            bv = nv - 0.021 + 0.0075 * np.sin(tb) - 0.004 * np.cos(tb) ** 2
+            # hình nêm: dày ở dưới đầu mũi, nhọn dần về phía khuất sáng (bóng đầu mũi đổ chéo xuống môi trên)
+            bu = sxn * bw * 0.55 + bw * np.cos(tb) * (1.0 + 0.25 * np.sin(tb))
+            bv = nv - 0.022 + (0.0085 * np.sin(tb) - 0.005 * np.cos(tb) ** 2) * (1.0 - 0.45 * sxn * np.cos(tb))
             art.shade(so.poly(P2(xf(H.feat(bu, bv, H._bump(bu, bv))))), "skin", within=head)
         fade = float(np.clip((facing - 0.47) / 0.14, 0, 1))   # quay quá 55 độ: mũi đã thành đường bao, nét trong mờ dần rồi tắt
         if fade > 0.12:
@@ -1422,6 +1424,10 @@ class Character:
                     seam_half = so.poly(np.array([c0 - nax * 3, c0 + nax * 3, c0 + nax * 3 - uax * 3, c0 - nax * 3 - uax * 3]))
                     join_dark = drawn.get("torso_under")
                     join_dark = None if join_dark is None else join_dark.intersection(seam_half).intersection(torso)
+                    if top and B.get("no_root_disc"):
+                        # Tay giơ lên: bóng khăn cắt thẳng tại đường ráp vai thành một NỬA ĐĨA sẫm ở nách, đọc như khớp quay
+                        # của con rối. Bóng khăn đổ lên tay do khâu hoàn thiện lo (theo hình khăn), ở đây không tô.
+                        join_dark = None
                 if fr:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
                     off = cast2 * 0.075
                     cast_ = affinity.translate(g, off[0], off[1]).intersection(torso).difference(g)
@@ -1653,11 +1659,26 @@ class Character:
                     pts = A[None, :] + v[None, :] * q + nv[None, :] * bow * np.sin(np.linspace(0, math.pi, 9))[:, None]
                     art.line(pts, col="coat_trace", lw=lw_, taper=(0.35, 0.1), clip=torso.buffer(-0.012), zone=(0.15, 0.5))
         self._coat_details(art, Xb, torso, L)       # khuy và nẹp vẽ sau nếp kéo: nếp không chạy đè lên khuy
+        self._tdark = drawn.get("torso_dark")
         self._belt(art, Xb, L)
         arm_parts(front=True)
         # cổ
         nb, nt = Xb(B["neck_base"]), Xh((0, -0.02, -0.02))
-        neck = so.capsule2(nb, nt, B["neck_r"] + 0.01, B["neck_r"])
+        neck = so.capsule2(nb, nt, B["neck_r"] + B.get("neck_flare", 0.01), B["neck_r"] * B.get("neck_top", 1.0))
+        scarf_front = scarf
+        if B.get("scarf_open"):
+            # Khăn quấn là một ỐNG quanh cổ: nhìn từ trước thấy miệng ống (mép trước thấp, mép sau gáy cao hơn). Thành khăn
+            # phía gáy nằm SAU cổ và trong bóng; cổ đi xuống trong ống; mép trước của khăn nằm TRƯỚC cổ. Không vẽ miệng ống
+            # thì khăn là một tấm dẹt che ngang cổ.
+            hole = so.poly(P2(Xc(rg[-1]))).buffer(0)
+            wall = hole.buffer(0.004).intersection(scarf)
+            if not wall.is_empty and wall.area > 2e-4:
+                art.fill(wall, "scarf", lw=1.05)
+                art.shade(wall, "scarf", within=wall)
+                art.shade(wall, "scarf", within=wall, tone="sh2")
+                front = [q for q in so.polys(scarf.difference(hole.buffer(0.010)), 1e-5)]
+                if front:
+                    scarf_front = max(front, key=lambda q: q.area)
         art.fill(neck, "skin", lw=LW["form"])
         jaw = so.soften(H.skull.moved(Xh).outline(), 0.004)
         if B.get("neck_light"):
@@ -1678,10 +1699,10 @@ class Character:
             art.shade(affinity.translate(jaw, -L[0] * 0.02, -0.075).intersection(neck), "skin", within=neck, tone="sh2")
         drawn["neck_top"] = neck.intersection(jaw.buffer(0.12))
         # khăn quàng: vòng quanh cổ
-        art.fill(scarf, "scarf", lw=1.05)
+        art.fill(scarf_front, "scarf", lw=1.05)
         drawn["scarf_dark"] = unary_union(so.polys(so.smooth(ring.dark(L, 0.0), 0.035), 0.012))
-        art.shade(drawn["scarf_dark"], "scarf", within=scarf)
-        self._scarf_folds(art, Xc, scarf)
+        art.shade(drawn["scarf_dark"], "scarf", within=scarf_front)
+        self._scarf_folds(art, Xc, scarf_front)
         draw_slot("B")
         # đầu
         o = draw_head(art, H, Xh, e, L, {"bang": st.get("bang")}, cover=cover, cap=capC, cover_up=unary_union(ups) if ups else None,
@@ -1907,7 +1928,13 @@ class Character:
         belt = so.Loft(self._twist(so.stack(lv, n=48).g)).moved(Xb)
         bp = so.soften(belt.outline(), 0.004)
         art.fill(bp, "coat", lw=LW["form"])
-        art.shade(so.smooth(belt.dark(L, 0.0), 0.02), "coat", within=bp)
+        td = getattr(self, "_tdark", None)
+        if td is not None and self.B.get("belt_same_dark"):
+            # Đai ôm sát thân nên ranh sáng tối của nó trùng ranh của thân áo: tự tính riêng thì bóng đai lệch vào trong
+            # thành một cục sẫm lồi ở đầu đai, đọc như vết bẩn.
+            art.shade(td.buffer(0.012).intersection(bp), "coat", within=bp)
+        else:
+            art.shade(so.smooth(belt.dark(L, 0.0), 0.02), "coat", within=bp)
         # đường diễu chạy sát hai mép đai (mép vải dày có hai đường), đỉa đai ở hai bên hông sau, hai khuy trên đai lưng
         lon = np.arange(0, 361, 5.0)
         for yy in (y0 + 0.028, y1 - 0.028):

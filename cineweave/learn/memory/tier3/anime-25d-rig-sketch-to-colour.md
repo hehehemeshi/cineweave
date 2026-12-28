@@ -327,6 +327,18 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     `head_scale` thì phải đo lại khoảng cằm–vai; một số đo "lộ ra bao nhiêu" không thay được số đo chiều dài; mỗi lời
     chê của người duyệt mà vòng tự soi không bắt được phải thành một số đo mới trong `style_spec.json`.
 
+63. **Người chấm độc lập bắt được cái vòng tự soi bỏ sót (2026-12-28)**. Video bản 7 qua hết số đo và từng vùng tôi tự chấm đạt,
+    người dùng vẫn chê "sai lỗi vẽ cơ bản" và bảo đưa cho mô hình khác chấm. Một phiên phụ chỉ nhận bốn khung, không nhận giả
+    thuyết của tôi, phải tự cắt phóng 2 lần rồi liệt kê lỗi trước, nêu 21 lỗi có toạ độ (`samples/anime_greet_v7_critic_report.md`):
+    thân không có dáng, tay là ống gắn bằng khớp tròn, khăn là tấm dẹt, dải da ngoài nét hàm, nếp vải là ký hiệu lặp lại, tóc như
+    mũ, quầng sáng đều quanh người. Vòng tự soi của tôi chỉ hỏi "có lỗi mới không" trên thứ tôi vừa sửa nên không thấy các lỗi
+    nền này. Quy tắc: trước khi gửi khung để duyệt hay xuất video, chạy người chấm độc lập (giao hình, không giao kết luận; bắt
+    viết báo cáo trong số lần gọi công cụ có hạn, lần đầu nó hết giờ trước khi viết); sửa các mục nặng nhất; nói rõ mục nào còn.
+    Đợt sửa đầu (bản 8): thân nghiêng theo tay giơ; miệng ống khăn vẽ theo thứ tự thành sau gáy -> cổ -> mép trước (vẽ lỗ đè lên
+    khăn rồi tô lại cổ thì thành một khe chữ nhật); bóng khăn cắt thẳng ở đường ráp vai thành nửa đĩa như khớp rối: bỏ; bóng đai
+    lấy cùng ranh sáng tối với thân áo; hai viền sáng ngược hướng cộng lại thành quầng quanh cả người: chỉ giữ viền phía đèn.
+    Mở miệng khăn làm lộ thêm cổ nên phải nâng vòng khăn và giảm độ nghiêng để cổ không dài trở lại.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

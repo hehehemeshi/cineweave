@@ -53,6 +53,9 @@ T = dict(
     lean=track([(1, 1.5, "io"), (78, 1.5, "io"), (86, 4, "io"), (96, -1, "io"), (106, 1, "io"), (240, 1, "io")]),
     shrug=track([(1, 0, "io"), (80, 0, "io"), (86, -0.02, "io"), (96, 0.06, "io"), (108, 0.035, "io"), (184, 0.035, "io"),
                  (204, 0.015, "io"), (240, 0.015, "io")]),
+    # Thân phản ứng với tay giơ: lồng ngực ngả khỏi tay vẫy, vai bên tay giơ cao hơn, đường khuy và đai lưng nghiêng theo
+    # (thân đứng thẳng đối xứng trong khi một tay giơ quá đầu thì là hình nộm).
+    roll=track([(1, -1.2, "io"), (70, -1.2, "io"), (84, 0.5, "io"), (96, 4.2, "io"), (110, 3.4, "io"), (240, 3.4, "io")]),
     bounce=track([(1, 0, "io"), (80, 0, "io"), (86, -0.035, "io"), (95, 0.045, "io"), (102, 0, "io"), (240, 0, "io")]),
     # mặt
     eye=track([(1, 1, "io"), (28, 1, "lin"), (30, 0, "lin"), (32, 0, "lin"), (35, 1, "io"), (104, 1, "lin"),
@@ -108,8 +111,8 @@ def pose_at(f):
     sway = 0.5 * math.sin(2 * math.pi * f / 130.0 + 0.6)
     th = _swing(f - 2)                                                       # thân đáp lại tay vẫy, trễ hai khung
     by = T["body_yaw"](f)
-    p = dict(an.POSE, pos=(0.0, T["bounce"](f) + 0.010 * abs(math.sin(th * 4.3))), body_yaw=by, lean=T["lean"](f),
-             body_roll=sway - math.degrees(th) * 0.045, shrug=T["shrug"](f) + breath,
+    p = dict(an.POSE, pos=(0.012 * T["roll"](f), T["bounce"](f) + 0.010 * abs(math.sin(th * 4.3))), body_yaw=by, lean=T["lean"](f),
+             body_roll=sway - math.degrees(th) * 0.045 + T["roll"](f), shrug=T["shrug"](f) + breath,
              head_yaw=T["head_yaw"](f), head_pitch=T["head_pitch"](f), twist=T["twist"](f),
              skirt_lag=T["body_yaw"](max(f - 3, 1)) - by,
              head_roll=T["head_roll"](f) + sway * 0.6 + math.degrees(th) * 0.10,
