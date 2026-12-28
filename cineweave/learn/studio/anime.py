@@ -682,6 +682,16 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
             edge = np.vstack([g[5:, 0, :2], g[5:, -1, :2][::-1]])
             lit_right = L[0] >= 0
             half = sheet_facing(g[:, :2] if lit_right else g[:, -2:], centre)
+            bd = (F.get("film") or {}).get("bang_dark_from")
+            if bd and not half.is_empty:
+                # Dải bóng chạy suốt từ chân lọn lên gần đỉnh đầu đọc thành VẾT RẠCH trên mũ giấy: khe giữa hai lọn chỉ sẫm ở
+                # gần ngọn (chỗ lọn tách nhau, thấy lớp tóc dưới); phía trên các lọn chập lại, chỉ còn nét chia.
+                r_ = int(round(bd * (ns - 1)))
+                c0_, c1_ = (0, 2) if lit_right else (nw - 1, nw - 3)
+                ramp = np.clip(np.arange(ns - r_) / 5.0, 0, 1)[:, None]
+                outer_ = g[r_:, c0_, :2]
+                inner_ = outer_ + (g[r_:, c1_, :2] - outer_) * ramp
+                half = so.poly(np.vstack([outer_, inner_[::-1]])).intersection(pg)
             nmid = xf.dir(H.shell_normal(float(yy[ns // 2]), float((left[ns // 2] + right[ns // 2]) / 2)))
             wide = abs(l1 - l0) >= 14
             col_ = 2 if lit_right else nw - 3                 # nét chia sợi nằm lệch về phía mảng bóng của lọn
@@ -1258,7 +1268,10 @@ class Character:
             if bend > 0.08 and B.get("fold_film"):
                 # Nếp DỒN ở mặt trong khuỷu: vài nếp dài ngắn khác nhau cùng toả từ điểm gập, mỗi nếp cong, đậm ở gốc rồi tắt;
                 # bóng là một lưỡi liềm mảnh nằm dọc nếp dài nhất. (Một tứ giác bóng + chữ Y giống hệt nhau ở mọi khuỷu là ký hiệu.)
-                C = E - o * r1 * 0.80
+                ray = LineString([E, E - o * 0.6]).intersection(g.buffer(0.001))
+                far = max((np.asarray(c_) for q_ in getattr(ray, "geoms", [ray]) if not q_.is_empty for c_ in q_.coords),
+                          key=lambda c_: np.linalg.norm(c_ - E), default=E - o * r1 * 0.8)
+                C = E - o * min(max(np.linalg.norm(far - E) - 0.012, r1 * 0.6), r1 * 1.6)      # sát mép trong của khuỷu
                 clip = g.buffer(-0.006)
                 k = 0.55 + 0.6 * bend
                 tt = np.linspace(0, 1, 7)[:, None]
@@ -1270,19 +1283,18 @@ class Character:
                     return C[None, :] + d[None, :] * ln * k * tt + nn[None, :] * sag * ln * k * np.sin(tt * math.pi)
 
                 if upper:
-                    f1 = crv(uS * 0.92 + o * 0.42, 0.27, 0.16)
+                    # các nếp cùng toả từ điểm gập như nan quạt, không nếp nào cắt nếp nào; mặt ngoài khuỷu (vải căng) để trơn
+                    f1 = crv(uS * 0.90 + o * 0.45, 0.25, 0.10)
                     art.line(f1, lw=0.75, taper=(1.0, 0.08), clip=clip, zone=(0.1, 0.5))
-                    art.line(crv(uS * 1.0 + o * 0.10, 0.15, -0.10), lw=0.5, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
-                    art.line(crv(uS * 0.55 + o * 0.85, 0.11, 0.10), lw=0.45, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
-                    lens = so.poly(np.vstack([f1, (f1 - o[None, :] * 0.030 * np.sin(tt * math.pi) ** 0.8)[::-1]]))
+                    art.line(crv(uS * 1.0 + o * 0.16, 0.14, 0.06), lw=0.5, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
+                    lens = so.poly(np.vstack([f1, (f1 - o[None, :] * 0.016 * np.sin(tt * math.pi) ** 0.8)[::-1]]))
                     art.shade(lens, "coat", within=g)
                 if fore:
-                    f2 = crv(uW * 0.90 + o * 0.50, 0.19, 0.14)
+                    f2 = crv(uW * 0.88 + o * 0.52, 0.17, -0.10)
                     art.line(f2, lw=0.7, taper=(1.0, 0.08), clip=clip, zone=(0.1, 0.5))
-                    art.line(crv(uW * 1.0 + o * 0.12, 0.10, -0.08), lw=0.45, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
-                    O = E + o * r1 * 0.55                        # nếp kéo căng ở mặt ngoài khuỷu
-                    art.line(np.array([O + uW * 0.02, O + uW * 0.08 - o * 0.035, O + uW * 0.15 - o * 0.10]), lw=LW["detail"],
-                             taper=(0.15, 0.15), clip=clip, zone=(0.30, 0.45))
+                    art.line(crv(uW * 1.0 + o * 0.18, 0.09, -0.06), lw=0.45, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
+                if upper and fore:
+                    art.line(crv((uS + uW) * 0.5 + o * 1.0, 0.09, 0.0), lw=0.5, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
             elif bend > 0.08:
                 C = E - o * r1 * 0.88
                 clip = g.buffer(-0.006)
@@ -1439,9 +1451,19 @@ class Character:
                 segs = []
                 if fu == fr:
                     segs.append(arm_seg(a, "upper"))
+                thru = None
                 if cut is None:
                     if ff == fr:
                         segs.append(arm_seg(a, "fore"))
+                    elif fr and fu and B.get("elbow_through"):
+                        # Bắp tay ở trước thân, cẳng tay vòng ra sau lưng: vẽ hai lớp riêng thì bắp tay kết bằng một đầu tròn
+                        # có viền kín đè lên cẳng tay (hai khúc xúc xích). Phần cẳng tay còn ló ra NGOÀI thân nhập vào cùng một
+                        # hình với bắp tay: một ống tay liền qua khuỷu, mất sau mép thân.
+                        g_, dk_, c_ = arm_seg(a, "fore")
+                        vis = g_.difference(torso.buffer(0.004))
+                        if not vis.is_empty:
+                            segs.append((vis, dk_.intersection(vis), c_))
+                            thru = torso.boundary.buffer(0.014).intersection(g_.buffer(0.03))
                 else:
                     g_, dk_, c_ = arm_seg(a, "fore")
                     segs.append((g_.intersection(cut), dk_.intersection(cut), c_) if fr else (g_, dk_, c_))
@@ -1457,6 +1479,17 @@ class Character:
                     # bê); chỉ còn đường ráp tay áo. Tay giơ lên vẽ trên khăn: phần gốc tay dưới vòng khăn bị khăn che.
                     root = Point(a["S"][:2]).buffer(r0 * 2.0)
                     hide = [torso.buffer(-0.010).intersection(root)]
+                    if thru is not None:
+                        hide.append(thru)
+                    if top and B.get("armpit_line"):
+                        # Tay giơ lên: mép DƯỚI của bắp tay còn chạy một đoạn vào trong thân (nếp nách). Giấu cả đoạn đó thì
+                        # mảng bóng sườn áo ngay dưới tay thành một khối có góc vuông không rõ của vật nào.
+                        ux_ = (a["E"][:2] - a["S"][:2]) / max(np.linalg.norm(a["E"][:2] - a["S"][:2]), 1e-6)
+                        nu_ = np.array([-ux_[1], ux_[0]])
+                        nu_ = nu_ if nu_[1] > 0 else -nu_
+                        b0_ = a["S"][:2] - nu_ * r0 * 0.3
+                        upper_half = so.poly(np.array([b0_ - ux_ * 3, b0_ + ux_ * 3, b0_ + ux_ * 3 + nu_ * 3, b0_ - ux_ * 3 + nu_ * 3]))
+                        hide[0] = unary_union([hide[0].intersection(upper_half), torso.buffer(-0.13).intersection(root)])
                     if top:                             # vòng khăn che gốc tay; đầu khăn rủ trước ngực nằm TRƯỚC cả cánh tay
                         over = unary_union([scarf.intersection(root.buffer(0.2))] + [t for t in drawn.get("tails", []) if t is not None])
                         g = so.soften(g.difference(over), 0.002)
@@ -1917,8 +1950,13 @@ class Character:
         if Xb.dir((0, 0, 1))[2] > 0.15:                       # ba khuy
             for by in (3.25, 3.95, 4.25):
                 c = Xb(self._coat_surf(by, 0.0)[0] + (0.11, 0, 0))
-                art.fill(so.poly(so.ellipse2(c[:2], 0.045 * max(Xb.dir((0, 0, 1))[2], 0.3), 0.045, 16)).intersection(torso),
-                         "trim", lw=LW["detail"], wt=0.4)
+                bw_ = 0.045 * max(Xb.dir((0, 0, 1))[2], 0.3)
+                art.fill(so.poly(so.ellipse2(c[:2], bw_, 0.045, 16)).intersection(torso), "trim", lw=LW["detail"], wt=0.4)
+                if B.get("button_detail"):                    # khuy là một vật có vành và lỗ xỏ chỉ, không phải một chấm tròn
+                    rim_ = so.ellipse2(c[:2], bw_ * 0.66, 0.045 * 0.66, 16)
+                    art.line(np.vstack([rim_, rim_[:1]]), lw=0.36, col="trim_line", clip=torso)
+                    for sx_ in (-1, 1):
+                        art.fill(so.poly(so.ellipse2((c[0] + sx_ * bw_ * 0.24, c[1]), bw_ * 0.11, 0.0055, 8)), "trim_line", line=False)
         for f in B["coat_folds"]["skirt"]:                    # nếp ống: bắt đầu dưới đai, rộng dần về gấu
             s = np.linspace(0, 1, 22)
             ys = f["y"][0] + (f["y"][1] - f["y"][0]) * s
@@ -2029,6 +2067,9 @@ class Character:
             art.fill(bk, "button", lw=LW["detail"], wt=0.6)
             pts2, _ = self._coat_surf(y0 + (ya - y0) * 0.62 + (y1 - y0) * 0.19, la * 0.55, g + 0.014)
             art.fill(so.poly(P2(Xb(pts2))), "coat", lw=0.36, wt=0.3)
+            if self.B.get("buckle_prong"):                    # chốt khoá: một thanh ngang từ cạnh khoá vào giữa lòng khoá
+                pr, _ = self._coat_surf(np.full(2, (y0 + y1) / 2), np.array([-9.0, 1.5]), g + 0.016)
+                art.line(P2(Xb(pr)), lw=1.5, col="button", taper=(0.0, 0.6))
             c_ = np.asarray(bk.centroid.coords[0]) + L[:2] * 0.03
             art.fill(so.poly(so.ellipse2(c_, 0.009, 0.009, 8)).intersection(bk), "glint", line=False)
         for lo_ in (166.0, 194.0):
