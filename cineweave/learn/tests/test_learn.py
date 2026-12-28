@@ -922,6 +922,37 @@ class TestGreetShot(unittest.TestCase):
             Art.line = orig
         self.assertEqual((len(up), len(down)), (3, 0))                    # nếp kéo chỉ có khi tay giơ lên
 
+    def test_film_face_has_a_lit_neck_a_narrow_fringe_shadow_and_a_broken_hair_outline(self):
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        g, t = self.greet, self.turn
+        C = g.character()
+        film = C.H.face["film"]
+        self.assertTrue(film["tufts"] and film["bang_cast"] < 0.05 and C.B["neck_light"])
+        self.assertNotIn("film", t.character().H.face)                    # nhân vật của cảnh quay đầu không đổi
+        art, info = g.art_at(220)
+        items = art.items
+        k = next(i for i, it in enumerate(items) if it["k"] == "fill" and it.get("col") == "skin")      # cổ là mảng da đầu tiên
+        neck = Polygon(np.asarray(items[k]["pts"])).buffer(0)
+        dark = []
+        for it in items[k + 1:]:
+            if it["k"] != "shade" or it.get("col") != "skin":
+                break
+            dark.append(Polygon(np.asarray(it["pts"])).buffer(0))
+        shaded = unary_union(dark).intersection(neck).area / neck.area
+        self.assertTrue(0.25 < shaded < 0.92, shaded)                     # cổ có bên sáng bên tối, không tô bóng kín
+        # đường bao tóc: mảng tóc không còn lồi trơn như mũ (túm tóc làm tỉ lệ diện tích / bao lồi giảm)
+        hair = unary_union([Polygon(np.asarray(it["pts"])).buffer(0) for it in items if it["k"] == "fill" and it.get("col") == "hair"])
+        top = hair.intersection(Polygon([(-9, info["head"].centroid.y), (9, info["head"].centroid.y), (9, 9), (-9, 9)]))
+        C.H.face["film"] = dict(film, tufts=[])
+        try:
+            art0, _ = g.art_at(220)
+        finally:
+            C.H.face["film"] = film
+        hair0 = unary_union([Polygon(np.asarray(it["pts"])).buffer(0) for it in art0.items if it["k"] == "fill" and it.get("col") == "hair"])
+        top0 = hair0.intersection(Polygon([(-9, info["head"].centroid.y), (9, info["head"].centroid.y), (9, 9), (-9, 9)]))
+        self.assertLess(top.area / top.convex_hull.area, top0.area / top0.convex_hull.area - 0.002)
+
     def test_self_review_measures_first_and_never_passes_a_region_unseen(self):
         sys.path.insert(0, str(ROOT / "studio"))
         import review

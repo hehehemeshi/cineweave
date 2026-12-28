@@ -138,6 +138,9 @@ leave slivers beside the drawn bang shadows). Check stills at full size in at le
   torso with a sleeve seam instead of an outlined ball; shoulder lifts with a raised arm; flat scarf band that shows
   the neck, one scarf end with a knot hanging down the chest). `GREET_CHAR=sao_anime` rebuilds the old 6-head figure.
   The turn shot keeps `sao_anime`.
+- Film face and hair live in the profile under `face.film` (`bang_cast` narrow fringe shadow, `nose_side`,
+  `nose_base`, `tufts` on the 3D hair shell) and `body.neck_light` (lit side + jaw drop shadow on the neck). Keep tufts
+  uneven left to right: a symmetric pair at the crown reads as horns. Profiles without `face.film` draw as before.
 - SELF-REVIEW LOOP before anything is sent (from `studio/`):
   `../.venv/bin/python review.py run greet 40,96,128,220 --out <dir> [--stills <dir with f<N>.png>]` measures the
   figure against `memory/cast/style_spec.json` (head units) and cuts every region at native pixel size. Open EACH crop,

@@ -694,9 +694,17 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
         # bóng khối trên mặt: chỉ dải ở mép khuất
         art.shade(so.close(skull.dark(L, k=-0.32), 0.03), "skin", within=head)
         # bóng tóc mái đổ lên trán
-        off = cast2 * 0.05
-        art.shade(affinity.translate(hair_all, off[0], off[1] - 0.012).intersection(head).difference(hair_all.buffer(-0.002)),
-                  "skin", within=head)
+        film = F.get("film") or {}
+        if film.get("bang_cast"):
+            # Tóc mái nằm sát trán nên bóng của nó là một DẢI HẸP ôm theo mép mái, mép dưới mềm: bóng dài thành các tam giác to
+            # cứng thì đọc như vệt sơn trên trán chứ không phải bóng của tóc.
+            off = cast2 * film["bang_cast"] * xf.s
+            bsh = affinity.translate(hair_all, off[0], off[1] - 0.004).intersection(head).difference(hair_all.buffer(-0.002))
+            art.shade(so.smooth(bsh, 0.010), "skin", within=head)
+        else:
+            off = cast2 * 0.05
+            art.shade(affinity.translate(hair_all, off[0], off[1] - 0.012).intersection(head).difference(hair_all.buffer(-0.002)),
+                      "skin", within=head)
         if facing > -0.30:
             _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd)
         for er in ears:                                      # tai bên gần nhưng nhìn từ phía sau: nằm dưới tóc
@@ -742,6 +750,20 @@ def draw_head(art, H, xf, e, light, st=None, parts=("face", "hair"), cover=None,
         big = [q for q in so.polys(mass, 1e-6) if q.area > 0.004 or not q.intersects(skin_all)]
         if big:
             mass = unary_union(big)
+        for y0, lon0, ln, dlon, w0, peel in (F.get("film") or {}).get("tufts", []):
+            # Túm tóc tách khỏi vỏ tóc: dải nhọn mọc trên mặt vỏ tóc, ngọn hơi bong ra. Ở giữa đầu nó lẫn vào mảng tóc; ở mép
+            # thì nhô ra phá đường bao trơn như mũ. Gắn vào mặt vỏ tóc (3D) nên quay đầu thì đi theo đầu.
+            if xf.dir(H.shell_normal(float(y0), float(lon0)))[2] < -0.45:
+                continue
+            ss = np.linspace(0, 1, 10)
+            sp2 = xf(H.shell(y0 - ln * ss, lon0 + dlon * ss, 0.002 + peel * ss ** 1.4))[:, :2]
+            tg = np.gradient(sp2, axis=0)
+            tg = tg / np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+            nr = np.stack([-tg[:, 1], tg[:, 0]], axis=1)
+            wv_ = (w0 * xf.s * np.sin(math.pi * ss ** 0.55) ** 0.8 * (1 - ss) ** 0.35)[:, None]    # thuôn cả gốc lẫn ngọn: gốc vuông thành bậc trên đường bao
+            tuft = so.poly(np.vstack([sp2 + nr * wv_, (sp2 - nr * wv_)[::-1]]))
+            if not tuft.is_empty and tuft.area > 1e-6:
+                mass = mass.union(tuft.buffer(0.0015))
         art.fill(mass, "hair", line=False)
         dk = so.close(shell.dark(L, k=-0.05), 0.03)
         if cover is not None and not cover.is_empty:
@@ -941,9 +963,18 @@ def _face(art, H, e, fmap, fpoly, head, xf, L, facing, fwd):
         wv = np.linspace(nv - 0.016, nv + 0.050 + 0.030 * t, 9)
         wk = np.clip((wv - (nv - 0.016)) / 0.030, 0, 1) * np.clip(((nv + 0.050 + 0.030 * t) - wv) / 0.060, 0, 1) ** 0.8
         u_in = sxn * nz["w"] * 0.06 * np.ones_like(wv)
-        u_out = sxn * nz["w"] * (0.06 + 0.66 * wk)
+        film = F.get("film") or {}
+        u_out = sxn * nz["w"] * (0.06 + (film.get("nose_side", 0.66)) * wk)
         wedge = np.vstack([P2(xf(H.feat(u_in, wv, H._bump(u_in, wv)))), P2(xf(H.feat(u_out, wv, H._bump(u_out, wv))))[::-1]])
-        art.shade(so.poly(wedge), "skin", within=head)
+        art.shade(so.smooth(so.poly(wedge), 0.004) if film else so.poly(wedge), "skin", within=head)
+        if film.get("nose_base"):
+            # Mặt dưới của mũi quay xuống nên khuất sáng: một mảng bóng nhỏ hình hạt đậu dưới đầu mũi, lệch về phía khuất sáng,
+            # cho mũi có khối ba mặt (sống, mặt bên, mặt dưới) chứ không chỉ là một miếng nêm phẳng.
+            bw = nz["w"] * film["nose_base"]
+            tb = np.linspace(0, 2 * math.pi, 22)[:-1]
+            bu = sxn * bw * 0.22 + bw * np.cos(tb)
+            bv = nv - 0.021 + 0.0075 * np.sin(tb) - 0.004 * np.cos(tb) ** 2
+            art.shade(so.poly(P2(xf(H.feat(bu, bv, H._bump(bu, bv))))), "skin", within=head)
         fade = float(np.clip((facing - 0.47) / 0.14, 0, 1))   # quay quá 55 độ: mũi đã thành đường bao, nét trong mờ dần rồi tắt
         if fade > 0.12:
             art.line(ridge, lw=0.5 * fade, col="line_skin", taper=(0.35, 0.85), clip=head.buffer(-0.010), zone=(0.25, 0.55))
@@ -1628,10 +1659,23 @@ class Character:
         nb, nt = Xb(B["neck_base"]), Xh((0, -0.02, -0.02))
         neck = so.capsule2(nb, nt, B["neck_r"] + 0.01, B["neck_r"])
         art.fill(neck, "skin", lw=LW["form"])
-        art.shade(neck, "skin")
-        # bóng tầng hai sát dưới hàm: chỗ cổ gặp cằm khuất hẳn, tối hơn phần cổ còn lại
         jaw = so.soften(H.skull.moved(Xh).outline(), 0.004)
-        art.shade(affinity.translate(jaw, -L[0] * 0.02, -0.075).intersection(neck), "skin", within=neck, tone="sh2")
+        if B.get("neck_light"):
+            # Cổ là một trụ tròn: bên khuất sáng có dải bóng khối, cằm đổ xuống một bóng có mép dưới cong theo hàm; phần cổ
+            # còn lại ở bên nguồn sáng vẫn sáng. Tô bóng kín cả cổ thì cổ đọc thành một khối hộp xám.
+            sgn = -1.0 if L[0] >= 0 else 1.0
+            mid = (nb[:2] + nt[:2]) / 2
+            ax = (nt[:2] - nb[:2]) / max(np.linalg.norm(nt[:2] - nb[:2]), 1e-6)
+            nx = np.array([ax[1], -ax[0]]) * (1.0 if ax[1] >= 0 else -1.0)      # ngang cổ, chiều +x của khung hình
+            e0 = mid + nx * sgn * B["neck_r"] * 0.22
+            strip = so.poly(np.array([e0 - ax * 2, e0 + ax * 2, e0 + ax * 2 + nx * sgn * 2, e0 - ax * 2 + nx * sgn * 2]))
+            drop = affinity.translate(jaw, cast2[0] * 0.05, -B["neck_light"] * self.hs)
+            art.shade(so.smooth(unary_union([strip, drop]).intersection(neck), 0.006), "skin", within=neck)
+            art.shade(affinity.translate(jaw, cast2[0] * 0.02, -0.035 * self.hs).intersection(neck), "skin", within=neck, tone="sh2")
+        else:
+            art.shade(neck, "skin")
+            # bóng tầng hai sát dưới hàm: chỗ cổ gặp cằm khuất hẳn, tối hơn phần cổ còn lại
+            art.shade(affinity.translate(jaw, -L[0] * 0.02, -0.075).intersection(neck), "skin", within=neck, tone="sh2")
         drawn["neck_top"] = neck.intersection(jaw.buffer(0.12))
         # khăn quàng: vòng quanh cổ
         art.fill(scarf, "scarf", lw=1.05)

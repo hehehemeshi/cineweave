@@ -1,7 +1,7 @@
 {
  "id": "figure_film",
  "kind": "style_spec",
- "version": 2,
+ "version": 3,
  "name": "Bảng chuẩn hình người (tỉ lệ phim) để tự soi trước khi gửi",
  "summary": "Bảng chuẩn riêng của dự án, viết bằng số đo và câu hỏi, không lấy từ hình vẽ của ai. Phần số (measures) đo trên hồ sơ nhân vật theo đơn vị chiều cao đầu; phần nhìn (regions) là các câu hỏi phải trả lời trên ảnh cắt cỡ đầy đủ của từng vùng. Mỗi lần người duyệt chê một lỗi mới thì thêm một câu hỏi vào vùng đó (ghi ngày).",
  "note": "Các khoảng số là ước lượng của dự án từ tỉ lệ người thật và hình người khoảng 7 đầu (heuristic), chỉnh khi người duyệt nói khác.",
@@ -125,7 +125,8 @@
   "neck_scarf": [
    "Có thấy cổ giữa cằm và khăn không?",
    "Khăn đọc là vải quấn (dẹt, có đầu khăn, nếp) hay là một vòng phao?",
-   "Bóng cằm và bóng khăn có rơi về phía xa nguồn sáng trong hình không?"
+   "Bóng cằm và bóng khăn có rơi về phía xa nguồn sáng trong hình không?",
+   "Cổ có bên sáng và bên tối như một trụ tròn (không tô bóng kín thành khối xám)?"
   ],
   "shoulders_torso": [
    "Vai có liền với thân áo không (không còn chỏm tròn viền kín như khớp búp bê)?",
@@ -142,7 +143,8 @@
   "face_hair": [
    "Mắt, mũi, miệng có nằm đúng trên đường giữa mặt ở góc quay này không?",
    "Tóc có khối và lọn, viền tóc không là một cái mũ trơn?",
-   "Vùng sáng trên tóc và đốm sáng mắt có ở phía nguồn sáng không?"
+   "Vùng sáng trên tóc và đốm sáng mắt có ở phía nguồn sáng không?",
+   "Bóng tóc mái có là dải hẹp ôm mép mái (không phải các tam giác to phủ trán)?"
   ],
   "whole": [
    "Hướng bóng trên nhân vật có khớp với nguồn sáng NHÌN THẤY trong hình không?",

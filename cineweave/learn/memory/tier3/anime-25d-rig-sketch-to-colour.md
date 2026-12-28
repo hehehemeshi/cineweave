@@ -308,6 +308,17 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     - Bảng chuẩn lớn dần: mỗi lỗi người duyệt chê thành một câu hỏi mới trong vùng tương ứng. Hình 6 đầu cũ trượt 5 số
       đo (cao 6,0 đầu, vai 1,30 đầu, găng 0,54 đầu, tay không thuôn, cổ hẹp).
 
+61. **Mặt và tóc của hình điện ảnh (bản 6 cảnh vẫy tay, 2026-12-28; chưa được duyệt)**. Người dùng chỉ nói "Sửa mặt và
+    tóc". Soi khung cỡ gốc phóng 2 lần thấy bốn chỗ làm mặt trông như dán: (a) bóng tóc mái là các tam giác to cứng phủ nửa
+    trán: tóc mái nằm sát trán nên bóng phải là DẢI HẸP ôm mép mái (`face.film.bang_cast` 0,024 nhân tỉ lệ đầu, thay cho độ
+    lệch 0,05 cố định không co theo `head_scale`); (b) cổ tô bóng kín thành khối hộp xám: cổ là trụ tròn, bên phía đèn sáng,
+    bên khuất có dải bóng khối, cằm đổ bóng có mép cong theo hàm (`body.neck_light`); (c) mũi chỉ có một miếng nêm bên
+    sống mũi: thu nhỏ (`nose_side`) và thêm mặt dưới mũi (`nose_base`); (d) đường bao tóc là một vòm trơn như mũ: túm
+    tóc gắn trên mặt vỏ tóc 3D (`tufts`: y, kinh độ, dài, lệch kinh độ, rộng, độ bong), thuôn cả gốc lẫn ngọn. Bài học
+    khi làm: túm tóc đối xứng hai bên đỉnh đầu đọc thành hai cái sừng, phải lệch nhau về vị trí, độ dài và độ bong; túm
+    gốc vuông thành bậc trên đường bao. Mọi khoá nằm trong `face.film`, hồ sơ `sao_anime` không có nên cảnh quay đầu
+    đã duyệt không đổi.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
