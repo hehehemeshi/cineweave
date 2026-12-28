@@ -457,7 +457,9 @@ python turn.py render --pass colour --jobs 4 --force
   xuống đỉnh vai 0,34 đầu, người còn 6,8 đầu), `neck_r` 0,125 → 0,132, vòng khăn dẹt lại (đỉnh 4,94 → 4,795) cho cổ vẫn
   lộ; bảng chuẩn thêm số đo `chin_to_shoulder_top_heads` [0,25–0,40] và siết `shoulder_top_below_crown_heads` còn
   [1,2–1,42]. Bảng so: `samples/anime_greet_neck_v7.jpg` (trước/sau), `samples/anime_greet_figure_v7.jpg` (hai khung cỡ
-  đầy đủ). Video 60 fps trong `samples/` vẫn là bản 2. Bản 7 chưa được duyệt.
+  đầy đủ). Người dùng cho xuất video từ khung tĩnh bản 7 ("Xuất video 60 fps"): `samples/anime_greet_refine_60fps.mp4` giờ là
+  bản 7 (600 khung, 1080×1920, 60 khung/giây, xuất 58 phút trên 4 nhân; quét sai khác khung kề nhau không có khung nhảy;
+  soi sáu khung chuyển động ở cỡ gốc). Video bản 7 chưa được duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.
