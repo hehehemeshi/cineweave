@@ -261,7 +261,7 @@
   {
    "name": "comic-film-user-bar",
    "title": "What the finished film has to be",
-   "vi": "Chuẩn của người dùng cho một phim truyện tranh",
+   "vi": "Chuẩn của người dùng cho một phim truyện tranh. Yêu cầu người dùng đã duyệt cho phim: tranh đẹp như truyện comic, nét đồng đều, khung dọc 9:16, 60 hình mỗi giây, có giọng đọc, phụ đề tiếng Anh, nhạc. Những hướng hình đã bị từ chối: khối 3D, tranh cổ ghép nhân vật sinh ra, hình vẽ bằng mã.",
    "area": "pipeline",
    "kind": "principle",
    "goal": "Check any plan or result against what the user has already accepted or refused.",
@@ -325,7 +325,7 @@
   {
    "name": "comic-style-anchor",
    "title": "Draw every new picture from an approved one",
-   "vi": "Vẽ hình mới từ một hình đã duyệt",
+   "vi": "Vẽ hình mới từ một hình đã duyệt. Giữ phong cách và gương mặt đồng nhất: mỗi bản vẽ mới phải lấy một bản đã duyệt làm ảnh mẫu. Dùng khi thêm nhân vật, thêm dáng, hoặc thấy một người bị khác nét, sai tuổi, sai trang phục.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "Keep one style and one identity over many drawing runs.",
@@ -370,7 +370,7 @@
   {
    "name": "comic-drawing-gate",
    "title": "Review each drawing at full size before it is staged",
-   "vi": "Soát từng bản vẽ ở cỡ lớn trước khi đưa vào cảnh",
+   "vi": "Soát từng bản vẽ ở cỡ lớn trước khi đưa vào cảnh. Soát lỗi AI trong tranh: thừa tay, thừa ngón, thiếu chân, tay mọc sai chỗ, mặt lạ. Mở từng ảnh ở cỡ lớn ngay khi nhận về; ảnh hỏng thì sửa hoặc vẽ lại, chưa đạt thì không cho vào phim.",
    "area": "pipeline",
    "kind": "workflow",
    "goal": "Stop AI drawing faults before they reach a film.",
@@ -416,7 +416,7 @@
   {
    "name": "comic-kaggle-limits",
    "title": "Limits of drawing on Kaggle",
-   "vi": "Giới hạn khi vẽ trên Kaggle",
+   "vi": "Giới hạn khi vẽ trên Kaggle. Vẽ tranh bằng GPU của Kaggle: hạn mức giờ theo tuần, tối đa hai phiên cùng lúc, bị từ chối khi quá phiên hoặc file quá 1 MB, tràn bộ nhớ khi ảnh mẫu lớn, lỗi 429 vì gọi quá dày, cách lấy ảnh về.",
    "area": "pipeline",
    "kind": "tool",
    "goal": "Plan a drawing run that starts, finishes and can be fetched.",
@@ -474,7 +474,7 @@
   {
    "name": "comic-cutout-rules",
    "title": "Clean cut-outs with narrow rules",
-   "vi": "Tách nền: luật dọn chỉ áp cho hình được nêu tên",
+   "vi": "Tách nền: luật dọn chỉ áp cho hình được nêu tên. Tách nhân vật khỏi nền giấy: xử lý mảng giấy sót, viền sáng quanh tóc và áo trong cảnh đêm. Luật dọn áp cho mọi hình sẽ ăn mất lông trắng, tóc bạc, lưỡi dao; chỉ áp cho hình và vùng được nêu tên.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "Remove paper and stray marks without eating the drawing.",
@@ -513,7 +513,7 @@
   {
    "name": "comic-people-scale",
    "title": "Size people by their heads and by the set",
-   "vi": "Cỡ người đo theo đầu và theo cảnh vật",
+   "vi": "Cỡ người đo theo đầu và theo cảnh vật. Tỷ lệ cơ thể giữa các nhân vật và với bối cảnh: người quá to, quá nhỏ, đổi cỡ giữa hai cảnh, cao hơn nhà cửa. Đo chiều cao đầu của từng bản vẽ rồi chỉnh cho bằng nhau; lấy cửa, giường làm thước.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "Keep people the same size across poses, shots and backdrops.",
@@ -550,7 +550,7 @@
   {
    "name": "comic-vertical-framing",
    "title": "Frame for 9:16 and check the edges",
-   "vi": "Bố cục khung dọc và soát mép khung",
+   "vi": "Bố cục khung dọc và soát mép khung. Bố cục màn hình dọc cho điện thoại: không để người bị cắt ở mép, mất đầu, lọt mảnh tay hay mũ của người khác, mảng đen trống. Chừa chỗ phía mặt đang nhìn và chỗ cho phụ đề.",
    "area": "pipeline",
    "kind": "principle",
    "goal": "Shots that read on a phone without stray fragments.",
@@ -589,7 +589,7 @@
   {
    "name": "comic-lipsync-by-sound",
    "title": "Lip-sync from the sounds, with a mouth that really shuts",
-   "vi": "Nhép miệng theo từng âm, miệng khép phải khép hẳn",
+   "vi": "Nhép miệng theo từng âm, miệng khép phải khép hẳn. Nhép miệng khớp lời thoại: môi đóng mở theo từng âm của giọng đọc, ngậm hẳn lúc im lặng. Dùng khi miệng há mãi, mấp máy lung tung, hoặc lúc nghỉ vẫn lộ răng.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "Mouths that agree with what is heard.",
@@ -631,7 +631,7 @@
   {
    "name": "comic-sixty-real-frames",
    "title": "Render 60 different pictures a second",
-   "vi": "Phim 60 hình/giây phải là 60 hình khác nhau",
+   "vi": "Phim 60 hình/giây phải là 60 hình khác nhau. Chuyển động mượt, không khựng: phim cần 60 khung hình khác nhau mỗi giây chứ không phải lặp lại 12 hình. Muốn đổi nhịp thì gửi đoạn mẫu vài giây cho người dùng xem trước.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "Motion that does not look jerky.",
@@ -674,7 +674,7 @@
   {
    "name": "comic-story-clear-alone",
    "title": "Each film must be understood on its own",
-   "vi": "Xem một phim là hiểu, không cần đọc truyện",
+   "vi": "Xem một phim là hiểu, không cần đọc truyện. Người xem hiểu truyện ngay lần đầu: tập đầu giới thiệu bối cảnh và nhân vật, tập sau có tóm tắt phần trước, lời dẫn viết câu ngắn dễ hiểu, có lời kết, phụ đề không chồng nhau, lời khớp hình.",
    "area": "pipeline",
    "kind": "workflow",
    "goal": "A viewer who opens any episode knows who, where and what is at stake.",
@@ -724,7 +724,7 @@
   {
    "name": "comic-sound-under-voice",
    "title": "Music and effects stay under the voice",
-   "vi": "Nhạc và tiếng động nằm dưới giọng đọc",
+   "vi": "Nhạc và tiếng động nằm dưới giọng đọc. Nhạc nền và tiếng động: giữ nhỏ hơn giọng nói để nghe rõ lời, tự lùi khi có người nói; lấy bản thu có giấy phép CC0 và ghi nguồn; đặt tiếng đúng lúc với hình, sửa chỗ tiếng trễ.",
    "area": "pipeline",
    "kind": "technique",
    "goal": "A sound track where every word is clear.",
@@ -785,7 +785,7 @@
   {
    "name": "comic-self-review-encoded",
    "title": "Watch the encoded film before sending it",
-   "vi": "Tự xem chính file phim trước khi gửi",
+   "vi": "Tự xem chính file phim trước khi gửi. Tự kiểm phim trước khi giao: xem khung trích từ chính file video, soi cỡ người, tay chân, miệng, mép khung, lời khớp hình; sửa xong mới gửi và nói rõ lỗi còn lại.",
    "area": "pipeline",
    "kind": "workflow",
    "goal": "Find the faults before the user does.",
@@ -830,7 +830,7 @@
   {
    "name": "comic-container-survival",
    "title": "What survives a new container",
-   "vi": "Máy mới thì còn gì, mất gì",
+   "vi": "Máy mới thì còn gì, mất gì. Làm tiếp ở phiên hoặc máy mới: khung hình đã render không có trong git nên mất, tranh, giọng, tiếng động và phim giao thì còn. Render ra 0 khung nghĩa là còn hình chưa duyệt.",
    "area": "pipeline",
    "kind": "pitfall",
    "goal": "Resume the work in a fresh cloud session without surprises.",

@@ -7,6 +7,17 @@ Blender lo bố cục, máy quay và ghép lớp.
 - Flow (thứ tự làm, cửa phải qua ở mỗi bước, lệnh): `../learn/memory/tier3/comic-film-script-to-final.md`.
 - Fact (chuẩn người dùng đã duyệt, thứ đã bị loại, giới hạn của công cụ, lỗi từng gặp): `../learn/notes/doc-film-thirtieth-morning.json`.
 
+Hai file đó là bản gốc. Hỏi theo nghĩa, bằng tiếng Việt, thì dùng bộ tìm kiếm của memory 3 tầng (`../learn/mem3`: embedding + BM25 + GNN + reranker, chạy CPU).
+Vector và các bảng dựng ra không nằm trong git: máy mới, hoặc sau khi sửa bản gốc, thì dựng lại.
+
+```bash
+pip install sentence-transformers torch          # thư viện; lần đầu chạy tự tải hai model
+cd ../learn && python -m mem3 build && python -m mem3 train
+python -m mem3 query "miệng vẫn mở khi không nói"
+```
+
+Fact mới viết trong `notes/`: trường `vi` phải tả lỗi bằng lời người ta hay nói, không chỉ đặt tên; thiếu nó thì câu hỏi tiếng Việt dễ trượt.
+
 Các việc lặp lại ở mọi phim (xem thử, render song song, nối, soi phim, kiểm số liệu) gói trong một lệnh: `python tools/film.py`.
 
 ## Hướng hiện tại: truyện tranh động, khung dọc 9:16
