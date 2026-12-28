@@ -199,15 +199,19 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     tw, th = S["torso"]
     ny, cw = S.get("neck_y", sy + 0.32), S.get("chest", tw - 0.11)
     nk = np.array([0.125, ny])
-    dv = np.array([sx, sy]) - nk                                       # đường vai dốc: tiếp tuyến từ chân cổ tới khối vai của tay áo
-    L, r_t = np.linalg.norm(dv), ar[0] - lr * 0.3
-    ang = math.atan2(dv[1], dv[0]) + math.asin(min(0.999, r_t / L))
-    tp = nk + np.array([math.cos(ang), math.sin(ang)]) * math.sqrt(max(L * L - r_t ** 2, 1e-6))
     ay, by = sy - 0.09, th + 0.2                                       # nách và chỗ thân rộng nhất; giữa hai điểm mép thân gần như thẳng
-    side_r = seg(tp, (sx - 0.02, sy + 0.02), (cw, ay), (cw + (tw - cw) * 0.36, ay + (by - ay) * 0.36), (cw + (tw - cw) * 0.72, ay + (by - ay) * 0.72),
-                 (tw - 0.004, by), (tw, th + 0.12), (tw - 0.035, th + 0.04), (tw * 0.55, th + 0.012), (0.0, th))
-    half = np.vstack([[nk], side_r])
-    torso = ring(mirror(half)[:-1], half)
+
+    def half_of(sh):
+        """Nửa thân bên phải; đường vai là tiếp tuyến từ chân cổ tới khối vai thật của tay áo (vai có thể đang nhô lên)."""
+        dv = np.array([abs(sh[0]), sh[1]]) - nk
+        L, r_t = np.linalg.norm(dv), ar[0] - lr * 0.3
+        ang = math.atan2(dv[1], dv[0]) + math.asin(min(0.999, r_t / L))
+        tp = nk + np.array([math.cos(ang), math.sin(ang)]) * math.sqrt(max(L * L - r_t ** 2, 1e-6))
+        side_r = seg(tp, (sx - 0.02, sy + 0.02), (cw, ay), (cw + (tw - cw) * 0.36, ay + (by - ay) * 0.36), (cw + (tw - cw) * 0.72, ay + (by - ay) * 0.72),
+                     (tw - 0.004, by), (tw, th + 0.12), (tw - 0.035, th + 0.04), (tw * 0.55, th + 0.012), (0.0, th))
+        return np.vstack([[nk], side_r])
+
+    torso = ring(mirror(half_of(J["arm_l"]["shoulder"]))[:-1], half_of(J["arm_r"]["shoulder"]))
     tg = Polygon(torso).buffer(0)
     arms = {}
     for key, j in J.items():
@@ -261,7 +265,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         j = J[key]
         fd, side, w = j["dir"], j["side"], j["wrist"]
         fn = np.array([-fd[1], fd[0]])
-        d = _rot(fd, -6.0 * side) if j["kind"] == "fist" else (_rot(fd, -10.0 * side) if j["kind"] == "open" else fd)   # cổ tay: nắm tay gập nhẹ vào, tay xoè ngả ra
+        d = _rot(fd, -6.0 * side) if j["kind"] == "fist" else (_rot(fd, 14.0 * side) if j["kind"] == "open" else fd)   # cổ tay: nắm tay gập nhẹ vào, tay xoè dựng lên
         nrm = np.array([-d[1], d[0]])
         nin = nrm if nrm[0] * -side + 0.3 * nrm[1] > 0 else -nrm            # phía ngón cái: hướng vào thân
         ang_d = math.degrees(math.atan2(d[1], d[0]))
@@ -271,12 +275,12 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
             c = w + d * 0.115
             palm = _ell(c, 0.125, 0.122, ang_d)
             parts, ends = [palm], []
-            for off, a_, ln in ((0.088, 20.0, 0.125), (0.031, 6.0, 0.15), (-0.03, -9.0, 0.138), (-0.086, -25.0, 0.105)):
+            for off, a_, ln in ((0.086, 19.0, 0.148), (0.03, 6.0, 0.175), (-0.029, -8.0, 0.162), (-0.083, -23.0, 0.125)):
                 f = _rot(d, a_ * sg)
                 b0_ = c + nin * off + d * 0.075
                 ends.append((b0_, b0_ + f * ln, f))
-                parts.append(LineString([b0_ - f * 0.03, b0_ + f * ln]).buffer(0.045, 16))
-            t = _rot(d, 56.0 * sg)
+                parts.append(LineString([b0_ - f * 0.03, b0_ + f * ln]).buffer(0.042, 16))
+            t = _rot(d, 48.0 * sg)
             tb = c + nin * 0.095 - d * 0.055
             parts.append(LineString([tb, tb + t * 0.115]).buffer(0.049, 16))
             fan = unary_union(parts).buffer(0.008, 16).buffer(-0.006, 16)
@@ -285,7 +289,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
             for (b1, t1, f1), (b2, t2, f2) in zip(ends[:-1], ends[1:]):
                 bis = (f1 + f2) / np.linalg.norm(f1 + f2)
                 h = np.linalg.norm(t2 - t1) / 2
-                top = (t1 + t2) / 2 + bis * (math.sqrt(max(0.045 ** 2 - h * h, 0.0)) - 0.008)
+                top = (t1 + t2) / 2 + bis * (math.sqrt(max(0.042 ** 2 - h * h, 0.0)) - 0.008)
                 pen.line([top, (b1 + b2) / 2 + bis * 0.035], 0.6, smooth=False)
         elif j["kind"] == "fist":
             # nắm tay chống hông: mu bàn tay tròn, ba đốt ngón gồ lên ở đầu bàn tay, ngón cái nằm phía trên
@@ -302,18 +306,19 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
             pen.line([c + d * 0.075 + up_n * 0.062, c + d * 0.0 + up_n * 0.045, c - d * 0.045 + up_n * 0.052], 0.6)   # mép dưới ngón cái
         else:
             # bàn tay buông: một bầu thuôn rộng bằng bo tay; ngón cái nằm phía trước (một nét móc), hai kẽ ngón ngắn ở đầu bàn tay
-            c = w + d * 0.118
-            mitt = unary_union([_ell(c, 0.135, 0.112, ang_d), _ell(c + d * 0.045 - nin * 0.01, 0.10, 0.10, ang_d),
-                                Point(*(c + nin * 0.082 + d * 0.035)).buffer(0.045, 16)]).buffer(0.01, 16).buffer(-0.01, 16)
+            c = w + d * 0.125
+            mitt = unary_union([_ell(c, 0.148, 0.108, ang_d), _ell(c + d * 0.06 - nin * 0.012, 0.092, 0.092, ang_d),
+                                Point(*(c + nin * 0.08 + d * 0.03)).buffer(0.044, 16)]).buffer(0.012, 16).buffer(-0.012, 16)
             pen.fill(mitt, C["skin"])
             pen.fill(mitt.buffer(-lr * 1.2).difference(affinity.translate(mitt, 0.0, 0.04)), C["skin_shade"], outline=False)
-            pen.line([c + nin * 0.105 - d * 0.04, c + nin * 0.04 + d * 0.0, c + nin * 0.035 + d * 0.06, c + nin * 0.07 + d * 0.085], 0.6)   # ngón cái
-            for o in (0.01, -0.045):
-                q = c + d * 0.134 - nin * (0.02 + o) * 1.0
-                pen.line([q, q - d * 0.055 + nin * 0.006], 0.6, smooth=False)   # kẽ ngón
+            pen.line([c + nin * 0.10 - d * 0.045, c + nin * 0.04 + d * 0.0, c + nin * 0.04 + d * 0.065, c + nin * 0.072 + d * 0.085], 0.6)   # ngón cái
+            q = c + d * 0.148 - nin * 0.03
+            pen.line([q, q - d * 0.05 + nin * 0.008], 0.6, smooth=False)       # một kẽ ngón
         c0 = w - fd * 0.045
         hw, hl = ar[2] - 0.004, 0.044
         cuff = Polygon([c0 - fn * hw - fd * hl, c0 + fn * hw - fd * hl, c0 + fn * hw + fd * hl, c0 - fn * hw + fd * hl]).buffer(-0.022).buffer(0.022)
+        tube = arms[key][2]                                                # bo tay không thò ra ngoài ống tay khi khuỷu gập gắt
+        cuff = cuff.intersection(unary_union([tube, affinity.translate(tube, *(fd * 0.07))]).buffer(0.016, 16))
         pen.fill(cuff, C["top"])
         pen.shade(cuff, C["top_shade"])
 

@@ -12,8 +12,8 @@ from cineweave.animation import paths
 from cineweave.animation.character import kid
 from cineweave.animation.core import gpkit as gk
 
-POSES = [{}, dict(arm_r=(27.0, 35.0, "open")), dict(arm_l=(24.0, 33.0, "open"), arm_r=(29.0, 37.0, "open")),
-         dict(arm_l=(-50.0, -138.0, "fist", (1.35, 0.84), (0.05, 0.03)), arm_r=(-50.0, -138.0, "fist", (1.35, 0.84), (0.05, 0.03)))]
+POSES = [{}, dict(arm_r=(24.0, 30.0, "open")), dict(arm_l=(22.0, 28.0, "open"), arm_r=(26.0, 32.0, "open")),
+         dict(arm_l=(-51.0, -142.0, "fist", (1.5, 0.85), (0.05, 0.03)), arm_r=(-51.0, -142.0, "fist", (1.5, 0.85), (0.05, 0.03)))]
 BG = "#f4ecd9"
 
 
