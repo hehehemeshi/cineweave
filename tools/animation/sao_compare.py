@@ -11,7 +11,10 @@ import numpy as np
 from cineweave.animation.character import cast
 from cineweave.animation.core import char
 from cineweave.animation.core import gpkit as gk
-from dance_idea import FRONT
+from cineweave.animation import paths as _paths
+
+sys.path.insert(0, str(_paths.FILMS))
+from dance_idea import FRONT  # noqa: E402
 from cineweave.animation import paths
 
 BG = "#27306a"
@@ -21,17 +24,18 @@ POSES = [
     ("giơ hai tay", "party", dict(FRONT, crouch=0.10, arm_f=(35, 75), arm_n=(145, 105))),
     ("vẫy một tay", "winter_noscarf", dict(FRONT, weight=-1.0, arm_f=(-75, -85), arm_n=(150, 60), wrist_n=-25)),
     ("nhún, gập khuỷu", "elf", dict(FRONT, crouch=0.40, arm_f=(-40, 70), arm_n=(-140, 110))),
+    ("ngồi xổm", "party", dict(FRONT, crouch=0.58, arm_f=(-60, -20), arm_n=(-120, -160))),
     ("dang tay ngang", "daily", dict(FRONT, spread=0.18, arm_f=(0, -10), arm_n=(180, 190))),
 ]
 
 
-def main(old="sao", new="sao4"):
+def main(old="sao", new="sao5"):
     from PIL import Image, ImageDraw, ImageFont
-    W, H, FW = 3000, 2000, 20.0
+    W, H, FW = 3300, 2000, 22.0
     gk.setup_scene(W, H, frames=(1, 1), frame_width=FW, bg=BG, samples=8)
     d = gk.frame(gk.layer(gk.gp_object("cast"), "cast"), 1)
     light = char.Light(1.0)
-    xs = np.linspace(-8.1, 8.1, len(POSES))
+    xs = np.linspace(-9.0, 9.3, len(POSES))
     rows = {old: 1.2, new: -5.6}
     for cid, y in rows.items():
         for (name, outfit, kw), x in zip(POSES, xs):
@@ -46,11 +50,19 @@ def main(old="sao", new="sao4"):
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
     for cid, y in rows.items():
         v = cast.read("characters", cid)["version"]
-        px, py = cast._to_px((-9.7, y + 4.6), im.size, FW)
+        px, py = cast._to_px((-10.7, y + 4.6), im.size, FW)
         dr.text((px, py), f"Bản {v} ({cid})", fill="#fff4d6", font=font, anchor="la")
         for (name, outfit, kw), x in zip(POSES, xs):
             ch = cast.load(cid, outfit)
             bad = cast.leg_issues(ch, ch.pose(**kw))
+            sk = ch.skeleton(ch.pose(**kw))                    # điểm khớp: vai, khuỷu, cổ tay, hông, gối, cổ chân
+            for j in sk["limbs"].values():
+                for a, b, c in (("shoulder", "elbow", "wrist"), ("hip", "knee", "ankle")):
+                    pts = [cast._to_px(np.asarray(j[n]) + np.array([x, y]) + np.array([kw.get("x", 0), kw.get("y", 0)]), im.size, FW)
+                           for n in (a, b, c)]
+                    dr.line(pts, fill="#ffffff", width=3)
+                    for q in pts:
+                        dr.ellipse([q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7], fill="#35e0ff", outline="#0b2a3a", width=2)
             px, py = cast._to_px((x, y - 0.35), im.size, FW)
             dr.text((px, py), name, fill="#cfd6ff", font=small, anchor="ma")
     out = path.replace(".png", ".jpg")

@@ -150,9 +150,9 @@ class Character:
         sh_half, hip_half = P["shoulder_half"] * (1 - 0.55 * turn), P["hip_half"] * (1 - 0.6 * turn)
         stance = P["stance_half"] * (1 - 0.72 * turn)       # quay 3/4: chân xa lệch về trước một chút
         A = self.A
-        ptilt = (A["pelvis_deg"] * p.get("weight", 0.0)) if A else 0.0     # hông bên chân trụ nhô lên
+        ptilt = (A.get("pelvis_deg", 0.0) * p.get("weight", 0.0)) if A else 0.0     # hông bên chân trụ nhô lên
         ppiv = np.array([0.0, 0.25])
-        org = np.array([p["hip_shift"] + (A["weight_shift"] * p.get("weight", 0.0) if A else 0.0),
+        org = np.array([p["hip_shift"] + (A.get("weight_shift", 0.0) * p.get("weight", 0.0) if A else 0.0),
                         P["hip_h"] - p["crouch"] - hip_half * abs(math.sin(math.radians(ptilt)))])
 
         def body(pt):
@@ -181,13 +181,13 @@ class Character:
             if A:
                 # Vai không phải bản lề cố định: quá 30 độ nâng tay thì đai vai xoay theo, điểm vai nhô lên và vào trong.
                 elev = abs((a0 + 90.0 + 180.0) % 360.0 - 180.0)
-                lift = A["shoulder_lift"] * float(np.clip((elev - 30.0) / 150.0, 0.0, 1.0))
+                lift = A.get("shoulder_lift", 0.0) * float(np.clip((elev - 30.0) / 150.0, 0.0, 1.0))
             s = chest((side * sh_half * (1 - 0.12 * lift), P["shoulder_y"] + 0.47 * sh_half * lift))
             e = s + d2(a0 + lean, P["upper_arm"])
             w = e + d2(a1 + lean, P["forearm"])
             wr = p.get("wrist_" + key)
             if wr is None:
-                wr = -side * A["wrist_rest"] if A else 0.0
+                wr = -side * A.get("wrist_rest", 0.0) if A else 0.0
             hand_dir = rot(unit(w - e), wr)
             dx, lift, toe = p["foot_" + key]
             hip = pelvis((side * hip_half, P["hip_joint_y"]))
@@ -295,7 +295,7 @@ class Character:
         fringe_pts = gk.smooth(head(fringe), closed=True, step=0.03)
         brim_pts = gk.smooth(head([(-0.98, 0.30), (-0.50, 0.24), (0.0, 0.22), (0.50, 0.24), (0.98, 0.30), (0.96, 0.56),
                                    (0.50, 0.50), (0.0, 0.48), (-0.50, 0.50), (-0.96, 0.56)]), closed=True)
-        if self.A:
+        if self.A and "arm_up" in self.A:
             flex = {k: abs(_wrap(p["arm_" + k][1] - p["arm_" + k][0])) for k in J}
             arm_poly = {k: limb_prof(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], self.A["arm_up"], self.A["arm_fo"],
                                      bump=self.A["elbow_bump"] * float(np.clip((flex[k] - 45.0) / 60.0, 0.0, 1.0)))
@@ -333,7 +333,7 @@ class Character:
             ang = math.atan2(dirv[1], dirv[0])
             hand_col = hands.get("colour", "skin")
             thumb_pts = None
-            if self.A:
+            if self.A and self.A.get("hand") != "mitten":
                 # Bàn tay có cấu trúc: lòng bàn tay hẹp ở cổ tay, rộng ở khớp ngón; ngón cái mọc từ góc dưới phía xương quay.
                 hd = j["hand_dir"]
                 hn = np.array([-hd[1], hd[0]])
@@ -384,7 +384,7 @@ class Character:
         # ---- chân: đùi và ống chân cứng, gối do IK đặt; rồi tất, giày
         for key in ("f", "n"):                                  # chân xa vẽ trước, chân gần đè lên
             j = J[key]
-            leg = limb_prof(j["hip"], j["knee"], j["ankle"], self.A["leg_up"], self.A["leg_fo"]) if self.A else \
+            leg = limb_prof(j["hip"], j["knee"], j["ankle"], self.A["leg_up"], self.A["leg_fo"]) if self.A and "leg_up" in self.A else \
                 limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
             pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
             pen.cast(low_pts, leg, GAPS["coat_legs"], legs.get("colour", "skin"))
@@ -453,7 +453,7 @@ class Character:
                     pen.shape(gk.smooth(rot(cf - piv, -j["toe"]) + base, closed=True, step=0.03), feet["cuff"], shade_w=0.04,
                               lw=0.9)
 
-        if self.A:                              # cổ: một khối riêng, hẹp hơn cằm, nối ngực với đầu
+        if self.A and "neck_r" in self.A:       # cổ: một khối riêng, hẹp hơn cằm, nối ngực với đầu
             nk = tube([chest((0.0, P["neck_y"] - 0.10)), sk["head_c"] - unit(sk["head_c"] - sk["neck"]) * P["head_ry"] * 0.55],
                       [self.A["neck_r"] * 1.08, self.A["neck_r"]])
             pen.shape(nk, "skin", shade_w=0.07)
