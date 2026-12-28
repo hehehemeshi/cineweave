@@ -1,4 +1,4 @@
-# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2, s2-1, s2-2, s2-3, s3-1 và s3-2)
+# CineWeave × Blender (thử nghiệm, cảnh s1-1, s1-2, s2-1, s2-2, s2-3, s3-1, s3-2 và s3-3)
 
 Mục tiêu: hoạt hình 2D, tranh chỉ vẽ **một lần** bằng model ảnh mã nguồn mở, sau đó dùng lại ở mọi cảnh.
 Blender lo bố cục, máy quay và ghép lớp.
@@ -13,6 +13,7 @@ Phim mẫu, đều 1080×1920, 60 hình/giây, có giọng đọc, phụ đề, 
 - `samples/s2-3_truyen-tranh.mp4`: cả cảnh s2-3 (nửa đêm Gerwin lẻn vào tháp rồi bị bắt, 194 giây, 10 shot).
 - `samples/s3-1_truyen-tranh.mp4`: cả cảnh s3-1 (đêm thứ hai mươi chín, Odric bỏ thuốc trước mắt Ermyn, 165 giây, 10 shot).
 - `samples/s3-2_truyen-tranh.mp4`: cả cảnh s3-2 (buổi sáng thứ ba mươi trong đại sảnh, Odric bị vạch mặt, cậu bé được cứu, 191 giây, 11 shot).
+- `samples/s3-3_truyen-tranh.mp4`: cả cảnh s3-3, cảnh kết của truyện (về nhà, mộ của Wynna, lời xin tha thứ, trao gươm, hoàng hôn, 161 giây, 10 shot; kèm tóm tắt đầu và lời kết là 197 giây).
 
 | Phần | Cách làm |
 |---|---|
@@ -40,6 +41,7 @@ Giới hạn hiện nay:
 - Chưa có nhạc và tiếng động: phim chỉ có giọng đọc. Kịch bản có ghi tiếng động cho từng shot nên phim có những quãng không có tiếng (dài nhất ở lúc đánh nhau của s1-2 và lúc Gerwin lên đường ở s2-1).
 - Ở s2-3, lúc hai người ôm nhau thì không thấy cái rìu, trước và sau đó Gerwin vẫn cầm. Ragnald tuyên án bằng hai bản vẽ có sẵn (`ragnald_bag`, `ragnald_order`).
 - Ở s3-2, mái tóc bạc cùng màu giấy của Odric bị thủng khi tách nền thì lấp lại theo đường viền (`locks` trong `comic_retouch.py`); miệng gào giữa râu bạc khép lại bằng cách phủ râu (`bearded`), nụ cười của Wulfric vẽ bằng nét.
+- Ở s3-3, chỗ model vẽ sai được ghép lại từ các hình đã duyệt (`gift`, `hands`, `stand` trong `comic_retouch.py`): chuôi gươm, cái bắt tay bằng tay lành của Gerwin, dây treo tay. Tên trên bia mộ và thánh giá của nhà nguyện vẽ bằng mã (`chapel` trong `comic_plates.py`).
 - Ở s3-1, Fell ngóc đầu là thân vẽ mới ghép đầu của `fell_sit`; cậu bé nằm yếu là bản vẽ cậu ngủ, mắt vẽ hé bằng mã (bảng `WAKE`).
 
 ## Hướng trước: sách tranh (giữ lại để tham khảo)
