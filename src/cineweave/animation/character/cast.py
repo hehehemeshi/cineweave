@@ -149,6 +149,8 @@ class Character:
         pen = char.Pen(drawing, light, xf, scale=scale, seed=seed, boil_amp=boil_amp, line=self.spec.get("line", 0.024))
         if sh and sh.get("tier2"):
             pen.tier2 = (sh["tier2"]["width"], sh["tier2"]["mul"])
+        if self.A and self.A.get("kid"):
+            pen.shade_scale = self.A["kid"].get("shade", 0.5)
         return pen
 
     # ------------------------------------------------------------ dáng
@@ -325,6 +327,7 @@ class Character:
         else:
             arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
 
+        KID = bool(self.A and self.A.get("kid"))
         # ---- tóc phía sau
         back = np.array(self.H["back"], float)
         wb = np.clip(-(back[:, 1] - 0.1) / 1.1, 0.0, 1.0) ** 1.5              # ngọn tóc (dưới) trễ, đỉnh đầu không
@@ -368,20 +371,34 @@ class Character:
                 thumb_pts = gk.smooth(loc(thumb), closed=True, step=0.02)
                 pen.shape(thumb_pts, hand_col, shade_w=0.0, lw=0.8)
                 ang = math.atan2(hd[1], hd[0])
+            elif KID and (p.get("hand_" + key) == "open" or (p.get("hand_" + key) is None and m[1] > j["shoulder"][1] + 0.12)):
+                # Bàn tay mở (vẫy, giơ cao): lòng bàn tay tròn, bốn ngón xoè như nan quạt và ngón cái ở phía trong
+                r0 = P["hand_r"][0]
+                parts = [Polygon(gk.ellipse(m[0], m[1], r0 * 0.92, r0 * 0.86, n=28, rot=ang)).buffer(0)]
+                for a_ in (-36.0, -12.0, 12.0, 36.0):
+                    fd = rot(dirv, a_)
+                    parts.append(Polygon(tube([m + fd * r0 * 0.5, m + fd * r0 * (1.55 - 0.12 * abs(a_) / 36.0)], [r0 * 0.30, r0 * 0.27])).buffer(0))
+                td = rot(dirv, 82.0 * j["side"])
+                parts.append(Polygon(tube([m + td * r0 * 0.4, m + td * r0 * 1.25], [r0 * 0.32, r0 * 0.28])).buffer(0))
+                g_ = unary_union(parts).buffer(0.012).buffer(-0.012)
+                mit = gk.resample(np.asarray(g_.exterior.coords)[:-1], 0.02, closed=True)
+                thumb_pts = mit                                                   # đã có ngón cái trong hình
             else:
                 mit = gk.ellipse(m[0], m[1], P["hand_r"][0], P["hand_r"][1], n=40, rot=ang)
-            pen.shape(mit, hand_col, shade_w=0.07, round_=True)
+            pen.shape(mit, hand_col, shade_w=0.07, round_=not KID)
             shaded(mit, hand_col)
             cuff_pts = None
             if sleeves.get("cuff"):
-                c0 = w - dirv * 0.10
-                cuff = np.array([c0 - nv * 0.19, c0 + nv * 0.19, c0 + nv * 0.19 + dirv * 0.16, c0 - nv * 0.19 + dirv * 0.16])
+                cw_, cl_ = (P["arm_r"][2] + 0.03, 0.09) if KID else (0.19, 0.16)   # kid: cổ tay áo ôm sát, không phải vòng to
+                c0 = w - dirv * (0.05 if KID else 0.10)
+                cuff = np.array([c0 - nv * cw_, c0 + nv * cw_, c0 + nv * cw_ + dirv * cl_, c0 - nv * cw_ + dirv * cl_])
                 cuff_pts = gk.smooth(cuff, closed=True, step=0.03)
                 pen.cast(cuff_pts, mit, GAPS["cuff_mitt"], hand_col)
             if thumb_pts is None:
-                tb = m + nv * (-0.17 * j["side"]) - dirv * 0.02                 # ngón cái, phía trong
-                pen.shape(gk.ellipse(tb[0], tb[1], 0.085, 0.07, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
-            else:                                                               # nếp gập mặt trong khuỷu
+                ks = P["hand_r"][0] / 0.19
+                tb = m + nv * (-0.17 * ks * j["side"]) - dirv * 0.02            # ngón cái, phía trong
+                pen.shape(gk.ellipse(tb[0], tb[1], 0.085 * ks, 0.07 * ks, n=20, rot=ang), hand_col, shade_w=0.0, lw=0.8)
+            elif not KID:                                                       # nếp gập mặt trong khuỷu
                 fx = abs(_wrap(p["arm_" + key][1] - p["arm_" + key][0]))
                 if fx > 40.0:
                     inner = unit(unit(j["shoulder"] - e) + unit(w - e))
@@ -391,6 +408,14 @@ class Character:
             if cuff_pts is not None:
                 pen.shape(cuff_pts, sleeves["cuff"], shade_w=0.05)
                 shaded(cuff_pts, sleeves["cuff"])
+            if KID and under is None and sleeves.get("length") != "short" and sleeves.get("colour") == torso.get("colour", "coat"):
+                # Tay áo liền với thân áo: một mảng màu không viền phủ lên chỗ nối, xoá nét viền của gốc tay nằm trong thân,
+                # nên vai là một đường dốc liền từ cổ xuống tay chứ không phải một ống tay dán vào thân.
+                s_ = j["shoulder"]
+                inn = unit(chest((0.0, P["shoulder_y"] - 0.22)) - s_)
+                r_ = P["arm_r"][0]
+                patch = tube([s_ + inn * r_ * 0.15, s_ + inn * r_ * 1.5], [r_ * 0.80, r_ * 0.95])
+                pen.shape(patch, sleeves["colour"], shade=False, line=False)
             return m, dirv
 
         def far_arm():

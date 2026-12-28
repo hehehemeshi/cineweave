@@ -269,6 +269,9 @@ class Pen:
         if self.sil is not None:
             self.sil.append(np.asarray(w, float))
         gk.stroke(self.d, w, material=self.fillmat, cyclic=True, fill_color=color or self.light.lit(name))
+        shade_w *= getattr(self, "shade_scale", 1.0)             # hồ sơ "kid": bóng mỏng, gần như tô phẳng
+        if getattr(self, "shade_scale", 1.0) < 1.0 and round_ and name not in ("skin", "hair"):
+            round_, shade_w = False, 0.09 * self.shade_scale           # quần áo: một dải bóng hẹp ở mép khuất, không phải nửa thân tối
         if shade and shade_w > 0:
             if round_:
                 c = terminator(pts, self.light, flat)
