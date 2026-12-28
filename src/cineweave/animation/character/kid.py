@@ -21,7 +21,7 @@ from shapely.ops import unary_union
 
 from cineweave.animation.core import gpkit as gk
 
-POSE = dict(arm_l=(-70.0, -84.0, "relaxed"), arm_r=(-70.0, -84.0, "relaxed"), mouth="open")
+POSE = dict(arm_l=(-76.0, -83.0, "relaxed"), arm_r=(-76.0, -83.0, "relaxed"), mouth="open")
 _M = {}
 
 
@@ -144,8 +144,8 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     lr = pen.r
 
     # ---------- 1. tóc sau (khối tóc to hơn mặt; bob ôm vào ngang cằm, đuôi nhọn)
-    half = seg((0.0, 3.965), (0.27, 3.945), (0.52, 3.86), (0.74, 3.68), (0.88, 3.42), (0.945, 3.10), (0.955, 2.80), (0.925, 2.57), (0.84, 2.415),
-               (0.72, 2.375), (0.61, 2.435))
+    half = seg((0.0, 3.965), (0.26, 3.945), (0.49, 3.865), (0.69, 3.69), (0.82, 3.43), (0.875, 3.10), (0.885, 2.80), (0.865, 2.60), (0.80, 2.455),
+               (0.70, 2.405), (0.61, 2.45))
     outer = np.vstack([mirror(half)[:-1], half])                       # từ đuôi tóc trái, vòng qua đỉnh, tới đuôi tóc phải
     pen.fill(ring(outer), C["hair"])
 
@@ -187,94 +187,115 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         sg = 1.0 if k % 2 else -1.0
         strip = Polygon([(xs0[k], y0), (xs0[k] + 0.03 * sg, y0), (xs1[k] + 0.065 * sg, y1 - 0.04), (xs1[k], y1 - 0.04)])
         pen.fill(strip.intersection(sk.buffer(-lr * 0.9)), C["skirt_shade"], outline=False)
-        pen.line([(xs0[k], y0 - 0.02), (xs1[k], y1 + (0.014 if k % 2 == 0 else -0.022))], 0.8, smooth=False)
+        pen.line([(xs0[k], y0 - 0.02), (xs1[k], y1 + (0.014 if k % 2 == 0 else -0.022))], 0.65, smooth=False)
 
     # ---------- 4. tay áo (sau thân) và thân quả lê: tô riêng, viền chung một khối nên vai không có nét
     sx, sy = S["shoulder"]
     ar = S["arm_r"]
-    arms = {}
-    for key, j in J.items():
-        U, F = _arm(j, ar)
-        arms[key] = (U, F, unary_union([U, F]))
-        pen.fill(arms[key][2], C["top"], outline=False)
-        pen.shade(arms[key][2].buffer(lr), C["top_shade"], -0.05, 0.04)
     tw, th = S["torso"]
-    nk = np.array([0.12, sy + 0.25])
-    dv = np.array([sx, sy]) - nk                                       # đường vai: tiếp tuyến từ chân cổ tới khối vai của tay áo
+    ny, cw = S.get("neck_y", sy + 0.32), S.get("chest", tw - 0.11)
+    nk = np.array([0.125, ny])
+    dv = np.array([sx, sy]) - nk                                       # đường vai dốc: tiếp tuyến từ chân cổ tới khối vai của tay áo
     L, r_t = np.linalg.norm(dv), ar[0] - lr * 0.3
     ang = math.atan2(dv[1], dv[0]) + math.asin(min(0.999, r_t / L))
     tp = nk + np.array([math.cos(ang), math.sin(ang)]) * math.sqrt(max(L * L - r_t ** 2, 1e-6))
-    side_r = seg(tp, (sx + 0.01, sy), (tw - 0.05, sy - 0.16), (tw - 0.04, th + 0.44), (tw - 0.012, th + 0.24), (tw, th + 0.12), (tw - 0.035, th + 0.04),
+    side_r = seg(tp, (sx - 0.01, sy), (cw, sy - 0.15), (cw + (tw - cw) * 0.62, th + 0.36), (tw - 0.006, th + 0.2), (tw, th + 0.12), (tw - 0.035, th + 0.04),
                  (tw * 0.55, th + 0.012), (0.0, th))
     half = np.vstack([[nk], side_r])
     torso = ring(mirror(half)[:-1], half)
     tg = Polygon(torso).buffer(0)
+    arms = {}
+    for key, j in J.items():
+        U, F = _arm(j, ar)
+        arms[key] = (U, F, unary_union([U, F]))
+    # một khối chung: góc lõm (nách, mặt trong khuỷu, tam giác hở khi chống hông) được bo tròn
+    mass = unary_union([tg] + [a[2] for a in arms.values()]).buffer(0.02).buffer(-0.032).buffer(0.012)
+    for part in [a[2] for a in arms.values()] + [mass.difference(unary_union([tg] + [a[2] for a in arms.values()]))]:
+        pen.fill(part, C["top"], outline=False)                         # tô từng mảnh: khoảng hở giữa tay và thân vẫn là nền
+    for key, j in J.items():
+        A = arms[key][2]
+        V = A.difference(tg)                                               # phần tay áo lộ ra ngoài thân
+        # tông tối, hai bên như nhau: dải sát mép thân từ nách xuống, và mặt dưới ống tay
+        tone = unary_union([V.difference(affinity.translate(V, j["side"] * 0.065, 0.0)).intersection(box(-9, 0, 9, sy - 0.08)),
+                            A.difference(affinity.translate(A, 0.0, 0.065))])
+        pen.fill(V.buffer(-lr * 0.5).intersection(tone).intersection(mass).buffer(-0.018).buffer(0.018), C["top_shade"], outline=False)
     pen.fill(torso, C["top"], outline=False)
-    pen.shade(tg.buffer(lr), C["top_shade"], -0.03, 0.07)
-    mass = unary_union([tg] + [a[2] for a in arms.values()]).buffer(0.012).buffer(-0.024).buffer(0.012)
+    pen.fill(tg.buffer(-lr * 0.5).intersection(box(-9, 0, 9, th + 0.062)), C["top_shade"], outline=False)       # nửa dưới bo gấu
     pen.rim(mass)
     hide = unary_union([a[2].intersection(box(-9, sy - 0.06, 9, 9)).buffer(lr) for a in arms.values()])
     for ln in _lines(LineString(np.vstack([torso, torso[:1]])).difference(hide).intersection(mass.buffer(-lr * 1.5))):
-        pen.line(ln, 1.0, smooth=False)                                # mép thân từ nách xuống: nét ngăn tay áo với thân
-    pen.line([(-tw + 0.035, th + 0.128), (0.0, th + 0.098), (tw - 0.035, th + 0.128)], 0.8)                      # bo gấu áo
+        ln = ln if ln[0][1] > ln[-1][1] else ln[::-1]
+        pen.line(ln, 1.0, smooth=False, taper=(0.1, 1.0))             # mép thân từ nách xuống: nét ngăn tay áo với thân, thon dần ở nách
+    pen.line([(-tw + 0.004, th + 0.13), (-tw * 0.5, th + 0.106), (0.0, th + 0.098), (tw * 0.5, th + 0.106), (tw - 0.004, th + 0.13)], 0.75)   # bo gấu áo
 
     # ---------- 6. cẳng tay nằm trước thân khi bàn tay đặt lên thân (chống hông)
     def forearm_front(key):
         U, F, _ = arms[key]
         pen.fill(F, C["top"])
-        pen.shade(F, C["top_shade"])
+        pen.fill(F.buffer(-lr * 0.5).difference(affinity.translate(F, 0.0, 0.07)), C["top_shade"], outline=False)
         pen.fill(F.buffer(lr * 1.6).intersection(U.buffer(-lr * 1.2)), C["top"], outline=False)                   # xoá nét ở khuỷu
 
-    raised = [key for key, j in J.items() if j["wrist"][1] > sy + 0.22]      # tay giơ cao: cẳng tay và bàn tay vẽ sau cùng, nằm trước tóc
+    raised = [key for key, j in J.items() if j["wrist"][1] > sy + 0.3]      # tay giơ cao: cẳng tay và bàn tay vẽ sau cùng, nằm trước tóc
     for key, j in J.items():
-        if tg.buffer(0.1).contains(Point(*j["hand"])):
+        if tg.buffer(-0.1).contains(Point(*j["hand"])):                  # chỉ khi bàn tay nằm hẳn trên thân (ôm bụng, đặt lên ngực)
             forearm_front(key)
 
-    # ---------- 7. cổ và cổ áo lá sen
-    pen.fill(np.array([(-0.115, sy + 0.40), (0.115, sy + 0.40), (0.115, sy + 0.17), (-0.115, sy + 0.17)]), C["skin_shade"])
-    for side in (-1, 1):
-        col = seg((0.0, sy + 0.20), (0.09, sy + 0.245), (0.22, sy + 0.238), (0.30, sy + 0.18), (0.285, sy + 0.095), (0.19, sy + 0.06), (0.08, sy + 0.095),
-                  (0.0, sy + 0.20)) * [side, 1.0]
-        pen.fill(ring(col), C["collar"])
+    # ---------- 7. cổ ngắn (tông tối: bóng cằm) và cổ áo lá sen, có bóng đổ xuống áo
+    cy = ny - 0.045
+    pen.fill(np.array([(-0.115, ny + 0.25), (0.115, ny + 0.25), (0.115, ny - 0.13), (-0.115, ny - 0.13)]), C["skin_shade"])
+    cols = [ring(seg((0.0, cy), (0.09, cy + 0.045), (0.21, cy + 0.035), (0.285, cy - 0.03), (0.275, cy - 0.115), (0.185, cy - 0.15), (0.08, cy - 0.11),
+                     (0.0, cy)) * [side, 1.0]) for side in (-1, 1)]
+    cg = unary_union([Polygon(q).buffer(0) for q in cols])
+    pen.fill(affinity.translate(cg, 0.0, -0.045).buffer(0.01).intersection(tg.buffer(-lr * 0.5)).difference(cg), C["top_shade"], outline=False)
+    for q in cols:
+        pen.fill(q, C["collar"])
+        pen.shade(Polygon(q).buffer(0), C["collar_shade"], 0.0, 0.03)
 
     # ---------- 8. bàn tay rồi bo tay áo
     def hand(key):
         j = J[key]
         fd, side, w = j["dir"], j["side"], j["wrist"]
         fn = np.array([-fd[1], fd[0]])
-        d = _rot(fd, -36.0 * side) if j["kind"] == "fist" else fd           # nắm tay chống hông: gập cổ tay vào trong
+        d = _rot(fd, -30.0 * side) if j["kind"] == "fist" else fd           # nắm tay chống hông: gập cổ tay vào trong
         nrm = np.array([-d[1], d[0]])
         nin = nrm if nrm[0] * -side + 0.3 * nrm[1] > 0 else -nrm            # phía ngón cái: hướng vào thân
         ang_d = math.degrees(math.atan2(d[1], d[0]))
         if j["kind"] == "open":
             # bàn tay xoè: lòng bàn tay, bốn ngón là bốn ống tròn đầu xoè nhẹ, ngón cái tách hẳn; kẽ ngón là nét kéo vào lòng bàn tay
             sg = 1.0 if nin is nrm else -1.0
-            c = w + d * 0.10
-            parts, ends = [_ell(c, 0.105, 0.102, ang_d)], []
-            for off, a_, ln in ((0.074, 19.0, 0.150), (0.026, 5.0, 0.172), (-0.024, -9.0, 0.158), (-0.070, -25.0, 0.122)):
+            c = w + d * 0.11
+            palm = _ell(c, 0.118, 0.115, ang_d)
+            parts, ends = [palm], []
+            for off, a_, ln in ((0.083, 18.0, 0.165), (0.029, 5.0, 0.19), (-0.027, -9.0, 0.175), (-0.079, -24.0, 0.135)):
                 f = _rot(d, a_ * sg)
-                b0_ = c + nin * off + d * 0.07
+                b0_ = c + nin * off + d * 0.08
                 ends.append((b0_, b0_ + f * ln, f))
-                parts.append(LineString([b0_ - f * 0.03, b0_ + f * ln]).buffer(0.035, 12))
-            t = _rot(d, 62.0 * sg)
-            tb = c + nin * 0.085 - d * 0.045
-            parts.append(LineString([tb, tb + t * 0.125]).buffer(0.04, 12))
+                parts.append(LineString([b0_ - f * 0.03, b0_ + f * ln]).buffer(0.038, 12))
+            t = _rot(d, 52.0 * sg)
+            tb = c + nin * 0.092 - d * 0.05
+            parts.append(LineString([tb, tb + t * 0.135]).buffer(0.043, 12))
             pen.fill(unary_union(parts).buffer(0.006).buffer(-0.004), C["skin"])
+            pen.fill(palm.buffer(-lr * 1.2).difference(affinity.translate(palm, 0.0, 0.04)), C["skin_shade"], outline=False)
             for (b1, t1, f1), (b2, t2, f2) in zip(ends[:-1], ends[1:]):
                 bis = (f1 + f2) / np.linalg.norm(f1 + f2)
                 h = np.linalg.norm(t2 - t1) / 2
-                top = (t1 + t2) / 2 + bis * (math.sqrt(max(0.035 ** 2 - h * h, 0.0)) - 0.006)
-                pen.line([top, (b1 + b2) / 2 + bis * 0.035], 0.6, smooth=False)
-            pen.line([c - d * 0.02 + nin * 0.035, c + d * 0.03 + nin * 0.06], 0.6, smooth=False)                  # nếp gan bàn tay
+                top = (t1 + t2) / 2 + bis * (math.sqrt(max(0.038 ** 2 - h * h, 0.0)) - 0.006)
+                pen.line([top, (b1 + b2) / 2 + bis * 0.03], 0.6, smooth=False)
+            pen.line([c - d * 0.055 + nin * 0.03, c - d * 0.01 + nin * 0.012, c + d * 0.045 + nin * 0.03], 0.6)   # nếp gan bàn tay: cung ngắn từ kẽ ngón cái
         else:
-            c = w + fd * 0.03 + d * 0.085
-            mitt = unary_union([_ell(c, 0.13, 0.096, ang_d), _ell(c + nin * 0.082 + d * 0.005, 0.072, 0.04, ang_d + (12.0 if nin is nrm else -12.0))])
-            pen.fill(mitt.buffer(0.012).buffer(-0.012), C["skin"])
-            for k_ in ((-0.045, 0.012, 0.062) if j["kind"] == "fist" else (-0.03, 0.03)):
-                q = c + d * 0.116 - nin * (k_ + 0.01)
-                pen.line([q, q - d * 0.075], 0.65, smooth=False)                                                  # kẽ ngón
+            c = w + fd * 0.035 + d * 0.09
+            fist = j["kind"] == "fist"
+            palm = _ell(c, 0.142, 0.118 if fist else 0.112, ang_d)
+            t0, t1 = c + nin * 0.086 - d * 0.05, c + nin * 0.104 + d * 0.055
+            mitt = unary_union([palm, LineString([t0, t1]).buffer(0.041, 12)]).buffer(0.006).buffer(-0.003)      # ngón cái: một ụ ở phía trong
+            pen.fill(mitt, C["skin"])
+            pen.fill(mitt.buffer(-lr * 1.2).difference(affinity.translate(mitt, 0.0, 0.04)), C["skin_shade"], outline=False)
+            pen.line([c + nin * 0.066 + d * 0.085, c + nin * 0.052 + d * 0.02, c + nin * 0.05 - d * 0.04], 0.6)    # mép ngón cái đè lên lòng bàn tay
+            for k_ in ((-0.02, 0.03, 0.078) if fist else (0.03, 0.075)):
+                q = c + d * (0.142 - 1.6 * k_ * k_ / 0.118) - nin * k_
+                pen.line([q, q - d * 0.07], 0.6, smooth=False)                                                    # kẽ ngón
         c0 = w - fd * 0.045
-        hw, hl = ar[2] + 0.004, 0.046
+        hw, hl = ar[2] - 0.004, 0.044
         cuff = Polygon([c0 - fn * hw - fd * hl, c0 + fn * hw - fd * hl, c0 + fn * hw + fd * hl, c0 - fn * hw + fd * hl]).buffer(-0.022).buffer(0.022)
         pen.fill(cuff, C["top"])
         pen.shade(cuff, C["top_shade"])
@@ -293,7 +314,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         pen.fill(_ell(e, 0.122, 0.195), C["eye"], outline=False)
         pen.fill(_ell(e + (0.022, 0.082), 0.05, 0.056), "#ffffff", outline=False)
         pen.fill(_ell(e + (-0.045, -0.092), 0.025, 0.025), C["eye_light"], outline=False)
-        lid = [e + (-0.142 * side, 0.088), e + (-0.085 * side, 0.172), e + (0.0, 0.203), e + (0.092 * side, 0.168), e + (0.175 * side, 0.082)]
+        lid = [e + (-0.12 * side, 0.108), e + (-0.072 * side, 0.176), e + (0.0, 0.203), e + (0.092 * side, 0.168), e + (0.178 * side, 0.084)]
         pen.line(lid, 1.55, colour=C["eye"], taper=(0.3, 0.3))             # mí trên: nằm sát đỉnh mắt, hai đầu thon, dài hơn về khoé ngoài
     pen.line([(0.02, ey - 0.20), (0.045, ey - 0.215)], 1.0, colour=C["skin_line"], smooth=False)                  # mũi
     my = ey - 0.30
@@ -307,7 +328,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
 
     # ---------- 10. tóc trước: mái chia lọn nhọn và hai lọn ôm má, liền một mảng hình móng ngựa với viền ngoài
     # mái chải lệch về một phía: mỗi lọn là một dấu phẩy, cạnh dài phồng xuống mặt, cạnh ngắn lõm vào tóc nên đầu lọn nhọn
-    bang = [(0.705, 3.00), (0.63, 3.27), (0.49, 3.13), (0.40, 3.41), (-0.05, 3.13), (-0.15, 3.38), (-0.52, 3.14), (-0.60, 3.26), (-0.705, 3.00)]
+    bang = [(0.74, 3.00), (0.64, 3.29), (0.50, 3.16), (0.40, 3.43), (-0.03, 3.16), (-0.14, 3.39), (-0.50, 3.17), (-0.60, 3.29), (-0.74, 3.00)]
     locks = []
     for k, (a_, b_) in enumerate(zip(bang[:-1], bang[1:])):
         a_, b_ = np.array(a_), np.array(b_)
@@ -315,11 +336,24 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         down = np.array([-t[1], t[0]]) if -t[0] < 0 else np.array([t[1], -t[0]])          # pháp tuyến chĩa xuống mặt
         short = b_[1] > a_[1] and 0 < k < len(bang) - 2
         locks.append(seg(a_, (a_ + b_) / 2 + down * (-0.10 if short else 0.12) * np.linalg.norm(b_ - a_), b_))
-    front = ring(outer, seg((0.61, 2.435), (0.65, 2.60), (0.695, 2.82), (0.705, 3.00)), *locks, seg((-0.705, 3.00), (-0.695, 2.82), (-0.65, 2.60), (-0.61, 2.435)))
-    pen.fill(front, C["hair"])
+    front = ring(outer, seg((0.61, 2.45), (0.65, 2.60), (0.70, 2.82), (0.74, 3.00)), *locks, seg((-0.74, 3.00), (-0.70, 2.82), (-0.65, 2.60), (-0.61, 2.45)))
+    face_g = Polygon(ring(fh, mirror(fh))).buffer(0)
+    # dưới thái dương mép tóc đi đúng theo viền mặt, nên má vẫn tròn và lộ ra trước tóc
+    fg = Polygon(front).buffer(0).difference(face_g.intersection(box(-9, 0, 9, 3.0))).buffer(-0.004).buffer(0.004)
+    pen.fill(affinity.translate(fg, 0.012, -0.05).intersection(face_g.buffer(-lr * 0.9)).difference(fg), C["skin_shade"], outline=False)   # bóng mái tóc đổ lên trán
+    pen.fill(fg, C["hair"])
+    low = box(-9, 0, 9, 2.97)
+    pen.fill(fg.buffer(-lr * 0.6).intersection(low).intersection(unary_union([face_g.buffer(0.06), fg.difference(affinity.translate(fg, 0.0, 0.075))])),
+             C["hair_shade"], outline=False)                                # tông tối: dải tóc sát má và mép dưới
+    for q in ([(0.40, 3.43), (0.425, 3.55), (0.49, 3.65)], [(-0.14, 3.39), (-0.12, 3.50), (-0.06, 3.59)], [(0.64, 3.29), (0.665, 3.38), (0.70, 3.45)]):
+        pen.line(q, 0.7, taper=(1.0, 0.15))                                 # nét lọn tóc chạy từ khe mái lên
+    hg = Polygon(ring(outer)).buffer(0)
+    band = hg.buffer(-0.085).difference(hg.buffer(-0.143))                   # dải bóng chạy theo viền đầu
+    for bx in (box(-0.95, 3.20, -0.5, 3.50), box(-0.95, 3.09, -0.5, 3.15), box(0.42, 3.50, 0.95, 3.74), box(0.5, 3.385, 0.95, 3.44)):
+        pen.fill(band.intersection(bx).buffer(-0.02).buffer(0.02), C["hair_light"], outline=False)
     for side in (-1, 1):                                                # lông mày vẽ trên tóc, cong hiền
         e = np.array([side * ex, ey])
-        pen.line([e + (-0.07 * side, 0.288), e + (0.02 * side, 0.308), e + (0.105 * side, 0.282)], 1.05, taper=(0.2, 0.2))
+        pen.line([e + (-0.075 * side, 0.262), e + (0.02 * side, 0.286), e + (0.112 * side, 0.256)], 1.5, taper=(0.35, 0.35))
     for key in raised:
         forearm_front(key)
         hand(key)
@@ -328,7 +362,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         pen.fill(blob, C["hair_light"], outline=False)
 
     # ---------- 11. nơ
-    b0 = np.array(S.get("bow", [-0.50, 3.80]))
+    b0 = np.array(S.get("bow", [-0.57, 3.83]))
     place = lambda pts, sgn: np.array([_rot(q, 16.0) for q in np.asarray(pts, float) * [sgn, 1.0]]) + b0
     for sgn in (-1, 1):
         loop = ring(seg((0.0, 0.03), (0.13, 0.15), (0.27, 0.15), (0.30, 0.0), (0.26, -0.14), (0.12, -0.13), (0.0, -0.03)))

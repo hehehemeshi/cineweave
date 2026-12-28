@@ -12,8 +12,8 @@ from cineweave.animation import paths
 from cineweave.animation.character import kid
 from cineweave.animation.core import gpkit as gk
 
-POSES = [{}, dict(arm_r=(18.0, 40.0, "open")), dict(arm_l=(22.0, 44.0, "open"), arm_r=(22.0, 44.0, "open")),
-         dict(arm_l=(-40.0, -115.0, "fist"), arm_r=(-40.0, -115.0, "fist"))]
+POSES = [{}, dict(arm_r=(26.0, 48.0, "open")), dict(arm_l=(30.0, 54.0, "open"), arm_r=(24.0, 46.0, "open")),
+         dict(arm_l=(-38.0, -116.0, "fist"), arm_r=(-38.0, -116.0, "fist"))]
 BG = "#f4ecd9"
 
 
@@ -28,7 +28,13 @@ def main(cid="sao_kid", out=None):
     gk.render_still(png)
     im = Image.open(png).convert("RGB")
     a = np.asarray(im).astype(int)
-    sil = np.where((np.abs(a - a[5, 5]).sum(axis=2) > 24)[..., None], 30, 245).astype(np.uint8).repeat(3, axis=2)
+    from scipy import ndimage
+    ink = np.abs(a - a[5, 5]).sum(axis=2) > 24
+    solid = ndimage.binary_fill_holes(ink)
+    lab, n = ndimage.label(solid & ~ink)                                     # lỗ màu nền bên trong hình
+    big = [k + 1 for k, area in enumerate(ndimage.sum(solid & ~ink, lab, range(1, n + 1))) if area >= 60]
+    solid &= ~np.isin(lab, big)                                              # lỗ lớn là khoảng hở thật (tam giác giữa tay chống hông và thân); lỗ vụn thì lấp
+    sil = np.where(solid[..., None], 30, 245).astype(np.uint8).repeat(3, axis=2)
     sheet = Image.new("RGB", (W, 2 * H))
     sheet.paste(im, (0, 0))
     sheet.paste(Image.fromarray(sil), (0, H))

@@ -2,39 +2,39 @@
  "kind": "kid_character",
  "id": "sao_kid",
  "name": "Sao",
- "version": 12,
+ "version": 13,
  "head_c": [
   0.0,
   3.14
  ],
  "head_r": [
-  0.94,
+  0.885,
   0.82
  ],
  "eye": [
   0.315,
-  2.89
+  2.86
  ],
  "shoulder": [
-  0.43,
-  2.03
+  0.44,
+  1.93
  ],
  "upper_arm": 0.38,
  "forearm": 0.36,
  "arm_r": [
-  0.175,
-  0.158,
-  0.14
+  0.15,
+  0.14,
+  0.125
  ],
  "hand_off": 0.105,
  "torso": [
-  0.47,
-  1.25
+  0.5,
+  1.3
  ],
  "skirt": [
   0.45,
   0.68,
-  1.38,
+  1.42,
   0.8
  ],
  "leg_x": 0.255,
@@ -54,7 +54,7 @@
   "skirt": "#6792d6",
   "skirt_shade": "#4f7ac2",
   "sock": "#ffffff",
-  "sock_shade": "#e9e4da",
+  "sock_shade": "#e2dbcf",
   "shoe": "#d9504a",
   "shoe_shade": "#b63a35",
   "shoe_light": "#f29a8c",
@@ -64,19 +64,22 @@
   "eye_light": "#b8917e",
   "blush": "#f8b9a8",
   "mouth": "#8f2d3a",
-  "tongue": "#f29191"
+  "tongue": "#f29191",
+  "hair_shade": "#5a3120",
+  "collar_shade": "#ece3cf"
  },
  "rules": [
   "Nhân vật nguyên bản của dự án: tóc bob nâu có mái chia lọn, nơ đỏ, áo len vàng cổ lá sen trắng, váy xanh xếp li, giày đỏ.",
-  "Dáng trẻ nhỏ là quả lê: vai hẹp dốc, rộng nhất ở gấu áo; không vai ngang, không thân hình thang.",
-  "Mặt hẹp hơn khối tóc; mắt ở 2/3 chiều cao đầu, hai mắt gần nhau; có cổ ngắn.",
-  "Tay áo nằm sau thân, vai liền khối; bàn tay thả lỏng, chỉ nắm khi chống hông.",
-  "Mỗi màu có một tông tối thứ hai ở chỗ cố định; một cỡ nét nâu ấm."
+  "Dáng trẻ nhỏ là quả lê: vai hẹp và dốc chừng 25-30 độ, thân rộng dần xuống gấu áo; không vai ngang, không thân hình hộp.",
+  "Khối tóc chỉ rộng hơn mặt một chút; má tròn lộ ra trước tóc; mắt ở 2/3 chiều cao đầu, hai mắt gần nhau; có cổ ngắn.",
+  "Tay áo nằm sau thân, vai liền khối, phần tay áo lộ ra bên thân rộng đều từ nách tới cổ tay; bàn tay rộng gần bằng bo tay áo và luôn có ngón cái.",
+  "Tay giơ lên vẽ trước tóc và không chạm tóc; chống hông thì nắm tay đặt ở cạnh eo, hở tam giác nền giữa tay và thân.",
+  "Mỗi màu có một tông tối thứ hai đặt đối xứng ở mặt dưới các khối (dưới cằm, dưới cổ áo, mặt dưới tay áo, sát nách, bo gấu); một cỡ nét nâu ấm, nét trong mảnh hơn nét viền."
  ],
  "measured_from_reference": {
-  "note": "Số đo cấu trúc trên ảnh tham khảo người dùng gửi, đơn vị = chiều cao toàn thân / 3.96. Chỉ là cách dựng, không phải thiết kế.",
+  "note": "Số đo cấu trúc trên ảnh tham khảo người dùng gửi, đơn vị = chiều cao toàn thân / 3.96. Chỉ là cách dựng, không phải thiết kế. sleeve_width và hair_width đo lại sau lượt chấm độc lập.",
   "face_width": 1.43,
-  "hair_width": 1.67,
+  "hair_width": 1.7,
   "eye_centre_from_top": 1.06,
   "eye_half_gap": 0.31,
   "eye_rx_ry": [
@@ -87,7 +90,7 @@
   "torso_half_width_chest": 0.42,
   "torso_half_width_hem": 0.46,
   "top_hem_y": 1.29,
-  "sleeve_width": 0.33,
+  "sleeve_width": 0.25,
   "hand_width": 0.21,
   "skirt_hem_y": 0.8,
   "leg_width": 0.33,
@@ -102,5 +105,7 @@
  "built_with": [
   "doc:constructional-drawing-style-spec",
   "doc:vision-critic-loop-and-agent-memory"
- ]
+ ],
+ "neck_y": 2.285,
+ "chest": 0.39
 }
