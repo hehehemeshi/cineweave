@@ -445,9 +445,10 @@ python turn.py render --pass colour --jobs 4 --force
   và khăn, vai và thân, tay và bàn tay, mặt và tóc) và "tỉ lệ thực hơn". Bản 3 (mới có khung tĩnh): hồ sơ `sao_film` +
   `winter_film`, đầu 0,84 (khoảng 7 đầu), vai liền thân, đai vai nhấc khi giơ tay, khăn dẹt lộ cổ có đầu khăn rủ trước
   ngực. Bản 4 (sau khi tự soi từng vùng bằng `studio/review.py`): đầu khăn chui ra từ dưới một nếp quấn thay cho cục
-  nút tròn, bỏ mảng bóng lạc trên bắp tay, thêm nếp kéo từ nách tay giơ. Bảng so: `samples/anime_greet_figure_v4.jpg`,
-  `samples/anime_greet_figure_v4_close.jpg`. Tự soi bản 4: cổ-khăn, vai-thân, ánh sáng đạt; tay-bàn tay và mặt-tóc
-  mình chấm CHƯA đạt. Video 60 fps trong `samples/` vẫn là bản 2. Bản 3 và bản 4 chưa được duyệt.
+  nút tròn, bỏ mảng bóng lạc trên bắp tay, thêm nếp kéo từ nách tay giơ. Bản 5: khuỷu tay có góc (`elbow_point`),
+  cẳng tay đầy hơn ở gần khuỷu. Bảng so: `samples/anime_greet_figure_v5.jpg`, `samples/anime_greet_figure_v5_close.jpg`.
+  Tự soi bản 5: cổ-khăn, vai-thân, tay, ánh sáng đạt; mặt-tóc để "chưa rõ" cho người duyệt quyết (mới chỉ thu nhỏ theo
+  đầu). Video 60 fps trong `samples/` vẫn là bản 2. Bản 3, 4, 5 chưa được duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,

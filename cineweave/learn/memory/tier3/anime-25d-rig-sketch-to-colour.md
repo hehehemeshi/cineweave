@@ -288,6 +288,9 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     - Sửa (bản 4, trang phục `winter_film` v2): `scarf_knot.kind = "wrap"`: không có cục nút, vòng khăn quấn ĐÈ lên gốc
       đầu khăn (vẽ lại phần vòng khăn phía trên một nếp chéo, nét nếp, bóng nếp); gốc tay chỉ nhận bóng khăn đổ xuống
       vai; `drag_folds`: ba nếp căng toả từ nách tay giơ về hàng khuy và đai, vẽ TRƯỚC khuy.
+    - Bản 5: vùng tay tự chấm trượt ở bản 4 ("ống tròn đều"). Khuỷu là chỗ ĐỔI KHỐI: `elbow_point` thêm một góc bo nhẹ ở
+      mặt ngoài khuỷu khi tay gập (hai chỏm tròn của hai khúc ống chỉ cho khuỷu tròn như ống nước), cẳng tay phình hơn ở
+      gần khuỷu rồi thuôn về cổ tay.
     - Bảng chuẩn lớn dần: mỗi lỗi người duyệt chê thành một câu hỏi mới trong vùng tương ứng. Hình 6 đầu cũ trượt 5 số
       đo (cao 6,0 đầu, vai 1,30 đầu, găng 0,54 đầu, tay không thuôn, cổ hẹp).
 

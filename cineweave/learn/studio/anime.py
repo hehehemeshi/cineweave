@@ -1186,11 +1186,24 @@ class Character:
             o = arm_out(a)
             # dải bóng dọc tay áo: thuôn về không ở vai, ở cổ tay và cả ở khuỷu (hai khúc quay hướng khác nhau nên bề rộng dải
             # bóng không khớp nhau ở khuỷu; cắt ngang ở đó thì thành một miếng chữ nhật)
+            ep = B.get("elbow_point", 0.0)
             if which == "upper":
                 g = so.limb2(a["S"], a["E"], r0, r1, o, bo=(0.034, 0.24), bi=(0.020, 0.62))
+                if ep:
+                    # Khuỷu là chỗ ĐỔI KHỐI chứ không phải ống uốn cong: tay gập thì mỏm khuỷu đội vải thành một góc ở mặt
+                    # ngoài (hai chỏm tròn của hai khúc ống gộp lại chỉ cho một khuỷu tròn như ống nước).
+                    E2, S2, W2 = a["E"][:2], a["S"][:2], a["W"][:2]
+                    uS = (S2 - E2) / max(np.linalg.norm(S2 - E2), 1e-6)
+                    uW = (W2 - E2) / max(np.linalg.norm(W2 - E2), 1e-6)
+                    bend = float(np.clip((1 + uS @ uW) / 1.2, 0, 1))
+                    if bend > 0.12:
+                        tip = E2 + o * r1 * (1.0 + ep * min(bend * 1.6, 1.0))
+                        wedge = so.poly(np.array([tip, E2 + uS * r1 * 1.25 + o * r1 * 0.80, E2 - o * r1 * 0.2,
+                                                  E2 + uW * r1 * 1.25 + o * r1 * 0.80]))
+                        g = unary_union([g, wedge.buffer(-0.022).buffer(0.022, 8)])      # góc khuỷu bo nhẹ, không nhọn như gai
                 dk = so.tube_dark(a["S"], a["E"], r0, r1, L, taper=(0.45, 0.32))
                 return g, dk.intersection(elbow_half(a, "upper")), "coat"
-            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.032, 0.18), bi=(0.016, 0.40))
+            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.046, 0.20) if ep else (0.032, 0.18), bi=(0.016, 0.40))
             dk = so.tube_dark(a["E"], a["W"], r1, r2, L, taper=(0.32, 0.40))
             return g, dk.intersection(elbow_half(a, "fore")), "coat"
 

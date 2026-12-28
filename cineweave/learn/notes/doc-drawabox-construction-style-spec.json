@@ -1,0 +1,1460 @@
+{
+ "source": {
+  "id": "doc:drawabox-construction-style-spec",
+  "kind": "doc",
+  "title": "Constructional drawing as checkable rules: form intersections, contour rings and degree shift, wedged masses at the joints, cast shadows on the receiver, and writing an original measurable style specification (written web sources; the Drawabox lesson pages themselves were blocked and are not among the pages read)",
+  "channel": "Openly readable written tutorials, a measured drawing trainer, a public-domain constructive anatomy text, Wikipedia and Wikibooks",
+  "url": "https://practicedrawingthis.com/cgi-bin/carousel.cgi?section=online-tools&episode=definitive-guide-to-drawing-interlocking-three-dimensional-forms-from-imagination",
+  "area": "construction",
+  "software_seen": "none (written pages read 2026-12-28; one site is an interactive drawing trainer whose scoring pages were read as text)",
+  "pages": [
+   "https://www.drawizeacademy.com/drawing-exercises/boxes",
+   "https://www.drawizeacademy.com/drawing-exercises/cylinders",
+   "https://www.drawizeacademy.com/drawing-exercises/ellipses",
+   "https://www.drawizeacademy.com/drawing-exercises/proportions",
+   "https://blog.meta.id.au/p/drawabox-box-challenge/",
+   "https://blog.meta.id.au/p/drawabox-lesson-2/",
+   "https://blog.meta.id.au/p/drawabox-lesson-4/",
+   "https://blog.meta.id.au/p/drawabox-cylinder-challenge/",
+   "https://blog.meta.id.au/p/drawabox-lesson-6/",
+   "https://grasp.study/modules/488a016b-281e-49d7-8fb3-593a68119131/lessons/6fed7cd2-ad65-4c72-b457-8d4074cd063d",
+   "https://perspectivegrids.com/guides/how-to-draw-ellipses-in-perspective/",
+   "https://tutorials.pandaqi.com/visual/drawing/cylinders/",
+   "https://tutorials.pandaqi.com/visual/drawing/spheres/",
+   "https://brittwilson.com/article/drawing-ellipses-and-cylinders-in-perspective-8156/",
+   "https://brittwilson.com/article/placing-cast-shadows-from-a-single-light-source-8705/",
+   "https://brittwilson.com/article/designing-cast-shadows-that-make-an-illustration-easier-to-read-16511/",
+   "https://www.jeyram.org/forms",
+   "https://practicedrawingthis.com/cgi-bin/carousel.cgi?section=online-tools&episode=definitive-guide-to-drawing-interlocking-three-dimensional-forms-from-imagination",
+   "https://en.wikipedia.org/wiki/Intersection_curve",
+   "https://en.wikipedia.org/wiki/Steinmetz_solid",
+   "https://en.wikipedia.org/wiki/Constructive_solid_geometry",
+   "https://en.wikipedia.org/wiki/Multiview_orthographic_projection",
+   "https://en.wikipedia.org/wiki/Artistic_canons_of_body_proportions",
+   "https://en.wikipedia.org/wiki/Body_proportions",
+   "https://en.wikibooks.org/wiki/Descriptive_Geometry/Complex_Solid_Intersections",
+   "https://chestofbooks.com/arts/drawing/Anatomy/General-Anatomy-Masses-And-Movements-Of-The-Body-The-Hand-Anatomy.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/Masses-The-Wrist-Anatomy-Masses-Movements.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Hand-Construction-The-Thumb-Anatomy-Masses-Movements.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Forearm-Anatomy-And-Movements-Masses-The-Arm-Anatomy.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/Extensor-Group-From-External-Condyle-Of-Humerus-Flexor-Group-From-Internal-Co.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Armpit-The-Neck-Movements-Of-The-Neck.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Head-The-Head-Construction-Lines-In-Perspective-Masses.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Head-Planes-The-Head-Profile-Planes-The-Eye-Comparisons.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Chin-The-Trunk-Front-View-Anatomy-Collar-Bone-Muscles-Masses.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Trunk-Front-View-Continued-The-Torse-Profile-Torse-Back-View.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/Masses-And-Markings-The-Hip-The-Lower-Limbs-Anatomy.html",
+   "https://chestofbooks.com/arts/drawing/Anatomy/The-Thigh-Anatomy-Mass-Below-The-Knee-Below-The-Knee-The-Knee.html",
+   "https://www.proko.com/course-lesson/how-to-draw-forearms-anatomy-for-artists/",
+   "https://www.proko.com/course-lesson/how-to-draw-deltoids-anatomy-for-artists/",
+   "https://proko.com/course-lesson/anatomy-critiques-the-deltoids/notes",
+   "https://jerwoodvisualarts.org/blog/how-to-draw-animal-muscles/",
+   "https://www.open.edu/openlearncreate/mod/page/view.php?id=157400",
+   "https://poselibrary.com/figure-drawing-proportions-and-structure",
+   "https://guidart.app/en/learn/human-body-proportions-drawing",
+   "https://edukatesg.com/portfolio/the-gold-standard-of-character-turnaround-sheets-consistent-views-measured-proportions-clear-model-handoffs/",
+   "https://elparquedelosdibujos.com/en/animation/learning-animation/model-sheets-character-design/",
+   "https://ramstudioscomics.com/perspective-drawing-techniques-how-divide-mirror-and-map-distance/"
+  ]
+ },
+ "summary": "Written pages on what makes a constructed figure read as one solid object, and on how to state such rules so a program can check them. The Drawabox lessons that were the intended core could not be read (the site refused the page reader with HTTP 403), so the same subjects are taken from other free pages: a guide to intersection ('crossing') lines between forms, descriptive-geometry and encyclopedia pages on computing them, a measured trainer that scores boxes, cylinders and ellipses with named faults and weights (including a worked degree shift of 10 to 24 degrees along one cylinder), a student's written reviews of the constructional course, a public-domain constructive anatomy text on masses that wedge into each other at shoulder, elbow, wrist, neck and knee, free lesson notes on the deltoid and forearm, and articles on cast shadows, proportion canons and model sheets. The most useful result for a coded rig is a set of replacements for 'outline every part': one seam where a form enters another, section tables that alternate wide and deep down a limb, small added masses with a single overlap line, rings whose degree follows the view, and shadows built by rays onto the receiving surface. The second result is a recipe for an original style specification: one unit, a landmark ladder, head-independent ratios, allowed primitives and join types, and each rule expressed as a measure with a fault name, a weight and a pass mark.",
+ "observations": [
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A measured box trainer states the structure of a box as data: twelve edges in three families of four, and each family either stays parallel on the page or runs to one vanishing point. The check is to extend the edges of each family and see whether they meet in one shared point; the error is the angular disagreement between each edge and the fitted vanishing point. Guessing where the extended lines will meet before checking is recommended as hand practice.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/boxes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same trainer names six box faults: loose aim (a family's edges do not share a vanishing point), no structure (the edges cannot be sorted into three families of four), flattened (two families too close in direction), over-converged (a vanishing point so near the box that the near corner looks enlarged; scored as distance to the nearest vanishing point divided by the box diagonal), wobbling edges, and not drawn through (hidden back edges missing).",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/boxes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Its score is a weighted sum: convergence of the worst family 32%, separation of the families (depth) 13%, mean agreement across families 11%, linework 10%, parallels 8%, distortion 8%, corners 6%, structure 6%, all twelve edges found 6%. The worst family is named in the feedback. Stage targets are two tries at 78 or more, then three at 80 on an empty sheet; the end goal is three boxes above 85 with no named fault, each in a different view.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/boxes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A student's review of a 250-box challenge (69 days) describes the working order for a freehand box started from three lines that share a corner: treat every edge as travelling toward its own vanishing point; place a dot first, rehearse the stroke, then draw; begin with the family that converges least and never juggle more than two convergences at once. The feedback the student got was to budget time per line, not per box, because a box is twelve lines (at least 3000 rehearsed lines for the set, plus about 1500 line-weight strokes laid over outlines). The trainer page adds the mode rule: in two-point perspective the uprights stay parallel, in three-point they converge, so converging uprights are right in one mode and an error in the other.",
+   "page": "https://blog.meta.id.au/p/drawabox-box-challenge/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A written lesson on committed straight lines splits each stroke into plan, prepare and execute. Plan: two dots 4-10 cm apart, turn the sheet so the direction suits the arm. Prepare: hover the pen and travel start to end three to six times, eyes on the end dot (more than eight to ten rehearsals counts as hesitation: reset instead). Execute: one stroke at the rehearsed pace, carried through the end point without braking. A miss is not repaired: no retrace, no second stroke beside it. Priority order is smoothness, then consistency, then accuracy. Its fault table: wobble comes from steering late, a steady arc from pivoting at the wrist, a short line from slowing before the end.",
+   "page": "https://grasp.study/modules/488a016b-281e-49d7-8fb3-593a68119131/lessons/6fed7cd2-ad65-4c72-b457-8d4074cd063d"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A perspective guide defines the degree of an ellipse as the angle between the line of sight and the plane of the circle: 0 degrees is a line, 90 a full circle, and minor axis over major axis equals the sine of the degree (30 degrees 0.5, 45 about 0.71, 60 about 0.87). The ellipse drill of the measured trainer uses the same definition (degree = arcsine of minor over major).",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-ellipses-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same guide: for horizontal circles the degree grows with the distance from eye level, so a rim at eye level is almost a line and one far below is round; on a cylinder standing below eye level the bottom ellipse is rounder than the top, and two identical ellipses make the cylinder read flat. Its checks: rims at the same height have the same degree, a lower rim is rounder than a higher one, an upright cylinder has vertical minor axes. Wheels: every minor axis lies on its axle, all axles aim at one vanishing point, the nearer wheel has the higher degree.",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-ellipses-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The cylinder trainer gives one worked case for a cylinder below eye level: the near (top) end is 10 degrees open, the far (bottom) end 24 degrees open and about 7% smaller across; the sides are two straight lines grazing both ellipses, so they narrow slightly toward the far end. The far end is narrower across yet more open; the page stresses that which end is rounder depends on the view and is not a universal rule. Build order: centre line first, then each end with its short axis on that line, then the two tangent sides.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/cylinders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Named cylinder faults: ends not square to the centre line; far end drawn narrower but not more open; both ends equally open; sides that miss the ends; no taper; bowed sides. Score weights: squareness of the minor axis to the centre line 29%, recession (far openness minus near openness) 19%, joins (gap between side and end relative to the end radius) 16%, taper 12%, linework 10%, end shape 8%, ends closed 6%. Practice goal: end alignment within about 4 degrees and a visible gain in openness toward the far end.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/cylinders"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The true centre of a circle in perspective lies behind the geometric centre of its ellipse, toward the far side, because the near half looks larger. It is found by drawing the circle's enclosing square in perspective and crossing its diagonals. Eight-point construction: four touch points where lines from that centre to the vanishing points meet the sides, plus four points about 0.71 of the way from the centre to each corner, joined by one symmetric curve. Listed mistakes include pointed 'lemon' ends and putting an object's centre at the middle of the ellipse.",
+   "page": "https://perspectivegrids.com/guides/how-to-draw-ellipses-in-perspective/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A tutorial site builds a cylinder inside a box: draw the cube with its hidden edges, treat two opposite faces as the caps, and turn each ellipse so its minor axis runs to the same vanishing point as the box edges parallel to the cylinder. A student's review of a 250-cylinder challenge (150 around a free minor axis, then 100 in boxes, 19 days) adds why: on a box with square end faces an ellipse aligned to the axis stands for a true circle, so a precise box gives a precise cylinder, and the check lines through the ellipse's contact points exaggerate every error in the box.",
+   "page": "https://tutorials.pandaqi.com/visual/drawing/cylinders/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same tutorial: the contour lines of a cylinder come in two sets, straight lines along the length and ellipses around the body, which together form a grid over the surface; the ellipses change degree as they move through space, as on a sphere. Its third exercise is to put that grid on a cylinder and then attach boxes or other cylinders at arbitrary spots, letting each attached form follow the contours where it meets the surface.",
+   "page": "https://tutorials.pandaqi.com/visual/drawing/cylinders/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The ellipse drill scores ten properties of one drawn ellipse against a target plane: degree 19%, alignment of the long axis 15%, shape (smooth deviation from a true ellipse) 12%, steadiness 10%, fill of the plane 10%, placement 8%, laps completed 8%, drawn in one go 7%, closure 6%, tempo 5%. Named faults: too round, too narrow, tilted, pinched end, tremor, not closed, drifting laps, too small. A separate article on ellipses adds three quick questions: do the two ends of a cylinder suggest different directions, do the curves pinch at the ends, do the sides meet the ellipses with a kink; a far end that is partly hidden is still drawn whole first.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/ellipses"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "On a sphere there are no edges, so contour ellipses are often the only device that shows its volume. A sphere is thought of as three circles, one per axis; the two guiding ellipses that are drawn stay perpendicular to each other and turn with the sphere, which is how its facing direction is shown. A spheroid (egg) is set up with three ellipses joined by a smooth curve, with no pointed ends. Exercise: orient a sphere with its contours alone, then add simple eyes and a nose to test whether the direction reads.",
+   "page": "https://tutorials.pandaqi.com/visual/drawing/spheres/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A student's review of the organic-forms exercises of a constructional course: sausage-like blobs get contour ellipses that follow the bend of the form in depth and give it volume and weight; the follow-up drops the see-through ellipses and keeps only the visible contour curves (the same ellipses without x-ray vision). The student filled about 50 pages and judged that volume not worth repeating. A second tutorial site words the rule as: curve the contour lines toward the edges so the form turns into space, and, as a second exercise, cut into the form and shade the cut faces.",
+   "page": "https://blog.meta.id.au/p/drawabox-lesson-2/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same review, on piles of soft forms: flexible sausages are draped over one another; anything underneath a sausage acts as a support point, and the parts of the sausage on either side of that support sag downward. The common criticism other students received was drawing rigid forms that did not sag.",
+   "page": "https://blog.meta.id.au/p/drawabox-lesson-2/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same review, on texture: with a pen that makes only full black or no mark, texture is drawn as cast shadows only, not as outlines of the bumps. The texture is first studied flat beside the form to decide which details matter and how few are enough, then wrapped onto the form. In the later insect lesson the student used very little texture and placed it where it breaks the silhouette, noting that interior detail is often unnecessary.",
+   "page": "https://blog.meta.id.au/p/drawabox-lesson-2/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Review of the insect lesson of the same course: bodies are built from basic solid forms part by part; legs are chains of sausage segments joined by balls (the student found short segments harder to keep accurate); where one form lies on another, for example forms laid over a box, both are drawn through so the way one sits on the other is thought out. The student's own test of success was that a drawing stayed solid and three-dimensional even after it had drifted from the reference.",
+   "page": "https://blog.meta.id.au/p/drawabox-lesson-4/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A guide to interlocking forms names the 'crossing line': the line where a face of one form cuts a face of the other. It lies in both faces at once. The task is to find these lines, then remove what is hidden. The starting point is a place where an edge of one box passes through a face of the other; choosing that point fixes how deep the forms interlock, so different choices give different, equally valid, intersections.",
+   "page": "https://practicedrawingthis.com/cgi-bin/carousel.cgi?section=online-tools&episode=definitive-guide-to-drawing-interlocking-three-dimensional-forms-from-imagination"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same guide, boxes by difficulty. Unrotated boxes: every crossing line is parallel to box edges and shares their vanishing point, so one point is enough to draw it. Boxes rotated about one axis: along that axis the crossing lines stay parallel to edges of both boxes; in the other two directions they are parallel to edges of one box only. Freely rotated boxes: no construction exists; draw a line through the start point lying in one face, then turn it within that face until it also lies in the other face, by judgment. The named mistake is treating that first line as if it already lay on both faces.",
+   "page": "https://practicedrawingthis.com/cgi-bin/carousel.cgi?section=online-tools&episode=definitive-guide-to-drawing-interlocking-three-dimensional-forms-from-imagination"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same guide, rounded forms: the crossing line is a curve with no exact construction; draw contour lines on each form and look for where they meet, which locates points of the intersection. Two spheres meet in a circle. A complex form (an arm, for instance) is first rebuilt from primitives and then treated pair by pair. A student's review of the same exercise gives a working method: follow the contour of one form with the pen until it reaches the other form, then continue along the contour of the second; for that student rounded forms were easier than boxes.",
+   "page": "https://practicedrawingthis.com/cgi-bin/carousel.cgi?section=online-tools&episode=definitive-guide-to-drawing-interlocking-three-dimensional-forms-from-imagination"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The encyclopedia entry on intersection curves: the curve is the set of points common to two surfaces that cross (normals never parallel at a shared point). Two planes meet in a line whose direction is the cross product of the two normals. A plane cuts a sphere, cylinder or cone in a conic section. A cylinder or cone is made of straight lines, so its intersection with a quadric reduces to line-quadric intersections, each a quadratic equation. A sphere and a cylinder can meet in one loop, two loops, a curve with a singular point, or touch along a circle. The entry on two equal cylinders at right angles states that their surfaces meet in ellipses.",
+   "page": "https://en.wikipedia.org/wiki/Intersection_curve"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same entry, the general ('marching') method: find a first point that is on both surfaces; get the tangent direction of the curve from the two surface normals; step a fixed distance along it; pull the stepped point back onto both surfaces; repeat until the polygon closes. Curves with separate branches need one start point per branch.",
+   "page": "https://en.wikipedia.org/wiki/Intersection_curve"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A descriptive-geometry textbook finds the intersection of two solids with cutting planes: pass a series of planes through both solids (for two cylinders, planes parallel to both axes), find the simple lines each plane cuts on each solid, mark where lines from the same plane meet, and join the marks into the curve, deciding visibility last. More planes give a more accurate curve. A solid with flat faces against a curved one is handled one face at a time.",
+   "page": "https://en.wikibooks.org/wiki/Descriptive_Geometry/Complex_Solid_Intersections"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Constructive solid geometry describes an object as a binary tree whose leaves are primitives (cuboid, cylinder, prism, pyramid, sphere, cone, each with its parameters) and whose nodes are union, difference or intersection. Whether a point is inside the object is decided by testing it against each primitive and evaluating the tree. Objects built this way from closed primitives stay solid, and changing a parameter or an operation revises the whole shape.",
+   "page": "https://en.wikipedia.org/wiki/Constructive_solid_geometry"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A 1920 constructive-anatomy text (public domain, read as web text): head, chest and pelvis are masses that do not change shape and are each imagined as a block, whatever their surface detail. A figure starts from the relation of these blocks, which can bend forward and back, twist, and tilt sideways against each other, nearly always all three at once, within what the spine allows. It also gives a size rule: muscles grow with the leverage they need, small in the fingers, larger in the forearm, larger again in the upper arm, largest at the shoulder.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/General-Anatomy-Masses-And-Movements-Of-The-Body-The-Hand-Anatomy.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same text: the parts of shoulder, arm, forearm and hand do not join end to end; they overlap at angles and are linked by wedges. As blocks: the shoulder mass slopes down and outward and lies diagonally across the top of the upper-arm block; the upper arm is an upright block with its broad side facing outward and a narrow edge forward; the forearm starts behind the lower end of the upper arm and is two blocks, an upper one with its broad side forward and a smaller lower one with its narrow edge forward when the thumb is up.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/Extensor-Group-From-External-Condyle-Of-Humerus-Flexor-Group-From-Internal-Co.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Free lesson notes on the forearm describe the same alternation as a chain: the deltoid is wide side to side, the upper arm deep front to back, the top of the forearm wide side to side again, and with the wrist half-turned the wrist and hand make one more front-to-back link. The notes call this a quicker shortcut than plain cylinders for sketching an arm.",
+   "page": "https://www.proko.com/course-lesson/how-to-draw-forearms-anatomy-for-artists/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The shoulder muscle in the 1920 text: nearly a triangle with its point down; the point sinks into the outer groove of the upper arm about half-way down, between the front and back arm muscles, lying over the upper ends of both; the wide base wraps up onto the girdle; a small ripple just under the base marks the head of the arm bone. Free lesson notes on the deltoid add: think of an inverted pyramid, not a ball (round shoulders give 'bubblemen'); the top is boxy over the girdle, the widest point sits just below the middle so the lower half looks fuller; the insertion is slightly toward the front of the arm, so the mass sweeps around the limb.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/Extensor-Group-From-External-Condyle-Of-Humerus-Flexor-Group-From-Internal-Co.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Notes from a critique of student shoulder studies: the lower border of the deltoid can serve as a cross-contour that describes the cylinder of the arm; a limb pointing toward or away from the viewer is explained more efficiently by cross-contours than by a core shadow; giving biceps and triceps the same curve produces a 'snowman'; evenly spaced division lines of one weight read as a textbook diagram, and varying the weight fixes that; the arm bone belongs near the centre of the arm's cylinder, not at the surface.",
+   "page": "https://proko.com/course-lesson/anatomy-critiques-the-deltoids/notes"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Elbow and forearm masses in the 1920 text: on the outer side a wedge (the long supinator) starts about a third of the way up the upper arm, is broadest across the top of the forearm, then tapers and fades about half-way down, always pointing toward the thumb; on the inner side a fat, softly rounded mass starts at the inner knob of the elbow, points toward the little finger and tapers toward the wrist. The outer mass bulges higher up the arm than the inner one. The front arm muscle ends in a wedge that enters the pit of the elbow; the back arm muscle is a truncated wedge narrowing to a flat tendon at the elbow point.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Forearm-Anatomy-And-Movements-Masses-The-Arm-Anatomy.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Forearm lesson notes: the forearm is like a drumstick, thick and fleshy in the upper half, mostly bone and tendon in the lower half, with a wrist that is clearly narrower and can be blocked in as a box early on. The palm-side group reaches lower toward the wrist than the back-side group. Two 'ridge' muscles come down from the upper arm across the outer elbow and taper toward the thumb; their edge is a ready cross-contour and they overlap the palm-side group, which shows depth. They run straight when the palm is up and take an oblique S when it is turned down. The elbow point and the knob on the little-finger side of the wrist are one bone, so that edge is drawn as one continuous form.",
+   "page": "https://www.proko.com/course-lesson/how-to-draw-forearms-anatomy-for-artists/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Wrist in the 1920 text: about twice as wide as it is thick; where it meets the arm it narrows in both directions, which gives a visible constriction; there is a step down from the back of the forearm, across the wrist, to the back of the hand, and the hand matches the lower forearm block in width without joining it flush. The wrist bends back and forward to nearly a right angle each way (a little under 180 degrees in all), tips sideways less, and cannot twist; twisting belongs to the forearm.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/Masses-The-Wrist-Anatomy-Masses-Movements.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Hand in the 1920 text: two masses, the hand proper and the thumb, whose base is a pyramid set at an angle and never flush with the palm. Construction: one side of the hand continues the line of the forearm straight (the 'inaction' side) while the other side breaks outward at the wrist and at the widest joint (the 'action' side); which side is which swaps when the hand is bent the other way. The thumb reaches the middle joint of the index finger, and the rows of knuckles are arcs about the base of the thumb.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Hand-Construction-The-Thumb-Anatomy-Masses-Movements.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Neck in the 1920 text: a cylinder rising from the sloping platform of the shoulders and curving slightly forward even when the head is thrown back; the chin overhangs its front like a canopy; the trapezius props its sides and runs up to the back of the skull; the back of the neck is fairly flat and is its strongest part; the two rope muscles from behind the ears to the pit of the neck make a triangle with the chin. Turning is freest just under the skull; the joint at the skull itself only nods.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Armpit-The-Neck-Movements-Of-The-Neck.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Trunk in the 1920 text: the rib cage alone is a cone with its point up, flattened in front; the collar bones lift the front away from the cone into a flatter surface and their outer ends curve forward carrying the shoulders, so chest plus shoulders becomes a wedge with its point down. Three masses: chest (stable), the pit of the stomach (the most movable), abdomen with pelvis (stable). A groove runs down the middle of the front past three landmarks. When the body bends or twists the single front wedge splits into an upper and a lower wedge.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Chin-The-Trunk-Front-View-Anatomy-Collar-Bone-Muscles-Masses.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Armpit in the 1920 text: a pit with a front wall made by the chest muscle (the longer wall, because that muscle attaches farther down the arm) and a back wall made by the big back muscle (deeper, thicker and rounder); its floor slopes forward, down and outward with the curve of the chest; the front and back arm muscles sink into it. In profile the companion chapter describes the front of the torso as one long curve broken into three nearly equal curves by dips at the lower edge of the chest muscle and at the navel.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Armpit-The-Neck-Movements-Of-The-Neck.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Head in the 1920 text: a block is preferred to an oval because an oval offers no points to measure from, while a block carries perspective, foreshortening, mass and the centre line of symmetry from any angle. The enclosing box has square sides and a front about one and three-quarter times as long as it is wide; the cheekbones sit back from the front plane by about a third of the distance to the ear. Masses: cranium, face and jaw; the narrower forehead is set into the cranium, and each cheekbone is a wedge running out and down, then in to the corner of the chin.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Head-The-Head-Construction-Lines-In-Perspective-Masses.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Planes in the 1920 text: the forehead turns sharply into the temple planes; on each side of the nose a line from the outer cheekbone to the middle of the upper lip separates two cheek planes; the jaw plane is split by the edge of the chewing muscle. The eye sits in a fixed frame of forehead, nose and cheekbone: the brow marks the upper edge of the socket, a small ridge between temple and socket marks its back, and below the brow three planes wedge together (one from the bridge of the nose, two between brow and cheekbone). The raised cornea makes the upper lid bulge. An open-course page gives the nose five planes: front, two sides, top and underside.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Head-Planes-The-Head-Profile-Planes-The-Eye-Comparisons.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Leg in the 1920 text: the thigh leans inward from hip to knee and tapers slightly; its inner front muscle bulges only in the lower third and overhangs the inside of the knee. The knee is a squarish block with sides bevelled toward the front, a slightly hollow back and the kneecap in front, always at the point of the angle between thigh and shank; the inner side of the knee is the larger. The pelvis mass tilts slightly forward and looks squarer than the trunk above; a line from the front knob of the hip crest to the pubic joint marks where abdomen ends and thigh begins.",
+   "page": "https://chestofbooks.com/arts/drawing/Anatomy/The-Thigh-Anatomy-Mass-Below-The-Knee-Below-The-Knee-The-Knee.html"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animal-drawing article gives the constructional order: bony landmarks, a gesture line, rib cage and pelvis as the large masses, a flexible spine between them, cylinder limbs with clear joints, then the major muscle groups wrapped over that frame, and the outer contour only at the end. Faults it lists: defining every muscle (the animal looks segmented), rigid symmetry, ignoring bony landmarks, forgetting that fat, fur or skin changes the visible form. It prefers separating overlapping forms by value over heavy outlining.",
+   "page": "https://jerwoodvisualarts.org/blog/how-to-draw-animal-muscles/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A cast-shadow article builds the shadow from one light: mark the light and the floor point directly under it; the shadow leaves the object's base in the direction away from that floor point; for each key point of the object (corners, changes of height) run a ray from the light through the point to the floor and join the landing points. At a wall each ray stops where it meets the wall and the outline continues on the wall, floor and wall being treated as separate surfaces so the shape does not pass straight through the corner. Mistakes: confusing the light's place on the page with its place in space, and rendering before the shape is constructed.",
+   "page": "https://brittwilson.com/article/placing-cast-shadows-from-a-single-light-source-8705/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A companion article on designing cast shadows: a cast shadow takes its shape from the surface it lands on, so where it climbs a step or crosses a wall its direction bends at that boundary, which describes the surface with no extra lines. Every shadow should have a job (showing ground contact, the distance to a wall, or a gesture) or be simplified away. The darkest, crispest part is at the contact; farther parts may soften. Faults: tracing every notch of the caster's outline, no clear contact point, shadows that fuse two figures into one shape, a shadow with more contrast than the action. Test: fill all shadows with one flat colour and look at the picture small.",
+   "page": "https://brittwilson.com/article/designing-cast-shadows-that-make-an-illustration-easier-to-read-16511/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A canon of proportions is a formal rule set that a figurative style treats as binding. Canons differ mainly in their unit: an Egyptian grid of 18 fist-widths from the soles to the hairline; a Greek head count (one seventh of the height, later one eighth); a Byzantine manual that measures in faces and nose-lengths (nine faces to the figure); an Indian system in face-lengths subdivided into smaller units; a modern head unit (8 heads idealised with a 3-head torso and 4-head legs, about 7.5 realistic, 9 heroic).",
+   "page": "https://en.wikipedia.org/wiki/Artistic_canons_of_body_proportions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The same article lists Leonardo's proportions with the whole height H as unit: arm span equals H; greatest shoulder width H/4; elbow to fingertip H/4; elbow to armpit H/8; hand H/10; hairline to chin H/10; chin to crown H/8; foot H/7; sole to knee H/4 and knee to mid-body H/4; the middle of the body at H/2.",
+   "page": "https://en.wikipedia.org/wiki/Artistic_canons_of_body_proportions"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A figure-proportion guide gives an 8-head ladder from the crown: chin 1, chest 2, navel and waist 3, pubic bone 4, mid-thigh 5, just below the knee 6, heel 8. Widths: shoulders 2 to 2.5 heads (2.25 as a start), each collar bone about half a head from breastbone to shoulder point with the deltoid adding to the silhouette beyond it, hips 1.5 to 2 heads, the head itself about two thirds as wide as it is high. With the arm hanging: elbow at the waist line, wrist at the pubic line, fingertips at mid-thigh; hand about three quarters of a head, foot about one head. A realistic adult is nearer 7.5 heads.",
+   "page": "https://poselibrary.com/figure-drawing-proportions-and-structure"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A second proportion guide and the encyclopedia entry on body proportions agree on: 7.5 heads average, 8 ideal, 8.5 heroic (the extra going to chest and legs, not the torso length); arm about 3 heads; legs 3.5 to 4 heads from floor to crotch; hand as long as the face from chin to hairline; thigh and lower leg about equal; elbows near the waist and fingertips a little past half-way down the thigh. Children: about 4 heads at birth, 6 at seven years, 7 at fourteen. The encyclopedia gives hip-to-shoulder width as 1:1.18 for men and 1:1.03 for women. The guide's caution: use the numbers to find errors, not to overrule what is seen.",
+   "page": "https://guidart.app/en/learn/human-body-proportions-drawing"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An article on turnaround sheets: the sheet must let another artist rebuild the character without guessing. Key heights are ruled as horizontals through every view on one ground line (crown, chin, shoulders, elbows, pelvis, knees, ankles, ground). The head-unit count is a convention chosen for one design and written down (its example uses 6.5). The figure is built from simple rotatable volumes (a ball-like head, a tapered chest, block hips) before costume, and projected widths may differ between views (a narrower profile head) with no change of scale.",
+   "page": "https://edukatesg.com/portfolio/the-gold-standard-of-character-turnaround-sheets-consistent-views-measured-proportions-clear-model-handoffs/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Same article: each view tests something (front: symmetry and centre line; three-quarter: volume and far-side features; profile: depth and how far nose, chest and feet project; rear: back construction). Listed failures: a profile head that is a flattened copy of the front, accessories that switch sides, a one-sided feature mirrored, dramatic angles mixed into the sheet, construction lines left in. Handoff test: a second artist who has not seen the early sketches draws a new angle or a simple pose, and every place they must guess is a gap in the sheet. Asymmetries are recorded relative to the character, versions are logged, and the sheet says what it does not cover.",
+   "page": "https://edukatesg.com/portfolio/the-gold-standard-of-character-turnaround-sheets-consistent-views-measured-proportions-clear-model-handoffs/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "An animation-school article lists the sheets of a model pack: turnaround, construction guide (the character broken into spheres, cylinders and boxes), expression sheet, action sheet and size line-up. Some packs add a few short written rules that make the design recognisable; its examples are of the kind 'the ears never rise above the eye line' or 'the tail always follows a C curve, never an S'. Height guides in the margin (eye level, shoulder, hip, knee, foot) work as a ruler across views.",
+   "page": "https://elparquedelosdibujos.com/en/animation/learning-animation/model-sheets-character-design/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "Multiview orthographic projection shows an object by parallel projections onto the faces of a box around it (plans from above and below, elevations from front, back and sides), unfolded into one sheet; three views are usually enough to define a solid, and an auxiliary view onto a plane parallel to a slanted face shows that face in true shape. A student's review of an everyday-objects lesson shows the use in drawing: orthographic study first, then an enclosing box drawn freehand and subdivided with a ruler; a construction failed when its cylinders were misaligned and the student could not tell whether the box or the ellipse placement was at fault.",
+   "page": "https://en.wikipedia.org/wiki/Multiview_orthographic_projection"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "A perspective tutorial on dividing and copying: the diagonals of a rectangle cross at its true centre, also when the rectangle is in perspective; lines through that point in the two edge directions give four equal quarters, and the step can be repeated inside each; thirds come from extra guide lines crossing the diagonals at two points. To duplicate or mirror a panel, run a line from one corner through the middle of the opposite side; where it lands marks the far edge of an equal copy. The same works on the faces of a box.",
+   "page": "https://ramstudioscomics.com/perspective-drawing-techniques-how-divide-mirror-and-map-distance/"
+  },
+  {
+   "t0": null,
+   "t1": null,
+   "mode": "said",
+   "text": "The proportion drill of the measured trainer has the user mark the midpoint of six bars and reports the error in a way worth copying: each miss is divided by the bar's length; the score is 65% overall size of the misses and 35% the single worst miss, so one bad mark cannot hide; and it reports bias (the mean of the signed misses, a lean to one side) separately from scatter (their spread), because misses in opposite directions cancel in a plain average. A steady lean is corrected as a habit: compare the two parts, then check again with the sheet turned.",
+   "page": "https://www.drawizeacademy.com/drawing-exercises/proportions"
+  }
+ ],
+ "skills": [
+  {
+   "name": "construct-intersection-seam-at-joints",
+   "title": "Draw the one line where a form enters another instead of outlining both forms",
+   "vi": "Vẽ một đường giao tuyến ở chỗ khối này cắm vào khối kia, không viền kín cả hai khối",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Make two joined solids (arm into trunk, neck into collar, wrist into cuff) read as one object: the joint is stated by the curve that lies on both surfaces, not by two closed outlines that touch.",
+   "steps": [
+    "Build each part as a whole solid first, hidden side included.",
+    "Pick the point where an edge or contour of the entering form passes through the surface of the other; that choice sets how deep it is plugged in.",
+    "For flat faces draw the crossing line in both faces (it runs parallel to an edge when the boxes are aligned).",
+    "For round forms run contour lines on both forms and mark where a contour of one meets a contour of the other; join the marks into one curve.",
+    "Follow the contour of the first form up to the crossing, then continue along the second form's contour: the seam changes character as it passes from one surface to the other.",
+    "Erase or never stroke the part of each outline that lies inside the other form; keep the seam only where it faces the viewer."
+   ],
+   "why": "The crossing line belongs to both surfaces at once, so it tells the viewer the exact shape of both at the joint. Two complete outlines say 'two separate pieces placed side by side', which is how a jointed doll looks.",
+   "pitfalls": [
+    "Treating a line drawn on one face as if it already lay on the other face.",
+    "A straight cut across a round limb: on round forms the seam is a curve that bows with the surfaces.",
+    "Keeping the full outline of the entering form inside the receiving form (a closed ball at the shoulder)."
+   ],
+   "tools": [
+    "contour lines on both forms",
+    "cutting planes",
+    "3D point-in-solid test"
+   ],
+   "params": {
+    "start_point": "where an edge or contour of one form pierces a face of the other; moving it changes the depth of the plug",
+    "aligned_boxes": "crossing line parallel to box edges, one point enough",
+    "sphere_sphere": "the seam is a circle",
+    "equal_cylinders_at_right_angle": "the seam is two ellipses"
+   },
+   "requires": [
+    "construction-interlock-forms-at-joints",
+    "construction-draw-through-then-keep-visible"
+   ],
+   "evidence": [
+    {
+     "obs": 18,
+     "what": "definition and the choice of start point"
+    },
+    {
+     "obs": 19,
+     "what": "box cases and the named mistake"
+    },
+    {
+     "obs": 20,
+     "what": "round forms: contours of both, tracing method"
+    },
+    {
+     "obs": 21,
+     "what": "seam lies on both surfaces; simple cases"
+    },
+    {
+     "obs": 11,
+     "what": "attached forms follow the contours"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-intersection-curve-by-slices",
+   "title": "Compute the seam between two solids by slicing both with the same planes, or by marching along it",
+   "vi": "Tính đường giao tuyến giữa hai khối bằng các mặt cắt chung, hoặc bằng cách bước dần dọc theo nó",
+   "area": "construction",
+   "kind": "workflow",
+   "goal": "Get the intersection curve of two lofted or quadric solids as a polyline when no ruler construction exists.",
+   "steps": [
+    "Slicing: choose a family of parallel planes that cuts both solids in simple shapes (for two tubes, planes parallel to both axes).",
+    "In each plane find the lines or section outlines of solid A and of solid B.",
+    "Mark the points where A's and B's sections meet in that plane; they are points of the seam.",
+    "Repeat for more planes where the curve bends fastest; join the points in order; decide visibility last.",
+    "Marching (alternative): find one point on both surfaces, take the cross product of the two surface normals as the step direction, step a fixed length, pull the point back onto both surfaces, repeat until the loop closes.",
+    "Start one march per separate loop (a tube that passes right through a body has an entry loop and an exit loop)."
+   ],
+   "why": "Any plane meets a cylinder, cone or sphere in a simple conic or in straight lines, so a hard 3D problem becomes many easy 2D ones; the seam's tangent is perpendicular to both normals because the curve lies in both surfaces.",
+   "pitfalls": [
+    "Too few planes near the top and bottom of the loop, where the curve turns back.",
+    "Expecting one loop when the forms meet in two, or in a figure-of-eight when they just touch.",
+    "Normals nearly parallel (forms tangent): the step direction is undefined; move the start point."
+   ],
+   "tools": [
+    "cutting-plane method",
+    "marching method",
+    "cross product of normals"
+   ],
+   "params": {
+    "plane_vs_sphere_cylinder_cone": "always a conic section",
+    "two_planes": "a straight line along n1 x n2",
+    "accuracy": "more planes = better curve; source gives no count; 16-24 per loop is a starting value (heuristic, not from source)"
+   },
+   "requires": [
+    "construct-intersection-seam-at-joints"
+   ],
+   "evidence": [
+    {
+     "obs": 23,
+     "what": "the slicing procedure"
+    },
+    {
+     "obs": 22,
+     "what": "the marching procedure"
+    },
+    {
+     "obs": 21,
+     "what": "conic sections, ruled surfaces, loop types"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-contour-ring-degree-shift",
+   "title": "Make the contour rings of a tube change degree along it: far end narrower across but more open",
+   "vi": "Cho các vòng tiết diện dọc một ống đổi độ mở: đầu xa hẹp hơn nhưng mở tròn hơn",
+   "area": "construction",
+   "kind": "principle",
+   "goal": "Stop a limb, sleeve or cylinder from reading as a flat strip: its rings must say where each end sits relative to the eye.",
+   "steps": [
+    "Draw the centre line of the tube first and keep it as the check line.",
+    "Set every ring with its minor axis on that centre line.",
+    "Give each ring a degree = the angle between the line of sight and the ring's plane (minor/major = sine of that angle).",
+    "On an upright tube below eye level open the rings progressively toward the lower, farther end; above eye level the other way round.",
+    "Make the far end slightly smaller across and join the ends with two tangent sides, so the sides taper a little.",
+    "Check: two rings at the same height share one degree; no two ends of a tube seen at an angle are identical."
+   ],
+   "why": "Each ring is seen from a slightly different angle. Identical rings tell the eye the tube is a flat cut-out; a steady increase in openness is the cue for depth along the tube.",
+   "pitfalls": [
+    "Far end drawn narrower but not more open.",
+    "Both ends equally open.",
+    "Rings tilted off the centre line.",
+    "Pointed ends on an ellipse (a lemon or a leaf)."
+   ],
+   "tools": [
+    "centre line",
+    "ellipse degree",
+    "tangent sides"
+   ],
+   "params": {
+    "degree_to_ratio": "minor/major = sin(degree): 30 deg 0.5, 45 deg 0.71, 60 deg 0.87",
+    "worked_example": "near end 10 deg open, far end 24 deg open and about 7% smaller across (cylinder below eye level)",
+    "alignment_goal": "minor axis within about 4 deg of the centre line"
+   },
+   "requires": [
+    "construction-ellipse-minor-axis-along-the-limb"
+   ],
+   "evidence": [
+    {
+     "obs": 5,
+     "what": "definition and sine table"
+    },
+    {
+     "obs": 6,
+     "what": "degree grows away from eye level"
+    },
+    {
+     "obs": 7,
+     "what": "10 and 24 degrees, 7% smaller"
+    },
+    {
+     "obs": 8,
+     "what": "named faults and the 4 degree goal"
+    },
+    {
+     "obs": 11,
+     "what": "rings change degree along the body"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-cylinder-fault-check",
+   "title": "Score a drawn cylinder on squareness, recession, joins and taper before using it",
+   "vi": "Chấm một hình trụ theo độ vuông trục, độ mở tăng dần, chỗ tiếp tuyến và độ thuôn trước khi dùng",
+   "area": "construction",
+   "kind": "pitfall",
+   "goal": "Catch the standard cylinder errors with numbers, on a limb segment, a cuff, a wheel or a cup.",
+   "steps": [
+    "Squareness: measure the angle between each end's minor axis and the centre line.",
+    "Recession: far openness minus near openness must be positive when the tube is seen at an angle.",
+    "Joins: the side lines must touch the end ellipses as tangents; measure the gap relative to the end radius.",
+    "Taper: the far end is smaller across; the sides converge slightly.",
+    "End shape: fit an ellipse to each end and look at what is left over (pinched or flat spots).",
+    "For a circle that carries a centre mark (hub, button, iris), put the mark at the crossing of the enclosing square's diagonals, behind the ellipse's own centre."
+   ],
+   "why": "These are the few properties a viewer actually reads from a cylinder; a rubric with weights turns 'looks wrong' into a named, fixable fault.",
+   "pitfalls": [
+    "Checking only the outline: a tube can have clean sides and still have equal ends.",
+    "Centre mark at the geometric middle of the ellipse."
+   ],
+   "tools": [
+    "fitted ellipse",
+    "enclosing perspective square and its diagonals"
+   ],
+   "params": {
+    "weights": "squareness 29%, recession 19%, joins 16%, taper 12%, linework 10%, end shape 8%, closed ends 6%",
+    "eight_point_ellipse": "4 touch points on the square's sides + 4 points at about 0.71 of the half-diagonals",
+    "box_check": "a cylinder built in a box with square end faces is only as good as that box"
+   },
+   "requires": [
+    "construct-contour-ring-degree-shift"
+   ],
+   "evidence": [
+    {
+     "obs": 8,
+     "what": "faults and weights"
+    },
+    {
+     "obs": 9,
+     "what": "true centre and eight-point construction"
+    },
+    {
+     "obs": 10,
+     "what": "cylinder in a box; errors exaggerated"
+    },
+    {
+     "obs": 12,
+     "what": "ellipse criteria and quick questions"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "construct-box-edge-family-convergence-check",
+   "title": "Check a box by its three edge families: each family meets in one point or stays parallel",
+   "vi": "Kiểm một hình hộp theo ba họ cạnh: mỗi họ hoặc đồng quy tại một điểm hoặc song song",
+   "area": "construction",
+   "kind": "pitfall",
+   "goal": "Keep bounding boxes, props and background blocks consistent in perspective, and find which family is wrong.",
+   "steps": [
+    "Tag the twelve edges into three families of four by direction.",
+    "Extend the four edges of one family; fit their common point; record the angle by which each edge misses it.",
+    "Repeat for the other two families; the worst family is the one to fix first.",
+    "Check the mode: two-point keeps the uprights parallel, three-point lets them converge; do not mix.",
+    "Check the distance of each vanishing point against the box diagonal: too near and the near corner swells.",
+    "Always include the hidden back edges: they are a third of the evidence."
+   ],
+   "why": "A box is only twelve lines; its solidity rests entirely on each family agreeing with itself. Per-family error shows where to act, which an overall impression does not.",
+   "pitfalls": [
+    "Loose aim, flattened families, over-convergence, wobbly edges, missing back edges.",
+    "Juggling all three convergences at once when drawing by hand: take the least convergent family first."
+   ],
+   "tools": [
+    "line extensions",
+    "fitted vanishing point"
+   ],
+   "params": {
+    "weights": "worst-family convergence 32%, depth 13%, agreement 11%, linework 10%, parallels 8%, distortion 8%, corners 6%, structure 6%, drawn through 6%",
+    "distortion_measure": "distance to the nearest vanishing point / box diagonal",
+    "pass_mark": "above 85 with no named fault, in three different views"
+   },
+   "requires": [
+    "scene-perspective-one-or-two-point"
+   ],
+   "evidence": [
+    {
+     "obs": 0,
+     "what": "families and the angular error"
+    },
+    {
+     "obs": 1,
+     "what": "six named faults"
+    },
+    {
+     "obs": 2,
+     "what": "weights and targets"
+    },
+    {
+     "obs": 3,
+     "what": "order of work; twelve lines; mode rule"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "construct-arm-chain-alternating-blocks",
+   "title": "Build the arm as a chain of blocks whose broad side alternates from shoulder to hand",
+   "vi": "Dựng cánh tay thành chuỗi khối có mặt rộng đổi hướng luân phiên từ vai xuống bàn tay",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Replace the uniform tube arm: each segment gets a cross-section that is wider one way than the other, turned against its neighbours.",
+   "steps": [
+    "Shoulder mass: a block sloping down and outward, laid diagonally across the top of the upper arm, wide from side to side.",
+    "Upper arm: an upright block with its broad side facing outward, so it is deep front to back.",
+    "Top of the forearm: broad side forward, so wide side to side again; start it behind the lower end of the upper arm, not under it.",
+    "Lower forearm and wrist: smaller, narrow edge forward when the thumb is up; let this block turn with the hand.",
+    "Link the blocks with wedges that cross the joints instead of butting ends together.",
+    "Only then round the corners."
+   ],
+   "why": "Alternating wide and deep sections change the silhouette width at every joint from any angle, and the overlaps at the joints give depth; a tube of circular section has neither.",
+   "pitfalls": [
+    "Same section the whole way down (a hose).",
+    "Stacking the forearm directly under the upper arm with a flat join.",
+    "Giving the front and back arm muscles the same curve (snowman)."
+   ],
+   "tools": [
+    "block-in",
+    "wedges across joints"
+   ],
+   "params": {
+    "alternation": "shoulder wide / upper arm deep / forearm top wide / wrist and hand deep (thumb up)",
+    "muscle_size": "larger the higher up the limb: fingers < forearm < upper arm < shoulder"
+   },
+   "requires": [
+    "construction-interlock-forms-at-joints",
+    "construction-arm-5-4-3-and-bony-points"
+   ],
+   "evidence": [
+    {
+     "obs": 26,
+     "what": "block orientations and wedges"
+    },
+    {
+     "obs": 27,
+     "what": "wide/deep chain"
+    },
+    {
+     "obs": 25,
+     "what": "size by leverage"
+    },
+    {
+     "obs": 29,
+     "what": "snowman"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-deltoid-wedge-into-arm-groove",
+   "title": "Shape the shoulder as an inverted pyramid whose point sinks into the outer arm half-way down",
+   "vi": "Dựng khối vai thành hình chóp ngược có mũi cắm vào rãnh ngoài cánh tay ở nửa chừng",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Get rid of the ball shoulder: the shoulder mass overlaps the arm and ends in a point, and its lower edge is a line that describes the arm.",
+   "steps": [
+    "Start with a boxy top sitting over the end of the collar bone and the shoulder tip.",
+    "Taper the mass downward to a point about half-way down the outer side of the upper arm, set slightly toward the front.",
+    "Put the widest part just below the middle of the mass, so the lower half is the fuller one.",
+    "Let the point sink between the front and back arm muscles and overlap the upper ends of both.",
+    "Draw its lower border as a V-shaped line wrapping round the arm (a cross-contour), not as a closed outline.",
+    "Keep the upper half straighter and the lower half rounder; do not mirror front and back."
+   ],
+   "why": "The shoulder muscle is a triangle that wraps the joint and inserts on the arm; showing where it ends, and that it lies on top of the arm, is what attaches the arm to the body.",
+   "pitfalls": [
+    "A round ball closed by its own outline ('bubblemen').",
+    "Symmetric teardrops repeated for each head of the muscle.",
+    "Evenly weighted, evenly spaced division lines (diagram look)."
+   ],
+   "tools": [
+    "cross-contour",
+    "overlap"
+   ],
+   "params": {
+    "point_of_mass": "about half-way down the outer upper arm, slightly to the front",
+    "widest": "just below the middle of the mass"
+   },
+   "requires": [
+    "anatomy-deltoid-cap-armpit-and-arm-root",
+    "construct-arm-chain-alternating-blocks"
+   ],
+   "evidence": [
+    {
+     "obs": 28,
+     "what": "triangle, point in the groove, pyramid not ball, widest point"
+    },
+    {
+     "obs": 29,
+     "what": "border as cross-contour; diagram look"
+    },
+    {
+     "obs": 26,
+     "what": "lies diagonally across the top of the arm"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-elbow-crossing-wedges",
+   "title": "Cross the elbow with two wedges: an outer one aimed at the thumb, an inner one aimed at the little finger",
+   "vi": "Bắc qua khuỷu bằng hai khối nêm: nêm ngoài chĩa về ngón cái, nêm trong chĩa về ngón út",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Show the elbow as a change of form, not a bend in a pipe: masses from the upper arm overlap the forearm and masses of the forearm climb above the joint.",
+   "steps": [
+    "Outer wedge: start it about a third of the way up the upper arm, make it widest across the top of the forearm, let it fade about half-way down, always pointing to the thumb side.",
+    "Inner mass: start at the inner knob of the elbow, keep it fat and softly rounded, taper it toward the wrist on the little-finger side.",
+    "Set the outer bulge higher than the inner one.",
+    "End the front arm muscle in a wedge that goes into the pit of the elbow; end the back arm muscle in a flat tendon on the elbow point.",
+    "Let the outer wedge's edge overlap the inner mass: that overlap is the depth cue.",
+    "When the palm turns down, swing the outer wedge into an oblique S; keep the little-finger edge (elbow point to wrist knob) as one continuous line."
+   ],
+   "why": "Muscles lie over the joints they move, so the forms of one segment always reach across the joint onto the next; that interleaving is what a real elbow looks like.",
+   "pitfalls": [
+    "Both forearm bulges at the same height.",
+    "Twisting the wrist instead of the forearm.",
+    "Outlining both wedges fully: only the overlapping edge needs a line."
+   ],
+   "tools": [
+    "wedges",
+    "overlap",
+    "cross-contour edge"
+   ],
+   "params": {
+    "outer_wedge_start": "about 1/3 of the upper arm above the elbow",
+    "outer_wedge_end": "about half-way down the forearm",
+    "aim": "outer wedge to the thumb, inner mass to the little finger"
+   },
+   "requires": [
+    "anatomy-forearm-twist-and-elbow-three-points",
+    "construction-limb-offset-apexes"
+   ],
+   "evidence": [
+    {
+     "obs": 30,
+     "what": "both wedges, heights, arm muscles ending in wedges"
+    },
+    {
+     "obs": 31,
+     "what": "ridge muscles overlap; S when pronated; one bone"
+    },
+    {
+     "obs": 26,
+     "what": "forearm starts behind the arm"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-forearm-drumstick-section-change",
+   "title": "Change the forearm's section along its length: fleshy and round above, flat and bony at the wrist",
+   "vi": "Đổi tiết diện cẳng tay dọc chiều dài: trên tròn nhiều thịt, xuống cổ tay dẹt và lộ xương",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Give forearm and wrist a readable form change and a taper, so the hand does not look stuck on the end of a tube.",
+   "steps": [
+    "Upper half: thick and rounded, widest just below the elbow.",
+    "Lower half: thin out to bone and tendon; the palm-side mass carries a little lower than the back-side mass.",
+    "Wrist: a flat block about twice as wide as it is thick, narrower than the forearm in both directions.",
+    "Mark the constriction where arm meets wrist, then the step down from the back of the forearm to the back of the hand.",
+    "Match the hand's width to the lower forearm block, offset rather than flush.",
+    "Rotate the flat wrist section with the hand; the round upper section stays with the elbow."
+   ],
+   "why": "The forearm changes from muscle to tendon half-way down and its two bones lie side by side at the wrist; the changing section is what shows which way the hand faces and that the arm tapers.",
+   "pitfalls": [
+    "Constant radius from elbow to wrist.",
+    "A round wrist.",
+    "Hand joined flush with the forearm, no step."
+   ],
+   "tools": [
+    "section rings",
+    "box for the wrist"
+   ],
+   "params": {
+    "wrist_section": "about 2 : 1, width to thickness",
+    "wrist_bend": "nearly a right angle back and forward, a little under 180 deg in all; no twist at the wrist",
+    "fleshy_part": "upper half of the forearm"
+   },
+   "requires": [
+    "anatomy-wrist-box-ulna-knob-and-bend-limits"
+   ],
+   "evidence": [
+    {
+     "obs": 31,
+     "what": "drumstick, narrower wrist, box"
+    },
+    {
+     "obs": 32,
+     "what": "2:1, constriction, step-down, limits"
+    },
+    {
+     "obs": 33,
+     "what": "one side continues the forearm line"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-additional-mass-wrapped-on-structure",
+   "title": "Add each muscle or pad as a separate small form that sits on the structure, designed from its silhouette",
+   "vi": "Thêm mỗi khối cơ hay đệm thành một khối nhỏ riêng ôm lên khung, thiết kế từ đường bao của nó",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Enrich a tube-and-box figure without losing solidity: every bump is a form with a start, an end and a place where it overlaps the form beneath.",
+   "steps": [
+    "Finish the simple structure first: masses, spine, tube limbs with clear joints.",
+    "For one mass decide where it starts and where it ends on the structure.",
+    "Design the edge it adds to the silhouette in the view where it shows most.",
+    "Wrap the rest of its border around the form beneath, following that form's contours.",
+    "Draw the border only where the mass overlaps the structure; let the other end run out smoothly.",
+    "Stop when the big masses are in: defining every muscle makes the figure look segmented."
+   ],
+   "why": "A mass drawn as a separate, complete form keeps its own volume and overlaps what is under it, so it reads as flesh on a body; a bump added by bending the outline has no thickness and no start or end.",
+   "pitfalls": [
+    "Changing the outline without adding a form.",
+    "Rigid symmetry between left and right or front and back bumps.",
+    "Ignoring the bony landmarks the mass starts from.",
+    "Heavy outlines round every mass, where a value change would separate them."
+   ],
+   "tools": [
+    "draw-through",
+    "cross-contours of the underlying form"
+   ],
+   "params": {
+    "examples": "shoulder wedge over the arm; outer elbow wedge; inner front thigh bulge in the lower third over the knee; chest wall and back wall of the armpit",
+    "order": "landmarks, gesture, big masses, limbs, wrapped masses, outer contour last"
+   },
+   "requires": [
+    "construction-draw-through-then-keep-visible",
+    "construction-limb-offset-apexes"
+   ],
+   "evidence": [
+    {
+     "obs": 40,
+     "what": "order and faults"
+    },
+    {
+     "obs": 28,
+     "what": "a mass that wraps and ends in a point"
+    },
+    {
+     "obs": 30,
+     "what": "wedges overlapping the forearm"
+    },
+    {
+     "obs": 39,
+     "what": "inner bulge overhanging the knee"
+    },
+    {
+     "obs": 17,
+     "what": "layered forms drawn through"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "construct-soft-form-sag-over-support",
+   "title": "Let a soft form sag on both sides of whatever holds it up",
+   "vi": "Cho khối mềm võng xuống ở hai bên điểm đỡ nó",
+   "area": "construction",
+   "kind": "principle",
+   "goal": "Make a scarf roll, a bag, a sleeve or a pile of soft forms look heavy and resting, not like rigid rings stacked in the air.",
+   "steps": [
+    "Draw the supporting forms first.",
+    "For the soft form find each place where something lies under it: these are its support points.",
+    "Keep the form's height at the supports; lower it between and beyond them.",
+    "Wrap its contour curves over the support so they change direction there.",
+    "Add the shadow it casts onto the support and onto the form below."
+   ],
+   "why": "Gravity pulls every unsupported part down; the dip between supports is the visible sign of weight and softness.",
+   "pitfalls": [
+    "A soft form with a straight axis lying across a support.",
+    "Contours that ignore the support beneath."
+   ],
+   "tools": [
+    "contour curves",
+    "cast shadow"
+   ],
+   "params": {
+    "amount": "not given by the source; a dip of 10-20% of the form's thickness between supports is a starting value (heuristic, not from source)"
+   },
+   "requires": [
+    "construct-intersection-seam-at-joints"
+   ],
+   "evidence": [
+    {
+     "obs": 15,
+     "what": "support point and sag; rigid forms criticised"
+    },
+    {
+     "obs": 14,
+     "what": "contours follow the bend"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "construct-trunk-cone-plus-shoulder-wedge",
+   "title": "Build the upper body as a cone pointing up with a shoulder wedge pointing down, and stand the neck on its sloping top",
+   "vi": "Dựng thân trên bằng hình nón chĩa lên cộng khối nêm vai chĩa xuống, rồi dựng cổ trên mặt dốc của vai",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Join shoulders, chest and neck into one structure, so shoulders are not two balls beside a barrel and the neck is visible as its own column.",
+   "steps": [
+    "Rib cage: a cone with its point up, flattened in front.",
+    "Lay the collar bones on its top; their outer ends curve forward and carry the shoulders, which turns chest plus shoulders into a wedge with the point down.",
+    "Treat the top of that wedge as a platform sloping down from the neck to each shoulder.",
+    "Stand the neck on the platform as a cylinder curving slightly forward; prop its sides with the trapezius slopes; overhang its front with the chin.",
+    "Hollow the armpit between a front wall (chest muscle) and a deeper, rounder back wall; let the arm muscles sink into it.",
+    "Below the chest keep a movable middle mass and a stable pelvis mass."
+   ],
+   "why": "The shoulders are not part of the rib cage: they are carried on it. A cone plus a wedge gives the slope of the shoulder line, the width at the top and the place where the neck rises, all from two simple forms.",
+   "pitfalls": [
+    "Shoulder line horizontal, neck sunk between two round shoulders.",
+    "A neck that goes straight up with no forward curve.",
+    "No armpit: the arm glued to the side of the chest."
+   ],
+   "tools": [
+    "cone",
+    "wedge",
+    "cylinder"
+   ],
+   "params": {
+    "masses_of_trunk": "chest (stable), pit of the stomach (most movable), abdomen and pelvis (stable)",
+    "neck": "strongest and flattest at the back; turning freest just under the skull"
+   },
+   "requires": [
+    "construction-neck-cylinder-set-into-trapezius",
+    "construction-shoulder-girdle-floats-on-rib-cage"
+   ],
+   "evidence": [
+    {
+     "obs": 35,
+     "what": "cone, wedge, three masses"
+    },
+    {
+     "obs": 34,
+     "what": "neck on the sloping platform"
+    },
+    {
+     "obs": 36,
+     "what": "walls and floor of the armpit"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "construct-head-block-with-socket-planes",
+   "title": "Block the head as a box and cut the eye sockets as planes inside a fixed frame of brow, nose and cheekbone",
+   "vi": "Dựng đầu thành khối hộp và cắt hốc mắt thành các mặt phẳng trong khung cố định gồm gờ mày, mũi và gò má",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Give the head measurable landmarks and seat the eyes in the skull instead of drawing them on a smooth egg.",
+   "steps": [
+    "Enclose the head in a box: square sides, a front about one and three-quarter times as high as wide.",
+    "Mark the centre line of the front; keep both halves matching across it.",
+    "Set the forehead mass into the cranium and turn it sharply into the temple planes at the sides.",
+    "Place the cheekbones back from the front plane by about a third of the distance to the ear; run each as a wedge out and down, then in toward the chin.",
+    "For each socket: brow as the upper edge, the side of the nose as the inner plane, the small ridge before the temple as the back edge, the cheekbone below.",
+    "Set the eye inside that frame; the lid bulges over the raised front of the eyeball."
+   ],
+   "why": "A box has corners and a centre line to measure from and carries perspective; the socket planes explain why the far eye, brow and cheek change shape as the head turns.",
+   "pitfalls": [
+    "An oval with features pasted on.",
+    "Eyes level with the front surface, with no brow overhang.",
+    "Cheekbones on the front plane."
+   ],
+   "tools": [
+    "box",
+    "centre line",
+    "plane breaks"
+   ],
+   "params": {
+    "front_of_box": "about 1.75 high to 1 wide; sides square",
+    "cheekbone_setback": "about 1/3 of the way from the front plane to the ear",
+    "nose": "five planes: front, two sides, top, underside"
+   },
+   "requires": [
+    "head-ball-brow-and-centre-lines"
+   ],
+   "evidence": [
+    {
+     "obs": 37,
+     "what": "block versus oval, box proportions, masses"
+    },
+    {
+     "obs": 38,
+     "what": "planes of forehead, cheek, jaw and socket"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "construct-cast-shadow-bends-with-receiver",
+   "title": "Construct a cast shadow by rays and let it change direction at every change of the receiving surface",
+   "vi": "Dựng bóng đổ bằng các tia sáng và cho bóng đổi hướng ở mỗi chỗ mặt hứng bóng đổi hướng",
+   "area": "construction",
+   "kind": "technique",
+   "goal": "Use the cast shadow to explain the surface it falls on (ground, wall, a body part) and to seat the caster, with one flat shape.",
+   "steps": [
+    "Fix the light in space and the point on the receiving surface directly beneath it.",
+    "Choose a few key points of the caster: corners, the top, changes of height.",
+    "Run a ray from the light through each key point until it meets the receiver; join the landing points.",
+    "Where the receiver changes (floor to wall, flat to round, one body part to the next), stop the rays on the new surface and continue the outline there.",
+    "Make the contact end darkest and crisp; allow the far end to soften.",
+    "Give the shadow one flat value; simplify its outline; drop a shadow that explains nothing."
+   ],
+   "why": "A cast shadow is the caster's silhouette as seen from the light, laid over whatever is behind it; its bends therefore map the receiving surface for free.",
+   "pitfalls": [
+    "Shadow direction chosen from the light's place on the page instead of in space.",
+    "A flat shape that runs straight through a corner or across a round form without bending.",
+    "Copying every notch of the caster.",
+    "Shadows of two figures fused into one shape.",
+    "No contact point: the object floats."
+   ],
+   "tools": [
+    "light rays",
+    "plan view of the light"
+   ],
+   "params": {
+    "construction_rays": "two or three per object are enough",
+    "check": "fill all shadows flat and view the frame small"
+   },
+   "requires": [
+    "light-cast-shadow-part-onto-part",
+    "light-ground-shadow-length-and-contact"
+   ],
+   "evidence": [
+    {
+     "obs": 41,
+     "what": "ray construction; floor and wall as separate surfaces"
+    },
+    {
+     "obs": 42,
+     "what": "shape set by the receiver; jobs; faults; test"
+    },
+    {
+     "obs": 16,
+     "what": "small forms shown by their cast shadows only"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "stylespec-proportion-table-in-one-unit",
+   "title": "Write the design's own canon: one unit, a landmark ladder, widths and limb lengths, with cross-checks",
+   "vi": "Viết bảng tỉ lệ riêng của thiết kế: một đơn vị, thang mốc chiều cao, bề ngang và chiều dài chi, kèm phép kiểm chéo",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Fix a character's proportions as numbers that any drawing or rig can be checked against, without reference to anyone else's artwork.",
+   "steps": [
+    "Choose one unit and say which: head height, or whole height H. Record the head count of this design as a decision, not as a norm.",
+    "List landmark heights on one ladder: crown, chin, shoulder line, chest, waist, crotch, mid-thigh, knee, ankle, ground.",
+    "List widths: shoulders, head, waist, hips; note that the shoulder silhouette includes the shoulder muscle beyond the collar-bone end.",
+    "List limb lengths and the hanging-arm checks: elbow at the waist line, wrist at the crotch line, fingertips at mid-thigh.",
+    "Add whole-height cross-checks that are independent of the head: arm span, shoulder width, elbow to fingertip, hand, foot, each as a fraction of H.",
+    "Mark each number as canon-derived, chosen for style, or imposed by a reviewer, so a later change knows what it is overriding."
+   ],
+   "why": "Head units alone cannot detect a head that is too big, because the unit grows with the error; ratios to the whole height and ratios between parts can. A written canon is original to the project and is checkable.",
+   "pitfalls": [
+    "Taking an adult 8-head canon as a law for a stylised design.",
+    "Only head-unit measures, no head-independent ones.",
+    "Measuring the neutral pose in a posed or foreshortened view."
+   ],
+   "tools": [
+    "landmark ladder",
+    "ratios to whole height"
+   ],
+   "params": {
+    "head_ladder_8": "chin 1, chest 2, waist 3, crotch 4, mid-thigh 5, below knee 6, heel 8",
+    "widths_8_head": "shoulders 2-2.5 heads; hips 1.5-2; head about 2/3 as wide as high",
+    "fractions_of_height": "span 1; shoulders 1/4; elbow-fingertip 1/4; elbow-armpit 1/8; hand 1/10; foot 1/7; knee 1/4; crotch 1/2",
+    "hand": "about 3/4 head, or the face from chin to hairline",
+    "head_counts": "7.5 average, 8 ideal, 8.5-9 heroic; child 4 at birth, 6 at seven, 7 at fourteen"
+   },
+   "requires": [
+    "char-head-height-proportions",
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 43,
+     "what": "what a canon is; choice of unit"
+    },
+    {
+     "obs": 44,
+     "what": "fractions of the height"
+    },
+    {
+     "obs": 45,
+     "what": "ladder, widths, hanging-arm checks"
+    },
+    {
+     "obs": 46,
+     "what": "head counts, hand = face, sex ratio"
+    },
+    {
+     "obs": 47,
+     "what": "head count is a recorded convention; landmark lines"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "name": "stylespec-rules-as-weighted-named-faults",
+   "title": "Turn each drawing rule into a measure with a named fault, a weight and a pass mark, and report bias apart from scatter",
+   "vi": "Biến mỗi quy tắc vẽ thành một phép đo có tên lỗi, trọng số và ngưỡng đạt; báo độ lệch hệ thống riêng với độ tản",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Make a style specification that a program can run on a drawing or rig and that answers 'what is wrong and what to fix first'.",
+   "steps": [
+    "For each rule write the quantity measured and its unit, normalised by the size of the thing measured.",
+    "Name the fault a reader would see when the measure fails (equal ends, loose aim, pinched end).",
+    "Give each measure a weight; the measures a viewer notices first get the largest weights.",
+    "Score the worst item separately from the average so one bad part cannot hide.",
+    "Report the mean signed error (bias) and the spread (scatter) separately.",
+    "Set a pass mark that also demands 'no named fault', and require it in several different views."
+   ],
+   "why": "A named fault tells the maker what to change; a weight tells what to change first; separating bias from scatter tells whether one global parameter is off or individual parts are.",
+   "pitfalls": [
+    "One overall score with no fault names.",
+    "Averaging signed errors: opposite misses cancel.",
+    "Thresholds copied from another design without stating their origin."
+   ],
+   "tools": [
+    "weighted rubric",
+    "bias and scatter"
+   ],
+   "params": {
+    "example_weights_box": "worst-family convergence 32%, family separation 13%, mean agreement 11%, linework 10%",
+    "example_weights_cylinder": "squareness 29%, recession 19%, joins 16%, taper 12%",
+    "worst_item_share": "35% worst single miss, 65% overall size of misses (proportion drill)",
+    "pass_mark": "80-85 out of 100 with no named fault, three times, in different views"
+   },
+   "requires": [
+    "stylespec-proportion-table-in-one-unit"
+   ],
+   "evidence": [
+    {
+     "obs": 2,
+     "what": "weights and pass mark"
+    },
+    {
+     "obs": 8,
+     "what": "faults and weights"
+    },
+    {
+     "obs": 12,
+     "what": "ten weighted properties"
+    },
+    {
+     "obs": 52,
+     "what": "normalised misses, worst miss, bias versus scatter"
+    },
+    {
+     "obs": 1,
+     "what": "fault names"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "stylespec-allowed-primitives-and-join-rules",
+   "title": "Declare the allowed primitive forms and the way each pair of forms may join",
+   "vi": "Khai báo các khối cơ bản được phép dùng và cách từng cặp khối được nối với nhau",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Write the construction of a character as a tree of primitives and joins, so that solidity can be checked and every view is derived from one definition.",
+   "steps": [
+    "List the primitives the design may use and their parameters (block, tapered tube with a section table, egg, wedge, ribbon).",
+    "Write the figure as a tree: which form is joined to which, and with what operation (merged into one silhouette, plugged in with a visible seam, laid on top as an added mass).",
+    "For each join state the line it produces: seam, overlap edge with a T at the silhouette, step, or none.",
+    "State the rigid masses that never deform (head, chest, pelvis) and the three ways they may move against each other.",
+    "Add a few short design rules in words that make the design recognisable.",
+    "Forbid by name the constructions that produced past complaints."
+   ],
+   "why": "A tree of closed primitives is solid by construction and can be re-evaluated for any view or pose; naming the join type per pair removes the freedom to outline everything.",
+   "pitfalls": [
+    "A spec that lists measurements but not how forms connect.",
+    "Per-view exceptions that are not in the tree.",
+    "Rules that cannot be tested (no measure, no named fault)."
+   ],
+   "tools": [
+    "construction guide sheet",
+    "primitive tree"
+   ],
+   "params": {
+    "operations": "union (one silhouette), difference (a cut), intersection (the seam between two forms)",
+    "rigid_masses": "head, chest, pelvis: bend, twist and tilt against each other, shapes unchanged",
+    "sheet_types": "turnaround, construction guide, expressions, action, size line-up"
+   },
+   "requires": [
+    "char-model-sheet-turnaround",
+    "construct-intersection-seam-at-joints"
+   ],
+   "evidence": [
+    {
+     "obs": 24,
+     "what": "primitives, operations, tree, inside test"
+    },
+    {
+     "obs": 25,
+     "what": "rigid blocks and their movements"
+    },
+    {
+     "obs": 26,
+     "what": "parts linked by wedges"
+    },
+    {
+     "obs": 49,
+     "what": "construction guide and written rules"
+    },
+    {
+     "obs": 47,
+     "what": "rotatable construction volumes"
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "stylespec-handoff-test-on-unseen-view",
+   "title": "Test the specification by having a fresh maker produce a view it does not contain",
+   "vi": "Thử bảng chuẩn bằng cách để một người (hay chương trình) mới dựng một góc nhìn chưa có trong bảng",
+   "area": "pipeline",
+   "kind": "workflow",
+   "goal": "Find what the style spec fails to say before production depends on it.",
+   "steps": [
+    "Line up the views on one ground line with shared landmark lines: crown, chin, shoulders, elbows, pelvis, knees, ankles.",
+    "Check each view for what it is meant to prove: front symmetry, three-quarter volume, profile depth, rear construction.",
+    "Give only the spec to a maker who has not seen the working drawings; ask for a new angle or a simple pose.",
+    "List every place where they had to guess; each is a missing rule or number.",
+    "Add the missing items, log the version, and state what the spec does not cover.",
+    "Use plan and elevation views for hard-surface props: three views fix a solid; subdivide and mirror from diagonals instead of by eye."
+   ],
+   "why": "The author of a design cannot see their own gaps; a guess made by someone else is direct evidence of an unstated rule.",
+   "pitfalls": [
+    "A profile that is a flattened copy of the front.",
+    "One-sided features mirrored; accessories changing side.",
+    "Landmarks drifting between views.",
+    "Expression or action drawings mixed into the neutral sheet."
+   ],
+   "tools": [
+    "turnaround",
+    "orthographic views",
+    "diagonals for centre and mirror"
+   ],
+   "params": {
+    "views": "front, three-quarter, profile, (three-quarter back), rear",
+    "three_views": "usually enough to define a solid",
+    "centre_in_perspective": "crossing of the diagonals; mirror by a line from a corner through the middle of the opposite side"
+   },
+   "requires": [
+    "stylespec-allowed-primitives-and-join-rules",
+    "char-model-sheet-turnaround"
+   ],
+   "evidence": [
+    {
+     "obs": 48,
+     "what": "what each view tests; failures; handoff test"
+    },
+    {
+     "obs": 47,
+     "what": "landmark lines"
+    },
+    {
+     "obs": 50,
+     "what": "three views define a solid; orthographic study first"
+    },
+    {
+     "obs": 51,
+     "what": "diagonals, thirds, mirror"
+    }
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "crossing-line",
+   "def": "The line where a surface of one form cuts a surface of another; it lies on both, and it is the only line needed to state the joint."
+  },
+  {
+   "name": "cutting-plane-method",
+   "def": "Finding the intersection of two solids by slicing both with a series of planes and joining the points where their sections meet."
+  },
+  {
+   "name": "degree-shift",
+   "def": "The steady change in how open the cross-section ellipses of a tube look along its length, because each is seen from a slightly different angle."
+  },
+  {
+   "name": "edge-family",
+   "def": "One of the three groups of four parallel edges of a box; in a drawing each group must be parallel or meet in a single vanishing point."
+  },
+  {
+   "name": "perspective-centre",
+   "def": "The true centre of a rectangle or circle drawn in perspective: the crossing of the enclosing rectangle's diagonals, which lies behind the middle of the drawn shape."
+  },
+  {
+   "name": "wedging",
+   "def": "Linking two body masses by a third form that overlaps both at an angle, instead of joining them end to end."
+  },
+  {
+   "name": "chain-design",
+   "def": "The alternation of wide and deep cross-sections along a limb: shoulder wide, upper arm deep, forearm top wide, wrist and hand deep."
+  },
+  {
+   "name": "additional-mass",
+   "def": "A separate small form (a muscle, a pad) added on top of the basic structure, with its own start, end and overlap edge."
+  },
+  {
+   "name": "support-point",
+   "def": "A place where something lies under a soft form; the form keeps its height there and sags on either side."
+  },
+  {
+   "name": "canon-of-proportions",
+   "def": "A formal set of proportion rules, expressed in one chosen unit, that a style treats as binding."
+  },
+  {
+   "name": "design-bible",
+   "def": "The short written rules attached to a model pack that state what a character's forms always or never do."
+  },
+  {
+   "name": "handoff-test",
+   "def": "Giving a specification to a maker who has not seen the design work and counting the places where they must guess."
+  }
+ ],
+ "apply_to_code": [
+  "Seam instead of two outlines (shoulder, neck into scarf, wrist into mitten cuff). In studio/anime.py as read on 2026-12-28 the arm is two flat limb2 shapes sorted in front of or behind the trunk by segment (with a straight cut where the forearm passes the trunk axis); a reviewer complained of 'outlined ball shoulders', and sao_film already merges the shoulder cap into the coat (shoulder_join), which the table below generalises. Add a join table {child, parent, type} with types 'union', 'seam', 'mass'. For a 'seam' join compute the real crossing line: give the child a 3D loft (rings perpendicular to its bone), and for each of its n generator lines (ring point j on consecutive rings) test the two ends with a point-in-loft test on the parent (in the parent's own frame: interpolate rx, zf, zb at the point's y and test (x/rx)^2 + (z/zf_or_zb)^2 < 1); where the answer flips, bisect 8 times to the surface. The n crossing points form a closed 3D loop; project it, keep the part whose child-surface normal has z > 0 and which is not behind the parent, and stroke it once in the 'form' class (LW 0.75) with both ends tapered. Fill child and parent as ONE unioned outline and never stroke a child's outline inside the parent's fill. Test to add: for each seam join, the number of closed stroked loops covering child + parent is 1, and the seam polyline has at least 6 points within 0.004 unit of both surfaces (tolerances heuristic, not from source).",
+  "Keep only the informative end of each seam. A seam meets the silhouette in a T where the child's outline leaves the parent's; start the stroke there at full 'form' weight and let it fade after 50-70% of the visible seam (fraction heuristic, not from source), so the shoulder reads as an overlap with a wrapped lower border (the V of the shoulder mass over the sleeve) and not as a drawn circle. The sources' rule is only: the mass's border is a cross-contour of the arm and only the overlapping edge needs a line.",
+  "Arm sections: replace the three circular radii arm_r = [0.142, 0.118, 0.096] (sao_film) by a ring table of (half-width across the elbow axis, half-depth) at stations along shoulder-elbow-wrist, built as a real loft so foreshortening and ring degree come for free. Starting table for the coated arm, in rig units (all values heuristic, shaped by the sourced relations: shoulder wide, upper arm deep, forearm top wide and fullest just below the elbow, fleshy upper half, wrist about 2:1 and narrower both ways): shoulder cap 0.150 x 0.125; mid upper arm 0.118 x 0.135; above the elbow 0.108 x 0.120; elbow 0.122 x 0.104; forearm at 20-30% 0.128 x 0.110; mid forearm 0.110 x 0.092; at 85% 0.090 x 0.060 (the constriction); wrist 0.094 x 0.050; then the mitten cuff steps out by 0.012 on the back of the hand. The wrist ring is expressed in the hand's frame so it turns with pronation; the elbow ring stays in the upper-arm frame. Tests: wrist width/depth in 1.7-2.3; sign of (width - depth) alternates upper arm (-), forearm top (+); maximum forearm width lies at 15-35% of the forearm; no two consecutive stations have equal rings; keep the existing style measure wrist_to_shoulder_radius inside 0.5-0.75 using the mean of the two half-axes.",
+  "Additional masses as small separate lofts unioned into the sleeve silhouette, each with a start, an end and one overlap line (sizes heuristic, not from source; under a thick coat use about half of a bare-arm bulge). (a) Shoulder wedge: boxy top over the shoulder point, widest at 55-60% of its length, point at 50% of the upper arm on the outer side and 0.02 toward the front; it replaces the ball. (b) Outer elbow wedge: from 67% down the upper arm (a third of the way up from the elbow) to 50% of the forearm, on the thumb side, greatest thickness 0.02 just below the elbow; when the palm turns down its axis becomes an oblique S. (c) Inner forearm mass: from the inner elbow to 60% of the forearm on the little-finger side, thickness 0.015, its apex lower than (b)'s. (d) Calf and inner-knee bulge on the legs when they are drawn. Rule for all: every base point of a mass lies on the parent tube (distance < 0.01), the mass may raise the silhouette by at most 0.03 unit, and only the edge where it overlaps the tube gets a line (class 'form', T against the tube's silhouette); the other end runs out with a taper to zero over its last 30%.",
+  "Ring degree as a test, and the missing degree shift. Every hem, cuff, belt, scarf edge and fold that circles a form must be the visible half of a real loft ring: fit an ellipse to the projected ring and assert minor/major = |d.v| within 0.05, where d is the ring's normal (the bone or trunk axis) and v the view direction (degree = arcsin of that ratio, the sources' definition), and that the minor axis lies within 4 degrees of the projected axis (the sources' practice goal). The visible half must bow toward the end of the tube that is farther from the camera. Derived, not from a source: with the present orthographic camera and no view pitch, every ring on an upright form has degree 0 and projects as a straight line, and all rings on a straight segment share one degree, so the sourced cue (far end more open) cannot appear. Give each shot an eye level y_eye and a viewing distance D and open horizontal rings by degree = atan((y_eye - y)/D), either by projecting with a pinhole camera or by bending ring lines by that amount: with y_eye = 5.4 and D = 16 units (about 2.7 body heights, heuristic) the scarf edge at y 4.8 gets about 2 degrees, the belt at 3.63 about 6, the coat hem at 2.15 about 11.5, the feet about 18.6 (ratios 0.04, 0.11, 0.20, 0.32). Assert that the degree increases monotonically downward below eye level and that belt and hem are never equal.",
+  "Neck, scarf and shoulder platform. Keep the neck as its own visible column standing on a sloping platform: assert shoulder line slope (neck root to shoulder point) between 12 and 25 degrees below horizontal in the neutral front view (range heuristic, not from source) and keep the existing neck_visible_heads check. Treat the scarf roll as a soft form with support points on the trapezius slopes, the back of the neck and the chest: its centre line is not a planar ring; hold its height at the supports and lower it between them by 10-20% of the roll's thickness (heuristic), most at the front where it hangs under the chin. The neck-into-scarf join is a 'seam' join from the first rule: a short curved line on the front of the neck that bows like a neck ring, not the scarf's full top outline closed around the neck.",
+  "Cast shadows by rays onto the receiver's surface. For each caster/receiver pair in a table (chin and head onto neck and scarf; scarf onto chest; arm onto coat; mitten onto coat; hem onto legs; figure onto ground): take the caster's outline points as seen from the light, move each along -L until the point-in-loft test of the receiver turns true (march in steps of 0.01, then bisect), project the landing points and clip to the receiver's facing() polygon. Cheap version with the same effect: shift each outline point by (z_caster - z_receiver(x, y)) * (-L_xy / L_z), using the receiver's own depth under that point instead of one constant offset; on a round receiver the offset then shrinks toward its edges and the shadow edge curves with the form. Tests: on a tube-like receiver the shadow edge deviates from its chord by at least 0.15 x the receiver's radius (heuristic) and bows the same way as the receiver's rings; the shadow touches the caster at the contact; one flat tone; shadows smaller than 0.002 square unit or with no job (contact, distance, gesture) are dropped; ground shadows of two figures do not merge.",
+  "Numeric figure checks to assert in tests, computed on the rig data with H = total height and head = head height. Values for sao_film as read on 2026-12-28 (chin 5.0, head 0.84, so H = 5.84 and 6.95 heads; shoulder joint x 0.465, y 4.44; upper arm 0.88, forearm 0.76, hand 0.52), my arithmetic, compared with the sourced canons: elbow height 3.56 against the belt 3.545-3.72 (passes 'elbow at the waist'); wrist 2.80 against H/2 = 2.92 (passes 'wrist at the crotch line' within 0.15 head); fingertips 2.28 against mid-thigh 3H/8 = 2.19 (passes); elbow to armpit about 0.73 against H/8 = 0.73 (passes, taking the armpit 0.15 below the shoulder joint, my assumption); elbow to fingertip 1.28 against H/4 = 1.46 (12% short); bare hand 0.52 against H/10 = 0.58 or three quarters of a head = 0.63 (10-17% short); arm span 5.25 against H = 5.84 (10% short); shoulder width over the sleeves 1.21 = 0.208 H against H/4 (17% narrow) and about 1.97 head-widths (head width taken as 0.615) against about 2.6 for a 7-head figure built on the 8-head canon (2 heads wide, head two thirds as wide as high). Read together these say the figure is short in forearm and hand and narrow in the shoulders relative to the head, which matches 'head too large' and 'does not look much like a person'. Candidate changes to try, not conclusions: forearm 0.82-0.84, hand 0.56-0.60, shoulder joint x 0.50-0.53. Add head-independent measures to memory/cast/style_spec.json: arm_span_over_height 0.93-1.0, forearm_plus_hand_over_height 0.23-0.26, hand_over_height 0.095-0.105, shoulder_width_over_height 0.21-0.26 (ranges heuristic for this design; the canon values are the upper ends).",
+  "Extend the project's own style specification (memory/cast/style_spec.json, 'figure_film') from a list of ranges into a rubric, keeping it free of any reference to other artwork. Per measure store {range, what, origin: canon | style | reviewer, fault: a short name such as 'ball shoulder', 'hose arm', 'round wrist', 'equal rings', 'head too large', 'floating shadow', weight}. Add sections: 'primitives' (allowed: loft/egg, tapered tube with section table, flat block, wedge mass, ribbon; forbidden by name: a closed outlined sphere at a joint, a constant-radius tube, a ring line that is not a loft ring), 'joins' (the table from the first rule, with the line each join must produce), 'line' and 'shadow' (one key light, two tones, the caster/receiver table). Score = 65% weighted mean + 35% worst measure, pass only with no named fault (shares taken from the sourced drill; applying them here is my choice). Report bias and scatter of the signed errors of all length measures taken as fractions of H: a common negative bias means the head_scale is wrong and should be fixed in one place; scatter with no bias means individual parts are wrong.",
+  "Handoff test in code. Render the neutral pose at body yaw 0, 45, 90, 135 and 180 on one ground line with the landmark lines (crown, chin, shoulder, elbow, waist, wrist, crotch, knee, ankle) and assert that each landmark's height differs by less than 0.02 unit between yaws (tolerance heuristic), that the profile is not the front outline scaled in x, and that one-sided features (scarf tails, knot, buckle) stay on the character's own side. Then draw one yaw that no test has used (for example 30 or 110 degrees) from the spec alone: every branch in the drawing code that depends on a specific yaw or on which side faces the camera, and every hand-set curve that is not derived from a solid, is a 'guess' in the sense of the handoff test and goes on a list to be replaced by a rule in the join table."
+ ],
+ "open_questions": [
+  "The Drawabox lesson pages themselves (lessons 0-7, the 250 box, 250 cylinder, 25 wheel and 25 texture challenges) could not be read: drawabox.com answered HTTP 403 to the page reader on every URL tried, including its robots file, so they were skipped as the brief requires. This note is therefore built from other free written pages on the same subjects plus a student's written reviews of that course; the course's exact wording, exercise counts and step lists (ghosting method, sausage method for limbs, rules for additional masses, eye-socket shapes in its head construction, wheel and texture challenge instructions) remain unverified and are not stated here.",
+  "How the border of an additional mass should run where two masses meet each other (mass on mass) was not described in any page read; only mass on structure is covered.",
+  "No page gives the amount of sag for a soft form between supports, or the amount by which a coat hides the forms of the arm; both are marked as heuristics in apply_to_code.",
+  "Whether the degree shift should be produced by a real perspective camera or by a per-shot 'eye level and distance' correction on an orthographic rig is a design decision for this project; the sources only describe the visual result.",
+  "The proportion ranges for a stylised teenage girl at about 7 heads are not in the canon sources, which describe adults; the comparison in apply_to_code scales adult canons and should be confirmed against the reviewer's eye.",
+  "The measured trainer points to a separate 'how we measure' page for its fault thresholds; that page was not read, so only weights and pass marks are recorded.",
+  "The large study of where artists place lines on 3D shapes (Cole et al., 2008) could not be read: the PDF exceeded the reader's size limit, and a related survey returned HTTP 404. Which seam and ridge lines viewers need most is therefore not quantified here."
+ ]
+}

@@ -163,7 +163,7 @@ def summary(rec):
             if r["verdict"] is None:
                 bad.append(f"khung {f}: vùng {name} CHƯA SOI ({r['image']})")
             elif r["verdict"] != "pass":
-                bad.append(f"khung {f}: vùng {name} trượt: {r['note']}")
+                bad.append(f"khung {f}: vùng {name} {'CHƯA RÕ, để người duyệt quyết' if r['verdict'] == 'unknown' else 'trượt'}: {r['note']}")
     return bad
 
 
