@@ -2,71 +2,105 @@
  "kind": "kid_character",
  "id": "sao_kid",
  "name": "Sao",
- "version": 10,
+ "version": 12,
  "head_c": [
   0.0,
-  3.12
+  3.14
  ],
  "head_r": [
-  0.93,
-  0.85
+  0.94,
+  0.82
  ],
  "eye": [
-  0.37,
-  -0.1
+  0.315,
+  2.89
  ],
  "shoulder": [
-  0.34,
-  2.1
+  0.43,
+  2.03
  ],
- "upper_arm": 0.4,
- "forearm": 0.38,
- "arm_r": 0.13,
- "hand_r": 0.125,
- "hand_off": 0.1,
+ "upper_arm": 0.38,
+ "forearm": 0.36,
+ "arm_r": [
+  0.175,
+  0.158,
+  0.14
+ ],
+ "hand_off": 0.105,
  "torso": [
-  0.41,
-  1.48
+  0.47,
+  1.25
  ],
  "skirt": [
-  0.39,
-  0.66,
-  1.52,
-  0.86
+  0.45,
+  0.68,
+  1.38,
+  0.8
  ],
- "leg_x": 0.23,
- "leg_r": 0.155,
- "line": 0.0155,
+ "leg_x": 0.255,
+ "leg_r": 0.158,
+ "sock_top": 0.5,
+ "line": 0.0165,
  "colours": {
-  "skin": "#ffd9bd",
-  "hair": "#6b3d2a",
-  "top": "#f6bf4a",
-  "collar": "#fff6e6",
-  "skirt": "#5a86c8",
-  "sock": "#fffaf0",
-  "shoe": "#d9483b",
-  "bow": "#e8483c",
-  "eye": "#3a2018",
-  "blush": "#ffb0a8",
-  "mouth": "#a8323c",
-  "tongue": "#f58f8a"
+  "ink": "#4a2618",
+  "skin": "#fcd9bd",
+  "skin_shade": "#f0bd9e",
+  "skin_line": "#d39a7c",
+  "hair": "#70402b",
+  "hair_light": "#a26c4b",
+  "top": "#f5c556",
+  "top_shade": "#e3a733",
+  "collar": "#fffaf0",
+  "skirt": "#6792d6",
+  "skirt_shade": "#4f7ac2",
+  "sock": "#ffffff",
+  "sock_shade": "#e9e4da",
+  "shoe": "#d9504a",
+  "shoe_shade": "#b63a35",
+  "shoe_light": "#f29a8c",
+  "bow": "#e5504a",
+  "bow_shade": "#c33a36",
+  "eye": "#3a1c16",
+  "eye_light": "#b8917e",
+  "blush": "#f8b9a8",
+  "mouth": "#8f2d3a",
+  "tongue": "#f29191"
  },
  "rules": [
-  "Nhân vật nguyên bản của dự án: tóc bob nâu có mái, nơ đỏ, áo len vàng cổ trắng, váy xanh, giày đỏ.",
-  "Tô phẳng, một cỡ nét nâu ấm, không bóng; tay áo liền vai, ống tay đều bề rộng, khuỷu có góc.",
-  "Dáng phải đọc được khi tô đen: tay giơ nằm ngoài đầu, chống hông có khoảng hở."
+  "Nhân vật nguyên bản của dự án: tóc bob nâu có mái chia lọn, nơ đỏ, áo len vàng cổ lá sen trắng, váy xanh xếp li, giày đỏ.",
+  "Dáng trẻ nhỏ là quả lê: vai hẹp dốc, rộng nhất ở gấu áo; không vai ngang, không thân hình thang.",
+  "Mặt hẹp hơn khối tóc; mắt ở 2/3 chiều cao đầu, hai mắt gần nhau; có cổ ngắn.",
+  "Tay áo nằm sau thân, vai liền khối; bàn tay thả lỏng, chỉ nắm khi chống hông.",
+  "Mỗi màu có một tông tối thứ hai ở chỗ cố định; một cỡ nét nâu ấm."
  ],
+ "measured_from_reference": {
+  "note": "Số đo cấu trúc trên ảnh tham khảo người dùng gửi, đơn vị = chiều cao toàn thân / 3.96. Chỉ là cách dựng, không phải thiết kế.",
+  "face_width": 1.43,
+  "hair_width": 1.67,
+  "eye_centre_from_top": 1.06,
+  "eye_half_gap": 0.31,
+  "eye_rx_ry": [
+   0.12,
+   0.2
+  ],
+  "chin_from_top": 1.64,
+  "torso_half_width_chest": 0.42,
+  "torso_half_width_hem": 0.46,
+  "top_hem_y": 1.29,
+  "sleeve_width": 0.33,
+  "hand_width": 0.21,
+  "skirt_hem_y": 0.8,
+  "leg_width": 0.33,
+  "leg_centre_x": 0.255,
+  "sock_height": 0.25,
+  "shoe_w_h": [
+   0.45,
+   0.29
+  ],
+  "line_width": 0.028
+ },
  "built_with": [
   "doc:constructional-drawing-style-spec",
   "doc:vision-critic-loop-and-agent-memory"
- ],
- "measured_from_reference": {
-  "note": "Tỉ lệ đo trên ảnh mẫu người dùng gửi, quy về chiều cao toàn thân H: chỉ là số đo cấu trúc, không phải thiết kế.",
-  "chest_width": 0.16,
-  "arm_width": 0.062,
-  "leg_width": 0.084,
-  "top_hem_from_top": 0.63,
-  "skirt_hem_from_top": 0.79,
-  "chin_from_top": 0.43
- }
+ ]
 }

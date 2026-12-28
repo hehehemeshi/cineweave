@@ -435,5 +435,10 @@ class TestKidCharacter(unittest.TestCase):
             self.assertGreater(math.hypot((h[0] - cx) / rx, (h[1] - cy) / ry), 1.15, f"{p.name}: tay vẫy chạm đầu")
             rest = kid.joints(s)["arm_l"]["hand"]
             self.assertTrue(s["skirt"][3] < rest[1] < s["torso"][1] + 0.1, f"{p.name}: tay buông không nằm giữa gấu áo và gấu váy")
-            self.assertLess(2 * s["torso"][0] / 4.0, 0.22, f"{p.name}: thân quá bè so với chiều cao")
-            self.assertLessEqual(s["arm_r"], s["leg_r"], f"{p.name}: tay to hơn chân")
+            # số đo trên ảnh tham khảo: gấu áo rộng khoảng 0.23 chiều cao, vai hẹp hơn gấu áo (dáng quả lê), ống tay áo thon dần và xấp xỉ bề rộng chân
+            self.assertLess(2 * s["torso"][0] / 3.96, 0.25, f"{p.name}: thân quá bè so với chiều cao")
+            self.assertLess(s["shoulder"][0], s["torso"][0], f"{p.name}: vai rộng hơn gấu áo, mất dáng quả lê")
+            r = s["arm_r"]
+            self.assertTrue(r[0] >= r[1] >= r[2], f"{p.name}: tay áo không thon dần về cổ tay")
+            self.assertLessEqual(r[2], s["leg_r"], f"{p.name}: cổ tay to hơn chân")
+            self.assertLessEqual(r[0], s["leg_r"] * 1.15, f"{p.name}: bắp tay to hơn chân quá nhiều")
