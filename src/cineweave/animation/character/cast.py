@@ -94,6 +94,26 @@ def limb(a, b, c, radii):
     return gk.resample(np.asarray(g.exterior.coords)[:-1], 0.035, closed=True)
 
 
+def limb_soft(a, b, c, radii, round_=0.7):
+    """Chi mềm kiểu chibi: KHÔNG có bản lề. Đường tâm đi thẳng từ gốc, lượn tròn qua vùng khớp rồi thẳng tới ngọn; bề dày
+    đổi dần đều từ gốc tới ngọn, không thắt ở khớp. Khớp vẫn ở đúng chỗ (b) và hai khúc giữ nguyên chiều dài, chỉ có góc
+    nhọn được thay bằng một cung, nên gập lại không trông như gãy. radii: (gốc, khớp, ngọn)."""
+    a, b, c = (np.asarray(q, float) for q in (a, b, c))
+    l1, l2 = np.linalg.norm(b - a), np.linalg.norm(c - b)
+    d = round_ * min(l1, l2)
+    p0, p2 = b + unit(a - b) * d, b + unit(c - b) * d
+    t = np.linspace(0.0, 1.0, 14)[:, None]
+    arc = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * b + t ** 2 * p2
+    line = np.concatenate([[a], arc, [c]])
+    line = gk.resample(line, 0.03)
+    s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    r = np.interp(s_ / s_[-1], [0.0, l1 / (l1 + l2), 1.0], radii)
+    g = Polygon(tube(line, list(r), step=0.03)).buffer(0).buffer(0.03).buffer(-0.03)
+    if g.geom_type != "Polygon":
+        g = max(g.geoms, key=lambda x: x.area)
+    return gk.resample(np.asarray(g.exterior.coords)[:-1], 0.03, closed=True)
+
+
 def limb_prof(a, b, c, up, fo, bump=0.0):
     """Chi hai khúc có DÁNG: bán kính đổi dọc từng khúc (up: đầu, giữa, cuối khúc trên; fo: đầu, 30%, cuối khúc dưới).
     bump > 0: thêm mỏm xương ở mặt ngoài của khớp khi gập (khuỷu, gối nhìn nghiêng)."""
@@ -181,7 +201,7 @@ class Character:
             if A:
                 # Vai không phải bản lề cố định: quá 30 độ nâng tay thì đai vai xoay theo, điểm vai nhô lên và vào trong.
                 elev = abs((a0 + 90.0 + 180.0) % 360.0 - 180.0)
-                lift = A.get("shoulder_lift", 0.0) * float(np.clip((elev - 30.0) / 150.0, 0.0, 1.0))
+                lift = A.get("shoulder_lift", 0.0) * float(np.clip((elev - 30.0) / 150.0, 0.0, 1.0))     # 30 độ đầu vai đứng yên
             s = chest((side * sh_half * (1 - 0.12 * lift), P["shoulder_y"] + 0.47 * sh_half * lift))
             e = s + d2(a0 + lean, P["upper_arm"])
             w = e + d2(a1 + lean, P["forearm"])
@@ -300,6 +320,8 @@ class Character:
             arm_poly = {k: limb_prof(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], self.A["arm_up"], self.A["arm_fo"],
                                      bump=self.A["elbow_bump"] * float(np.clip((flex[k] - 45.0) / 60.0, 0.0, 1.0)))
                         for k in J}
+        elif self.A and self.A.get("soft"):
+            arm_poly = {k: limb_soft(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"], self.A["soft"]) for k in J}
         else:
             arm_poly = {k: limb(J[k]["shoulder"], J[k]["elbow"], J[k]["wrist"], P["arm_r"]) for k in J}
 
@@ -385,6 +407,7 @@ class Character:
         for key in ("f", "n"):                                  # chân xa vẽ trước, chân gần đè lên
             j = J[key]
             leg = limb_prof(j["hip"], j["knee"], j["ankle"], self.A["leg_up"], self.A["leg_fo"]) if self.A and "leg_up" in self.A else \
+                limb_soft(j["hip"], j["knee"], j["ankle"], P["leg_r"], self.A["soft"]) if self.A and self.A.get("soft") else \
                 limb(j["hip"], j["knee"], j["ankle"], P["leg_r"])
             pen.shape(leg, legs.get("colour", "skin"), shade_w=0.07)
             pen.cast(low_pts, leg, GAPS["coat_legs"], legs.get("colour", "skin"))
