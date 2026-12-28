@@ -133,6 +133,11 @@ leave slivers beside the drawn bang shadows). Check stills at full size in at le
   (`finish.NEAR_LAMP`, `world="dusk_lamp"`); never light from a source the picture does not show. A near lamp falls
   off with distance (`finish.DUSK_LAMP["lamp"]`); lamps behind give thin rims only (`rims`).
   `GREET_LOOK=front|lamp|back` selects the lighting set-up; `lamp` is the default.
+- Figure (rejected on 2026-12-28 as "not much like a person"; she picked every region and realistic proportions):
+  use the `sao_film` profile with the `winter_film` outfit (head scaled 0.84, about 7 heads; arm root joined to the
+  torso with a sleeve seam instead of an outlined ball; shoulder lifts with a raised arm; flat scarf band that shows
+  the neck, one scarf end with a knot hanging down the chest). `GREET_CHAR=sao_anime` rebuilds the old 6-head figure.
+  The turn shot keeps `sao_anime`.
 - 60 fps: add `--fps 60` to `range`, `render` or `encode`; every output frame is its own drawing. Rendering is CPU
   only (compositing is 90% of the time), about 2.7 GB RAM per job.
 

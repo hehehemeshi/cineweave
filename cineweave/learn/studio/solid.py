@@ -39,21 +39,27 @@ def rot_z(deg):
 
 
 class Xf:
-    """Phép dời hình: p -> R p + t."""
+    """Phép dời hình có tỉ lệ đều: p -> s R p + t (s = 1 là phép dời hình thuần). R luôn là ma trận quay, nên dir() giữ
+    nguyên độ dài của hướng."""
 
-    def __init__(self, R=None, t=(0, 0, 0)):
+    def __init__(self, R=None, t=(0, 0, 0), s=1.0):
         self.R = np.eye(3) if R is None else np.asarray(R, float)
         self.t = np.asarray(t, float)
+        self.s = float(s)
 
     def __call__(self, p):
-        return np.asarray(p, float) @ self.R.T + self.t
+        return np.asarray(p, float) @ self.R.T * self.s + self.t
+
+    def inv(self, p):
+        """Điểm thế giới -> toạ độ riêng của khung."""
+        return (np.asarray(p, float) - self.t) @ self.R / self.s
 
     def dir(self, v):
         return np.asarray(v, float) @ self.R.T
 
     def __matmul__(self, other):
         """(a @ b)(p) = a(b(p))."""
-        return Xf(self.R @ other.R, self.R @ other.t + self.t)
+        return Xf(self.R @ other.R, self.s * (self.R @ other.t) + self.t, self.s * other.s)
 
     @staticmethod
     def about(R, pivot):

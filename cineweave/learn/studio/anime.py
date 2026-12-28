@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from shapely.geometry import MultiPoint, LineString, Polygon
+from shapely.geometry import MultiPoint, LineString, Point, Polygon
 from shapely.ops import unary_union
 from shapely import affinity
 
@@ -1022,11 +1022,17 @@ class Character:
         self.B = self.spec["body"]
         self.pal = self.spec["palette"]
         self.hip = np.array([0.0, 3.0, 0.0])
-        self.pivot = np.array([0.0, self.B["chin_y"] + Head.PIV, 0.0])       # khớp cổ-sọ trong toạ độ thân
+        # head_scale < 1: đầu nhỏ lại so với thân (cằm giữ nguyên chỗ): 0,84 cho người cao khoảng 7 đầu
+        self.hs = float(self.B.get("head_scale", 1.0))
+        self.pivot = np.array([0.0, self.B["chin_y"] + Head.PIV * self.hs, 0.0])   # khớp cổ-sọ trong toạ độ thân
         lv = np.asarray(self.B["coat"], float)
         self._coat_tab = [PchipInterpolator(lv[:, 0], lv[:, k]) for k in (1, 2, 3)]
         self._tw = 0.0
         self.locks = self._rest_locks()
+        if self.hs != 1.0:                       # hình nghỉ của lọn nằm trong toạ độ đầu: độ dài đốt và bề rộng co theo đầu
+            for l in self.locks:
+                l["seg"] = l["seg"] * self.hs
+                l["w"] = l["w"] * self.hs
         self.tails = self._rest_tails()
 
     # ---- khung toạ độ
@@ -1035,7 +1041,7 @@ class Character:
         Xb = Xf(t=(p["pos"][0], p["pos"][1], 0.0)) @ Xf.about(R, self.hip)
         piv = Xb(self.pivot + (0, p["shrug"] * 0.25, 0))
         Rh = rot_z(p["head_roll"]) @ rot_y(p["head_yaw"]) @ rot_x(p["head_pitch"])
-        return Xb, Xf(Rh, piv)
+        return Xb, Xf(Rh, piv, self.hs)
 
     TW_Y = (3.35, 4.30)                     # xoắn thân: dưới 3,35 là khối hông, trên 4,30 là khối lồng ngực, giữa là eo
 
@@ -1093,14 +1099,14 @@ class Character:
         pts = np.array(pts, float)
         for X, c, r in ((Xh, (0, 0.36, -0.03), (0.44, 0.52, 0.50)), (Xb, (0, 4.78, 0.0), (0.40, 0.30, 0.38)),
                         (Xb, (0, 4.22, -0.02), (0.66, 0.50, 0.37)), (Xb, (0, 3.45, 0.0), (0.56, 0.75, 0.42))):
-            loc = (pts - X.t) @ X.R                      # về toạ độ riêng của khối
+            loc = X.inv(pts)                             # về toạ độ riêng của khối
             q = (loc - np.asarray(c)) / np.asarray(r)
             d = np.linalg.norm(q, axis=1)
             inside = d < 1.0
             if inside.any():
                 q[inside] = q[inside] / np.maximum(d[inside], 1e-6)[:, None]
                 loc[inside] = np.asarray(c) + q[inside] * np.asarray(r)
-                pts = loc @ X.R.T + X.t
+                pts = X(loc)
         return pts
 
     def rest_state(self, p):
@@ -1135,6 +1141,10 @@ class Character:
             sh = rot_y(self._tw) @ np.array([side * B["shoulder"][0], B["shoulder"][1] + p["shrug"], B["shoulder"][2]])
             ov = (p.get("arms") or {}).get(side) or {}
             wr = np.asarray(ov["w"], float) if "w" in ov else np.array([side * 0.07, p["hand_y"], p["hand_z"]])
+            if B.get("shoulder_lift"):                      # giơ tay thì đai vai nhấc theo: đầu vai lên cao và vào trong một chút
+                up = float(np.clip((wr[1] - sh[1] + 0.35) / 1.3, 0, 1))
+                up = up * up * (3 - 2 * up)
+                sh = sh + np.array([-side * 0.03 * up, B["shoulder_lift"] * up, 0.0])
             hint = ov.get("hint", (side * 1.0, -0.15, p.get("elbow_back", -0.50)))
             el, wr = so.ik2(sh, wr, B["upper_arm"], B["forearm"], hint)
             hd = np.asarray(ov.get("hd", (-side * 0.80, -0.58, 0.10)), float)
@@ -1343,6 +1353,25 @@ class Character:
                         hand(a)
                     continue
                 g = so.soften(unary_union([x[0] for x in segs]), 0.004)
+                join = None
+                if B.get("shoulder_join") and fr and fu == fr:
+                    # Vai liền với thân: chỏm tròn của bắp tay nằm TRONG thân áo không viền (viền kín chỏm đọc thành khớp búp
+                    # bê); chỉ còn đường ráp tay áo. Tay giơ lên vẽ trên khăn: phần gốc tay dưới vòng khăn bị khăn che.
+                    root = Point(a["S"][:2]).buffer(r0 * 2.0)
+                    hide = [torso.buffer(-0.010).intersection(root)]
+                    if top:                             # vòng khăn che gốc tay; đầu khăn rủ trước ngực nằm TRƯỚC cả cánh tay
+                        over = unary_union([scarf.intersection(root.buffer(0.2))] + drawn.get("tails", []))
+                        g = so.soften(g.difference(over), 0.002)
+                        hide.append(over.buffer(0.006))
+                    join = unary_union(hide).buffer(0.004)
+                    # gốc tay nằm trên thân áo nhận tông của thân áo ở đó (sáng hay bóng), tới đường ráp tay: không còn một
+                    # chỏm tròn sáng nổi trên mảng bóng của thân
+                    uax = (a["E"][:2] - a["S"][:2]) / max(np.linalg.norm(a["E"][:2] - a["S"][:2]), 1e-6)
+                    nax = np.array([-uax[1], uax[0]])
+                    c0 = a["S"][:2] + uax * r0 * 0.55
+                    seam_half = so.poly(np.array([c0 - nax * 3, c0 + nax * 3, c0 + nax * 3 - uax * 3, c0 - nax * 3 - uax * 3]))
+                    join_dark = drawn.get("torso_dark")
+                    join_dark = None if join_dark is None else join_dark.intersection(seam_half).intersection(torso)
                 if fr:                                  # bóng tay đổ lên thân áo: tách tay khỏi thân cùng màu
                     off = cast2 * 0.075
                     cast_ = affinity.translate(g, off[0], off[1]).intersection(torso).difference(g)
@@ -1353,9 +1382,16 @@ class Character:
                     for gp in so.polys(g, 1e-5):
                         for ln in so.lines(gp.exterior.difference(cut_edge), 0.02):
                             art.line(np.asarray(ln.coords), lw=1.05, taper=(0.12, 0.12))
+                elif join is not None and not join.is_empty:
+                    art.fill(g, "coat", line=False)
+                    for gp in so.polys(g, 1e-5):
+                        for ln in so.lines(gp.exterior.difference(join), 0.02):
+                            art.line(np.asarray(ln.coords), lw=1.05, taper=(0.25, 0.25))
                 else:
                     art.fill(g, "coat", lw=1.05)
                 art.shade(unary_union([x[1] for x in segs]), "coat", within=g)
+                if join is not None and join_dark is not None and not join_dark.is_empty:
+                    art.shade(join_dark, "coat", within=g)
                 arm_folds(a, g, fu == fr, ff == fr if cut is None else fr)
                 if hand_front == fr:
                     hand(a)
@@ -1426,8 +1462,11 @@ class Character:
             for i, (kind, l, sp, g, left, right) in enumerate(geo[name]):
                 if kind == "tail":
                     self._tail(art, sp, l, L, st.get("t", 0.0), self.tails.index(l))
-                    if name == "B" and l is tails[-1][1]:
-                        kn = so.ellipsoid((0.0, 4.735, -0.345), (0.15, 0.13, 0.10), ny=18, n=36).moved(Xc)
+                    drawn.setdefault("tails", []).append(g)
+                    kspec = B.get("scarf_knot")           # nút khăn riêng của trang phục: ở gốc đuôi khăn số kspec["tail"]
+                    if (l is self.tails[kspec["tail"]]) if kspec else (name == "B" and l is tails[-1][1]):
+                        kn = so.ellipsoid(tuple(kspec["at"]) if kspec else (0.0, 4.735, -0.345),
+                                          tuple(kspec["r"]) if kspec else (0.15, 0.13, 0.10), ny=18, n=36).moved(Xc)
                         kp = so.soften(kn.outline(), 0.004)
                         art.fill(kp, "scarf", lw=0.9)
                         art.shade(so.smooth(kn.dark(L, 0.0), 0.03), "scarf", within=kp)
@@ -1512,7 +1551,8 @@ class Character:
         off = cast2 * 0.07
         under = affinity.translate(scarf, off[0], off[1]).intersection(torso).difference(scarf)
         form_dark = so.close(coat.dark(L, 0.0), 0.04)
-        art.shade(so.smooth(unary_union([form_dark, under]), 0.012), "coat", within=torso)
+        drawn["torso_dark"] = so.smooth(unary_union([form_dark, under]), 0.012)
+        art.shade(drawn["torso_dark"], "coat", within=torso)
         # bóng tầng hai: chỉ ở chỗ vừa khuất sáng vừa bị lớp trên che (dưới vòng khăn ở phía tối) -> giữ nhỏ
         art.shade(so.smooth(under.intersection(form_dark), 0.006), "coat", within=torso, tone="sh2")
         self._coat_details(art, Xb, torso, L)

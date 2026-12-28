@@ -870,6 +870,36 @@ class TestGreetShot(unittest.TestCase):
         s0, s1, sm = B.sim_state(120), B.sim_state(121), B.sim_state(120.5)
         self.assertTrue(np.allclose(sm["locks"][0], (s0["locks"][0] + s1["locks"][0]) / 2))
 
+    def test_film_proportion_figure_is_about_seven_heads_and_the_anime_one_is_untouched(self):
+        import anime as an
+        import solid as so
+        g, t = self.greet, self.turn
+        C, C6 = g.character(), t.character()
+        self.assertEqual((g.CHAR, C6.hs), ("sao_film", 1.0))              # cảnh quay đầu vẫn dùng Sao 6 đầu
+        heads = (C.B["chin_y"] + C.hs) / C.hs
+        self.assertTrue(6.8 < heads < 7.2, heads)
+        Xb, Xh = C.frames(an.POSE)
+        skull = C.H.skull.moved(Xh).outline()
+        x0, y0, x1, y1 = skull.bounds
+        self.assertAlmostEqual(y0, C.B["chin_y"], delta=0.03)             # cằm giữ nguyên chỗ, đầu nhỏ lại
+        self.assertAlmostEqual(y1 - y0, C.hs, delta=0.04)
+        self.assertGreater(2 * (C.B["shoulder"][0] + C.B["arm_r"][0]) / (x1 - x0), 1.9)   # vai rộng gần gấp đôi đầu
+        # phép dời hình có tỉ lệ: nghịch đảo và hợp thành đúng
+        A = so.Xf(so.rot_y(30), (0.2, 1.0, -0.4), 0.84)
+        Bx = so.Xf(so.rot_x(-20), (0.1, -0.3, 0.5), 1.0)
+        q = np.array([[0.3, -0.2, 0.9], [1.0, 2.0, 3.0]])
+        self.assertTrue(np.allclose(A.inv(A(q)), q))
+        self.assertTrue(np.allclose((A @ Bx)(q), A(Bx(q))))
+        self.assertAlmostEqual(float(np.linalg.norm(A.dir((0, 0, 1)))), 1.0)
+        # khăn: một đầu rủ trước ngực có nút ở gốc; cổ lộ ra dưới cằm
+        self.assertGreater(C.B["scarf_tails"][0]["at"][2], 0.2)
+        self.assertEqual(C.B["scarf_knot"]["tail"], 0)
+        art, _ = g.art_at(220)
+        fills = [(i["col"], np.asarray(i["pts"])) for i in art.items if i["k"] == "fill"]
+        neck = [pts for col, pts in fills if col == "skin"][0]
+        scarf_top = max(pts[:, 1].max() for col, pts in fills if col == "scarf")
+        self.assertGreater(float(neck[:, 1].max()), scarf_top + 0.02)
+
 
 if __name__ == "__main__":
     unittest.main()

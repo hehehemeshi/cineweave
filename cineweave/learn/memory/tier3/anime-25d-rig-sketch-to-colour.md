@@ -268,6 +268,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     `tf(n) = 1 + (n-1)*24/60` trên trục 24 của cảnh; mỗi khung là một hình vẽ riêng (không on twos), tóc và khăn nội
     suy giữa hai bước mô phỏng (`sim_state`). Thư mục và tệp có đuôi `_60fps`. Số đo trên máy 4 vCPU: Blender 1,4
     giây/khung, khâu ghép `finish.composite` 13 giây/khung (một luồng), 2,7 GB RAM mỗi tiến trình; không dùng GPU.
+58. **"Người vẫn không giống người lắm" (2026-12-28) = tỉ lệ và chỗ nối các khối, không phải nét vẽ**. Người dùng chọn
+    cả bốn vùng (cổ và khăn, vai và thân, tay, mặt và tóc) và "tỉ lệ thực hơn". Bản 6 đầu có đầu cao gần bằng bề ngang
+    vai. Sửa trong hồ sơ mới `sao_film` + `winter_film` (bản `sao_anime` của cảnh quay đầu không đổi):
+    - `head_scale` 0,84: khung đầu `Xf(R, t, s)` co quanh khớp cổ, cằm giữ nguyên, người cao khoảng 7 đầu; độ dài đốt và
+      bề rộng lọn tóc co theo.
+    - Vai: chỏm tròn của bắp tay viền kín trên thân áo đọc thành KHỚP BÚP BÊ. `shoulder_join`: chỏm nằm trong thân không
+      viền, nhận tông sáng/bóng của thân tới đường ráp tay; mép trên thân áo kéo ra tới đầu vai để chỏm không nhô thành
+      tay bồng; `shoulder_lift`: giơ tay thì đầu vai nhấc lên.
+    - Khăn: vòng khăn tròn đều như phao và che hết cổ. Làm dẹt (thành ngoài gần thẳng), hạ thấp cho lộ cổ dưới cằm, cho
+      MỘT ĐẦU KHĂN RỦ TRƯỚC NGỰC có nút ở gốc (`scarf_knot`); đầu khăn nằm trước cả cánh tay giơ lên.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

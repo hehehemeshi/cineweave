@@ -142,6 +142,9 @@ B.T, B.pose_at, B.gust, B.LIGHT = T, pose_at, gust, LIGHT
 B.WIND = np.array([1.0, 0.05, 0.12]) / np.linalg.norm([1.0, 0.05, 0.12])
 B.ONES = ((56, 104),)                             # nhận ra, quay đầu, vung tay: vẽ từng khung
 B.PREV_BG = "#3b4677"
+# Nhân vật của cảnh này: Sao tỉ lệ phim (khoảng 7 đầu); GREET_CHAR=sao_anime để dựng lại bản 6 đầu cũ
+CHAR = os.environ.get("GREET_CHAR", "sao_film")
+B._C = an.Character(CHAR)
 # Ba cách chiếu sáng của cảnh (đổi bằng biến môi trường GREET_LOOK): hướng đèn chính của hình vẽ, màu khâu ghép, bộ màu
 LOOKS = dict(
     front=dict(light=(0.52, 0.58, 0.63), look=finish.DUSK, set=finish.DUSK_SET),              # bản đầu: đèn từ phía máy quay

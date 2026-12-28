@@ -1,0 +1,329 @@
+{
+ "id": "winter_film",
+ "kind": "outfit",
+ "rig": "anime25d",
+ "name": "Áo khoác đỏ có đai, khăn và găng xanh ngọc (cho Sao tỉ lệ phim)",
+ "summary": "Như winter_anime, cho Sao tỉ lệ phim (đầu 0,84): vòng khăn nhỏ và thấp hơn, chỉ rộng hơn đầu một chút và để lộ cổ dưới cằm, không còn là một vòng phao to bằng đầu.",
+ "keywords": "trang phục mùa đông anime, áo khoác đỏ, khăn quàng xanh, găng tay, đuôi khăn bay, winter coat, scarf, mittens, anime outfit, 2.5D loft, đai áo, nếp ống, nếp khuỷu, dải khăn xoắn, belt, pipe folds, twisted ribbon tail",
+ "palette": {
+  "coat": [
+   "#d9443f",
+   "#a82c3b"
+  ],
+  "trim": [
+   "#fff4e4",
+   "#d9c8c6"
+  ],
+  "scarf": [
+   "#43b596",
+   "#2b8779",
+   "#a2e3ca"
+  ],
+  "mitt": [
+   "#43b596",
+   "#2b8779"
+  ]
+ },
+ "torso": {
+  "type": "a_line_coat",
+  "colour": "coat",
+  "trim": "trim"
+ },
+ "sleeves": {
+  "length": "long",
+  "colour": "coat",
+  "cuff": "trim"
+ },
+ "hands": {
+  "type": "mitt",
+  "colour": "mitt"
+ },
+ "legs": null,
+ "feet": null,
+ "neck": {
+  "type": "scarf",
+  "colour": "scarf"
+ },
+ "head": null,
+ "body": {
+  "coat": [
+   [
+    2.15,
+    0.71,
+    0.56,
+    0.56
+   ],
+   [
+    2.6,
+    0.675,
+    0.53,
+    0.53
+   ],
+   [
+    3.05,
+    0.6,
+    0.475,
+    0.47
+   ],
+   [
+    3.4,
+    0.5,
+    0.4,
+    0.385
+   ],
+   [
+    3.6,
+    0.435,
+    0.35,
+    0.295
+   ],
+   [
+    3.74,
+    0.44,
+    0.36,
+    0.3
+   ],
+   [
+    4.05,
+    0.49,
+    0.4,
+    0.35
+   ],
+   [
+    4.22,
+    0.497,
+    0.37,
+    0.358
+   ],
+   [
+    4.4,
+    0.51,
+    0.32,
+    0.33
+   ],
+   [
+    4.54,
+    0.485,
+    0.27,
+    0.27
+   ],
+   [
+    4.64,
+    0.39,
+    0.22,
+    0.23
+   ],
+   [
+    4.72,
+    0.26,
+    0.17,
+    0.19
+   ],
+   [
+    4.79,
+    0.15,
+    0.13,
+    0.15
+   ]
+  ],
+  "scarf": [
+   [
+    4.6,
+    0.02,
+    0.2,
+    0.19,
+    0.18
+   ],
+   [
+    4.625,
+    0.02,
+    0.285,
+    0.271,
+    0.257
+   ],
+   [
+    4.67,
+    0.02,
+    0.318,
+    0.302,
+    0.286
+   ],
+   [
+    4.74,
+    0.02,
+    0.33,
+    0.314,
+    0.297
+   ],
+   [
+    4.81,
+    0.02,
+    0.33,
+    0.314,
+    0.297
+   ],
+   [
+    4.87,
+    0.02,
+    0.32,
+    0.304,
+    0.288
+   ],
+   [
+    4.915,
+    0.02,
+    0.292,
+    0.277,
+    0.263
+   ],
+   [
+    4.94,
+    0.02,
+    0.215,
+    0.204,
+    0.194
+   ]
+  ],
+  "scarf_tails": [
+   {
+    "at": [
+     0.13,
+     4.66,
+     0.27
+    ],
+    "len": 0.86,
+    "w": 0.25
+   },
+   {
+    "at": [
+     -0.05,
+     4.68,
+     -0.3
+    ],
+    "len": 1.02,
+    "w": 0.28
+   }
+  ],
+  "scarf_tilt": -0.3,
+  "belt": {
+   "y": [
+    3.545,
+    3.72
+   ],
+   "grow": 0.022
+  },
+  "coat_folds": {
+   "skirt": [
+    {
+     "lon": 158,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": 5,
+     "sh": 7
+    },
+    {
+     "lon": -152,
+     "y": [
+      3.5,
+      2.45
+     ],
+     "drift": -4,
+     "sh": 0
+    },
+    {
+     "lon": 100,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": -5,
+     "sh": 6
+    },
+    {
+     "lon": -104,
+     "y": [
+      3.5,
+      2.3
+     ],
+     "drift": 5,
+     "sh": 6
+    },
+    {
+     "lon": 40,
+     "y": [
+      3.5,
+      2.1
+     ],
+     "drift": 4,
+     "sh": 7
+    },
+    {
+     "lon": -46,
+     "y": [
+      3.5,
+      2.5
+     ],
+     "drift": -4,
+     "sh": 0
+    }
+   ],
+   "blouse": [
+    {
+     "lon": 150,
+     "y": [
+      3.76,
+      4.0
+     ]
+    },
+    {
+     "lon": -146,
+     "y": [
+      3.76,
+      3.94
+     ]
+    },
+    {
+     "lon": 64,
+     "y": [
+      3.76,
+      3.96
+     ]
+    },
+    {
+     "lon": -70,
+     "y": [
+      3.76,
+      3.92
+     ]
+    }
+   ]
+  },
+  "mitt": {
+   "len": 0.54,
+   "hw": 0.142,
+   "ht": 0.074,
+   "curl": 18.0
+  },
+  "scarf_knot": {
+   "at": [
+    0.135,
+    4.705,
+    0.29
+   ],
+   "r": [
+    0.105,
+    0.085,
+    0.065
+   ],
+   "tail": 0
+  }
+ },
+ "notes": [
+  "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
+  "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
+  "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
+ ],
+ "version": 1
+}

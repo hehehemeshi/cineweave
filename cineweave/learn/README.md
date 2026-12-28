@@ -440,7 +440,12 @@ python turn.py render --pass colour --jobs 4 --force
   sau lưng nhưng hình vẽ được chiếu từ phía máy quay và sáng đều như ban ngày. Bản 2: đèn lồng nhìn thấy được ở góc
   trên bên trái là đèn chính, sáng giảm theo khoảng cách, bóng đổ về phải và xuống dưới, đèn sau lưng chỉ cho viền
   (`finish.DUSK_LAMP`, `GREET_LOOK=lamp`). Bảng so: `samples/anime_greet_light_v2.jpg`. Cũng từ ngày này cảnh xuất
-  được ở 60 khung/giây (`--fps 60`): `samples/anime_greet_refine_60fps.mp4`. Bản 2 chưa được duyệt.
+  được ở 60 khung/giây (`--fps 60`): `samples/anime_greet_refine_60fps.mp4`.
+  **Bản 2 cũng chưa đạt (2026-12-28)**: "người vẫn không giống người lắm"; trên thẻ hỏi người dùng chọn cả bốn vùng (cổ
+  và khăn, vai và thân, tay và bàn tay, mặt và tóc) và "tỉ lệ thực hơn". Bản 3 (mới có khung tĩnh): hồ sơ `sao_film` +
+  `winter_film`, đầu 0,84 (khoảng 7 đầu), vai liền thân, đai vai nhấc khi giơ tay, khăn dẹt lộ cổ có đầu khăn rủ trước
+  ngực. Bảng so: `samples/anime_greet_figure_v3.jpg`, `samples/anime_greet_figure_v3_close.jpg`. Video 60 fps trong
+  `samples/` vẫn là bản 2. Bản 3 chưa được duyệt.
 - **Đoạn quay đầu (2026-12-26)**: người dùng chọn sửa đoạn quay đầu. Khung 70–76: cục da tròn lơ lửng dưới tai đã hết,
   da dưới tai liền từ hàm xuống cổ (chân tóc sau tai giữ ngang dái tai, phần lấp khe tóc không còn bắc cầu trên da;
   hồ sơ nhân vật lên bản 10). Khung 78: mắt mở nửa chừng trông như lườm, giờ mày nhấc trước và mí mở trong hai khung.
