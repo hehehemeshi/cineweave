@@ -357,6 +357,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     còn dải trước có hai mép cùng chiều; hai sọc ở đuôi khăn vẽ theo từng mặt cắt riêng thì chụm thành tam giác: vẽ cùng một
     hướng; viền lông trắng nhân màu đèn ấm ra đúng màu da, cổ găng đọc thành cổ tay trần: cho nó hệ số sáng riêng gần trắng.
 
+66. **Sửa tiếp từng mục sau lần chấm hai (2026-12-28, bản 12 và 13)**. (a) Bắp tay vẽ trước thân, cẳng tay vẽ sau thân: hai lớp
+    riêng nên bắp tay kết bằng một đầu tròn có viền kín đè lên cẳng tay. Phần cẳng tay còn ló ra NGOÀI đường bao thân thì gộp vào
+    cùng một hình với bắp tay (một viền), và giấu đoạn viền chạy dọc mép thân. (b) Nếp khuỷu: lấy gốc quạt ở đúng mép trong của
+    khuỷu (bắn tia từ tâm khuỷu ngược hướng mỏm khuỷu tới mép hình), các nếp toả như nan quạt, không nếp nào cắt nếp nào. (c) Dải
+    bóng của lọn mái chạy suốt từ chân tới ngọn đọc thành vết rạch: chỉ bắt đầu từ giữa lọn và rộng dần. (d) Bóng trên cổ: một
+    đường cong đi từ bóng cằm (võng xuống ở giữa trụ) lượn sang dải bóng khối bên khuất; cộng hai hình chữ nhật thì ra góc vuông,
+    cộng thêm một elip thì ra cục lồi. (e) Mép bóng đổ ở khâu ghép: nhoè 0,8 rồi kéo tương phản x4 trả lại bậc thang; nhoè 1,5,
+    kéo x1,8. (f) Giấu cả mép dưới của bắp tay giơ lên trong thân thì mảng bóng sườn áo có một góc vuông vô cớ: để lại đoạn nếp
+    nách.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
