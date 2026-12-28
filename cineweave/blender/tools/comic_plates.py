@@ -85,6 +85,8 @@ P = {
     # s3-2: đại sảnh sáng sớm (cửa ra sân bên trái) và chiếc bàn của lãnh chúa
     "hall": dict(src="comic-v13/bg_hall.jpg", top=0.0, bottom=0.0, ground=None, straw=True),
     "dais": dict(src="comic-v13/bg_dais.jpg", top=0.0, bottom=0.0, ground=None, pale=0.62, straw=True, lift=1.4, deep=(48, 44, 42)),
+    # s3-3: mộ của Wynna bên nhà nguyện (cây thánh giá trên đầu hồi và chữ trên bia vẽ bằng mã)
+    "grave": dict(src="comic-v13/bg_grave.jpg", top=0.0, bottom=0.0, ground=None, chapel=True),
     "postern": dict(src="comic-v11/bg_postern.jpg", top=0.0, bottom=0.0, ground=None, murk=(0.60, 0.48, 0.42)),
     "stair_torch": dict(src="comic-v11/bg_stair_torch.jpg", top=0.0, bottom=0.0, ground=None, ember=0.40),
 }
@@ -539,12 +541,35 @@ def close_door(im):
     return cv2.resize(big, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_AREA)
 
 
+def chapel(im):
+    """Model vẽ nhà nguyện giống hệt nhà của Ermyn và để trống tấm bia: thêm thánh giá đá trên đầu hồi, khắc tên WYNNA."""
+    from PIL import ImageFont, Image, ImageDraw
+    k, h, w = 4, *im.shape[:2]
+    big = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+    x, y, a, up, arm = 100, 358, 6, 78, 24
+    cross = [(x - a - 4, y), (x - a, y - up + 34), (x - arm, y - up + 34), (x - arm, y - up + 21), (x - a, y - up + 21), (x - a, y - up), (x + a, y - up),
+             (x + a, y - up + 21), (x + arm, y - up + 21), (x + arm, y - up + 34), (x + a, y - up + 34), (x + a + 4, y)]
+    c = [np.array(cross, np.int32) * k]
+    cv2.fillPoly(big, c, (168, 166, 166), cv2.LINE_AA)
+    cv2.polylines(big, c, True, (10, 8, 8), 3 * k, cv2.LINE_AA)
+    pic = Image.fromarray(big)
+    d = ImageDraw.Draw(pic)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 37 * k)
+    d.rectangle([344 * k, 780 * k, 384 * k, 806 * k], fill=pic.getpixel((400 * k, 780 * k)))
+    for off, col in ((2 * k, (206, 204, 204)), (0, (52, 48, 48))):
+        d.text((393 * k + off, 812 * k + off), "WYNNA", font=font, fill=col, anchor="mm")
+    d.line([(330 * k, 852 * k), (456 * k, 850 * k)], fill=(70, 66, 66), width=3 * k)
+    return cv2.resize(np.array(pic), (w, h), interpolation=cv2.INTER_AREA)
+
+
 def build(name):
     p = P[name]
     if p.get("like"):
         p = {**P[p["like"]], **{k: v for k, v in p.items() if k != "like"}}
     im = cv2.imread(str(SRC / p["src"]))
     h, w = im.shape[:2]
+    if p.get("chapel"):
+        im = chapel(im)
     if p.get("closed"):
         im = close_door(im)
     if p.get("cold"):                                                      # rạng sáng: bỏ ánh than, nhuộm xanh nhạt

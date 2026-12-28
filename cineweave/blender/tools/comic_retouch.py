@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
+PAPER = {"home_pair": [(312, 378), (349, 660), (399, 1429), (563, 1394), (209, 1455), (314, 1481), (122, 651)], "ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
          "ermyn_pardon": [(148, 620)], "ermyn_niche": [(238, 745)], "ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
