@@ -1,0 +1,52 @@
+"""Cắt một nhân vật từ hình vẽ có sẵn thành gói bộ phận của con rối.
+
+    python tools/animation/puppet_build.py [be_hai_bim]
+
+Đọc hồ sơ ở memory/cast/puppet/<id>.json (vùng cắt, đa giác bộ phận, khớp), đọc hình nguồn trong cache,
+ghi các bộ phận PNG và pack.json vào cache/puppet/<id>/ rồi in ra đường dẫn. Kèm một tờ xem nhanh các bộ phận.
+"""
+import json
+import sys
+
+from PIL import Image
+
+from cineweave.animation import paths
+from cineweave.animation.character import puppet
+
+BG = (246, 237, 219)
+
+
+def sources(spec):
+    img = Image.open(paths.LEARN / "cache" / spec["source"]["image"]).convert("RGB")
+    out = {}
+    for name, (x0, y0, x1, y1) in spec["source"]["crops"].items():
+        c = Image.new("RGB", (x1 - x0, y1 - y0), BG)                       # vùng cắt chìa ra ngoài ảnh thì đệm bằng màu giấy
+        c.paste(img.crop((x0, y0, min(x1, img.width), min(y1, img.height))), (0, 0))
+        out[name] = c
+    return out
+
+
+def pack_dir(cid):
+    return str(paths.LEARN / "cache" / "puppet" / cid)
+
+
+def main(cid="be_hai_bim"):
+    spec = json.loads((paths.CAST / "puppet" / f"{cid}.json").read_text())
+    pack = puppet.build(spec, sources(spec), pack_dir(cid))
+    names = list(pack["parts"])
+    W, H = pack["meta"]["size"]
+    s = 4
+    sheet = Image.new("RGB", (len(names) * (W // s), H // s), (120, 170, 150))
+    for i, n in enumerate(names):
+        im = Image.fromarray(pack["parts"][n], "RGBA")
+        im.putalpha(Image.fromarray((pack["parts"][n][..., 3] > 127).astype("uint8") * 255))
+        sheet.paste(im.resize((W // s, H // s), Image.LANCZOS), (i * (W // s), 0), im.resize((W // s, H // s), Image.LANCZOS))
+    out = paths.out(f"puppet_{cid}_parts.jpg")
+    sheet.save(out, quality=90)
+    print(pack_dir(cid))
+    print(out)
+    return pack
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

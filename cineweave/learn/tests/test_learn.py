@@ -418,6 +418,99 @@ class TestShortFilm(unittest.TestCase):
         self.assertLessEqual(cast.GAPS["head_body"], 0.10)                   # bóng cằm, bóng tay là dải mảnh, không trùm áo
 
 
+
+class TestPuppet(unittest.TestCase):
+    """Con rối cắt từ hình vẽ: làm nét, cắt bộ phận, ráp lại, xoay khớp (không cần Blender, không cần hình thật)."""
+
+    PAPER, INK, PINK, SKIN = (246, 237, 219), (60, 30, 25), (240, 150, 158), (248, 212, 181)
+
+    def drawing(self):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (120, 160), self.PAPER)
+        d = ImageDraw.Draw(im)
+        d.rectangle([74, 70, 106, 84], fill=self.PINK, outline=self.INK, width=3)      # tay phải, chìa ngang
+        d.rectangle([44, 66, 76, 132], fill=self.PINK, outline=self.INK, width=3)      # thân
+        d.ellipse([32, 14, 88, 70], fill=self.SKIN, outline=self.INK, width=3)         # đầu
+        return im
+
+    def spec(self):
+        return dict(id="thu", scale=4, margin=30, axis_x=60.0, ground_y=132.0,
+                    joints=dict(root=[60, 130], neck=[60, 68], hip_l=[52, 130], hip_r=[68, 130]),
+                    arms=dict(up=dict(side="r", shoulder=[76, 77], elbow=[90, 77], wrist=[102, 77], front=False)),
+                    order=["arm_back", "body", "arm_mid", "head", "arm_front"],
+                    parts=dict(head=dict(source="a", poly=[(0, 0), (120, 0), (120, 66), (78, 66), (74, 70.5), (46, 70.5), (42, 66), (0, 66)]),
+                               body=dict(source="a", poly=[(40, 66), (42, 66), (46, 70.5), (74, 70.5), (75, 66), (75, 136), (40, 136)],
+                                         grow=[dict(poly=[(46, 60), (74, 60), (74, 70.5), (46, 70.5)], px=12)]),
+                               arm_up_r=dict(source="a", poly=[(75, 66), (112, 66), (112, 90), (75, 90)]),
+                               arm_up_l=dict(mirror_of="arm_up_r")))
+
+    def test_clean_upscale_keeps_colours_and_drops_paper(self):
+        import numpy as np
+        from cineweave.animation.character import puppet
+        up = puppet.clean_upscale(np.asarray(self.drawing()))
+        self.assertEqual(up.shape, (640, 480, 4))
+        self.assertEqual(int(up[4, 4, 3]), 0, "nền giấy phải trong suốt")
+        self.assertEqual(int(up[400, 240, 3]), 255)
+        self.assertLess(np.abs(up[400, 240, :3].astype(int) - self.PINK).sum(), 30, "màu mảng lệch khỏi hình gốc")
+        self.assertLess(int(up[400, 180:184, :3].max()), 110, "nét viền phải còn là nét sẫm")
+
+    def test_parts_reassemble_and_joints_move_only_their_part(self):
+        import numpy as np
+        from cineweave.animation.character import puppet
+        src = self.drawing()
+        pack = puppet.build(self.spec(), {"a": src})
+        p = puppet.Puppet(pack)
+        m, k = pack["meta"]["margin"], pack["meta"]["scale"]
+        whole = puppet.clean_upscale(np.asarray(src))[..., 3] > 127
+        rest = np.asarray(p.render(dict(arm_r=dict(art="up"))))[m * k:-m * k, m * k:-m * k, 3] > 127
+        self.assertGreater((whole & rest).sum() / (whole | rest).sum(), 0.97, "ráp lại không khớp hình gốc")
+        at = lambda im, x, y: int(np.asarray(im)[(y + m) * k, (x + m) * k, 3])
+        up = p.render(dict(arm_r=dict(art="up", rot=60)))
+        self.assertEqual(at(up, 100, 77), 0, "tay đã xoay đi mà vẫn còn ở chỗ cũ")
+        self.assertEqual(at(up, 88, 56), 255, "tay xoay 60 độ phải nằm chếch lên")
+        self.assertEqual(at(up, 60, 100), 255, "thân không được đổi khi xoay tay")
+        both = p.render(dict(arm_l=dict(art="up"), arm_r=dict(art="up")))
+        self.assertEqual(at(both, 20, 77), 255, "tay lật gương phải nằm đối xứng bên kia")
+        self.assertEqual(at(p.render(dict(offset=(0, -20), arm_r=dict(art="up"))), 60, 140), 0, "nhảy lên thì chỗ chân cũ phải trống")
+
+    def test_cast_specs_are_consistent(self):
+        for f in (ROOT / "memory" / "cast" / "puppet").glob("*.json"):
+            s = json.loads(f.read_text())
+            self.assertEqual(s["kind"], "puppet_character", f.name)
+            for n, part in s["parts"].items():
+                if "mirror_of" in part:
+                    self.assertIn(part["mirror_of"], s["parts"], f"{f.name}: {n} lật gương một bộ phận không có")
+                else:
+                    self.assertIn(part["source"], s["source"]["crops"], f"{f.name}: {n} lấy từ vùng cắt không có")
+                    self.assertGreaterEqual(len(part["poly"]), 3)
+            for art, info in s["arms"].items():
+                for side in "lr":
+                    self.assertIn(f"arm_{art}_{side}", s["parts"], f"{f.name}: thiếu tay {art} bên {side}")
+            for key in ("root", "neck", "hip_l", "hip_r"):
+                self.assertIn(key, s["joints"])
+
+    def test_actions_loop_and_use_known_keys(self):
+        from cineweave.animation.motion.puppet_actions import ACTIONS
+        known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art"}
+
+        def flat(v):
+            if isinstance(v, dict):
+                return [x for key in sorted(v) for x in flat(v[key])]
+            if isinstance(v, (tuple, list)):
+                return [x for item in v for x in flat(item)]
+            return [v]
+        for name, (label, seconds, fn) in ACTIONS.items():
+            a, b = fn(0.0), fn(1.0 - 1e-9)
+            self.assertLessEqual(set(a), known, name)
+            self.assertEqual(sorted(a), sorted(b), name)
+            for x, y in zip(flat(a), flat(b)):
+                if isinstance(x, (int, float)) and not isinstance(x, bool) and isinstance(y, (int, float)):
+                    self.assertAlmostEqual(x, y, places=3, msg=f"{name}: đầu và cuối vòng không khớp")
+                else:
+                    self.assertEqual(x, y, name)
+            self.assertGreater(seconds, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
 
