@@ -146,13 +146,13 @@ def build():
     hold(Y("ermyn_listen", key="el5"), 589, 852, *EP, sway=0.08)
     hold(Y("ragnald_tell"), 589, 852, *RP, talk=[L[5], L[6]], sway=0.12)
     two(589, a5 + 26, 0.300, 0.285)
-    near(a5 + 27, b5 + 6, RP)
+    near(a5 + 27, b5 + 6, RP, 0.146, 0.134)
     near(b5 + 7, a6 + 10, EP)
     grave = plate("grave" if (ART / "bg" / "grave.jpg").exists() else "gate")
     V0, V1 = a6 + 11, a6 + 64
     eye(V0, grave, 0.500, 0.560, 0.900)
     eye(V1, grave, 0.500, 0.580, 0.640)
-    near(V1 + 1, b6 - 14, RP)
+    near(V1 + 1, b6 - 14, RP, 0.146, 0.136)
     near(b6 - 13, 852, EP, 0.130, 0.110)
 
     # ================= sh6 (32s): Ragnald quỳ xuống xin tha thứ; "Rise, Ragnald"
