@@ -464,8 +464,12 @@ python turn.py render --pass colour --jobs 4 --force
   `samples/anime_greet_v7_critic_report.md`; hai bảng hình và câu hỏi cho người chấm ngoài: `samples/anime_greet_v7_critic_*`.
   Bản 8 (khung tĩnh, đợt sửa đầu, CHƯA phải bản để duyệt): thân nghiêng theo tay giơ (`roll` trong `greet.py`), khăn là ống có
   miệng và thành sau gáy (`scarf_open`), bỏ nửa đĩa sẫm ở nách (`no_root_disc`), bóng đai theo ranh sáng tối của thân
-  (`belt_same_dark`), cổ thuôn (`neck_top`), bóng mũi hình nêm, viền sáng chỉ ở phía đèn lồng. Bảng so:
-  `samples/anime_greet_v8_progress.jpg`. Video trong `samples/` vẫn là bản 7.
+  (`belt_same_dark`), cổ thuôn (`neck_top`), bóng mũi hình nêm, viền sáng chỉ ở phía đèn lồng. Bản 9 và 10 (sau khi người
+  dùng bảo "Sửa tiếp danh sách"): tay áo thuôn (`arm_r`), thân ngả về máy quay để đai và gấu áo thành cung (`LEAN0` trong
+  `greet.py`), nếp dồn quanh đai (`belt_gathers`), nếp khuỷu dài ngắn khác nhau (`fold_film`), đuôi khăn rủ yên (`tail_flip`,
+  `tail_wave`), cằm hạ khi mở miệng (`face.film.jaw_drop`), mi mắt nhắm dày (`eye.lash_closed`), mày thả lỏng khi cười
+  (`brow_tilt`), găng trơn (`mitt.plain`). Số đo cổ lộ ra nay tính tới mép TRƯỚC của khăn và có cả cận trên. Bảng so:
+  `samples/anime_greet_v10_progress.jpg`. Video trong `samples/` vẫn là bản 7.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

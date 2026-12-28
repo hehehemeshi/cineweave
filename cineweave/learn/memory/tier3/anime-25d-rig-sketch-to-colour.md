@@ -339,6 +339,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     lấy cùng ranh sáng tối với thân áo; hai viền sáng ngược hướng cộng lại thành quầng quanh cả người: chỉ giữ viền phía đèn.
     Mở miệng khăn làm lộ thêm cổ nên phải nâng vòng khăn và giảm độ nghiêng để cổ không dài trở lại.
 
+64. **Đợt hai và ba theo danh sách người chấm (2026-12-28, bản 9 và 10)**. (a) Rig chiếu thẳng góc thì mọi vòng ngang (đai, gấu
+    áo, miệng khăn) thành đường thẳng như thước kẻ, hình đọc là hình cắt phẳng: cho thân ngả 10° về máy quay là các vòng thành
+    cung và khoá đai, khuy co lại đúng phối cảnh. (b) Ngả thân làm miệng ống khăn mở rộng: số đo "cổ lộ ra" đo tới thành khăn sau
+    gáy nên báo 0 dù hình đúng; đo tới mép TRƯỚC, và thêm cận trên để cổ không dài trở lại. (c) Đuôi khăn lật mặt giữa chừng
+    (dựng cho cảnh có gió) thắt dải lại như khúc xúc xích khi trời lặng: `tail_flip` 0. (d) Nếp khuỷu: một tứ giác bóng với chữ Y
+    giống hệt ở mọi khuỷu là ký hiệu; thay bằng vài nếp cong dài ngắn khác nhau cùng toả từ điểm gập, bóng là lưỡi liềm mảnh dọc
+    nếp dài nhất. (e) Găng liền ngón: bỏ vạch chia ngón; bóng lấy từ khối ngón cụp sinh ra một đốm sẫm rời giữa mặt găng, thay
+    bằng vành lưỡi liềm phía xa đèn. (f) Mở miệng thì hạ lưới hàm dưới của khối đầu, không chỉ vẽ miệng to ra. (g) Mắt nhắm: nhân
+    bề dày hàng mi khi độ mở về 0, nếu không chỉ còn nét chỉ.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
