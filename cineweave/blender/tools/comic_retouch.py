@@ -525,9 +525,41 @@ def ragnald_tell(im):
     return im, (0, 0)
 
 
+def linen(im, dx=0):
+    """Dải vải lanh đỡ cánh tay bị thương của Gerwin (model chỉ vẽ dải vắt vai, cẳng tay để trần): bọc khuỷu và cẳng tay, chừa bàn tay."""
+    q = lambda pts: [(x + dx, y) for x, y in pts]
+    edge = [(171, 664), (196, 632), (240, 608), (290, 602), (350, 610), (425, 604), (452, 588), (466, 616), (470, 655), (460, 694), (418, 708), (340, 736), (250, 752), (190, 744), (173, 712)]
+    paint(im, q(edge), (206, 226, 236))
+    paint(im, q([(176, 706), (250, 722), (340, 706), (420, 680), (466, 668), (460, 694), (418, 708), (340, 736), (250, 752), (190, 744)]), (176, 198, 210))
+    for a, b, c in (((190, 694), (290, 694), (404, 642)), ((246, 644), (350, 646), (448, 606)), ((290, 718), (380, 702), (458, 662)), ((194, 664), (232, 662), (266, 640))):
+        t = np.linspace(0, 1, 12)[:, None]
+        a, b, c = (np.array(v, float) for v in (a, b, c))
+        stroke(im, q([tuple(v) for v in a * (1 - t) ** 2 + 2 * b * t * (1 - t) + c * t * t]), 4.5, True)
+    stroke(im, q(edge + edge[:1]), 7)
+
+
+def gerwin_glad(im):
+    """Bọc vải cánh tay đau; lông mày cau (Gerwin vui, giao hoà với bạn) vẽ lại thành cong lên."""
+    linen(im)
+    skin = (150, 190, 246)
+    skin = tuple(np.median(im[150:185, 500:520, :3].reshape(-1, 3), axis=0))
+    paint(im, [(449, 130), (460, 118), (482, 112), (505, 116), (524, 126), (529, 112), (540, 112), (544, 128), (538, 147), (528, 158), (512, 157), (510, 146), (505, 139), (480, 137), (456, 139)], skin)
+    paint(im, [(541, 133), (556, 120), (571, 113), (575, 121), (566, 133), (552, 140), (545, 142)], skin)
+    stroke(im, [(464, 147), (476, 140), (490, 138), (502, 140), (511, 148)], 5, True)
+    stroke(im, [(546, 143), (555, 137), (566, 137)], 4, True)
+    stroke(im, [(457, 124), (470, 112), (488, 107), (505, 110), (518, 119)], 9, True)
+    stroke(im, [(546, 116), (555, 107), (566, 107)], 7, True)
+    return im, (0, 0)
+
+
+def gerwin_pare(im):
+    linen(im, -18)
+    return im, (0, 0)
+
+
 HAIR_FALL = (0.70, 0.79, 0.87)
 
-FIX = {f.__name__: f for f in (fell_drink, ragnald_boy, wulfric_well, ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+FIX = {f.__name__: f for f in (gerwin_glad, gerwin_pare, fell_drink, ragnald_boy, wulfric_well, ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))
@@ -551,6 +583,30 @@ def retouch(name, im, box):
     return im, box
 
 
+def stand():
+    """gerwin_sling = thân gerwin_glad giấu tay lành dưới áo choàng + cái đầu nghiêm của bản vẽ gerwin_sling (bản ấy băng nhầm tay)."""
+    from pathlib import Path
+    ch = Path(__file__).resolve().parents[1] / "art" / "comic" / "ch"
+    raw = ch / "gerwin_sling_raw.png"
+    if not raw.exists():
+        (ch / "gerwin_sling.png").rename(raw)
+    im = cv2.imread(str(ch / "gerwin_glad.png"), -1).astype(np.float32)
+    head = cv2.imread(str(raw), -1).astype(np.float32)
+    cloak = np.median(im[850:950, 100:140, :3].reshape(-1, 3), axis=0)
+    wipe(im, [(664, 560), (680, 540), (1100, 480), (1100, 720), (656, 700)])
+    paint(im, [(566, 505), (600, 512), (640, 530), (664, 565), (657, 900), (640, 900), (560, 700), (566, 600)], cloak)
+    stroke(im, [(647, 490), (656, 525), (664, 565), (663, 700), (657, 905)], 7)
+    for pts in ([(585, 470), (600, 600), (598, 820)], [(615, 500), (628, 640), (626, 860)], [(570, 520), (574, 640), (562, 740)]):
+        stroke(im, pts, 6, True)
+    area = [(320, 0), (640, 0), (640, 301), (520, 304), (470, 287), (430, 252), (410, 236), (398, 232), (392, 212), (320, 206)]
+    wipe(im, area)
+    M = np.array([[1, 0, -28], [0, 1, -16]], np.float32)
+    layer = cv2.warpAffine(pre(head), M, (im.shape[1], im.shape[0]))
+    over(im, layer * poly(im.shape, area))
+    im = im[:, :700]
+    cv2.imwrite(str(ch / "gerwin_sling.png"), np.clip(im, 0, 255).astype(np.uint8))
+
+
 def tell():
     """python tools/comic_retouch.py: tạo ragnald_tell cùng các khẩu hình từ ragnald_hope."""
     import json
@@ -566,3 +622,4 @@ def tell():
 
 if __name__ == "__main__":
     tell()
+    stand()
