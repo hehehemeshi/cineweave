@@ -21,7 +21,7 @@ BG = "#27306a"
 # (tên, trang phục, dáng của bản cũ, dáng MỞ của bản mới hoặc None): bản mới đưa tay ra khỏi thân và khỏi đầu để nhìn bóng vẫn đọc được
 POSES = [
     ("đứng, tay buông", "daily", dict(FRONT, arm_f=(-78, -84), arm_n=(-102, -96)), dict(arm_f=(-66, -80), arm_n=(-114, -100))),
-    ("dồn chân trụ, chống hông", "daily", dict(FRONT, weight=1.0, arm_f=(-50, -150), arm_n=(-115, -100)), dict(arm_f=(-30, -128))),
+    ("dồn chân trụ, chống hông", "daily", dict(FRONT, weight=1.0, arm_f=(-50, -150), arm_n=(-115, -100)), dict(arm_f=(-55, -118))),
     ("giơ hai tay", "party", dict(FRONT, crouch=0.10, arm_f=(35, 75), arm_n=(145, 105)), dict(arm_f=(28, 48), arm_n=(152, 132))),
     ("vẫy một tay", "daily", dict(FRONT, weight=-1.0, arm_f=(-75, -85), arm_n=(150, 60), wrist_n=-25), dict(arm_n=(168, 132))),
     ("nhún, gập khuỷu", "elf", dict(FRONT, crouch=0.40, arm_f=(-40, 70), arm_n=(-140, 110)), dict(arm_f=(-32, 62), arm_n=(-148, 118))),
