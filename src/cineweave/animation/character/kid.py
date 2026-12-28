@@ -21,7 +21,7 @@ from shapely.ops import unary_union
 
 from cineweave.animation.core import gpkit as gk
 
-POSE = dict(arm_l=(-66.0, -80.0, "relaxed"), arm_r=(-66.0, -80.0, "relaxed"), mouth="open")
+POSE = dict(arm_l=(-70.0, -84.0, "relaxed"), arm_r=(-70.0, -84.0, "relaxed"), mouth="open")
 _M = {}
 
 
@@ -216,25 +216,30 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     hide = unary_union([a[2].intersection(box(-9, sy - 0.06, 9, 9)).buffer(lr) for a in arms.values()])
     for ln in _lines(LineString(np.vstack([torso, torso[:1]])).difference(hide).intersection(mass.buffer(-lr * 1.5))):
         pen.line(ln, 1.0, smooth=False)                                # mép thân từ nách xuống: nét ngăn tay áo với thân
-    pen.line([(-tw + 0.006, th + 0.135), (0.0, th + 0.098), (tw - 0.006, th + 0.135)], 0.8)                      # bo gấu áo
+    pen.line([(-tw + 0.035, th + 0.128), (0.0, th + 0.098), (tw - 0.035, th + 0.128)], 0.8)                      # bo gấu áo
 
     # ---------- 6. cẳng tay nằm trước thân khi bàn tay đặt lên thân (chống hông)
-    for key, j in J.items():
+    def forearm_front(key):
         U, F, _ = arms[key]
+        pen.fill(F, C["top"])
+        pen.shade(F, C["top_shade"])
+        pen.fill(F.buffer(lr * 1.6).intersection(U.buffer(-lr * 1.2)), C["top"], outline=False)                   # xoá nét ở khuỷu
+
+    raised = [key for key, j in J.items() if j["wrist"][1] > sy + 0.22]      # tay giơ cao: cẳng tay và bàn tay vẽ sau cùng, nằm trước tóc
+    for key, j in J.items():
         if tg.buffer(0.1).contains(Point(*j["hand"])):
-            pen.fill(F, C["top"])
-            pen.shade(F, C["top_shade"])
-            pen.fill(F.buffer(lr * 1.6).intersection(U.buffer(-lr * 1.2)), C["top"], outline=False)               # xoá nét ở khuỷu
+            forearm_front(key)
 
     # ---------- 7. cổ và cổ áo lá sen
     pen.fill(np.array([(-0.115, sy + 0.40), (0.115, sy + 0.40), (0.115, sy + 0.17), (-0.115, sy + 0.17)]), C["skin_shade"])
     for side in (-1, 1):
-        col = seg((0.0, sy + 0.245), (0.09, sy + 0.285), (0.22, sy + 0.275), (0.30, sy + 0.215), (0.285, sy + 0.13), (0.19, sy + 0.095), (0.08, sy + 0.13),
-                  (0.0, sy + 0.245)) * [side, 1.0]
+        col = seg((0.0, sy + 0.20), (0.09, sy + 0.245), (0.22, sy + 0.238), (0.30, sy + 0.18), (0.285, sy + 0.095), (0.19, sy + 0.06), (0.08, sy + 0.095),
+                  (0.0, sy + 0.20)) * [side, 1.0]
         pen.fill(ring(col), C["collar"])
 
     # ---------- 8. bàn tay rồi bo tay áo
-    for key, j in J.items():
+    def hand(key):
+        j = J[key]
         fd, side, w = j["dir"], j["side"], j["wrist"]
         fn = np.array([-fd[1], fd[0]])
         d = _rot(fd, -36.0 * side) if j["kind"] == "fist" else fd           # nắm tay chống hông: gập cổ tay vào trong
@@ -242,18 +247,28 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         nin = nrm if nrm[0] * -side + 0.3 * nrm[1] > 0 else -nrm            # phía ngón cái: hướng vào thân
         ang_d = math.degrees(math.atan2(d[1], d[0]))
         if j["kind"] == "open":
+            # bàn tay xoè: lòng bàn tay, bốn ngón là bốn ống tròn đầu xoè nhẹ, ngón cái tách hẳn; kẽ ngón là nét kéo vào lòng bàn tay
+            sg = 1.0 if nin is nrm else -1.0
             c = w + d * 0.10
-            parts = [Point(*c).buffer(0.102, 24)]
-            for a_, ln in ((38.0, 0.178), (13.0, 0.208), (-11.0, 0.202), (-34.0, 0.168)):
-                f = _rot(d, a_ * (1 if nin is nrm else -1) * -1)
-                parts.append(LineString([c + f * 0.05, c + f * ln]).buffer(0.0295, 12))
-            t = _rot(d, 78.0 * (1 if nin is nrm else -1))
-            parts.append(LineString([c - d * 0.035, c - d * 0.02 + t * 0.155]).buffer(0.034, 12))
-            pen.fill(unary_union(parts).buffer(0.004), C["skin"])
-            pen.line([c - d * 0.03 + nin * 0.02, c + d * 0.02 + nin * 0.045], 0.6, smooth=False)                  # nếp gan bàn tay
+            parts, ends = [_ell(c, 0.105, 0.102, ang_d)], []
+            for off, a_, ln in ((0.074, 19.0, 0.150), (0.026, 5.0, 0.172), (-0.024, -9.0, 0.158), (-0.070, -25.0, 0.122)):
+                f = _rot(d, a_ * sg)
+                b0_ = c + nin * off + d * 0.07
+                ends.append((b0_, b0_ + f * ln, f))
+                parts.append(LineString([b0_ - f * 0.03, b0_ + f * ln]).buffer(0.035, 12))
+            t = _rot(d, 62.0 * sg)
+            tb = c + nin * 0.085 - d * 0.045
+            parts.append(LineString([tb, tb + t * 0.125]).buffer(0.04, 12))
+            pen.fill(unary_union(parts).buffer(0.006).buffer(-0.004), C["skin"])
+            for (b1, t1, f1), (b2, t2, f2) in zip(ends[:-1], ends[1:]):
+                bis = (f1 + f2) / np.linalg.norm(f1 + f2)
+                h = np.linalg.norm(t2 - t1) / 2
+                top = (t1 + t2) / 2 + bis * (math.sqrt(max(0.035 ** 2 - h * h, 0.0)) - 0.006)
+                pen.line([top, (b1 + b2) / 2 + bis * 0.035], 0.6, smooth=False)
+            pen.line([c - d * 0.02 + nin * 0.035, c + d * 0.03 + nin * 0.06], 0.6, smooth=False)                  # nếp gan bàn tay
         else:
             c = w + fd * 0.03 + d * 0.085
-            mitt = unary_union([_ell(c, 0.125, 0.098, ang_d), _ell(c + nin * 0.082 + d * 0.005, 0.072, 0.04, ang_d + (12.0 if nin is nrm else -12.0))])
+            mitt = unary_union([_ell(c, 0.13, 0.096, ang_d), _ell(c + nin * 0.082 + d * 0.005, 0.072, 0.04, ang_d + (12.0 if nin is nrm else -12.0))])
             pen.fill(mitt.buffer(0.012).buffer(-0.012), C["skin"])
             for k_ in ((-0.045, 0.012, 0.062) if j["kind"] == "fist" else (-0.03, 0.03)):
                 q = c + d * 0.116 - nin * (k_ + 0.01)
@@ -263,6 +278,10 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         cuff = Polygon([c0 - fn * hw - fd * hl, c0 + fn * hw - fd * hl, c0 + fn * hw + fd * hl, c0 - fn * hw + fd * hl]).buffer(-0.022).buffer(0.022)
         pen.fill(cuff, C["top"])
         pen.shade(cuff, C["top_shade"])
+
+    for key in J:
+        if key not in raised:
+            hand(key)
 
     # ---------- 9. mặt: bầu, rộng nhất ở má, cằm phẳng tròn
     fh = seg((0.0, 2.32), (0.30, 2.335), (0.54, 2.42), (0.69, 2.58), (0.75, 2.80), (0.735, 3.05), (0.65, 3.35), (0.47, 3.60), (0.20, 3.72), (0.0, 3.74))
@@ -301,6 +320,9 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     for side in (-1, 1):                                                # lông mày vẽ trên tóc, cong hiền
         e = np.array([side * ex, ey])
         pen.line([e + (-0.07 * side, 0.288), e + (0.02 * side, 0.308), e + (0.105 * side, 0.282)], 1.05, taper=(0.2, 0.2))
+    for key in raised:
+        forearm_front(key)
+        hand(key)
     for blob in (LineString(seg((-0.60, 3.56), (-0.47, 3.70), (-0.30, 3.79))).buffer(0.032), _ell((-0.19, 3.83), 0.035, 0.022, 12.0),
                  LineString(seg((0.50, 3.66), (0.60, 3.56))).buffer(0.026), _ell((0.66, 3.47), 0.02, 0.028, 30.0)):
         pen.fill(blob, C["hair_light"], outline=False)
