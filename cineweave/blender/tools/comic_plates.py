@@ -34,7 +34,7 @@ P = {
     "yard": dict(src="comic-v4/bg_yard.png", top=0.15, bottom=0.22, ground="grass", clean=110, seed=3, ink=92,
                  tones=((157, 174, 103), (140, 155, 92)),
                  donors=[(0.0, 0.76, 0.22, 0.86), (0.34, 0.75, 0.45, 0.97), (0.74, 0.74, 1.0, 0.93), (0.45, 0.91, 0.75, 0.97)]),
-    "yard_dusk": dict(src="comic-v5/bg_yard_dusk.jpg", top=0.12, bottom=0.22, ground="grass", clean=110, seed=5, ink=48,
+    "yard_dusk": dict(patch=((1022, 812, 1280, 880, 118), (880, 850, 972, 880, 102)), src="comic-v5/bg_yard_dusk.jpg", top=0.12, bottom=0.22, ground="grass", clean=110, seed=5, ink=48,
                       tones=((178, 92, 44), (163, 84, 42)), keep=(0.80, 1.0),
                       donors=[(0.36, 0.72, 0.46, 0.97), (0.46, 0.88, 0.80, 0.97), (0.0, 0.84, 0.24, 0.90)]),
     "door": dict(src="comic-v6/bg_door.png", top=0.0, bottom=0.20, ground="grass", clean=30, seed=7, ink=92,
@@ -642,6 +642,16 @@ def build(name):
     return ext, dict(base=h / w, top=top / w, bottom=bottom / w)
 
 
+def patched(ext, boxes):
+    """Chỗ nối tranh với phần đất vẽ thêm còn sót mảng cắt vuông: chép đất ở phía dưới (cách dy) đè lên, mép mờ dần."""
+    for x0, y0, x1, y1, dy in boxes:
+        m = np.zeros(ext.shape[:2], np.float32)
+        m[y0:y1, x0:x1 + (40 if x1 >= ext.shape[1] else 0)] = 1
+        m = cv2.GaussianBlur(cv2.copyMakeBorder(m, 0, 0, 0, 40, cv2.BORDER_REPLICATE), (0, 0), 4)[:, :ext.shape[1], None]
+        ext = (ext * (1 - m) + np.roll(ext, -dy, axis=0) * m).astype(ext.dtype)
+    return ext
+
+
 def main():
     args = sys.argv[1:]
     sheet = args[args.index("--sheet") + 1] if "--sheet" in args else None
@@ -655,6 +665,7 @@ def main():
             print(name, "chưa có bản vẽ gốc", src, "nên bỏ qua")
             continue
         ext, meta[name] = build(name)
+        ext = patched(ext, P[name].get("patch", ()))
         dark = {**P[P[name].get("like", name)], **P[name]}
         small.append(murk(ext, dark) if dark.get("murk") else ext)
         if not sheet:

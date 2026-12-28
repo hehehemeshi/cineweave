@@ -8,7 +8,7 @@ import numpy as np
 
 INK = (8, 8, 10)
 # tên hình -> các điểm nằm trong mảng giấy bị nét mực vây kín (khe giữa cánh tay và thân, trong vòng dây cương...): cho trong suốt
-PAPER = {"ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
+PAPER = {"ragnald_boy": [(165, 470)], "ermyn_home": [(263, 1689), (386, 288), (459, 736)], "ermyn_listen": [(243, 1755), (263, 587)],
          "ermyn_pardon": [(148, 620)], "ermyn_niche": [(238, 745)], "ashild": [(700, 325), (800, 750), (485, 725), (680, 1722), (700, 1743), (852, 1722)], "wulfric_fall": [(260, 980), (980, 1100)], "gerwin_bound": [(618, 1385)], "wulfric_bed": [(1755, 787)], "ermyn_kneel": [(709, 534), (114, 758)], "ermyn_weak": [(563, 608)], "ermyn_walk_cup": [(143, 618), (456, 618)],
          "ermyn_stool": [(661, 1553)], "ermyn_smell": [(660, 1539)], "ermyn_touch": [(601, 1282), (565, 1307)],
          "soldier": [(865, 909)], "soldier_b": [(865, 910)], "soldier_d": [(866, 912)], "soldier_club": [(240, 421)],
@@ -457,9 +457,77 @@ def ermyn_pardon(im):
     return im, (0, 0)
 
 
+def fell_drink(im):
+    """Model vẽ thêm một góc bệ đá cụt dưới mõm Fell: bỏ đi, thay bằng chậu gỗ đựng nước."""
+    wipe(im, [(880, 705), (897, 725), (905, 742), (950, 772), (1010, 784), (1050, 784), (1078, 776), (1092, 760), (1092, 700), (1400, 690), (1400, 1100), (880, 1100)])
+    im[:] = np.where(im[..., 3:] > 0, im, 0)
+    h, w = im.shape[:2]
+    c, rx, ry, base = (985, 768), 158, 34, 925
+    ang = np.linspace(0, np.pi, 40)
+    front = [(c[0] + rx * np.cos(a), c[1] + ry * np.sin(a)) for a in ang]
+    muzzle = im.copy()
+    ring = lambda k=1.0: [(c[0] + rx * k * np.cos(a), c[1] + ry * k * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 80)]
+    ink, wood, dark, water = (8, 6, 6), (66, 98, 150), (44, 66, 106), (176, 150, 112)
+    paint(im, ring(1.03), ink)
+    paint(im, ring(0.98), wood)
+    paint(im, [(c[0] + 138 * np.cos(a), c[1] + 6 + 24 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 80)], ink)
+    paint(im, [(c[0] + 134 * np.cos(a), c[1] + 7 + 21 * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 80)], water)
+    a = muzzle[..., 3:] / 255 * poly(im.shape, [(0, 0), (1400, 0), (1400, 779), (0, 779)])
+    im[:] = im * (1 - a) + muzzle * a                                       # mõm chạm mặt nước
+    im[..., 3] = np.maximum(im[..., 3], muzzle[..., 3] * a[..., 0])
+    stroke(im, [(1000, 790), (1040, 793), (1085, 786)], 4, True)
+    side = [(x, y) for x, y in front] + [(c[0] - 118, base - 18), (c[0] - 60, base), (c[0] + 60, base), (c[0] + 118, base - 18)]
+    paint(im, side, wood)
+    for x in (-104, -52, 4, 60, 108):                                       # các thanh gỗ
+        y0 = c[1] + ry * (1 - (x / rx) ** 2) ** 0.5
+        stroke(im, [(c[0] + x, y0 + 3), (c[0] + x * 0.80, base - 4)], 4)
+    band = lambda t: [(c[0] + (rx - 40 * t) * np.cos(a), c[1] + (base - c[1] - 34) * t + ry * np.sin(a)) for a in ang]
+    paint(im, band(0.42) + band(0.58)[::-1], dark)
+    stroke(im, band(0.42), 4)
+    stroke(im, band(0.58), 4)
+    stroke(im, side[39:] + side[:1], 7)
+    stroke(im, front, 7)
+    return im[:962, :1160], (0, 0)
+
+
+def ragnald_boy(im):
+    """Nét thớ trắng trên áo choàng đen dày hơn hẳn các hình Ragnald khác: dìm xuống xám đậm."""
+    a = poly(im.shape, [(580, 185), (640, 100), (760, 145), (785, 300), (700, 385), (715, 560), (835, 600), (895, 500), (960, 440), (1295, 640), (1105, 692), (1075, 672), (960, 727), (860, 708), (775, 768), (680, 640), (604, 402), (575, 335)])
+    v = im[..., :3]
+    a = a * ((v.max(2) - v.min(2)) < 45)[..., None]
+    im[..., :3] = v * (1 - a) + v * 0.30 * a
+    return im, (0, 0)
+
+
+def wulfric_well(im):
+    """Má hồng loè loẹt hơn các hình khác của cậu bé: đưa gần về màu da."""
+    skin = np.array((165, 203, 246), np.float32)
+    v = im[..., :3]
+    for c, r in (((276, 262), 78), ((408, 262), 44)):
+        yy, xx = np.mgrid[:im.shape[0], :im.shape[1]]
+        a = ((xx - c[0]) ** 2 + (yy - c[1]) ** 2 < r * r) & (v[..., 2] > 222) & (v[..., 1] > 135) & (v[..., 0] < 190)
+        a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.2)[..., None] * 0.8
+        im[..., :3] = v = v * (1 - a) + skin * a
+    paint(im, [(189, 321), (207, 317), (210, 331), (195, 335)], (165, 203, 246))
+    return im, (0, 0)
+
+
+def ragnald_tell(im):
+    """Ragnald kể về mộ của Wynna (s3-3) = ragnald_hope bỏ cái túi (cảnh sau không đeo túi): phủ vạt áo đen, nối thắt lưng."""
+    cloth, belt = np.median(im[1120:1180, 440:540, :3].reshape(-1, 3), axis=0), np.median(im[862:884, 396:408, :3].reshape(-1, 3), axis=0)
+    paint(im, [(412, 846), (580, 840), (608, 842), (616, 900), (622, 1040), (590, 1070), (450, 1085), (412, 1060)], cloth)
+    paint(im, [(396, 849), (470, 846), (573, 838), (574, 886), (470, 896), (396, 897)], belt)
+    stroke(im, [(396, 848), (470, 845), (574, 837)], 5)
+    stroke(im, [(396, 897), (470, 897), (574, 887)], 5)
+    paint(im, [(574, 836), (612, 800), (624, 860), (628, 1030), (612, 1046), (590, 1000), (582, 900)], (4, 4, 4))
+    for pts in ([(450, 900), (452, 1000), (458, 1130)], [(520, 895), (530, 1010), (552, 1160)]):
+        stroke(im, pts, 5, True)
+    return im, (0, 0)
+
+
 HAIR_FALL = (0.70, 0.79, 0.87)
 
-FIX = {f.__name__: f for f in (ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
+FIX = {f.__name__: f for f in (fell_drink, ragnald_boy, wulfric_well, ermyn_home, ermyn_pardon, wulfric_fall, odric_strike, odric_rage, odric_seize, gerwin_give, ermyn_sink, gerwin_hurt, ermyn_window, wulfric_sour, fell_head, hanging, gerwin_climb, gerwin_laydown, embrace, wulfric_cry, gerwin_crouch, odric_cry, ermyn_glad, ermyn_walk, gerwin_notch, wulfric_bed, wulfric_sleep, gerwin_talk__shut)}
 
 
 FIX.update(dict.fromkeys(("ermyn_cup", "ermyn_fright"), toe))
@@ -481,3 +549,20 @@ def retouch(name, im, box):
         box = [box[0] - px, box[1] - py, box[0] - px + out.shape[1], box[1] - py + out.shape[0]]
         im = np.clip(np.round(out), 0, 255).astype(np.uint8)
     return im, box
+
+
+def tell():
+    """python tools/comic_retouch.py: tạo ragnald_tell cùng các khẩu hình từ ragnald_hope."""
+    import json
+    from pathlib import Path
+    ch = Path(__file__).resolve().parents[1] / "art" / "comic" / "ch"
+    for v in ("", "__half", "__shut", "__open"):
+        im = cv2.imread(str(ch / f"ragnald_hope{v}.png"), -1).astype(np.float32)
+        cv2.imwrite(str(ch / f"ragnald_tell{v}.png"), np.clip(ragnald_tell(im)[0], 0, 255).astype(np.uint8))
+    boxes = json.loads((ch / "boxes.json").read_text())
+    boxes["ragnald_tell"] = boxes["ragnald_hope"]
+    (ch / "boxes.json").write_text(json.dumps(boxes, indent=1))
+
+
+if __name__ == "__main__":
+    tell()

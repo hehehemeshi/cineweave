@@ -982,6 +982,17 @@ RUNS["s3-3-c"] = [[
         "other hand on the reins, smiling a little, looking to the left; before him in the saddle sits the small boy from Picture 3, with pale blond "
         "hair and a blue wool gown, holding a red apple. The horse has exactly four legs." + PAIR, 960, 1056),
 ]]
+SRC["ref_embrace"], SRC["ref_sword"] = "comic-v13/ref_embrace.jpg", "comic-v13/ref_sword.jpg"      # ghép sẵn từ các hình cắt
+# s3-3-b vẽ hỏng: Ermyn đội khăn đi giày, Ragnald chĩa gươm trần vào bạn. Vẽ lại từ hai ảnh ghép.
+RUNS["s3-3-d"] = [[
+    job("ashild_embrace", "ref_embrace", "Change only the arms of the old woman on the left: she lifts both her hands and gently holds the cheeks of the "
+        "young woman on the right between her two palms. The two women stand close together and look into each other's eyes, both smiling with joy, both mouths "
+        "closed. The young woman keeps holding the gold cup in front of her with both her hands. Keep their clothes, their hair, their bare feet and the "
+        "plain cream background exactly as in the picture. Each woman has exactly two arms.", 960, 1152),
+    job("ragnald_sword", "ref_sword", "Draw this same man holding out the red sheathed sword in front of him to the left as a gift, the sword lying level "
+        "across his two open upturned hands. The whole sword stays inside its worn red leather scabbard, no bare blade. No brown bag at his belt, no other "
+        "sword. His face is open and moved, his mouth closed, looking to the left." + SAME_M),
+]]
 
 
 def encode(path, box=None):

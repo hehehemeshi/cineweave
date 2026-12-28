@@ -25,7 +25,7 @@ TALL = {"ride_home": 1.55, "ragnald_boy": 1.55, "soldier_ride": 1.62, "ragnald_t
         "ragnald_kneel": 0.78, "ragnald_bow": 0.70, "gerwin_sling": 1.0, "gerwin_glad": 1.0, "gerwin_pare": 1.0, "ashild": 0.95,
         "ashild_embrace": 0.96, "ermyn_home": 0.92, "ermyn_listen": 0.92, "ermyn_pardon": 0.90, "ermyn_niche": 1.05, "wulfric_well": 0.66,
         "fell_drink": 0.46, "fell_sit": 0.40, "fell_leap": 0.36, "fell_stand": 0.40, "clasp": 1.07, "home_pair": 1.0, "cup": 0.075}
-SUB = {"ride_home": "ragnald_ride", "ragnald_boy": "ragnald_ride", "ragnald_tell": "ragnald_talk", "ragnald_sword": "ragnald_order",
+SUB = {"ride_home": "ragnald_ride", "ragnald_boy": "ragnald_ride", "ragnald_sword": "ragnald_order",
        "ragnald_kneel": "ragnald_talk", "ragnald_bow": "ragnald_talk", "gerwin_sling": "gerwin_talk", "gerwin_glad": "gerwin_defy",
        "gerwin_pare": "gerwin_notch", "ashild": "wife_thanks", "ashild_embrace": "embrace", "ermyn_home": "ermyn_walk_cup",
        "ermyn_listen": "ermyn_walk_cup", "ermyn_pardon": "ermyn_beckon", "ermyn_niche": "ermyn_beckon", "wulfric_well": "child_stand",
@@ -117,7 +117,7 @@ def build():
     (a3, b3) = A[3]
     G4 = b3 + 8
     WELL = (0.520, 0.790)
-    hold(Y("fell_drink"), 421, G4 - 1, 0.485, 0.800, scale=0.82, sway=0.3, beat=8)
+    hold(Y("fell_drink"), 421, G4 - 1, 0.560, 0.930, scale=0.80, sway=0.3, beat=8)
     hold(Y("wulfric_well"), 421, G4 - 1, 0.405, 0.845, scale=0.88, talk=[L[3]], sway=0.2)
     cam(421, gold, 0.490, 0.845, 0.250, at=0.74)
     cam(a3 - 4, gold, 0.480, 0.845, 0.235, at=0.74)
@@ -208,12 +208,12 @@ def build():
     dusk = plate("yard_dusk")
     Q = fig(dusk, U, DUSK)
     away = Q("ragnald_boy")
-    away.show(1645).cut(1645).walk(1645, 1764, (0.560, 0.930), (0.860, 0.835), scale=(1.0, 0.66), step=6, bob=0.002, rock=0.5, flip=True).show(1765, False)
+    away.show(1645).cut(1645).walk(1645, 1764, (0.690, 1.020), (0.900, 0.872), scale=(1.0, 0.70), step=6, bob=0.002, rock=0.5, flip=True).show(1765, False)
     for i, (u, v, k) in enumerate(((0.900, 0.790, 0.50), (0.965, 0.796, 0.52))):
         hold(Q("soldier_ride", key=f"wait{i}"), 1645, 1764, u, v, scale=k, flip=True, sway=0.1)
-    hold(Q("fell_sit", key="fell9"), 1645, 1764, 0.480, 0.975, sway=0.15)
-    cam(1645, dusk, 0.590, 0.955, 0.330, at=0.74)
-    cam(1764, dusk, 0.690, 0.930, 0.420, at=0.74)
+    hold(Q("fell_sit", key="fell9"), 1645, 1764, 0.555, 1.030, sway=0.15)
+    cam(1645, dusk, 0.660, 1.010, 0.330, at=0.80)
+    cam(1764, dusk, 0.735, 0.960, 0.420, at=0.76)
 
     # ================= sh10 (14s): hai người đứng bên giếng nhìn hoàng hôn tắt dần; máy lùi và nâng lên
     hold(Q("home_pair"), 1765, END, 0.470, 0.955, sway=0.06, breathe=0.003)
