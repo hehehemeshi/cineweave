@@ -513,7 +513,9 @@ DUSK_BACK_SET = dict(lit=(1.0, 0.80, 0.58), shade=(0.64, 0.62, 0.86), line=(0.56
                      keep=("glint", "iris_glow"))
 # Bộ màu theo cảnh (không phủ một lớp màu lên cả khung): phần sáng nhân màu đèn, phần bóng đổi sang xanh tím và tối hơn.
 DUSK_SET = dict(lit=(0.97, 0.84, 0.69), shade=(0.56, 0.56, 0.82), line=(0.60, 0.56, 0.80),
-                lit_keys=dict(white=(0.98, 0.93, 0.86), teeth=(0.98, 0.93, 0.86), iris=(1.0, 0.90, 0.78), skin=(0.99, 0.89, 0.79)),
+                # viền lông trắng nhân màu đèn thì ra đúng màu da: cổ găng đọc thành cổ tay trần. Giữ nó gần trắng.
+                lit_keys=dict(white=(0.98, 0.93, 0.86), teeth=(0.98, 0.93, 0.86), iris=(1.0, 0.90, 0.78), skin=(0.99, 0.89, 0.79),
+                              trim=(0.99, 0.95, 0.92)),
                 # bóng trên da giữ sắc hồng (xanh tím đậm trên mặt đọc thành vết bầm); bóng của vải xanh vẫn là xanh
                 shade_keys=dict(skin=(0.72, 0.64, 0.78), blush=(0.80, 0.66, 0.76), scarf=(0.70, 0.76, 0.82),
                                 mitt=(0.70, 0.76, 0.82), white=(0.72, 0.72, 0.90), trim=(0.68, 0.67, 0.88),

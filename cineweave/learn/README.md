@@ -469,7 +469,10 @@ python turn.py render --pass colour --jobs 4 --force
   `greet.py`), nếp dồn quanh đai (`belt_gathers`), nếp khuỷu dài ngắn khác nhau (`fold_film`), đuôi khăn rủ yên (`tail_flip`,
   `tail_wave`), cằm hạ khi mở miệng (`face.film.jaw_drop`), mi mắt nhắm dày (`eye.lash_closed`), mày thả lỏng khi cười
   (`brow_tilt`), găng trơn (`mitt.plain`). Số đo cổ lộ ra nay tính tới mép TRƯỚC của khăn và có cả cận trên. Bảng so:
-  `samples/anime_greet_v10_progress.jpg`. Video trong `samples/` vẫn là bản 7.
+  `samples/anime_greet_v11_progress.jpg`. Người chấm độc lập chấm lại bản 10 và VẪN đánh trượt (25 lỗi,
+  `samples/anime_greet_v10_critic_report.md`); bản 11 sửa thêm đai (`belt_front_band`), sọc khăn, cổ găng, hàm, mắt nhắm.
+  Lỗi nặng còn lại là lỗi của cách dựng: khuỷu là hai ống chồng nhau, khăn là vòng cộng dải rời, tóc ghim vào vai, mặt 3/4
+  phẳng. Video trong `samples/` vẫn là bản 7.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

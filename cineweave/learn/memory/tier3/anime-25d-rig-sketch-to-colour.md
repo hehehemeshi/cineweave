@@ -349,6 +349,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     bằng vành lưỡi liềm phía xa đèn. (f) Mở miệng thì hạ lưới hàm dưới của khối đầu, không chỉ vẽ miệng to ra. (g) Mắt nhắm: nhân
     bề dày hàng mi khi độ mở về 0, nếu không chỉ còn nét chỉ.
 
+65. **Lần chấm độc lập thứ hai vẫn trượt (2026-12-28, bản 10 -> 11)**. Sau ba đợt sửa từng mục, người chấm mới (không biết bản
+    trước) vẫn kết luận "con rối cắt ghép" và nêu 25 lỗi (`samples/anime_greet_v10_critic_report.md`). Bài học: sửa từng nét xoá
+    được lỗi đã nêu nhưng không đổi kết luận khi lỗi nằm ở CÁCH DỰNG: tay là hai ống gặp nhau ở khuỷu, khăn là vòng cộng dải rời,
+    tóc là các dải gắn vào điểm cố định trên vai. Những thứ sửa được ngay trong lần này: đường bao của một vành nghiêng gồm nửa
+    sau của vòng mép trên và nửa trước của vòng mép dưới nên hai mép đai cong ngược nhau (thấu kính): trừ đi đĩa của vòng mép trên,
+    còn dải trước có hai mép cùng chiều; hai sọc ở đuôi khăn vẽ theo từng mặt cắt riêng thì chụm thành tam giác: vẽ cùng một
+    hướng; viền lông trắng nhân màu đèn ấm ra đúng màu da, cổ găng đọc thành cổ tay trần: cho nó hệ số sáng riêng gần trắng.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

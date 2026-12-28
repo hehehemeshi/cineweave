@@ -123,7 +123,7 @@ def pose_at(f):
              head_roll=T["head_roll"](f) + sway * 0.6 + math.degrees(th) * 0.10,
              arms={SIDE: arm_at(f)})
     e = dict(an.EXPR, open=T["eye"](f), joy=T["joy"](f), wide=T["wide"](f), squint=T["squint"](f), smile=T["smile"](f),
-             mouth=T["mouth"](f), brow=T["brow"](f), brow_tilt=T["brow_tilt"](f), gaze=T["gaze"](f))
+             mouth=T["mouth"](f), brow=T["brow"](f) + 0.6 * T["joy"](f), brow_tilt=T["brow_tilt"](f), gaze=T["gaze"](f))
     return p, e
 
 

@@ -283,7 +283,7 @@
    "iris_ry": 0.051,
    "lash": 0.02,
    "tilt": 0.02,
-   "lash_closed": 0.9
+   "lash_closed": 1.5
   },
   "brow": {
    "u0": 0.072,
@@ -360,7 +360,7 @@
      0.024
     ]
    ],
-   "jaw_drop": 0.042
+   "jaw_drop": 0.075
   }
  },
  "hair": {
@@ -697,7 +697,8 @@
   "neck_flare": 0.0,
   "belt_same_dark": true,
   "belt_gathers": true,
-  "fold_film": true
+  "fold_film": true,
+  "belt_front_band": true
  },
  "palette": {
   "skin": [

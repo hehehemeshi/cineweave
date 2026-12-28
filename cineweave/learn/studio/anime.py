@@ -1823,10 +1823,13 @@ class Character:
         if dark:
             art.shade(so.smooth(unary_union(dark).buffer(0.002), 0.02), "scarf", within=g)
         # hai sọc ngang gần cuối
+        kd = int(0.85 * (n - 1))
+        sd_ = (left[kd] - right[kd]) / max(np.linalg.norm(left[kd] - right[kd]), 1e-6)     # hai sọc SONG SONG: cùng một hướng ngang dải
         for f in (0.80, 0.90):
             k = int(f * (n - 1))
             if abs(math.cos(th[k])) > 0.45:
-                art.line(np.vstack([left[k], right[k]]), lw=2.2, col="scarf_stripe", taper=(1, 1), clip=g.buffer(-0.006))
+                mid_, hl_ = (left[k] + right[k]) / 2, np.linalg.norm(left[k] - right[k]) * 0.6
+                art.line(np.vstack([mid_ + sd_ * hl_, mid_ - sd_ * hl_]), lw=2.2, col="scarf_stripe", taper=(1, 1), clip=g.buffer(-0.006))
         # một nếp dọc ngắn ở chỗ dải bị túm sát nút
         art.line(P2(sp[1:9] + b[1:9] * (w[1:9, None] * 0.12)), lw=LW["detail"], taper=(0.6, 0.15), clip=g.buffer(-0.008), zone=(0.30, 0.45))
         # vân len: vài hàng gân chạy dọc dải, mỗi hàng chỉ vẽ từng quãng (không phủ kín), và bỏ chỗ dải nghiêng cạnh
@@ -1974,6 +1977,18 @@ class Character:
             lv.append((y, 0, 0, rx + e, zf + e, zb + e))
         belt = so.Loft(self._twist(so.stack(lv, n=48).g)).moved(Xb)
         bp = so.soften(belt.outline(), 0.004)
+        if B.get("belt_front_band"):
+            # Đường bao của một vành nghiêng gồm NỬA SAU của vòng mép trên và nửa trước của vòng mép dưới: hai mép cong ngược
+            # nhau, đai thành hình thấu kính. Nửa sau bị thân che: bỏ phần nằm trong vòng mép trên (nhìn từ trên xuống) hoặc
+            # vòng mép dưới (nhìn từ dưới lên), còn lại dải trước có hai mép cong CÙNG chiều.
+            gb = np.asarray(belt.g, float)
+            top, bot = P2(gb[-1]), P2(gb[0])
+            zt = gb[-1][:, 2]
+            from_above = top[np.argmax(zt), 1] < top[np.argmin(zt), 1]
+            cap = so.poly(top if from_above else bot).buffer(0)
+            front = bp.difference(cap.buffer(-0.002))
+            if not front.is_empty:
+                bp = so.soften(max(so.polys(front, 1e-6), key=lambda q: q.area), 0.003)
         art.fill(bp, "coat", lw=LW["form"])
         td = getattr(self, "_tdark", None)
         if td is not None and self.B.get("belt_same_dark"):
