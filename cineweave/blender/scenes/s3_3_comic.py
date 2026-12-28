@@ -171,7 +171,7 @@ def build():
     near(b7 + 7, a8 + 40, EP, 0.140, 0.125)
     two(a8 + 41, b8 + 10, 0.260, 0.250)
     UP = b8 + 11
-    hold(Y("ragnald_talk", key="up"), UP, 1236, RP[0] - 0.005, RP[1], sway=0.12)
+    hold(Y("ragnald_tell", key="up"), UP, 1236, RP[0] - 0.005, RP[1], sway=0.12)
     hold(Y("ermyn_home", key="eh6"), UP, 1236, *EP, flip=True, sway=0.1)
     cam(UP, gold, 0.500, 0.955, 0.300, at=0.76)
     cam(1236, gold, 0.520, 0.930, 0.400, at=0.74)
