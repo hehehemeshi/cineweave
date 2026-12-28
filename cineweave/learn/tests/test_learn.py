@@ -420,3 +420,19 @@ class TestShortFilm(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestKidCharacter(unittest.TestCase):
+    """Nhân vật kiểu kid: tay giơ phải nằm ngoài đầu, tay buông ngang hông (không cần Blender)."""
+
+    def test_raised_hand_clears_head_and_hanging_hand_at_hip(self):
+        import math
+        from cineweave.animation.character import kid
+        for p in (ROOT / "memory" / "cast" / "kid").glob("*.json"):
+            s = json.loads(p.read_text())
+            j = kid.joints(s, dict(arm_r=(28.0, 40.0, "open")))
+            h, (cx, cy), (rx, ry) = j["arm_r"]["hand"], s["head_c"], s["head_r"]
+            self.assertGreater(math.hypot((h[0] - cx) / rx, (h[1] - cy) / ry), 1.15, f"{p.name}: tay vẫy chạm đầu")
+            rest = kid.joints(s)["arm_l"]["hand"]
+            self.assertLess(abs(rest[1] - s["torso"][1]), 0.25, f"{p.name}: tay buông không ngang gấu áo")
+            self.assertLessEqual(s["arm_r"], s["leg_r"], f"{p.name}: tay to hơn chân")

@@ -1,0 +1,63 @@
+{
+ "kind": "kid_character",
+ "id": "sao_kid",
+ "name": "Sao",
+ "version": 8,
+ "head_c": [
+  0.0,
+  3.12
+ ],
+ "head_r": [
+  0.93,
+  0.85
+ ],
+ "eye": [
+  0.37,
+  -0.1
+ ],
+ "shoulder": [
+  0.42,
+  2.06
+ ],
+ "upper_arm": 0.47,
+ "forearm": 0.45,
+ "arm_r": 0.14,
+ "hand_r": 0.14,
+ "hand_off": 0.1,
+ "torso": [
+  0.45,
+  1.2
+ ],
+ "skirt": [
+  0.43,
+  0.76,
+  1.24,
+  0.68
+ ],
+ "leg_x": 0.26,
+ "leg_r": 0.15,
+ "line": 0.017,
+ "colours": {
+  "skin": "#ffd9bd",
+  "hair": "#6b3d2a",
+  "top": "#f6bf4a",
+  "collar": "#fff6e6",
+  "skirt": "#5a86c8",
+  "sock": "#fffaf0",
+  "shoe": "#d9483b",
+  "bow": "#e8483c",
+  "eye": "#3a2018",
+  "blush": "#ffb0a8",
+  "mouth": "#a8323c",
+  "tongue": "#f58f8a"
+ },
+ "rules": [
+  "Nhân vật nguyên bản của dự án: tóc bob nâu có mái, nơ đỏ, áo len vàng cổ trắng, váy xanh, giày đỏ.",
+  "Tô phẳng, một cỡ nét nâu ấm, không bóng; tay áo liền vai, ống tay đều bề rộng, khuỷu có góc.",
+  "Dáng phải đọc được khi tô đen: tay giơ nằm ngoài đầu, chống hông có khoảng hở."
+ ],
+ "built_with": [
+  "doc:constructional-drawing-style-spec",
+  "doc:vision-critic-loop-and-agent-memory"
+ ]
+}
