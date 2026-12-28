@@ -25,7 +25,7 @@ def _mat(fill=None):
     return _M[key]
 
 
-def _ring(geom, step=0.02):
+def _ring(geom, step=0.012):
     return gk.resample(np.array(geom.exterior.coords)[:-1], step, closed=True)
 
 
@@ -71,15 +71,17 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
     J = joints(S, p)
 
     # 1. tóc sau (bob ngang cằm, không trùm vai)
-    bob = gk.smooth(np.array([(-0.74, 0.74), (-0.97, 0.30), (-1.0, -0.25), (-0.95, -0.62), (-0.74, -0.74), (-0.45, -0.60), (0.45, -0.60), (0.74, -0.74),
-                              (0.95, -0.62), (1.0, -0.25), (0.97, 0.30), (0.74, 0.74), (0.0, 0.95)]) * [hrx / 0.92, hry / 0.84] + hc, closed=True, step=0.03)
+    bob = gk.smooth(np.array([(-0.72, 0.76), (-0.96, 0.32), (-1.01, -0.18), (-0.99, -0.52), (-0.86, -0.72), (-0.64, -0.70), (-0.52, -0.52), (0.52, -0.52),
+                              (0.64, -0.70), (0.86, -0.72), (0.99, -0.52), (1.01, -0.18), (0.96, 0.32), (0.72, 0.76), (0.0, 0.96)]) * [hrx / 0.92, hry / 0.84] + hc, closed=True, step=0.02)
     pen.fill(bob, C["hair"])
     # 2. chân, tất, giày
     lx, lr = S["leg_x"], S["leg_r"]
     for side in (-1, 1):
         x = side * lx
-        pen.fill(np.array([(x - lr, 0.86), (x + lr, 0.86), (x + lr * 0.94, 0.2), (x - lr * 0.94, 0.2)]), C["skin"])
-        pen.fill(np.array([(x - lr * 0.97, 0.47), (x + lr * 0.97, 0.47), (x + lr * 0.95, 0.2), (x - lr * 0.95, 0.2)]), C["sock"])
+        leg = [(lr * 1.0, 0.90), (lr * 1.02, 0.70), (lr * 0.94, 0.48), (lr * 0.86, 0.30), (lr * 0.84, 0.16)]
+        pen.fill(gk.smooth(np.array([(x + a_, b_) for a_, b_ in leg] + [(x - a_, b_) for a_, b_ in reversed(leg)]), closed=True, step=0.02), C["skin"])
+        sock = [(0.0, 0.475), (lr * 0.55, 0.468), (lr * 0.93, 0.445), (lr * 0.90, 0.30), (lr * 0.87, 0.16)]
+        pen.fill(gk.smooth(np.array([(x + a_, b_) for a_, b_ in sock] + [(x - a_, b_) for a_, b_ in reversed(sock[1:])]), closed=True, step=0.02), C["sock"])
         shoe = np.array([(-0.17, 0.27), (-0.20, 0.12), (-0.16, 0.02), (0.0, 0.0), (0.19, 0.02), (0.26, 0.11), (0.23, 0.25), (0.12, 0.30),
                          (-0.09, 0.31)]) * [side, 1.0] @ _R(side) + [x + side * 0.02, 0.0]
         pen.fill(gk.smooth(shoe, closed=True, step=0.02), C["shoe"])
@@ -89,29 +91,31 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         pen.line(np.array([(-0.17, 0.075), (0.0, 0.05), (0.22, 0.075)]) * [side, 1.0] @ _R(side) + [x + side * 0.02, 0.0], 0.8)    # đế
     # 3. váy
     sk = S["skirt"]
-    skirt = gk.smooth(np.array([(-sk[0], sk[2]), (sk[0], sk[2]), (sk[1] * 0.92, (sk[2] + sk[3]) / 2), (sk[1], sk[3] + 0.03), (sk[1] * 0.6, sk[3] - 0.035),
-                                (0.0, sk[3] - 0.05), (-sk[1] * 0.6, sk[3] - 0.035), (-sk[1], sk[3] + 0.03), (-sk[1] * 0.92, (sk[2] + sk[3]) / 2)]),
-                      closed=True, step=0.03)
+    hy = sk[3]
+    half = [(sk[0] * 0.5, sk[2] + 0.01), (sk[0], sk[2]), (sk[0] + (sk[1] - sk[0]) * 0.45, sk[2] - (sk[2] - hy) * 0.38), (sk[1] * 0.96, hy + 0.14),
+            (sk[1], hy + 0.04), (sk[1] * 0.86, hy - 0.03), (sk[1] * 0.60, hy - 0.012), (sk[1] * 0.34, hy - 0.05), (sk[1] * 0.10, hy - 0.03)]
+    skirt = gk.smooth(np.array(half + [(-x_, y_) for x_, y_ in reversed(half)]), closed=True, step=0.02)
     pen.fill(skirt, C["skirt"])
-    for fx in (-0.62, -0.22, 0.22, 0.62):
-        pen.line([(fx * sk[0], sk[2] - 0.10), (fx * sk[1], sk[3] + 0.02)], 0.7, smooth=False)
+    for fx in (-0.60, -0.20, 0.20, 0.60):
+        pen.line([(fx * sk[0] * 0.9, sk[2] - 0.13), (fx * (sk[0] + sk[1]) * 0.48, (sk[2] + hy) / 2 - 0.03), (fx * sk[1] * 0.98, hy + 0.02)], 0.65)
     # 4. thân: vai dốc từ cổ, liền với tay áo
     sx, sy = S["shoulder"]
     ar = S["arm_r"]
     tw, th = S["torso"]                                              # nửa rộng ở gấu, cao độ gấu
-    body = Polygon(gk.smooth(np.array([(-0.15, sy + 0.20), (0.15, sy + 0.20), (sx + ar * 0.35, sy + ar * 0.80), (sx + ar * 0.80, sy - 0.16), (tw, th + 0.25),
-                                       (tw + 0.02, th + 0.03), (tw - 0.06, th - 0.02), (-tw + 0.06, th - 0.02), (-tw - 0.02, th + 0.03),
-                                       (-tw, th + 0.25), (-sx - ar * 0.80, sy - 0.16), (-sx - ar * 0.35, sy + ar * 0.80)]), closed=True, step=0.03)).buffer(0)
+    half = [(0.12, sy + 0.21), (sx * 0.55, sy + 0.17), (sx + ar * 0.30, sy + 0.07), (sx + ar * 0.78, sy - 0.16), (tw + 0.03, sy - 0.50),
+            (tw + 0.02, th + 0.34), (tw + 0.035, th + 0.10), (tw - 0.03, th - 0.015), (tw * 0.5, th - 0.03)]
+    body = Polygon(gk.smooth(np.array(half + [(-x_, y_) for x_, y_ in reversed(half)]), closed=True, step=0.02)).buffer(0)
     arms = {}
     for key, j in J.items():
         s0, e0, w0 = j["shoulder"], j["elbow"], j["wrist"] + j["dir"] * 0.02
-        k = 0.42 * min(np.linalg.norm(e0 - s0), np.linalg.norm(w0 - e0))                     # khuỷu bo tròn, bề rộng ống không đổi
+        k = 0.55 * min(np.linalg.norm(e0 - s0), np.linalg.norm(w0 - e0))                     # khuỷu là một cung mềm
         a0, b0 = e0 + (s0 - e0) / np.linalg.norm(s0 - e0) * k, e0 + (w0 - e0) / np.linalg.norm(w0 - e0) * k
-        tt = np.linspace(0, 1, 9)[:, None]
-        path = LineString(np.vstack([s0, (1 - tt) ** 2 * a0 + 2 * tt * (1 - tt) * e0 + tt ** 2 * b0, w0]))
-        arms[key] = path.buffer(ar, join_style="round", cap_style="round", resolution=12).buffer(0.035).buffer(-0.035)
+        tt = np.linspace(0, 1, 15)[:, None]
+        path = gk.resample(np.vstack([s0, (1 - tt) ** 2 * a0 + 2 * tt * (1 - tt) * e0 + tt ** 2 * b0, w0]), 0.02)
+        rr = np.linspace(ar * 1.10, ar * 0.90, len(path))                                     # thon nhẹ về cổ tay
+        arms[key] = unary_union([Point(*q).buffer(r_, 24) for q, r_ in zip(path, rr)]).buffer(0.03).buffer(-0.03).simplify(0.002)
     pen.fill(body, C["top"])
-    pen.line([(-tw + 0.02, th + 0.13), (0.0, th + 0.105), (tw - 0.02, th + 0.13)], 0.8)                           # bo gấu áo
+    pen.line([(-tw - 0.02, th + 0.125), (0.0, th + 0.10), (tw + 0.02, th + 0.125)], 0.75)                           # bo gấu áo
     for key, j in J.items():
         pen.fill(arms[key], C["top"])
         cap = Point(*(j["shoulder"] + np.array([-j["side"] * ar * 0.75, 0.0]))).buffer(ar * 1.12).intersection(body.buffer(-pen.r * 0.9))
@@ -119,10 +123,11 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
             pen.fill(cap, C["top"], outline=False)                    # xoá nét ở vai: tay áo và thân là một khối
         n = np.array([-j["dir"][1], j["dir"][0]])
         c0 = j["wrist"] - j["dir"] * 0.09
-        pen.line([c0 - n * ar * 0.92, c0 + n * ar * 0.92], 0.8, smooth=False)                                     # bo tay áo: một nét
+        pen.line([c0 - n * ar * 0.86, c0 + j["dir"] * 0.018, c0 + n * ar * 0.86], 0.75)                                     # bo tay áo: một nét
     # 5. cổ áo
     for side in (-1, 1):
-        pen.fill(np.array([(0.0, sy + 0.20), (side * 0.30, sy + 0.24), (side * 0.27, sy + 0.05), (side * 0.10, sy - 0.02)]), C["collar"])
+        pen.fill(gk.smooth(np.array([(side * 0.01, sy + 0.21), (side * 0.16, sy + 0.27), (side * 0.30, sy + 0.22), (side * 0.31, sy + 0.09),
+                                     (side * 0.20, sy + 0.0), (side * 0.07, sy + 0.04)]), closed=True, step=0.015), C["collar"])   # cổ lá sen bo tròn
     # 6. bàn tay
     for key, j in J.items():
         h, r, dv, side = j["hand"], S["hand_r"], j["dir"], j["side"]
@@ -137,8 +142,8 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
             pen.fill(unary_union(parts).buffer(0.006).buffer(-0.006), C["skin"])
         else:
             inward = -side if abs(dv[0]) < 0.5 else -np.sign(dv[0]) * (1 if nv[1] * -np.sign(dv[0]) > 0 else -1)
-            fist = unary_union([Point(*h).buffer(r), Point(*(h + nv * inward * r * 0.75 - dv * r * 0.25)).buffer(r * 0.42)])
-            pen.fill(fist.buffer(0.01).buffer(-0.01), C["skin"])
+            fist = unary_union([Point(*h).buffer(r, 32), Point(*(h + nv * inward * r * 0.72 - dv * r * 0.2)).buffer(r * 0.45, 24)])
+            pen.fill(fist.buffer(0.03).buffer(-0.03), C["skin"])
             for k in (-0.35, 0.15):
                 q = h + dv * r * 0.45 + nv * k * r
                 pen.line([q, q + dv * r * 0.42], 0.6, smooth=False)                                               # nếp ngón
@@ -165,7 +170,7 @@ def draw(drawing, spec, pose=None, at=(0.0, 0.0), scale=1.0):
         pen.line([m + (-0.17, 0.02), m + (0.0, -0.07), m + (0.17, 0.02)], 1.1)
     # 8. tóc mái và nơ
     fr = np.array([(-0.93, -0.30), (-0.97, 0.20), (-0.78, 0.66), (-0.40, 0.90), (0.0, 0.97), (0.40, 0.90), (0.78, 0.66), (0.97, 0.20), (0.93, -0.30),
-                   (0.80, -0.02), (0.72, 0.22), (0.46, 0.30), (0.20, 0.38), (-0.06, 0.30), (-0.30, 0.38), (-0.56, 0.30), (-0.72, 0.20), (-0.80, -0.02)])
+                   (0.82, -0.06), (0.74, 0.20), (0.50, 0.36), (0.18, 0.43), (-0.16, 0.41), (-0.46, 0.32), (-0.68, 0.18), (-0.80, -0.04)])
     frp = fr * [hrx / 0.92 * 1.0, hry / 0.84 * 0.875] + hc
     pen.fill(gk.smooth(frp, closed=True, step=0.025), C["hair"], outline=False)
     pen.line(np.vstack([frp[8:], frp[:1]]), 1.0)                      # chỉ viền mép mái, không viền đỉnh đầu lần hai
