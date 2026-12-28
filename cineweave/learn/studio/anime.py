@@ -1255,7 +1255,35 @@ class Character:
             E, S, W = a["E"][:2], a["S"][:2], a["W"][:2]
             uS, uW = (S - E) / max(np.linalg.norm(S - E), 1e-6), (W - E) / max(np.linalg.norm(W - E), 1e-6)
             bend = float(np.clip((1 + uS @ uW) / 1.2, 0, 1))            # 0 = tay duỗi thẳng, 1 = gập mạnh
-            if bend > 0.08:
+            if bend > 0.08 and B.get("fold_film"):
+                # Nếp DỒN ở mặt trong khuỷu: vài nếp dài ngắn khác nhau cùng toả từ điểm gập, mỗi nếp cong, đậm ở gốc rồi tắt;
+                # bóng là một lưỡi liềm mảnh nằm dọc nếp dài nhất. (Một tứ giác bóng + chữ Y giống hệt nhau ở mọi khuỷu là ký hiệu.)
+                C = E - o * r1 * 0.80
+                clip = g.buffer(-0.006)
+                k = 0.55 + 0.6 * bend
+                tt = np.linspace(0, 1, 7)[:, None]
+
+                def crv(d, ln, sag):
+                    d = d / max(np.linalg.norm(d), 1e-6)
+                    nn = np.array([-d[1], d[0]])
+                    nn = nn if nn @ o > 0 else -nn
+                    return C[None, :] + d[None, :] * ln * k * tt + nn[None, :] * sag * ln * k * np.sin(tt * math.pi)
+
+                if upper:
+                    f1 = crv(uS * 0.92 + o * 0.42, 0.27, 0.16)
+                    art.line(f1, lw=0.75, taper=(1.0, 0.08), clip=clip, zone=(0.1, 0.5))
+                    art.line(crv(uS * 1.0 + o * 0.10, 0.15, -0.10), lw=0.5, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
+                    art.line(crv(uS * 0.55 + o * 0.85, 0.11, 0.10), lw=0.45, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
+                    lens = so.poly(np.vstack([f1, (f1 - o[None, :] * 0.030 * np.sin(tt * math.pi) ** 0.8)[::-1]]))
+                    art.shade(lens, "coat", within=g)
+                if fore:
+                    f2 = crv(uW * 0.90 + o * 0.50, 0.19, 0.14)
+                    art.line(f2, lw=0.7, taper=(1.0, 0.08), clip=clip, zone=(0.1, 0.5))
+                    art.line(crv(uW * 1.0 + o * 0.12, 0.10, -0.08), lw=0.45, taper=(0.9, 0.1), clip=clip, zone=(0.1, 0.5))
+                    O = E + o * r1 * 0.55                        # nếp kéo căng ở mặt ngoài khuỷu
+                    art.line(np.array([O + uW * 0.02, O + uW * 0.08 - o * 0.035, O + uW * 0.15 - o * 0.10]), lw=LW["detail"],
+                             taper=(0.15, 0.15), clip=clip, zone=(0.30, 0.45))
+            elif bend > 0.08:
                 C = E - o * r1 * 0.88
                 clip = g.buffer(-0.006)
                 if fore:
@@ -1754,8 +1782,9 @@ class Character:
         c0 = np.cross(b0, T)
         flip = (0.56, 0.74)[idx % 2] + 0.05 * math.sin(0.9 * time + 2.0 * idx)       # chỗ dải lật mặt, mỗi đuôi một chỗ, trôi chậm
         turn_ = np.clip((s - flip + 0.11) / 0.22, 0, 1)
-        th = np.radians(46.0) * s ** 0.8 * np.sin(2 * math.pi * (1.15 * s - 1.1 * time) + 1.7 * idx) + np.radians(10.0) \
-            + np.radians(168.0) * turn_ * turn_ * (3 - 2 * turn_)
+        # tail_flip = 0: đuôi khăn rủ yên, không lật mặt giữa chừng (chỗ lật thắt dải lại như khúc xúc xích khi trời lặng gió)
+        th = np.radians(self.B.get("tail_wave", 46.0)) * s ** 0.8 * np.sin(2 * math.pi * (1.15 * s - 1.1 * time) + 1.7 * idx) \
+            + np.radians(10.0) + np.radians(self.B.get("tail_flip", 168.0)) * turn_ * turn_ * (3 - 2 * turn_)
         b = b0 * np.cos(th)[:, None] + c0 * np.sin(th)[:, None]
         nrm = c0 * np.cos(th)[:, None] - b0 * np.sin(th)[:, None]
         back = nrm[:, 2] < 0                                  # mặt trái của dải quay về máy quay

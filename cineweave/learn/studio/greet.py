@@ -108,7 +108,7 @@ def arm_at(f):
     return dict(w=tuple(w), hint=_HINT(f), flop=flop, hd_mix=_UP(f), top=f >= TOP_FROM, palm=1.0 if f >= TOP_FROM else 0.0)
 
 
-LEAN0 = 4.5     # thân hơi ngả về máy quay: các vòng ngang (đai, gấu áo, khăn) thành cung, hết thẳng như thước kẻ
+LEAN0 = 10.0    # thân hơi ngả về máy quay: các vòng ngang (đai, gấu áo, khăn) thành cung, hết thẳng như thước kẻ
 
 
 def pose_at(f):

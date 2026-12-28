@@ -104,7 +104,12 @@ def frame_boxes(S, f):
         cloth = unary_union([Polygon(p).buffer(0) for p in scarf if len(p) >= 3])
         hit = cloth.intersection(LineString([(cx, cy + 0.3 * hs), (cx, cy - 1.2)]))
         if not hit.is_empty:
-            fm["neck_visible_heads"] = round(float((cy - hit.bounds[3]) / hs), 3)
+            top = hit.bounds[3]
+            parts = sorted((g for g in getattr(hit, "geoms", [hit]) if g.length > 1e-4), key=lambda g: -g.bounds[3])
+            if C.B.get("scarf_open") and len(parts) >= 2:
+                # khăn có miệng ống: đoạn trên cùng là THÀNH KHĂN SAU GÁY (cổ che nó), cổ lộ tới mép trước của khăn
+                top = parts[1].bounds[3]
+            fm["neck_visible_heads"] = round(float((cy - top) / hs), 3)
     return box, fm
 
 
@@ -137,7 +142,8 @@ def run(shot, frames, out, pass_="refine", stills=None):
         fr = dict(still=str(png), size=list(im.size), measures={}, regions={})
         for k, v in fm.items():
             lim = sp["frame_measures"][k]
-            fr["measures"][k] = dict(value=v, min=lim["min"], ok=bool(v >= lim["min"]), what=lim["what"])
+            fr["measures"][k] = dict(value=v, min=lim["min"], max=lim.get("max"),
+                                     ok=bool(lim["min"] <= v <= lim.get("max", 1e9)), what=lim["what"])
         for name in REGIONS:
             if name == "whole":
                 path = str(png)

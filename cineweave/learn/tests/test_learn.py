@@ -968,6 +968,7 @@ class TestGreetShot(unittest.TestCase):
         box, fm = review.frame_boxes(g, 220)
         self.assertEqual(set(box), {"face_hair", "neck_scarf", "shoulders_torso", "arms_hands"})
         self.assertGreater(fm["neck_visible_heads"], sp["frame_measures"]["neck_visible_heads"]["min"])
+        self.assertLess(fm["neck_visible_heads"], sp["frame_measures"]["neck_visible_heads"]["max"])
         px = review.to_px(box["face_hair"], g.T["cam"](220), (1080, 1920))
         self.assertTrue(0 <= px[0] < px[2] <= 1080 and 0 <= px[1] < px[3] <= 1920)
         rec = dict(measures=film, frames={"220": dict(measures={}, regions={
