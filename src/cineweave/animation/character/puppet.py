@@ -298,13 +298,18 @@ def build(spec, sources, out_dir=None):
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
                 front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"), leg_knee=spec.get("leg_knee"), swing_top=spec.get("swing_top", 1.0),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
-    if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
-        for n, p in parts.items():
-            Image.fromarray(p, "RGBA").save(os.path.join(out_dir, f"{n}.png"))
-        with open(os.path.join(out_dir, "pack.json"), "w") as f:
-            json.dump(meta, f, ensure_ascii=False, indent=1)
-    return dict(meta=meta, parts=parts)
+    pack = dict(meta=meta, parts=parts)
+    return save(pack, out_dir) if out_dir else pack
+
+
+def save(pack, out_dir):
+    """Ghi gói ra thư mục: mỗi bộ phận một PNG, số liệu ở pack.json."""
+    os.makedirs(out_dir, exist_ok=True)
+    for n, p in pack["parts"].items():
+        Image.fromarray(p, "RGBA").save(os.path.join(out_dir, f"{n}.png"))
+    with open(os.path.join(out_dir, "pack.json"), "w") as f:
+        json.dump(pack["meta"], f, ensure_ascii=False, indent=1)
+    return pack
 
 
 def load(pack_dir):
@@ -466,7 +471,7 @@ class Puppet:
                 src = y
                 for _ in range(6):                                          # giải ngược: đích = nguồn + độ hạ còn lại tại nguồn
                     src = y - shift[1] * (1.0 - _smoothstep(src, y0, y1))
-                x = x - shift[0] * (1.0 - _smoothstep(src, y0, y1)) - out_dir * 0.6 * max(shift[1], 0.0) * np.sin(math.pi * np.clip((src - y0) / (y1 - y0), 0, 1)) ** 2
+                x = x - shift[0] * (1.0 - _smoothstep(src, y0, y1)) - out_dir * 0.42 * max(shift[1], 0.0) * np.sin(math.pi * np.clip((src - y0) / (y1 - y0), 0, 1)) ** 2
                 y = src
             return np.stack([x, y], -1)
 
@@ -474,7 +479,18 @@ class Puppet:
         hrot, hdx, hdy = pose.get("head", (0.0, 0.0, 0.0))
         neck = J("neck")
         out["head"] = ("head", lambda p: _rot(body_inv(p) - np.array([hdx, hdy]) * k, neck, -hrot))
+        out["head_back"] = ("head_back", out["head"][1])                    # tóc dài, tai sau: đi theo đầu nhưng nằm sau thân
         out["body"] = (pose.get("body_art", "body"), body_inv)
+        if "tail" in self.meta["joints"]:                                   # đuôi: gốc đi theo thân, ngoe nguẩy quanh gốc, càng về chóp càng cong
+            hub, wag, size = J("tail"), pose.get("tail", 0.0), float(self.meta.get("tail_len", 60.0)) * k
+
+            def tail_inv(p):
+                p = body_inv(p)
+                t = np.clip(np.linalg.norm(p - hub, axis=-1) / size, 0.0, 1.0)
+                th = np.radians(-wag) * (0.45 + 0.55 * t)
+                d = p - hub
+                return np.stack([hub[0] + d[..., 0] * np.cos(th) + d[..., 1] * np.sin(th), hub[1] - d[..., 0] * np.sin(th) + d[..., 1] * np.cos(th)], -1)
+            out["tail"] = ("tail", tail_inv)
         for side in ("l", "r"):
             leg = pose.get(f"leg_{side}", 0.0)
             leg = dict(rot=leg) if not isinstance(leg, dict) else leg
@@ -496,7 +512,8 @@ class Puppet:
                     u_from = self.meta.get("front_from", 0.6) if key == "arms_front" else None
                     done.append((f"sleeve_{side}", _paint(self._img[f"sleeve_{a['art']}_{side}"], fwd(a["dst"]), a["src"], a["u"], u_from, (self.W, self.H))))
             elif key in out and out[key][0] in self.parts:
-                done.append((key, self._warp(*out[key])))
+                bent = key.startswith("leg") and (self.meta.get("leg_knee") or self.meta.get("leg_soft"))
+                done.append((key, self._warp(*out[key], step=10 if bent else 24)))                        # ống quần uốn cong: lưới dày hơn để viền không gãy khúc
         return done
 
     @staticmethod

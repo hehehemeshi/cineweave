@@ -440,12 +440,41 @@ Bài học từ bản đầu (người dùng không duyệt): xoay cứng cả m
 khoét nhọn lên tận vai, sau đó nhảy sang nách rộng của hình giơ. Tay phải đi liền một mạch qua các dáng giữa, và chỗ nối
 phải nằm dưới thân áo.
 
-Nhân vật: `be_hai_bim` (cô bé hai bím), `cau_be_toc_roi`, `cau_be_doi_mu`, cả ba trong một tờ mẫu và vẽ trên cùng một
+Nhân vật gốc: `be_hai_bim` (cô bé hai bím), `cau_be_toc_roi`, `cau_be_doi_mu`, cả ba trong một tờ mẫu và vẽ trên cùng một
 khung người, nên hai hồ sơ sau suy từ hồ sơ đầu: đo độ lệch giữa hai hình bằng cách khớp nét, dời đường cắt, cho từng điểm
 bám vào mép nét gần nhất, rồi chỉ vẽ tay phần khác nhau (gấu áo, quần, mũ trùm, tóc). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
 đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tóc và váy
 chưa đung đưa trễ theo người. Bàn tay chỉ có hai hình (khép, xoè); lúc đổi hình khi tay gần ngang vai, bàn tay hẹp lại
 rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay, trừ khi động tác đã đặt `palm`.
+
+### Cổng kiểm mỹ thuật (2026-12-29)
+
+Người vẽ không tự chấm hình của mình. Trước khi đưa người dùng xem, mỗi nhân vật đi qua hai lượt kiểm tách nhau:
+
+1. **Đo** `python tools/animation/art_eval.py check <id>`: dựng từng khung của mọi động tác rồi đo (`animation/character/art_checks.py`): tay to nhỏ,
+   giật một khung, mảnh rời, bề dày và màu nét, tỷ lệ đầu theo tuổi, chân trượt, hình bị cắt mép; đồng thời in chín tờ soi vào
+   `studio/out/eval/<id>/`.
+2. **Soi** bằng agent `.claude/agents/art-critic.md`: một agent mới mỗi vòng, chỉ được đưa tờ soi, không được kể đã sửa gì. Nó chấm chín
+   vùng, liệt kê lỗi kèm chỗ nhìn thấy, trả về JSON. `art_eval.py record <id> <phiếu>` nhận phiếu, `art_eval.py gate <id>` mở hoặc đóng cổng.
+
+Chuẩn nằm trong `memory/art_standard.json`; mỗi điều ghi nó xuất phát từ lời nhận xét nào của người dùng. Phiếu gắn với dấu vân tay của
+bộ phận và của mã dựng hình, sửa gì thì cổng đóng lại. Cổng mở nghĩa là "đáng để người dùng xem"; chỉ người dùng duyệt. Lời của người dùng
+ghi bằng `art_eval.py verdict`, và `art_eval.py calibrate` đo lại các bản đã có lời để xem máy lệch người ở đâu. Giới hạn: mới có ba bản đo
+lại được và ngưỡng đặt sau khi đã biết ba bản đó, nên phần đo còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông vẽ liền tay với
+thân nên bề dày tay ở đó chỉ soi bằng mắt.
+
+### Nhân vật mới từ nhân vật gốc
+
+**Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` mượn thân, tay, chân, khớp của một bé
+gốc, đổi tỷ lệ (kéo dài đúng quãng chỉ có nét dọc nên nét không dày lên), đổi màu vải mà giữ nét và bóng, vẽ lại hai tay chống hông, rồi vẽ
+đầu và váy bằng bút véc-tơ `animation/character/ink.py` cùng cỡ nét. Mọi động tác có sẵn chạy được ngay.
+
+**Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.
+`animation/character/pet.py` vẽ lại thân, chân, đuôi từ bộ xương ở từng khung nên không có chỗ nối để rách; thân nhìn nghiêng, mặt nhìn người
+xem. Động tác riêng ở `animation/motion/pet_actions.py`: đứng, đi, ngồi nghiêng đầu, nhảy cẫng.
+
+Các bước và công thức nằm ở `cineweave/skills/new-character/SKILL.md`; agent `.claude/agents/character-maker.md` làm theo đó cho từng nhân vật.
+`be_hai_bim_min` là bản thử của cô bé với viền trơn hơn, dùng cho đôi chân của mẹ, không thay bản đã duyệt.
 
 ## 4. Cài đặt
 

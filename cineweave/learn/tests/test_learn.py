@@ -587,9 +587,19 @@ class TestPuppet(unittest.TestCase):
             self.assertLess(max(far) / min(far), 1.08, f"{pack['meta']['id']}: độ dài tay đổi theo góc {np.round(far, 1)}")
 
     def test_cast_specs_are_consistent(self):
-        for f in (ROOT / "memory" / "cast" / "puppet").glob("*.json"):
+        folder = ROOT / "memory" / "cast" / "puppet"
+        for f in folder.glob("*.json"):
             s = json.loads(f.read_text())
             self.assertEqual(s["kind"], "puppet_character", f.name)
+            if "derive" in s:                                              # nhân vật suy từ bé gốc: chỉ có người gốc và phần vẽ mới
+                for base in {s["derive"]["body"], s["derive"].get("legs", s["derive"]["body"])}:
+                    self.assertNotIn("derive", json.loads((folder / f"{base}.json").read_text()), f"{f.name}: {base} phải là nhân vật gốc")
+                self.assertTrue(s["derive"]["head"], f.name)
+                continue
+            if "pet" in s:                                                 # con vật bốn chân vẽ hẳn bằng bút (bài kiểm riêng: test_pet)
+                self.assertEqual(s["loai"], "con_vat", f.name)
+                self.assertLessEqual({"palette", "stand", "sit", "front", "hind", "tail", "head", "ear"}, set(s["pet"]), f.name)
+                continue
             for n, part in s["parts"].items():
                 if "mirror_of" in part:
                     self.assertIn(part["mirror_of"], s["parts"], f"{f.name}: {n} lật gương một bộ phận không có")
@@ -608,7 +618,7 @@ class TestPuppet(unittest.TestCase):
 
     def test_actions_loop_and_use_known_keys(self):
         from cineweave.animation.motion.puppet_actions import ACTIONS, EXTRA
-        known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art"}
+        known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art", "tail"}
 
         def flat(v):
             if isinstance(v, dict):

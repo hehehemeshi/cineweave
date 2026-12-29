@@ -2,7 +2,7 @@
 
 Mỗi động tác là một hàm nhận pha t trong [0, 1) và trả về một tư thế; động tác nào cũng lặp vòng được (t = 0 nối với t = 1).
 Tư thế chỉ dùng các tên chung cho mọi nhân vật cắt theo cùng quy ước: tay có "swing" từ 0 (buông) tới 1 (giơ), góc thêm ở
-vai, khuỷu, cổ tay dương là đưa lên; thân "body_hips" là thân vẽ sẵn dáng chống hông (khi đó arm_l = arm_r = None).
+vai, khuỷu, cổ tay dương là đưa lên; thân "body_hips" là thân vẽ sẵn dáng chống hông (khi đó arm_l = arm_r = None); "tail" là góc vẫy đuôi, nhân vật không có đuôi thì bỏ qua.
 """
 import math
 
@@ -32,14 +32,14 @@ def idle(t):
     b = _s(t)
     arm = dict(swing=HANG + 0.012 * _s(t, 1, -0.1))
     return dict(body=(0.0, 1.6 * b, 0.0), squash=(1.0 - 0.008 * b, 1.0 + 0.010 * b),
-                head=(1.8 * _s(t, 1, 0.12), 0.0, 0.8 * _s(t, 1, -0.1)), arm_l=dict(arm), arm_r=dict(arm))
+                head=(1.8 * _s(t, 1, 0.12), 0.0, 0.8 * _s(t, 1, -0.1)), arm_l=dict(arm), arm_r=dict(arm), tail=7.0 * _s(t, 1, 0.15))
 
 
 def wave(t):
     """Vẫy tay: bắp tay gần như đứng yên, cẳng tay lắc ở khuỷu, bàn tay đi trễ ở cổ tay; hai nhịp vẫy mỗi vòng."""
     s = _s(t, 2)
     return dict(arm_r=dict(swing=1.0, rot=1.0 + 2.5 * s, bend=-3.0 + 12.0 * s, hand=9.0 * _s(t, 2, -0.12)),
-                arm_l=dict(swing=HANG + 0.01 * _s(t)), head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)))
+                arm_l=dict(swing=HANG + 0.01 * _s(t)), head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)), tail=11.0 * _s(t, 2, 0.1))
 
 
 def walk(t):
@@ -72,13 +72,13 @@ def cheer(t):
                 squash=(1.0 + 0.02 * crouch - 0.015 * air, 1.0 - 0.025 * crouch + 0.02 * air),
                 head=(0.0, 0.0, 1.5 * crouch - 1.0 * air),
                 leg_l=dict(rot=-10.0 * air, lift=6.0 * air), leg_r=dict(rot=10.0 * air, lift=6.0 * air),
-                arm_l=dict(arm), arm_r=dict(arm))
+                arm_l=dict(arm), arm_r=dict(arm), tail=12.0 * _s(t, 2, 0.1))
 
 
 def hips(t):
     """Chống hông: dùng thân vẽ sẵn, người lắc nhẹ, đầu nghiêng theo."""
     return dict(body_art="body_hips", arm_l=None, arm_r=None,
-                body=(1.5 * _s(t), 1.2 * _s(t, 2), 2.4 * _s(t)), head=(4.5 * _s(t, 1, -0.1), 0.0, 0.6 * _s(t, 2, -0.1)))
+                body=(1.5 * _s(t), 1.2 * _s(t, 2), 2.4 * _s(t)), head=(4.5 * _s(t, 1, -0.1), 0.0, 0.6 * _s(t, 2, -0.1)), tail=9.0 * _s(t, 2, 0.1))
 
 
 # tên: (nhãn, thời lượng một vòng tính bằng giây, hàm tư thế). Thời lượng chọn sao cho ở 24 hình/giây số khung là số chẵn

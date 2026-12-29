@@ -1,0 +1,91 @@
+{
+ "id": "me",
+ "kind": "puppet_character",
+ "loai": "nguoi_lon",
+ "title": "Mẹ",
+ "why": "Áo len của cậu bé tóc rối, váy dài vẽ thêm, chân cô bé hai bím kéo dài, tất đổi thành màu da để thành giày bệt. Dấu hiệu người lớn: tóc búi, khuyên tai, váy qua bắp chân.",
+ "derive": {
+  "body": "cau_be_toc_roi",
+  "legs": "be_hai_bim_min",
+  "scale": 1.09,
+  "stretch": [[205, 238, 18]],
+  "leg_stretch": [[341, 357, 36]],
+  "leg_dy": 0,
+  "reach": 106,
+  "width_k": 0.92,
+  "head_scale": 0.9,
+  "palette": {
+   "skin": [252, 212, 176],
+   "skin_shade": [232, 170, 142],
+   "hair": [138, 76, 56],
+   "hair_shade": [108, 56, 42],
+   "hair_gloss": [180, 116, 88],
+   "blush": [247, 170, 155],
+   "skirt": [92, 112, 150],
+   "skirt_shade": [70, 88, 122],
+   "gold": [250, 205, 96],
+   "hair_rim": [172, 106, 80]
+  },
+  "recolour": [
+   {"from": [116, 166, 106], "to": [240, 152, 132], "parts": ["body*", "sleeve*"]},
+   {"from": [250, 250, 250], "to": [252, 212, 176], "parts": ["leg*"], "tol": 30},
+   {"from": [128, 80, 64], "to": [150, 72, 70], "parts": ["leg*"], "rows": [372, 425]}
+  ],
+  "under_body": [
+   {
+    "op": "shape",
+    "name": "vay",
+    "path": [[94, 276, 1], [179, 276, 1], [185, 310], [194, 350], [205, 391, 1], [184, 398], [160, 401.5], [136.5, 402.5], [113, 401.5], [89, 398], [68, 391, 1], [79, 350], [88, 310]],
+    "fill": "skirt",
+    "shade": ["skirt_shade", 0, -7]
+   },
+   {
+    "op": "shape",
+    "path": [[80, 284], [193, 284], [193, 298], [136.5, 304], [80, 298]],
+    "fill": "skirt_shade",
+    "line": 0,
+    "clip": "vay",
+    "note": "bóng gấu áo đổ lên váy"
+   },
+   {"op": "stroke", "path": [[112, 316], [106, 356], [101, 397]], "w": [1.0, 2.1, 2.5]},
+   {"op": "stroke", "path": [[161, 316], [167, 356], [172, 397]], "w": [1.0, 2.1, 2.5]},
+   {"op": "stroke", "path": [[136.5, 334], [136.5, 366], [136.5, 400]], "w": [1.0, 2.1, 2.5]},
+   {"op": "outline", "of": "vay"}
+  ],
+  "head_back": [
+   {"op": "ellipse", "name": "bui", "c": [140, 8], "r": [31, 27], "fill": "hair", "shade": ["hair_shade", 0, -6]},
+   {"op": "stroke", "path": [[121, 4], [134, -6], [152, -4]], "w": [1.2, 3, 1]},
+   {"op": "stroke", "path": [[126, 17], [142, 10], [160, 13]], "w": [1.2, 3, 1]}
+  ],
+  "head": [
+   {"op": "ears", "fill": "skin", "shade": "skin_shade", "scale": 0.85, "dy": 0},
+   {
+    "op": "shape",
+    "name": "mat",
+    "path": [[136.5, 30], [96, 40], [71, 72], [65, 106], [66, 134], [77, 161], [102.5, 177.5], [136.5, 181.5], [170.5, 177.5], [196, 161], [207, 134], [208, 106], [202, 72], [177, 40]],
+    "fill": "skin"
+   },
+   {"op": "eyes", "scale": 0.84, "dy": -5, "gap": 29, "lash": true, "brow": 3.4, "brow_dy": 0},
+   {"op": "stroke", "path": [[176, 107], [181.5, 106.6], [187, 102]], "w": [4.2, 3.0, 0.8], "mirror": true, "note": "mi ngoài"},
+   {"op": "cheeks", "colour": "blush", "dx": 47, "dy": 0, "r": [11, 6]},
+   {"op": "nose", "dy": -2},
+   {"op": "mouth", "scale": 0.86, "dy": 2},
+   {
+    "op": "shape",
+    "name": "toc",
+    "path": [[69, 150, 1], [60, 132], [56, 104], [58, 72], [74, 42], [102, 25], [136.5, 20], [171, 25], [199, 42], [215, 72], [217, 104], [213, 132], [204, 150, 1], [204, 124], [197, 100], [180, 80], [152, 64], [122, 46, 1], [112, 62], [94, 82], [78, 104], [70, 126]],
+    "fill": "hair",
+    "shade": [["hair_shade", 0, -6], ["hair_rim", 0, 3.0]],
+    "cast": ["skin_shade", 0, 4.5, "mat"]
+   },
+   {"op": "outline", "of": "toc"},
+   {"op": "gloss", "c": [166, 41], "colour": "hair_gloss", "side": 1, "scale": 0.9, "clip": "toc"},
+   {"op": "stroke", "path": [[150, 58], [174, 70], [194, 92]], "w": [1.2, 2.6, 1]},
+   {"op": "stroke", "path": [[100, 64], [84, 80], [74, 100]], "w": [1.2, 2.6, 1]},
+   {"op": "gloss", "c": [92, 45], "colour": "hair_gloss", "side": -1, "scale": 0.75, "clip": "toc"},
+   {"op": "stroke", "path": [[122, 46], [124, 34], [130, 24]], "w": [3.2, 2.6, 1.2]},
+   {"op": "ellipse", "c": [59, 153], "r": [4.2, 4.8], "fill": "gold", "line": 2.4, "mirror": true, "note": "khuyên tai"}
+  ],
+  "hips": true
+ }
+}

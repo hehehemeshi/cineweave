@@ -4,14 +4,19 @@
 
 Đọc hồ sơ ở memory/cast/puppet/<id>.json (vùng cắt, đa giác bộ phận, khớp), đọc hình nguồn trong cache,
 ghi các bộ phận PNG và pack.json vào cache/puppet/<id>/ rồi in ra đường dẫn. Kèm một tờ xem nhanh các bộ phận.
+Hồ sơ có khoá "derive" (bố, mẹ, ông bà...) thì dựng từ gói của nhân vật gốc, xem character/derive.py.
+Hồ sơ có khoá "pet" (chó, mèo bốn chân) vẽ thẳng từ hồ sơ ở từng khung, không có gói để cắt, xem character/pet.py.
 """
 import json
+import os
 import sys
 
 from PIL import Image
 
 from cineweave.animation import paths
-from cineweave.animation.character import puppet
+from cineweave.animation.character import derive, puppet
+from cineweave.animation.character.pet import Pet
+from cineweave.animation.motion import pet_actions, puppet_actions
 
 BG = (246, 237, 219)
 
@@ -30,9 +35,37 @@ def pack_dir(cid):
     return str(paths.LEARN / "cache" / "puppet" / cid)
 
 
+def base_pack(cid):
+    """Gói của một nhân vật gốc; chưa cắt, hoặc hồ sơ mới hơn gói, thì cắt lại."""
+    pack = os.path.join(pack_dir(cid), "pack.json")
+    if not os.path.exists(pack) or os.path.getmtime(paths.CAST / "puppet" / f"{cid}.json") > os.path.getmtime(pack):
+        main(cid)
+    return puppet.load(pack_dir(cid))
+
+
+def record(cid):
+    return json.loads((paths.CAST / "puppet" / f"{cid}.json").read_text())
+
+
+def character(cid):
+    """(nhân vật vẽ được bằng render/layers, các động tác chính, các động tác thử) cho mọi loại hồ sơ."""
+    spec = record(cid)
+    if "pet" in spec:
+        return Pet(spec), pet_actions.ACTIONS, {}
+    if not os.path.exists(os.path.join(pack_dir(cid), "pack.json")):
+        main(cid)
+    return puppet.Puppet(puppet.load(pack_dir(cid))), puppet_actions.ACTIONS, puppet_actions.EXTRA
+
+
 def main(cid="be_hai_bim"):
-    spec = json.loads((paths.CAST / "puppet" / f"{cid}.json").read_text())
-    pack = puppet.build(spec, sources(spec), pack_dir(cid))
+    spec = record(cid)
+    if "pet" in spec:
+        print(f"{cid}: con vật bốn chân, không cần cắt gói")
+        return None
+    if "derive" in spec:                                                    # nhân vật suy từ nhân vật gốc: không cắt hình, dựng lại từ gói gốc
+        pack = puppet.save(derive.derive(spec, base_pack), pack_dir(cid))
+    else:
+        pack = puppet.build(spec, sources(spec), pack_dir(cid))
     names = list(pack["parts"])
     W, H = pack["meta"]["size"]
     s = 4

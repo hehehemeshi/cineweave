@@ -1,0 +1,98 @@
+---
+name: new-character
+description: Workflow that builds new characters (adults, old people, other children, and real four-legged dogs, cats and similar animals) that share the line style of the approved base children, then sends them through the art gate. Use when the user asks for another character, "thêm nhân vật", "dựng người lớn", "bố mẹ", "ông bà", "chó", "mèo", "con vật", a new cast member, or a variant of an existing one.
+---
+
+# New character from a base child
+
+One JSON record per character in `cineweave/learn/memory/cast/puppet/<id>.json`, of one of two sorts:
+
+- **A person** (`"derive"`): body, arms, legs and joints of a base child, new proportions, colours and head. Every existing action works at
+  once. Steps 1-4.
+- **An animal** (`"pet"`): a real animal on four legs, drawn by the same pen, with its own actions. Step 5. The user said it in so many
+  words: "chó mèo không cần nhân hóa nó lên". No clothes, no standing on two legs, no hands, no brows or lashes; a collar is fine.
+
+For one character, work through the steps yourself. For several, start one `character-maker` agent per character (they only write
+their own record), then one fresh `art-critic` per character.
+
+## 1. Choose the base
+
+| Need | Body and arms (`body`) | Legs (`legs`) |
+|---|---|---|
+| Sweater, no print | `cau_be_toc_roi` | shorts and socks: same; trousers: `cau_be_doi_mu` |
+| Hoodie with pocket | `cau_be_doi_mu` | trousers: same |
+| Skirt | `cau_be_toc_roi` + drawn skirt in `under_body` | `be_hai_bim_min` (bare legs, socks, flat shoes) |
+
+## 2. Set the build
+
+| Type (`loai`) | Heads tall | `scale` | `stretch` | `leg_stretch` | `head_scale` | Eyes |
+|---|---|---|---|---|---|---|
+| `tre_em` child | 2.1-2.6 | 1 | none | none | 1 | `scale` 1 |
+| `nguoi_lon` adult | 2.7-3.6 | 1.06-1.12 | `[[205,238,16..22]]` | trousers `[[322,362,50]]`, bare legs `[[341,357,36]]` | 0.90-0.94 | `scale` 0.8-0.86 |
+| `nguoi_gia` old person | 2.5-3.3 | 1.02-1.06 | `[[205,238,8..12]]` | half of an adult | 0.94-0.98 | `scale` 0.8, thin brows |
+
+- Stretch only where the drawing has nothing but vertical lines (between armpit and hem, between crotch and turn-up). There the pen
+  line keeps its thickness; anywhere else it smears.
+- Arms: `reach` about 1.3 x the child's 82 for an adult (check `hand_low`: hands end at the top of the thigh).
+- A child scaled up still looks like a child, and long legs under a child's chest look like a tall child. What says "adult": wider
+  shoulders and chest (`broad` 6-9 for a man), longer trunk and legs, smaller head and eyes, heavier brows, a grown-up haircut, and
+  one sign readable in silhouette. A beard worked for `bo`. For `me`, long loose hair with a knee skirt read as an older girl; a bun,
+  earrings, a skirt past the calf, bare ankles and flat shoes read as a mother.
+
+## 3. Colour
+
+`recolour` replaces a patch of cloth and keeps ink, soft edges and shading. `from` is the base colour: hoodie `[126,178,212]`,
+sweater `[116,166,106]`, jeans `[72,96,126]`, turn-ups `[140,164,188]`, shorts `[160,116,80]`, skin `[252,212,178]`, red shoes
+`[222,90,78]`. Colours of the same warm family as the ink (skin, red, brown) leak into each other: give each its `rows`
+`[y0,y1]`, and stop skin above the sock line (y = 362) or the white socks turn cream. A light cloth (yellow, khaki) only darkened gives
+dirty grey-green shading: give it a warm `shade`. Skin that sits inside a recoloured collar goes first in the list. A smudge left over
+from the old cloth is painted flat with `wash`. White laces and toe caps stay white by themselves. Keep skin of the family within a step of the children's.
+
+## 4. Draw the head
+
+Coordinates are those of the base sheet: centre line x = 136.5, chin exactly at y = 181.5, skull top near y = 20-33, face about 145 wide.
+Order of commands: ears behind, skull (`name` it), markings with `clip`, `outline` of the skull again, eyes, cheeks, mouth, nose,
+hair or ears in front with a `cast` shadow on the face.
+
+- Eyes, mouth, cheeks, human ears: the ready commands `eyes`, `mouth`, `cheeks`, `ears`, `nose`. They were measured on the base children; change
+  only `scale`, `gap`, `dy`, `brow`. That is what makes the cast look related.
+- Hair that sits next to the children's: pointed locks along the fringe, a light rim at the top (`shade` with a lighter colour and dy +3),
+  and the `gloss` command for highlights. A smooth cap with leaf-shaped highlights looked like a different artist.
+- Long hair: back part in `head_back` (goes behind the body), front locks in `head`.
+- No small decoration on the skull: a tuft on the outline read as a crown.
+- `"hips": true` for anyone scaled or stretched: the hands-on-hips body is one drawing with its arms, so stretching the trunk swells the
+  sleeves. This redraws both arms with the pen at the thickness of the hanging arm.
+- Brows: inner end higher than the outer end. The other way round looks angry.
+
+## 5. Animals
+
+Copy the record of `cho_dom` (dog) or `meo_cam` (cat) and change it; every key is explained at the top of
+`src/cineweave/animation/character/pet.py`. The trunk is in side view facing right, the face looks at the viewer, and the legs are
+redrawn from bones in every frame, so nothing can tear at a joint. Actions are in `motion/pet_actions.py`: `idle`, `walk`, `sit`, `happy`.
+
+- Size beside a child: about half as tall, 1.4-2 heads high with the ears, the trunk as long as the head is wide or a little longer.
+- Species must read from the silhouette alone: dog = hanging ears and broad muzzle; cat = pointed ears, small muzzle, long tail; rabbit =
+  two tall ears; bear = small round ears, heavy round head. Markings and whiskers only support it.
+- Muzzle: one smooth light patch around the mouth (two overlapping ovals leave corners), nose at y = 133-145 with a short line down to
+  the mouth. Whiskers start at the muzzle, below the blush.
+- Legs: hind knee forward and hock back, front leg nearly straight when standing. `bones` a little longer than the distance from joint to ankle,
+  or the leg goes stiff; much longer and the animal crouches. The two far legs take a darker colour (`far`), without toes.
+- Thigh outline: `fade` lets it appear gradually on the trunk. Without it the leg looks glued on; a fade that is too long loses the haunch.
+- Walk: hind foot, then the front foot of the same side, a quarter cycle apart; a foot on the ground moves back at constant speed.
+  `STRIDE` and the length of the action give the speed at which a background must scroll: 2 x STRIDE units per 0.64 of a cycle.
+
+## 6. Build, look, gate
+
+From the repository root with `.venv/bin/python`:
+
+1. `tools/animation/puppet_build.py <id>`
+2. `tools/animation/art_eval.py check <id>` and open every sheet it writes to `cineweave/learn/studio/out/eval/<id>/`
+3. Fix, repeat until no `CHẶN` and nothing you would have to explain away.
+4. Fresh `art-critic`, `record`, `gate`: see the skill `art-eval`.
+5. Gate open: `tools/animation/puppet_actions.py <id>` exports the action strips and a preview. Send it to the user; only they approve.
+6. Write their verdict down with `art_eval.py verdict`.
+
+## Limits
+
+People: front view only, no blinking, one mouth. Animals: trunk in side view facing right (mirror the picture to face left), blinking but one
+mouth. Birds, fish, very long necks and very heavy animals need a new skeleton in `pet.py`, not just a new record.

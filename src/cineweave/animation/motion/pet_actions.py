@@ -1,0 +1,71 @@
+"""Động tác cho con vật bốn chân (cineweave.animation.character.pet). Mỗi động tác là hàm pha t trong [0, 1) -> tư thế, lặp vòng được.
+
+Bốn chân: fn, hn = trước, sau bên này; ff, hf = trước, sau bên kia. Bước đi theo nhịp thật của chó mèo: chân sau rồi chân trước cùng bên,
+mỗi chân lệch nhau một phần tư vòng; lúc chạm đất bàn chân lùi đều (đi tại chỗ), nên khi nền chạy cùng tốc độ thì chân không trượt.
+"""
+import math
+
+STRIDE, STANCE = 14.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
+
+
+def _s(t, n=1.0, ph=0.0):
+    return math.sin(2.0 * math.pi * (n * t + ph))
+
+
+def _ease(x):
+    return x * x * (3.0 - 2.0 * x)
+
+
+def _blink(t, at, width=0.05):
+    return abs(t - at) < width / 2
+
+
+def step(t, half=STRIDE, lift=9.0):
+    """Đường đi của một bàn chân: (dời ngang, nhấc, nghiêng)."""
+    t %= 1.0
+    if t < STANCE:
+        return half * (1.0 - 2.0 * t / STANCE), 0.0, 0.0
+    u = (t - STANCE) / (1.0 - STANCE)
+    return half * (2.0 * _ease(u) - 1.0), lift * math.sin(math.pi * u) ** 1.2, 26.0 * math.sin(2.0 * math.pi * u) * (1.0 - 0.35 * u)
+
+
+def stand(t):
+    return dict(body=(0.0, 0.9 * _s(t), 0.0), head=(2.0 * _s(t, 1, 0.1), 0.0, 1.2 * _s(t, 1, -0.08)), ears=(2.5 * _s(t, 1, 0.3), 2.5 * _s(t, 1, 0.3)),
+                tail=(9.0 * _s(t, 2, 0.1), 5.0 * _s(t, 2, 0.0)), blink=_blink(t, 0.6))
+
+
+def walk(t):
+    feet = {n: step(t + ph) for n, ph in (("hn", 0.0), ("fn", 0.75), ("hf", 0.5), ("ff", 0.25))}
+    return dict(feet=feet, body=(0.0, -1.3 * _s(t, 2, 0.12), 1.1 * _s(t, 2, 0.3)), head=(1.8 * _s(t, 1), 0.6 * _s(t, 2, 0.2), 1.3 * _s(t, 2, 0.0)),
+                ears=(4.0 * _s(t, 2, 0.05), 4.0 * _s(t, 2, 0.05)), tail=(8.0 * _s(t, 1, 0.1), 6.0 * _s(t, 1, 0.0)))
+
+
+def sit(t):
+    tilt = 9.0 * _s(t)
+    return dict(sit=1.0, body=(0.0, 0.7 * _s(t, 2), 0.0), head=(tilt, 0.0, 0.8 * _s(t, 2, -0.1)), ears=(-0.35 * tilt, 0.35 * tilt),
+                tail=(10.0 * _s(t, 2, 0.1), 8.0 * _s(t, 2)), blink=_blink(t, 0.5))
+
+
+def happy(t):
+    """Nhún rồi nhảy cẫng: khuỵu bốn chân, bật lên, chân buông trong không khí, đáp êm."""
+    if t < 0.24:                                                            # khuỵu lấy đà
+        dip, air = math.sin(math.pi * t / 0.24) ** 2, 0.0
+    elif t < 0.70:
+        dip, air = 0.0, math.sin(math.pi * (t - 0.24) / 0.46)
+    else:
+        dip, air = 0.8 * math.sin(math.pi * (t - 0.70) / 0.30) ** 2, 0.0
+    u = min(max((t - 0.24) / 0.46, 0.0), 1.0)
+    pitch = 9.0 * math.sin(2.0 * math.pi * u) * math.sin(math.pi * u) if air else 0.0
+    front, back = (10.0 * air, 9.0 * air, -18.0 * air), (-11.0 * air, 3.0 * air, 30.0 * air)              # chân trước co lên, chân sau duỗi ra sau
+    feet = dict(fn=front, ff=front, hn=back, hf=back)
+    late = 0.0 if not air else math.cos(math.pi * u)                        # tai trễ hơn đầu: lên thì cụp, xuống thì bay
+    return dict(offset=(0.0, -34.0 * air), body=(0.0, 9.0 * dip, pitch), feet=feet, head=(-2.0 * late, 0.0, 2.5 * dip), ears=(-16.0 * air * (0.6 - late), -16.0 * air * (0.6 - late)),
+                tail=(16.0 * _s(t, 3), 8.0 * _s(t, 3, 0.1)))
+
+
+ACTIONS = {
+    "idle": ("Đứng", 2.0, stand),
+    "walk": ("Đi", 1.0, walk),
+    "sit": ("Ngồi nghiêng đầu", 2.0, sit),
+    "happy": ("Nhảy cẫng", 0.9, happy),
+}

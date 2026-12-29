@@ -1,4 +1,4 @@
-"""Xuất các động tác của một con rối cắt hình: dải khung hình nền trong suốt cho từng động tác và một video xem thử.
+"""Xuất các động tác của một nhân vật (con rối cắt hình hoặc con vật bốn chân): dải khung hình nền trong suốt cho từng động tác và một video xem thử.
 
     python tools/animation/puppet_actions.py [be_hai_bim] [--fps 24] [--height 640] [--only wave,walk]
 
@@ -14,7 +14,7 @@ import math
 import os
 import subprocess
 import sys
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -22,23 +22,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
 import puppet_build  # noqa: E402
 
 from cineweave.animation import paths  # noqa: E402
-from cineweave.animation.character import puppet  # noqa: E402
-from cineweave.animation.motion.puppet_actions import ACTIONS as DEFAULT, EXTRA  # noqa: E402
-
-ACTIONS = {**DEFAULT, **EXTRA}
 
 PAPER = (246, 237, 219)
 INK = (88, 58, 46)
 _P = {}
 
 
-def _init(cid):
-    _P["p"] = puppet.Puppet(puppet.load(puppet_build.pack_dir(cid)))
-
-
 def _frame(job):
     name, t, height = job
-    return _P["p"].render(ACTIONS[name][2](t), height=height)
+    return _P["p"].render(_P["acts"][name][2](t), height=height)
 
 
 def _font(size):
@@ -48,11 +40,11 @@ def _font(size):
     return ImageFont.load_default()
 
 
-def _shadow(size, cx, gy, lift, scale):
+def _shadow(size, cx, gy, lift, scale, half=74):
     """Bóng mềm dưới chân; nhân vật càng nhảy cao bóng càng nhỏ và nhạt."""
     im = Image.new("L", size, 0)
     k = 1.0 - 0.35 * min(1.0, lift / 30.0)
-    rx, ry = 74 * scale * k, 9 * scale * k
+    rx, ry = half * scale * k, 9 * scale * k
     ImageDraw.Draw(im).ellipse([cx - rx, gy - ry, cx + rx, gy + ry], fill=int(70 * k))
     return im.filter(ImageFilter.GaussianBlur(4 * scale))
 
@@ -64,12 +56,13 @@ def main():
     ap.add_argument("--height", type=int, default=640)
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    names = [n for n in ACTIONS if n in a.only.split(",")] if a.only else list(DEFAULT)
-    if not os.path.exists(os.path.join(puppet_build.pack_dir(a.cid), "pack.json")):
-        puppet_build.main(a.cid)
+    who, main_acts, extra = puppet_build.character(a.cid)
+    ACTIONS = {**main_acts, **extra}
+    names = [n for n in ACTIONS if n in a.only.split(",")] if a.only else list(main_acts)
+    _P.update(p=who, acts=ACTIONS)
     out_dir = os.path.dirname(paths.out(f"puppet/{a.cid}/preview.mp4"))
     jobs = [(n, i / round(ACTIONS[n][1] * a.fps), a.height) for n in names for i in range(round(ACTIONS[n][1] * a.fps))]
-    with Pool(min(4, os.cpu_count() or 1), _init, (a.cid,)) as pool:
+    with get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
         frames = pool.map(_frame, jobs, chunksize=4)
     seq = {n: [f for f, j in zip(frames, jobs) if j[0] == n] for n in names}
 
@@ -84,7 +77,7 @@ def main():
         with open(os.path.join(out_dir, f"{n}.json"), "w") as fh:
             json.dump(dict(action=n, label=ACTIONS[n][0], frames=len(fs), columns=cols, frame_size=[w, h], fps=a.fps, loop=True), fh, ensure_ascii=False)
 
-    meta = _P_meta(a.cid)
+    meta = who.meta
     scale = a.height / meta["size"][1]
     cx = (meta["joints"]["root"][0] + meta["margin"]) * meta["scale"] * scale
     gy = (meta["ground_y"] + meta["margin"]) * meta["scale"] * scale
@@ -106,7 +99,7 @@ def main():
             j = i % len(fs)
             x = pad + c * (w + pad)
             lift = -ACTIONS[n][2](j / len(fs)).get("offset", (0.0, 0.0))[1]
-            im.paste((150, 130, 110), (x, top), _shadow((w, h), cx, gy, lift, scale * meta["scale"]))
+            im.paste((150, 130, 110), (x, top), _shadow((w, h), cx, gy, lift, scale * meta["scale"], meta.get("shadow", 74)))
             im.paste(fs[j], (x, top), fs[j])
             d.text((x + w / 2, top / 2 + 4), ACTIONS[n][0], font=font, fill=INK, anchor="mm")
         im.save(os.path.join(tmp, f"{i:04d}.png"))
@@ -133,11 +126,6 @@ def main():
     for n in names:
         print(f"  {n}: {len(seq[n])} khung, {seq[n][0].size[0]}x{seq[n][0].size[1]}")
     print("  preview.mp4, preview.gif, poses.jpg")
-
-
-def _P_meta(cid):
-    with open(os.path.join(puppet_build.pack_dir(cid), "pack.json")) as f:
-        return json.load(f)
 
 
 if __name__ == "__main__":
