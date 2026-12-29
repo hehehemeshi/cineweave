@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Oswald:wght@500;600&display=swap">
 <style>
-:root{color-scheme:light;--sky:#2b4a63;--brick:#7d3f2e;--dark:#2a1a15;--plate:#efe0bd;--ink:#1f1714;--sun:#f3c65a}
+:root{color-scheme:light;--sky:#133b77;--brick:#7d3f2e;--dark:#2a1a15;--plate:#efe0bd;--ink:#1f1714;--sun:#f3c65a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--brick);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.via{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
@@ -14,6 +14,7 @@ p{margin:0}img{display:block;width:100%;height:auto}
 header{background:var(--sky);color:#fff;padding-top:clamp(28px,4vw,56px)}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;padding-bottom:20px}
 h1{font-size:clamp(34px,5vw,52px)}
+.sky{background:linear-gradient(#153c75 0,#15417e 20%,#2a5e97 40%,#4979aa 62%)}
 .roof{max-width:1240px;margin:auto}
 .house{background:var(--dark);max-width:1240px;margin:auto;padding:0 12px 12px}
 .floor{padding-top:12px}
@@ -39,12 +40,12 @@ h3{font-size:22px}
 .via svg{transform:rotate(-90deg)}.room:last-child .via svg,.top .room:nth-child(2) .via svg{transform:none}
 @media(min-width:1000px){.rooms.write{grid-template-columns:repeat(4,minmax(0,1fr))}.rooms.write .room{grid-column:auto}}
 @media(max-width:999px){.write .room:nth-child(2) .via svg,.three .room:nth-child(2) .via svg{transform:none}}
-@media(max-width:860px){.room,.four .room{grid-column:span 3}.three .room:nth-child(1){grid-column:span 3}.three .room.wide{grid-column:1/-1}.show{grid-template-columns:minmax(0,1fr)}.films{grid-template-columns:repeat(4,minmax(0,1fr))}.end .g{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.room .via svg{transform:none!important}header .in,.vault{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr)}.rooms .room,.three .room:nth-child(1),.vault{grid-column:1/-1!important}}
+@media(max-width:860px){.room,.four .room:not(.vault){grid-column:span 3}.three .room:nth-child(1){grid-column:span 3}.three .room.wide{grid-column:1/-1}.show{grid-template-columns:minmax(0,1fr)}.films{grid-template-columns:repeat(4,minmax(0,1fr))}.end .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.room .via svg{transform:none!important}header .in,.rooms .vault{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr)}.rooms .room,.three .room:nth-child(1),.vault{grid-column:1/-1!important}}
 </style></head><body>
 <header><div class="in"><h1>Xưởng phim CineWeave</h1>
-<p>Bạn thả một ý tưởng vào ống khói. Xưởng viết nó thành truyện, rồi dựng thành phim truyện tranh có tiếng. Thợ trong các phòng đều là AI, mỗi người chỉ làm một việc. Đi từ mái xuống để theo tờ giấy ấy.</p></div>
-<img class="roof" src="img/x_roof.jpg" alt="Mái xưởng phim bằng gạch lúc chập tối"></header>
+<p>Bạn thả một ý tưởng vào ống khói. Xưởng viết nó thành truyện, rồi dựng thành phim truyện tranh có tiếng. Thợ trong các phòng là AI và máy, mỗi người chỉ làm một việc. Đi từ mái xuống để theo tờ giấy ấy.</p></div>
+<div class="sky"><img class="roof" src="img/x_roof.jpg" alt="Mái xưởng phim bằng gạch lúc chập tối"></div></header>
 <main class="house" id="house"></main>
 <section class="end"><div class="in"><h2>Vì sao phải nhiều phòng, mà không để một AI làm hết?</h2><div class="g">
 <div><h3>Để không quên</h3><p>AI viết dài hay quên điều đã kể. Ở đây mọi điều đã chốt nằm trong kho ghi nhớ, phòng nào cũng phải làm theo.</p></div>
@@ -59,13 +60,13 @@ const think=[
 ['x_director','Phòng duyệt','Giám đốc sáng tạo · Claude','Đọc từng đề xuất, đóng dấu hoặc trả về kèm lý do. Mỗi bản được sửa tối đa hai vòng.','dàn ý đầu bị trả về với 6 yêu cầu. Một câu hỏi trong đó: cô gái đã nghi chén thuốc có độc, sao còn chờ 26 ngày?','Có dấu mới được cất vào kho','Người duyệt đóng dấu lên tờ giấy']];
 const vault=['x_vault','Kho ghi nhớ','Trái tim của xưởng · dữ liệu và mã','Cuốn sổ chung ghi mọi điều đã chốt: ai là ai, ai biết gì, luật nào không được phá, cảnh nào vào ngày nào. Phòng nào cũng đọc từ đây, và không ai được tự ý ghi vào.','nếu truyện dùng chén hai lần quá gần nhau, máy báo ngay, chẳng hạn “dùng lại sau 4 ngày”.','','Người giữ kho bên cuốn sổ lớn, sau lưng là tường ngăn kéo'];
 const write=[
-['x_writer','Phòng viết','Người viết · Qwen, đã luyện văn phong William Morris','Nhận từng đoạn nhỏ của kịch bản và viết tám bản nháp khác nhau cho mỗi đoạn.','50 đoạn, thành 400 bản nháp.','Tám bản nháp','Người viết với tám tờ giấy xếp hàng trên bàn'],
-['x_editor','Phòng chọn và ghép','Người chọn, biên tập viên · Claude','Chọn bản hay nhất của mỗi đoạn rồi nối lại. Chỉ sửa chỗ sai, không viết lại văn.','hai đoạn kề nhau cùng kể cô gái bước ra khỏi nhà. Biên tập viên cắt đi một lần.','Bản truyện liền mạch','Biên tập viên nối hai dải giấy'],
-['x_check','Phòng kiểm','Máy kiểm · mã Python','Soát những thứ đếm được: tên lạ, từ hiện đại, câu lặp, ngày tháng, luật của thế giới.','cảnh đầu có 898 từ, không tên nào lạ, bị gắn cờ một từ hiện đại.','Bản đã soát','Người kiểm soi tờ giấy bằng kính lúp'],
-['x_readers','Phòng đọc lạnh','Người đọc chưa biết gì trước · Claude','Đọc kịch bản trước khi viết và đọc truyện khi viết xong. Không ai kể trước cho họ điều gì.','họ phát hiện ông lãnh chúa nấp sau hai tấm màn khác nhau. Truyện xong được 6/10, còn dưới mức 6,5 xưởng đặt ra.','Truyện xong, xuống xưởng hình','Hai người ngồi quay lưng, mỗi người đọc một xấp giấy']];
+['x_writer','Phòng viết','Người viết · Qwen, đã luyện văn phong William Morris','Nhận từng đoạn nhỏ của kịch bản và viết tám bản nháp khác nhau cho mỗi đoạn.','50 đoạn, thành 400 bản nháp.','Tám bản nháp','Người viết cúi trên bàn, các tờ bản nháp xếp hàng'],
+['x_editor','Phòng chọn và ghép','Người chọn, biên tập viên · Claude','Chọn bản hay nhất của mỗi đoạn rồi nối lại. Chỉ sửa chỗ sai, không viết lại văn.','hai đoạn kề nhau cùng kể cô gái bước ra khỏi nhà. Biên tập viên cắt đi một lần.','Bản truyện liền mạch','Biên tập viên nâng dải giấy dài trên bàn, cạnh kéo và keo dán'],
+['x_check','Phòng kiểm','Máy kiểm · mã Python','Soát những thứ đếm được: tên lạ, từ hiện đại, câu lặp, ngày tháng, luật của thế giới.','cảnh đầu có 898 từ, không tên nào lạ, bị gắn cờ một từ hiện đại.','Bản đã soát','Người kiểm cầm kính lúp và tờ giấy, cạnh cân và thước'],
+['x_readers','Phòng đọc lạnh','Người đọc chưa biết gì trước · Claude','Đọc kịch bản trước khi viết và đọc truyện khi viết xong. Không ai kể trước cho họ điều gì.','họ phát hiện ông lãnh chúa nấp sau hai tấm màn khác nhau. Truyện xong được 6/10, còn dưới mức 6,5 xưởng đặt ra.','Truyện xong, xuống xưởng hình','Hai người ngồi hai góc, mỗi người lặng lẽ đọc một xấp giấy']];
 const film=[
 ['x_board','Phòng phân cảnh','Người thiết kế hình · Claude','Chia truyện thành từng khung hình: ai đứng đâu, nhìn từ góc nào, ánh sáng ra sao.','ba chương thành 82 khung hình, cũng phải qua phòng duyệt.','Bảng phân cảnh','Người vẽ phác bên tường đầy bản phác'],
-['x_camera','Phòng dựng hình','Model ảnh vẽ, Blender dựng · Claude đạo diễn','Vẽ nhân vật và phông một lần, cắt rời ra, rồi cho cử động trước máy quay như con rối giấy.','có tấm vẽ ra người ba tay. Mỗi tấm phải được xem ở cỡ lớn; tấm hỏng thì vẽ lại.','Hình đã cử động','Máy quay chúc xuống bàn có hiệp sĩ giấy'],
+['x_camera','Phòng dựng hình','Model ảnh vẽ, Blender dựng · Claude đạo diễn','Vẽ nhân vật và phông một lần, cắt rời ra, rồi cho cử động trước máy quay như con rối giấy.','có tấm vẽ ra người ba tay. Mỗi tấm phải được xem ở cỡ lớn; tấm hỏng thì vẽ lại.','Hình đã cử động','Máy quay hướng vào bàn có hiệp sĩ Gerwin và chó Fell cắt bằng giấy'],
 ['x_sound','Phòng thu','Giọng đọc máy, nhạc và tiếng động · mã','Đọc lời dẫn và lời thoại, rồi thêm nhạc, tiếng động và phụ đề.','miệng nhân vật đóng mở theo từng âm. Gặp m, b, p thì môi phải khép.','Phim hoàn chỉnh, xuống phòng chiếu','Người đọc trước micrô và người chơi đàn cello']];
 const f=['s1-1','s1-2','s2-1','s2-2','s2-3','s3-1','s3-2','s3-3'];
 document.getElementById('house').innerHTML=
