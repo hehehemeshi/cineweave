@@ -424,54 +424,80 @@ class TestPuppet(unittest.TestCase):
 
     PAPER, INK, PINK, SKIN = (246, 237, 219), (60, 30, 25), (240, 150, 158), (248, 212, 181)
 
-    def drawing(self):
+    def drawing(self, arm):
+        """Hình thử: đầu tròn, thân chữ nhật, một tay áo hồng với bàn tay màu da, buông xuống hoặc đưa ngang."""
         from PIL import Image, ImageDraw
-        im = Image.new("RGB", (120, 160), self.PAPER)
+        im = Image.new("RGB", (140, 170), self.PAPER)
         d = ImageDraw.Draw(im)
-        d.rectangle([74, 70, 106, 84], fill=self.PINK, outline=self.INK, width=3)      # tay phải, chìa ngang
-        d.rectangle([44, 66, 76, 132], fill=self.PINK, outline=self.INK, width=3)      # thân
-        d.ellipse([32, 14, 88, 70], fill=self.SKIN, outline=self.INK, width=3)         # đầu
+        if arm == "down":                                                  # tay trái buông dọc thân
+            d.rectangle([32, 118, 44, 132], fill=self.SKIN, outline=self.INK, width=3)
+            d.rectangle([29, 70, 47, 120], fill=self.PINK, outline=self.INK, width=3)
+        else:                                                              # tay phải đưa ngang
+            d.rectangle([126, 73, 138, 85], fill=self.SKIN, outline=self.INK, width=3)
+            d.rectangle([92, 70, 128, 88], fill=self.PINK, outline=self.INK, width=3)
+        d.rectangle([44, 70, 96, 140], fill=self.PINK, outline=self.INK, width=3)
+        d.ellipse([42, 16, 98, 72], fill=self.SKIN, outline=self.INK, width=3)
         return im
 
     def spec(self):
-        return dict(id="thu", scale=4, margin=30, axis_x=60.0, ground_y=132.0,
-                    joints=dict(root=[60, 130], neck=[60, 68], hip_l=[52, 130], hip_r=[68, 130]),
-                    arms=dict(up=dict(side="r", shoulder=[76, 77], elbow=[90, 77], wrist=[102, 77], front=False)),
-                    order=["arm_back", "body", "arm_mid", "head", "arm_front"],
-                    parts=dict(head=dict(source="a", poly=[(0, 0), (120, 0), (120, 66), (78, 66), (74, 70.5), (46, 70.5), (42, 66), (0, 66)]),
-                               body=dict(source="a", poly=[(40, 66), (42, 66), (46, 70.5), (74, 70.5), (75, 66), (75, 136), (40, 136)],
-                                         grow=[dict(poly=[(46, 60), (74, 60), (74, 70.5), (46, 70.5)], px=12)]),
-                               arm_up_r=dict(source="a", poly=[(75, 66), (112, 66), (112, 90), (75, 90)]),
-                               arm_up_l=dict(mirror_of="arm_up_r")))
+        down = dict(side="l", outer=[[(44, 70), (30, 71), (29, 90), (29, 112)], [(29, 112), (29, 121)]],
+                    inner=[[(47, 88), (47, 100), (47, 112)], [(47, 112), (47, 121)]])
+        up = dict(side="r", outer=[[(96, 70), (108, 70), (121, 70)], [(121, 70), (129, 70)]],
+                  inner=[[(93, 88), (108, 88), (121, 88)], [(121, 88), (129, 88)]])
+        parts = dict(head=dict(source="d", poly=[(0, 0), (140, 0), (140, 69), (0, 69)]),
+                     body=dict(source="d", poly=[(47, 69), (98, 69), (98, 142), (44, 142), (44, 122), (47, 122)]),
+                     sleeve_down_l=dict(source="d", sleeve="down", root=[(52, 88), (52, 72)]),
+                     hand_down_l=dict(source="d", poly=[(30, 118), (46, 118), (46, 134), (30, 134)]),
+                     sleeve_up_r=dict(source="u", sleeve="up", root=[(88, 88), (88, 72)]),
+                     hand_up_r=dict(source="u", poly=[(126, 71), (140, 71), (140, 87), (126, 87)]))
+        for n in ("sleeve_down", "hand_down"):
+            parts[n + "_r"] = dict(mirror_of=n + "_l")
+        for n in ("sleeve_up", "hand_up"):
+            parts[n + "_l"] = dict(mirror_of=n + "_r")
+        return dict(id="thu", scale=4, margin=30, axis_x=70.0, ground_y=140.0,
+                    joints=dict(root=[70, 138], neck=[70, 70], hip_l=[60, 138], hip_r=[80, 138], shoulder_l=[46, 80]),
+                    arms=dict(down=down, up=up), order=["arms", "body", "head", "arms_front"], parts=parts)
 
     def test_clean_upscale_keeps_colours_and_drops_paper(self):
         import numpy as np
         from cineweave.animation.character import puppet
-        up = puppet.clean_upscale(np.asarray(self.drawing()))
-        self.assertEqual(up.shape, (640, 480, 4))
+        up = puppet.clean_upscale(np.asarray(self.drawing("down")))
+        self.assertEqual(up.shape, (680, 560, 4))
         self.assertEqual(int(up[4, 4, 3]), 0, "nền giấy phải trong suốt")
-        self.assertEqual(int(up[400, 240, 3]), 255)
-        self.assertLess(np.abs(up[400, 240, :3].astype(int) - self.PINK).sum(), 30, "màu mảng lệch khỏi hình gốc")
-        self.assertLess(int(up[400, 180:184, :3].max()), 110, "nét viền phải còn là nét sẫm")
+        self.assertEqual(int(up[440, 280, 3]), 255)
+        self.assertLess(np.abs(up[440, 280, :3].astype(int) - self.PINK).sum(), 30, "màu mảng lệch khỏi hình gốc")
+        self.assertLess(int(up[440, 178:182, :3].max()), 110, "nét viền phải còn là nét sẫm")
 
-    def test_parts_reassemble_and_joints_move_only_their_part(self):
+    def test_rest_pose_matches_drawing_and_arm_swings_in_one_piece(self):
         import numpy as np
+        from scipy import ndimage
         from cineweave.animation.character import puppet
-        src = self.drawing()
-        pack = puppet.build(self.spec(), {"a": src})
+        src = {"d": self.drawing("down"), "u": self.drawing("up")}
+        pack = puppet.build(self.spec(), src)
         p = puppet.Puppet(pack)
         m, k = pack["meta"]["margin"], pack["meta"]["scale"]
-        whole = puppet.clean_upscale(np.asarray(src))[..., 3] > 127
-        rest = np.asarray(p.render(dict(arm_r=dict(art="up"))))[m * k:-m * k, m * k:-m * k, 3] > 127
-        self.assertGreater((whole & rest).sum() / (whole | rest).sum(), 0.97, "ráp lại không khớp hình gốc")
-        at = lambda im, x, y: int(np.asarray(im)[(y + m) * k, (x + m) * k, 3])
-        up = p.render(dict(arm_r=dict(art="up", rot=60)))
-        self.assertEqual(at(up, 100, 77), 0, "tay đã xoay đi mà vẫn còn ở chỗ cũ")
-        self.assertEqual(at(up, 88, 56), 255, "tay xoay 60 độ phải nằm chếch lên")
-        self.assertEqual(at(up, 60, 100), 255, "thân không được đổi khi xoay tay")
-        both = p.render(dict(arm_l=dict(art="up"), arm_r=dict(art="up")))
-        self.assertEqual(at(both, 20, 77), 255, "tay lật gương phải nằm đối xứng bên kia")
-        self.assertEqual(at(p.render(dict(offset=(0, -20), arm_r=dict(art="up"))), 60, 140), 0, "nhảy lên thì chỗ chân cũ phải trống")
+        alpha = lambda pose: np.asarray(p.render(pose))[..., 3] > 127
+        at = lambda a, x, y: bool(a[(y + m) * k, (x + m) * k])
+        whole = puppet.clean_upscale(np.asarray(src["d"]))[..., 3] > 127
+        rest = alpha(dict(arm_r=None))[m * k:-m * k, m * k:-m * k]
+        self.assertGreater((whole & rest).sum() / (whole | rest).sum(), 0.97, "dáng đứng yên phải trùng hình gốc")
+
+        hand = []
+        for s in np.linspace(0, 1, 9):                                     # đưa tay từ buông tới giơ: luôn liền một khối với thân, cổ tay đi lên đều
+            a = alpha(dict(arm_l=dict(swing=s), arm_r=dict(swing=s)))
+            self.assertEqual(ndimage.label(ndimage.binary_opening(a, iterations=3))[1], 1, f"swing {s}: tay rời khỏi thân")
+            self.assertTrue(at(a, 70, 110) and at(a, 46, 80) and at(a, 94, 80), f"swing {s}: thân hoặc gốc tay bị hở")
+            hand.append(p.arm("l", swing=s)["hand_dst"][1, 1])
+        self.assertTrue(all(b[1] < a[1] for a, b in zip(hand, hand[1:])), "cổ tay phải đi lên liên tục")
+        steps = [np.linalg.norm(b - a) for a, b in zip(hand, hand[1:])]
+        self.assertLess(max(steps) / min(steps), 2.0, "tay không được nhảy chỗ giữa hai hình vẽ")
+
+        pit = [p.arm("l", swing=s)["dst"][1, 6] / k - m for s in (0.0, 0.3, 0.6, 1.0)]       # điểm nách của tay trái
+        self.assertLess(max(np.linalg.norm(q - pit[0]) for q in pit), 3.0, "nách phải đứng yên khi tay đưa lên")
+        up = alpha(dict(arm_l=dict(swing=1.0), arm_r=dict(swing=1.0)))
+        self.assertTrue(at(up, 115, 79) and at(up, 25, 79), "tay giơ phải có đủ hai bên")
+        self.assertFalse(at(up, 38, 110), "tay đã đưa lên mà vẫn còn ở chỗ cũ")
+        self.assertFalse(at(alpha(dict(offset=(0, -20))), 70, 135), "nhảy lên thì chỗ chân cũ phải trống")
 
     def test_cast_specs_are_consistent(self):
         for f in (ROOT / "memory" / "cast" / "puppet").glob("*.json"):
@@ -482,11 +508,15 @@ class TestPuppet(unittest.TestCase):
                     self.assertIn(part["mirror_of"], s["parts"], f"{f.name}: {n} lật gương một bộ phận không có")
                 else:
                     self.assertIn(part["source"], s["source"]["crops"], f"{f.name}: {n} lấy từ vùng cắt không có")
-                    self.assertGreaterEqual(len(part["poly"]), 3)
-            for art, info in s["arms"].items():
+                    self.assertTrue(part.get("sleeve") in s["arms"] or len(part["poly"]) >= 3)
+            self.assertEqual(set(s["arms"]), {"down", "up"})
+            for art in s["arms"]:
                 for side in "lr":
-                    self.assertIn(f"arm_{art}_{side}", s["parts"], f"{f.name}: thiếu tay {art} bên {side}")
-            for key in ("root", "neck", "hip_l", "hip_r"):
+                    for piece in ("sleeve", "hand"):
+                        self.assertIn(f"{piece}_{art}_{side}", s["parts"], f"{f.name}: thiếu {piece} {art} bên {side}")
+                for edge in ("outer", "inner"):                            # hai đoạn của một mép phải nối nhau ở đường may cổ tay
+                    self.assertEqual(s["arms"][art][edge][0][-1], s["arms"][art][edge][1][0])
+            for key in ("root", "neck", "hip_l", "hip_r", "shoulder_l"):
                 self.assertIn(key, s["joints"])
 
     def test_actions_loop_and_use_known_keys(self):

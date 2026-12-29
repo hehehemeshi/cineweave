@@ -116,21 +116,61 @@ def _bleed(rgba):
     return out
 
 
+def _curve(pts, u):
+    """Điểm trên đường gấp khúc trơn (Catmull-Rom hướng tâm) tại các tỉ lệ độ dài u trong [0, 1]."""
+    p = np.asarray(pts, float)
+    p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1:i + 3]
+        t0, t1 = 0.0, math.sqrt(np.linalg.norm(p1 - p0)) + 1e-9
+        t2 = t1 + math.sqrt(np.linalg.norm(p2 - p1)) + 1e-9
+        t3 = t2 + math.sqrt(np.linalg.norm(p3 - p2)) + 1e-9
+        t = np.linspace(t1, t2, 12, endpoint=False)[:, None]
+        a1, a2, a3 = ((t1 - t) * p0 + (t - t0) * p1) / (t1 - t0), ((t2 - t) * p1 + (t - t1) * p2) / (t2 - t1), ((t3 - t) * p2 + (t - t2) * p3) / (t3 - t2)
+        b1, b2 = ((t2 - t) * a1 + (t - t0) * a2) / (t2 - t0), ((t3 - t) * a2 + (t - t1) * a3) / (t3 - t1)
+        out.append(((t2 - t) * b1 + (t - t1) * b2) / (t2 - t1))
+    c = np.vstack(out + [p[-2:-1]])
+    d = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))])
+    u = np.asarray(u, float) * d[-1]
+    return np.stack([np.interp(u, d, c[:, 0]), np.interp(u, d, c[:, 1])], -1)
+
+
+CUFF = 0.86                                                                 # tỉ lệ u của đường nối thân tay áo với cổ tay áo
+
+
+def sleeve_edges(arm, u):
+    """Hai mép ống tay áo (mép ngoài, mép trong) tại các tỉ lệ u: 0 = gốc (cổ áo / nách), CUFF = đường may cổ tay, 1 = hết tay áo.
+
+    Hồ sơ ghi mỗi mép thành hai đoạn [gốc -> đường may, đường may -> hết] để hai hình vẽ tay khác nhau khớp nhau từng chỗ.
+    """
+    u = np.asarray(u, float)
+    out = []
+    for key in ("outer", "inner"):
+        a, b = arm[key]
+        out.append(np.where((u <= CUFF)[..., None], _curve(a, np.clip(u / CUFF, 0, 1)), _curve(b, np.clip((u - CUFF) / (1 - CUFF), 0, 1))))
+    return out
+
+
 def _cut(src, part, k, margin, axis_x=None):
     """Một bộ phận = phần của ảnh nguồn nằm trong đa giác, cộng các phép bù trong hồ sơ.
 
     drop   bỏ các điểm mang màu của vật nằm sau (bím tóc sau bàn tay, khe giấy lọt giữa hai nét)
     patch  thay một vùng bằng ảnh lật gương của nửa bên kia (vai bên tay giơ lấy lại dáng vai bên tay buông)
+    trim   gọt mép cắt về đúng nét viền: trong vùng cho trước, bỏ mọi điểm nằm ngoài nét ("side": phía bên ngoài, "l" hoặc "r")
+    feather  làm mềm mép cắt nằm giữa hai mảng cùng màu (vai áo gối lên tay áo) để không lộ đường ghép
     grow   loang màu gần nhất vào vùng bị bộ phận khác che, để khi khớp xoay không hở; với "column": true thì kéo từng cột
            điểm ảnh thẳng lên (ống chân giữ nguyên bề ngang và nét viền khi chui vào dưới gấu váy)
     """
     off = (margin, margin)
     rgba = src.copy()
-    inside = _poly_mask(src.shape, part["poly"], k, off)
+    inside = _poly_mask(src.shape, part["poly"], k, off)                    # (ống tay áo: build() dựng đa giác từ hai mép tay)
     alpha = np.where(inside, rgba[..., 3], 0).astype(np.uint8)
     for d in part.get("drop", []):                                         # bỏ các điểm có màu của vật nằm sau (ví dụ bím tóc sau bàn tay)
         region = _poly_mask(src.shape, d["poly"], k, off) if "poly" in d else np.ones(alpha.shape, bool)
         near = np.abs(rgba[..., :3].astype(int) - np.array(d["colour"])).sum(2) < d.get("tol", 45)
+        if d.get("open"):                                                  # chỉ mảng đủ rộng; vệt chuyển màu mảnh giữa nét và da thì giữ
+            near = ndimage.binary_opening(near, iterations=int(d["open"]))
         alpha[region & ndimage.binary_dilation(near, iterations=int(d.get("grow", 1)))] = 0
     solid = alpha > 127
     lab, n = ndimage.label(solid)
@@ -138,6 +178,12 @@ def _cut(src, part, k, margin, axis_x=None):
         keep = lab == 1 + int(np.argmax(ndimage.sum(solid, lab, range(1, n + 1))))
         alpha[~ndimage.binary_dilation(keep, iterations=2)] = 0
     rgba[..., 3] = alpha
+    for tr in part.get("trim", []):
+        region = _poly_mask(src.shape, tr["poly"], k, off)
+        ink = (rgba[..., :3].astype(float) @ LUM < tr.get("lum", 95.0)) & region & (rgba[..., 3] > 127)
+        run = np.cumsum(ink if tr["side"] == "l" else ink[:, ::-1], axis=1) == 0       # chưa gặp nét khi đi từ ngoài vào
+        run = run if tr["side"] == "l" else run[:, ::-1]
+        rgba[region & run & ink.any(1)[:, None], 3] = 0
     for pt in part.get("patch", []):
         region = _poly_mask(src.shape, pt["poly"], k, off)
         rgba[region] = _mirror(rgba, axis_x, k, margin)[region]
@@ -158,6 +204,11 @@ def _cut(src, part, k, margin, axis_x=None):
         region &= dist <= g.get("px", 12) * k
         rgba[region, :3] = rgba[idx[0][region], idx[1][region], :3]
         rgba[region, 3] = 255
+    for fe in part.get("feather", []):
+        line = Image.new("L", (src.shape[1], src.shape[0]), 255)
+        ImageDraw.Draw(line).line([((x + margin) * k, (y + margin) * k) for x, y in fe["line"]], fill=0, width=2)
+        dist = ndimage.distance_transform_edt(np.asarray(line) > 0) / k
+        rgba[..., 3] = np.round(rgba[..., 3] * _smoothstep(dist, 0.0, fe.get("px", 3.0))).astype(np.uint8)
     return rgba
 
 
@@ -189,6 +240,12 @@ def build(spec, sources, out_dir=None):
     for name, part in spec["parts"].items():
         if "mirror_of" in part:
             continue
+        if "sleeve" in part:                                               # ống tay áo: đa giác = mép ngoài + mép trong + phần gốc nằm dưới thân
+            o, i = sleeve_edges(spec["arms"][part["sleeve"]], np.linspace(0, 1, 90))
+            t = np.gradient(o, axis=0)                                     # "pad": nới mép ngoài ra ngoài nét một chút để giữ đủ viền mềm
+            t = np.stack([-t[:, 1], t[:, 0]], -1) / np.linalg.norm(t, axis=1)[:, None]
+            o = o + part.get("pad", 0.0) * t * np.sign(((o - i) * t).sum(1))[:, None]
+            part = dict(part, poly=[tuple(p) for p in o] + [tuple(p) for p in part.get("end", [])] + [tuple(p) for p in i[::-1]] + [tuple(p) for p in part["root"]])
         parts[name] = _cut(hi[part["source"]], part, k, margin, spec["axis_x"])
     for name, part in spec["parts"].items():
         if "mirror_of" in part:
@@ -196,6 +253,7 @@ def build(spec, sources, out_dir=None):
     parts = {n: _bleed(p) for n, p in parts.items()}
     meta = dict(id=spec["id"], scale=k, margin=margin, size=list(next(iter(hi.values())).shape[1::-1]), axis_x=spec["axis_x"],
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
+                front_from=spec.get("front_from", 0.6),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -221,20 +279,47 @@ def _rot(p, c, deg):
     return np.stack([c[0] + d[..., 0] * co + d[..., 1] * si, c[1] - d[..., 0] * si + d[..., 1] * co], -1)
 
 
-def _bend_inv(q, elbow, shoulder, wrist, deg, band):
-    """Nghịch đảo của phép gập khuỷu: điểm q trên cánh tay đã gập ứng với điểm nào trên cánh tay vẽ sẵn.
+def _paint(img, dst, src, u=None, u_from=None, size=None):
+    """Kéo một ảnh RGBA theo lưới: điểm src[i, j] của ảnh rơi đúng vào điểm dst[i, j] của khung (nội suy trong từng tam giác).
 
-    Phần cẳng tay xoay quanh khuỷu một góc deg; quanh khuỷu là một dải chuyển tiếp mềm rộng 2*band nên nét viền cong liền.
+    u, u_from: chỉ vẽ phần lưới có tỉ lệ u >= u_from (phần ngoài của tay áo, vẽ đè lên đầu).
     """
-    if abs(deg) < 1e-3:
-        return q
-    u = (elbow - shoulder) / np.linalg.norm(elbow - shoulder)
-    f = (wrist - elbow) / np.linalg.norm(wrist - elbow)
-    f2 = _rot(elbow + f, elbow, deg) - elbow                                # hướng cẳng tay sau khi gập
-    n = u + f2
-    n = n / max(np.linalg.norm(n), 1e-6)                                    # pháp tuyến của mặt phân giác tại khuỷu
-    w = _smoothstep((q - elbow) @ n, -band, band)[..., None]
-    return q + w * (_rot(q, elbow, -deg) - q)
+    W, H = size
+    out = np.zeros((H, W, 4), np.uint8)
+    x0, y0 = np.maximum(np.floor(dst.reshape(-1, 2).min(0)).astype(int) - 1, 0)
+    x1, y1 = np.minimum(np.ceil(dst.reshape(-1, 2).max(0)).astype(int) + 2, (W, H))
+    if x1 <= x0 or y1 <= y0:
+        return Image.fromarray(out, "RGBA")
+    m = np.full((y1 - y0, x1 - x0, 2), -1.0)
+    val = np.dstack([src, np.zeros(src.shape[:2]) if u is None else np.broadcast_to(u[:, None], src.shape[:2])])
+    lev = np.zeros(m.shape[:2])
+    for i in range(dst.shape[0] - 1):
+        for j in range(dst.shape[1] - 1):
+            for tri in (((i, j), (i + 1, j), (i, j + 1)), ((i + 1, j + 1), (i, j + 1), (i + 1, j))):
+                a, b, c = (dst[t] for t in tri)
+                det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+                if abs(det) < 1e-6:
+                    continue
+                lo = np.maximum(np.floor(np.minimum(np.minimum(a, b), c)).astype(int), (x0, y0))
+                hi = np.minimum(np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 1, (x1, y1))
+                if (hi <= lo).any():
+                    continue
+                gx, gy = np.arange(lo[0], hi[0])[None, :] - a[0], np.arange(lo[1], hi[1])[:, None] - a[1]
+                p = (gx * (c[1] - a[1]) - gy * (c[0] - a[0])) / det
+                r = (gy * (b[0] - a[0]) - gx * (b[1] - a[1])) / det
+                hit = (p >= -1e-4) & (r >= -1e-4) & (p + r <= 1 + 1e-4)
+                va, vb, vc = (val[t] for t in tri)
+                win = np.s_[lo[1] - y0:hi[1] - y0, lo[0] - x0:hi[0] - x0]
+                for ch, tgt in ((0, m[..., 0]), (1, m[..., 1]), (2, lev)):
+                    tgt[win][hit] = (va[ch] + p * (vb[ch] - va[ch]) + r * (vc[ch] - va[ch]))[hit]
+    hit = m[..., 0] >= 0
+    if u_from is not None:
+        hit &= lev >= u_from
+    a = np.asarray(img)
+    px = np.stack([ndimage.map_coordinates(a[..., c].astype(np.float32), [m[..., 1][hit], m[..., 0][hit]], order=1, mode="nearest") for c in range(4)], -1)
+    block = out[y0:y1, x0:x1]
+    block[hit] = np.clip(np.round(px), 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
 class Puppet:
@@ -246,10 +331,18 @@ class Puppet:
         squash    (sx, sy)        co giãn cả người quanh điểm chạm đất
         body      (dx, dy, góc)   dời và nghiêng thân trên (thân, đầu, tay) quanh hông; chân đứng yên
         head      (góc, dx, dy)   nghiêng đầu quanh cổ, dời đầu
-        arm_l, arm_r  dict(art="down"|"up"|None, rot=góc quanh vai, bend=góc gập khuỷu, hand=góc gập cổ tay, front=True/False)
+        arm_l, arm_r  dict(swing=0..1, rot=, bend=, hand=) hoặc None nếu thân vẽ sẵn cả tay. swing: 0 = tay buông như hình
+                          vẽ, 1 = tay giơ như hình vẽ, ở giữa là dáng nắn dần giữa hai hình. rot, bend, hand: góc thêm ở
+                          vai, khuỷu, cổ tay; dương = đưa lên, tính như nhau cho cả hai tay
         leg_l, leg_r  góc xoay quanh hông, hoặc dict(rot=..., lift=nhấc bàn chân lên bao nhiêu)
         body_art  tên bộ phận thân dùng thay (ví dụ thân vẽ sẵn dáng chống hông)
+
+    Cánh tay: ống tay áo là một dải mềm neo ở hai điểm cố định trên thân (cổ áo và nách) và nằm SAU thân áo, nên gốc tay
+    luôn được thân áo che và nách không đổi chỗ khi tay đưa lên. Bàn tay là miếng cứng gắn vào cổ tay áo.
     """
+
+    SLEEVE_SPLIT = 0.03                                                     # swing trên mức này: ống tay lấy từ hình tay giơ (nét dưới nách đều hơn)
+    HAND_SPLIT = 0.5                                                        # swing trên mức này: bàn tay xoè của hình tay giơ
 
     def __init__(self, pack):
         self.meta, self.parts = pack["meta"], pack["parts"]
@@ -305,7 +398,11 @@ class Puppet:
         def body_inv(p):                                                    # ... -> trước khi dời và nghiêng thân trên
             return _rot(all_inv(p) - shift, root, -brot)
 
-        out = {}
+        def fwd(p):                                                         # trước -> đích, ngược của body_inv
+            p = _rot(p, root, brot) + shift
+            return np.stack([ground[0] + (p[..., 0] - ground[0]) * sqx, ground[1] + (p[..., 1] - ground[1]) * sqy], -1) + off
+
+        out, shapes = {}, {}
         hrot, hdx, hdy = pose.get("head", (0.0, 0.0, 0.0))
         neck = J("neck")
         out["head"] = ("head", lambda p: _rot(body_inv(p) - np.array([hdx, hdy]) * k, neck, -hrot))
@@ -315,33 +412,74 @@ class Puppet:
             leg = dict(rot=leg) if not isinstance(leg, dict) else leg
             hip, up = J(f"hip_{side}"), np.array([0.0, -leg.get("lift", 0.0) * k])
             out[f"leg_{side}"] = (f"leg_{side}", lambda p, hip=hip, up=up, ang=leg.get("rot", 0.0): _rot(all_inv(p) - up, hip, -ang))
-            arm = dict(art="down", rot=0.0, bend=0.0, hand=0.0)
-            arm.update(pose.get(f"arm_{side}", {}))
-            if arm["art"] not in self.meta["arms"]:                         # None hoặc kiểu tay nhân vật này không có: không vẽ tay
-                continue
-            info = self.meta["arms"][arm["art"]]
-            flip = side != info["side"]
-            S, E, Wr = (self._pt([2 * self.meta["axis_x"] - info[key][0], info[key][1]] if flip else info[key]) for key in ("shoulder", "elbow", "wrist"))
-            W1 = _rot(Wr, E, arm["bend"])                                   # cổ tay sau khi gập khuỷu
-            T1 = W1 + (W1 - E)                                              # bàn tay nối dài hướng cẳng tay
-            band, hband = info.get("band", 9.0) * k, info.get("hand_band", 4.0) * k
+            arm = pose.get(f"arm_{side}", {})
+            if arm is not None and self.meta["arms"]:
+                shapes[side] = self.arm(side, **arm)
+        done = []
+        for key in self.meta["order"]:                                      # ví dụ ["arms", "leg_l", "leg_r", "body", "head", "arms_front"]
+            if key in ("arms", "arms_front"):
+                for side, a in shapes.items():
+                    if key == "arms_front" and a["hand_art"] != "up":       # tay buông không bao giờ đè lên đầu
+                        continue
+                    done.append((f"hand_{side}", _paint(self._img[f"hand_{a['hand_art']}_{side}"], fwd(a["hand_dst"]), a["hand_src"], size=(self.W, self.H))))
+                    done.append((f"sleeve_{side}", _paint(self._img[f"sleeve_{a['art']}_{side}"], fwd(a["dst"]), a["src"], a["u"],
+                                                          self.meta.get("front_from", 0.6) if key == "arms_front" else None, (self.W, self.H))))
+            elif key in out and out[key][0] in self.parts:
+                done.append((key, self._warp(*out[key])))
+        return done
 
-            def arm_inv(p, S=S, E=E, Wr=Wr, W1=W1, T1=T1, a=arm, band=band, hband=hband):
-                q = _rot(body_inv(p), S, -a["rot"])
-                q = _bend_inv(q, W1, E, T1, a["hand"], hband)
-                return _bend_inv(q, E, S, Wr, a["bend"], band)
+    def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0):
+        """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên hình vẽ (src) và trên khung hình (dst)."""
+        arms, ax = self.meta["arms"], self.meta["axis_x"]
+        rows = np.linspace(0.0, 1.0, 45)
+        cols = np.array([-0.10, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.10])
 
-            front = bool(arm.get("front", info.get("front", False)))
-            out[f"arm_{side}"] = (f"arm_{arm['art']}_{side}", arm_inv, "arm_mid" if front else "arm_back")
-            if front:                                                       # phần bàn tay vẽ thêm một lần nữa, đè lên đầu
-                out[f"hand_{side}"] = (f"arm_{arm['art']}over_{side}", arm_inv, "arm_front")
-        order = []
-        for key in self.meta["order"]:                                      # ví dụ ["arm_back", "leg_l", "leg_r", "body", "arm_mid", "head", "arm_front"]
-            if key.startswith("arm_"):
-                order += [n for n in ("arm_l", "arm_r", "hand_l", "hand_r") if n in out and out[n][2] == key]
-            elif key in out:
-                order.append(key)
-        return [(n, self._warp(out[n][0], out[n][1])) for n in order if out[n][0] in self.parts]
+        def flip(p):                                                        # đưa mọi thứ về tay trái, tính xong lật lại
+            return np.stack([2 * ax - p[..., 0], p[..., 1]], -1)
+
+        def edges(art):
+            e = sleeve_edges(arms[art], rows)
+            return [flip(x) for x in e] if arms[art]["side"] == "r" else e
+
+        # 1. nắn giữa hai hình: từng điểm mép đi theo cung tròn quanh vai (góc và bán kính nội suy riêng) nên tay không ngắn lại giữa chừng
+        c = np.asarray(self.meta["joints"]["shoulder_l"], float)
+        dst = []
+        for lo, hi in zip(edges("down"), edges("up")):
+            pol = [(np.unwrap(np.arctan2(c[0] - e[:, 0], c[1] - e[:, 1])), np.linalg.norm(e - c, axis=1)) for e in (lo, hi)]
+            ang, rad = (pol[0][n] + (pol[1][n] - pol[0][n]) * swing for n in (0, 1))
+            ang = ang + math.radians(-rot) * _smoothstep(rows, 0.0, 0.5)
+            dst.append(np.stack([c[0] - rad * np.sin(ang), c[1] - rad * np.cos(ang)], -1))
+        # 2. gập khuỷu: xoay dần quanh giữa ống tay
+        if bend:
+            mid = (dst[0][len(rows) // 2] + dst[1][len(rows) // 2]) / 2
+            w = _smoothstep(rows, 0.25, 0.75)
+            dst = [np.stack([_rot(p, mid, -bend * wi) for p, wi in zip(e, w)]) for e in dst]
+        art = "down" if swing < self.SLEEVE_SPLIT else "up"
+        hand_art = "down" if swing < self.HAND_SPLIT else "up"
+        src = edges(art)
+
+        swell = np.interp(rows, [0.0, 0.6, CUFF, 1.0], [0.0, 0.0, 1.0, 0.0])
+        bow = {n: arms[n].get("bow", 0.0) for n in ("down", "up")}
+
+        def grid(e, b):                                                     # hai mép -> lưới; thêm một hàng lấn vào trong thân cho phần gốc bị che
+            v = e[1] - e[0]
+            n = np.stack([-v[:, 1], v[:, 0]], -1) / np.linalg.norm(v, axis=1)[:, None]        # hướng về phía bàn tay
+            arch = b * swell[:, None] * np.clip(4 * cols * (1 - cols), 0, 1)                  # đường may cổ tay cong, không thẳng
+            g = e[0][:, None] + v[:, None] * cols[None, :, None] + n[:, None] * arch[..., None]
+            return np.vstack([g[:1] + np.array([9.0, 0.0]), g])
+
+        def frame(e):                                                       # khung của cổ tay: điểm giữa, hướng ngang, bề rộng
+            v = e[1][-1] - e[0][-1]
+            return (e[0][-1] + e[1][-1]) / 2, v / np.linalg.norm(v), np.linalg.norm(v)
+        (m0, x0, w0), (m1, x1, w1) = frame(edges(hand_art)), frame(dst)
+        x1 = _rot(np.zeros(2) + x1, np.zeros(2), -hand)
+        g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 3), indexing="ij"), -1)
+        k1 = 1.0 + 0.5 * (w1 / w0 - 1.0)
+        place = lambda m, x, z: m + z * (g[..., :1] * x + g[..., 1:] * np.array([-x[1], x[0]]))
+        res = dict(art=art, hand_art=hand_art, u=np.concatenate([[-0.1], rows]), src=grid(src, bow[art]), dst=grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing), hand_src=place(m0, x0, 1.0), hand_dst=place(m1, x1, k1))
+        for key in ("src", "dst", "hand_src", "hand_dst"):
+            res[key] = (flip(res[key]) if side == "r" else res[key]) * self.k + self.margin * self.k
+        return res
 
     def render(self, pose=None, height=None, bg=None):
         """Một khung hình RGBA (hoặc RGB trên nền bg). height: chiều cao ảnh trả về, mặc định cỡ dựng."""

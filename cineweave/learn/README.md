@@ -405,14 +405,18 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    thể kèm `grow` (loang màu vào phần bị bộ phận khác che; thêm `column` thì kéo thẳng từng cột lên, dùng cho ống chân
    chui dưới gấu váy), `drop` (bỏ màu của vật nằm sau, ví dụ bím tóc sau bàn tay, khe giấy giữa bàn tay và váy),
    `patch` (thay một vùng bằng ảnh lật gương của nửa bên kia, ví dụ vai bên tay giơ lấy lại dáng vai bên tay buông) và
-   `mirror_of` (lật gương cả bộ phận để có tay bên kia).
+   `mirror_of` (lật gương cả bộ phận để có tay bên kia), `trim` (gọt mép cắt về đúng nét viền) và `feather` (làm mềm mép
+   cắt giữa hai mảng cùng màu).
 2. **Cắt** `python tools/animation/puppet_build.py <id>`: làm nét hình lên 4 lần (`puppet.clean_upscale`: tách lớp nét
    và lớp mảng màu, phóng mềm màu và siết sắc mặt nạ, nền giấy thành trong suốt), cắt bộ phận, ghi gói PNG vào
    `cache/puppet/<id>/` (không commit vì là hình lấy từ tờ mẫu) và một tờ xem nhanh các bộ phận.
 3. **Dựng tư thế** `cineweave.animation.character.puppet.Puppet(pack).render(pose)`: tư thế là dict gồm dời/co giãn cả
-   người, nghiêng thân, nghiêng đầu, mỗi tay chọn hình vẽ (`down` buông, `up` giơ) cùng góc vai, khuỷu, cổ tay, mỗi
-   chân góc xoay và độ nhấc; đổi `body_art` để dùng thân vẽ sẵn dáng khác (chống hông). Tay giơ vẽ hai lớp: tay áo
-   nằm sau đầu, bàn tay nằm trước tóc.
+   người, nghiêng thân, nghiêng đầu, hai tay, mỗi chân góc xoay và độ nhấc; đổi `body_art` để dùng thân vẽ sẵn dáng
+   khác (chống hông). **Cánh tay** có `swing` từ 0 (buông như hình vẽ) tới 1 (giơ như hình vẽ), cộng góc thêm ở vai,
+   khuỷu, cổ tay. Ống tay áo là một dải mềm neo ở hai điểm cố định trên thân (cổ áo và nách), nằm SAU thân áo, và được
+   nắn dần giữa hai hình vẽ; đường nách thuộc về thân áo. Nhờ vậy gốc tay luôn được thân che và nách không đổi chỗ khi
+   tay đưa lên. Hồ sơ ghi hai mép ống tay (`arms.down`, `arms.up`: `outer`, `inner`, mỗi mép hai đoạn nối nhau ở đường
+   may cổ tay); bàn tay là miếng cứng gắn vào cổ tay áo.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
    được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.
@@ -420,10 +424,13 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    nền trong suốt kèm tệp `.json` (số khung, cỡ, tốc độ), cộng `preview.mp4/.gif` và `poses.jpg` trong
    `studio/out/puppet/<id>/`.
 
+Bài học từ bản đầu (người dùng không duyệt): xoay cứng cả miếng tay quanh vai rồi đổi sang hình tay giơ làm khe nách
+khoét nhọn lên tận vai, sau đó nhảy sang nách rộng của hình giơ. Tay phải đi liền một mạch qua các dáng giữa, và chỗ nối
+phải nằm dưới thân áo.
+
 Nhân vật đầu tiên: `be_hai_bim` (cô bé hai bím trong tờ mẫu). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
-đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tay buông
-xoay được khoảng ±20 độ quanh dáng vẽ sẵn, tay giơ chỉ nên xoay lên thêm (0 đến +10 độ quanh nách) vì xoay xuống sẽ lộ
-phần tay áo vốn nằm khuất sau cằm; tóc và váy chưa đung đưa trễ theo người.
+đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tóc và váy
+chưa đung đưa trễ theo người; bàn tay đổi từ khép sang xoè trong một khung khi tay ngang vai.
 
 ## 4. Cài đặt
 
