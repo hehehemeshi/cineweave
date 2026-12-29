@@ -50,6 +50,7 @@ to think. Do not edit any file of the project.
   out of the chest; arms longer than the torso; a hunched or lopsided shoulder line.
 - The arms of a father and a mother that were a child's arms made longer: no shoulder, no elbow, bowed outwards, tiny hooked hands. The
   user: "are the arms of the dad and the mum deformed?" The gate had let them through, because each part looked tidy in a small crop.
+- A hand that turns into a smooth lump while the wrist turns, then grows its fingers back. Count thumb and fingers in every frame of the strips.
 - Motion that is not smooth: a limb that stops at every key pose and starts again, or a hand that jumps more than half its own width between
   two displayed frames. The strips show 12 frames per second of a 60 fps video, so judge the path and the poses, not the spacing.
 - Hands with extra or fused fingers, hands that change size.

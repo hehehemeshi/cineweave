@@ -7,7 +7,7 @@ from cineweave.animation.character.upper import REST
 from cineweave.animation.motion import puppet_actions as kids
 from cineweave.animation.motion.puppet_actions import _s, flow
 
-AKIMBO = dict(up=56.0, elbow=-99.0, hand=-22.0, roll=-1.0, open=0.1, curl=0.4, thumb=0.0, front=True)
+AKIMBO = dict(up=52.0, elbow=-84.0, hand=-40.0, roll=-1.0, open=0.1, curl=0.4, thumb=0.0, front=True)
 OUT = -0.012                                                                # tay phải đi lệch tay trái một chút cho đỡ như máy
 
 
@@ -27,7 +27,7 @@ def wave(t):
 
 
 LOW = REST["up"] + REST["elbow"]
-UP = ((0.0, REST["up"]), (0.12, 20.0), (0.41, 132.0), (0.54, 123.0), (0.84, REST["up"]), (1.0, REST["up"]))
+UP = ((0.0, REST["up"]), (0.12, 22.0), (0.41, 132.0), (0.54, 123.0), (0.84, REST["up"]), (1.0, REST["up"]))
 FORE = ((0.0, LOW), (0.12, 7.0), (0.42, 153.0), (0.53, 139.0), (0.80, LOW), (1.0, LOW))
 ROLL = ((0.0, 0.0), (0.10, 0.0), (0.30, 1.0), (0.66, 1.0), (0.86, 0.0), (1.0, 0.0))                 # lật bàn tay lúc tay còn thấp và đang khép
 OPEN = ((0.0, 0.0), (0.20, 0.0), (0.42, 1.0), (0.55, 1.0), (0.76, 0.0), (1.0, 0.0))                 # rồi mới xoè; hạ xuống thì khép trước, lật sau
