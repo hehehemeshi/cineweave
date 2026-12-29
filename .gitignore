@@ -13,3 +13,11 @@ slides_work/node_modules/
 # local scratch / editor locks
 demo/.work/
 .~lock.*
+
+# upscaler cache (weights and enlarged sources; rebuilt by tools/upscale4x.py)
+cineweave/blender/art/comic/.up4/
+
+# memory index built by `python -m mem3 build` / `train` (rebuilt by cineweave/blender/tools/setup.sh)
+cineweave/learn/memory/index/
+cineweave/learn/memory/tier1_episodic.jsonl
+cineweave/learn/memory/tier2_semantic.json

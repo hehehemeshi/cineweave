@@ -1,0 +1,32 @@
+{
+  "_note": "Thông số dựng cho từng Element của CineWeave (id khớp với 07-san-xuat/generations.json). LLM chỉ cần viết file này MỘT LẦN cho mỗi Element, từ 'mô tả cố định'; sau đó asset .blend được dùng lại ở mọi cảnh.",
+  "gerwin-1": {
+    "builder": "humanoid", "height": 1.74, "shoulders": 1.22, "skin": "#e6b592",
+    "hair": {"color": "#e3c35a", "style": "short"}, "eyes": "#3b4a5a",
+    "garment": {"type": "surcoat", "color": "#8e9196", "hem": 0.5},
+    "sleeves": "#b9bdc4", "legs": "#4b4f58", "feet": {"type": "boots", "color": "#5a3d28"},
+    "extras": {"cloak": "#3d63b8", "sword": "#b3261e", "scar_brow": true, "patch": "#b7babf", "belt": "#5a3d28"}
+  },
+  "ermyn-1": {
+    "builder": "humanoid", "height": 1.78, "shoulders": 0.92, "skin": "#edc4a6",
+    "hair": {"color": "#1f1b1c", "style": "plait"}, "eyes": "#6f8f7a",
+    "garment": {"type": "kirtle", "color": "#3f8a4d", "hem": 0.62},
+    "legs": "#edc4a6", "feet": {"type": "bare"},
+    "extras": {"hood": "#9a9da1", "belt": "#6b4a2e"}
+  },
+  "dale-wife": {
+    "builder": "humanoid", "height": 1.62, "shoulders": 0.95, "skin": "#e3b08e",
+    "hair": {"color": "#efe6d2", "style": "kerchief"},
+    "garment": {"type": "gown", "color": "#8a5f3c", "hem": 0.9},
+    "feet": {"type": "boots", "color": "#4a3526"}, "extras": {}
+  },
+  "dale-boy-sick": {
+    "builder": "humanoid", "height": 0.98, "shoulders": 0.9, "head_scale": 1.45, "skin": "#eba58d",
+    "hair": {"color": "#7a5a3a", "style": "short"}, "mouth": "#5f7fc4", "cheeks": "#e0705c",
+    "garment": {"type": "shirt", "color": "#c9bfa5", "hem": 0.45},
+    "legs": "#eba58d", "feet": {"type": "bare"}, "extras": {}
+  },
+  "fell-1": {"builder": "hound", "coat": "#8f9296", "coat_dark": "#74777c", "collar": "#b3261e", "size": 1.25},
+  "elder-cup": {"builder": "cup", "wood": "#4a3326", "rim": "#d9dde2"},
+  "the-elder-well": {"builder": "elder_well"}
+}
