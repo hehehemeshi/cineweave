@@ -513,7 +513,9 @@ class TestPuppet(unittest.TestCase):
         row = lambda dy, y: np.nonzero(np.asarray(q.render(dict(body=(0.0, dy, 0.0), arm_l=None, arm_r=None)))[int((y + 30) * 4), :, 3] > 127)[0]
         for y in (177, 179):
             self.assertTrue(np.array_equal(row(0, y), row(7, y)), "bàn chân phải đứng yên khi khuỵu gối")
-        self.assertGreater(row(7, 153)[-1] - row(0, 153)[-1], 8, "gối mở ra ngoài khi khuỵu")
+        knee = int(row(7, 153)[-1] - row(0, 153)[-1])
+        self.assertGreater(knee, 2, "gối phải mở nhẹ ra ngoài khi khuỵu")
+        self.assertLess(knee, 9, "gối phình nhiều thì ống quần gãy góc giữa đùi")
         foot = lambda r: np.nonzero(np.asarray(p.render(dict(leg_l=dict(rot=-r), leg_r=dict(rot=r), arm_l=None, arm_r=None)))[(175 + 30) * 4, :, 3])[0]
         self.assertGreater(foot(10)[-1] - foot(0)[-1], 20, "chân phải dang ra")
 
