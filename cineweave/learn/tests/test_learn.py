@@ -1048,6 +1048,22 @@ class TestPencilSketch(unittest.TestCase):
         self.assertLess(np.abs(np.diff(x, 2)).max(), .12)                  # không gãy khúc cùng độ cao trên mọi nét
         self.assertGreater(x[y == 1080][0] - x[y == 1500][0], 40)          # lồng ngực và hông lệch hai phía
 
+    def test_turned_face_keeps_its_construction(self):
+        import sketch_face as sf
+        for name, f in sf.FACES.items():
+            with self.subTest(face=name):
+                h = sf.Head(f)
+                w = f.eye_w / 2
+                x = lambda u, y: float(h.turn(u, y))
+                near = x(f.eye_x + w, f.eye_y) - x(f.eye_x - w, f.eye_y)
+                far = x(-f.eye_x + w, f.eye_y) - x(-f.eye_x - w, f.eye_y)
+                self.assertLess(far, near * .95)                           # mắt xa hẹp hơn mắt gần
+                edge = h.far_edge()
+                at = lambda y: np.interp(y, edge[:, 1], edge[:, 0])
+                cx = -f.eye_x + 2.5 + (f.eye_w - 46) * .30                 # tâm mắt xa như draw_eye đặt
+                self.assertGreater(x(cx - w * .88, f.eye_y - 3), at(f.eye_y - 3) - .5)   # đuôi mắt xa không lòi khỏi viền má
+                self.assertLess(x(0, f.mouth_y), x(0, f.eye_y) + 1)        # trục mũi miệng ngả về phía quay
+
 
 class TestKeyDrawing(unittest.TestCase):
     """Khung khoá vẽ tay (studio/keydraw.py): đường viền đặt điểm bằng mắt, mặt lấy từ bộ khung."""

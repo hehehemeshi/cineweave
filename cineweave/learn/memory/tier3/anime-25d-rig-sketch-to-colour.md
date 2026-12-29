@@ -458,6 +458,12 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     bằng một hàm cong trơn (PCHIP), nội suy thẳng để lại gãy khúc cùng độ cao trên mọi nét; (e) mái tóc: mọi lọn đi từ một
     đường ngôi ngắn, chân nhẹ ngọn đậm; chân rải đều theo hàng ngang đọc ra rèm. Khi người dùng đã bác, không so với tên
     phim nào nữa.
+76. **Mặt ba phần tư phải tính từ một khối quay (2026-12-29; người dùng về phác chì: "vẫn gớm chết cái tỉ lệ mặt")**. Đặt mắt,
+    mũi, miệng, viền má bằng mắt cho ra mặt nhìn thẳng dán lên đầu quay: má gần rộng trống, cằm nhọn, mắt xa to bằng mắt gần.
+    `studio/sketch_face.py`: khai tỉ lệ ở mặt nhìn thẳng (`Face`), quay 25° trên mặt cong rồi mới vẽ; viền má xa là đường bao của
+    khối, cộng hốc mắt lõm nhẹ. Chỗ phải chỉnh tay sau khi quay: mắt xa hẹp còn khoảng 0,88 và thấp độ mở 0,93, tròng xa hẹp
+    0,74, nhấc 3 đơn vị; mũi nhô về phía quay; hàm gần cong đều từ tai tới cằm (dốc thẳng đọc ra cái khiên); lọn tóc xa nằm SAU
+    má, đè lên trước là mất viền mặt; mày vẽ đè lên mái. Miệng mím một nét nhấn hai khoé; mảng xám hình bán nguyệt đọc ra lưỡi.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
