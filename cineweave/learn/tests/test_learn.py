@@ -499,6 +499,32 @@ class TestPuppet(unittest.TestCase):
         self.assertFalse(at(up, 38, 110), "tay đã đưa lên mà vẫn còn ở chỗ cũ")
         self.assertFalse(at(alpha(dict(offset=(0, -20))), 70, 135), "nhảy lên thì chỗ chân cũ phải trống")
 
+    def test_arm_keeps_one_size_at_every_angle(self):
+        """Người dùng thấy tay buông thì nhỏ, giơ lên thì to: bề dày và độ dài tay phải đều ở mọi góc, cho mọi hồ sơ có arm_shape."""
+        import numpy as np
+        from cineweave.animation.character import puppet
+        spec = self.spec()
+        spec["arm_shape"] = dict(reach=52.0, push=1.0, width=[[0, 18], [1, 16]], hand=dict(down=1.0, up=0.9))
+        packs = [puppet.build(spec, {"d": self.drawing("down"), "u": self.drawing("up")})]
+        for f in sorted((ROOT / "memory/cast/puppet").glob("*.json")):     # hồ sơ thật: chỉ cần số đo, không cần hình
+            s = json.loads(f.read_text())
+            if "arm_shape" in s:
+                k, m = s["scale"], s["margin"]
+                packs.append(dict(parts={}, meta=dict(s, size=[400 * k, 500 * k], scale=k, margin=m)))
+        self.assertGreaterEqual(len(packs), 2)
+        for pack in packs:
+            p = puppet.Puppet(pack)
+            wide, far = [], []
+            for s in np.linspace(0, 1, 11):
+                d = p.arm("l", swing=s)["dst"][1:] / p.k - p.margin
+                o, i = d[:, 1], d[:, 6]
+                t = np.gradient((o + i) / 2, axis=0)
+                w = np.abs((i - o)[:, 0] * t[:, 1] - (i - o)[:, 1] * t[:, 0]) / np.linalg.norm(t, axis=1)
+                wide.append(w[20:36].mean())
+                far.append(np.linalg.norm((o[-1] + i[-1]) / 2 - np.array(pack["meta"]["joints"]["shoulder_l"])))
+            self.assertLess(max(wide) / min(wide), 1.10, f"{pack['meta']['id']}: bề dày tay đổi theo góc {np.round(wide, 1)}")
+            self.assertLess(max(far) / min(far), 1.08, f"{pack['meta']['id']}: độ dài tay đổi theo góc {np.round(far, 1)}")
+
     def test_cast_specs_are_consistent(self):
         for f in (ROOT / "memory" / "cast" / "puppet").glob("*.json"):
             s = json.loads(f.read_text())

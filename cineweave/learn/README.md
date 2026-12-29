@@ -417,6 +417,9 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    nắn dần giữa hai hình vẽ; đường nách thuộc về thân áo. Nhờ vậy gốc tay luôn được thân che và nách không đổi chỗ khi
    tay đưa lên. Hồ sơ ghi hai mép ống tay (`arms.down`, `arms.up`: `outer`, `inner`, mỗi mép hai đoạn nối nhau ở đường
    may cổ tay); bàn tay là miếng cứng gắn vào cổ tay áo.
+   Hai hình vẽ gốc thường vẽ tay to nhỏ khác nhau (cô bé: tay buông dày 26 điểm, tay giơ dày 40, bàn tay xoè to gấp đôi
+   bàn tay khép), nên `arm_shape` ép tay về một cỡ ở mọi góc: `width` bề dày, `reach` độ dài từ vai, `hand` cỡ từng bàn
+   tay, `push` nới mép ngoài lúc buông. Phần dày thêm của tay buông nằm khuất sau thân áo.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
    được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.

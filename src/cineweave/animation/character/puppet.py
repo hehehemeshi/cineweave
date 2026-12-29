@@ -255,7 +255,7 @@ def build(spec, sources, out_dir=None):
     parts = {n: _bleed(p) for n, p in parts.items()}
     meta = dict(id=spec["id"], scale=k, margin=margin, size=list(next(iter(hi.values())).shape[1::-1]), axis_x=spec["axis_x"],
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
-                front_from=spec.get("front_from", 0.6),
+                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -431,11 +431,35 @@ class Puppet:
                 done.append((key, self._warp(*out[key])))
         return done
 
+    @staticmethod
+    def _even(edges, rows, shoulder, swing, shape):
+        """Giữ cánh tay một cỡ ở mọi góc, dù hai hình vẽ gốc có tay to nhỏ, dài ngắn khác nhau.
+
+        shape["reach"]: khoảng cách vai -> hết cổ tay áo; shape["width"]: bề dày ống tay [[u, điểm ảnh], ...];
+        shape["push"]: lúc buông, mép ngoài nới ra bao nhiêu. Mép ngoài (đường vai) đứng yên, chỉ mép trong dời; lúc tay
+        buông phần dày thêm nằm khuất sau thân áo.
+        """
+        o, i = edges
+        if "reach" in shape:
+            far = np.linalg.norm((o[-1] + i[-1]) / 2 - shoulder)
+            z = (1.0 + (shape["reach"] / far - 1.0) * _smoothstep(rows, 0.0, 1.0))[:, None]
+            o, i = shoulder + (o - shoulder) * z, shoulder + (i - shoulder) * z
+        if "width" in shape:
+            v = i - o
+            o = o - v / np.linalg.norm(v, axis=1)[:, None] * (shape.get("push", 0.0) * np.clip(1.0 - swing, 0, 1) * _smoothstep(rows, 0.1, 0.5))[:, None]
+            v = i - o
+            t = np.gradient((o + i) / 2, axis=0)
+            now = np.abs(v[:, 0] * t[:, 1] - v[:, 1] * t[:, 0]) / np.linalg.norm(t, axis=1)             # bề dày đo vuông góc với trục tay
+            f = np.interp(rows, *np.array(shape["width"], float).T) / now
+            f = np.where(f > 1.0, 1.0 + (f - 1.0) * _smoothstep(rows, 0.0, 0.35), f)                   # sát nách chỉ được bớt, không được phình ra ngoài thân
+            i = o + v * ndimage.gaussian_filter1d(f, 2.0, mode="nearest")[:, None]
+        return [o, i]
+
     def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0):
         """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên khung hình (dst) và trên hình vẽ (src)."""
         arms, ax = self.meta["arms"], self.meta["axis_x"]
         rows = np.linspace(0.0, 1.0, 45)
-        cols = np.array([-0.10, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.10])
+        shape = self.meta.get("arm_shape", {})
 
         def flip(p):                                                        # đưa mọi thứ về tay trái, tính xong lật lại
             return np.stack([2 * ax - p[..., 0], p[..., 1]], -1)
@@ -452,6 +476,7 @@ class Puppet:
             ang, rad = (pol[0][n] + (pol[1][n] - pol[0][n]) * swing for n in (0, 1))
             ang = ang + math.radians(-rot) * _smoothstep(rows, 0.0, 0.5)
             dst.append(np.stack([c[0] - rad * np.sin(ang), c[1] - rad * np.cos(ang)], -1))
+        dst = self._even(dst, rows, c, swing, shape)
         # 2. gập khuỷu: xoay dần quanh giữa ống tay
         if bend:
             mid = (dst[0][len(rows) // 2] + dst[1][len(rows) // 2]) / 2
@@ -465,9 +490,12 @@ class Puppet:
 
         def grid(e, b):                                                     # hai mép -> lưới; thêm một hàng lấn vào trong thân cho phần gốc bị che
             v = e[1] - e[0]
-            n = np.stack([-v[:, 1], v[:, 0]], -1) / np.linalg.norm(v, axis=1)[:, None]        # hướng về phía bàn tay
+            w = np.linalg.norm(v, axis=1)[:, None]
+            n = np.stack([-v[:, 1], v[:, 0]], -1) / w                       # hướng về phía bàn tay
+            one, rim = np.ones_like(w), np.minimum(6.0 / w, 0.3)            # dải 6 điểm sát mỗi mép giữ cỡ thật: tay nắn to nhỏ mà nét viền vẫn dày đều
+            cols = np.hstack([-3.0 / w, 0 * one, rim, one / 3, one * 2 / 3, 1 - rim, one, 1 + 3.0 / w])
             arch = b * swell[:, None] * np.clip(4 * cols * (1 - cols), 0, 1)                  # đường may cổ tay cong, không thẳng
-            g = e[0][:, None] + v[:, None] * cols[None, :, None] + n[:, None] * arch[..., None]
+            g = e[0][:, None] + v[:, None] * cols[..., None] + n[:, None] * arch[..., None]
             return np.vstack([g[:1] + np.array([9.0, 0.0]), g])
 
         def frame(e):                                                       # khung của cổ tay: điểm giữa, hướng ngang, bề rộng
@@ -476,9 +504,9 @@ class Puppet:
         (m0, x0, w0), (m1, x1, w1) = frame(edges(hand_art)), frame(dst)
         x1 = _rot(np.zeros(2) + x1, np.zeros(2), -hand)
         g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 36), indexing="ij"), -1)
-        k1 = 1.0 + 0.5 * (w1 / w0 - 1.0)
+        k1 = (1.0 + 0.5 * (w1 / w0 - 1.0)) * shape.get("hand", {}).get(hand_art, 1.0)
         turn = max(0.0, 1.0 - abs(swing - self.HAND_SPLIT) / self.HAND_TURN)                   # 1 = đúng lúc đổi bàn tay
-        wide, long = (1.0 - 0.22 * turn, 1.0) if hand_art == "down" else (1.0 - 0.34 * turn, 1.0 - 0.26 * turn)
+        wide, long = (1.0 - 0.22 * turn, 1.0) if hand_art == "down" else (1.0 - 0.24 * turn, 1.0 - 0.18 * turn)
         slim = 1.0 - (1.0 - wide) * _smoothstep(g[..., 1:], 0.0, 14.0)                         # chỉ hẹp phần bàn tay, chỗ chui vào cổ áo giữ nguyên bề rộng
         place = lambda m, x, zx, zy: m + zx * g[..., :1] * x + zy * g[..., 1:] * np.array([-x[1], x[0]])
         out = lambda p: (flip(p) if side == "r" else p) * self.k + self.margin * self.k
