@@ -22,14 +22,14 @@ def idle(t):
 
 def wave(t):
     """Vẫy tay: bắp tay ngang vai gần như đứng yên, cẳng tay dựng lên lắc ở khuỷu, bàn tay xoè đi trễ ở cổ tay."""
-    return dict(arm_r=dict(up=86.0 + 2.5 * _s(t, 2, 0.06), elbow=52.0 + 15.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), roll=1.0, open=1.0, curl=0.0, thumb=1.0),
+    return dict(arm_r=dict(up=85.0 + 2.5 * _s(t, 2, 0.06), elbow=49.0 + 15.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), roll=1.0, open=1.0, curl=0.0, thumb=1.0),
                 arm_l=_hang(t, 0.8), head=(2.6 * _s(t, 1, -0.03), 0.0, 0.0), body=(0.0, 0.9 * _s(t, 2, 0.05), 0.7 * _s(t)))
 
 
 LOW = REST["up"] + REST["elbow"]
 UP = ((0.0, REST["up"]), (0.12, 22.0), (0.41, 132.0), (0.54, 123.0), (0.84, REST["up"]), (1.0, REST["up"]))
 FORE = ((0.0, LOW), (0.12, 7.0), (0.42, 153.0), (0.53, 139.0), (0.80, LOW), (1.0, LOW))
-ROLL = ((0.0, 0.0), (0.10, 0.0), (0.30, 1.0), (0.66, 1.0), (0.86, 0.0), (1.0, 0.0))                 # lật bàn tay lúc tay còn thấp và đang khép
+ROLL = ((0.0, 0.0), (0.15, 0.0), (0.25, 1.0), (0.72, 1.0), (0.82, 0.0), (1.0, 0.0))                 # lật bàn tay thật nhanh, lúc tay còn thấp và đang khép
 OPEN = ((0.0, 0.0), (0.20, 0.0), (0.42, 1.0), (0.55, 1.0), (0.76, 0.0), (1.0, 0.0))                 # rồi mới xoè; hạ xuống thì khép trước, lật sau
 RISE = ((0.0, 0.0), (0.16, -7.0), (0.40, 27.0), (0.65, -6.0), (0.82, 0.0), (1.0, 0.0))
 

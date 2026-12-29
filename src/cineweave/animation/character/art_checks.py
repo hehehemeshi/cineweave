@@ -55,7 +55,7 @@ def points(p, pose):
     out = {"head": place(p, pose, _turn(neck + (0.0, -60.0), neck, hr) + (hx, hy))}
     for side, sign in (("l", -1), ("r", 1)):
         arm = pose.get(f"arm_{side}", {})
-        if arm is None:
+        if arm is None or not hasattr(p, "arm" if not hasattr(p, "bones") else "bones"):        # bộ máy bản cũ nhất chưa có phép tính tay riêng
             continue
         if hasattr(p, "bones"):
             q = p.bones(**arm)["tip"] * (sign, 1) + (ax, 0)
