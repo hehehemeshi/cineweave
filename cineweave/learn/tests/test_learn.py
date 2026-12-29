@@ -508,6 +508,12 @@ class TestPuppet(unittest.TestCase):
             at = lambda x, y: a[(y + 30) * 4, int((x + 30) * 4)]
             self.assertGreater(min(int(at(x, y)) for x in (69, 69.75, 70, 70.25, 71) for y in range(100, 121)), 250, f"dang chân {rot} độ: hở đũng quần")
             self.assertEqual(int(at(70, 160)), 0, "giữa hai ống quần phải còn khoảng trống")
+        spec["leg_knee"] = [131, 175]                                      # khuỵu gối: cạp quần theo thân, gối mở ra, bàn chân đứng yên
+        q = puppet.Puppet(puppet.build(spec, {"d": im}))
+        row = lambda dy, y: np.nonzero(np.asarray(q.render(dict(body=(0.0, dy, 0.0), arm_l=None, arm_r=None)))[int((y + 30) * 4), :, 3] > 127)[0]
+        for y in (177, 179):
+            self.assertTrue(np.array_equal(row(0, y), row(7, y)), "bàn chân phải đứng yên khi khuỵu gối")
+        self.assertGreater(row(7, 153)[-1] - row(0, 153)[-1], 8, "gối mở ra ngoài khi khuỵu")
         foot = lambda r: np.nonzero(np.asarray(p.render(dict(leg_l=dict(rot=-r), leg_r=dict(rot=r), arm_l=None, arm_r=None)))[(175 + 30) * 4, :, 3])[0]
         self.assertGreater(foot(10)[-1] - foot(0)[-1], 20, "chân phải dang ra")
 

@@ -213,7 +213,11 @@ def _cut(src, part, k, margin, axis_x=None):
         rgba[region & run & ink.any(1)[:, None], 3] = 0
     for pt in part.get("patch", []):
         region = _poly_mask(src.shape, pt["poly"], k, off)
-        rgba[region] = _mirror(rgba, axis_x, k, margin)[region]
+        if pt.get("soft"):                                                 # hai nửa lệch nhau chưa tới một điểm ảnh: hoà dần để không lộ bậc
+            w = ndimage.gaussian_filter(region.astype(np.float32), pt["soft"] * k)[..., None]
+            rgba = np.round(rgba * (1.0 - w) + _mirror(rgba, axis_x, k, margin) * w).astype(np.uint8)
+        else:
+            rgba[region] = _mirror(rgba, axis_x, k, margin)[region]
     for g in part.get("grow", []):                                         # bù phần bị che: loang màu gần nhất vào vùng cho phép
         if g.get("column"):
             region = ndimage.binary_dilation(_poly_mask(src.shape, g["poly"], k, off), structure=np.ones((2 * k + 1, 1), bool))
@@ -222,6 +226,9 @@ def _cut(src, part, k, margin, axis_x=None):
                 rgba[y, fill] = rgba[y + 1, fill]
             continue
         region = _poly_mask(src.shape, g["poly"], k, off) & (rgba[..., 3] < 128)
+        if "colour" in g:                                                  # tô thẳng một màu: nét viền nối tiếp ra sau vật che
+            rgba[region] = (*g["colour"], 255)
+            continue
         solid = rgba[..., 3] > 127
         if "from" in g:
             solid &= _poly_mask(src.shape, g["from"], k, off)
@@ -231,6 +238,9 @@ def _cut(src, part, k, margin, axis_x=None):
         region &= dist <= g.get("px", 12) * k
         rgba[region, :3] = rgba[idx[0][region], idx[1][region], :3]
         rgba[region, 3] = 255
+        if g.get("blur"):                                                  # vùng loang rộng: làm mờ theo chiều ngang cho hết vệt kéo dọc
+            soft = ndimage.gaussian_filter1d(_bleed(rgba)[..., :3].astype(np.float32), g["blur"] * k, axis=1)
+            rgba[region, :3] = np.round(soft[region]).astype(np.uint8)
     for fe in part.get("feather", []):
         line = Image.new("L", (src.shape[1], src.shape[0]), 255)
         ImageDraw.Draw(line).line([((x + margin) * k, (y + margin) * k) for x, y in fe["line"]], fill=0, width=2)
@@ -286,7 +296,7 @@ def build(spec, sources, out_dir=None):
     parts = {n: _bleed(p) for n, p in parts.items()}
     meta = dict(id=spec["id"], scale=k, margin=margin, size=list(next(iter(hi.values())).shape[1::-1]), axis_x=spec["axis_x"],
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
-                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"),
+                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"), leg_knee=spec.get("leg_knee"), swing_top=spec.get("swing_top", 1.0),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -375,7 +385,8 @@ class Puppet:
     luôn được thân áo che và nách không đổi chỗ khi tay đưa lên. Bàn tay là miếng cứng gắn vào cổ tay áo.
 
     Nhân vật mặc quần: mỗi ống quần nằm trong bộ phận chân; "leg_soft" cho ống quần uốn dần từ đũng xuống, nên hai ống không
-    rách ra ở đũng khi dang chân. Bộ phận "pelvis" (đũng quần, đặt sau hai chân trong "order") che đường giáp giữa hai chân.
+    rách ra ở đũng khi dang chân; "leg_knee" cho cạp quần đi theo thân áo khi khuỵu, chân co ngắn lại và gối mở ra, bàn chân
+    đứng yên. Bộ phận "pelvis" (đũng quần, đặt sau hai chân trong "order") che đường giáp giữa hai chân.
     """
 
     SLEEVE_SPLIT = 0.03                                                     # swing trên mức này: ống tay lấy từ hình tay giơ (nét dưới nách đều hơn)
@@ -440,16 +451,24 @@ class Puppet:
             p = _rot(p, root, brot) + shift
             return np.stack([ground[0] + (p[..., 0] - ground[0]) * sqx, ground[1] + (p[..., 1] - ground[1]) * sqy], -1) + off
 
-        soft = self.meta.get("leg_soft")                                    # [y0, y1]: ống quần uốn dần từ đũng (đứng yên) xuống tới y1 (xoay trọn góc)
+        soft, knee = self.meta.get("leg_soft"), self.meta.get("leg_knee")    # soft: ống quần uốn dần từ đũng (đứng yên) tới y1 (xoay trọn góc)
 
-        def leg_inv(p, hip, ang):
+        def leg_inv(p, hip, ang, out_dir):                                  # knee: đoạn chân co ngắn khi khuỵu gối, cạp quần đi theo thân áo
             if not soft:
                 return _rot(p, hip, ang)
             y0, y1 = ((v + self.margin) * k for v in soft)
             full = _rot(p, hip, ang)
             t = np.radians(ang) * _smoothstep((p[..., 1] + full[..., 1]) / 2, y0, y1)
             d = p - hip
-            return np.stack([hip[0] + d[..., 0] * np.cos(t) + d[..., 1] * np.sin(t), hip[1] - d[..., 0] * np.sin(t) + d[..., 1] * np.cos(t)], -1)
+            x, y = hip[0] + d[..., 0] * np.cos(t) + d[..., 1] * np.sin(t), hip[1] - d[..., 0] * np.sin(t) + d[..., 1] * np.cos(t)
+            if knee:
+                y0, y1 = ((v + self.margin) * k for v in knee)
+                src = y
+                for _ in range(6):                                          # giải ngược: đích = nguồn + độ hạ còn lại tại nguồn
+                    src = y - shift[1] * (1.0 - _smoothstep(src, y0, y1))
+                x = x - shift[0] * (1.0 - _smoothstep(src, y0, y1)) - out_dir * 0.6 * max(shift[1], 0.0) * np.sin(math.pi * np.clip((src - y0) / (y1 - y0), 0, 1)) ** 2
+                y = src
+            return np.stack([x, y], -1)
 
         out, shapes = {}, {}
         hrot, hdx, hdy = pose.get("head", (0.0, 0.0, 0.0))
@@ -460,13 +479,13 @@ class Puppet:
             leg = pose.get(f"leg_{side}", 0.0)
             leg = dict(rot=leg) if not isinstance(leg, dict) else leg
             hip, up = J(f"hip_{side}"), np.array([0.0, -leg.get("lift", 0.0) * k])
-            out[f"leg_{side}"] = (f"leg_{side}", lambda p, hip=hip, up=up, ang=leg.get("rot", 0.0): leg_inv(all_inv(p) - up, hip, -ang))
+            out[f"leg_{side}"] = (f"leg_{side}", lambda p, hip=hip, up=up, ang=leg.get("rot", 0.0), o=-1 if side == "l" else 1: leg_inv(all_inv(p) - up, hip, -ang, o))
             arm = pose.get(f"arm_{side}", {})
             if arm is not None and self.meta["arms"]:
                 shapes[side] = self.arm(side, **arm)
         lifts = [q.get("lift", 0.0) if isinstance(q, dict) else 0.0 for q in (pose.get("leg_l", 0.0), pose.get("leg_r", 0.0))]
         mid = np.array([0.0, -sum(lifts) / 2 * k])                          # đũng quần đi với hai chân, không đi với thân áo
-        out["pelvis"] = ("pelvis", lambda p: all_inv(p) - mid)
+        out["pelvis"] = ("pelvis", lambda p: leg_inv(all_inv(p) - mid, root, 0.0, 0))
         done = []
         for key in self.meta["order"]:                                      # ví dụ ["arms", "leg_l", "leg_r", "body", "head", "arms_front"]
             if key in ("arms", "arms_front"):
@@ -507,6 +526,7 @@ class Puppet:
     def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0, palm=None):
         """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên khung hình (dst) và trên hình vẽ (src)."""
         arms, ax = self.meta["arms"], self.meta["axis_x"]
+        swing = swing * self.meta.get("swing_top", 1.0)                     # giơ hết cỡ thì dừng ở đâu: thấp hơn hình vẽ một chút để ngón cái không đè lên tai
         rows = np.linspace(0.0, 1.0, 45)
         shape = self.meta.get("arm_shape", {})
 

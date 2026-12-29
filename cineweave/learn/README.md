@@ -426,7 +426,9 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    thành "dưới nhỏ, trên to". `soft` khoanh chi tiết nhỏ hơn nét viền (kẽ ngón tay) để phóng thẳng, không bị dính mực.
    **Quần**: ống quần nằm trong bộ phận chân; `leg_soft: [y0, y1]` cho ống uốn dần từ đũng (đứng yên) xuống tới y1
    (xoay trọn góc), nên dang chân không rách đũng. Bộ phận `pelvis` che đường giáp giữa hai chân, đi theo chân chứ không
-   theo thân áo. Váy thì không cần: chân xoay dưới gấu váy.
+   theo thân áo. `leg_knee: [y0, y1]` cho cạp quần hạ theo thân áo khi khuỵu, chân co ngắn và gối mở ra, bàn chân đứng
+   yên. Váy thì không cần: chân xoay dưới gấu váy. `swing_top` (0..1) chặn tay giơ thấp hơn hình vẽ một chút để ngón
+   cái không đè lên tai.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
    được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.

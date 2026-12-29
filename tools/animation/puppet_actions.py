@@ -52,9 +52,9 @@ def _shadow(size, cx, gy, lift, scale):
     """Bóng mềm dưới chân; nhân vật càng nhảy cao bóng càng nhỏ và nhạt."""
     im = Image.new("L", size, 0)
     k = 1.0 - 0.35 * min(1.0, lift / 30.0)
-    rx, ry = 78 * scale * k, 13 * scale * k
+    rx, ry = 74 * scale * k, 9 * scale * k
     ImageDraw.Draw(im).ellipse([cx - rx, gy - ry, cx + rx, gy + ry], fill=int(70 * k))
-    return im.filter(ImageFilter.GaussianBlur(5 * scale))
+    return im.filter(ImageFilter.GaussianBlur(4 * scale))
 
 
 def main():
@@ -106,7 +106,7 @@ def main():
             j = i % len(fs)
             x = pad + c * (w + pad)
             lift = -ACTIONS[n][2](j / len(fs)).get("offset", (0.0, 0.0))[1]
-            im.paste((150, 130, 110), (x, top), _shadow((w, h), cx, gy, lift, scale * meta["scale"] / 4))
+            im.paste((150, 130, 110), (x, top), _shadow((w, h), cx, gy, lift, scale * meta["scale"]))
             im.paste(fs[j], (x, top), fs[j])
             d.text((x + w / 2, top / 2 + 4), ACTIONS[n][0], font=font, fill=INK, anchor="mm")
         im.save(os.path.join(tmp, f"{i:04d}.png"))
