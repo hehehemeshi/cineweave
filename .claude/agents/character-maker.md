@@ -19,7 +19,7 @@ Rules:
   your report instead of working around it.
 - Images cut from the reference sheet stay in git-ignored folders (`cache/`, `studio/out/`). Commit nothing.
 - Look at every build with your own eyes, zoomed in, before you call it done: whole figure in four actions, then head, neck,
-  each arm from shoulder to fingertips joint by joint, hands or paws, legs at full size. The measuring tool does not see a stern brow, a crown-shaped tuft or a dirty patch of colour.
+  each arm from shoulder to fingertips joint by joint, hands or paws, legs at full size; compare each adult hand with the child's hand in `4_ban_tay`. The measuring tool does not see a stern brow, a crown-shaped tuft or a dirty patch of colour.
 - For an adult, place the body landmarks before drawing anything (list in the skill, step 2) and compare the build with the base children side by side:
   every part can be tidy while the whole still reads as a child stretched upwards.
 - Do not call the drawing good. A separate critic decides that, and then the user.

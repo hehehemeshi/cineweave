@@ -464,15 +464,17 @@ ghi bằng `art_eval.py verdict`, và `art_eval.py calibrate` đo lại các b�
 vùng mà lời người dùng nói tới. Ngày 2026-12-29 cổng mở cho bố và mẹ mà người dùng thấy ngay "tay bị tật", "chưa mượt": từ đó thêm phép đo vai, khuỷu,
 bước đi mỗi khung, độ khựng, và agent soi phải đi dọc từng cánh tay qua sáu khớp. Cùng ngày, cổng lại mở cho bản bố mẹ mà người dùng thấy "tỷ lệ cứ sai sai": trước đó máy chỉ đo số đầu,
 nên thân hẹp bằng con, tay cụt tới eo, chân ngắn đều lọt. Từ đó đo bốn mốc cơ thể (ngực, chiều cao so với ba bé gốc, khớp hông giữa người, cổ tay
-ngang hông). Giới hạn: mới có bảy bản đo lại được và ngưỡng đặt sau
-khi đã biết bảy bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
+ngang hông). Lần thứ ba, người dùng hỏi "bàn tay bị dị tật à": hai agent soi đã tả đúng (túm đầu nhọn, giống bàn chân thú) nhưng xếp là lỗi nhỏ. Từ đó mỗi bàn tay
+được phóng to trong `4_ban_tay` cạnh tay bé gốc, tay trông như bàn chân thú, cục, móng vuốt, xúc xích là lỗi chặn, và máy đo thêm bề ngang bàn tay so với
+ống tay áo, độ mập của ngón. Đưa bản bị chê cho một agent soi không biết chuyện thì nó chấm ba lỗi chặn ở bàn tay. Giới hạn: mới có chín bản đo lại được và ngưỡng đặt sau
+khi đã biết chín bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
 
 ### Nhân vật mới từ nhân vật gốc
 
 **Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` vẽ người lớn hoàn toàn
 bằng bút véc-tơ `animation/character/ink.py`, cùng cỡ nét với ba bé: đầu, váy, chân và giày vẽ một lần; áo, vai, hai tay và bàn tay vẽ lại ở từng
 khung theo xương thật (`animation/character/upper.py`, động tác ở `animation/motion/adult_actions.py`). Bản đầu kéo dài tay chân trẻ em ra nên
-không có vai, không có khuỷu, vải quần bị sọc; bản hai có khớp nhưng thân vẫn theo cỡ trẻ em nên tỷ lệ sai, bản ba đặt mốc cơ thể trước rồi mới vẽ. Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
+không có vai, không có khuỷu, vải quần bị sọc; bản hai có khớp nhưng thân vẫn theo cỡ trẻ em nên tỷ lệ sai, bản ba đặt mốc cơ thể trước rồi mới vẽ; bản bốn dựng lại bàn tay từ khối lòng bàn tay, hàng khớp cong và ngón cái mọc từ gốc bàn tay (`HAND` trong `upper.py`). Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
 cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 
 **Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.

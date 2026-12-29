@@ -87,12 +87,43 @@ def flow(p, acts, fps):
     return out
 
 
+def hand_wide(hand, sleeve, k):
+    """Bề ngang bàn tay buông, đo vuông góc với hướng từ cổ tay ra đầu ngón, phần lộ ra khỏi tay áo."""
+    seen = hand & ~sleeve
+    ys, xs = np.nonzero(ndimage.binary_dilation(sleeve, iterations=3) & seen)
+    q = np.argwhere(seen)[:, ::-1].astype(float)
+    if len(xs) < 5 or len(q) < 50:
+        return None
+    q = q - (xs.mean(), ys.mean())
+    way = q.mean(0) / np.linalg.norm(q.mean(0))
+    y, x = q @ way, q @ np.array([-way[1], way[0]])
+    return float(max(np.ptp(x[np.abs(y - f * y.max()) < k / 2]) for f in np.linspace(0.08, 0.6, 10))) / k
+
+
+def finger_fat(layer):
+    """Độ mập của ngón khi bàn tay xoè: bề dày giữa của các ngón (phần da, không tính nét) chia cho căn diện tích bàn tay. Lòng bàn tay là phần còn lại sau khi
+    mài bằng đĩa, phần rơi ra là các ngón."""
+    a = np.asarray(layer).astype(np.float32)
+    lab, size = _blobs(a[..., 3] > 127)
+    if not len(size):
+        return None
+    hand = lab == 1 + int(np.argmax(size))
+    skin = np.pad(hand & (a[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32) > 130), 2)
+    deep = ndimage.distance_transform_edt(skin)
+    r = 0.62 * deep.max()
+    lab, size = _blobs(skin & (ndimage.distance_transform_edt(~(deep > r)) > r))
+    wide = [2.0 * float(deep[lab == i + 1].max()) for i, z in enumerate(size) if z > 0.015 * hand.sum()]
+    return float(np.median(wide)) / float(np.sqrt(hand.sum())) if wide else None
+
+
 def anatomy(p, poses):
     """Cánh tay có ra cánh tay người không. poses: {tên: tư thế}, trong đó "idle" là dáng đứng buông tay.
 
     shoulder  bề ngang áo và tay ngay dưới cổ so với giữa ngực: dốc tuột từ cổ xuống như tay trẻ em thì khoảng 0,75, có vai thì từ 0,81
     wavy      trục tay uốn ngược chiều bao nhiêu độ: tay người chỉ gập một chiều ở khuỷu, uốn cả hai chiều là ống mềm
     unseen    số lần không đo được tay (tay vẽ dính vào thân): không đo được thì không được coi là đạt
+    paw       bàn tay buông rộng gấp mấy bề dày cánh tay áo: rộng hơn hẳn thì đọc ra là bàn chân thú hay găng tay
+    fat       ngón tay xoè mập bao nhiêu, xem finger_fat(): ngón xúc xích thì bàn tay trông dị tật
     chest, under, leg_part, wrist    tỷ lệ thân, chân, tay, xem proportion()"""
     out, k = {}, p.k
     for name, pose in poses.items():
@@ -111,6 +142,16 @@ def anatomy(p, poses):
             if m is None or not m.any():
                 out.setdefault("unseen", []).append(f"{name} {side}")
                 continue
+            hand = by.get(f"hand_{side}")
+            if hand is not None and hand.any():
+                if name == "idle":
+                    wide = hand_wide(hand, m, k)
+                    if wide:
+                        out.setdefault("paw", []).append(wide / frame(p, pose)[f"thick_{side}"])
+                elif name.startswith("wave") and side == "r":
+                    fat = finger_fat(next(im for n, im in p.layers(pose) if n == "hand_r"))
+                    if fat:
+                        out.setdefault("fat", []).append(fat)
             if name == "hips":
                 continue
             c = np.array(p.meta["joints"]["shoulder_l"], float)
@@ -122,6 +163,9 @@ def anatomy(p, poses):
             turn = np.degrees(np.diff(np.unwrap(np.arctan2(seg[:, 1], seg[:, 0]))))
             out.setdefault("wavy", []).append(float(min(turn[turn > 0].sum(), -turn[turn < 0].sum())))
     out["wavy"] = max(out.get("wavy", [0.0]))
+    for key in ("paw", "fat"):
+        if key in out:
+            out[key] = max(out[key])
     out["unseen"] = len(out.get("unseen", []))
     return out
 

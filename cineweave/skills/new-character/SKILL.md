@@ -46,6 +46,14 @@ their own record), then one fresh `art-critic` per character.
   of the sole, `hip` the joint the leg turns on, `soft` and `knee` keep trousers closed at the crotch and let the knees give in a crouch (a skirt needs neither).
 - Arm poses are angles of real joints (`up`, `elbow`, `hand`, `roll`, `open`). The elbow bends one way only. Hands on hips is `front: true`.
   Turn the palm (`roll`) while the hand is still low and closed, and open the fingers after that: an open hand turning over looks like a fork.
+- Hands of an adult are drawn from `HAND` in `upper.py`; a character only sets the size (`hand`, 1.4 father, 1.26 mother). The user asked "bàn tay bị dị tật à"
+  about hands that were an egg wider than the sleeve with four sausages stuck on. What makes it a hand, and must survive every change:
+  the wrist is narrower than the palm; the palm is about square; the knuckles and the finger tips each follow an arc, middle finger longest, little
+  finger clearly shortest; closed fingers lie parallel and end round, never bunched to a point; open fingers are slim and spread from the
+  wrist; the thumb grows from the base of the palm and leaves it with a notch; the crease of the open palm starts in the web of the
+  thumb. While the wrist turns, the row of fingers stays staggered (`edge`): four fingers that merge into one lump and grow back read as deformed.
+  `art_eval.py check` measures width against the sleeve (`ban_tay_khong_nhu_ban_chan_thu`) and finger thickness (`ngon_tay_khong_xuc_xich`). Then look
+  at every hand in `4_ban_tay` beside the child's, one by one; most hand faults are seen, not measured.
 - A child scaled up still looks like a child. What says "adult": wider shoulders and chest, a real elbow, longer trunk and legs, smaller head
   and eyes, heavier brows, a grown-up haircut, and one sign readable in silhouette. A beard worked for `bo`. For `me`, long loose hair with
   a knee skirt read as an older girl; a bun, earrings, a skirt past the calf, bare ankles and flat shoes read as a mother.

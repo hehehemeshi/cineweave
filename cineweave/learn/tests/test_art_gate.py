@@ -189,6 +189,42 @@ class TestGrown(unittest.TestCase):
             self.assertLessEqual(a["wavy"], 4.0, f"{name}: tay uốn như ống mềm")
             self.assertEqual(a["unseen"], 0, name)
 
+    def test_hand_is_a_hand_and_not_a_paw(self):
+        """Người dùng: "bàn tay bị dị tật à". Bàn tay buông không rộng hơn tay áo, ngón xoè phải thon; bàn tay vẽ to, ngón mập thì cổng phải chặn."""
+        from unittest import mock
+
+        from cineweave.animation.character import art_checks, upper
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        rules = {r["key"]: r["by_kind"]["nguoi_lon"] for r in STANDARD["measured"] if r["key"] in ("paw", "fat")}
+        self.assertEqual(len(rules), 2)
+        poses = dict(idle=ACTIONS["idle"][2](0.0), wave=ACTIONS["wave"][2](0.1))
+
+        def broken(p):
+            a = art_checks.anatomy(p, poses)
+            return {k for k, (lo, hi) in rules.items() if not lo <= a[k] <= hi}
+
+        for name, p in self.people.items():
+            self.assertEqual(broken(p), set(), name)
+        p = next(iter(self.people.values()))
+        with mock.patch.dict(p.u, hand=1.35 * p.u["hand"]):
+            self.assertIn("paw", broken(p), "bàn tay to hơn ống tay áo phải bị chặn")
+        short = [dict(f, long=tuple(0.8 * v for v in f["long"])) for f in upper.HAND["fingers"]]
+        with mock.patch.dict(upper.HAND, thick=((5.0, 5.0), (5.0, 5.0)), fingers=short):
+            self.assertIn("fat", broken(p), "ngón xúc xích phải bị chặn")
+
+    def test_finger_tips_follow_an_arc_and_the_thumb_starts_low(self):
+        import math
+
+        from cineweave.animation.character.upper import HAND
+        for op in (0, 1):                                                   # khép, xoè
+            tip = [f["root"][1] + f["long"][op] * math.cos(math.radians(f["fan"][op])) for f in HAND["fingers"]]
+            self.assertEqual(tip.index(max(tip)), 1, "ngón giữa dài nhất")
+            self.assertLess(tip[3], min(tip[:3]), "ngón út ngắn nhất")
+            out = [f["root"][0] + f["long"][op] * math.sin(math.radians(f["fan"][op])) for f in HAND["fingers"]]
+            wide = [f["root"][0] for f in HAND["fingers"]]
+            self.assertGreaterEqual(out[0] - out[3], 0.9 * (wide[0] - wide[3]), "đầu ngón không túm lại thành mũi nhọn")
+            self.assertLess(HAND["thumb"][0][op][1], 0.25 * max(tip), "ngón cái mọc từ gốc bàn tay")
+
     def test_sleeve_keeps_one_thickness_and_length(self):
         from cineweave.animation.character import art_checks
         from cineweave.animation.motion.adult_actions import ACTIONS

@@ -215,8 +215,10 @@ def sheets(cid, name, code=None, ready=None):
     def small(im, h):
         return im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
 
-    def crop(im, x0, y0, x1, y1, z=0.75):                                   # toạ độ theo hình gốc
-        q = paper(im).crop(tuple(int((v + m) * k) for v in (x0, y0, x1, y1)))
+    def crop(im, x0, y0, x1, y1, z=0.75, m=m):                              # toạ độ theo hình gốc; m: lề của hình đó
+        box = tuple(int((v + m) * k) for v in (x0, y0, x1, y1))
+        q = Image.new("RGB", (box[2] - box[0], box[3] - box[1]), PAPER)
+        q.paste(paper(im), (-box[0], -box[1]))
         return q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS)
 
     pick = lambda n, qs: [(f"{n} {int(q * len(seq[n]))}", seq[n][int(q * len(seq[n]))]) for q in qs]
@@ -233,15 +235,17 @@ def sheets(cid, name, code=None, ready=None):
         hands = [("l", ax - 125, neck + 40, ax - 25, neck + 140, "idle", 0.2), ("r", ax + 25, neck + 40, ax + 125, neck + 140, "idle", .2), ("r", ax + 30, neck - 90, ax + 145, neck + 25, "wave", .1),
                  ("r", ax + 30, neck - 90, ax + 145, neck + 25, "wave", .6), ("l", ax - 125, neck + 40, ax - 25, neck + 140, "hips", .2), ("r", ax + 25, neck + 40, ax + 125, neck + 140, "hips", .2)]
         if hasattr(p, "bones"):                                             # tay có xương: khung cắt đi theo bàn tay, người to nhỏ gì cũng thấy đủ
-            place, size = _checks().place, 38.0 + 24.0 * p.meta["upper"]["hand"]
+            place, size = _checks().place, 14.0 + 22.0 * p.meta["upper"]["hand"]      # sát bàn tay: để nhỏ thì tay méo cũng lọt mắt
 
             def around(s, a, q):
                 pose = acts[a][2](int(q * len(seq[a])) / len(seq[a]))
                 b, sign = p.bones(**(pose.get(f"arm_{s}") or {})), -1 if s == "l" else 1
                 x, y = place(p, pose, (b["W"] * 0.5 + b["tip"] * 0.5) * (sign, 1) + (ax, 0))
                 return s, x - size, y - size, x + size, y + size, a, q
-            hands = [around(s, a, q) for s, *_, a, q in hands]
+            hands = [around(s, a, q) for s, *_, a, q in hands] + [around("r", "cheer", q) for q in (0.2, 0.27, 0.45, 0.7, 0.76, 0.8)]
         cells = [(f"{a} {s}", crop(seq[a][int(q * len(seq[a]))], x0, y0, x1, y1, 1.2).resize((480, 480), Image.LANCZOS)) for s, x0, y0, x1, y1, a, q in hands]
+        if hasattr(p, "bones"):                                             # tay một bé gốc ở cùng tỉ lệ để so
+            cells += [(f"be goc {a}", crop(im, x - size, y - size, x + size, y + size, 1.2, lm).resize((480, 480), Image.LANCZOS)) for a, im, (x, y), lm in _child_hands()]
         grid(cells, 3, "4_ban_tay.png")
         arms = [("idle", 0, -1), ("idle", .5, 1), ("wave", .1, 1), ("wave", .6, 1), ("hips", .25, -1), ("cheer", .2, 1), ("cheer", .3, 1), ("cheer", .45, 1), ("cheer", .65, 1), ("cheer", .8, 1)]
         far = min(ax + m, 250)                                              # cả cánh tay từ cổ tới đầu ngón, một hình một tay, để đi dọc từng khớp
@@ -280,6 +284,18 @@ def sheets(cid, name, code=None, ready=None):
     for f in sorted(d.glob("*.png")):
         print("  ", f.name)
     return d
+
+
+def _child_hands():
+    """Bàn tay phải của một bé gốc lúc buông, lúc vẫy, lúc reo: hình cả người và chỗ của bàn tay."""
+    from cineweave.animation.character import puppet
+    from cineweave.animation.motion.puppet_actions import ACTIONS
+    d = LEARN / "cache" / "puppet" / json.loads(STANDARD.read_text())["base"]["characters"][-1]
+    if not (d / "pack.json").exists():
+        return []
+    q = puppet.Puppet(puppet.load(str(d)))
+    poses = [(a, ACTIONS[a][2](t)) for a, t in (("idle", 0.0), ("wave", 0.1), ("cheer", 0.45))]
+    return [(a, q.render(pose), _checks().points(q, pose)["hand_r"], q.margin) for a, pose in poses]
 
 
 def _pet_sheets(p, seq, pick, grid, crop, small, paper):

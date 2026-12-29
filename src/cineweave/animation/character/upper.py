@@ -32,7 +32,22 @@ from scipy import ndimage
 from cineweave.animation.character import ink
 from cineweave.animation.character.puppet import Puppet, _smoothstep
 
-REST = dict(up=24.0, elbow=-10.0, hand=-4.0, roll=-0.85, open=0.0, curl=0.0, thumb=1.0, front=False)
+REST = dict(up=24.0, elbow=-10.0, hand=-4.0, roll=-0.62, open=0.0, curl=0.0, thumb=1.0, front=False)
+
+# Bàn tay, đơn vị: 28 = từ cổ tay tới đầu ngón giữa. x dương là phía ngón cái. Cặp số là (khép thả lỏng, xoè).
+HAND = dict(
+    palm=[(7.4, -9.0), (9.8, 10.0), (2.4, 13.4), (-9.4, 9.0), (-7.0, -9.0)],    # khối lòng bàn tay: gần vuông, hẹp lại ở cổ tay
+    slim=(0.9, 1.0),                                                        # tay khép thả lỏng thì bốn ngón sát lại, bàn tay hẹp đi
+    fingers=[                                                               # trỏ, giữa, áp út, út: hàng khớp cong, dài ngắn khác nhau, ngón giữa dài nhất
+        dict(root=(6.7, 10.0), long=(12.6, 14.8), fan=(0.0, 17.0)),
+        dict(root=(2.3, 11.4), long=(12.9, 16.6), fan=(0.0, 3.5)),
+        dict(root=(-2.2, 10.8), long=(12.5, 15.0), fan=(0.5, -11.5)),
+        dict(root=(-6.5, 8.8), long=(10.6, 12.0), fan=(1.0, -28.0))],
+    thick=((3.4, 2.9), (2.9, 2.7)),                                         # bán kính ngón ở gốc và ở đầu, mỗi cặp (khép, xoè)
+    droop=1.6,                                                              # ngón thả lỏng cong về phía lòng bàn tay
+    edge=0.7,                                                               # nhìn cạnh bàn tay thì hàng ngón vẫn so le chừng này, không chập làm một
+    thumb=[((4.4, 0.0), (4.4, 0.5), 1.0), ((8.8, 5.6), (12.0, 5.8), 3.6), ((10.8, 12.6), (18.0, 12.2), 5.2)],        # gốc, khớp, đầu ngón: (khép), (xoè), nhô về phía lòng bàn tay
+    crease=(10.6, 1.6, 9.0, 82.0, 172.0))                                   # nếp gốc ngón cái: tâm, bán kính, góc đầu (ở kẽ ngón cái), góc cuối (độ)
 
 
 def smin(a, b, r):
@@ -56,6 +71,38 @@ def capsule(x, y, a, b, ra, rb):
     d = np.subtract(b, a).astype(np.float32)
     t = np.clip(((x - a[0]) * d[0] + (y - a[1]) * d[1]) / max(float(d @ d), 1e-6), 0.0, 1.0)
     return np.hypot(x - a[0] - t * d[0], y - a[1] - t * d[1]) - (ra + (rb - ra) * t), t
+
+
+def even(d, k, reach=3.0):
+    """Khoảng cách thật tới viền của hình d < 0, đo lại bằng phép biến đổi khoảng cách ở lưới dày gấp đôi: khe nhọn giữa hai ngón cũng có nét đều, không tưa."""
+    ys, xs = np.nonzero(d < reach)
+    if not len(ys):
+        return d
+    r0, r1, c0, c1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    f = d[r0:r1, c0:c1]
+    f = f[:, :-1] if f.shape[1] % 2 else f
+    M = np.repeat(np.repeat(f, 2, 0), 2, 1)
+    M = ndimage.uniform_filter(M, 2, mode="nearest") < 0                      # nội suy giữa bốn điểm ảnh
+    e = np.where(M, 0.5 - ndimage.distance_transform_edt(M), ndimage.distance_transform_edt(~M) - 0.5) / (2.0 * k)
+    out = np.full(d.shape, reach, np.float32)
+    out[r0:r1, c0:c0 + f.shape[1]] = e.reshape(f.shape[0], 2, f.shape[1], 2).mean((1, 3))
+    return out
+
+
+def block(x, y, corners, r):
+    """Khoảng cách tới viền một khối lồi nhiều cạnh, góc bo tròn cỡ r."""
+    mx, my = np.mean(corners, axis=0)
+    d = None
+    for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):
+        nx, ny = y1 - y0, x0 - x1
+        n = math.hypot(nx, ny)
+        if n < 1e-6:
+            continue
+        if (mx - x0) * nx + (my - y0) * ny > 0:
+            nx, ny = -nx, -ny
+        e = ((x - x0) * nx + (y - y0) * ny) / n
+        d = e if d is None else smax(d, e, r)
+    return d
 
 
 class Canvas:
@@ -213,57 +260,80 @@ class Grown(Puppet):
         start_at = lambda v, lo, hi: float(_smoothstep(np.float64(v), lo, hi))
         from_u = 0.10 + 0.22 * start_at(b["pose"]["up"], 28.0, 60.0) + 0.27 * start_at(-b["pose"]["elbow"], 55.0, 80.0)      # tay giơ thì bóng bắt đầu ngoài chỗ nối với thân, tay chống hông thì từ khuỷu
         edge = 1.02 - 0.62 * _smoothstep(u, from_u, from_u + 0.32)           # bóng thuôn dần lên vai, không cắt ngang
-        cv.put(inside * np.clip(((1.0 - edge) * s["r"] - s["deep"]) * self.k + 0.5, 0, 1) * (s["lat"] > 0), col["cloth_shade"], win)
+        rim = (1.0 - edge) * s["r"] - s["deep"]
+        for _ in range(2):                                                  # ở khuỷu gập, điểm gần nhất trên trục nhảy từng nấc: vuốt cho mép bóng không răng cưa
+            rim = ndimage.uniform_filter(rim, int(2.5 * self.k) | 1, mode="nearest")
+        cv.put(inside * np.clip(rim * self.k + 0.5, 0, 1) * (s["lat"] > 0), col["cloth_shade"], win)
         seam = s["along"] + col["cuff"] - 0.012 * s["side"] ** 2
         cv.put(inside * self._line(seam, 2.2), ink.INK, win)
         cv.put(self._line(s["d"], ink.LIMB) * part, ink.INK, win)
 
     def _paint_hand(self, cv, sign, b):
-        """Bàn tay: gan tay, bốn ngón, ngón cái. Mọi số đo đi liền theo roll, open, curl nên không có khung nào đổi hình đột ngột."""
+        """Bàn tay dựng như dạy vẽ tay: khối lòng bàn tay, bốn ngón mọc từ hàng khớp cong, ngón cái mọc từ gốc bàn tay (số đo ở HAND).
+
+        x' là chỗ nhìn thấy sau khi xoay cổ tay: phần ngang co lại theo roll, phần nhô về phía lòng bàn tay (ngón cái, ngón co) thì hiện ra. Vì
+        vậy lúc lật tay ngón cái vẫn nhô khỏi viền, chỉ vắt ngang trước lòng bàn tay trong chốc lát. Bốn ngón thì không bao giờ chập làm một: nhìn cạnh vẫn so le
+        (edge), và đúng lúc nhìn cạnh hàng ngón đối xứng qua ngón giữa và áp út nên đổi bên mà hình không đổi. Mọi số đo đi liền, không khung nào đổi hình đột ngột."""
         a, z, col = b["pose"], self.u["hand"], self.u
         W, v = b["W"], b["palm"]
         h = np.array([v[1], -v[0]])                                         # phía trên khi tay ngang (phía ngón cái lúc roll = 1)
-        reach = 50.0 * z
+        reach = 38.0 * z
         win, X, Y = self._cols(sign, W - reach, W + reach)
         x = ((X - W[0]) * h[0] + (Y - W[1]) * h[1]) / z
         y = ((X - W[0]) * v[0] + (Y - W[1]) * v[1]) / z
-        roll = math.tanh(4.0 * a["roll"]) / math.tanh(4.0)                   # lúc nhìn cạnh trôi qua thật nhanh
-        flat = _smoothstep(np.float64(abs(roll)), 0.15, 0.85)               # 1 = thấy trọn mặt bàn tay, 0 = lật nghiêng: bàn tay hẹp lại một chút, ngón cái đi ngang trước gan tay từ bên này sang bên kia
-        wide, op, curl, k = 0.86 + 0.14 * flat, a["open"] * flat, a["curl"], self.k * z
+        roll = math.tanh(2.0 * a["roll"]) / math.tanh(2.0)                   # lúc nhìn cạnh trôi qua nhanh
+        side, op, curl, k = math.sqrt(max(1.0 - roll * roll, 0.0)), a["open"], a["curl"], self.k * z
+        seen = lambda px, out: px * roll - out * side
+        half = lambda px: math.copysign(math.hypot(px * slim * roll, 7.0 * side), px * way)      # khối lòng bàn tay có bề dày nên nhìn cạnh không mỏng dính
+        mix = lambda p: p[0] + (p[1] - p[0]) * op
+        way, slim = 1.0 if roll >= 0 else -1.0, mix(HAND["slim"])
+        row = way * math.hypot(roll, HAND["edge"] * side) * slim             # hàng ngón co ngang ít hơn lòng bàn tay
         fill = lambda d: np.clip(0.5 - d * k, 0, 1)
         line = lambda d, w: np.clip((w / z / 2 - np.abs(d)) * k + 0.5, 0, 1)
-        slim, side = 0.72 + 0.28 * wide, 1.0 if roll >= 0 else -1.0
-        palm = capsule(x / wide, y, (0.0, -5.0), (0.0, 9.0), 8.6, 11.2)[0] * (0.5 + 0.5 * wide)
+        flesh = ink.LIMB / 2 * (1.0 / z - 1.0 / 1.32)                         # nét viền dày như nhau ở mọi cỡ bàn tay: tay nhỏ thì ngón phải mập hơn một chút mới còn thịt
+        palm = block(x, y, [(half(px), py) for px, py in HAND["palm"]], 5.0)
         fingers = []
-        for at, long, fan in ((-7.6, 9.5, -50.0), (-2.5, 13.2, -17.0), (2.5, 13.8, 14.0), (7.6, 11.0, 44.0)):                     # út, áp út, giữa, trỏ
-            long += (12.6 - long) * (1.0 - flat) * 0.8 + 2.6 * (1.0 - op)                       # nhìn cạnh thì các ngón gần bằng nhau, nên lật tay qua lại không thấy ngón nhảy
-            g = math.radians(fan * op * (0.4 + 0.6 * wide)) * side
-            root = np.array([at * side * wide * (1 - op), 12.0 - 0.05 * at * at]) * (1 - op) + (np.array([0.0, 8.5]) + 7.0 * np.array([math.sin(g) * wide, math.cos(g)])) * op
-            way = math.radians((-0.75 * at * (1 - op) + 0.84 * fan * op) * side)
-            end = root + np.array([math.sin(way), math.cos(way)]) * (long + 1.5 + 0.7 * op) * (1.0 - 0.55 * curl)
-            fingers.append(capsule(x, y, root, end, 4.5 * slim, (4.4 - 0.2 * op) * slim))
-        body = palm
-        for d, _ in fingers:
-            body = smin(body, d, 1.5 + 4.0 * (1 - op))
-        g = math.radians((16.0 + 32.0 * op) * roll)
-        root = np.array([(8.0 - 2.0 * op) * roll, 1.5 + 0.5 * op])
-        axis = np.array([math.sin(g) + 0.22 * roll, math.cos(g)])
-        thumb, along = capsule(x, y, root, root + axis * (9.0 + 4.5 * flat + 3.0 * op) * a["thumb"], 4.8 + 0.6 * op, 4.2 + 0.2 * op)
+        for f, g in zip(HAND["fingers"], HAND["fingers"][::-1]):              # g: ngón đối xứng, hoà vào khi nhìn cạnh
+            blend = lambda p, q, s=1.0: p + (0.5 * (p + s * q) - p) * side ** 2
+            long, px, py = blend(mix(f["long"]), mix(g["long"])) * (1.0 - 0.5 * curl), blend(f["root"][0], g["root"][0], -1.0), blend(f["root"][1], g["root"][1])
+            bend = math.radians(blend(mix(f["fan"]), mix(g["fan"]), -1.0))
+            root = np.array([px * row, py])
+            tip = np.array([(px + math.sin(bend) * long) * row - HAND["droop"] * (1.0 - op) * side, py + math.cos(bend) * long])
+            fingers.append(capsule(x, y, root, tip, *(mix(r) + flesh for r in HAND["thick"])))
+        body = fingers[0][0]
+        for d, _ in fingers[1:]:
+            body = smin(body, d, mix((0.8, 1.7)))
+        body = smin(body, palm, 2.5)
         shown = a["thumb"] > 0.05
-        across = (1.0 - _smoothstep(flat, 0.35, 0.8)) * shown
-        full = true(smin(body, thumb, 2.0 + 3.0 * op) if shown else body, k)
-        cv.put(fill(full), col["skin"], win)
-        cv.put(fill(full) * np.clip((3.0 - y) * k + 0.5, 0, 1) * np.clip((y + 6) * k, 0, 1), col["skin_shade"], win)       # bóng miệng tay áo
-        span = np.hypot(x, y - 8.5)
-        for (d, u), (e, v) in zip(fingers, fingers[1:]):                              # kẽ ngón: nét mảnh giữa hai ngón kề nhau, thuôn về gan tay
-            deep = _smoothstep(span, 5.0 + 5.0 * max(op, curl), 13.0 + 2.0 * max(op, curl)) * _smoothstep(np.minimum(u, v), 0.0, 0.12)
-            cv.put(line((d - e) * 0.5, (1.4 + 0.6 * op) * deep) * _smoothstep(deep, 0.2, 0.5) * fill(full) * (1.0 - across * fill(thumb)), ink.INK, win)
+        full = body
         if shown:
-            inner = ((y - root[1]) * axis[0] - (x - root[0]) * axis[1]) * side                             # phía ngón trỏ của ngón cái
-            hide = 1.1 * _smoothstep(np.float64(op), 0.0, 0.3)                                     # ngón cái nằm bên cạnh: một nét ở kẽ; xoè tay thì nét rút dần về đầu ngón
-            edge = _smoothstep(inner, 0.0, 1.5) * _smoothstep(along, 0.15 + hide, 0.75 + hide)
-            edge = np.maximum(edge, across * _smoothstep(along, 0.0, 0.45) * _smoothstep(-full, 2.0, 4.0))       # đang lật: ngón cái vắt ngang trước gan tay, thấy cả hai mép; sát viền bàn tay thì nhường cho viền
-            cv.put(line(thumb, (1.6 + 0.4 * op) * edge) * _smoothstep(edge, 0.2, 0.5) * fill(full), ink.INK, win)
+            base, knee, end = (np.array([seen(mix((p[0], q[0])), out), mix((p[1], q[1]))]) for p, q, out in HAND["thumb"])
+            knee, end = base + (knee - base) * a["thumb"], base + (end - base) * a["thumb"]
+            low, u0 = capsule(x, y, base, knee, 5.0, 3.6)
+            top, u1 = capsule(x, y, knee, end, 3.6, 2.7)
+            thumb, along = smin(low, top, 1.5), np.where(low < top, 0.5 * u0, 0.5 + 0.5 * u1)
+            full = smin(body, thumb, 2.0 + 1.5 * op)
+            over = (1.0 - _smoothstep(np.float64(abs(0.5 * (knee[0] + end[0]))), 3.5, 7.5)) * shown          # 1 = ngón cái đang vắt ngang trước bàn tay
+        full = even(full, k)
+        cv.put(fill(full), col["skin"], win)
+        cv.put(fill(full) * np.clip((2.0 - y) * k + 0.5, 0, 1) * np.clip((y + 6) * k, 0, 1), col["skin_shade"], win)       # bóng miệng tay áo
+        front = 1.0 - over * fill(thumb) if shown else 1.0
+        for (d, u), (e, w), f, g in zip(fingers, fingers[1:], HAND["fingers"], HAND["fingers"][1:]):                # kẽ ngón: nét mảnh giữa hai ngón kề nhau, đậm dần ra đầu ngón
+            apart = _smoothstep(np.float64(abs(row) * (f["root"][0] - g["root"][0])), 0.8, 2.8) * (1.0 - _smoothstep(np.float64(op), 0.55, 0.95))      # xoè hẳn thì kẽ ngón là viền thật
+            deep = _smoothstep(np.minimum(u, w), 0.05, 0.6) * apart
+            cv.put(line((d - e) * 0.5, 1.7 * deep) * _smoothstep(deep, 0.1, 0.3) * fill(full) * front, ink.INK, win)
+        if shown:
+            inner = ((y - base[1]) * (end - base)[0] - (x - base[0]) * (end - base)[1]) * (1.0 if knee[0] >= 0 else -1.0)      # phía lòng bàn tay của ngón cái
+            gone = 0.7 * float(_smoothstep(np.float64(op), 0.05, 0.5))       # xoè ra thì nét ở kẽ ngón cái ngắn dần về phía viền, không nhạt đi
+            edge = _smoothstep(inner, 0.0, 6.0) * _smoothstep(along, 0.35 + gone, 0.75 + gone)
+            edge = np.maximum(edge, over * _smoothstep(along, 0.05, 0.35) * _smoothstep(-full, 0.4, 1.4))        # vắt ngang: ngón cái là một ngón có viền kín, hai đầu nét chạm vào viền bàn tay
+            cv.put(line(thumb, 1.9 * edge) * _smoothstep(edge, 0.1, 0.3) * fill(full), ink.INK, win)
+        crease = _smoothstep(np.float64(roll), 0.5, 0.95) * _smoothstep(np.float64(op), 0.65, 1.0)               # nếp gốc ngón cái, bắt từ kẽ ngón cái vào lòng bàn tay như tay ba bé gốc
+        if crease > 0.02:
+            cx, cy, r, start, stop = HAND["crease"]
+            u = (np.degrees(np.arctan2(y - cy, x - cx)) - start) / ((stop - start) * (0.25 + 0.75 * crease))
+            body = _smoothstep(1.0 - u, 0.0, 0.7) * (u >= 0) * (u <= 1)
+            cv.put(line(np.hypot(x - cx, y - cy) - r, 2.1 * body * min(1.0, 1.5 * crease)) * _smoothstep(body, 0.05, 0.25) * fill(full), ink.INK, win)
         cv.put(line(full, ink.LIMB), ink.INK, win)
 
     def _paint_body(self, cv, sleeves):
