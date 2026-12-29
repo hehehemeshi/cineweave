@@ -152,7 +152,7 @@ def combine(actions, frames):
         near = np.array([np.median(np.r_[np.roll(d, -i)[[1, 2]], np.roll(d, -i)[[-1, -2]]]) for i in range(len(d))])
         jump = d / (near + 12.0)                                            # 12 ô: nền để động tác chậm không bị chia cho gần 0
         rng = lambda key: [f[key] for f in fs if key in f]
-        ratio = lambda v: float(max(v) / min(v)) if v else 1.0
+        both = lambda key: (lambda v: round(max(v), 3) if v else None)([float(max(q) / min(q)) for q in (rng(f"{key}_{s}") for s in "lr") if q])     # không có tay để đo thì để trống, không ghi là đạt
         ground = max(f["feet"][2] for f in fs)
         on = [f for f in fs if ground - f["feet"][2] < 1.0]
         out[name] = dict(
@@ -162,11 +162,10 @@ def combine(actions, frames):
             pop=[round(float(jump.max()), 2), int(jump.argmax())], loop=round(float(jump[-1]), 2),
             edge_gap=min([round(f["edge_gap"], 1), i] for i, f in enumerate(fs)),
             slide=round(max(max(f["feet"][j] for f in on) - min(f["feet"][j] for f in on) for j in (0, 1)), 1),
-            thick=round(max(ratio(rng(f"thick_{s}")) for s in "lr"), 3), reach=round(max(ratio(rng(f"reach_{s}")) for s in "lr"), 3),
-            hand=round(max(ratio(rng(f"hand_{s}")) for s in "lr"), 3),
+            thick=both("thick"), reach=both("reach"), hand=both("hand"),
             thick_px=[round(v, 1) for s in "lr" for v in rng(f"thick_{s}")[:1] + rng(f"thick_{s}")[-1:]])
     every = [f[f"thick_{s}"] for fs in frames.values() for f in fs for s in "lr" if f"thick_{s}" in f]
-    whole = round(float(max(every) / min(every)), 3) if every else 1.0      # cùng một cánh tay, so giữa mọi động tác và hai bên
+    whole = round(float(max(every) / min(every)), 3) if every else None     # cùng một cánh tay, so giữa mọi động tác và hai bên
     for r in out.values():
         r["thick_all"] = whole
     return out
@@ -188,6 +187,8 @@ def judge(result, standard, kind="tre_em"):
                 if name in rule.get("skip", []):
                     continue
                 v = r[rule["key"]]
+                if v is None:
+                    continue
                 num = v[0] if isinstance(v, list) else v
                 where = f"{name}, khung {v[1]}" if isinstance(v, list) else name
                 add(rule, where, num, (num >= rule["min"]) if "min" in rule else (num <= rule["max"]), rule.get("max", rule.get("min")))

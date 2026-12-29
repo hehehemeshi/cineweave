@@ -19,7 +19,8 @@ The standard is one file, `cineweave/learn/memory/art_standard.json`: every rule
 From the repository root, with `.venv/bin/python`:
 
 1. `tools/animation/art_eval.py check <id>`: measures every frame and writes the nine review sheets (about 45 s, uses all cores, so one
-   character at a time). `measure` and `sheets` do the halves alone. Open the sheets yourself first.
+   character at a time). Limb thickness, reach and hand size are measured on people only; for an animal these rules are left out, so only
+   the critic guards its legs. `measure` and `sheets` do the halves alone. Open the sheets yourself first.
 2. Fix every line marked `CHẶN` before calling the critic; its time is worth more than the machine's.
 3. Start a **new** `art-critic` agent (if this session does not list that type, a general-purpose agent told to follow
    `.claude/agents/art-critic.md`). Prompt: the folder, the type (`loai` in the record), the path for its JSON, a scratch folder. Nothing about what

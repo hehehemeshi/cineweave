@@ -133,7 +133,7 @@ class Pet:
             (x0, y0), f, r = leg["top"], leg["foot"], g["r"][0]
             at = lambda y: np.interp(y, axis[:, 1], axis[:, 0])
             if front:
-                s.weld([into, name], (x0 - r, y0 - 30, x0 + 60, f[1] + 16), 13.0, self.pal[fur], lambda x, y: (x > at(y)) & (y < f[1] - 24), ink.LIMB)
+                s.weld([into, name], (x0 - r, y0 - 30, x0 + 60, f[1] + 16), 8.0, self.pal[fur], lambda x, y: (x > at(y)) & (y < f[1] - 24), ink.LIMB)
             else:
                 s.weld([into, name], (x0 - 75, y0 - 90, x0 + r, f[1] + 16), 14.0, self.pal[fur], lambda x, y: (x < at(y)) & (y < f[1] - _mix(20.0, -16.0, leg["sit"])), ink.LIMB, wipe=True)
                 both = s._clip(np.s_[:, :], [into, name])                   # bóng đùi vẽ sau cùng, chỉ nằm sát viền ngoài, không vắt ngang qua thân lúc ngồi
