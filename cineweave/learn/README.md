@@ -501,6 +501,11 @@ python turn.py render --pass colour --jobs 4 --force
   `samples/anime_greet_v18_critic_report.md`); hai mục mức 3 là do chính bản dựng lại sinh ra (bóng khối của tóc đọc thành
   tóc hai màu có ranh bậc thang, dốc vai của ống tay đọc thành đường dốc thẳng không có vai). Dựng lại trong cùng bộ khung
   này không đổi được nhận định "các mảng cứng ghép lại". Người dùng CHƯA duyệt bản nào từ 8 đến 18.
+  Người dùng chọn hướng "Bạn tìm Anime Yourname và thử xem nét vẽ từ đó". Bản thử một khung (`studio/keydraw.py`, khung 96):
+  tóc, khăn, áo, tay là đường viền đặt điểm bằng mắt thay vì do bộ khung sinh ra, cả người ở tông bóng với mảng sáng mỏng ở
+  mép quay về đèn; mặt giữ nguyên. Hình: `samples/anime_greet_keydraw_compare.jpg` (bản 18 so với bản thử),
+  `samples/anime_greet_keydraw_f96.jpg`. Ba người chấm độc lập vẫn đánh trượt ở mức chiếu rạp, xếp mức truyền hình thường
+  (`samples/anime_greet_keydraw_critic_report.md`). Người dùng CHƯA duyệt; chỉ có một khung, chưa có chuyển động.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

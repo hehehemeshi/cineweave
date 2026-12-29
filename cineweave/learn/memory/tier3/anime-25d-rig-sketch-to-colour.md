@@ -426,6 +426,19 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     này là "khá hơn"; chỉ người chấm chưa xem bản cũ mới thấy nó đọc thành gì. Sáu lần trượt cùng một nhận định nghĩa là
     giới hạn nằm ở phương pháp (ghép hình học thủ tục), không phải ở số vòng sửa; phải hỏi người dùng về hướng đi.
 
+73. **Thử quy ước nét của phim chiếu rạp bằng khung khoá vẽ tay (2026-12-29; người dùng: "Bạn tìm Anime Yourname và thử xem nét
+    vẽ từ đó")**. Nguồn: ảnh kèm bài ghi chép sản xuất trên blog.sakugabooru.com (2017-07-28); các quy ước dưới đây là tự quan
+    sát từ ảnh, bài viết không mô tả kỹ thuật nét; ảnh phim không đưa vào kho, nhân vật vẫn là Sao. (a) Tóc một mảng một tông,
+    2-4 nét sợi ngắn, 4-7 vệt sáng nhỏ, mái là vài mảng to nhỏ không đều. (b) Chiều tối ngược sáng: TÔNG BÓNG là nền của cả
+    người, ánh đèn là một mảng mỏng có hình ở mép quay về đèn (bản 18 làm ngược lại). (c) Ống tay là đoạn gần thẳng gãy ở nếp,
+    vai có chỏm, ít nét nếp. (d) Nét mảnh, màu tối của chất liệu; mũi chỉ là một nét. Cách làm: `studio/keydraw.py`, mỗi hình là
+    một đường viền đặt điểm bằng mắt trên khung 1080x1920 (dấu `!` = góc nhọn), mảng sáng và mảng bóng cũng vẽ tay rồi cắt theo
+    hình; mặt lấy nguyên từ bộ khung. Nền và mặt lưu đệm nên mỗi lần sửa xem lại mất khoảng 1,6 giây thay vì 72 giây. Ba người
+    chấm mới, mỗi người một bản, đều đánh TRƯỢT ở mức chiếu rạp và xếp mức "truyền hình thường": mặt khá, ánh sáng hợp cảnh, nhưng thân
+    không có đường động tác, tay giơ như ống nhồi, tóc trái như tấm rèm, găng phẳng. Bản cuối sửa thêm màu da, nét vai và bỏ
+    sáng dưới cằm, chưa được chấm lại. Sai lầm trên đường làm: sợi tóc lẻ vẽ rời đọc thành vết xước; bề rộng mảng sáng đều
+    tăm tắp đọc thành viền dịch chỗ chứ không phải ánh sáng (phải nở ở mặt ngửa lên, tắt ở chỗ lõm).
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

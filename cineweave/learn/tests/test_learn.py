@@ -1019,5 +1019,42 @@ class TestGreetShot(unittest.TestCase):
         self.assertTrue(all(set(r["regions"]) <= set(review.REGIONS) for r in review.history()))
 
 
+class TestKeyDrawing(unittest.TestCase):
+    """Khung khoá vẽ tay (studio/keydraw.py): đường viền đặt điểm bằng mắt, mặt lấy từ bộ khung."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import keydraw
+        cls.k = keydraw
+
+    def test_marked_points_stay_sharp_and_the_rest_is_smooth(self):
+        def sharpest(p):
+            d = np.diff(np.vstack([p, p[:2]]), axis=0)
+            d = d[np.linalg.norm(d, axis=1) > 1e-6]
+            a = np.arctan2(d[:, 1], d[:, 0])
+            return np.degrees(np.abs((np.diff(a) + np.pi) % (2 * np.pi) - np.pi)).max()
+        square = "100,100{0} 300,100{0} 300,300{0} 100,300{0}"
+        self.assertGreater(sharpest(self.k.path(square.format("!"))), 80)
+        self.assertLess(sharpest(self.k.path(square.format(""))), 30)
+
+    def test_pose_moves_the_hips_and_keeps_the_head(self):
+        k = self.k
+        head = np.array([[300.0, 500.0], [520.0, 800.0]])
+        self.assertTrue(np.allclose(k.pose_warp(head), head))              # mặt đã duyệt không bị xê dịch
+        belt = k.pose_warp(np.array([[274.0, 1330.0], [578.0, 1330.0]]))
+        self.assertGreater(belt[:, 0].mean(), 426 + 15)                    # hông đẩy về phía tay giơ
+        self.assertGreater(belt[1, 1] - belt[0, 1], 15)                    # đai nghiêng
+
+    def test_hand_placed_light_stays_inside_its_shape(self):
+        k = self.k
+        sh = k.Sheet()
+        g = sh.shape("300,300! 500,300! 500,500! 300,500!", "coat", lit=("200,200 200,600 340,600 340,200",), outline=False)
+        im = np.asarray(sh.im.resize((k.W, k.H)))
+        self.assertEqual(tuple(im[400, 260]), (0, 0, 0, 0))                # mảng sáng không tràn ra ngoài
+        self.assertNotEqual(tuple(im[400, 320]), tuple(im[400, 460]))      # mép về phía đèn sáng, phần còn lại ở tông bóng
+        self.assertTrue(g.is_valid)
+
+
 if __name__ == "__main__":
     unittest.main()
