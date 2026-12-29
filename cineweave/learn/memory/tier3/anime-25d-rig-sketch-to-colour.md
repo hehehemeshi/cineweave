@@ -472,6 +472,11 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     (d) cử động = trường dịch chuyển trơn, bằng 0 ở gốc; tính trên lưới thưa 8 điểm, 4 giây 60 hình/giây mất 40 giây;
     (e) chớp mắt: hàng mi tách riêng trượt xuống đường mi nhắm, phía trên là màu da sạch; kéo giãn điểm ảnh mắt thì méo;
     (f) nhịp vẫy đều tăm tắp đọc ra máy móc: đổi biên độ và tốc độ từng nhịp, bàn tay rồi ngón tay trễ sau, thân nghiêng ngược.
+78. **Từ đoạn thử lên 10 giây (2026-12-29; người dùng: "Làm đủ 10 giây"; bản 10 giây chưa duyệt)**. Kéo dài một động tác thì
+    máy móc: chia hai đợt vẫy, giữa có quãng dừng (nghiêng đầu, nhắm mắt, gió mạnh hơn), đợt sau chỉ còn nửa biên độ, máy
+    quay tiến 4%. Đầu nghiêng nhiều hơn thì lộ lỗi cắt mà đoạn thử giấu: đầu lọn tóc mảnh phải khoanh tay (`TIPS`), vùng có
+    vải sau lọn tóc phải khai rõ (`SCARF`). Chấm sáng ở viền = ngưỡng độ đục thấp hơn độ đậm thật của nét mực. Phần tóc vá
+    phải kết thúc bằng đuôi vuốt chéo, không cắt ngang. Sửa xong một mép phải soi lại cả chín vùng: hai lần sửa đã làm hỏng chỗ khác.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
