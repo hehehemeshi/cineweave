@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parents[1] / "src"))
@@ -39,6 +40,21 @@ class TestPet(unittest.TestCase):
             touch[k] = max(down, key=down.get)
         order = sorted(touch, key=lambda k: (touch[k] - touch["hn"]) % 100)
         self.assertEqual(order, ["hn", "fn", "hf", "ff"], "chó mèo đi: chân sau rồi chân trước cùng bên")
+
+    def test_walk_keeps_the_far_legs_in_sight(self):
+        """Hai chân cùng cặp đi ngang qua nhau thì che nhau một khung là thường; lâu hơn thì con vật trông như mất chân."""
+        yy, xx = np.mgrid[330:425:0.5, 40:240:0.5]                          # hai điểm mỗi đơn vị, nên khoảng cách tới mép = bề rộng thật
+        cover = lambda discs, grow: np.any([(xx - x) ** 2 + (yy - y) ** 2 < (r + grow) ** 2 for x, y, r in discs[::2]], axis=0)
+        for name, p in self.pets.items():
+            seen = {"hf": [], "ff": []}
+            for i in range(24):
+                b = p.bones(pet_actions.walk(i / 24))
+                legs = {k: np.vstack(p.leg_discs(v)) for k, v in b["legs"].items()}
+                front = cover(np.vstack([ink.chain(b["spine"][:, :2], b["spine"][:, 2])[::3], legs["hn"], legs["fn"]]), 1.6)
+                for k in seen:
+                    seen[k].append(ndimage.distance_transform_edt(cover(legs[k], -1.6) & ~front).max())
+            for k, w in seen.items():
+                self.assertLessEqual(sum(v < 3.6 for v in w), 1, f"{name} {k}: chân bên kia biến mất quá một khung trong 24")
 
     def test_legs_keep_their_length_and_reach_the_ground(self):
         """Chân được co giãn nhẹ cho mềm, quá 8% thì nhìn ra là chân dài ra."""

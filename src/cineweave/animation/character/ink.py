@@ -168,6 +168,7 @@ class Sheet:
         """Hình mềm ghép từ các đĩa [x, y, r] nằm sát nhau: thân, chân, đuôi. Uốn thế nào viền cũng liền một nét.
 
         into=vùng, fade=[y0, y1]: phần hình nằm trong vùng đó mất dần nét viền từ y1 lên y0, nên chân mọc ra từ thân chứ không dán lên.
+        Thêm x0, x1 vào fade: nét cũng mất dần từ x1 về x0.
         end=(điểm cuối, hướng, bán kính): cắt đầu ống bằng một cung thoải (miệng tay áo), không để tròn như đầu ngón tay.
         shade=[(màu, dx, dy[, độ đậm từng đĩa 0..1])]: độ đậm nhỏ dần thì dải bóng thon lại rồi hết, mép vẫn gọn.
         calm=(x, y, r0, r1): bóng tắt dần khi tới gần điểm đó. hush=[[x, y]...] từ trên xuống: trong vùng into, nét viền ở phía trước đường này bỏ hẳn."""
@@ -195,6 +196,9 @@ class Sheet:
         if fade:
             t = np.clip(((np.arange(h) + lo[1]) / self.q + self.box[1] - fade[0]) / (fade[1] - fade[0]), 0.0, 1.0)
             soft = np.repeat((t * t * (3 - 2 * t))[:, None], w, 1)
+            if len(fade) > 2:
+                x = np.clip(((np.arange(w) + lo[0]) / self.q + self.box[0] - fade[2]) / (fade[3] - fade[2]), 0.0, 1.0)
+                soft = soft * (x * x * (3 - 2 * x))[None]
             if hush is not None:
                 q = (np.asarray(hush, float) - self.box[:2]) * self.q - lo
                 soft[np.arange(w)[None] > np.interp(np.arange(h), q[:, 1], q[:, 0])[:, None]] = 0.0

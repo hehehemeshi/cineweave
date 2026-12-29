@@ -8,7 +8,7 @@
     python tools/animation/art_eval.py verdict <id> dat|chua_dat "lời người dùng"     ghi phán xét của người dùng thành ca hiệu chuẩn
     python tools/animation/art_eval.py calibrate                 đo lại các bản người dùng đã phán, xem máy có cùng ý không
 
-Kết quả ở studio/out/eval/<tên>/. Cổng mở chỉ nghĩa là "đáng để người dùng xem", không phải "người dùng đã duyệt".
+Kết quả ở studio/out/eval/<tên>/, phiếu soi ở studio/out/eval/_phieu/<tên>.json. Cổng mở chỉ nghĩa là "đáng để người dùng xem", không phải "người dùng đã duyệt".
 Thêm --code <thư mục> để đo một bản mã cũ (giải nén bằng git archive), --as <tên> để đặt tên kết quả.
 """
 import argparse
@@ -111,6 +111,13 @@ def out_dir(name):
     d = LEARN / "studio" / "out" / "eval" / name
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def slip(name):
+    """Phiếu soi để ngoài thư mục tờ soi: agent soi vòng sau chỉ được đưa thư mục đó, không được thấy lời của vòng trước."""
+    d = LEARN / "studio" / "out" / "eval" / "_phieu"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{name}.json"
 
 
 def kind_of(cid):
@@ -271,7 +278,7 @@ def record(cid, name, path):
         sys.exit("Phiếu thiếu reads_as (nhìn vào thấy đây là ai, con gì)")
     p, _ = subject(cid)
     rep.update(subject=cid, fingerprint=fingerprint(p), recorded=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
-    (out_dir(name) / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
+    slip(name).write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     n = {s: sum(f["severity"] == s for f in rep.get("defects", [])) for s in std["severity"]}
     print(f"đã nhận phiếu cho {cid}: {n}")
 
@@ -304,7 +311,7 @@ def gate(cid, name):
     p, _ = subject(cid)
     read = lambda f: json.loads(f.read_text()) if f.exists() else None
     d = out_dir(name)
-    rep = read(d / "report.json")
+    rep = read(slip(name))
     why = decide(std, read(d / "measure.json"), rep, fingerprint(p))
     if why:
         print(f"CỔNG ĐÓNG: {cid}")

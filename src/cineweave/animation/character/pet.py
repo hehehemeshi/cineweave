@@ -8,7 +8,7 @@ Thân, chân, đuôi không phải miếng cắt mà được vẽ lại ở t�
 tai, vẽ một lần rồi xoay.
 
 Khoá trong "pet" (toạ độ theo tờ mẫu, mặt đất ở y = 414):
-    palette          bảng màu: fur, fur_shade, far, far_shade (hai chân bên kia), paw, paw_shade và các màu của đầu
+    palette          bảng màu: fur, fur_shade, far, far_shade (hai chân bên kia), paw, paw_far và các màu của đầu
     stand, sit       bộ xương lúc đứng và lúc ngồi: spine [[x, y, bán kính]...] từ mông tới cổ, front/hind [x, y] gốc chân trước/sau,
                      feet {"front": x, "hind": x}, chin [x, y] vị trí cằm, belly [x, y, r] (tuỳ chọn) bụng xệ che khe giữa hai cặp chân lúc ngồi, tail {"at": [x, y], "angle": độ, "curl": độ}
     front, hind      chân: "bones" [đoạn trên, đoạn dưới], "r" [bán kính gốc, giữa, cổ chân], "sock" cao độ phần lông chân khác màu, "fade" và "fade_sit"
@@ -114,6 +114,8 @@ class Pet:
         name, whole = "chan", np.vstack([limb, paw])
         fade = [leg["top"][1] + _mix(u, v, leg["sit"]) for u, v in zip(g["fade"], g.get("fade_sit", g["fade"]))] if into else None
         front = leg["kind"] == "front"
+        if fade and not front and leg["sit"] > 0.5:                         # lúc ngồi, vòng đùi vuốt nhọn rồi hết ở đỉnh, không vòng xuống phía lưng
+            fade += [leg["top"][0] - 9.0, leg["top"][0] + 13.0]
         u = np.linspace(0, 1, len(limb))                                    # chân trước: bóng hiện dần từ nách xuống; chân sau: chỉ ở mông và đùi, hết trước khuỷu
         much = np.r_[np.clip(u / 0.5, 0, 1) if front else np.clip(1.5 - u / 0.24, 0, 1), np.full(len(paw), float(front))]
         lean = (4.0, 0.0) if front else (_mix(4.0, 2.6, leg["sit"]), _mix(0.0, -3.4, leg["sit"]))
@@ -123,8 +125,8 @@ class Pet:
         if sock:                                                            # bàn chân khác màu, mép trên cong ôm quanh ống chân
             i = int(np.argmin(np.abs(limb[:, 1] - (leg["foot"][1] - sock)) + (np.arange(len(limb)) < len(limb) // 2) * 1e3))
             low = np.vstack([limb[i:], paw])
-            colour, dark = (self.pal["paw_far"], self.pal["paw_far"]) if far else (self.pal["paw"], self.pal["paw_shade"])
-            s.blob(low + (0.0, 0.0, 1.0), colour, line=0, name="tat", clip=name, shade=[(dark, 1.6, -2.4)])
+            colour = self.pal["paw_far" if far else "paw"]
+            s.blob(low + (0.0, 0.0, 1.0), colour, line=0, name="tat", clip=name)
         axis = limb[np.r_[True, np.diff(np.maximum.accumulate(limb[:, 1])) > 0]][:, :2]                    # trục chân, từ trên xuống
         s.blob(whole, line=ink.LIMB, into=into, fade=fade, hush=axis if into and front else None)
         if into:                                                            # ngực chảy liền xuống chân trước, lưng chảy liền xuống mông và kheo
@@ -137,6 +139,8 @@ class Pet:
                 both = s._clip(np.s_[:, :], [into, name])                   # bóng đùi vẽ sau cùng, chỉ nằm sát viền ngoài, không vắt ngang qua thân lúc ngồi
                 y = np.arange(s.h)[:, None] / s.q + s.box[1]                # và thon dần tới kheo
                 deep = 7.0 * np.clip((y0 + r * _mix(0.95, 3.0, leg["sit"]) - y) / (0.8 * r), 0, 1)
+                if leg["sit"] > 0.5:                                        # ngồi: dải bóng dưới đùi cũng thon rồi hết trước khi chạm bàn chân
+                    deep = deep * np.clip((leg["foot"][0] - 13.0 - (np.arange(s.w)[None] / s.q + s.box[0])) / 26.0, 0, 1)
                 s.zones["mep"] = (both & (ndimage.distance_transform_edt(both) < deep * s.q) & (s.rgb.sum(-1) > 330), np.s_[:, :])
                 s.blob(whole, line=0, clip="mep", shade=tone)
         f = leg["foot"]
@@ -145,8 +149,8 @@ class Pet:
             s.brush(_turn(p, f + (9.0, 0.0), leg["tilt"]), [0.9, 1.9, 2.0])
 
     def _torso(self, s, discs, b, whole):
-        ahead = np.clip((b["legs"]["fn"]["top"][0] - 2.0 - whole[:, 0]) / 34.0, 0, 1)
-        ahead = ahead * ahead * (3 - 2 * ahead)                             # bóng bụng thon lại rồi hết trước khi tới ngực
+        ahead = np.clip((b["legs"]["fn"]["top"][0] - 2.0 - whole[:, 0]) / 52.0, 0, 1)
+        ahead = np.sin(ahead * np.pi / 2) * (1.0 - b["legs"]["hn"]["sit"])      # bóng bụng thon lại rồi hết trước khi tới ngực
         s.blob(whole, self.pal["fur"], line=0, name="than", shade=[(self.pal["fur_shade"], 0.0, -8.0, ahead)])
         s.area(ink.ellipse(b["chin"] + (-4.0, 0.0), (46.0, 15.0), b["turn"] + 15.0), fill=self.pal["fur_shade"], line=0, clip="than")      # đầu đổ bóng xuống cổ và ngực
         i = lambda u: int(np.clip(u, 0, 1) * (len(discs) - 1))

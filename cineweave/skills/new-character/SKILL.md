@@ -84,7 +84,8 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
 - `Sheet.weld` in `ink.py` rounds the hollow where a leg leaves the trunk and redraws the shared outline in one stroke. It takes a hollow
   whole or not at all; a weld cut off by a window leaves a notch that flashes for one frame.
 - Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.
-- Walk: hind foot, then the front foot of the same side 0.18 of a cycle later (`LAG`, chosen so that both far legs are never hidden at once); a foot on the ground moves back at constant speed.
+- Walk: hind foot, then the front foot of the same side 0.18 of a cycle later (`LAG`); a foot on the ground moves back at constant speed. `STRIDE`, `LIFT` and `BACK` are
+  chosen together: a long stride and a high lift make the legs of a pair pass each other within one frame, so the animal never looks three-legged (tested).
   `STRIDE` and the length of the action give the speed at which a background must scroll: 2 x STRIDE units per 0.64 of a cycle.
 
 ## 6. Build, look, gate

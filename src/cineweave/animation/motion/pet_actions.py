@@ -5,11 +5,11 @@ hai bên lệch nhau nửa vòng; lúc chạm đất bàn chân lùi đều (đi
 """
 import math
 
-STRIDE, STANCE = 14.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
-LAG = 0.18                                                                  # chân trước chạm đất sau chân sau cùng bên bao nhiêu vòng; chọn cùng BACK để
-                                                                            # không khung nào hai chân bên kia cùng bị che
-LIFT = {"h": 6.0, "f": 9.0}                                                 # chân sau nhấc thấp hơn, cẳng khỏi dồn vào đùi
-BACK = {"h": -10.0, "f": -10.0}                                             # hai chân bên kia lùi lại so với lúc đứng, để khi đưa ra sau vẫn thấy rõ
+STRIDE, STANCE = 17.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
+LAG = 0.18                                                                  # chân trước chạm đất sau chân sau cùng bên bao nhiêu vòng
+LIFT = {"h": 14.0, "f": 13.0}                                               # nhấc cao: lúc hai chân đi ngang nhau vẫn thấy bàn chân bên kia ở dưới
+BACK = {"h": -11.0, "f": -10.0}                                             # hai chân bên kia lùi lại so với lúc đứng; bốn số này chọn cùng nhau để
+                                                                            # chân bên kia không khuất quá một khung trong 24 (bài kiểm test_pet)
 
 
 def _s(t, n=1.0, ph=0.0):
