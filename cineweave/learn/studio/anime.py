@@ -452,6 +452,9 @@ EAR_TRAGUS = ((0.05, 0.54), (0.20, 0.47), (0.17, 0.35))
 EAR_CONCHA = ((0.20, 0.61), (0.40, 0.61), (0.52, 0.46), (0.44, 0.30), (0.28, 0.24), (0.17, 0.36), (0.21, 0.47))
 
 
+# Tóc PHỦ lên tai: mảng tóc che đỉnh vành tai (hai ngọn lọn rủ xuống) và che mép trước, chỗ tai gắn vào đầu. Tai vẽ trọn một
+# vòng kín nằm trên tóc thì đọc thành một miếng dán; tai thật ló ra GIỮA các lọn tóc.
+EAR_TUCK = ((-0.4, 1.4), (1.5, 1.4), (1.5, 0.80), (1.05, 0.90), (0.80, 0.955), (0.50, 0.96), (0.25, 0.92), (0.05, 0.84), (-0.4, 0.80))
 EAR_SHOW = 0.55          # mặt ngoài vành tai phải quay về máy quay chừng này thì tai mới ló ra trên tóc; nhìn từ sau thì tóc che
 SKIN_ISLAND = 0.005   # đảo da sau tai, dưới dái tai, nhỏ hơn chừng này (đơn vị đầu vuông) thì phủ tóc
 GAP_FILL = 0.018      # phần tô lấp khe giữa mảng tóc trên đầu và gốc lọn tóc chỉ được lấn ra chừng này quanh mép vỏ tóc
@@ -479,6 +482,17 @@ def ear_shapes(H, xf, side):
     up = up + np.array([0.0, 0.0, -E["tilt"] * hlen])
     ph = math.radians(E["out"])
     back = np.array([side * math.sin(ph), 0.0, -math.cos(ph)]) * E["w"]
+    if E.get("tuck"):
+        # Hai trục của vành tai phải VUÔNG GÓC trong mặt phẳng tai. Trục dọc lấy theo bề mặt sọ (sọ nở ra phía trên) nên
+        # nghiêng so với trục ngang: vành tai bị xô lệch thành hình lá nhọn góc trên. Trực giao hoá, rồi ngả đỉnh tai ra
+        # sau `lean` độ bằng một phép quay trong mặt phẳng tai.
+        bh = back / np.linalg.norm(back)
+        up = p1 - p0
+        up = up - (up @ bh) * bh
+        uh = up / np.linalg.norm(up)
+        t_ = math.radians(E.get("lean", 12.0))
+        up = (uh * math.cos(t_) + bh * math.sin(t_)) * hlen
+        back = (bh * math.cos(t_) - uh * math.sin(t_)) * E["w"]
     nrm = np.cross(up, back)
     nrm = nrm / np.linalg.norm(nrm)
     if nrm[0] * side < 0:
@@ -491,6 +505,8 @@ def ear_shapes(H, xf, side):
     return dict(poly=so.poly(m(_loop(EAR_RIM))), helix=m(_spline(EAR_HELIX, 20)), anti=m(_spline(EAR_ANTI, 14)),
                 tragus=m(_spline(EAR_TRAGUS, 10)), concha=so.poly(m(_loop(EAR_CONCHA, 24))),
                 top=so.poly(m(np.array([[-0.2, 0.72], [1.2, 0.72], [1.2, 1.2], [-0.2, 1.2]]))),
+                tuck=so.poly(m(np.array(EAR_TUCK))) if E.get("tuck") else None,
+                tuck_sh=so.poly(m(np.array(EAR_TUCK) + (0.03, -0.09))) if E.get("tuck") else None,
                 side_z=float(xf.dir((side, 0.0, 0.0))[2]), front_z=float(xf.dir(nrm)[2]), out=xf.dir(nrm))
 
 
@@ -500,18 +516,30 @@ def draw_ear(art, er, L, hair_above=False, hide=None):
     g = er["poly"]
     if hide is not None and not hide.is_empty:               # tóc nằm trước tai (lọn tóc bên, tóc mái ở thái dương) che nó
         g = g.difference(hide).buffer(-0.003).buffer(0.003)
+    tuck = er.get("tuck")
+    if tuck is not None:
+        g = g.difference(tuck).buffer(-0.002).buffer(0.002)
     if g.is_empty or g.area < 2e-5:
         return
+    narrow = tuck is not None and (g.bounds[2] - g.bounds[0]) < 0.075
     art.fill(g, "skin", lw=LW["form"])
     if float(er["out"] @ L) < 0.05:                          # tai nằm ở phía khuất sáng của đầu
         art.shade(g, "skin", within=g)
-    if er["front_z"] > 0.18:
+    if er["front_z"] > 0.18 and narrow:
+        # nhìn gần thẳng mặt tai chỉ là một dải hẹp: một nét vành trong là đủ; nhồi cả ba nét vào thì thành nét đôi sát mép má
+        art.line(er["helix"], lw=LW["face"], clip=g.buffer(-0.004), taper=(0.35, 0.35), zone=(0.3, 0.3))
+    elif er["front_z"] > 0.18:
         art.shade(er["concha"], "skin", within=g)
         clip = g.buffer(-0.003)
+        if tuck is not None:
+            # rãnh vành tai: một dải bóng mảnh chạy theo vành ngoài (nét mảnh màu da chìm mất ở bản hoàn thiện)
+            art.shade(LineString(er["helix"]).buffer(0.0045), "skin", within=clip)
         art.line(er["helix"], lw=LW["detail"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
         art.line(er["anti"], lw=LW["face"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
         art.line(er["tragus"], lw=LW["face"], clip=clip, taper=(0.35, 0.35), zone=(0.3, 0.3))
-    if hair_above:                                           # tóc phủ phía trên đổ bóng xuống đỉnh vành tai
+    if hair_above and tuck is not None:                      # bóng của mảng tóc phủ: theo đúng hình các ngọn lọn, không phải một dải ngang
+        art.shade(er["tuck_sh"], "skin", within=g)
+    elif hair_above:                                         # tóc phủ phía trên đổ bóng xuống đỉnh vành tai
         art.shade(er["top"], "skin", within=g)
 
 
@@ -1591,6 +1619,8 @@ class Character:
 
         def draw_slot(name):
             hide = drawn.get("under_arm") if name == "A" else None
+            if name in ("A", "B") and drawn.get("far_out") is not None:
+                hide = drawn["far_out"] if hide is None else unary_union([hide, drawn["far_out"]])
             if hide is not None:
                 # Ngọn tóc sau ló ra ở khe giữa thân và mép dưới bắp tay đang giơ đọc thành một túm lông nách: giấu phần tóc
                 # nằm ngay dưới bắp tay đó.
@@ -1701,13 +1731,25 @@ class Character:
                     art.line(sd[c0_:c1_] + (sd[c0_:c1_] - ctr) * (0.9 * tt_ ** 1.4), lw=0.42, col="line_hair", taper=(0.1, 0.1), zone=(0.2, 0.5))
                 drawn["hair"] = unary_union([drawn["hair"], g] + ([k[0] for k in forks[id(l)][0]] if id(l) in forks else [])).buffer(0.0)
 
+        byaw_ = float(Xb.dir((0, 0, 1))[0])
+        if B.get("hair_in_far_shoulder") and abs(byaw_) > 0.38:
+            # Thân quay nghiêng: tóc sau lưng rủ xuống SAU vai xa, không xoè ra ngoài đường bao của vai và bắp tay bên đó.
+            far = min(arms, key=lambda a: a["S"][2])
+            S2, E2 = far["S"][:2], far["E"][:2]
+            u_ = (E2 - S2) / max(np.linalg.norm(E2 - S2), 1e-6)
+            sx = -1.0 if byaw_ < 0 else 1.0                  # vai xa nằm về phía này của khung
+            n_ = np.array([-u_[1], u_[0]]); n_ = n_ if n_[0] * sx > 0 else -n_
+            P_ = S2 + n_ * r0 * 0.85 - u_ * r0 * 0.6
+            zone = so.poly(np.array([P_, P_ + u_ * 3, P_ + u_ * 3 + n_ * 3, P_ + n_ * 3]))
+            drawn["far_out"] = zone
         if B.get("hair_clear_armpit"):
             for a in arms:
                 if a["top"] and a["lift"] > 0.5:
                     S2, E2 = a["S"][:2], a["E"][:2]
                     dn = np.array([0.0, -0.75])
-                    drawn["under_arm"] = so.poly(np.array([S2 - (E2 - S2) * 0.25, E2 + (E2 - S2) * 0.1, E2 + (E2 - S2) * 0.1 + dn,
-                                                           S2 - (E2 - S2) * 0.25 + dn]))
+                    z_ = so.poly(np.array([S2 - (E2 - S2) * 0.25, E2 + (E2 - S2) * 0.1, E2 + (E2 - S2) * 0.1 + dn,
+                                           S2 - (E2 - S2) * 0.25 + dn]))
+                    drawn["under_arm"] = unary_union([z_, drawn["under_arm"]]) if drawn.get("under_arm") is not None else z_
         draw_slot("A")
         # nét dựng: trục thân, đường vai, xương tay và khớp
         art.guide(P2(Xb(np.array([[0, 2.3, 0], [0, 4.7, 0]]))))
@@ -1809,7 +1851,8 @@ class Character:
                 rr = B["neck_r"]
                 uu = np.linspace(-1.5 * rr, 1.5 * rr, 41)
                 tq = np.clip((uu * sgn - 0.05 * rr) / rr, 0, 1.6)
-                vv = -0.020 * self.hs * np.clip(1 - (uu / rr) ** 2, 0, 1) - 0.34 * tq * tq       # mép bóng lượn dần xuống bên khuất
+                turn_ = abs(float(Xh.dir((0, 0, 1))[0]))
+                vv = -(0.020 + 0.028 * turn_) * self.hs * np.clip(1 - (uu / rr) ** 2, 0, 1) - 0.34 * tq * tq   # mép bóng lượn dần xuống bên khuất
                 low = P0[None, :] + nx[None, :] * uu[:, None] + ax[None, :] * vv[:, None]
                 sh_ = so.poly(np.vstack([low, [low[-1] + ax * 3.0, low[0] + ax * 3.0]])).intersection(neck)
                 art.shade(sh_, "skin", within=neck)
@@ -1820,6 +1863,17 @@ class Character:
             art.shade(neck, "skin")
             # bóng tầng hai sát dưới hàm: chỗ cổ gặp cằm khuất hẳn, tối hơn phần cổ còn lại
             art.shade(affinity.translate(jaw, -L[0] * 0.02, -0.075).intersection(neck), "skin", within=neck, tone="sh2")
+        fx_ = float(Xh.dir((0, 0, 1))[0])
+        if B.get("neck_scm") and abs(fx_) > 0.30:
+            # Đầu quay sang bên thì cơ ức đòn chũm nổi lên: một đường chéo từ sau tai xuống hõm cổ. Thiếu nó, cổ ở góc ba phần
+            # tư là một cái cột hai mép song song.
+            sg = 1.0 if fx_ > 0 else -1.0                    # phía mặt quay tới trên khung
+            ax_ = (nt[:2] - nb[:2]) / max(np.linalg.norm(nt[:2] - nb[:2]), 1e-6)
+            nx_ = np.array([ax_[1], -ax_[0]]) * (1.0 if ax_[1] >= 0 else -1.0)
+            rr_ = B["neck_r"]
+            a_, b_ = nt[:2] - nx_ * sg * rr_ * 0.72, nb[:2] + nx_ * sg * rr_ * 0.30
+            mid_ = (a_ + b_) / 2 - nx_ * sg * rr_ * 0.10
+            art.line(_spline(np.array([a_, mid_, b_]), 12), lw=LW["face"], clip=neck.buffer(-0.006), taper=(0.5, 0.2), zone=(0.3, 0.3))
         drawn["neck_top"] = neck.intersection(jaw.buffer(0.12))
         # khăn quàng: vòng quanh cổ
         art.fill(scarf_front, "scarf", lw=1.05)

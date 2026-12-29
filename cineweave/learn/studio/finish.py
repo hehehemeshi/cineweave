@@ -498,7 +498,7 @@ DEFAULT.update(lamp=None, rims=None, edge=0.0, lift=0.0, lift_col="#b7a6e8")
 # bên phải và xuống dưới; các đèn đường sau lưng chỉ cho một viền sáng mảnh ở mép phải.
 DUSK_LAMP = dict(DUSK, world="dusk_lamp", key_wash=0.0, warm=0.0, rim=0.0, soft=0.22,
                  lamp=dict(pos=NEAR_LAMP["pos"], d0=1.75, power=1.55, floor=0.16, gain=0.86, col="#ffb469"),
-                 rims=(((-0.74, 0.67), 0.55, "#ffd9a6", 0.0026), ((0.93, 0.36), 0.14, "#ffb877", 0.0018)), edge=0.6,
+                 rims=(((-0.74, 0.67), 0.55, "#ffd9a6", 0.0026),), edge=0.6,     # CHỈ mép quay về đèn lồng: viền sáng cả phía khuất đọc thành viền hình cắt
                  cast_edge=(1.5, 1.8))
 # Chiều tối, NGƯỢC SÁNG: không có đèn nào phía trước, nhân vật nằm trong ánh trời; đèn sau lưng bên phải cho mảng sáng
 # hẹp ở mép phải, đèn bên trái cho viền mảnh. Không đổ bóng thêm ở khâu ghép (bóng rơi về phía máy quay).
