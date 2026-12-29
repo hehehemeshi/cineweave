@@ -1329,7 +1329,12 @@ class Character:
                     # Đường ráp là đường GIAO của hai khối: đậm ở đầu nách (chỗ viền tay tách khỏi thân, một ngã ba chữ T) rồi
                     # mờ dần lên đỉnh vai, chỉ vẽ khoảng hai phần ba; vẽ kín cả cung thì lại thành một vòng tròn ở vai.
                     seam = seam if seam[0, 1] < seam[-1, 1] else seam[::-1]
-                    art.line(seam[:7], lw=0.7, taper=(0.1, 0.95), clip=g.buffer(-0.004), zone=(0.30, 0.45))
+                    if a.get("top") and B.get("top_seam"):
+                        # Tay giơ lên: khăn che mất khớp vai nên ống tay đọc như mọc từ cổ và bắp tay dài quá cỡ. Đường ráp vai
+                        # vẽ trọn cung, nét đậm: mắt thấy tay BẮT ĐẦU ở đầu vai.
+                        art.line(seam, lw=0.95, taper=(0.25, 0.45), clip=g.buffer(-0.004), zone=(0.30, 0.45))
+                    else:
+                        art.line(seam[:7], lw=0.7, taper=(0.1, 0.95), clip=g.buffer(-0.004), zone=(0.30, 0.45))
                 else:
                     art.line(seam, lw=LW["detail"], taper=(0.3, 0.3), clip=g.buffer(-0.004), zone=(0.30, 0.45))
 

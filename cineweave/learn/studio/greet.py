@@ -130,9 +130,11 @@ def pose_at(f):
 def gust(f):
     """Gió chiều nhẹ hơn cảnh turn; một cơn nhỏ lúc cô bé đứng chờ, một cơn lúc vẫy."""
     t = f / FPS
-    g = 0.26 + 0.12 * math.sin(2 * math.pi * t / 3.7 + 0.4) + 0.06 * math.sin(2 * math.pi * t / 1.31 + 1.1)
-    g += 0.22 * math.exp(-((f - 34) / 15.0) ** 2) + 0.14 * math.exp(-((f - 150) / 26.0) ** 2)
-    return min(max(g, 0.10), 0.80)
+    # Chiều lặng gió: gió nền gần bằng không để đuôi khăn và tóc RỦ THEO TRỌNG LỰC. Gió nền 0,26 thổi ngang giữ đuôi khăn
+    # nằm chéo 30-38 độ ở mọi khung, đọc thành khăn cứng không biết rơi. Chỉ còn hai cơn nhẹ cho tóc và khăn có nhịp.
+    g = 0.045 + 0.02 * math.sin(2 * math.pi * t / 3.7 + 0.4) + 0.012 * math.sin(2 * math.pi * t / 1.31 + 1.1)
+    g += 0.11 * math.exp(-((f - 34) / 15.0) ** 2) + 0.06 * math.exp(-((f - 150) / 26.0) ** 2)
+    return min(max(g, 0.02), 0.80)
 
 
 # ---- gắn phần riêng của cảnh vào bản riêng của turn.py
