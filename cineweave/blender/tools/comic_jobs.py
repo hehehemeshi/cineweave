@@ -1004,6 +1004,41 @@ RUNS["s3-3-e"] = [[
         "the saddle sits the small boy from Picture 2. The horse has exactly four legs." + PAIR, 896, 832),
 ]]
 
+# tranh giải thích CineWeave: một toà xưởng cắt lớp, mỗi phòng một khâu (không thuộc phim nào)
+XUONG = ("Using exactly the drawing style of this picture (realistic adventure comic, fine precise ink lines, hatching, naturalistic proportions, muted "
+         "colours), draw a completely different place as a wide picture: one room of an old film studio around the year 1930, seen straight from the front "
+         "like a stage set, level camera, the whole room in view, with a plain warm ochre plaster back wall, a wooden plank floor along the bottom edge and "
+         "one lit lamp with a green metal shade hanging from the ceiling. The lamp is the only light: it falls from above. ")
+XUONG_END = (" Nobody else is in the room. Every person has exactly two arms and two hands and naturalistic proportions, shown whole from head to feet. "
+             "No letters, no writing, no signs, no frame.")
+RUNS["xuong"] = [[
+    job("x_world", "bg_room", XUONG + "In the middle stands a big table with a model landscape on it: green hills, a river, a small stone castle and "
+        "tiny houses. A man of forty with a brown beard, rolled white shirt sleeves and a brown waistcoat leans over it and sets a small tower in place with "
+        "one hand. Blank maps of coasts hang on the wall." + XUONG_END, 960, 768),
+    job("x_vault", "bg_room", XUONG + "The back wall is filled from side to side with wooden card-catalogue drawers with brass handles. In the middle a "
+        "grey-haired woman in a dark blue dress stands behind a tall reading desk, both hands resting on one huge open leather book." + XUONG_END, 960, 768),
+    job("x_director", "bg_room", XUONG + "A stern woman of fifty with short black hair, in a dark red jacket, sits behind a heavy desk and presses a big "
+        "wooden rubber stamp down on a sheet of paper with one hand. One neat pile of paper lies at her left, one at her right." + XUONG_END, 960, 768),
+    job("x_writer", "bg_room", XUONG + "A thin young man with round glasses and a green cardigan sits at a long desk and writes with a pen, his head bent. "
+        "Eight separate sheets of paper lie side by side in a row along the desk, and crumpled paper balls lie on the floor." + XUONG_END, 960, 768),
+    job("x_editor", "bg_room", XUONG + "A woman of thirty with red hair tied up and a grey apron stands at a table and joins two long strips of paper end to "
+        "end with both her hands. A pair of scissors and a pot of glue stand on the table." + XUONG_END, 960, 768),
+    job("x_check", "bg_room", XUONG + "A bald man in a white work coat stands at a workbench and holds a big magnifying glass over a sheet of paper. On the "
+        "bench stand a brass balance scale and a wooden ruler. Round brass gauges hang on the wall." + XUONG_END, 960, 768),
+    job("x_readers", "bg_room", XUONG + "Two people sit apart in two armchairs, turned away from each other, each silently reading a stack of loose paper: "
+        "on the left an old man with a white moustache, on the right a young woman with a black bob haircut and a yellow dress." + XUONG_END, 960, 768),
+    job("x_board", "bg_room", XUONG + "A woman of thirty with a long brown braid and a blue smock stands at a tilted drawing board and draws with a pencil. "
+        "The wall behind her is covered with many small pinned sketches of castles, horses and faces in neat rows." + XUONG_END, 960, 768),
+    job("x_camera", "bg_room", XUONG + "An old film camera is fixed on a tall iron stand and looks straight down on a table with flat cut-out paper "
+        "figures of a knight, a dog and a castle. A young man with dark skin and a grey flat cap moves the paper knight with one hand." + XUONG_END, 960, 768),
+    job("x_sound", "bg_room", XUONG + "On the left a woman with curly hair and a purple dress stands reading from a sheet of paper before a big round old "
+        "microphone on a stand. On the right a man with a grey beard sits and plays a cello." + XUONG_END, 960, 768),
+    job("x_roof", "bg_gate", "Using exactly the drawing style of this picture, draw a completely different wide picture: only the roof of an old brick "
+        "film studio of about 1930, seen straight from the front at the height of the roof, level camera: a broad low dark slate roof that reaches from the "
+        "left edge to the right edge along the bottom, with a row of lit skylight windows, two brick chimneys with thin smoke and an old iron water tank, under "
+        "a calm deep blue evening sky with a few clouds. No people, no letters, no writing, no signs.", 1216, 512),
+]]
+
 
 def encode(path, box=None):
     """Ảnh mẫu dạng JPEG base64. Model chỉ nhìn ảnh mẫu ở cỡ khoảng 704x704 điểm, nên ảnh lớn hơn được thu nhỏ bớt
