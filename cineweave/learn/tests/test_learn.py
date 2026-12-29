@@ -1042,9 +1042,11 @@ class TestKeyDrawing(unittest.TestCase):
         k = self.k
         head = np.array([[300.0, 500.0], [520.0, 800.0]])
         self.assertTrue(np.allclose(k.pose_warp(head), head))              # mặt đã duyệt không bị xê dịch
+        ribs, hips = (k.pose_warp(np.array([[430.0, y]]))[0, 0] - 430 for y in (1150.0, 1540.0))
+        self.assertGreater(ribs, 15)                                       # lồng ngực giãn về phía tay giơ
+        self.assertLess(hips, -15)                                         # hông trụ nhô về phía kia: thân có đường cong
         belt = k.pose_warp(np.array([[274.0, 1330.0], [578.0, 1330.0]]))
-        self.assertGreater(belt[:, 0].mean(), 426 + 15)                    # hông đẩy về phía tay giơ
-        self.assertGreater(belt[1, 1] - belt[0, 1], 15)                    # đai nghiêng
+        self.assertGreater(belt[1, 1] - belt[0, 1], 25)                    # đai dốc xuống phía tay giơ, ngược với đường vai
 
     def test_hand_placed_light_stays_inside_its_shape(self):
         k = self.k

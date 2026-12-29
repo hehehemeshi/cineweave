@@ -506,6 +506,9 @@ python turn.py render --pass colour --jobs 4 --force
   mép quay về đèn; mặt giữ nguyên. Hình: `samples/anime_greet_keydraw_compare.jpg` (bản 18 so với bản thử),
   `samples/anime_greet_keydraw_f96.jpg`. Ba người chấm độc lập vẫn đánh trượt ở mức chiếu rạp, xếp mức truyền hình thường
   (`samples/anime_greet_keydraw_critic_report.md`). Người dùng CHƯA duyệt; chỉ có một khung, chưa có chuyển động.
+  Người dùng chọn "Theo nét bản B". Bản B2 (cùng khung): thân có đường cong (sườn phải giãn, hông trụ nhô trái, đai nghiêng),
+  tay giơ có mỏm vai, nách và khuỷu tù, tóc chia lọn gãy qua vai, bóng tiếp xúc của tóc, khăn, đai. Hình:
+  `samples/anime_greet_keydraw_compare_v2.jpg`, `samples/anime_greet_keydraw_f96_v2.jpg`. Vẫn CHƯA duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

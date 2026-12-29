@@ -17,3 +17,15 @@ Ba người chấm mới, mỗi người chỉ xem một bản, không biết b�
 Mắt, mũi, miệng, nét hàm, cổ, bóng dưới cằm; bảng màu tối và sáng hợp cảnh chiều; dáng vẫy đọc được ngay.
 
 Sau lần 3 đã sửa: nét vai bị mất, viền sáng dưới cằm, màu da quá đỏ. Bản cuối này chưa được chấm lại.
+
+# Bản B2 (sau khi người dùng chọn "Theo nét bản B")
+
+| Lần | Kết luận ở mức chiếu rạp | Mức đạt được | Mục mức 3 |
+|---|---|---|---|
+| 4 | Trượt | Truyền hình thường, khăn và màu gần mức khá | Tay giơ như ống gập |
+| 5 | Trượt | Truyền hình thường, khăn và đai gần mức khá | Tay giơ, thiếu mỏm vai |
+| 6 | Trượt | Truyền hình thường, mặt và màu gần mức khá | Gốc tay giơ loe như cánh |
+
+Sau lần 6 đã sửa: gốc tay, khuỷu, bóng tiếp xúc của tóc, khăn, đai; đai ôm vòng eo; bỏ mảng sáng ở cổ và hàm vì tóc che đèn.
+Bản cuối chưa được chấm lại. Còn lại: mái tóc và lọn tóc còn như giấy cắt; nút khăn như quả bóng; găng phẳng; mắt chưa cười
+theo miệng (mắt là phần người dùng đã duyệt nên chưa đụng); nét đều quá, chưa đậm ở chỗ chồng.

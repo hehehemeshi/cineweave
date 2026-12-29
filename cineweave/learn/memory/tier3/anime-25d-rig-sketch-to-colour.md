@@ -439,6 +439,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     sáng dưới cằm, chưa được chấm lại. Sai lầm trên đường làm: sợi tóc lẻ vẽ rời đọc thành vết xước; bề rộng mảng sáng đều
     tăm tắp đọc thành viền dịch chỗ chứ không phải ánh sáng (phải nở ở mặt ngửa lên, tắt ở chỗ lõm).
 
+74. **Khung vẽ tay bản B2 (2026-12-29; người dùng chọn "Theo nét bản B")**. Thứ đổi nhiều nhất là DÁNG, không phải nét: lồng ngực
+    đẩy về phía tay giơ, hông trụ nhô về phía kia và cao hơn, đai dốc ngược đường vai (`pose_warp`); trước đó hông đẩy nhầm về
+    phía tay giơ nên thân đứng như ma-nơ-canh. Tay giơ: đường trên vai lồi từ cổ tới giữa bắp tay, nách là đường cong vải nối
+    sườn lên mặt dưới tay (không phải góc vuông), bắp tay thon dần, khuỷu tù, cẳng tay ngả ra ngoài. Bóng tiếp xúc (`Sheet.cast`:
+    dịch hình phía trên theo hướng khuất đèn, cắt theo hình phía dưới, nhân tối) của tóc, khăn, nút, đai lên áo gỡ được cảm giác
+    giấy cắt xếp chồng. Sáng phải kiểm vật cản: mái tóc dày nằm giữa đèn và cổ thì cổ không có mảng sáng. Sai lầm trên đường
+    làm: khe tối giữa hai chân rộng đọc thành ống quần; vệt bóng tóc có giọt đọc thành kem chảy; lọn tóc vẽ rời phải có gốc
+    nhọn hoặc giấu dưới mảng khác. Ba người chấm mới trên ba bản liên tiếp vẫn đánh trượt mức chiếu rạp ("truyền hình thường"),
+    mục mức 3 còn một (tay giơ); bản cuối sửa thêm tay, bóng, đai sau lần chấm đó nên chưa được chấm lại.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
