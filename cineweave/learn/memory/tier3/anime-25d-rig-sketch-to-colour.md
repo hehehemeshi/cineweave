@@ -401,6 +401,22 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     hình học lộ liễu khác không" (cung tròn, góc nhọn, đường thẳng tắp); và năm lần chấm cùng một nhận định "các mảng cứng ghép
     lại" là dấu hiệu cách dựng (hai ống tay, vòng khăn, mảng tóc phẳng) chứ không phải từng mục.
 
+71. **Dựng lại tay, khăn, tóc (2026-12-29, bản 18; người dùng chọn "Dựng lại tay khăn tóc")**. Ba cách dựng thay cho ba
+    nhóm lỗi lặp lại qua năm lần chấm. (a) Ống tay áo là MỘT đa giác (`sleeve2`, hàm `sleeve`): mép ngoài bắp tay, góc khuỷu
+    bo bằng đường cong Bézier, mép ngoài cẳng tay; mép trong đi qua điểm gập thật (giao hai mép trong) rồi phồng một nếp chồng
+    ngay sau chỗ gập; phía nào của bắp tay quay xuống đất thì phía đó võng (đo bằng dấu của pháp tuyến trên khung, không gán
+    cứng "mép trong"); tay đưa ngang thì thêm một mảng dốc vai nối mép trên ống tay lên chân cổ. Hai ống ghép ở khuỷu luôn lộ
+    hai đoạn thẳng và một góc ghép, bo thế nào cũng đọc thành ống cứng. (b) Khăn: một mép chéo chạy quanh vòng khăn tách hai
+    lớp quấn và đổ dải bóng hẹp xuống lớp dưới (`_scarf_turn`); nút là vòng dải bo tròn hơi nghiêng với nếp chạy dọc theo
+    chiều quấn (đĩa tròn có nếp toả tâm đọc thành cái khuy); hai đầu khăn dài ngắn khác nhau chui ra dưới vòng dải. (c) Tóc
+    có bóng khối: tóc rủ là bức vách đứng nên xét pháp tuyến NGANG của lọn (xét pháp tuyến ở gốc thì lọn mọc trên đỉnh đầu
+    luôn "sáng"); phần lọn còn ôm sọ lấy ranh sáng-tối của chính vỏ tóc, và vỏ tóc được tô bóng bằng CÙNG ranh đó (khoét bóng
+    quanh gốc lọn thì gốc lọn tối nằm trên vỏ sáng: đầu lọn vuông, mép răng cưa); mảng bóng không thụt mép (thụt 0,004 để lại
+    một sợi màu sáng dọc mép lọn, đọc thành nét viền cam). Màu bóng của tóc trong `finish.DUSK_SET` có hệ số riêng: nhân màu
+    bóng chung ra gần đen, một mảng bóng khối lớn thành lỗ đen. Sai lầm trên đường làm: tô bóng cả lọn theo pháp tuyến gốc
+    (mảng tối vuông đầu); cắt tóc sau gáy bằng một đường ngang ở ngang cằm (thành tóc cắt bằng); kiểm thử cũ khẳng định
+    "không có nút khăn" phải viết lại theo thiết kế mới chứ không xoá.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

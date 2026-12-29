@@ -499,7 +499,7 @@ DEFAULT.update(lamp=None, rims=None, edge=0.0, lift=0.0, lift_col="#b7a6e8")
 DUSK_LAMP = dict(DUSK, world="dusk_lamp", key_wash=0.0, warm=0.0, rim=0.0, soft=0.22,
                  lamp=dict(pos=NEAR_LAMP["pos"], d0=1.75, power=1.55, floor=0.16, gain=0.86, col="#ffb469"),
                  rims=(((-0.74, 0.67), 0.55, "#ffd9a6", 0.0026),), edge=0.6,     # CHỈ mép quay về đèn lồng: viền sáng cả phía khuất đọc thành viền hình cắt
-                 cast_edge=(1.5, 1.8))
+                 cast_edge=(1.5, 1.8), cast_soft=0.8)
 # Chiều tối, NGƯỢC SÁNG: không có đèn nào phía trước, nhân vật nằm trong ánh trời; đèn sau lưng bên phải cho mảng sáng
 # hẹp ở mép phải, đèn bên trái cho viền mảnh. Không đổ bóng thêm ở khâu ghép (bóng rơi về phía máy quay).
 DUSK_BACK = dict(DUSK, key_wash=0.0, warm=0.25, rim=0.0, soft=0.16, cast=0.0, wrap=0.22, wrap_lit=0.0,
@@ -520,7 +520,10 @@ DUSK_SET = dict(lit=(0.97, 0.84, 0.69), shade=(0.56, 0.56, 0.82), line=(0.60, 0.
                 # bóng trên da giữ sắc hồng (xanh tím đậm trên mặt đọc thành vết bầm); bóng của vải xanh vẫn là xanh
                 shade_keys=dict(skin=(0.72, 0.64, 0.78), blush=(0.80, 0.66, 0.76), scarf=(0.70, 0.76, 0.82),
                                 mitt=(0.70, 0.76, 0.82), white=(0.72, 0.72, 0.90), trim=(0.68, 0.67, 0.88),
-                                mouth=(0.74, 0.62, 0.74), tongue=(0.78, 0.66, 0.78)),
+                                mouth=(0.74, 0.62, 0.74), tongue=(0.78, 0.66, 0.78),
+                                # bóng của tóc nâu: giữ ấm và sáng hơn mặc định. Nhân màu bóng chung thì ra gần đen, là tông tối
+                                # nhất cả khung, và một mảng bóng khối lớn trên tóc thành cái lỗ đen.
+                                hair=(0.80, 0.70, 0.84)),
                 keep=("glint", "iris_glow"))
 
 
@@ -642,10 +645,17 @@ def composite(ch_rgba, art, cam, f, cam0=None, light2=None, opts=None):
                     w = m * get(k)
                     if not w.any():
                         continue
+                    if o.get("cast_soft"):
+                        # Mặt nạ chất liệu và tông là nhị phân theo điểm ảnh: bóng đổ dừng ở ranh của chúng theo bậc thang
+                        # trong khi nét vẽ của Blender đã khử răng cưa. Làm mềm ranh nửa điểm ảnh.
+                        w = m * _blur(get(k).astype(np.float32), o["cast_soft"])
+                        t0s = _blur((tone == 0).astype(np.float32), o["cast_soft"])
+                    else:
+                        t0s = (tone == 0)
                     if deep:
                         C = _mix(C, C * ratio(k, 0.55), w * o["deep"])
                     else:
-                        C = _mix(C, C * ratio(k), w * (tone == 0) * o["cast"])
+                        C = _mix(C, C * ratio(k), w * t0s * o["cast"])
 
     # ---- 3. bóng mềm chồng lên bóng cel: tối và lạnh dần về mép khuất sáng và về phía dưới khung
     d2 = 0.020 * Hh

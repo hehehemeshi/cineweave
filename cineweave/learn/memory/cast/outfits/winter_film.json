@@ -172,27 +172,36 @@
    [
     4.808,
     0.02,
-    0.222,
-    0.211,
-    0.2
+    0.204,
+    0.194,
+    0.184
    ],
    [
     4.824,
     0.02,
-    0.163,
-    0.155,
-    0.147
+    0.146,
+    0.139,
+    0.132
    ]
   ],
   "scarf_tails": [
    {
     "at": [
      -0.15,
-     4.706,
-     0.205
+     4.62,
+     0.215
     ],
-    "len": 0.86,
+    "len": 0.84,
     "w": 0.25
+   },
+   {
+    "at": [
+     -0.07,
+     4.6,
+     0.225
+    ],
+    "len": 0.36,
+    "w": 0.21
    }
   ],
   "scarf_tilt": -0.08,
@@ -299,14 +308,21 @@
    "plain": true
   },
   "scarf_knot": {
-   "kind": "wrap",
+   "kind": "knot",
+   "shape": "band",
    "at": [
-    -0.14,
-    4.666,
-    0.22
+    -0.135,
+    4.632,
+    0.225
    ],
+   "r": [
+    0.098,
+    0.06,
+    0.06
+   ],
+   "tilt": -12.0,
    "tail": 0,
-   "tilt": -16
+   "cast": true
   },
   "drag_folds": true,
   "scarf_open": true,
@@ -317,12 +333,17 @@
    0.58,
    0.4
   ],
-  "tail_fringe_plumb": true
+  "tail_fringe_plumb": true,
+  "scarf_turn": {
+   "y": 4.715,
+   "amp": 0.06,
+   "phase": 35.0
+  }
  },
  "notes": [
   "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
  ],
- "version": 8
+ "version": 9
 }

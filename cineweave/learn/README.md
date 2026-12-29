@@ -491,6 +491,13 @@ python turn.py render --pass colour --jobs 4 --force
   bỏ cung ráp vai trọn vòng (`top_seam` tắt), bo góc khuỷu (`elbow_round`), sọc khăn vuông góc mép dải tại chỗ
   (`tail_wave` 0). Bản 17 chưa được chấm lại. Năm lần chấm đều trượt: sửa từng mục không làm đổi nhận định chung.
   Video trong `samples/` vẫn là bản 7.
+  Người dùng chọn "Dựng lại tay khăn tóc" (dựng lại cách dựng, thôi sửa từng mục). Bản 18: ống tay áo MỘT mảnh (`sleeve2`:
+  dốc vai nối lên chân cổ, khuỷu bo có khối, nếp chồng ở mặt trong khuỷu, vải võng phía quay xuống đất, cổ tay áo rộng hơn);
+  khăn quấn hai lớp (`scarf_turn`), nút là một vòng dải quấn ngang bó khăn (`scarf_knot.shape = band`), hai đầu khăn dài
+  ngắn khác nhau, mép trên vòng khăn ôm cổ; tóc có BÓNG KHỐI (`hair.form_shadow`): một ranh sáng-tối liền chạy qua vỏ tóc
+  và các lọn, tóc rủ ở phía khuất đèn mang tông bóng, màu bóng tóc trong cảnh chiều tối ấm và sáng hơn (không còn gần đen),
+  tóc sau gáy ở phía vai xa rủ chéo vào khăn. Hình: `samples/anime_greet_v18_progress.jpg` (bản 17 so với 18),
+  `samples/anime_greet_v18_critic_*`. Người dùng CHƯA duyệt bản nào từ 8 đến 18.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

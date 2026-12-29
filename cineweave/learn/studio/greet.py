@@ -133,7 +133,7 @@ def gust(f):
     # Chiều lặng gió: gió nền gần bằng không để đuôi khăn và tóc RỦ THEO TRỌNG LỰC. Gió nền 0,26 thổi ngang giữ đuôi khăn
     # nằm chéo 30-38 độ ở mọi khung, đọc thành khăn cứng không biết rơi. Chỉ còn hai cơn nhẹ cho tóc và khăn có nhịp.
     g = 0.045 + 0.02 * math.sin(2 * math.pi * t / 3.7 + 0.4) + 0.012 * math.sin(2 * math.pi * t / 1.31 + 1.1)
-    g += 0.11 * math.exp(-((f - 34) / 15.0) ** 2) + 0.06 * math.exp(-((f - 150) / 26.0) ** 2)
+    g += 0.045 * math.exp(-((f - 34) / 15.0) ** 2) + 0.05 * math.exp(-((f - 150) / 26.0) ** 2)
     return min(max(g, 0.02), 0.80)
 
 

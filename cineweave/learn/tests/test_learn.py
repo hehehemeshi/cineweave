@@ -902,10 +902,44 @@ class TestGreetShot(unittest.TestCase):
         scarf_top = max(pts[:, 1].max() for col, pts in fills if col == "scarf")
         self.assertGreater(float(neck[:, 1].max()), scarf_top + 0.02)
 
+    def test_raised_sleeve_is_one_piece_and_hair_has_a_form_shadow(self):
+        g = self.greet
+        C = g.character()
+        self.assertTrue(C.B.get("sleeve2"))
+        self.assertIsNotNone(C.H.hair.get("form_shadow"))
+        art, _ = g.art_at(96)
+        shades = [np.asarray(i["pts"]) for i in art.items if i["k"] == "shade" and i["col"] == "hair" and i["tone"] == "sh"]
+        fills = [np.asarray(i["pts"]) for i in art.items if i["k"] == "fill" and i["col"] == "hair"]
+
+        def area(p):
+            x, y = p[:, 0], p[:, 1]
+            return 0.5 * abs(float(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))))
+        big = max(area(p) for p in shades)
+        self.assertGreater(big, 0.04)                                     # một mảng bóng lớn, không chỉ các dải mảnh dọc lọn
+        # bóng khối nằm ở phía KHUẤT đèn (đèn ở trên bên trái): các mảng bóng lớn ở bên phải mặt nhiều hơn bên trái rõ rệt
+        # (bên trái vẫn có bóng: các lọn rủ sau lưng, dưới bóng của đầu)
+        face = max((np.asarray(i["pts"]) for i in art.items if i["k"] == "fill" and i["col"] == "skin"), key=area)
+        cx = float(face[:, 0].mean())
+        bigs = [p for p in shades if area(p) > 0.01]
+        left = sum(area(p) for p in bigs if p[:, 0].mean() < cx)
+        right = sum(area(p) for p in bigs if p[:, 0].mean() > cx)
+        self.assertGreater(right, left * 1.2)
+        self.assertTrue(fills)
+        # bóng tóc trong cảnh chiều tối không gần đen: sáng hơn nét viền rõ rệt
+        pal = g.B.palette()
+        lum = lambda h: sum(int(h.lstrip("#")[i:i + 2], 16) * w for i, w in zip((0, 2, 4), (0.299, 0.587, 0.114)))
+        self.assertGreater(lum(pal["hair"][1]), 43)
+
     def test_scarf_end_comes_out_from_under_a_wrap_and_the_raised_arm_drags_the_coat(self):
         g = self.greet
         C = g.character()
-        self.assertEqual(C.B["scarf_knot"]["kind"], "wrap")               # không còn cục nút tròn
+        # nút khăn là một VÒNG DẢI quấn ngang bó khăn (không phải cục nút tròn), hai đầu khăn dài ngắn khác nhau chui ra từ đó
+        self.assertEqual((C.B["scarf_knot"]["kind"], C.B["scarf_knot"]["shape"]), ("knot", "band"))
+        self.assertGreater(C.B["scarf_knot"]["r"][0], C.B["scarf_knot"]["r"][1] * 1.4)
+        tails = C.B["scarf_tails"]
+        self.assertEqual(len(tails), 2)
+        self.assertGreater(tails[0]["len"], tails[1]["len"] * 1.8)
+        self.assertIn("scarf_turn", C.B)                                  # vòng khăn có hai lớp chồng nhau
         seen = []
         orig = type(g.art_at(1)[0]).line
 
