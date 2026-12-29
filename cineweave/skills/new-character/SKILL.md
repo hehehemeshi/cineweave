@@ -78,10 +78,12 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
 - Legs: hind knee forward and hock back, front leg nearly straight when standing. `bones` a little longer than the distance from joint to ankle,
   or the leg goes stiff; much longer and the animal crouches. The two far legs take a darker colour (`far`).
 - Thigh outline: `fade` lets it appear gradually on the trunk. Without it the leg looks glued on; a fade that is too long loses the haunch.
-- `belly: [x, y, r]` in the sitting (and standing) pose closes the hole between trunk and thigh. `Sheet.weld` in `ink.py` fills the sharp
-  corner where a leg leaves the trunk; give it `avoid="tat"` so it never paints over a white sock.
+- `belly: [x, y, r]` in the sitting (and standing) pose closes the hole between trunk and thigh. In `sit` give the first `spine` disc almost the
+  radius of the thigh, or the back shows a step where they meet.
+- `Sheet.weld` in `ink.py` rounds the hollow where a leg leaves the trunk and redraws the shared outline in one stroke. It takes a hollow
+  whole or not at all; a weld cut off by a window leaves a notch that flashes for one frame.
 - Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.
-- Walk: hind foot, then the front foot of the same side, a quarter cycle apart; a foot on the ground moves back at constant speed.
+- Walk: hind foot, then the front foot of the same side 0.18 of a cycle later (`LAG`, chosen so that both far legs are never hidden at once); a foot on the ground moves back at constant speed.
   `STRIDE` and the length of the action give the speed at which a background must scroll: 2 x STRIDE units per 0.64 of a cycle.
 
 ## 6. Build, look, gate
