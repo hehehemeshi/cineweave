@@ -393,6 +393,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     viền đều: bỏ, chỉ giữ mép quay về đèn. Tóc sau xoè ra ngoài vai xa khi thân quay: giấu phần nằm ngoài mép ngoài của bắp
     tay bên xa.
 
+70. **Sau lần chấm năm (bản 17): sửa từng mục đổi lỗi này lấy lỗi kia**. Lần chấm năm trượt bản 16 và gọi tên ba thứ do bản 14-15
+    sinh ra: đường ráp vai vẽ trọn cung (để thấy tay bắt đầu ở vai) cộng với chỏm tròn của ống tay thành "vai quả cầu" (mức 3);
+    góc ghép khuỷu 0,93 thành "nếp gấp giấy nhọn"; sọc khăn song song với mép cuối nhưng mép cuối lại lệch với hai mép dọc vì dải
+    còn xoay 24° quanh sống. Gỡ: cung ráp vai chỉ vẽ một đoạn, góc khuỷu bo bán kính 0,03, dải không xoay khi lặng gió và mỗi sọc
+    vuông góc với mép dọc ngay tại chỗ nó nằm. Bài học: mỗi sửa đổi trên hình phải được xem lại bằng câu hỏi "nó có tạo ra một
+    hình học lộ liễu khác không" (cung tròn, góc nhọn, đường thẳng tắp); và năm lần chấm cùng một nhận định "các mảng cứng ghép
+    lại" là dấu hiệu cách dựng (hai ống tay, vòng khăn, mảng tóc phẳng) chứ không phải từng mục.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

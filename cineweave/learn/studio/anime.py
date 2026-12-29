@@ -1285,7 +1285,8 @@ class Character:
                         reach = min(1.0 / max(bis @ nU, 0.55), 1.55) * B["elbow_mitre"]
                         tip = E2 + bis * r1 * reach
                         wedge = so.poly(np.array([E2 - bis * r1 * 0.3, E2 + nU * r1 + uS * r1 * 0.15, tip, E2 + nF * r1 + uW * r1 * 0.15]))
-                        g = unary_union([g, wedge.buffer(-0.010).buffer(0.010, 8)])
+                        rd_ = B.get("elbow_round", 0.010)      # khuỷu là một KHỐI có góc được bo, không phải nếp gấp giấy nhọn
+                        g = unary_union([g, wedge.buffer(-rd_).buffer(rd_, 8)])
                     elif bend > 0.12:
                         tip = E2 + o * r1 * (1.0 + ep * min(bend * 1.6, 1.0))
                         wedge = so.poly(np.array([tip, E2 + uS * r1 * 1.25 + o * r1 * 0.80, E2 - o * r1 * 0.2,
@@ -1723,7 +1724,7 @@ class Character:
                     b0, b1 = int(len(sp) * 0.50), int(len(sp) * (0.86 - 0.05 * (i % 2)))
                     art.line(left[b0:b1] + (right[b0:b1] - left[b0:b1]) * q2, lw=0.36, col="line_hair", clip=g.buffer(-0.004),
                              taper=(0.15, 0.15), zone=(0.30, 0.45))
-                if l["kind"] == "back" and self.locks.index(l) % 4 == 1:        # sợi tóc bay lẻ: một nét mảnh tách khỏi lọn
+                if l["kind"] == "back" and self.locks.index(l) % 4 == 1 and hide is None:   # sợi tóc bay lẻ: một nét mảnh tách khỏi lọn
                     c0_, c1_ = int(len(sp) * 0.45), int(len(sp) * 0.92)
                     sd = left if self.locks.index(l) % 8 == 1 else right
                     ctr = P2(sp)[c0_:c1_]
@@ -1980,6 +1981,8 @@ class Character:
             sd_ = (left[-1] - right[-1]) / max(np.linalg.norm(left[-1] - right[-1]), 1e-6)
         for f in (0.80, 0.90):
             k = int(f * (n - 1))
+            if self.B.get("tail_smooth"):                    # sọc dệt vuông góc với mép dọc của dải NGAY TẠI chỗ nó nằm
+                sd_ = (left[k] - right[k]) / max(np.linalg.norm(left[k] - right[k]), 1e-6)
             if abs(math.cos(th[k])) > 0.45:
                 mid_, hl_ = (left[k] + right[k]) / 2, np.linalg.norm(left[k] - right[k]) * 0.6
                 art.line(np.vstack([mid_ + sd_ * hl_, mid_ - sd_ * hl_]), lw=2.2, col="scarf_stripe", taper=(1, 1), clip=g.buffer(-0.006))

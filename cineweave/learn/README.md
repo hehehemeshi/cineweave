@@ -469,7 +469,7 @@ python turn.py render --pass colour --jobs 4 --force
   `greet.py`), nếp dồn quanh đai (`belt_gathers`), nếp khuỷu dài ngắn khác nhau (`fold_film`), đuôi khăn rủ yên (`tail_flip`,
   `tail_wave`), cằm hạ khi mở miệng (`face.film.jaw_drop`), mi mắt nhắm dày (`eye.lash_closed`), mày thả lỏng khi cười
   (`brow_tilt`), găng trơn (`mitt.plain`). Số đo cổ lộ ra nay tính tới mép TRƯỚC của khăn và có cả cận trên. Bảng so:
-  `samples/anime_greet_v16_progress.jpg` (bản 15 so với 16). Người chấm độc lập chấm lại bản 10 và VẪN đánh trượt (25 lỗi,
+  `samples/anime_greet_v17_progress.jpg` (bản 15 so với 17). Người chấm độc lập chấm lại bản 10 và VẪN đánh trượt (25 lỗi,
   `samples/anime_greet_v10_critic_report.md`); bản 11 sửa thêm đai (`belt_front_band`), sọc khăn, cổ găng, hàm, mắt nhắm.
   Lỗi nặng còn lại là lỗi của cách dựng: khuỷu là hai ống chồng nhau, khăn là vòng cộng dải rời, tóc ghim vào vai, mặt 3/4
   phẳng. Người dùng chọn "Sửa tiếp từng mục"; bản 12 và 13: khuỷu liền khi cẳng tay vòng ra sau thân (`elbow_through`), nếp
@@ -477,7 +477,7 @@ python turn.py render --pass colour --jobs 4 --force
   có chi tiết (`button_detail`, `buckle_prong`), một đầu khăn, bóng cổ lượn cong (`neck_round`), mép bóng đổ mềm
   (`cast_edge` trong `finish.DUSK_LAMP`). Lần chấm độc lập thứ ba trên bản 13 vẫn trượt chuẩn điện ảnh (21 lỗi,
   `samples/anime_greet_v13_critic_report.md`), nhận định nhích lên "dựng hình sạch cỡ TV, mặt nhìn thẳng ổn". Hai bảng hình
-  và câu hỏi cho người chấm ngoài: `samples/anime_greet_v16_critic_*`, `samples/anime_greet_critic_prompt.md`. Người dùng chọn
+  và câu hỏi cho người chấm ngoài: `samples/anime_greet_v17_critic_*`, `samples/anime_greet_critic_prompt.md`. Người dùng chọn
   "Tay giơ và khăn"; bản 14: vòng khăn thu còn 0,76 bề ngang để ôm cổ (lộ dốc vai), đường ráp vai vẽ trọn cho tay giơ
   (`top_seam`), gió nền của `greet.gust` hạ gần về không để đuôi khăn và tóc rủ theo trọng lực, đuôi khăn chuyển sang bên
   kia ngực. Người chấm độc lập lần bốn vẫn đánh trượt bản 14 (25 mục, lần đầu không còn mục mức 3:
@@ -486,6 +486,10 @@ python turn.py render --pass colour --jobs 4 --force
   (`elbow_mitre`), giấu tóc dưới nách tay giơ (`hair_clear_armpit`); Người dùng chọn tiếp "Khung nghiêng và tóc"; bản 16: hai trục vành tai
   trực giao (`head.ear.tuck`, `lean`), đỉnh tai dưới tóc, tai hẹp chỉ một nét, viền sáng tóc chỉ ở mép quay về đèn
   (`finish.DUSK_LAMP.rims`), tóc sau trong đường bao vai xa (`hair_in_far_shoulder`), bóng cằm cong khi đầu quay.
+  Người chấm độc lập lần năm VẪN đánh trượt bản 16 (25 mục, lại có một mục mức 3: vai tay giơ như quả cầu;
+  `samples/anime_greet_v16_critic_report.md`); ba mục là do chính các sửa đổi của bản 14-15 gây ra. Bản 17 gỡ ba mục đó:
+  bỏ cung ráp vai trọn vòng (`top_seam` tắt), bo góc khuỷu (`elbow_round`), sọc khăn vuông góc mép dải tại chỗ
+  (`tail_wave` 0). Bản 17 chưa được chấm lại. Năm lần chấm đều trượt: sửa từng mục không làm đổi nhận định chung.
   Video trong `samples/` vẫn là bản 7.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
