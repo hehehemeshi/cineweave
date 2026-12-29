@@ -79,7 +79,8 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
   or the leg goes stiff; much longer and the animal crouches. The two far legs take a darker colour (`far`).
 - Thigh outline: `fade` lets it appear gradually on the trunk. Without it the leg looks glued on; a fade that is too long loses the haunch.
 - `belly: [x, y, r]` in the sitting (and standing) pose closes the hole between trunk and thigh. In `sit` give the first `spine` disc almost the
-  radius of the thigh, or the back shows a step where they meet.
+  radius of the thigh, or the back shows a step where they meet. `hind.bones_sit` shorter than `bones` drops the knee, and `fade_sit` starting above
+  the thigh lets its whole arc show: without them the sitting hind leg is a straight post beside the front legs.
 - `Sheet.weld` in `ink.py` rounds the hollow where a leg leaves the trunk and redraws the shared outline in one stroke. It takes a hollow
   whole or not at all; a weld cut off by a window leaves a notch that flashes for one frame.
 - Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.

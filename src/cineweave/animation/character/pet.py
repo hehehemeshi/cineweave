@@ -13,6 +13,7 @@ Khoá trong "pet" (toạ độ theo tờ mẫu, mặt đất ở y = 414):
                      feet {"front": x, "hind": x}, chin [x, y] vị trí cằm, belly [x, y, r] (tuỳ chọn) bụng xệ che khe giữa hai cặp chân lúc ngồi, tail {"at": [x, y], "angle": độ, "curl": độ}
     front, hind      chân: "bones" [đoạn trên, đoạn dưới], "r" [bán kính gốc, giữa, cổ chân], "sock" cao độ phần lông chân khác màu, "fade" và "fade_sit"
                      [y0, y1] tính từ gốc chân: trong khoảng này nét viền đùi hiện dần trên thân
+                     "bones_sit" (tuỳ chọn) đoạn chân lúc ngồi: ngắn hơn thì gối hạ xuống, đùi thành một vòng cung thay vì cột thẳng
     tail             "length", "r" [gốc, chóp], "tip" (tỉ lệ chóp khác màu), "rings" số vằn
     marks            đốm hay vằn trên thân, theo chỗ trên xương sống: {"at": [u 0..1, v -1..1], "r": [rx, ry], "fill": màu}
     collar           {"at": u, "fill": màu, "tag": màu}
@@ -96,7 +97,7 @@ class Pet:
     def leg_discs(self, leg):
         """Chân thành một chuỗi đĩa: gốc, gối, cổ chân, bàn chân."""
         g = self.d[leg["kind"]]
-        l1, l2 = g["bones"]
+        l1, l2 = (_mix(u, v, leg["sit"]) for u, v in zip(g["bones"], g.get("bones_sit", g["bones"])))
         foot = leg["foot"]
         toe, heel, ankle = (_turn(foot + np.array(p), foot + (9.0, 0.0), leg["tilt"]) for p in ((8.0, -8.6), (-1.0, -9.2), (g.get("ankle", -2.0), -18.0)))
         knee = ink.bend(leg["top"], ankle, l1, l2, 1.0 if leg["kind"] == "hind" else -1.0)
@@ -135,7 +136,7 @@ class Pet:
                 s.weld([into, name], (x0 - 75, y0 - 90, x0 + r, f[1] + 16), 14.0, self.pal[fur], lambda x, y: (x < at(y)) & (y < f[1] - _mix(20.0, -16.0, leg["sit"])), ink.LIMB, wipe=True)
                 both = s._clip(np.s_[:, :], [into, name])                   # bóng đùi vẽ sau cùng, chỉ nằm sát viền ngoài, không vắt ngang qua thân lúc ngồi
                 y = np.arange(s.h)[:, None] / s.q + s.box[1]                # và thon dần tới kheo
-                deep = 7.0 * np.sqrt(np.clip((y0 + r * _mix(0.95, 3.0, leg["sit"]) - y) / (0.6 * r), 0, 1))
+                deep = 7.0 * np.clip((y0 + r * _mix(0.95, 3.0, leg["sit"]) - y) / (0.8 * r), 0, 1)
                 s.zones["mep"] = (both & (ndimage.distance_transform_edt(both) < deep * s.q) & (s.rgb.sum(-1) > 330), np.s_[:, :])
                 s.blob(whole, line=0, clip="mep", shade=tone)
         f = leg["foot"]
@@ -144,9 +145,10 @@ class Pet:
             s.brush(_turn(p, f + (9.0, 0.0), leg["tilt"]), [0.9, 1.9, 2.0])
 
     def _torso(self, s, discs, b, whole):
-        ahead = np.clip((b["legs"]["fn"]["top"][0] - 2.0 - whole[:, 0]) / 26.0, 0, 1)                      # bóng bụng thon lại rồi hết trước khi tới ngực
+        ahead = np.clip((b["legs"]["fn"]["top"][0] - 2.0 - whole[:, 0]) / 34.0, 0, 1)
+        ahead = ahead * ahead * (3 - 2 * ahead)                             # bóng bụng thon lại rồi hết trước khi tới ngực
         s.blob(whole, self.pal["fur"], line=0, name="than", shade=[(self.pal["fur_shade"], 0.0, -8.0, ahead)])
-        s.area(ink.ellipse(b["chin"] + (-4.0, 0.0), (44.0, 15.0), b["turn"]), fill=self.pal["fur_shade"], line=0, clip="than")      # đầu đổ bóng xuống cổ và ngực
+        s.area(ink.ellipse(b["chin"] + (-4.0, 0.0), (46.0, 15.0), b["turn"] + 15.0), fill=self.pal["fur_shade"], line=0, clip="than")      # đầu đổ bóng xuống cổ và ngực
         i = lambda u: int(np.clip(u, 0, 1) * (len(discs) - 1))
         way = np.gradient(discs[:, :2], axis=0)
         way /= np.linalg.norm(way, axis=1)[:, None] + 1e-9
