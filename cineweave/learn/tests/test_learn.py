@@ -1019,6 +1019,36 @@ class TestGreetShot(unittest.TestCase):
         self.assertTrue(all(set(r["regions"]) <= set(review.REGIONS) for r in review.history()))
 
 
+class TestPencilSketch(unittest.TestCase):
+    """Phác chì (studio/sketch.py): nét có lực tay, gạch bóng không tràn, dáng cong trơn."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        import sketch
+        cls.k = sketch
+
+    def test_stroke_lifts_at_both_ends(self):
+        P = self.k.Paper()
+        P.line("200,400 500,400 800,400", 6, .9, (.3, .3), wob=0)
+        ss = self.k.SS
+        width = [int((P.g[:, x * ss] > .2).sum()) for x in (215, 500, 785)]
+        self.assertGreater(width[1], width[0])
+        self.assertGreater(width[1], width[2])
+
+    def test_hatching_stays_inside_the_clip_shape(self):
+        P, ss = self.k.Paper(), self.k.SS
+        P.hatch("200,300! 700,300! 700,700! 200,700!", clip="200,300! 450,300! 450,700! 200,700!")
+        self.assertGreater(P.g[310 * ss:690 * ss, 210 * ss:440 * ss].max(), .1)
+        self.assertLess(P.g[:, 460 * ss:].max(), .02)
+
+    def test_pose_curve_has_no_kink(self):
+        y = np.arange(860.0, 1920.0, 4)
+        x = self.k.body_warp(np.stack([np.full_like(y, 480), y], 1))[:, 0]
+        self.assertLess(np.abs(np.diff(x, 2)).max(), .12)                  # không gãy khúc cùng độ cao trên mọi nét
+        self.assertGreater(x[y == 1080][0] - x[y == 1500][0], 40)          # lồng ngực và hông lệch hai phía
+
+
 class TestKeyDrawing(unittest.TestCase):
     """Khung khoá vẽ tay (studio/keydraw.py): đường viền đặt điểm bằng mắt, mặt lấy từ bộ khung."""
 

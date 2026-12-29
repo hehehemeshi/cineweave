@@ -448,6 +448,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     làm: khe tối giữa hai chân rộng đọc thành ống quần; vệt bóng tóc có giọt đọc thành kem chảy; lọn tóc vẽ rời phải có gốc
     nhọn hoặc giấu dưới mảng khác. Ba người chấm mới trên ba bản liên tiếp vẫn đánh trượt mức chiếu rạp ("truyền hình thường"),
     mục mức 3 còn một (tay giơ); bản cuối sửa thêm tay, bóng, đai sau lần chấm đó nên chưa được chấm lại.
+75. **Phác chì trước, màu sau (2026-12-29; người dùng bác B2: "gớm chết này mà đòi pair với yourname à. Vẽ lại sketch trc
+    đã")**. Màu và đổ bóng che lỗi hình của chính mình; đưa bản màu khi hình chưa đứng được là đi ngược thứ tự. Phác bằng
+    `studio/sketch.py`, không mượn hình của bộ khung cũ. Những thứ đổi được nhận định "ống ghép lại" nhiều nhất:
+    (a) tay giơ có nếp gập ở trong khuỷu THẤP hơn vai rõ rệt, bắp tay vồng qua nếp, khuỷu hai góc chứ không phải chữ U;
+    (b) bàn tay năm ngón: rễ ngón cao dần tới ngón giữa, ngón út và áp út hơi gập vào, cả bàn nghiêng ra ngoài so với cẳng
+    tay, lòng bàn tay dài gần bằng ngón giữa; (c) tay đút túi: vẽ cẳng tay TRƯỚC đai, miệng túi là một khe chéo cắt ngang gấu
+    tay, dưới khe chỉ có khối khớp ngón đội vải; vẽ thành túi có viền kín thì đọc ra cái bao treo ở cổ tay; (d) hông đẩy lệch
+    bằng một hàm cong trơn (PCHIP), nội suy thẳng để lại gãy khúc cùng độ cao trên mọi nét; (e) mái tóc: mọi lọn đi từ một
+    đường ngôi ngắn, chân nhẹ ngọn đậm; chân rải đều theo hàng ngang đọc ra rèm. Khi người dùng đã bác, không so với tên
+    phim nào nữa.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

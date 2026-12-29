@@ -508,7 +508,9 @@ python turn.py render --pass colour --jobs 4 --force
   (`samples/anime_greet_keydraw_critic_report.md`). Người dùng CHƯA duyệt; chỉ có một khung, chưa có chuyển động.
   Người dùng chọn "Theo nét bản B". Bản B2 (cùng khung): thân có đường cong (sườn phải giãn, hông trụ nhô trái, đai nghiêng),
   tay giơ có mỏm vai, nách và khuỷu tù, tóc chia lọn gãy qua vai, bóng tiếp xúc của tóc, khăn, đai. Hình:
-  `samples/anime_greet_keydraw_compare_v2.jpg`, `samples/anime_greet_keydraw_f96_v2.jpg`. Vẫn CHƯA duyệt.
+  `samples/anime_greet_keydraw_compare_v2.jpg`, `samples/anime_greet_keydraw_f96_v2.jpg`. Người dùng BÁC bản B2: "gớm chết này mà đòi pair với yourname à. Vẽ lại sketch
+  trc đã". Bỏ màu, quay về phác chì: `studio/sketch.py` vẽ lại cả người từ đầu (chì xanh dựng khối, chì đen đi nét), hình
+  `samples/anime_greet_sketch_s1.png`. CHƯA duyệt; không lên màu, không chuyển động khi phác chưa được duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.
