@@ -86,6 +86,7 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
 - Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.
 - Walk: hind foot, then the front foot of the same side 0.18 of a cycle later (`LAG`); a foot on the ground moves back at constant speed. `STRIDE`, `LIFT` and `BACK` are
   chosen together: a long stride and a high lift make the legs of a pair pass each other within one frame, so the animal never looks three-legged (tested).
+  A lifted paw hangs toe-down until just before it lands; kept flat, it sits on the other paw like a double sole. In a hop the hind legs push back, then all four tuck.
   `STRIDE` and the length of the action give the speed at which a background must scroll: 2 x STRIDE units per 0.64 of a cycle.
 
 ## 6. Build, look, gate

@@ -7,7 +7,7 @@ import math
 
 STRIDE, STANCE = 17.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
 LAG = 0.18                                                                  # chân trước chạm đất sau chân sau cùng bên bao nhiêu vòng
-LIFT = {"h": 14.0, "f": 13.0}                                               # nhấc cao: lúc hai chân đi ngang nhau vẫn thấy bàn chân bên kia ở dưới
+LIFT = {"h": 11.0, "f": 11.0}                                               # nhấc cao: lúc hai chân đi ngang nhau vẫn thấy bàn chân bên kia ở dưới
 BACK = {"h": -11.0, "f": -10.0}                                             # hai chân bên kia lùi lại so với lúc đứng; bốn số này chọn cùng nhau để
                                                                             # chân bên kia không khuất quá một khung trong 24 (bài kiểm test_pet)
 
@@ -30,7 +30,7 @@ def step(t, half=STRIDE, lift=9.0):
     if t < STANCE:
         return half * (1.0 - 2.0 * t / STANCE), 0.0, 0.0
     u = (t - STANCE) / (1.0 - STANCE)
-    return half * (2.0 * _ease(u) - 1.0), lift * math.sin(math.pi * u) ** 1.2, 26.0 * math.sin(2.0 * math.pi * u) * (1.0 - 0.35 * u)
+    return half * (2.0 * _ease(u) - 1.0), lift * math.sin(math.pi * u) ** 1.2, _keys(u, [(0.0, 0.0), (0.32, 34.0), (0.55, 26.0), (0.86, -12.0), (1.0, 0.0)])     # cổ chân buông, mũi chúc xuống, tới lúc sắp đặt mới ngửa lên
 
 
 def _keys(u, keys):
@@ -70,8 +70,9 @@ def happy(t):
         dip, air = 0.8 * math.sin(math.pi * (t - 0.70) / 0.30) ** 2, 0.0
     u = min(max((t - 0.24) / 0.46, 0.0), 1.0)
     pitch = 9.0 * math.sin(2.0 * math.pi * u) * math.sin(math.pi * u) if air else 0.0
-    push = _keys(u, [(0.0, 0.0), (0.22, 1.0), (0.55, 0.25), (0.78, 0.6), (1.0, 0.0)]) if air else 0.0       # chân sau đạp duỗi ra, co lại lúc cao nhất, duỗi để đáp
-    front, back = (10.0 * air, 9.0 * air, -18.0 * air), (-15.0 * push, -5.0 * push, 32.0 * push)
+    push = _keys(u, [(0.0, 0.0), (0.24, 1.0), (0.52, 0.0), (1.0, 0.0)]) if air else 0.0                       # chân sau đạp duỗi về sau lúc bật lên
+    tuck = _keys(u, [(0.0, 0.0), (0.24, 0.0), (0.52, 1.0), (0.80, 0.55), (1.0, 0.0)]) if air else 0.0         # rồi co lên dưới bụng ở chỗ cao nhất, thả xuống để đáp
+    front, back = (10.0 * air, 11.0 * air, 20.0 * tuck - 16.0 * push), (-15.0 * push + 4.0 * tuck, 10.0 * tuck - 5.0 * push, 32.0 * push + 14.0 * tuck)
     feet = dict(fn=front, ff=front, hn=back, hf=back)
     ear = air * (4.0 - 8.0 * math.cos(math.pi * u))                        # tai trễ hơn đầu: lên thì cụp vào một chút, xuống thì bay ra
     return dict(offset=(0.0, -34.0 * air), body=(0.0, 9.0 * dip, pitch), feet=feet, head=(-2.0 * air * math.cos(math.pi * u), 0.0, 2.5 * dip), ears=(ear, ear),
