@@ -375,6 +375,15 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     chỉ giữ hai cơn nhẹ. Đuôi khăn đặt đè lên hàng khuy thì khuy ló nửa ở mép khăn (tiếp tuyến) và che cả nách tay giơ: chuyển
     sang bên ngực kia. Trước khi tin một con số của người chấm, so nó với số trong hồ sơ nhân vật.
 
+68. **Sau lần chấm bốn (bản 15)**. Bản 14 vẫn trượt nhưng lần đầu không còn mục mức 3. Ba mục của nhóm tay và khăn: (a) hai sọc
+    của đầu khăn lệch 60-70° so với mép có tua: sọc lấy hướng ở 85% chiều dài, mép cuối lấy ở điểm chót, mà chín điểm mô phỏng gãy
+    khúc ở ngọn nên hai hướng khác hẳn nhau. Khớp sống dải bằng một đường bậc hai và cho sọc lấy đúng hướng của mép cuối; đầu khăn
+    là một hình chữ nhật cứng, mọi thứ trên nó xoay cùng nhau. Tua là sợi mảnh dài ngắn không đều, rủ thẳng theo trọng lực.
+    (b) dải khăn chui ra khỏi vòng khăn với nguyên bề rộng: thu còn 0,58 bề rộng ở gốc, nở dần tới 40% chiều dài, nếp toả từ chỗ
+    túm. (c) khuỷu tròn như ống: hai mép ngoài của hai khúc gặp nhau ở góc cách khuỷu r/cos(nửa góc gập); cái nêm cũ ngắn hơn
+    khoảng đó nên chỉ thành một cục u trên đường bao. Ngọn tóc sau ló ở khe giữa thân và bắp tay giơ đọc thành túm lông nách:
+    giấu tóc trong vùng ngay dưới bắp tay.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.

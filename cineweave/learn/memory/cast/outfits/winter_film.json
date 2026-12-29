@@ -311,12 +311,18 @@
   "drag_folds": true,
   "scarf_open": true,
   "tail_flip": 0.0,
-  "tail_wave": 24.0
+  "tail_wave": 24.0,
+  "tail_smooth": true,
+  "tail_gather": [
+   0.58,
+   0.4
+  ],
+  "tail_fringe_plumb": true
  },
  "notes": [
   "body.coat: các tầng (y, nửa bề ngang, nửa bề sâu trước, nửa bề sâu sau) trong toạ độ thân, đơn vị = chiều cao đầu.",
   "body.scarf: các tầng (y, tâm z, nửa bề ngang, sâu trước, sâu sau); scarf_tilt nghiêng vòng khăn quanh trục ngang.",
   "body.scarf_tails: gốc đuôi khăn (toạ độ thân), dài, rộng."
  ],
- "version": 7
+ "version": 8
 }

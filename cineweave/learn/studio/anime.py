@@ -1248,14 +1248,25 @@ class Character:
                     uS = (S2 - E2) / max(np.linalg.norm(S2 - E2), 1e-6)
                     uW = (W2 - E2) / max(np.linalg.norm(W2 - E2), 1e-6)
                     bend = float(np.clip((1 + uS @ uW) / 1.2, 0, 1))
-                    if bend > 0.12:
+                    if bend > 0.12 and B.get("elbow_mitre"):
+                        # Hai mép ngoài của hai khúc ống kéo dài gặp nhau ở một GÓC cách khuỷu r/cos(nửa góc gập); hai chỏm tròn
+                        # gộp lại thì bo mất góc đó (khuỷu ống nước), còn cái nêm cũ ngắn hơn góc ghép nên chỉ thành một cục u.
+                        nU = np.array([-uS[1], uS[0]]); nU = nU if nU @ o > 0 else -nU
+                        nF = np.array([-uW[1], uW[0]]); nF = nF if nF @ o > 0 else -nF
+                        bis = (nU + nF) / max(np.linalg.norm(nU + nF), 1e-6)
+                        reach = min(1.0 / max(bis @ nU, 0.55), 1.55) * B["elbow_mitre"]
+                        tip = E2 + bis * r1 * reach
+                        wedge = so.poly(np.array([E2 - bis * r1 * 0.3, E2 + nU * r1 + uS * r1 * 0.15, tip, E2 + nF * r1 + uW * r1 * 0.15]))
+                        g = unary_union([g, wedge.buffer(-0.010).buffer(0.010, 8)])
+                    elif bend > 0.12:
                         tip = E2 + o * r1 * (1.0 + ep * min(bend * 1.6, 1.0))
                         wedge = so.poly(np.array([tip, E2 + uS * r1 * 1.25 + o * r1 * 0.80, E2 - o * r1 * 0.2,
                                                   E2 + uW * r1 * 1.25 + o * r1 * 0.80]))
                         g = unary_union([g, wedge.buffer(-0.022).buffer(0.022, 8)])      # góc khuỷu bo nhẹ, không nhọn như gai
                 dk = so.tube_dark(a["S"], a["E"], r0, r1, L, taper=(0.45, 0.32))
                 return g, dk.intersection(elbow_half(a, "upper")), "coat"
-            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.046, 0.20) if ep else (0.032, 0.18), bi=(0.016, 0.40))
+            g = so.limb2(a["E"], a["W"], r1, r2, o, bo=(0.046, 0.20) if ep else (0.032, 0.18),
+                         bi=(B.get("fore_in", 0.016), 0.34 if "fore_in" in B else 0.40))
             dk = so.tube_dark(a["E"], a["W"], r1, r2, L, taper=(0.32, 0.40))
             return g, dk.intersection(elbow_half(a, "fore")), "coat"
 
@@ -1579,6 +1590,11 @@ class Character:
         drawn = {"hair": Polygon(), "over": Polygon(), "neck_top": Polygon()}
 
         def draw_slot(name):
+            hide = drawn.get("under_arm") if name == "A" else None
+            if hide is not None:
+                # Ngọn tóc sau ló ra ở khe giữa thân và mép dưới bắp tay đang giơ đọc thành một túm lông nách: giấu phần tóc
+                # nằm ngay dưới bắp tay đó.
+                geo[name] = [x if x[0] == "tail" else (x[0], x[1], x[2], x[3].difference(hide), x[4], x[5]) for x in geo[name]]
             tails = [x for x in geo[name] if x[0] == "tail"]
             forks = {}
             for kind, l, sp, g, left, right in geo[name]:
@@ -1596,6 +1612,7 @@ class Character:
                 # lớp tóc trong không được ló ra trên phần cổ sát dưới hàm: ở đó lọn mẹ còn ôm đầu (bị cắt theo vỏ tóc) nên
                 # không che được nó, thành một đốm sẫm cạnh góc hàm
                 gu = f[1].difference(drawn["over"]).difference(drawn["neck_top"])
+                gu = gu.difference(hide) if hide is not None else gu
                 art.fill(gu, "hair", line=False)
                 art.shade(gu, "hair", within=gu)
                 art.shade(gu, "hair", within=gu, tone="sh2")
@@ -1641,6 +1658,7 @@ class Character:
                 if id(l) in forks:                     # hai lọn con toả chữ V hai bên ngọn lọn mẹ
                     for gc, lf, rt, sgn in forks[id(l)][0]:
                         gc = gc.difference(drawn["over"])
+                        gc = gc.difference(hide) if hide is not None else gc
                         art.fill(gc, "hair", line=False)
                         dark = lf if (lf[len(lf) // 2] - rt[len(rt) // 2]) @ L[:2] < 0 else rt
                         lite = rt if dark is lf else lf
@@ -1683,6 +1701,13 @@ class Character:
                     art.line(sd[c0_:c1_] + (sd[c0_:c1_] - ctr) * (0.9 * tt_ ** 1.4), lw=0.42, col="line_hair", taper=(0.1, 0.1), zone=(0.2, 0.5))
                 drawn["hair"] = unary_union([drawn["hair"], g] + ([k[0] for k in forks[id(l)][0]] if id(l) in forks else [])).buffer(0.0)
 
+        if B.get("hair_clear_armpit"):
+            for a in arms:
+                if a["top"] and a["lift"] > 0.5:
+                    S2, E2 = a["S"][:2], a["E"][:2]
+                    dn = np.array([0.0, -0.75])
+                    drawn["under_arm"] = so.poly(np.array([S2 - (E2 - S2) * 0.25, E2 + (E2 - S2) * 0.1, E2 + (E2 - S2) * 0.1 + dn,
+                                                           S2 - (E2 - S2) * 0.25 + dn]))
         draw_slot("A")
         # nét dựng: trục thân, đường vai, xương tay và khớp
         art.guide(P2(Xb(np.array([[0, 2.3, 0], [0, 4.7, 0]]))))
@@ -1822,6 +1847,15 @@ class Character:
         """Đuôi khăn là một dải vải trong 3D chứ không phải tấm ván: bề ngang dải xoay quanh sống dải theo một sóng chạy
         dọc đuôi (gió), nên chỗ dải nghiêng đi thì hẹp lại trên hình và hứng ít sáng hơn -> mảng bóng nằm theo nhịp sóng."""
         sp = np.asarray(sp, float)
+        if self.B.get("tail_smooth"):
+            # Chín điểm mô phỏng bị các khối va chạm đẩy lệch qua lại ở ngọn: sống dải gãy khúc thì mép cuối dải xoay một
+            # góc khác hẳn hai sọc và tua, đầu khăn đọc là bị XÔ LỆCH. Khớp sống dải bằng một đường cong bậc hai qua gốc dải
+            # rồi lấy 17 điểm: mép cuối, sọc và tua cùng vuông góc với một tiếp tuyến.
+            s0 = np.linspace(0, 1, len(sp))
+            A_ = np.stack([s0, s0 * s0], axis=1)
+            co = np.linalg.lstsq(A_, sp - sp[:1], rcond=None)[0]
+            s1 = np.linspace(0, 1, 17)
+            sp = sp[:1] + np.stack([s1, s1 * s1], axis=1) @ co
         n = len(sp)
         s = np.linspace(0, 1, n)
         T = np.gradient(sp, axis=0)
@@ -1841,8 +1875,9 @@ class Character:
         nrm = c0 * np.cos(th)[:, None] - b0 * np.sin(th)[:, None]
         back = nrm[:, 2] < 0                                  # mặt trái của dải quay về máy quay
         nrm = np.where(back[:, None], -nrm, nrm)
-        gather = np.clip(s / 0.22, 0, 1)
-        w = t["w"] * (0.80 + 0.20 * gather * gather * (3 - 2 * gather))        # sát nút khăn dải bị túm lại
+        g0_, g1_ = self.B.get("tail_gather", (0.80, 0.22))
+        gather = np.clip(s / g1_, 0, 1)
+        w = t["w"] * (g0_ + (1 - g0_) * gather * gather * (3 - 2 * gather))        # sát nút khăn dải bị túm lại
         # nhìn nghiêng cạnh vẫn còn bề dày len: chỉ nới thành phần nằm ngang khung (b0) lên tối thiểu 0,045. Không chia cho cos:
         # dải gần nghiêng cạnh mà sống dải chĩa về máy quay thì phép chia đẩy mép dải ra xa thành một cái gai dài.
         cth = np.cos(th)
@@ -1861,8 +1896,18 @@ class Character:
             return
         # tua khăn: vẽ trước để mép cuối dải đè lên chân tua
         e0, e1, Te = left[-1], right[-1], P2(T)[-1] / max(np.linalg.norm(P2(T)[-1]), 1e-6)
-        m = 6
+        plumb = self.B.get("tail_fringe_plumb")
+        m = 9 if plumb else 6
         for j in range(m):
+            if plumb:
+                # tua là các sợi len mảnh, dài ngắn không đều, RỦ THẲNG theo trọng lực dù mép khăn nghiêng thế nào
+                a0, a1 = e0 + (e1 - e0) * (j + 0.30) / m, e0 + (e1 - e0) * (j + 0.70) / m
+                dn_ = np.array([0.045 * math.sin(2.3 * time + 1.7 * j), -1.0])
+                ln_ = 0.050 + 0.022 * ((j * 5 + 2) % 4) / 3
+                tip = (a0 + a1) / 2 + dn_ * ln_
+                hw = (a1 - a0) * 0.16
+                art.fill(np.array([a0 - Te * 0.01, tip - hw, tip + hw, a1 - Te * 0.01]), "scarf", lw=0.4, wt=0.3)
+                continue
             a0, a1 = e0 + (e1 - e0) * (j + 0.2) / m, e0 + (e1 - e0) * (j + 0.8) / m
             fan = (j - (m - 1) / 2) / m * 0.35
             tip = (a0 + a1) / 2 + (Te + np.array([-Te[1], Te[0]]) * fan) * (0.060 + 0.010 * math.sin(7.0 * time + j))
@@ -1877,13 +1922,22 @@ class Character:
         # hai sọc ngang gần cuối
         kd = int(0.85 * (n - 1))
         sd_ = (left[kd] - right[kd]) / max(np.linalg.norm(left[kd] - right[kd]), 1e-6)     # hai sọc SONG SONG: cùng một hướng ngang dải
+        if self.B.get("tail_smooth"):                        # sọc dệt SONG SONG VỚI MÉP CÓ TUA: đầu khăn là một hình chữ nhật cứng
+            sd_ = (left[-1] - right[-1]) / max(np.linalg.norm(left[-1] - right[-1]), 1e-6)
         for f in (0.80, 0.90):
             k = int(f * (n - 1))
             if abs(math.cos(th[k])) > 0.45:
                 mid_, hl_ = (left[k] + right[k]) / 2, np.linalg.norm(left[k] - right[k]) * 0.6
                 art.line(np.vstack([mid_ + sd_ * hl_, mid_ - sd_ * hl_]), lw=2.2, col="scarf_stripe", taper=(1, 1), clip=g.buffer(-0.006))
         # một nếp dọc ngắn ở chỗ dải bị túm sát nút
-        art.line(P2(sp[1:9] + b[1:9] * (w[1:9, None] * 0.12)), lw=LW["detail"], taper=(0.6, 0.15), clip=g.buffer(-0.008), zone=(0.30, 0.45))
+        if "tail_gather" in self.B:
+            # dải bị TÚM ở chỗ chui ra khỏi vòng khăn: ba nếp toả từ chỗ túm, xoè dần xuống dưới (không phải các nét dọc song song)
+            for q_, k1_ in ((-0.27, 0.50), (0.04, 0.36), (0.29, 0.44)):
+                kk = np.arange(0, max(int(k1_ * (n - 1)), 3))
+                art.line(P2(sp[kk] + b[kk] * (w[kk, None] * q_)), lw=LW["detail"], taper=(0.75, 0.1), clip=g.buffer(-0.008), zone=(0.30, 0.45))
+        else:
+            art.line(P2(sp[1:9] + b[1:9] * (w[1:9, None] * 0.12)), lw=LW["detail"], taper=(0.6, 0.15), clip=g.buffer(-0.008),
+                     zone=(0.30, 0.45))
         # vân len: vài hàng gân chạy dọc dải, mỗi hàng chỉ vẽ từng quãng (không phủ kín), và bỏ chỗ dải nghiêng cạnh
         face = np.abs(np.cos(th)) > 0.55
         for j, (q, a0, a1) in enumerate(((-0.30, 0.16, 0.46), (0.02, 0.30, 0.62), (0.30, 0.12, 0.40), (-0.14, 0.58, 0.78), (0.20, 0.64, 0.80))):
