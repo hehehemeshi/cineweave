@@ -384,6 +384,15 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     khoảng đó nên chỉ thành một cục u trên đường bao. Ngọn tóc sau ló ở khe giữa thân và bắp tay giơ đọc thành túm lông nách:
     giấu tóc trong vùng ngay dưới bắp tay.
 
+69. **Khung quay nghiêng và tóc (2026-12-29, bản 16)**. Tai "hình lá nhọn như tai yêu tinh, nghiêng 45°": trục dọc của vành tai
+    lấy theo bề mặt sọ (sọ nở ra phía trên) nên KHÔNG vuông góc với trục ngang; vành tai bị xô lệch ngay trong mặt phẳng của nó,
+    nhìn góc nào cũng nhọn. Trực giao hoá hai trục rồi ngả đỉnh ra sau bằng một phép quay trong mặt phẳng tai. Thử cắt tai theo
+    hình các ngọn tóc phủ lên (răng cưa) thì tai thành cánh dơi: tóc chỉ phủ đỉnh tai bằng một đường cong thoải. Nét trong tai
+    màu da chìm mất ở bản hoàn thiện: rãnh vành tai vẽ bằng một dải bóng mảnh. Tai nhìn gần thẳng mặt là một dải hẹp: một nét
+    là đủ, ba nét thành nét đôi sát má. Viền sáng thứ hai ở mép khuất đèn (dù chỉ 0,14) cộng với viền chính làm cả khối tóc có
+    viền đều: bỏ, chỉ giữ mép quay về đèn. Tóc sau xoè ra ngoài vai xa khi thân quay: giấu phần nằm ngoài mép ngoài của bắp
+    tay bên xa.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
