@@ -24,18 +24,22 @@ def _keys(t, keys):
     return keys[-1][1]
 
 
+HANG = 0.08                                                                 # tay buông hơi rời thân: bàn tay không chạm váy, và mọi động tác dùng chung một hình ống tay
+
+
 def idle(t):
-    """Đứng thở: thân nhô lên hạ xuống thấy được, đầu đung đưa theo; tay giữ nguyên dáng vẽ."""
+    """Đứng thở: thân nhô lên hạ xuống thấy được, đầu đung đưa theo; tay buông nhích nhẹ theo nhịp thở."""
     b = _s(t)
+    arm = dict(swing=HANG + 0.012 * _s(t, 1, -0.1))
     return dict(body=(0.0, 1.6 * b, 0.0), squash=(1.0 - 0.008 * b, 1.0 + 0.010 * b),
-                head=(1.8 * _s(t, 1, 0.12), 0.0, 0.8 * _s(t, 1, -0.1)))
+                head=(1.8 * _s(t, 1, 0.12), 0.0, 0.8 * _s(t, 1, -0.1)), arm_l=dict(arm), arm_r=dict(arm))
 
 
 def wave(t):
     """Vẫy tay: bắp tay gần như đứng yên, cẳng tay lắc ở khuỷu, bàn tay đi trễ ở cổ tay; hai nhịp vẫy mỗi vòng."""
     s = _s(t, 2)
     return dict(arm_r=dict(swing=1.0, rot=1.0 + 2.5 * s, bend=-3.0 + 12.0 * s, hand=9.0 * _s(t, 2, -0.12)),
-                head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)))
+                arm_l=dict(swing=HANG + 0.01 * _s(t)), head=(2.5 * _s(t), 0.0, 0.0), body=(0.0, 0.8 * _s(t, 2), 0.6 * _s(t)))
 
 
 def walk(t):
@@ -52,18 +56,18 @@ def walk(t):
 
 
 # tay không về hẳn 0: cả vòng chỉ dùng một hình ống tay (Puppet.SLEEVE_SPLIT), không có khung nào đổi hình giữa lúc tay đi chậm
-CHEER_ARMS = [(0.0, 0.04), (0.18, 0.11), (0.42, 1.06), (0.56, 0.98), (0.80, 0.06), (1.0, 0.04)]
+CHEER_ARMS = [(0.0, HANG), (0.18, 0.14), (0.42, 1.06), (0.56, 0.98), (0.80, 0.10), (1.0, HANG)]
 
 
 def cheer(t):
     """Nhảy reo: khuỵu gối lấy đà (thân hạ xuống, váy che gối), bật lên đưa hai tay qua ngang vai tới giơ cao, chạm đất hạ tay.
 
-    Tay đi liền một mạch từ buông tới giơ; cẳng tay và bàn tay kéo trễ theo tốc độ của bắp tay.
+    Tay đi liền một mạch từ buông tới giơ, bàn tay xoè suốt vòng (không đổi hình giữa chừng nên không to nhỏ); cẳng tay và bàn tay kéo trễ theo tốc độ của bắp tay.
     """
     crouch = _bump(t, 0.04, 0.32) + 0.8 * _bump(t, 0.66, 0.92)
     air = _bump(t, 0.28, 0.70)
     speed = (_keys(t, CHEER_ARMS) - _keys((t - 0.03) % 1.0, CHEER_ARMS)) / 0.03
-    arm = dict(swing=_keys(t, CHEER_ARMS), bend=(-1.5 if speed > 0 else -0.9) * speed, hand=-1.0 * speed)
+    arm = dict(swing=_keys(t, CHEER_ARMS), bend=(-1.0 if speed > 0 else -0.5) * speed, hand=-1.0 * speed, palm="up")
     return dict(offset=(0.0, -34.0 * air), body=(0.0, 7.0 * crouch - 2.0 * air, 0.0),
                 squash=(1.0 + 0.02 * crouch - 0.015 * air, 1.0 - 0.025 * crouch + 0.02 * air),
                 head=(0.0, 0.0, 1.5 * crouch - 1.0 * air),

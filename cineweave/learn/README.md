@@ -419,7 +419,9 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    may cổ tay); bàn tay là miếng cứng gắn vào cổ tay áo.
    Hai hình vẽ gốc thường vẽ tay to nhỏ khác nhau (cô bé: tay buông dày 26 điểm, tay giơ dày 40, bàn tay xoè to gấp đôi
    bàn tay khép), nên `arm_shape` ép tay về một cỡ ở mọi góc: `width` bề dày, `reach` độ dài từ vai, `hand` cỡ từng bàn
-   tay, `push` nới mép ngoài lúc buông. Phần dày thêm của tay buông nằm khuất sau thân áo.
+   tay, `push` nới mép ngoài lúc buông. Phần dày thêm của tay buông nằm khuất sau thân áo. Động tác nào đưa tay qua
+   ngang vai thì đặt `palm="up"` để giữ một bàn tay suốt vòng: đổi từ bàn tay khép sang xoè giữa chừng cũng bị nhìn
+   thành "dưới nhỏ, trên to". `soft` khoanh chi tiết nhỏ hơn nét viền (kẽ ngón tay) để phóng thẳng, không bị dính mực.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
    được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.
@@ -434,7 +436,7 @@ phải nằm dưới thân áo.
 Nhân vật đầu tiên: `be_hai_bim` (cô bé hai bím trong tờ mẫu). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
 đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tóc và váy
 chưa đung đưa trễ theo người. Bàn tay chỉ có hai hình (khép, xoè); lúc đổi hình khi tay gần ngang vai, bàn tay hẹp lại
-rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay.
+rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay, trừ khi động tác đã đặt `palm`.
 
 ## 4. Cài đặt
 

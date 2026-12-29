@@ -235,6 +235,12 @@ def build(spec, sources, out_dir=None):
     for name, im in sources.items():
         a = np.asarray(im.convert("RGB") if isinstance(im, Image.Image) else im)
         up = clean_upscale(a, k)
+        for poly in spec.get("soft", {}).get(name, []):                    # chi tiết nhỏ hơn nét viền (kẽ ngón tay): tách lớp làm nét dính cục, nên phóng thẳng rồi làm rõ
+            big = _resize(a.astype(np.float32), k)
+            lo, hi_ = (np.repeat(np.repeat(f(a, (3, 3, 1)), k, 0), k, 1) for f in (ndimage.minimum_filter, ndimage.maximum_filter))
+            big = np.clip(big + 1.2 * (big - ndimage.gaussian_filter(big, (k * 0.8, k * 0.8, 0))), lo, hi_)      # không vượt màu có sẵn quanh đó: không viền sáng, không màu lạ
+            w = ndimage.gaussian_filter(_poly_mask(up.shape[:2], poly, k).astype(np.float32), k * 0.35)[..., None]
+            up[..., :3] = np.round(up[..., :3] * (1 - w) + big * w).astype(np.uint8)
         canvas = np.zeros((up.shape[0] + 2 * margin * k, up.shape[1] + 2 * margin * k, 4), np.uint8)
         canvas[margin * k:margin * k + up.shape[0], margin * k:margin * k + up.shape[1]] = up
         hi[name] = canvas
@@ -335,7 +341,8 @@ class Puppet:
         head      (góc, dx, dy)   nghiêng đầu quanh cổ, dời đầu
         arm_l, arm_r  dict(swing=0..1, rot=, bend=, hand=) hoặc None nếu thân vẽ sẵn cả tay. swing: 0 = tay buông như hình
                           vẽ, 1 = tay giơ như hình vẽ, ở giữa là dáng nắn dần giữa hai hình. rot, bend, hand: góc thêm ở
-                          vai, khuỷu, cổ tay; dương = đưa lên, tính như nhau cho cả hai tay
+                          vai, khuỷu, cổ tay; dương = đưa lên, tính như nhau cho cả hai tay. palm="up"/"down": giữ một hình
+                          bàn tay (xoè / khép) suốt động tác, thay vì tự đổi hình khi tay ngang vai
         leg_l, leg_r  góc xoay quanh hông, hoặc dict(rot=..., lift=nhấc bàn chân lên bao nhiêu)
         body_art  tên bộ phận thân dùng thay (ví dụ thân vẽ sẵn dáng chống hông)
 
@@ -422,7 +429,7 @@ class Puppet:
         for key in self.meta["order"]:                                      # ví dụ ["arms", "leg_l", "leg_r", "body", "head", "arms_front"]
             if key in ("arms", "arms_front"):
                 for side, a in shapes.items():
-                    if key == "arms_front" and a["hand_art"] != "up":       # tay buông không bao giờ đè lên đầu
+                    if key == "arms_front" and not a["front"]:              # tay buông không bao giờ đè lên thân hay đầu
                         continue
                     done.append((f"hand_{side}", _paint(self._img[f"hand_{a['hand_art']}_{side}"], fwd(a["hand_dst"]), a["hand_src"], size=(self.W, self.H))))
                     u_from = self.meta.get("front_from", 0.6) if key == "arms_front" else None
@@ -455,7 +462,7 @@ class Puppet:
             i = o + v * ndimage.gaussian_filter1d(f, 2.0, mode="nearest")[:, None]
         return [o, i]
 
-    def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0):
+    def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0, palm=None):
         """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên khung hình (dst) và trên hình vẽ (src)."""
         arms, ax = self.meta["arms"], self.meta["axis_x"]
         rows = np.linspace(0.0, 1.0, 45)
@@ -483,7 +490,7 @@ class Puppet:
             w = _smoothstep(rows, 0.25, 0.75)
             dst = [np.stack([_rot(p, mid, -bend * wi) for p, wi in zip(e, w)]) for e in dst]
         art = "down" if swing < self.SLEEVE_SPLIT else "up"
-        hand_art = "down" if swing < self.HAND_SPLIT else "up"
+        hand_art = palm or ("down" if swing < self.HAND_SPLIT else "up")
 
         swell = np.interp(rows, [0.0, 0.6, CUFF, 1.0], [0.0, 0.0, 1.0, 0.0])
         bow = {n: arms[n].get("bow", 0.0) for n in ("down", "up")}
@@ -505,12 +512,12 @@ class Puppet:
         x1 = _rot(np.zeros(2) + x1, np.zeros(2), -hand)
         g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 36), indexing="ij"), -1)
         k1 = (1.0 + 0.5 * (w1 / w0 - 1.0)) * shape.get("hand", {}).get(hand_art, 1.0)
-        turn = max(0.0, 1.0 - abs(swing - self.HAND_SPLIT) / self.HAND_TURN)                   # 1 = đúng lúc đổi bàn tay
+        turn = 0.0 if palm else max(0.0, 1.0 - abs(swing - self.HAND_SPLIT) / self.HAND_TURN)  # 1 = đúng lúc đổi bàn tay
         wide, long = (1.0 - 0.22 * turn, 1.0) if hand_art == "down" else (1.0 - 0.24 * turn, 1.0 - 0.18 * turn)
         slim = 1.0 - (1.0 - wide) * _smoothstep(g[..., 1:], 0.0, 14.0)                         # chỉ hẹp phần bàn tay, chỗ chui vào cổ áo giữ nguyên bề rộng
         place = lambda m, x, zx, zy: m + zx * g[..., :1] * x + zy * g[..., 1:] * np.array([-x[1], x[0]])
         out = lambda p: (flip(p) if side == "r" else p) * self.k + self.margin * self.k
-        return dict(art=art, hand_art=hand_art, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
+        return dict(art=art, hand_art=hand_art, front=swing >= self.HAND_SPLIT, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
                     dst=out(grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing)),
                     hand_src=out(place(m0, x0, 1.0, 1.0)), hand_dst=out(place(m1 - 1.2 * np.array([-x1[1], x1[0]]) * min(swing, 1.0), x1, k1 * slim, k1 * long)))
 

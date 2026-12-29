@@ -499,6 +499,18 @@ class TestPuppet(unittest.TestCase):
         self.assertFalse(at(up, 38, 110), "tay đã đưa lên mà vẫn còn ở chỗ cũ")
         self.assertFalse(at(alpha(dict(offset=(0, -20))), 70, 135), "nhảy lên thì chỗ chân cũ phải trống")
 
+    def test_soft_detail_keeps_drawing_colours(self):
+        """Vùng phóng thẳng (kẽ ngón tay) không được sinh màu lạ: từng bị tràn số, da hoá xanh."""
+        import numpy as np
+        from cineweave.animation.character import puppet
+        spec = self.spec()
+        spec["soft"] = {"d": [[(31, 117), (45, 117), (45, 133), (31, 133)]]}
+        pack = puppet.build(spec, {"d": self.drawing("down"), "u": self.drawing("up")})
+        a = pack["parts"]["hand_down_l"].astype(int)
+        px = a[a[..., 3] > 200][:, :3]
+        tri = np.array([self.INK, self.SKIN, self.PINK, self.PAPER])
+        self.assertTrue((px >= tri.min(0) - 12).all() and (px <= tri.max(0) + 12).all(), "có màu nằm ngoài dải màu của hình gốc")
+
     def test_arm_keeps_one_size_at_every_angle(self):
         """Người dùng thấy tay buông thì nhỏ, giơ lên thì to: bề dày và độ dài tay phải đều ở mọi góc, cho mọi hồ sơ có arm_shape."""
         import numpy as np
