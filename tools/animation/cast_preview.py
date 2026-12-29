@@ -70,7 +70,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*", default=CAST)
     ap.add_argument("--width", type=int, default=1920)
-    ap.add_argument("--gap", type=float, default=16.0)
+    ap.add_argument("--gap", type=float, default=40.0)
     ap.add_argument("--still", action="store_true", help="chỉ ảnh, không dựng video")
     a = ap.parse_args()
     for cid in a.ids:
@@ -78,7 +78,7 @@ def main():
     pet = {c: "pet" in _P[c][0].meta for c in a.ids}
     flip = {c: pet[c] and i >= len(a.ids) / 2 for i, c in enumerate(a.ids)}
 
-    spot, x, tall = {}, a.gap * 2, 0.0                                      # chỗ đứng: sát nhau theo bề rộng thật của dáng đứng
+    spot, x, tall, high = {}, a.gap, 0.0, {}                                      # chỗ đứng: sát nhau theo bề rộng thật của dáng đứng
     for c in a.ids:
         p, acts, _ = _P[c]
         al = np.asarray(p.render(acts["idle"][2](0.0), height=p.meta["size"][1] // p.meta["scale"]))[..., 3] > 127
@@ -86,8 +86,9 @@ def main():
         cols, rows = np.where(al.any(0))[0], np.where(al.any(1))[0]
         spot[c] = x - cols[0]
         x += cols[-1] - cols[0] + a.gap
-        tall = max(tall, p.meta["ground_y"] + p.meta["margin"] - rows[0])
-    scale = float(a.width / (x + a.gap))
+        high[c] = p.meta["ground_y"] + p.meta["margin"] - rows[0]
+        tall = max(tall, high[c])
+    scale = float(a.width / x)
     H = int(round((tall + 34 + 46 + 24) * scale / 2) * 2)                   # chừa chỗ nhảy lên và bóng dưới chân
     ground = H - 46 * scale
 
@@ -106,7 +107,7 @@ def main():
         im = Image.new("RGB", (a.width, H), PAPER)
         soft = Image.new("L", (a.width, H), 0)
         place = []
-        for c in a.ids:
+        for c in sorted(a.ids, key=high.get, reverse=True):                 # người cao đứng sau, để tay bố mẹ giơ lên không che mặt các bé
             m = _P[c][0].meta
             pose = _unkey(poses[c])
             away = SPEED * max(0.0, WALK - s) * (1 if flip[c] else -1) if pet[c] else 0.0
