@@ -101,6 +101,31 @@ def clean_upscale(rgb, k=4, dark=None, line=9):
     return np.dstack([np.clip(I * M + F * (1.0 - M), 0, 255), A * 255.0]).astype(np.uint8)
 
 
+def smooth_upscale(rgb, k=4, amount=1.0):
+    """Như clean_upscale nhưng giữ nét đúng như hình vẽ: viền ngoài trơn, nét mảnh (đường may trên mũ) không đứt.
+
+    - Mép ngoài: đường viền đi qua chỗ mực phủ đúng một nửa điểm ảnh, đọc thẳng từ độ pha giữa mực và giấy, nên cong đều.
+    - Bên trong: phóng mềm rồi làm rõ, giới hạn trong khoảng màu có sẵn quanh đó (không quầng sáng, không màu lạ).
+    - Dải sát mép lấy màu của clean_upscale, vì ở đó màu gốc đã pha với giấy.
+    """
+    up = clean_upscale(rgb, k)
+    a = np.asarray(rgb, np.float32)[..., :3]
+    border = np.vstack([a[:3].reshape(-1, 3), a[-3:].reshape(-1, 3), a[:, :3].reshape(-1, 3), a[:, -3:].reshape(-1, 3)])
+    L, lum_bg = a @ LUM, float(np.median(border, axis=0) @ LUM)
+    fig = up[k // 2::k, k // 2::k, 3] > 127
+    near = ndimage.binary_dilation(fig, iterations=2)
+    ink = ndimage.minimum_filter(np.where(near, L, 255.0), 5)              # màu mực của nét viền ngay tại đó
+    cov = np.clip((lum_bg - L) / np.maximum(lum_bg - ink, 40.0), 0.0, 1.0)
+    alpha = np.where(ndimage.binary_erosion(fig, iterations=2), 1.0, np.where(near, cov, 0.0))
+    A = _smoothstep(ndimage.gaussian_filter(_resize(alpha, k), k * 0.45), 0.34, 0.66)
+    big = _resize(a, k)
+    lo, hi = (ndimage.gaussian_filter(np.repeat(np.repeat(f(a, (3, 3, 1)), k, 0), k, 1), (k * 0.6, k * 0.6, 0)) for f in (ndimage.minimum_filter, ndimage.maximum_filter))
+    big = np.clip(big + amount * (big - ndimage.gaussian_filter(big, (k * 0.8, k * 0.8, 0))), lo, hi)
+    big = ndimage.gaussian_filter(big, (k * 0.22, k * 0.22, 0))
+    w = _smoothstep(ndimage.distance_transform_edt(A > 0.5) / k, 1.6, 3.0)[..., None]
+    return np.dstack([np.clip(up[..., :3] * (1.0 - w) + big * w, 0, 255), A * 255.0]).astype(np.uint8)
+
+
 # ---------------------------------------------------------------- 2. cắt bộ phận
 def _poly_mask(shape, poly, k, off=(0.0, 0.0)):
     im = Image.new("L", (shape[1], shape[0]), 0)
@@ -234,7 +259,7 @@ def build(spec, sources, out_dir=None):
     hi = {}
     for name, im in sources.items():
         a = np.asarray(im.convert("RGB") if isinstance(im, Image.Image) else im)
-        up = clean_upscale(a, k)
+        up = (smooth_upscale if spec.get("upscale") == "smooth" else clean_upscale)(a, k)
         for poly in spec.get("soft", {}).get(name, []):                    # chi tiết nhỏ hơn nét viền (kẽ ngón tay): tách lớp làm nét dính cục, nên phóng thẳng rồi làm rõ
             big = _resize(a.astype(np.float32), k)
             lo, hi_ = (np.repeat(np.repeat(f(a, (3, 3, 1)), k, 0), k, 1) for f in (ndimage.minimum_filter, ndimage.maximum_filter))
@@ -261,7 +286,7 @@ def build(spec, sources, out_dir=None):
     parts = {n: _bleed(p) for n, p in parts.items()}
     meta = dict(id=spec["id"], scale=k, margin=margin, size=list(next(iter(hi.values())).shape[1::-1]), axis_x=spec["axis_x"],
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
-                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}),
+                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -348,6 +373,9 @@ class Puppet:
 
     Cánh tay: ống tay áo là một dải mềm neo ở hai điểm cố định trên thân (cổ áo và nách) và nằm SAU thân áo, nên gốc tay
     luôn được thân áo che và nách không đổi chỗ khi tay đưa lên. Bàn tay là miếng cứng gắn vào cổ tay áo.
+
+    Nhân vật mặc quần: mỗi ống quần nằm trong bộ phận chân; "leg_soft" cho ống quần uốn dần từ đũng xuống, nên hai ống không
+    rách ra ở đũng khi dang chân. Bộ phận "pelvis" (đũng quần, đặt sau hai chân trong "order") che đường giáp giữa hai chân.
     """
 
     SLEEVE_SPLIT = 0.03                                                     # swing trên mức này: ống tay lấy từ hình tay giơ (nét dưới nách đều hơn)
@@ -412,6 +440,17 @@ class Puppet:
             p = _rot(p, root, brot) + shift
             return np.stack([ground[0] + (p[..., 0] - ground[0]) * sqx, ground[1] + (p[..., 1] - ground[1]) * sqy], -1) + off
 
+        soft = self.meta.get("leg_soft")                                    # [y0, y1]: ống quần uốn dần từ đũng (đứng yên) xuống tới y1 (xoay trọn góc)
+
+        def leg_inv(p, hip, ang):
+            if not soft:
+                return _rot(p, hip, ang)
+            y0, y1 = ((v + self.margin) * k for v in soft)
+            full = _rot(p, hip, ang)
+            t = np.radians(ang) * _smoothstep((p[..., 1] + full[..., 1]) / 2, y0, y1)
+            d = p - hip
+            return np.stack([hip[0] + d[..., 0] * np.cos(t) + d[..., 1] * np.sin(t), hip[1] - d[..., 0] * np.sin(t) + d[..., 1] * np.cos(t)], -1)
+
         out, shapes = {}, {}
         hrot, hdx, hdy = pose.get("head", (0.0, 0.0, 0.0))
         neck = J("neck")
@@ -421,10 +460,13 @@ class Puppet:
             leg = pose.get(f"leg_{side}", 0.0)
             leg = dict(rot=leg) if not isinstance(leg, dict) else leg
             hip, up = J(f"hip_{side}"), np.array([0.0, -leg.get("lift", 0.0) * k])
-            out[f"leg_{side}"] = (f"leg_{side}", lambda p, hip=hip, up=up, ang=leg.get("rot", 0.0): _rot(all_inv(p) - up, hip, -ang))
+            out[f"leg_{side}"] = (f"leg_{side}", lambda p, hip=hip, up=up, ang=leg.get("rot", 0.0): leg_inv(all_inv(p) - up, hip, -ang))
             arm = pose.get(f"arm_{side}", {})
             if arm is not None and self.meta["arms"]:
                 shapes[side] = self.arm(side, **arm)
+        lifts = [q.get("lift", 0.0) if isinstance(q, dict) else 0.0 for q in (pose.get("leg_l", 0.0), pose.get("leg_r", 0.0))]
+        mid = np.array([0.0, -sum(lifts) / 2 * k])                          # đũng quần đi với hai chân, không đi với thân áo
+        out["pelvis"] = ("pelvis", lambda p: all_inv(p) - mid)
         done = []
         for key in self.meta["order"]:                                      # ví dụ ["arms", "leg_l", "leg_r", "body", "head", "arms_front"]
             if key in ("arms", "arms_front"):

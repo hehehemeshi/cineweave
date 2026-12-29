@@ -409,7 +409,9 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    cắt giữa hai mảng cùng màu).
 2. **Cắt** `python tools/animation/puppet_build.py <id>`: làm nét hình lên 4 lần (`puppet.clean_upscale`: tách lớp nét
    và lớp mảng màu, phóng mềm màu và siết sắc mặt nạ, nền giấy thành trong suốt), cắt bộ phận, ghi gói PNG vào
-   `cache/puppet/<id>/` (không commit vì là hình lấy từ tờ mẫu) và một tờ xem nhanh các bộ phận.
+   `cache/puppet/<id>/` (không commit vì là hình lấy từ tờ mẫu) và một tờ xem nhanh các bộ phận. Hồ sơ mới nên đặt
+   `"upscale": "smooth"` (`puppet.smooth_upscale`): viền ngoài đi đúng chỗ mực phủ nửa điểm ảnh nên trơn, nét mảnh như
+   đường may trên mũ không đứt; khi đó không cần `soft`. Cô bé hai bím vẫn dùng cách cũ vì bản đó đã duyệt.
 3. **Dựng tư thế** `cineweave.animation.character.puppet.Puppet(pack).render(pose)`: tư thế là dict gồm dời/co giãn cả
    người, nghiêng thân, nghiêng đầu, hai tay, mỗi chân góc xoay và độ nhấc; đổi `body_art` để dùng thân vẽ sẵn dáng
    khác (chống hông). **Cánh tay** có `swing` từ 0 (buông như hình vẽ) tới 1 (giơ như hình vẽ), cộng góc thêm ở vai,
@@ -422,6 +424,9 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    tay, `push` nới mép ngoài lúc buông. Phần dày thêm của tay buông nằm khuất sau thân áo. Động tác nào đưa tay qua
    ngang vai thì đặt `palm="up"` để giữ một bàn tay suốt vòng: đổi từ bàn tay khép sang xoè giữa chừng cũng bị nhìn
    thành "dưới nhỏ, trên to". `soft` khoanh chi tiết nhỏ hơn nét viền (kẽ ngón tay) để phóng thẳng, không bị dính mực.
+   **Quần**: ống quần nằm trong bộ phận chân; `leg_soft: [y0, y1]` cho ống uốn dần từ đũng (đứng yên) xuống tới y1
+   (xoay trọn góc), nên dang chân không rách đũng. Bộ phận `pelvis` che đường giáp giữa hai chân, đi theo chân chứ không
+   theo thân áo. Váy thì không cần: chân xoay dưới gấu váy.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
    được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.
@@ -433,7 +438,9 @@ Bài học từ bản đầu (người dùng không duyệt): xoay cứng cả m
 khoét nhọn lên tận vai, sau đó nhảy sang nách rộng của hình giơ. Tay phải đi liền một mạch qua các dáng giữa, và chỗ nối
 phải nằm dưới thân áo.
 
-Nhân vật đầu tiên: `be_hai_bim` (cô bé hai bím trong tờ mẫu). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
+Nhân vật: `be_hai_bim` (cô bé hai bím), `cau_be_toc_roi`, `cau_be_doi_mu`, cả ba trong một tờ mẫu và vẽ trên cùng một
+khung người, nên hai hồ sơ sau suy từ hồ sơ đầu: đo độ lệch giữa hai hình bằng cách khớp nét, dời đường cắt, cho từng điểm
+bám vào mép nét gần nhất, rồi chỉ vẽ tay phần khác nhau (gấu áo, quần, mũ trùm, tóc). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
 đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tóc và váy
 chưa đung đưa trễ theo người. Bàn tay chỉ có hai hình (khép, xoè); lúc đổi hình khi tay gần ngang vai, bàn tay hẹp lại
 rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay, trừ khi động tác đã đặt `palm`.

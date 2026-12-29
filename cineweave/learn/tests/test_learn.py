@@ -468,6 +468,49 @@ class TestPuppet(unittest.TestCase):
         self.assertLess(np.abs(up[440, 280, :3].astype(int) - self.PINK).sum(), 30, "màu mảng lệch khỏi hình gốc")
         self.assertLess(int(up[440, 178:182, :3].max()), 110, "nét viền phải còn là nét sẫm")
 
+    def test_smooth_upscale_keeps_thin_lines_and_round_edges(self):
+        import numpy as np
+        from PIL import Image, ImageDraw
+        from cineweave.animation.character import puppet
+        big = Image.new("RGB", (1200, 1200), self.PAPER)                    # vẽ lớn rồi thu nhỏ: mép pha mềm như hình thật
+        d = ImageDraw.Draw(big)
+        d.ellipse([200, 200, 1000, 1000], fill=(223, 86, 77), outline=self.INK, width=40)
+        d.arc([420, 100, 1500, 1180], 150, 235, fill=(130, 40, 40), width=16)               # đường may mảnh trên nền đỏ
+        a = np.asarray(big.resize((120, 120), Image.LANCZOS))
+        up = puppet.smooth_upscale(a)
+        self.assertEqual(up.shape, (480, 480, 4))
+        solid = up[..., 3] > 127
+        yy, xx = np.nonzero(solid & ~np.pad(solid, 1)[2:, 1:-1])            # mép dưới của hình tròn
+        r = np.hypot(xx - 239.5, yy + 0.5 - 239.5) / 4
+        self.assertLess(r[abs(xx - 240) < 100].std(), 0.12, "viền ngoài phải tròn đều, không gợn")
+        self.assertAlmostEqual(float(np.median(r)), 40.0, delta=0.4)
+        angles = np.radians(np.arange(178, 214, 0.5))
+        x, y = 96 + 53.2 * np.cos(angles), 64 + 53.2 * np.sin(angles)
+        seam = np.array([up[int(v * 4) - 3:int(v * 4) + 4, int(u * 4) - 3:int(u * 4) + 4, 0].min() for u, v in zip(x, y)])
+        self.assertLess(int(seam.max()), 185, "đường may mảnh không được đứt quãng")
+
+    def test_trouser_legs_stay_joined_at_the_crotch(self):
+        import numpy as np
+        from PIL import Image, ImageDraw
+        from cineweave.animation.character import puppet
+        im = Image.new("RGB", (140, 200), self.PAPER)
+        d = ImageDraw.Draw(im)
+        d.polygon([(44, 100), (96, 100), (96, 180), (74, 180), (70, 130), (66, 180), (44, 180)], fill=(71, 96, 126), outline=self.INK, width=3)
+        d.rectangle([40, 40, 100, 104], fill=self.PINK, outline=self.INK, width=3)
+        leg = lambda x0, x1: dict(source="d", poly=[(x0, 105), (x1, 105), (x1, 190), (x0, 190)], grow=[dict(poly=[(x0, 80), (x1, 80), (x1, 106), (x0, 106)], column=True)])
+        spec = dict(id="quan", scale=4, margin=30, axis_x=70.0, ground_y=180.0, leg_soft=[131, 155],
+                    joints=dict(root=[70, 100], neck=[70, 45], hip_l=[57, 131], hip_r=[83, 131], shoulder_l=[46, 60]),
+                    order=["leg_l", "leg_r", "body"],
+                    parts=dict(body=dict(source="d", poly=[(36, 36), (104, 36), (104, 105), (36, 105)]), leg_l=leg(36, 70), leg_r=leg(70, 104)))
+        p = puppet.Puppet(puppet.build(spec, {"d": im}))
+        for rot in (0.0, 5.0, 10.0):
+            a = np.asarray(p.render(dict(leg_l=dict(rot=-rot, lift=6), leg_r=dict(rot=rot, lift=6), arm_l=None, arm_r=None)))[..., 3]
+            at = lambda x, y: a[(y + 30) * 4, int((x + 30) * 4)]
+            self.assertGreater(min(int(at(x, y)) for x in (69, 69.75, 70, 70.25, 71) for y in range(100, 121)), 250, f"dang chân {rot} độ: hở đũng quần")
+            self.assertEqual(int(at(70, 160)), 0, "giữa hai ống quần phải còn khoảng trống")
+        foot = lambda r: np.nonzero(np.asarray(p.render(dict(leg_l=dict(rot=-r), leg_r=dict(rot=r), arm_l=None, arm_r=None)))[(175 + 30) * 4, :, 3])[0]
+        self.assertGreater(foot(10)[-1] - foot(0)[-1], 20, "chân phải dang ra")
+
     def test_rest_pose_matches_drawing_and_arm_swings_in_one_piece(self):
         import numpy as np
         from scipy import ndimage
