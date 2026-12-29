@@ -1065,6 +1065,49 @@ class TestPencilSketch(unittest.TestCase):
                 self.assertLess(x(0, f.mouth_y), x(0, f.eye_y) + 1)        # trục mũi miệng ngả về phía quay
 
 
+class TestCutout(unittest.TestCase):
+    """Hình có sẵn -> cử động (studio/cutout.py). Hình nguồn không ở trong git, nên chỉ kiểm phần chuyển động."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        try:
+            import cutout
+        except ImportError as e:
+            raise unittest.SkipTest(str(e))
+        cls.c = cutout
+
+    def test_starts_and_ends_at_rest(self):
+        for t in (0.0, 4.0):
+            p = self.c.pose(t, 4.0)
+            for k in ("fore", "hand", "tips", "sway"):
+                self.assertAlmostEqual(p[k], 0, places=3)
+
+    def test_wave_is_smooth_and_uneven(self):
+        import numpy as np
+        for T in (4.0, 10.0):
+            v = np.array([self.c.pose(i / 60, T)["fore"] for i in range(int(T * 60))])
+            self.assertLess(np.abs(np.diff(v)).max(), 1.6)
+            self.assertGreater(np.ptp(v), 10)
+            turn = np.where(np.diff(np.sign(np.diff(v))) != 0)[0]
+            self.assertGreater(np.ptp(np.diff(turn)), 1)
+
+    def test_blink_closes_fully_and_briefly(self):
+        k = [self.c.lid(i / 60, 4.0) for i in range(240)]
+        self.assertGreater(max(k), .95)
+        self.assertLess(sum(x > .02 for x in k), 20)
+        self.assertEqual(k[0], 0)
+        self.assertEqual(k[-1], 0)
+
+    def test_warp_of_nothing_keeps_the_picture(self):
+        import numpy as np
+        c = self.c
+        im = np.zeros((c.H, c.W, 4), np.float32)
+        im[600:900, 400:700] = 200
+        (y0, y1, x0, x1), p = c.warp(im, lambda x, y: (0 * x, 0 * y))
+        self.assertLess(np.abs(p - im[y0:y1, x0 - c.SHIFT:x1 - c.SHIFT]).max(), 1)
+
+
 class TestKeyDrawing(unittest.TestCase):
     """Khung khoá vẽ tay (studio/keydraw.py): đường viền đặt điểm bằng mắt, mặt lấy từ bộ khung."""
 

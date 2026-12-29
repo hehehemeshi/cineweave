@@ -464,6 +464,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     khối, cộng hốc mắt lõm nhẹ. Chỗ phải chỉnh tay sau khi quay: mắt xa hẹp còn khoảng 0,88 và thấp độ mở 0,93, tròng xa hẹp
     0,74, nhấc 3 đơn vị; mũi nhô về phía quay; hàm gần cong đều từ tai tới cằm (dốc thẳng đọc ra cái khiên); lọn tóc xa nằm SAU
     má, đè lên trước là mất viền mặt; mày vẽ đè lên mái. Miệng mím một nét nhấn hai khoé; mảng xám hình bán nguyệt đọc ra lưỡi.
+77. **Khi nét sinh bằng mã không đạt, làm từ hình có sẵn (2026-12-29; người dùng chọn "Làm từ hình có sẵn" và gửi hình)**.
+    `studio/cutout.py`, chưa duyệt. Hình nên có: nền phẳng một màu, tay giơ không chạm mặt và tóc. Cách cắt đã chạy được:
+    (a) phóng hình lên cỡ khung TRƯỚC rồi mới tách nền và gỡ màu nền khỏi viền; tách ở cỡ nhỏ rồi phóng thì mép răng cưa;
+    (b) lớp trên mang theo 2 điểm vải sát mép, lớp dưới lấn 3–5 điểm vào dưới lớp trên; hai mép mềm chỉ chạm nhau là hở khe;
+    (c) tóc sau phải lấn sâu dưới áo bằng màu lọn tóc gần nhất, nếu không tóc đung đưa là rách khỏi vai;
+    (d) cử động = trường dịch chuyển trơn, bằng 0 ở gốc; tính trên lưới thưa 8 điểm, 4 giây 60 hình/giây mất 40 giây;
+    (e) chớp mắt: hàng mi tách riêng trượt xuống đường mi nhắm, phía trên là màu da sạch; kéo giãn điểm ảnh mắt thì méo;
+    (f) nhịp vẫy đều tăm tắp đọc ra máy móc: đổi biên độ và tốc độ từng nhịp, bàn tay rồi ngón tay trễ sau, thân nghiêng ngược.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

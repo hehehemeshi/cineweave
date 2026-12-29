@@ -512,7 +512,9 @@ python turn.py render --pass colour --jobs 4 --force
   trc đã". Bỏ màu, quay về phác chì: `studio/sketch.py` vẽ lại cả người từ đầu (chì xanh dựng khối, chì đen đi nét), hình
   `samples/anime_greet_sketch_s1.png`. CHƯA duyệt; không lên màu, không chuyển động khi phác chưa được duyệt.
   Người dùng bác tiếp tỉ lệ mặt của phác ("vẫn gớm chết cái tỉ lệ mặt"). `studio/sketch_face.py` dựng mặt trên một khối quay
-  thật; bảng bốn tỉ lệ để chọn: `samples/anime_greet_sketch_faces_abcd.png` (A gần tỉ lệ 3f đã duyệt). CHƯA chọn.
+  thật; bảng bốn tỉ lệ để chọn: `samples/anime_greet_sketch_faces_abcd.png` (A gần tỉ lệ 3f đã duyệt). Bị bác.
+- **Làm từ hình có sẵn** (`studio/cutout.py`): người dùng gửi một hình Sao; mã cắt năm lớp, uốn mềm, chớp mắt, đặt vào phố chiều tối.
+  Hình nguồn để ở `cache/refs/sao_wave.png` (kho này công khai: hình và khung phim KHÔNG đưa lên git). Đoạn thử 4 giây, CHƯA duyệt.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.
