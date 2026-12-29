@@ -172,15 +172,19 @@ class Grown(Puppet):
         shape = np.broadcast_shapes(X.shape, Y.shape)
         half = [np.full(shape, 1e6, np.float32) for _ in range(2)]           # bắp tay, cẳng tay
         best, idx = half[0].copy(), np.zeros(shape, np.int16)
-        elbow = int(np.argmin(np.linalg.norm(L["c"] - b["E"], axis=1)))
+        away = np.linalg.norm(L["c"] - b["E"], axis=1)
+        elbow = int(np.argmin(away))
         for i, ((cx, cy), r) in enumerate(zip(L["c"], L["r"])):
             d = np.sqrt((X - cx) ** 2 + (Y - cy) ** 2) - r
-            np.minimum(half[i > elbow], d, out=half[i > elbow])
+            if away[i] > 8.5:                                               # đoạn cong ở khuỷu không tính vào hai nửa, không thì góc bo có mấu
+                np.minimum(half[i > elbow], d, out=half[i > elbow])
             near = d < best
             best[near], idx[near] = d[near], i
-        bend = 11.0 * float(_smoothstep(np.float64(abs(b["pose"]["elbow"])), 25.0, 60.0))
+        bend = 14.0 * float(_smoothstep(np.float64(abs(b["pose"]["elbow"])), 25.0, 60.0))
         if bend > 0.1:                                                      # khuỷu gập: góc trong bo tròn như vải áo, không nhọn
-            best = smin(*half, bend)
+            mid = (b["S"] - b["E"]) / np.linalg.norm(b["S"] - b["E"]) + b["fore"]
+            into = ((X - b["E"][0]) * mid[0] + (Y - b["E"][1]) * mid[1]) / np.linalg.norm(mid)
+            best = best + (np.minimum(best, smin(*half, bend)) - best) * _smoothstep(into, 0.0, 9.0)      # chỉ góc trong; góc ngoài giữ nguyên bề dày
         P, t = L["c"][idx], L["tan"][idx]                                   # điểm gần nhất nằm giữa hai mốc: nội suy cho dải bóng không gợn
         f = np.clip(idx + ((X - P[..., 0]) * t[..., 0] + (Y - P[..., 1]) * t[..., 1]) / L["gap"], 0, len(L["c"]) - 1.001)
         i, f = f.astype(np.int16), f - np.floor(f)
@@ -223,7 +227,7 @@ class Grown(Puppet):
         win, X, Y = self._cols(sign, W - reach, W + reach)
         x = ((X - W[0]) * h[0] + (Y - W[1]) * h[1]) / z
         y = ((X - W[0]) * v[0] + (Y - W[1]) * v[1]) / z
-        roll = a["roll"]
+        roll = math.tanh(4.0 * a["roll"]) / math.tanh(4.0)                   # lúc nhìn cạnh trôi qua thật nhanh, ngón cái không vắng mặt lâu
         flat = _smoothstep(np.float64(abs(roll)), 0.15, 0.85)               # 1 = thấy trọn mặt bàn tay, 0 = lật nghiêng: bàn tay hẹp lại một chút, ngón cái khuất sau gan tay
         wide, op, curl, k = 0.86 + 0.14 * flat, a["open"] * flat, a["curl"], self.k * z
         fill = lambda d: np.clip(0.5 - d * k, 0, 1)
@@ -232,7 +236,7 @@ class Grown(Puppet):
         palm = capsule(x / wide, y, (0.0, -5.0), (0.0, 9.0), 8.6, 11.2)[0] * (0.5 + 0.5 * wide)
         fingers = []
         for at, long, fan in ((-7.6, 9.5, -50.0), (-2.5, 13.2, -17.0), (2.5, 13.8, 14.0), (7.6, 11.0, 44.0)):                     # út, áp út, giữa, trỏ
-            long += (12.6 - long) * (1.0 - flat) * 0.8                       # nhìn cạnh thì các ngón gần bằng nhau, nên lật tay qua lại không thấy ngón nhảy
+            long += (12.6 - long) * (1.0 - flat) * 0.8 + 2.6 * (1.0 - op)                       # nhìn cạnh thì các ngón gần bằng nhau, nên lật tay qua lại không thấy ngón nhảy
             g = math.radians(fan * op * (0.4 + 0.6 * wide)) * side
             root = np.array([at * side * wide * (1 - op), 12.0 - 0.05 * at * at]) * (1 - op) + (np.array([0.0, 8.5]) + 7.0 * np.array([math.sin(g) * wide, math.cos(g)])) * op
             way = math.radians((-0.75 * at * (1 - op) + 0.84 * fan * op) * side)
@@ -240,7 +244,7 @@ class Grown(Puppet):
             fingers.append(capsule(x, y, root, end, 4.5 * slim, (4.4 - 0.2 * op) * slim))
         body = palm
         for d, _ in fingers:
-            body = smin(body, d, 1.5 + 3.0 * (1 - op))
+            body = smin(body, d, 1.5 + 1.8 * (1 - op))
         g = math.radians((16.0 + 32.0 * op) * roll)
         root = np.array([(8.0 - 2.0 * op) * roll, 1.5 + 0.5 * op])
         axis = np.array([math.sin(g) + 0.22 * roll, math.cos(g)])
@@ -251,11 +255,11 @@ class Grown(Puppet):
         cv.put(fill(full) * np.clip((3.0 - y) * k + 0.5, 0, 1) * np.clip((y + 6) * k, 0, 1), col["skin_shade"], win)       # bóng miệng tay áo
         span = np.hypot(x, y - 8.5)
         for (d, u), (e, v) in zip(fingers, fingers[1:]):                              # kẽ ngón: nét mảnh giữa hai ngón kề nhau, thuôn về gan tay
-            deep = _smoothstep(span, 8.0 + 2.0 * max(op, curl), 14.0 + max(op, curl)) * _smoothstep(np.minimum(u, v), 0.0, 0.12)
-            cv.put(line((d - e) * 0.5, (1.6 + 0.4 * op) * deep) * _smoothstep(deep, 0.2, 0.5) * fill(full), ink.INK, win)
+            deep = _smoothstep(span, 5.0 + 5.0 * max(op, curl), 13.0 + 2.0 * max(op, curl)) * _smoothstep(np.minimum(u, v), 0.0, 0.12)
+            cv.put(line((d - e) * 0.5, (1.4 + 0.6 * op) * deep) * _smoothstep(deep, 0.2, 0.5) * fill(full), ink.INK, win)
         if shown:
             inner = ((y - root[1]) * axis[0] - (x - root[0]) * axis[1]) * side                             # phía ngón trỏ của ngón cái
-            hide = 1.1 * max(op, 1.0 - _smoothstep(flat, 0.3, 0.7))              # ngón cái nằm bên cạnh: một nét ở kẽ; xoè tay hay lật tay thì nét rút dần về đầu ngón
+            hide = 1.1 * max(_smoothstep(np.float64(op), 0.0, 0.3), 1.0 - _smoothstep(flat, 0.3, 0.7))              # ngón cái nằm bên cạnh: một nét ở kẽ; xoè tay hay lật tay thì nét rút dần về đầu ngón
             edge = _smoothstep(inner, 0.0, 1.5) * _smoothstep(along, 0.15 + hide, 0.75 + hide)
             cv.put(line(thumb, (1.6 + 0.4 * op) * edge) * _smoothstep(edge, 0.2, 0.5) * fill(full), ink.INK, win)
         cv.put(line(full, ink.LIMB), ink.INK, win)
@@ -270,7 +274,7 @@ class Grown(Puppet):
             here = true(smin(T[win], s["raw"], s["soft"]), self.k)
             U[win] = np.minimum(U[win], here)
             weld[win] = np.maximum(weld[win], self._fill(here) * self._fill(-s["d"] - 2.4) * (1.0 - _smoothstep(T[win], s["soft"] - 2.0, s["soft"])))              # chỗ vải nối tay với thân, phủ lên mẩu viền tay cũ
-            under[win] = np.maximum(under[win], low * _smoothstep(y[win[0]], u["armpit"], u["armpit"] + 12.0))
+            under[win] = np.maximum(under[win], (1.0 - _smoothstep(np.float64(s["up"]), 26.0, 38.0)) * _smoothstep(y[win[0]], u["armpit"], u["armpit"] + 12.0))
             cover[win] = np.maximum(cover[win], self._fill(here + 0.4))
             keep = np.where(sign * x > 0, low, keep)
             near = np.where(sign * x > 0, 1.0 - _smoothstep(T, s["soft"] - 2.0, s["soft"] + 2.0), near)
@@ -287,8 +291,8 @@ class Grown(Puppet):
         bow = 0.0011 * x * x
         cv.put(self._fill(T) * self._line(y + bow - (hem - u["hem"]), 2.2), ink.INK)
         cv.put(self._line(U, ink.LIMB) * near, ink.INK)
-        flank = ink.LIMB * _smoothstep(y, u["armpit"], u["armpit"] + 20.0) * keep                         # tay giơ lên thì nét sườn áo ở nách mảnh dần rồi hết
-        cv.put(np.clip((flank / 2 - np.abs(T)) * self.k + 0.5, 0, 1) * (flank > 0.4) * cover, ink.INK)
+        flank = ink.LIMB * _smoothstep(y, u["armpit"], u["armpit"] + 34.0) * keep                         # tay giơ lên thì nét sườn áo ở nách mảnh dần rồi hết
+        cv.put(np.clip((flank / 2 - np.abs(T)) * self.k + 0.5, 0, 1) * (flank > 1.0) * cover, ink.INK)
         neck = self._fill(ring(0.0)) * self._fill(-(y - c0 + 26.0))
         cv.put(neck, u["cloth"])
         cv.put(neck * self._fill(chin + 9.0), u["cloth_shade"])

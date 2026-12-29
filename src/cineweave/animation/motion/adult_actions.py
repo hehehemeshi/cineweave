@@ -22,7 +22,7 @@ def idle(t):
 
 def wave(t):
     """Vẫy tay: bắp tay ngang vai gần như đứng yên, cẳng tay dựng lên lắc ở khuỷu, bàn tay xoè đi trễ ở cổ tay."""
-    return dict(arm_r=dict(up=85.0 + 2.5 * _s(t, 2, 0.06), elbow=49.0 + 15.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), roll=1.0, open=1.0, curl=0.0, thumb=1.0),
+    return dict(arm_r=dict(up=95.0 + 2.5 * _s(t, 2, 0.06), elbow=40.0 + 15.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), roll=1.0, open=1.0, curl=0.0, thumb=1.0),
                 arm_l=_hang(t, 0.8), head=(2.6 * _s(t, 1, -0.03), 0.0, 0.0), body=(0.0, 0.9 * _s(t, 2, 0.05), 0.7 * _s(t)))
 
 
