@@ -70,10 +70,12 @@ def clean_upscale(rgb, k=4, dark=None, line=9):
         hist = np.convolve(np.histogram(L[fig], bins=np.arange(0, 58, 2))[0], [1, 2, 1], 'same')
         dark = 2.0 * int(np.argmax(hist)) + 1.0 + 12.0
     hat = ndimage.grey_closing(L, size=(line, line)) - L                   # tối hơn nền quanh nó bao nhiêu (chỉ khác 0 ở vệt mảnh)
-    ink = fig & ((L < dark) | ((hat > 45.0) & (L < dark + 60.0)))
+    thin = (hat > 45.0) & (L < dark + 60.0)                                # vệt mảnh yếu chỉ là nét khi dính với nét thật (tóc nằm giữa hai vệt bóng sáng thì không)
+    ink = fig & ((L < dark) | (thin & ((hat > 64.0) | ndimage.binary_dilation(L < dark, iterations=1))))
     core = ndimage.binary_erosion(fig, iterations=3)                       # vành ngoài của hình là nét pha với giấy, không phải mảng màu
     near = ndimage.binary_dilation(ink, iterations=1)                       # sát nét: điểm pha, không lấy làm màu mảng
-    fill_ok = core & ~near & ((hat < 14.0) | (L > dark + 55.0) | ~ndimage.binary_dilation(near, iterations=1))
+    flat = ndimage.maximum_filter(L, 3) - ndimage.minimum_filter(L, 3) < 26.0               # chỗ màu đều thì chắc chắn là mảng (tóc sát nét mái)
+    fill_ok = core & ~near & ((hat < 14.0) | (L > dark + 55.0) | flat | ~ndimage.binary_dilation(near, iterations=1))
     ink_ok = fig & (ndimage.binary_erosion(ink, iterations=1) | (L < dark - 22.0))
     if ink_ok.sum() < 10:
         ink_ok = ink if ink.any() else fig
@@ -343,6 +345,7 @@ class Puppet:
 
     SLEEVE_SPLIT = 0.03                                                     # swing trên mức này: ống tay lấy từ hình tay giơ (nét dưới nách đều hơn)
     HAND_SPLIT = 0.5                                                        # swing trên mức này: bàn tay xoè của hình tay giơ
+    HAND_TURN = 0.18                                                        # quanh mức trên, bàn tay hẹp lại rồi mở ra (cổ tay xoay) thay vì bật đổi hình
 
     def __init__(self, pack):
         self.meta, self.parts = pack["meta"], pack["parts"]
@@ -422,14 +425,14 @@ class Puppet:
                     if key == "arms_front" and a["hand_art"] != "up":       # tay buông không bao giờ đè lên đầu
                         continue
                     done.append((f"hand_{side}", _paint(self._img[f"hand_{a['hand_art']}_{side}"], fwd(a["hand_dst"]), a["hand_src"], size=(self.W, self.H))))
-                    done.append((f"sleeve_{side}", _paint(self._img[f"sleeve_{a['art']}_{side}"], fwd(a["dst"]), a["src"], a["u"],
-                                                          self.meta.get("front_from", 0.6) if key == "arms_front" else None, (self.W, self.H))))
+                    u_from = self.meta.get("front_from", 0.6) if key == "arms_front" else None
+                    done.append((f"sleeve_{side}", _paint(self._img[f"sleeve_{a['art']}_{side}"], fwd(a["dst"]), a["src"], a["u"], u_from, (self.W, self.H))))
             elif key in out and out[key][0] in self.parts:
                 done.append((key, self._warp(*out[key])))
         return done
 
     def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0):
-        """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên hình vẽ (src) và trên khung hình (dst)."""
+        """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên khung hình (dst) và trên hình vẽ (src)."""
         arms, ax = self.meta["arms"], self.meta["axis_x"]
         rows = np.linspace(0.0, 1.0, 45)
         cols = np.array([-0.10, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.10])
@@ -456,7 +459,6 @@ class Puppet:
             dst = [np.stack([_rot(p, mid, -bend * wi) for p, wi in zip(e, w)]) for e in dst]
         art = "down" if swing < self.SLEEVE_SPLIT else "up"
         hand_art = "down" if swing < self.HAND_SPLIT else "up"
-        src = edges(art)
 
         swell = np.interp(rows, [0.0, 0.6, CUFF, 1.0], [0.0, 0.0, 1.0, 0.0])
         bow = {n: arms[n].get("bow", 0.0) for n in ("down", "up")}
@@ -475,11 +477,13 @@ class Puppet:
         x1 = _rot(np.zeros(2) + x1, np.zeros(2), -hand)
         g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 3), indexing="ij"), -1)
         k1 = 1.0 + 0.5 * (w1 / w0 - 1.0)
-        place = lambda m, x, z: m + z * (g[..., :1] * x + g[..., 1:] * np.array([-x[1], x[0]]))
-        res = dict(art=art, hand_art=hand_art, u=np.concatenate([[-0.1], rows]), src=grid(src, bow[art]), dst=grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing), hand_src=place(m0, x0, 1.0), hand_dst=place(m1, x1, k1))
-        for key in ("src", "dst", "hand_src", "hand_dst"):
-            res[key] = (flip(res[key]) if side == "r" else res[key]) * self.k + self.margin * self.k
-        return res
+        turn = max(0.0, 1.0 - abs(swing - self.HAND_SPLIT) / self.HAND_TURN)                   # 1 = đúng lúc đổi bàn tay
+        wide, long = (1.0 - 0.22 * turn, 1.0) if hand_art == "down" else (1.0 - 0.34 * turn, 1.0 - 0.26 * turn)
+        place = lambda m, x, zx, zy: m + zx * g[..., :1] * x + zy * g[..., 1:] * np.array([-x[1], x[0]])
+        out = lambda p: (flip(p) if side == "r" else p) * self.k + self.margin * self.k
+        return dict(art=art, hand_art=hand_art, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
+                    dst=out(grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing)),
+                    hand_src=out(place(m0, x0, 1.0, 1.0)), hand_dst=out(place(m1, x1, k1 * wide, k1 * long)))
 
     def render(self, pose=None, height=None, bg=None):
         """Một khung hình RGBA (hoặc RGB trên nền bg). height: chiều cao ảnh trả về, mặc định cỡ dựng."""

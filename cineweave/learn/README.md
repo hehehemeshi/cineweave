@@ -430,7 +430,8 @@ phải nằm dưới thân áo.
 
 Nhân vật đầu tiên: `be_hai_bim` (cô bé hai bím trong tờ mẫu). Giới hạn hiện tại: mặt là một khối (chưa chớp mắt, chưa
 đổi khẩu hình), chưa có dáng nghiêng hay quay lưng (tờ mẫu chỉ có dáng nhìn thẳng) nên chưa có bước đi thật; tóc và váy
-chưa đung đưa trễ theo người; bàn tay đổi từ khép sang xoè trong một khung khi tay ngang vai.
+chưa đung đưa trễ theo người. Bàn tay chỉ có hai hình (khép, xoè); lúc đổi hình khi tay gần ngang vai, bàn tay hẹp lại
+rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay.
 
 ## 4. Cài đặt
 
