@@ -9,8 +9,8 @@ The maker never judges their own drawing. Two independent checks do, and `gate` 
 
 | Check | Who | What it catches |
 |---|---|---|
-| Measured | `art_checks.py` through `tools/animation/art_eval.py check` | a limb that changes size, a one-frame pop, loose bits, uneven line weight or ink, proportions wrong for the age, sliding feet, cropped figure |
-| Judged | the `art-critic` agent (`.claude/agents/art-critic.md`) | face, hands, joins, silhouette, whether it reads as the right person or animal, whether it matches the base children |
+| Measured | `art_checks.py` through `tools/animation/art_eval.py check` | an adult without shoulders, an arm that bends like a hose, motion that stops and starts or runs below 60 fps, a limb that changes size, a one-frame pop, loose bits, uneven line weight or ink, proportions wrong for the age, sliding feet, cropped figure |
+| Judged | the `art-critic` agent (`.claude/agents/art-critic.md`) | every arm walked joint by joint, face, hands, joins, silhouette, whether it reads as the right person or animal, whether it matches the base children |
 
 The standard is one file, `cineweave/learn/memory/art_standard.json`: every rule says which verdict of the user it comes from.
 
@@ -18,7 +18,7 @@ The standard is one file, `cineweave/learn/memory/art_standard.json`: every rule
 
 From the repository root, with `.venv/bin/python`:
 
-1. `tools/animation/art_eval.py check <id>`: measures every frame and writes the nine review sheets (about 45 s, uses all cores, so one
+1. `tools/animation/art_eval.py check <id>`: measures every frame and writes the ten review sheets (one to three minutes, uses all cores, so one
    character at a time). Limb thickness, reach and hand size are measured on people only; for an animal these rules are left out, so only
    the critic guards its legs. `measure` and `sheets` do the halves alone. Open the sheets yourself first.
 2. Fix every line marked `CHẶN` before calling the critic; its time is worth more than the machine's.
@@ -41,6 +41,10 @@ disagrees with the user:
 - user rejected, machine passed: if the fault can be measured, add a rule to `art_standard.json` with their words as `why`; if not,
   add it to "Faults this user has rejected before" in the agent file.
 - user approved, machine blocked: the limit is too tight; loosen it to fit the approved version.
+
+Every rule carries a `region`, and `calibrate` compares a verdict only with the rules of the regions in its `aspect`: "Tay đạt" says nothing about
+frame rate. A gate that was open when the user rejected something is a fault of the gate. Fix it first, prove with `calibrate` that the
+rejected version is now blocked, and only then redraw. (The father and mother of 2026-12-29: gate open, user "Tay ông bố bà mẹ bị tật à".)
 
 Never loosen a limit to let your own new drawing through.
 

@@ -7,46 +7,50 @@ description: Workflow that builds new characters (adults, old people, other chil
 
 One JSON record per character in `cineweave/learn/memory/cast/puppet/<id>.json`, of one of two sorts:
 
-- **A person** (`"derive"`): body, arms, legs and joints of a base child, new proportions, colours and head. Every existing action works at
-  once. Steps 1-4.
+- **A person** (`"derive"`): another child takes body, arms and legs of a base child. An adult or old person takes nothing from a child: the
+  pen draws trunk, shoulders, arms and hands in every frame (`"upper"`) and legs with shoes once (`"lower"`). A child's arm made longer has no
+  shoulder and no elbow (the user asked whether the parents' arms were deformed), and a child's trousers made longer turn streaky.
+  Actions: `motion/puppet_actions.py` for children, `motion/adult_actions.py` for adults. Steps 1-4.
 - **An animal** (`"pet"`): a real animal on four legs, drawn by the same pen, with its own actions. Step 5. The user said it in so many
   words: "chó mèo không cần nhân hóa nó lên". No clothes, no standing on two legs, no hands, no brows or lashes; a collar is fine.
 
 For one character, work through the steps yourself. For several, start one `character-maker` agent per character (they only write
 their own record), then one fresh `art-critic` per character.
 
-## 1. Choose the base
+## 1. Choose the base (children only)
 
 | Need | Body and arms (`body`) | Legs (`legs`) |
 |---|---|---|
 | Sweater, no print | `cau_be_toc_roi` | shorts and socks: same; trousers: `cau_be_doi_mu` |
 | Hoodie with pocket | `cau_be_doi_mu` | trousers: same |
-| Skirt | `cau_be_toc_roi` + drawn skirt in `under_body` | `be_hai_bim_min` (bare legs, socks, flat shoes) |
 
 ## 2. Set the build
 
-| Type (`loai`) | Heads tall | `scale` | `stretch` | `leg_stretch` | `head_scale` | Eyes |
-|---|---|---|---|---|---|---|
-| `tre_em` child | 2.1-2.6 | 1 | none | none | 1 | `scale` 1 |
-| `nguoi_lon` adult | 2.7-3.6 | 1.06-1.12 | `[[205,238,16..22]]` | trousers `[[322,362,50]]`, bare legs `[[341,357,36]]` | 0.90-0.94 | `scale` 0.8-0.86 |
-| `nguoi_gia` old person | 2.5-3.3 | 1.02-1.06 | `[[205,238,8..12]]` | half of an adult | 0.94-0.98 | `scale` 0.8, thin brows |
+| Type (`loai`) | Heads tall | Body | `head_scale` | Eyes |
+|---|---|---|---|---|
+| `tre_em` child | 2.1-2.6 | base child | 1 | `scale` 1 |
+| `nguoi_lon` adult | 2.7-3.6 | `upper` and `lower` copied from `bo` or `me`, then changed | 0.90-0.94 | `scale` 0.8-0.86 |
+| `nguoi_gia` old person | 2.5-3.3 | as adult, `bones` 4-6 shorter, `lower.ground` 10-20 higher | 0.94-0.98 | `scale` 0.8, thin brows |
 
-- Stretch only where the drawing has nothing but vertical lines (between armpit and hem, between crotch and turn-up). There the pen
-  line keeps its thickness; anywhere else it smears.
-- Arms: `reach` about 1.3 x the child's 82 for an adult (check `hand_low`: hands end at the top of the thigh).
-- A child scaled up still looks like a child, and long legs under a child's chest look like a tall child. What says "adult": wider
-  shoulders and chest (`broad` 6-9 for a man), longer trunk and legs, smaller head and eyes, heavier brows, a grown-up haircut, and
-  one sign readable in silhouette. A beard worked for `bo`. For `me`, long loose hair with a knee skirt read as an older girl; a bun,
-  earrings, a skirt past the calf, bare ankles and flat shoes read as a mother.
+- `upper` (every key is explained at the top of `src/cineweave/animation/character/upper.py`): `shoulder` sits where the chest is widest, `bones` are upper arm
+  and forearm and differ by 2-3 at most, and the hanging hand ends at the top of the thigh. The hand is about as long as from chin to
+  nose; a smaller one looks deformed. The outline from collar to shoulder is nearly level, then turns down: a slope straight from
+  the neck is a child's.
+- `lower.leg` draws the leg on the left of the picture with its shoe; the other one is its mirror image. Outline strokes are 3.1, details 2-2.4. `ground` is the y
+  of the sole, `hip` the joint the leg turns on, `soft` and `knee` keep trousers closed at the crotch and let the knees give in a crouch (a skirt needs neither).
+- Arm poses are angles of real joints (`up`, `elbow`, `hand`, `roll`, `open`). The elbow bends one way only. Hands on hips is `front: true`.
+  Turn the palm (`roll`) while the hand is still low and closed, and open the fingers after that: an open hand turning over looks like a fork.
+- A child scaled up still looks like a child. What says "adult": wider shoulders and chest, a real elbow, longer trunk and legs, smaller head
+  and eyes, heavier brows, a grown-up haircut, and one sign readable in silhouette. A beard worked for `bo`. For `me`, long loose hair with
+  a knee skirt read as an older girl; a bun, earrings, a skirt past the calf, bare ankles and flat shoes read as a mother.
 
-## 3. Colour
+## 3. Colour (children)
 
 `recolour` replaces a patch of cloth and keeps ink, soft edges and shading. `from` is the base colour: hoodie `[126,178,212]`,
 sweater `[116,166,106]`, jeans `[72,96,126]`, turn-ups `[140,164,188]`, shorts `[160,116,80]`, skin `[252,212,178]`, red shoes
 `[222,90,78]`. Colours of the same warm family as the ink (skin, red, brown) leak into each other: give each its `rows`
 `[y0,y1]`, and stop skin above the sock line (y = 362) or the white socks turn cream. A light cloth (yellow, khaki) only darkened gives
-dirty grey-green shading: give it a warm `shade`. Skin that sits inside a recoloured collar goes first in the list. A smudge left over
-from the old cloth is painted flat with `wash`. White laces and toe caps stay white by themselves. Keep skin of the family within a step of the children's.
+dirty grey-green shading: give it a warm `shade`. Skin that sits inside a recoloured collar goes first in the list. White laces and toe caps stay white by themselves. Keep skin of the family within a step of the children's.
 
 ## 4. Draw the head
 
@@ -60,8 +64,6 @@ hair or ears in front with a `cast` shadow on the face.
   and the `gloss` command for highlights. A smooth cap with leaf-shaped highlights looked like a different artist.
 - Long hair: back part in `head_back` (goes behind the body), front locks in `head`.
 - No small decoration on the skull: a tuft on the outline read as a crown.
-- `"hips": true` for anyone scaled or stretched: the hands-on-hips body is one drawing with its arms, so stretching the trunk swells the
-  sleeves. This redraws both arms with the pen at the thickness of the hanging arm.
 - Brows: inner end higher than the outer end. The other way round looks angry.
 
 ## 5. Animals
@@ -97,9 +99,16 @@ From the repository root with `.venv/bin/python`:
 2. `tools/animation/art_eval.py check <id>` and open every sheet it writes to `cineweave/learn/studio/out/eval/<id>/`
 3. Fix, repeat until no `CHẶN` and nothing you would have to explain away.
 4. Fresh `art-critic`, `record`, `gate`: see the skill `art-eval`.
-5. Gate open: `tools/animation/puppet_actions.py <id>` exports the action strips and a preview. Send it to the user; only they approve.
+5. Gate open: `tools/animation/puppet_actions.py <id>` exports the action strips and a preview at 60 fps (`FPS` in `motion/puppet_actions.py`; the user
+   asked for it, do not go below). Send it to the user; only they approve.
 6. Several characters done: `tools/animation/cast_preview.py [ids] [--still]` puts them side by side at one scale (picture and 10 s video).
 7. Write their verdict down with `art_eval.py verdict`.
+
+## Motion
+
+Write a new action as smooth curves over one cycle: sines, or `flow(t, keys)` from `motion/puppet_actions.py`, which rounds every key. No `if t < ...`
+branches and no ease that stops at each key: that is what "chưa mượt" meant. Forearm follows upper arm, hand follows forearm. A longer
+arm needs a longer cycle, or the hand jumps too far between two frames. The gate measures all of it (`step`, `kink`, `fps`).
 
 ## Limits
 

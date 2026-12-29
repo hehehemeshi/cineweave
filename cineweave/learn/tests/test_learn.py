@@ -591,10 +591,11 @@ class TestPuppet(unittest.TestCase):
         for f in folder.glob("*.json"):
             s = json.loads(f.read_text())
             self.assertEqual(s["kind"], "puppet_character", f.name)
-            if "derive" in s:                                              # nhân vật suy từ bé gốc: chỉ có người gốc và phần vẽ mới
-                for base in {s["derive"]["body"], s["derive"].get("legs", s["derive"]["body"])}:
+            if "derive" in s:                                              # người mới: trẻ em mượn thân của bé gốc, người lớn vẽ hết bằng bút
+                for base in {s["derive"][n] for n in ("body", "legs") if n in s["derive"]}:
                     self.assertNotIn("derive", json.loads((folder / f"{base}.json").read_text()), f"{f.name}: {base} phải là nhân vật gốc")
                 self.assertTrue(s["derive"]["head"], f.name)
+                self.assertEqual("upper" in s["derive"], s["loai"] != "tre_em", f"{f.name}: người lớn phải có thân trên và tay riêng, không mượn tay trẻ em")
                 continue
             if "pet" in s:                                                 # con vật bốn chân vẽ hẳn bằng bút (bài kiểm riêng: test_pet)
                 self.assertEqual(s["loai"], "con_vat", f.name)

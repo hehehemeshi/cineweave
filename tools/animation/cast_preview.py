@@ -20,8 +20,9 @@ import puppet_build  # noqa: E402
 
 from cineweave.animation import paths  # noqa: E402
 from cineweave.animation.motion import pet_actions  # noqa: E402
+from cineweave.animation.motion.puppet_actions import FPS  # noqa: E402
 
-PAPER, FPS, SECONDS = (246, 237, 219), 24, 10.0
+PAPER, SECONDS = (246, 237, 219), 10.0
 CAST = ["cho_dom", "bo", "cau_be_toc_roi", "be_hai_bim", "cau_be_doi_mu", "me", "meo_cam"]
 SPEED = 2.0 * pet_actions.STRIDE / (pet_actions.STANCE * pet_actions.ACTIONS["walk"][1])       # đơn vị tờ mẫu mỗi giây
 WALK = 4.0                                                                  # giây đi vào
@@ -33,7 +34,10 @@ def mix(a, b, t):
     if isinstance(a, dict) or isinstance(b, dict):
         a, b = a or {}, b or {}
         rest = {"squash": (1.0, 1.0)}
-        return {k: mix(a.get(k, rest.get(k)), b.get(k, rest.get(k)), t) for k in {**a, **b}}
+        out = {k: mix(a.get(k, rest.get(k)), b.get(k, rest.get(k)), t) for k in {**a, **b}}
+        if a.get("palm") != b.get("palm"):                                  # tay trẻ em có hai hình bàn tay: đổi hình đúng lúc cổ tay xoay nghiêng, không bật
+            out["turn"] = 1.0 - abs(2.0 * t - 1.0)
+        return out
     if isinstance(a, (tuple, list)) or isinstance(b, (tuple, list)):
         a, b = a or (0.0,) * len(b), b or (0.0,) * len(a)
         return tuple(mix(x, y, t) for x, y in zip(a, b))
@@ -42,12 +46,12 @@ def mix(a, b, t):
     return (a or 0.0) * (1 - t) + (b or 0.0) * t
 
 
-def play(acts, plan, s, blend=0.3):
+def play(acts, plan, s, blend=0.45):
     """Tư thế ở giây s theo lịch [(giây bắt đầu, động tác)...], chuyển êm trong blend giây."""
     j = max(i for i, (at, _) in enumerate(plan) if s >= at)
     pose = lambda i: acts[plan[i][1]][2](((s - plan[i][0]) / acts[plan[i][1]][1]) % 1.0)
     t = min(1.0, (s - plan[j][0]) / blend)
-    return pose(j) if j == 0 or t >= 1 else mix(pose(j - 1), pose(j), t * t * (3 - 2 * t))
+    return pose(j) if j == 0 or t >= 1 else mix(pose(j - 1), pose(j), t * t * t * (10 - 15 * t + 6 * t * t))
 
 
 def _draw(job):
@@ -74,7 +78,7 @@ def main():
     ap.add_argument("--still", action="store_true", help="chỉ ảnh, không dựng video")
     a = ap.parse_args()
     for cid in a.ids:
-        _P[cid] = puppet_build.character(cid)
+        _P[cid] = puppet_build.character(cid, light=True)
     pet = {c: "pet" in _P[c][0].meta for c in a.ids}
     flip = {c: pet[c] and i >= len(a.ids) / 2 for i, c in enumerate(a.ids)}
 

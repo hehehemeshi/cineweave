@@ -86,30 +86,147 @@ class TestDerive(unittest.TestCase):
         for got, want, name in zip(out, (self.INK, (244, 196, 80), (183, 147, 60), self.WHITE), ("mực", "vải", "bóng", "dây trắng")):
             self.assertLess(np.abs(got - np.array(want)).max(), 8, f"{name}: {got}")
 
-    def test_taller_character_keeps_line_weight_and_rig(self):
+    HEAD = dict(head=[dict(op="ellipse", c=[70, 40], r=[28, 28], fill=[252, 212, 178])], head_back=[dict(op="ellipse", c=[70, 14], r=[12, 8], fill=[90, 60, 40])])
+
+    def test_friend_keeps_the_body_and_rig_of_the_base_child(self):
         import numpy as np
         from cineweave.animation.character import derive, puppet
         from cineweave.animation.motion.puppet_actions import ACTIONS
         import test_learn
         toy = test_learn.TestPuppet()
-        spec = toy.spec()
-        spec["arm_shape"] = dict(reach=50.0, width=[[0, 18], [1, 18]])
-        base = puppet.build(spec, dict(d=toy.drawing("down"), u=toy.drawing("up")))
-        rec = dict(id="cao", loai="nguoi_lon", derive=dict(
-            body="thu", stretch=[[95, 120, 12]], recolour=[{"from": list(toy.PINK), "to": [84, 118, 168], "parts": ["body*", "sleeve*"]}],
-            head=[dict(op="ellipse", c=[70, 40], r=[28, 28], fill=[252, 212, 178])],
-            head_back=[dict(op="ellipse", c=[70, 14], r=[12, 8], fill=[90, 60, 40])]))
-        pack = derive.derive(rec, lambda cid: json.loads(json.dumps(base["meta"])) and dict(meta=json.loads(json.dumps(base["meta"])), parts=dict(base["parts"])))
-        self.assertAlmostEqual(pack["meta"]["ground_y"], base["meta"]["ground_y"] + 12, delta=0.1)
+        base = puppet.build(toy.spec(), dict(d=toy.drawing("down"), u=toy.drawing("up")))
+        rec = dict(id="ban", loai="tre_em", derive=dict(self.HEAD, body="thu", recolour=[{"from": list(toy.PINK), "to": [84, 118, 168], "parts": ["body*", "sleeve*"]}]))
+        pack = derive.derive(rec, lambda cid: base)
         self.assertEqual(pack["meta"]["order"][0], "head_back", "búi tóc sau đầu nằm sau cùng")
-        side = lambda p, y: int((p["parts"]["body"][int((y + 30) * 4), :, :3][p["parts"]["body"][int((y + 30) * 4), :, 3] > 127].sum(-1) < 260).sum())
-        self.assertAlmostEqual(side(pack, 110), side(base, 105), delta=6, msg="kéo dài thân mà nét dọc dày lên")
         mid = pack["parts"]["body"][int((112 + 30) * 4), int((70 + 30) * 4), :3].astype(int)
         self.assertLess(np.abs(mid - [84, 118, 168]).max(), 12)
         p = puppet.Puppet(pack)
         frames = [np.asarray(p.render(ACTIONS[n][2](t))) for n, t in (("idle", 0.0), ("wave", 0.3))]
         self.assertTrue(all((f[..., 3] > 127).sum() > 20000 for f in frames))
         self.assertFalse(np.array_equal(*frames))
+
+    def test_adult_is_drawn_by_the_pen_and_borrows_nothing(self):
+        """Tay trẻ em kéo dài ra thì "bị tật", ống quần kéo dài ra thì vải bị sọc: người lớn không được lấy mảnh nào của trẻ em."""
+        import numpy as np
+        from cineweave.animation.character import derive, ink
+        for f in sorted((ROOT / "memory" / "cast" / "puppet").glob("*.json")):
+            rec = json.loads(f.read_text())
+            if "upper" not in rec.get("derive", {}):
+                continue
+            pack = derive.derive(rec, lambda cid: self.fail(f"{f.name} mượn hình của {cid}"))
+            m, k = pack["meta"]["margin"], pack["meta"]["scale"]
+            mirrored = pack["parts"]["leg_r"][:, ::-1]
+            self.assertEqual(int((np.abs(mirrored.astype(int) - pack["parts"]["leg_l"]).max(-1) * (mirrored[..., 3] > 0) > 8).sum()), 0, "hai chân phải là hình lật gương của nhau")
+            leg = pack["parts"]["leg_l"]
+            low = np.where((leg[..., 3] > 127).any(1))[0][-1] / k - m
+            self.assertAlmostEqual(low, pack["meta"]["ground_y"], delta=1.5, msg=f"{f.name}: giày phải chạm đúng mặt đất")
+            ankle = leg[int((pack["meta"]["ground_y"] - 80 + m) * k)]
+            run = np.flatnonzero((ankle[:, 3] > 127) & (ankle[:, :3].astype(int).sum(-1) < 150))
+            self.assertAlmostEqual(int((run < run[0] + 30).sum()) / k, ink.LIMB, delta=0.5, msg=f"{f.name}: nét chân phải dày như nét tay")
+
+
+class TestGrown(unittest.TestCase):
+    """Thân trên của người lớn: vai, hai đốt tay, bàn tay thật ở mọi động tác. Dùng số đo của bố và mẹ, không cần hình mẫu."""
+
+    @classmethod
+    def setUpClass(cls):
+        import numpy as np
+        from cineweave.animation.character import upper
+        cls.people = {}
+        for f in sorted((ROOT / "memory" / "cast" / "puppet").glob("*.json")):
+            u = json.loads(f.read_text()).get("derive", {}).get("upper")
+            if u:
+                size = [1604, 2560]
+                head = np.zeros((size[1], size[0], 4), np.uint8)
+                head[(110 + 64) * 4:(180 + 64) * 4, (100 + 64) * 4:(173 + 64) * 4] = 255
+                joints = dict(root=[136.5, 330.0], neck=[136.5, 181.5], hip_l=[115.0, 330.0], hip_r=[158.0, 330.0], shoulder_l=[136.5 - u["shoulder"][0], u["shoulder"][1]])
+                meta = dict(id=f.stem, scale=4, margin=64, axis_x=136.5, ground_y=500.0, size=size, joints=joints, arms={}, arm_shape={}, upper=u,
+                            order=["arms", "body", "head", "arms_front"], parts={"head": {}})
+                cls.people[f.stem] = upper.figure(dict(meta=meta, parts=dict(head=head)))
+        assert cls.people
+
+    def test_arm_is_a_human_arm_in_every_action(self):
+        from cineweave.animation.character import art_checks
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        for name, p in self.people.items():
+            a = art_checks.anatomy(p, dict(idle=ACTIONS["idle"][2](0.0), wave=ACTIONS["wave"][2](0.1), wave2=ACTIONS["wave"][2](0.6), hips=ACTIONS["hips"][2](0.25)))
+            self.assertGreaterEqual(a["shoulder"], 0.82, f"{name}: không có vai")
+            self.assertLessEqual(a["wavy"], 4.0, f"{name}: tay uốn như ống mềm")
+            self.assertEqual(a["unseen"], 0, name)
+
+    def test_sleeve_keeps_one_thickness_and_length(self):
+        from cineweave.animation.character import art_checks
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        for name, p in self.people.items():
+            rows = [art_checks.frame(p, ACTIONS[n][2](t)) for n, t in (("idle", 0.0), ("wave", 0.1), ("cheer", 0.45), ("hips", 0.25))]
+            for key, most in (("thick_r", 1.1), ("reach_r", 1.12)):
+                v = [r[key] for r in rows]
+                self.assertLess(max(v) / min(v), most, f"{name} {key}: {v}")
+
+    def test_elbow_bends_one_way_and_hand_stays_on_the_wrist(self):
+        import numpy as np
+        for name, p in self.people.items():
+            rest = p.bones()
+            for up in (0.0, 45.0, 90.0, 135.0):
+                b = p.bones(up=up, elbow=40.0)
+                for x, y in (("S", "E"), ("E", "W")):
+                    self.assertAlmostEqual(np.linalg.norm(b[y] - b[x]), np.linalg.norm(rest[y] - rest[x]), delta=0.5, msg=f"{name} {x}{y} dài ngắn theo góc")
+
+
+class TestSmooth(unittest.TestCase):
+    """Người dùng: "chưa mượt", "nâng lên 60fps luôn nhé"."""
+
+    RULES = {r["key"]: r for r in STANDARD["measured"] if r["key"] in ("fps", "step", "kink")}
+
+    class Dot:
+        """Con rối một điểm: tay ở đúng chỗ động tác bảo."""
+        meta, k, margin = dict(axis_x=0.0, ground_y=100.0, joints=dict(root=[0, 0], neck=[0, 0])), 1, 0
+
+        def bones(self, up=0.0):
+            import numpy as np
+            return dict(tip=np.array([0.0, up]))
+
+    def flow(self, fn, fps=60):
+        from cineweave.animation.character import art_checks
+        return art_checks.flow(self.Dot(), dict(x=("x", 1.0, lambda t: dict(arm_l=dict(up=fn(t)), arm_r=dict(up=fn(t))))), fps)["x"]
+
+    def test_a_hand_that_stops_and_starts_is_caught(self):
+        import math
+        from cineweave.animation.motion.puppet_actions import flow
+        smooth = self.flow(lambda t: flow(t, ((0.0, 0.0), (0.3, 80.0), (0.6, 60.0), (1.0, 0.0))))
+        jerky = self.flow(lambda t: 80.0 * abs(math.sin(math.pi * t)))
+        self.assertLessEqual(smooth["kink"], self.RULES["kink"]["max"])
+        self.assertGreater(jerky["kink"], self.RULES["kink"]["max"])
+
+    def test_big_jumps_between_frames_and_slow_playback_are_caught(self):
+        import math
+        swing = lambda t: 120.0 * math.sin(2 * math.pi * t)
+        self.assertLess(self.flow(swing)["step"][0], self.RULES["step"]["max"])
+        self.assertGreater(self.flow(swing, 24)["step"][0], self.RULES["step"]["max"])
+        self.assertGreaterEqual(self.RULES["fps"]["min"], 60)
+
+    def test_every_action_is_smooth_and_loops(self):
+        from cineweave.animation.motion import adult_actions, pet_actions, puppet_actions
+        import numpy as np
+        flat = lambda v: np.concatenate([flat(x) for x in (v.values() if isinstance(v, dict) else v)]) if isinstance(v, (dict, tuple, list)) else np.array([0.0 if v is None or isinstance(v, str) else float(v)])
+        self.assertGreaterEqual(puppet_actions.FPS, 60)
+        for mod in (adult_actions, puppet_actions, pet_actions):
+            for act, (_, _, fn) in mod.ACTIONS.items():
+                self.assertLess(np.abs(flat(fn(0.0)) - flat(fn(1.0 - 1e-6))).max(), 0.05, f"{mod.__name__} {act}: chỗ nối vòng bị nhảy")
+
+
+class TestCalibrate(unittest.TestCase):
+    def test_words_are_compared_only_with_their_own_region(self):
+        agrees = _tool("art_eval").agrees
+        slow, noodle = dict(id="nhip_60", region="chuyen_dong"), dict(id="tay_khong_uon_nhu_ong", region="tay_ban_tay")
+        self.assertTrue(agrees(dict(verdict="dat", aspect=["tay_ban_tay"]), [slow])[0], "lời khen tay không nói gì về nhịp khung")
+        self.assertFalse(agrees(dict(verdict="dat", aspect=["tay_ban_tay"]), [noodle])[0])
+        self.assertTrue(agrees(dict(verdict="chua_dat", aspect=["tay_ban_tay"]), [noodle])[0])
+        self.assertFalse(agrees(dict(verdict="chua_dat", aspect=["tay_ban_tay"]), [slow])[0], "chặn vì lý do khác không tính là bắt được lỗi")
+
+    def test_every_measured_rule_has_a_region(self):
+        for r in STANDARD["measured"]:
+            self.assertIn(r["region"], STANDARD["regions"], r["id"])
 
 
 if __name__ == "__main__":

@@ -28,6 +28,136 @@ def _solid(layer):
     return np.asarray(layer)[..., 3] > 127
 
 
+def _turn(q, c, deg):
+    t = np.radians(deg)
+    d = np.asarray(q, float) - c
+    return c + np.array([d[0] * np.cos(t) + d[1] * np.sin(t), -d[0] * np.sin(t) + d[1] * np.cos(t)])
+
+
+def place(p, pose, q):
+    """Một điểm của thân trên (toạ độ tờ mẫu) nằm ở đâu trên khung hình sau khi thân dời, nghiêng, co giãn."""
+    root = np.array(p.meta["joints"]["root"], float)
+    dx, dy, rot = pose.get("body", (0.0, 0.0, 0.0))
+    ground = np.array([root[0], p.meta["ground_y"]])
+    return ground + (_turn(q, root, rot) + (dx, dy) - ground) * np.array(pose.get("squash", (1.0, 1.0)), float) + np.array(pose.get("offset", (0.0, 0.0)), float)
+
+
+def points(p, pose):
+    """Chỗ của đầu và hai bàn tay (con vật: đầu và chóp đuôi) trong một tư thế, tính từ khung xương nên nhanh gấp trăm lần vẽ hình.
+
+    Trả về None cho bộ phận không có xương riêng ở tư thế đó (ví dụ hai tay chống hông vẽ liền trên thân của trẻ em)."""
+    if "pet" in p.meta:
+        b = p.bones(pose)
+        return {"head": np.array(b["chin"], float)}
+    m, ax, k = p.meta, p.meta["axis_x"], p.k
+    neck = np.array(m["joints"]["neck"], float)
+    hr, hx, hy = pose.get("head", (0.0, 0.0, 0.0))
+    out = {"head": place(p, pose, _turn(neck + (0.0, -60.0), neck, hr) + (hx, hy))}
+    for side, sign in (("l", -1), ("r", 1)):
+        arm = pose.get(f"arm_{side}", {})
+        if arm is None:
+            continue
+        if hasattr(p, "bones"):
+            q = p.bones(**arm)["tip"] * (sign, 1) + (ax, 0)
+        else:
+            q = p.arm(side, **arm)["hand_dst"].reshape(-1, 2).mean(0) / k - p.margin
+        out[f"hand_{side}"] = place(p, pose, q)
+    return out
+
+
+def flow(p, acts, fps):
+    """Độ mượt của từng động tác, đo trên khung xương: ở nhịp phát thật mỗi khung tay và đầu đi bao xa, và có mốc nào gia tốc đổi đột ngột
+    (người xem thấy khựng) không. step: điểm ảnh tờ mẫu mỗi khung. kink: bước nhảy gia tốc lớn nhất so với gia tốc lớn nhất, lấy mẫu 240 lần mỗi giây."""
+    out = {}
+    for name, (_, seconds, fn) in acts.items():
+        track = lambda rate: [points(p, fn(i / round(seconds * rate))) for i in range(round(seconds * rate))]
+        show, fine = track(fps), track(240)
+        step, kink = [0.0, 0], 0.0
+        for key in set.intersection(*(set(q) for q in fine)):
+            a = np.array([q[key] for q in show])
+            d = np.linalg.norm(np.roll(a, -1, 0) - a, axis=1)
+            if d.max() > step[0]:
+                step = [round(float(d.max()), 1), int(d.argmax())]
+            v = np.array([q[key] for q in fine]) * 1.0
+            acc = np.roll(v, -1, 0) - 2 * v + np.roll(v, 1, 0)
+            jump, most = np.linalg.norm(np.roll(acc, -1, 0) - acc, axis=1).max(), np.linalg.norm(acc, axis=1).max()
+            if most * 240 ** 2 > 60.0:                                      # đung đưa rất nhẹ thì không có gì để khựng
+                kink = max(kink, float(jump / most))
+        out[name] = dict(fps=fps, step=step, kink=round(kink, 2))
+    return out
+
+
+def anatomy(p, poses):
+    """Cánh tay có ra cánh tay người không. poses: {tên: tư thế}, trong đó "idle" là dáng đứng buông tay.
+
+    shoulder  bề ngang áo và tay ngay dưới cổ so với giữa ngực: dốc tuột từ cổ xuống như tay trẻ em thì khoảng 0,75, có vai thì trên 0,82
+    wavy      trục tay uốn ngược chiều bao nhiêu độ: tay người chỉ gập một chiều ở khuỷu, uốn cả hai chiều là ống mềm
+    unseen    số lần không đo được tay (tay vẽ dính vào thân): không đo được thì không được coi là đạt"""
+    out, k = {}, p.k
+    for name, pose in poses.items():
+        by = {}
+        for n, layer in p.layers(pose):
+            by[n] = by.get(n, False) | _solid(layer)
+        if name == "idle":                                                  # vai: bề ngang của áo và tay ngay dưới cổ so với bề ngang ở giữa ngực
+            shape = np.any([m for n, m in by.items() if n.startswith(("body", "sleeve"))], axis=0) & ~by["head"]
+            neck = p.meta["joints"]["neck"][1]
+            wide = lambda y: (lambda c: (c[-1] - c[0] + 1) / k if len(c) else 0.0)(np.where(shape[int((y + p.margin) * k)])[0])
+            out["shoulder"] = wide(neck + 17.0) / max(wide(neck + 44.0), 1e-6)
+        for side in ("l", "r"):
+            m = by.get(f"sleeve_{side}")
+            if m is None or not m.any():
+                out.setdefault("unseen", []).append(f"{name} {side}")
+                continue
+            if name == "hips":
+                continue
+            c = np.array(p.meta["joints"]["shoulder_l"], float)
+            c = c if side == "l" else np.array([2 * p.meta["axis_x"] - c[0], c[1]])
+            path = _spine(m, (c + p.margin) * k, k)
+            if path is None:
+                continue
+            seg = np.diff(path, axis=0)
+            turn = np.degrees(np.diff(np.unwrap(np.arctan2(seg[:, 1], seg[:, 0]))))
+            out.setdefault("wavy", []).append(float(min(turn[turn > 0].sum(), -turn[turn < 0].sum())))
+    out["wavy"] = max(out.get("wavy", [0.0]))
+    out["unseen"] = len(out.get("unseen", []))
+    return out
+
+
+def _spine(mask, c, k):
+    """Trục của ống tay từ vai tới cổ tay: trung điểm của từng lát theo khoảng cách tới vai, vuốt nhẹ. Tay gập đôi (chống hông) thì không cắt lát kiểu này được."""
+    ys, xs = np.nonzero(mask)
+    d = np.hypot(xs - c[0], ys - c[1])
+    edges = np.linspace(0.30, 0.95, 12) * np.percentile(d, 98)
+    mid = [(xs[q].mean(), ys[q].mean()) for a, b in zip(edges, edges[1:]) for q in [(d >= a) & (d < b)] if q.sum() > 20]
+    return ndimage.gaussian_filter1d(np.array(mid), 0.8, axis=0, mode="nearest") / k if len(mid) > 7 else None
+
+
+def _boned(p, pose, side, sleeve, hand):
+    """Số đo của cánh tay vẽ theo xương, lấy trên hình đã vẽ: bề dày ở giữa bắp tay và giữa cẳng tay, độ dài hai đốt, độ dài bàn tay từ cổ tay."""
+    k, sign, ax = p.k, -1 if side == "l" else 1, p.meta["axis_x"]
+    b = p.bones(**(pose.get(f"arm_{side}") or {}))
+    J = {n: place(p, pose, b[n] * (sign, 1) + (ax, 0)) for n in ("S", "E", "W", "tip")}
+    px = lambda q: (q + p.margin) * k
+    unit = lambda v: v / np.linalg.norm(v)
+    ys, xs = np.nonzero(sleeve)
+    box = np.s_[max(ys.min() - 1, 0):ys.max() + 2, max(xs.min() - 1, 0):xs.max() + 2]
+    deep = ndimage.distance_transform_edt(sleeve[box])
+
+    def thick(q):
+        x, y = (px(q) - (box[1].start, box[0].start)).astype(int)
+        r = 4 * k
+        return 2.0 * float(deep[max(y - r, 0):y + r, max(x - r, 0):x + r].max()) / k
+
+    def along(mask, a, way):
+        ys, xs = np.nonzero(mask)
+        return float(np.percentile((np.stack([xs, ys], 1) - px(a)) @ way, 99.8)) / k
+    out = dict(thick=(thick(J["S"] + (J["E"] - J["S"]) * 0.6) + thick(J["E"] + (J["W"] - J["E"]) * 0.45)) / 2,
+               reach=float(np.linalg.norm(J["E"] - J["S"])) + along(sleeve, J["E"], unit(J["W"] - J["E"])))
+    if hand is not None and hand.any():
+        out["hand"] = along(hand, J["W"], unit(J["tip"] - J["W"]))
+    return out
+
+
 def frame(p, pose):
     """Số liệu của một khung."""
     k = p.k
@@ -67,6 +197,10 @@ def frame(p, pose):
         cx, cy = J["shoulder_l"] if "shoulder_l" in J else (J["neck"][0] - 36, J["neck"][1] + 21)
         c = (np.array([cx if side == "l" else 2 * p.meta["axis_x"] - cx, cy], float) + p.margin) * k
         c = c + np.asarray(pose.get("offset", (0, 0)), float) * k + np.asarray(pose.get("body", (0, 0, 0))[:2], float) * k
+        hand = by.get(f"hand_{side}")
+        if hasattr(p, "bones") and "pet" not in p.meta:                     # tay có khuỷu thật: đo dọc theo xương, không đo theo khoảng cách tới vai
+            out.update({f"{n}_{side}": v for n, v in _boned(p, pose, side, sleeve, hand).items()})
+            continue
         ys, xs = np.nonzero(sleeve)
         d = np.hypot(ys - c[1], xs - c[0])
         far = np.percentile(d, 98)
@@ -74,7 +208,6 @@ def frame(p, pose):
         bins = [edt[(d >= a * far) & (d < (a + 0.08) * far)] for a in (0.55, 0.63, 0.71, 0.79)]
         out[f"thick_{side}"] = float(np.median([2 * b.max() for b in bins if len(b)])) / k
         out[f"reach_{side}"] = float(far) / k
-        hand = by.get(f"hand_{side}")
         if hand is not None:
             out[f"hand_{side}"] = float(hand.sum()) / k ** 2
     out["_mask"] = M[SMALL // 2::SMALL, SMALL // 2::SMALL]
@@ -144,8 +277,8 @@ def still(p, pose):
     return out
 
 
-def combine(actions, frames):
-    """Gộp số liệu từng khung thành số liệu của từng động tác. frames: {tên: [frame(...)]}"""
+def combine(actions, frames, smooth=None):
+    """Gộp số liệu từng khung thành số liệu của từng động tác. frames: {tên: [frame(...)]}, smooth: kết quả của flow()."""
     out = {}
     for name, fs in frames.items():
         d = np.array([float(np.logical_xor(a["_mask"], b["_mask"]).sum()) for a, b in zip(fs, fs[1:] + fs[:1])])
@@ -166,8 +299,8 @@ def combine(actions, frames):
             thick_px=[round(v, 1) for s in "lr" for v in rng(f"thick_{s}")[:1] + rng(f"thick_{s}")[-1:]])
     every = [f[f"thick_{s}"] for fs in frames.values() for f in fs for s in "lr" if f"thick_{s}" in f]
     whole = round(float(max(every) / min(every)), 3) if every else None     # cùng một cánh tay, so giữa mọi động tác và hai bên
-    for r in out.values():
-        r["thick_all"] = whole
+    for name, r in out.items():
+        r.update((smooth or {}).get(name, {}), thick_all=whole)
     return out
 
 
@@ -179,17 +312,17 @@ def judge(result, standard, kind="tre_em"):
     rows = []
 
     def add(rule, where, value, ok, limit):
-        rows.append(dict(id=rule["id"], where=where, value=value, limit=limit, ok=bool(ok), level=rule["level"], why=rule["why"]))
+        rows.append(dict(id=rule["id"], region=rule.get("region"), where=where, value=value, limit=limit, ok=bool(ok), level=rule["level"], why=rule["why"]))
 
     for rule in standard["measured"]:
         if rule["scope"] == "action":
             for name, r in result["actions"].items():
                 if name in rule.get("skip", []):
                     continue
-                v = r[rule["key"]]
+                v = r.get(rule["key"])
                 if v is None:
                     continue
-                num = v[0] if isinstance(v, list) else v
+                num, rule = v[0] if isinstance(v, list) else v, dict(rule, **({"max": rule["max_by_kind"][kind]} if kind in rule.get("max_by_kind", {}) else {}))
                 where = f"{name}, khung {v[1]}" if isinstance(v, list) else name
                 add(rule, where, num, (num >= rule["min"]) if "min" in rule else (num <= rule["max"]), rule.get("max", rule.get("min")))
         elif rule["scope"] == "still":

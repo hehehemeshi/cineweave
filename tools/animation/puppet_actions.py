@@ -1,6 +1,6 @@
 """Xuất các động tác của một nhân vật (con rối cắt hình hoặc con vật bốn chân): dải khung hình nền trong suốt cho từng động tác và một video xem thử.
 
-    python tools/animation/puppet_actions.py [be_hai_bim] [--fps 24] [--height 640] [--only wave,walk]
+    python tools/animation/puppet_actions.py [be_hai_bim] [--fps 60] [--height 640] [--only wave,walk]
 
 Kết quả nằm ở studio/out/puppet/<id>/:
     <động tác>.png      dải khung hình (lưới, nền trong suốt) kèm <động tác>.json ghi số khung, cỡ khung, tốc độ
@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
 import puppet_build  # noqa: E402
 
 from cineweave.animation import paths  # noqa: E402
+from cineweave.animation.motion.puppet_actions import FPS  # noqa: E402
 
 PAPER = (246, 237, 219)
 INK = (88, 58, 46)
@@ -52,11 +53,11 @@ def _shadow(size, cx, gy, lift, scale, half=74):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cid", nargs="?", default="be_hai_bim")
-    ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--fps", type=int, default=FPS)
     ap.add_argument("--height", type=int, default=640)
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    who, main_acts, extra = puppet_build.character(a.cid)
+    who, main_acts, extra = puppet_build.character(a.cid, light=a.height <= 700)
     ACTIONS = {**main_acts, **extra}
     names = [n for n in ACTIONS if n in a.only.split(",")] if a.only else list(main_acts)
     _P.update(p=who, acts=ACTIONS)
@@ -107,7 +108,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", os.path.join(tmp, "%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", mp4], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", os.path.join(tmp, "%04d.png"), "-vf",
-                    f"fps=12,scale={min(W, 1200)}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none", gif], check=True)
+                    f"fps=20,scale={min(W, 1200)}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none", gif], check=True)
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))
     os.rmdir(tmp)

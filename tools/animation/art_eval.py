@@ -18,8 +18,10 @@ import importlib.util
 import json
 import math
 import os
+import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -56,14 +58,32 @@ def subject(cid, code=None):
 
     from cineweave.animation.character import puppet
     from cineweave.animation.motion.puppet_actions import ACTIONS
-    spec = json.loads((Path(code) / "cineweave/learn/memory/cast/puppet" / f"{cid}.json").read_text())
-    img = Image.open(LEARN / "cache" / spec["source"]["image"]).convert("RGB")
-    src = {}
-    for n, (x0, y0, x1, y1) in spec["source"]["crops"].items():
-        src[n] = Image.new("RGB", (x1 - x0, y1 - y0), PAPER)
-        src[n].paste(img.crop((x0, y0, min(x1, img.width), min(y1, img.height))), (0, 0))
-    pack = puppet.build(spec, src)
+
+    def old_pack(who):
+        """Dựng gói bằng mã cũ, từ hồ sơ cũ; nhân vật suy ra thì dựng cả nhân vật gốc của nó."""
+        spec = json.loads((Path(code) / "cineweave/learn/memory/cast/puppet" / f"{who}.json").read_text())
+        if "derive" in spec:
+            from cineweave.animation.character import derive
+            return derive.derive(spec, old_pack)
+        img = Image.open(LEARN / "cache" / spec["source"]["image"]).convert("RGB")
+        src = {}
+        for n, (x0, y0, x1, y1) in spec["source"]["crops"].items():
+            src[n] = Image.new("RGB", (x1 - x0, y1 - y0), PAPER)
+            src[n].paste(img.crop((x0, y0, min(x1, img.width), min(y1, img.height))), (0, 0))
+        return puppet.build(spec, src)
+    pack = old_pack(cid)
+    if "upper" in pack["meta"]:
+        from cineweave.animation.character import upper
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        return upper.figure(pack), {n: ACTIONS[n] for n in NAMES}
     return puppet.Puppet(pack), {n: ACTIONS[n] for n in NAMES if n in ACTIONS}
+
+
+def rate(code=None):
+    """Nhịp phát của video mà người dùng xem: FPS trong puppet_actions; các bản trước khi có số này đều xuất 24 khung mỗi giây."""
+    f = Path(code or REPO) / "src/cineweave/animation/motion/puppet_actions.py"
+    found = re.search(r"^FPS = (\d+)", f.read_text(), re.M)
+    return int(found.group(1)) if found else 24
 
 
 def fingerprint(p):
@@ -71,7 +91,8 @@ def fingerprint(p):
     h = hashlib.sha256(json.dumps(p.meta, sort_keys=True).encode())
     for n in sorted(p.parts):
         h.update(n.encode() + p.parts[n].tobytes())
-    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py") if "pet" in p.meta else ("character/puppet.py", "motion/puppet_actions.py"):
+    grown = ("character/upper.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
+    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py") if "pet" in p.meta else ("character/puppet.py", "motion/puppet_actions.py", *grown):
         h.update((REPO / "src/cineweave/animation" / f).read_bytes())
     return h.hexdigest()[:16]
 
@@ -143,7 +164,11 @@ def measure(cid, name, code=None, kind=None, quiet=False, ready=None):
     frames = {n: [f for f, j in zip(got, jobs) if j[0] == n] for n in acts}
     std = json.loads(STANDARD.read_text())
     kind = kind or kind_of(cid)
-    res = dict(subject=cid, kind=kind, fingerprint=fingerprint(p), actions=ac.combine(acts, frames), still=ac.still(p, acts["idle"][2](0.0)))
+    still = ac.still(p, acts["idle"][2](0.0))
+    if "pet" not in p.meta:
+        pose = lambda n, t: acts[n if n in acts else "idle"][2](t)
+        still.update(ac.anatomy(p, dict(idle=pose("idle", 0.0), wave=pose("wave", 0.1), wave2=pose("wave", 0.6), hips=pose("hips", 0.25))))
+    res = dict(subject=cid, kind=kind, fingerprint=fingerprint(p), actions=ac.combine(acts, frames, ac.flow(p, acts, rate(code))), still=still)
     res["checks"] = ac.judge(res, std, kind)
     res["blocked"] = [c for c in res["checks"] if not c["ok"] and c["level"] == "chan"]
     (out_dir(name) / "measure.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float))
@@ -208,6 +233,9 @@ def sheets(cid, name, code=None, ready=None):
                  ("r", ax + 30, neck - 90, ax + 145, neck + 25, "wave", .6), ("l", ax - 125, neck + 40, ax - 25, neck + 140, "hips", .2), ("r", ax + 25, neck + 40, ax + 125, neck + 140, "hips", .2)]
         cells = [(f"{a} {s}", crop(seq[a][int(q * len(seq[a]))], x0, y0, x1, y1, 1.2).resize((480, 480), Image.LANCZOS)) for s, x0, y0, x1, y1, a, q in hands]
         grid(cells, 3, "4_ban_tay.png")
+        arms = [("idle", 0, -1), ("idle", .5, 1), ("wave", .1, 1), ("wave", .6, 1), ("hips", .25, -1), ("cheer", .2, 1), ("cheer", .3, 1), ("cheer", .45, 1), ("cheer", .65, 1), ("cheer", .8, 1)]
+        far = min(ax + m, 200)                                              # cả cánh tay từ cổ tới đầu ngón, một hình một tay, để đi dọc từng khớp
+        grid([(t, crop(im, *((ax - far, neck - 120, ax, neck + 165) if s < 0 else (ax, neck - 120, ax + far, neck + 165)), 0.6)) for n, q, s in arms for t, im in pick(n, (q,))], 5, "4_ca_canh_tay.png")
         grid([(t, crop(im, ax - 75, hip - 20, ax + 75, gy + 18, 0.8)) for t, im in pick("idle", (0,)) + pick("cheer", (.12, .2, .45)) + pick("hips", (.25, .75))], 3, "5_chan.png")
         for i, n in enumerate(("cheer", "wave")):
             grid([(str(j), small(paper(im), 420)) for j, im in enumerate(seq[n])], 6, f"{6 + i}_dai_{n}.png")
@@ -328,7 +356,8 @@ def verdict(cid, value, words):
     data = json.loads(CASES.read_text())
     code = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     data["cases"].append(dict(id=f"{cid}@{code}", subject=cid, code=code, kind=kind_of(cid), verdict=value, aspect=[], date=str(datetime.date.today()), words=words))
-    CASES.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    rows = ",\n".join("  " + json.dumps(c, ensure_ascii=False) for c in data["cases"])                 # mỗi ca một dòng cho dễ đọc
+    CASES.write_text('{\n "what": ' + json.dumps(data["what"], ensure_ascii=False) + ',\n "cases": [\n' + rows + "\n ]\n}\n")
     print(f"đã ghi {cid}@{code}: {value}. Điền aspect (vùng mà lời nói tới) trong {CASES.name}.")
 
 
@@ -342,24 +371,37 @@ def case_code(commit):
     return d
 
 
+def agrees(case, blocked):
+    """Máy có cùng ý với người dùng không, chỉ xét những vùng mà lời của họ nói tới (aspect): "Tay đạt" không nói gì về nhịp khung.
+    Bản duyệt thì không phép đo chặn nào ở vùng đó được hỏng; bản bác thì phải có ít nhất một. Trả về (khớp, các phép đo hỏng ở vùng đó)."""
+    here = [b for b in blocked if not case["aspect"] or b.get("region") in case["aspect"]]
+    return bool(here) == (case["verdict"] == "chua_dat"), here
+
+
 def calibrate():
-    """Đo lại các bản người dùng đã phán. Máy chỉ được chấm sai theo một chiều: bản người dùng duyệt mà máy chặn, hoặc bản bị bác vì
-    lỗi đo được mà máy cho qua. Ca chỉ có ảnh thì dành cho agent soi hình."""
+    """Đo lại các bản người dùng đã phán. Lệch theo chiều nào cũng phải sửa: bản được duyệt mà máy chặn, hoặc bản bị bác mà máy cho qua.
+    Ca chỉ có ảnh thì dành cho agent soi hình."""
     good, seen = 0, 0
+    jobs = []
     for c in json.loads(CASES.read_text())["cases"]:
         if "code" not in c:
             print(f"  (ảnh, dành cho agent soi) {c['id']}")
             continue
-        name = "ca_" + c["id"].replace("@", "_")
-        r = subprocess.run([sys.executable, str(HERE), "measure", c["subject"], "--code", str(case_code(c["code"])), "--as", name, "--kind", c["kind"]], capture_output=True, text=True)
+        jobs.append((c, "ca_" + c["id"].replace("@", "_")))
+    def run(job):
+        c, name = job
+        return subprocess.run([sys.executable, str(HERE), "measure", c["subject"], "--code", str(case_code(c["code"])), "--as", name, "--kind", c["kind"]], capture_output=True, text=True)
+    with ThreadPoolExecutor(2) as pool:
+        done = list(pool.map(run, jobs))
+    for (c, name), r in zip(jobs, done):
         if r.returncode:
             print(f"  LỖI {c['id']}: {r.stderr.strip().splitlines()[-1]}")
+            seen += 1
             continue
-        res = json.loads((out_dir(name) / "measure.json").read_text())
-        said = "chua_dat" if res["blocked"] else "dat"
+        ok, here = agrees(c, json.loads((out_dir(name) / "measure.json").read_text())["blocked"])
         seen += 1
-        good += said == c["verdict"]
-        print(f"  {'khớp ' if said == c['verdict'] else 'LỆCH '} {c['id']}: người dùng {c['verdict']}, máy {said}" + "".join(f"\n        {b['id']} ({b['where']}) {b['value']}" for b in res["blocked"][:4]))
+        good += ok
+        print(f"  {'khớp ' if ok else 'LỆCH '} {c['id']}: người dùng {c['verdict']} ({', '.join(c['aspect'])}), máy {'chặn' if here else 'cho qua'}" + "".join(f"\n        {b['id']} ({b['where']}) {b['value']}" for b in here[:6]))
     print(f"{good}/{seen} ca đo được khớp với phán xét của người dùng")
     return 0 if good == seen else 1
 

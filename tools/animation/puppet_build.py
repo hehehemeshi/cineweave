@@ -14,9 +14,9 @@ import sys
 from PIL import Image
 
 from cineweave.animation import paths
-from cineweave.animation.character import derive, puppet
+from cineweave.animation.character import derive, puppet, upper
 from cineweave.animation.character.pet import Pet
-from cineweave.animation.motion import pet_actions, puppet_actions
+from cineweave.animation.motion import adult_actions, pet_actions, puppet_actions
 
 BG = (246, 237, 219)
 
@@ -47,14 +47,16 @@ def record(cid):
     return json.loads((paths.CAST / "puppet" / f"{cid}.json").read_text())
 
 
-def character(cid):
-    """(nhân vật vẽ được bằng render/layers, các động tác chính, các động tác thử) cho mọi loại hồ sơ."""
+def character(cid, light=False):
+    """(nhân vật vẽ được bằng render/layers, các động tác chính, các động tác thử) cho mọi loại hồ sơ. light: bớt nửa điểm ảnh, đủ cho video xem thử."""
     spec = record(cid)
     if "pet" in spec:
         return Pet(spec), pet_actions.ACTIONS, {}
     if not os.path.exists(os.path.join(pack_dir(cid), "pack.json")):
         main(cid)
-    return puppet.Puppet(puppet.load(pack_dir(cid))), puppet_actions.ACTIONS, puppet_actions.EXTRA
+    pack = puppet.load(pack_dir(cid))
+    who = upper.figure(puppet.shrink(pack) if light else pack)
+    return (who, adult_actions.ACTIONS, {}) if isinstance(who, upper.Grown) else (who, puppet_actions.ACTIONS, puppet_actions.EXTRA)
 
 
 def main(cid="be_hai_bim"):

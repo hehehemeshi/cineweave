@@ -430,9 +430,10 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    yên. Váy thì không cần: chân xoay dưới gấu váy. `swing_top` (0..1) chặn tay giơ thấp hơn hình vẽ một chút để ngón
    cái không đè lên tai.
 4. **Động tác** `cineweave.animation.motion.puppet_actions.ACTIONS`: mỗi động tác là hàm pha 0..1 -> tư thế, lặp vòng
-   được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm. `EXTRA` giữ động tác thử nghiệm, chỉ
+   được (đứng thở, vẫy tay, nhảy reo, chống hông). Thêm động tác = thêm một hàm, viết bằng sóng hoặc `flow()` (đường cong liền qua các mốc,
+   không khựng ở mốc nào) và xem ở 60 khung/giây (`FPS`). `EXTRA` giữ động tác thử nghiệm, chỉ
    xuất khi gọi `--only <tên>`: hiện có `walk` (bước tại chỗ), chưa đạt vì hình nhìn thẳng không cho thấy đầu gối.
-5. **Xuất** `python tools/animation/puppet_actions.py <id> [--fps 24] [--height 640]`: mỗi động tác một dải khung hình
+5. **Xuất** `python tools/animation/puppet_actions.py <id> [--fps 60] [--height 640]`: mỗi động tác một dải khung hình
    nền trong suốt kèm tệp `.json` (số khung, cỡ, tốc độ), cộng `preview.mp4/.gif` và `poses.jpg` trong
    `studio/out/puppet/<id>/`.
 
@@ -452,22 +453,24 @@ rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay, trừ khi động t
 Người vẽ không tự chấm hình của mình. Trước khi đưa người dùng xem, mỗi nhân vật đi qua hai lượt kiểm tách nhau:
 
 1. **Đo** `python tools/animation/art_eval.py check <id>`: dựng từng khung của mọi động tác rồi đo (`animation/character/art_checks.py`): tay to nhỏ,
-   giật một khung, mảnh rời, bề dày và màu nét, tỷ lệ đầu theo tuổi, chân trượt, hình bị cắt mép; đồng thời in chín tờ soi vào
+   giật một khung, khựng, nhịp dưới 60 khung/giây, người lớn không có vai hay tay uốn như ống, mảnh rời, bề dày và màu nét, tỷ lệ đầu theo tuổi, chân trượt, hình bị cắt mép; đồng thời in mười tờ soi vào
    `studio/out/eval/<id>/`.
 2. **Soi** bằng agent `.claude/agents/art-critic.md`: một agent mới mỗi vòng, chỉ được đưa tờ soi, không được kể đã sửa gì. Nó chấm chín
    vùng, liệt kê lỗi kèm chỗ nhìn thấy, trả về JSON. `art_eval.py record <id> <phiếu>` nhận phiếu, `art_eval.py gate <id>` mở hoặc đóng cổng.
 
 Chuẩn nằm trong `memory/art_standard.json`; mỗi điều ghi nó xuất phát từ lời nhận xét nào của người dùng. Phiếu gắn với dấu vân tay của
 bộ phận và của mã dựng hình, sửa gì thì cổng đóng lại. Cổng mở nghĩa là "đáng để người dùng xem"; chỉ người dùng duyệt. Lời của người dùng
-ghi bằng `art_eval.py verdict`, và `art_eval.py calibrate` đo lại các bản đã có lời để xem máy lệch người ở đâu. Giới hạn: mới có ba bản đo
-lại được và ngưỡng đặt sau khi đã biết ba bản đó, nên phần đo còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông vẽ liền tay với
-thân nên bề dày tay ở đó chỉ soi bằng mắt.
+ghi bằng `art_eval.py verdict`, và `art_eval.py calibrate` đo lại các bản đã có lời để xem máy lệch người ở đâu. Mỗi phép đo thuộc một vùng, `calibrate` chỉ so ở những
+vùng mà lời người dùng nói tới. Ngày 2026-12-29 cổng mở cho bố và mẹ mà người dùng thấy ngay "tay bị tật", "chưa mượt": từ đó thêm phép đo vai, khuỷu,
+bước đi mỗi khung, độ khựng, và agent soi phải đi dọc từng cánh tay qua sáu khớp. Giới hạn: mới có năm bản đo lại được và ngưỡng đặt sau
+khi đã biết năm bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
 
 ### Nhân vật mới từ nhân vật gốc
 
-**Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` mượn thân, tay, chân, khớp của một bé
-gốc, đổi tỷ lệ (kéo dài đúng quãng chỉ có nét dọc nên nét không dày lên), đổi màu vải mà giữ nét và bóng, vẽ lại hai tay chống hông, rồi vẽ
-đầu và váy bằng bút véc-tơ `animation/character/ink.py` cùng cỡ nét. Mọi động tác có sẵn chạy được ngay. `python tools/animation/cast_preview.py` ghép
+**Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` vẽ người lớn hoàn toàn
+bằng bút véc-tơ `animation/character/ink.py`, cùng cỡ nét với ba bé: đầu, váy, chân và giày vẽ một lần; áo, vai, hai tay và bàn tay vẽ lại ở từng
+khung theo xương thật (`animation/character/upper.py`, động tác ở `animation/motion/adult_actions.py`). Bản đầu kéo dài tay chân trẻ em ra nên
+không có vai, không có khuỷu, vải quần bị sọc. Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
 cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 
 **Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.
@@ -475,7 +478,7 @@ cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 xem. Động tác riêng ở `animation/motion/pet_actions.py`: đứng, đi, ngồi nghiêng đầu, nhảy cẫng.
 
 Các bước và công thức nằm ở `cineweave/skills/new-character/SKILL.md`; agent `.claude/agents/character-maker.md` làm theo đó cho từng nhân vật.
-`be_hai_bim_min` là bản thử của cô bé với viền trơn hơn, dùng cho đôi chân của mẹ, không thay bản đã duyệt.
+`be_hai_bim_min` là bản thử của cô bé với viền trơn hơn, không thay bản đã duyệt.
 
 ## 4. Cài đặt
 

@@ -18,8 +18,8 @@ to think. Do not edit any file of the project.
 
 1. Read `cineweave/learn/memory/art_standard.json`: `judged` holds the question for each region, `severity` the levels.
 2. Open every sheet in the folder, one by one, at full size:
-   `1_toan_than` whole figure, `2_dau` head, `3_co_vai_nach` neck, shoulders, armpits, `4_ban_tay` hands, `5_chan` legs and
-   shoes, `6_dai_cheer` and `7_dai_wave` consecutive frames, `8_canh_ba_be_goc` beside the approved base children (the
+   `1_toan_than` whole figure, `2_dau` head, `3_co_vai_nach` neck, shoulders, armpits, `4_ban_tay` hands, `4_ca_canh_tay` one
+   whole arm per picture from neck to fingertips, `5_chan` legs and shoes, `6_dai_cheer` and `7_dai_wave` consecutive frames, `8_canh_ba_be_goc` beside the approved base children (the
    subject is the first figure), `9_bong_den` silhouettes (same order).
    For an animal the same regions read: `3` neck, collar and tail root, `4` paws, `5` four legs, `6_dai_walk` the walk cycle,
    `7_dai_happy` the hop; `co_vai` is where neck, legs and tail grow out of the trunk, `than_ao` is the trunk and its coat.
@@ -27,6 +27,13 @@ to think. Do not edit any file of the project.
    animal could be taken for another animal, or an adult for a child, that is a blocker.
 4. For every region: describe what is actually drawn there first (`saw`), then list what is wrong, then decide.
    Describing first keeps you from passing a region you did not look at.
+   For people, do the arms joint by joint in `4_ca_canh_tay`, every picture, before you decide on `tay_ban_tay`: point at the
+   shoulder, upper arm, elbow, forearm, wrist, palm, fingers. Say in `saw` where each one is. An arm fails when you cannot point at one of
+   them, when it bends in two directions or in a smooth curve like a hose, when the shoulder is missing and the sleeve slides straight
+   off the neck, when upper arm and forearm differ clearly in length, when the hand is too small or too large for the face, when the
+   same arm looks heavier in one action than in another, or when the outline wobbles. An adult must have an adult's arm: a child's
+   arm made longer reads as deformed. End with the question a parent would ask out loud: "is something wrong with that arm?" If the
+   answer is not a clear no, it is a blocker.
 5. Compare the subject with the base children in sheet 8: same line weight, ink colour, shading, size and drawing of the eyes,
    amount of detail. The set must look as if one person drew it.
 6. Walk through the frame strips in order. For each pair of neighbours ask: did a limb change thickness or length, did a hand
@@ -41,6 +48,10 @@ to think. Do not edit any file of the project.
 
 - An arm that is thin when it hangs and thick when raised; an armpit that shrinks or opens as the arm moves; a limb growing
   out of the chest; arms longer than the torso; a hunched or lopsided shoulder line.
+- The arms of a father and a mother that were a child's arms made longer: no shoulder, no elbow, bowed outwards, tiny hooked hands. The
+  user: "are the arms of the dad and the mum deformed?" The gate had let them through, because each part looked tidy in a small crop.
+- Motion that is not smooth: a limb that stops at every key pose and starts again, or a hand that jumps more than half its own width between
+  two displayed frames. The strips show 12 frames per second of a 60 fps video, so judge the path and the poses, not the spacing.
 - Hands with extra or fused fingers, hands that change size.
 - A body too wide and heavy for a small child; anatomical detail (visible knees, neck muscles) on a simple cartoon body.
 - Line work that is coarse, wobbly or of a different weight from the rest; characters of one film in different styles.

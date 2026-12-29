@@ -5,6 +5,8 @@ hai bên lệch nhau nửa vòng; lúc chạm đất bàn chân lùi đều (đi
 """
 import math
 
+from cineweave.animation.motion.puppet_actions import flow
+
 STRIDE, STANCE = 17.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
 LAG = 0.18                                                                  # chân trước chạm đất sau chân sau cùng bên bao nhiêu vòng
 LIFT = {"h": 11.0, "f": 8.0}                                               # nhấc cao: lúc hai chân đi ngang nhau vẫn thấy bàn chân bên kia ở dưới
@@ -60,22 +62,23 @@ def sit(t):
                 tail=(10.0 * _s(t, 2, 0.1), 8.0 * _s(t, 2)), blink=_blink(t, 0.5))
 
 
+HOP = ((0.0, 0.0), (0.14, -10.0), (0.46, 36.5), (0.78, -8.5), (0.95, 0.0), (1.0, 0.0))
+
+
 def happy(t):
     """Nhún rồi nhảy cẫng: khuỵu bốn chân, bật lên, chân buông trong không khí, đáp êm."""
-    if t < 0.24:                                                            # khuỵu lấy đà
-        dip, air = math.sin(math.pi * t / 0.24) ** 2, 0.0
-    elif t < 0.70:
-        dip, air = 0.0, math.sin(math.pi * (t - 0.24) / 0.46)
-    else:
-        dip, air = 0.8 * math.sin(math.pi * (t - 0.70) / 0.30) ** 2, 0.0
+    h = flow(t, HOP)                                                        # thân đi một đường liền: khuỵu, bật, rơi, nhún; không khựng ở lúc rời đất
+    dip, fly = max(-h, 0.0), max(h, 0.0)
+    v = min(1.0, fly / 34.0)
+    air = v * v * v * (10.0 - 15.0 * v + 6.0 * v * v)
     u = min(max((t - 0.24) / 0.46, 0.0), 1.0)
-    pitch = 9.0 * math.sin(2.0 * math.pi * u) * math.sin(math.pi * u) if air else 0.0
+    pitch = 0.75 * (flow(t + 0.02, HOP) - flow(t - 0.02, HOP))              # mũi ngẩng khi bay lên, chúc xuống khi rơi: theo đúng vận tốc nên êm
     push = _keys(u, [(0.0, 0.0), (0.24, 1.0), (0.52, 0.0), (1.0, 0.0)]) if air else 0.0                       # chân sau đạp duỗi về sau lúc bật lên
     tuck = _keys(u, [(0.0, 0.0), (0.24, 0.0), (0.52, 1.0), (0.80, 0.55), (1.0, 0.0)]) if air else 0.0         # rồi co lên dưới bụng ở chỗ cao nhất, thả xuống để đáp
-    front, back = (10.0 * air, 8.0 * air, 20.0 * tuck - 16.0 * push), (-15.0 * push + 4.0 * tuck, 10.0 * tuck - 5.0 * push, 32.0 * push + 14.0 * tuck)
+    front, back = (10.0 * air, 4.0 * air, 10.0 * tuck - 16.0 * push), (-15.0 * push + 4.0 * tuck, 10.0 * tuck - 5.0 * push, 32.0 * push + 14.0 * tuck)
     feet = dict(fn=front, ff=front, hn=back, hf=back)
     ear = air * (4.0 - 8.0 * math.cos(math.pi * u))                        # tai trễ hơn đầu: lên thì cụp vào một chút, xuống thì bay ra
-    return dict(offset=(0.0, -34.0 * air), body=(0.0, 9.0 * dip, pitch), feet=feet, head=(-2.0 * air * math.cos(math.pi * u), 0.0, 2.5 * dip), ears=(ear, ear),
+    return dict(offset=(0.0, -fly), body=(0.0, dip, pitch), feet=feet, head=(-2.0 * air * math.cos(math.pi * u), 0.0, 0.28 * dip), ears=(ear, ear),
                 tail=(11.0 * _s(t, 2), 5.0 * _s(t, 2, -0.1)))
 
 
