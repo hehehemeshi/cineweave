@@ -76,8 +76,11 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
 - Muzzle: one smooth light patch around the mouth (two overlapping ovals leave corners), nose at y = 133-145 with a short line down to
   the mouth. Whiskers start at the muzzle, below the blush.
 - Legs: hind knee forward and hock back, front leg nearly straight when standing. `bones` a little longer than the distance from joint to ankle,
-  or the leg goes stiff; much longer and the animal crouches. The two far legs take a darker colour (`far`), without toes.
+  or the leg goes stiff; much longer and the animal crouches. The two far legs take a darker colour (`far`).
 - Thigh outline: `fade` lets it appear gradually on the trunk. Without it the leg looks glued on; a fade that is too long loses the haunch.
+- `belly: [x, y, r]` in the sitting (and standing) pose closes the hole between trunk and thigh. `Sheet.weld` in `ink.py` fills the sharp
+  corner where a leg leaves the trunk; give it `avoid="tat"` so it never paints over a white sock.
+- Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.
 - Walk: hind foot, then the front foot of the same side, a quarter cycle apart; a foot on the ground moves back at constant speed.
   `STRIDE` and the length of the action give the speed at which a background must scroll: 2 x STRIDE units per 0.64 of a cycle.
 
@@ -90,7 +93,8 @@ From the repository root with `.venv/bin/python`:
 3. Fix, repeat until no `CHẶN` and nothing you would have to explain away.
 4. Fresh `art-critic`, `record`, `gate`: see the skill `art-eval`.
 5. Gate open: `tools/animation/puppet_actions.py <id>` exports the action strips and a preview. Send it to the user; only they approve.
-6. Write their verdict down with `art_eval.py verdict`.
+6. Several characters done: `tools/animation/cast_preview.py [ids] [--still]` puts them side by side at one scale (picture and 10 s video).
+7. Write their verdict down with `art_eval.py verdict`.
 
 ## Limits
 

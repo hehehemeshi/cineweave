@@ -164,11 +164,12 @@ class Sheet:
             cover = np.clip(line * self.q / 2 - d + 0.5, 0, 1)
             self._put(win, cover if keep is None else cover * keep, ink)
 
-    def blob(self, discs, fill=None, line=LINE, ink=INK, name=None, clip=None, shade=None, into=None, fade=None, end=None):
+    def blob(self, discs, fill=None, line=LINE, ink=INK, name=None, clip=None, shade=None, into=None, fade=None, end=None, calm=None, hush=None):
         """Hình mềm ghép từ các đĩa [x, y, r] nằm sát nhau: thân, chân, đuôi. Uốn thế nào viền cũng liền một nét.
 
         into=vùng, fade=[y0, y1]: phần hình nằm trong vùng đó mất dần nét viền từ y1 lên y0, nên chân mọc ra từ thân chứ không dán lên.
-        end=(điểm cuối, hướng, bán kính): cắt đầu ống bằng một cung thoải (miệng tay áo), không để tròn như đầu ngón tay."""
+        end=(điểm cuối, hướng, bán kính): cắt đầu ống bằng một cung thoải (miệng tay áo), không để tròn như đầu ngón tay.
+        calm=(x, y, r0, r1): bóng tắt dần khi tới gần điểm đó. hush=x: trong vùng into, nét viền ở phía trước hoành độ này bỏ hẳn."""
         d = np.asarray(discs, float)
         p, win, lo = self._win(np.vstack([d[:, :2] - d[:, 2:3], d[:, :2] + d[:, 2:3]]), 8.0)
         h, w = win[0].stop - win[0].start, win[1].stop - win[1].start
@@ -183,16 +184,27 @@ class Sheet:
             y, x = np.mgrid[0:h, 0:w]
             x, y = (x + lo[0]) / self.q + self.box[0] - tip[0], (y + lo[1]) / self.q + self.box[1] - tip[1]
             mask = mask & ((x * way[0] + y * way[1] < -big * 0.4) | (np.hypot(x + way[0] * big, y + way[1] * big) < big))
+            r = 1.8 * self.q                                                # bo hai góc của miệng ống
+            core = ndimage.distance_transform_edt(mask) > r
+            mask = mask & (ndimage.distance_transform_edt(~core) <= r)
         inner = mask & self._clip(win, clip) if clip else mask
         if fill is not None:
             self._put(win, inner, fill)
         there = 1.0
         if fade:
             t = np.clip(((np.arange(h) + lo[1]) / self.q + self.box[1] - fade[0]) / (fade[1] - fade[0]), 0.0, 1.0)
-            there = np.where(self._clip(win, into), (t * t * (3 - 2 * t))[:, None], 1.0)
+            soft = np.repeat((t * t * (3 - 2 * t))[:, None], w, 1)
+            if hush is not None:
+                soft[:, max(0, round((hush - self.box[0]) * self.q - lo[0])):] = 0.0
+            there = np.where(self._clip(win, into), soft, 1.0)
+        dark = there
+        if calm:
+            y, x = np.mgrid[0:h, 0:w]
+            u = np.clip((np.hypot((x + lo[0]) / self.q + self.box[0] - calm[0], (y + lo[1]) / self.q + self.box[1] - calm[1]) - calm[2]) / (calm[3] - calm[2]), 0, 1)
+            dark = dark * u * u * (3 - 2 * u)
         for colour, dx, dy in shade or []:
             moved = ndimage.shift(mask.astype(np.float32), (dy * self.q, dx * self.q), order=0) > 0.5
-            self._put(win, (inner & ~moved) * there, colour)
+            self._put(win, (inner & ~moved) * dark, colour)
         if name:
             self.zones[name] = (mask, win)
         if not line:
@@ -200,6 +212,30 @@ class Sheet:
         width = line * there
         edge = np.where(mask, ndimage.distance_transform_edt(mask) - 0.5, ndimage.distance_transform_edt(~mask) - 0.5)
         self._put(win, np.clip(width * self.q / 2 - edge + 0.5, 0, 1) * np.greater(width, 0.05), ink)
+
+    def weld(self, names, at, reach, radius, fill, line=LINE, ink=INK, avoid=None):
+        """Hàn các hình đã vẽ (zones) quanh điểm at: góc lõm giữa chúng được vuốt tròn, viền ngoài chạy liền một nét, không còn khấc chữ V.
+
+        Chỉ nét mực cũ và chỗ trống được tô lại, mảng bóng giữ nguyên. avoid: vùng không đụng tới (bàn chân khác màu)."""
+        lo = np.maximum(np.floor((np.asarray(at, float) - reach - radius - self.box[:2]) * self.q).astype(int), 0)
+        hi = np.minimum(np.ceil((np.asarray(at, float) + reach + radius - self.box[:2]) * self.q).astype(int), (self.w, self.h))
+        win = np.s_[lo[1]:hi[1], lo[0]:hi[0]]
+        one, r = self._clip(win, names), radius * self.q
+        near = ndimage.distance_transform_edt(~one) <= r
+        full = one | (ndimage.distance_transform_edt(near) > r)
+        y, x = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]]
+        ball = np.hypot(x / self.q + self.box[0] - at[0], y / self.q + self.box[1] - at[1]) < reach
+        add = full & ~one & ball
+        if avoid in self.zones:
+            add &= ndimage.distance_transform_edt(~self._clip(win, avoid)) > 2.0 * line * self.q
+        if not add.any():
+            return
+        full = one | add
+        far = ndimage.distance_transform_edt(~add) / self.q
+        old = ndimage.binary_dilation((self.a[win] > 0.05) & (self.rgb[win].sum(-1) < 330), iterations=self.SS) | (self.a[win] < 0.99)
+        self._put(win, full * old * np.clip(line * 1.3 + 1 - far, 0, 1), fill)
+        edge = np.where(full, ndimage.distance_transform_edt(full) - 0.5, ndimage.distance_transform_edt(~full) - 0.5)
+        self._put(win, np.clip(line * self.q / 2 - edge + 0.5, 0, 1) * np.clip(line * 1.6 + 1 - far, 0, 1), ink)
 
     def brush(self, pts, w, colour=INK, clip=None):
         """Nét bút: bề dày đi từ w[0] qua w[1] tới w[2] dọc theo đường."""
@@ -268,8 +304,9 @@ class Sheet:
             self.area(f(c + curve(cup.tolist())), fill=shade, line=0)
             self.brush(f(c + curve((np.array([[-6.0, -3.0], [-1.0, -10.0], [7.0, -9.0]]) * scale).tolist(), closed=False)), [1.4, 2.8, 1.6])
 
-    def nose(self, colour=(212, 150, 125), dx=3.6, dy=0.0):
-        self.brush(np.array([[self.axis + dx - 2.0, 138.2 + dy], [self.axis + dx + 2.0, 141.0 + dy]]), [2.6, 3.4, 2.2], colour)
+    def nose(self, colour=(212, 150, 125), dx=3.6, dy=0.0, scale=1.0):
+        c, d = np.array([self.axis + dx, 139.6 + dy]), np.array([2.0, 1.4]) * scale
+        self.brush(np.array([c - d, c + d]), [2.6 * scale, 3.4 * scale, 2.2 * scale], colour)
 
     # ------------------------------------------------ chạy danh sách lệnh
     def draw(self, items, palette=None):

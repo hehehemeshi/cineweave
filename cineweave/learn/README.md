@@ -467,7 +467,8 @@ thân nên bề dày tay ở đó chỉ soi bằng mắt.
 
 **Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` mượn thân, tay, chân, khớp của một bé
 gốc, đổi tỷ lệ (kéo dài đúng quãng chỉ có nét dọc nên nét không dày lên), đổi màu vải mà giữ nét và bóng, vẽ lại hai tay chống hông, rồi vẽ
-đầu và váy bằng bút véc-tơ `animation/character/ink.py` cùng cỡ nét. Mọi động tác có sẵn chạy được ngay.
+đầu và váy bằng bút véc-tơ `animation/character/ink.py` cùng cỡ nét. Mọi động tác có sẵn chạy được ngay. `python tools/animation/cast_preview.py` ghép
+cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 
 **Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.
 `animation/character/pet.py` vẽ lại thân, chân, đuôi từ bộ xương ở từng khung nên không có chỗ nối để rách; thân nhìn nghiêng, mặt nhìn người

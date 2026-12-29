@@ -33,11 +33,15 @@ class TestPet(unittest.TestCase):
         for i in range(48):
             feet = pet_actions.walk(i / 48)["feet"]
             self.assertGreaterEqual(sum(f[1] < 1e-9 for f in feet.values()), 2, i)
-        touch = {k: next(i for i in range(100) if pet_actions.walk(i / 100)["feet"][k][0] >= pet_actions.STRIDE - 0.5 and pet_actions.walk(i / 100)["feet"][k][1] == 0) for k in ("hn", "fn", "hf", "ff")}
+        touch = {}
+        for k in ("hn", "fn", "hf", "ff"):                                 # lúc chạm đất: đang nằm trên đất và ở xa phía trước nhất
+            down = {i: pet_actions.walk(i / 100)["feet"][k][0] for i in range(100) if pet_actions.walk(i / 100)["feet"][k][1] == 0}
+            touch[k] = max(down, key=down.get)
         order = sorted(touch, key=lambda k: (touch[k] - touch["hn"]) % 100)
         self.assertEqual(order, ["hn", "fn", "hf", "ff"], "chó mèo đi: chân sau rồi chân trước cùng bên")
 
     def test_legs_keep_their_length_and_reach_the_ground(self):
+        """Chân được co giãn nhẹ cho mềm, quá 8% thì nhìn ra là chân dài ra."""
         for name, p in self.pets.items():
             for act, (_, _, fn) in pet_actions.ACTIONS.items():
                 for i in range(12):

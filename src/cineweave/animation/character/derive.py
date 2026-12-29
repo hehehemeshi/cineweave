@@ -254,6 +254,52 @@ def _cuff(arms, art, axis):
     return (e[0][-1] + e[1][-1]) / 2, v / w, np.array([-v[1], v[0]]) / w, w
 
 
+def _sides(body, y0, y1, k, m, axis):
+    """Kéo dài và nới thân làm hai nét sườn áo nhòe: tìm lại mép áo ở từng hàng, vuốt trơn rồi vẽ nét mới sắc như nét tay, mảnh dần lên nách."""
+    r0, r1 = int((y0 + m) * k), min(int((y1 + m) * k), len(body))
+    rgb, al = body[..., :3].astype(np.float32), body[..., 3].astype(np.float32) / 255.0
+    n, w = r1 - r0, body.shape[1]
+    if n < 10 * k:                                                          # thân ngắn quá thì không có quãng nét dọc nào để vẽ lại
+        return body
+    centre = (axis + m) * k
+    top = np.clip(np.arange(n) / (16.0 * k), 0, 1)
+    foot = np.clip((n - np.arange(n)) / (8.0 * k), 0, 1)[:, None]           # hoà vào nét gốc trước khi tới gấu áo
+    foot = foot * foot * (3 - 2 * foot)
+    line = ink.LIMB * k * (0.25 + 0.75 * top * (2 - top))[:, None]
+    for sign in (-1, 1):
+        reach = np.arange(w // 2 - 1)
+        cols = np.clip(np.round(centre + sign * reach - (sign > 0)).astype(int), 0, w - 1)
+        side_a, side_c = al[r0:r1][:, cols], rgb[r0:r1][:, cols]
+        edge = np.array([np.where(v > 0.5)[0][-1] if (v > 0.5).any() else 0 for v in side_a], np.float32)
+        a, b = 5 * k, min(20 * k, n)                                        # sát nách, mép áo lẫn với chỗ cắt ống tay: kéo thẳng từ quãng dưới lên
+        edge[:a] = np.polyval(np.polyfit(np.arange(a, b), edge[a:b], 1), np.arange(a))
+        edge = ndimage.gaussian_filter1d(edge, 3.0 * k, mode="nearest")[:, None]
+        inside = edge - reach[None]                                         # khoảng cách vào trong tính từ mép ngoài
+        cloth = side_c[np.arange(n), np.clip(edge[:, 0] - 8.0 * k, 0, len(reach) - 1).astype(int)]
+        cloth = ndimage.gaussian_filter1d(cloth, 3.0 * k, axis=0, mode="nearest")[:, None]
+        t = np.clip((inside - 6.0 * k) / (2.5 * k), 0, 1)[..., None]
+        new = cloth * (1 - t) + side_c * t
+        pen = np.clip(line - inside + 0.5, 0, 1)[..., None]
+        new = new * (1 - pen) + np.array(ink.INK, np.float32) * pen
+        cover = np.clip(inside + 0.5, 0, 1)
+        zone = (reach > edge - 9.0 * k).astype(np.float32) * foot
+        rgb[r0:r1][:, cols] = side_c * (1 - zone[..., None]) + new * zone[..., None]
+        al[r0:r1][:, cols] = side_a * (1 - zone) + cover * zone
+    return np.dstack([np.round(rgb), np.round(al * 255)]).astype(np.uint8)
+
+
+def _hem(part, y0, k, m):
+    """Mép áo từ hoành y0 xuống gấu: vuốt trơn răng cưa và lấy mực phủ hết phần màu lem ra ngoài nét."""
+    r0 = int((y0 + m) * k)
+    if r0 >= len(part):
+        return part
+    al = part[r0:, :, 3].astype(np.float32) / 255.0
+    al = np.clip((ndimage.gaussian_filter(al, 0.75 * k, mode="nearest") - 0.5) * 4.0 + 0.5, 0, 1)
+    rim = 1.0 - puppet._smoothstep(ndimage.distance_transform_edt(np.pad(al > 0.5, 1, mode="edge"))[1:-1, 1:-1] / k, 1.6, 2.6)
+    rgb = part[r0:, :, :3] * (1 - rim[..., None]) + np.array(ink.INK, np.float32) * rim[..., None]
+    return np.concatenate([part[:r0], np.dstack([np.round(rgb), np.round(al * 255)]).astype(np.uint8)])
+
+
 def _hips(fists, body, meta, wide, s, off):
     """Thân chống hông: áo như lúc đứng, hai tay vẽ bằng bút đúng bề dày và độ dài của tay buông, nắm tay lấy từ hình gốc.
 
@@ -271,11 +317,11 @@ def _hips(fists, body, meta, wide, s, off):
     elbow = ink.bend(top, wrist, long * 0.51, long * 0.49, -1.0)
     way = (wrist - elbow) / np.linalg.norm(wrist - elbow)
     side = np.array([-way[1], way[0]])
-    tip, big = wrist + way * 4.0 * s, at(0.86) * 2.0                         # miệng tay áo: cung thoải, đường may song song với nó
+    tip, big = wrist + way * 4.0 * s, at(0.86) * 2.2                         # miệng tay áo: cung thoải, đường may song song với nó
     fist = tip + way * 9.5 * s + side * -1.0
     y, x = np.mgrid[0:H, 0:W]
     x, y = np.abs((x + 0.5) / k - m - axis) / s, ((y + 0.5) / k - m - neck) / s
-    collar = np.hypot(x / 27.0, (y + 4.0) / 25.4) < 1                       # cổ áo nằm trên đầu vai; vụn thân thừa hai bên cổ bỏ đi
+    collar = (np.hypot(x / 27.0, (y + 4.0) / 25.4) < 1) & (x < 25.2)                       # cổ áo nằm trên đầu vai; vụn thân thừa hai bên cổ bỏ đi
     strap = ~collar & (y < 14) & (x > 20)
     body, neckline = np.where(strap[..., None], 0, body).astype(np.uint8), np.where(collar[..., None], body, 0).astype(np.uint8)
     grid = lambda n, c: (np.arange(n) + 0.5) / k - m - c
@@ -288,13 +334,19 @@ def _hips(fists, body, meta, wide, s, off):
     view = np.s_[int((box[1] + m) * k):int((box[3] + m) * k), int((box[0] + m) * k):int((box[2] + m) * k)]
     pen.zones["ao"] = (np.repeat(np.repeat(body[view][..., 3] > 127, pen.SS, 0), pen.SS, 1), np.s_[0:pen.h, 0:pen.w])
     cap = np.array([axis - 13.0 * s, neck + 4.5 * s])                       # đầu vai chui dưới cổ áo
-    p1, p2 = top + (elbow - top) * 0.7, elbow + (wrist - elbow) * 0.3       # khuỷu tròn vừa phải: thấy chỗ gập mà không thành góc hộp
-    path = [top, p1, elbow * 0.5 + (p1 + p2) * 0.25, p2, wrist]
+    p1, p2 = top + (elbow - top) * 0.82, elbow + (wrist - elbow) * 0.2      # khuỷu tròn vừa phải: thấy chỗ gập mà không thành góc hộp
+    q1, q2 = cap + (top - cap) * 0.62, top + (p1 - top) * 0.42
+    path = [cap, q1, top * 0.4 + (q1 + q2) * 0.3, q2 * 0.5 + p1 * 0.5, elbow * 0.5 + (p1 + p2) * 0.25, p2, elbow + (wrist - elbow) * 0.75, wrist]
+    under = (top + elbow) / 2 + np.array([1.0, 1.0]) * at(0.3) * 0.7        # mặt dưới cánh tay trên: quãng quá ngắn, bóng ở đây chỉ còn một mẩu vụn nên bỏ
     for sign in (1, -1):
         mir = lambda p: np.array([axis + (p[0] - axis) * sign, p[1]])
-        discs = np.vstack([ink.chain([mir(cap), mir(top)], [7.0 * s, at(0.1)]), ink.chain([mir(p) for p in path], [at(0.1), at(0.4), at(0.5), at(0.6), at(0.86)])])
-        pen.blob(discs, tuple(cloth), line=ink.LIMB, shade=[(dark, 2.6 * sign, -3.4)], into="ao", fade=[top[1] + 4.0, top[1] + 20.0], end=(mir(tip), way * (sign, 1), big))
-        turn = np.linspace(-1, 1, 25)[:, None] * np.arcsin((at(0.8) - 1.8) / big)
+        discs = ink.chain([mir(p) for p in path], [7.0 * s, at(0.0) * 0.8, at(0.12), at(0.4), at(0.5), at(0.6), at(0.8), at(0.86) * 0.93])
+        discs = ndimage.gaussian_filter1d(discs, 6.0, axis=0, mode="nearest")                # vai, khuỷu cong đều, không gãy góc
+        shape_end = dict(into="ao", fade=[top[1] + 13.5, top[1] + 20.0], end=(mir(tip), way * (sign, 1), big))
+        pen.blob(discs, tuple(cloth), line=0, name="tay", shade=[(dark, 1.0 * sign, -6.4)], calm=(*mir(under), 15.0 * s, 26.0 * s), **shape_end)
+        pen.area(ink.ellipse((axis, neck - 5.0 * s), (37.0 * s, 17.0 * s)), fill=dark, line=0, clip="tay")                 # đầu đổ bóng xuống hai vai như lúc đứng
+        pen.blob(discs, line=ink.LIMB, **shape_end)
+        turn = np.linspace(-1, 1, 25)[:, None] * np.arcsin((at(0.86) * 0.95 - 1.8) / big)
         seam = tip - way * (big + 8.0 * s) + big * (np.cos(turn) * way + np.sin(turn) * side)
         pen.brush(np.array([mir(q) for q in seam]), [2.6, 2.8, 2.6])
         inner = elbow + np.array([1.0, 0.0]) * at(0.5) * 1.25               # nếp gấp ở khuỷu
@@ -341,6 +393,8 @@ def derive(record, load_base):
             cover = ndimage.gaussian_filter(region.astype(np.float32), 0.25 * k)[..., None]
             parts[n] = np.dstack([np.round(parts[n][..., :3] * (1 - cover) + flat * cover), parts[n][..., 3]]).astype(np.uint8)
 
+    if d.get("stretch"):
+        parts["body"] = _hem(parts["body"], 240.0, k, m)
     pal = {n: tuple(c) for n, c in d.get("palette", {}).items()}
     if d.get("under_body"):                                                 # váy, tạp dề...: vẽ theo toạ độ thân gốc, nằm dưới gấu áo và đi theo thân
         box = (HEAD_BOX[0], 170.0, HEAD_BOX[2], 420.0)
@@ -397,6 +451,8 @@ def derive(record, load_base):
     shape["reach"] = float(d.get("reach", shape["reach"] * s))
     shape["width"] = [[u, w * s * d.get("width_k", 1.0)] for u, w in shape["width"]]
 
+    if d.get("stretch"):
+        parts["body"] = _sides(parts["body"], float(y_body(204.5)), float(y_body(262.0)), k, m, axis)
     if d.get("hips"):
         parts["body_hips"] = _hips(fists, parts["body"], meta, lambda v: s * float(wide(v)), s, m0)
 
