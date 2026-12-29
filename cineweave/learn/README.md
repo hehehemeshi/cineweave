@@ -497,7 +497,10 @@ python turn.py render --pass colour --jobs 4 --force
   ngắn khác nhau, mép trên vòng khăn ôm cổ; tóc có BÓNG KHỐI (`hair.form_shadow`): một ranh sáng-tối liền chạy qua vỏ tóc
   và các lọn, tóc rủ ở phía khuất đèn mang tông bóng, màu bóng tóc trong cảnh chiều tối ấm và sáng hơn (không còn gần đen),
   tóc sau gáy ở phía vai xa rủ chéo vào khăn. Hình: `samples/anime_greet_v18_progress.jpg` (bản 17 so với 18),
-  `samples/anime_greet_v18_critic_*`. Người dùng CHƯA duyệt bản nào từ 8 đến 18.
+  `samples/anime_greet_v18_critic_*`. Người chấm độc lập lần sáu VẪN đánh trượt bản 18 (20 mục, sáu mục mức 3:
+  `samples/anime_greet_v18_critic_report.md`); hai mục mức 3 là do chính bản dựng lại sinh ra (bóng khối của tóc đọc thành
+  tóc hai màu có ranh bậc thang, dốc vai của ống tay đọc thành đường dốc thẳng không có vai). Dựng lại trong cùng bộ khung
+  này không đổi được nhận định "các mảng cứng ghép lại". Người dùng CHƯA duyệt bản nào từ 8 đến 18.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

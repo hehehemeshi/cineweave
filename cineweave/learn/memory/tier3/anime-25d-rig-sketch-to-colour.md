@@ -417,6 +417,15 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     (mảng tối vuông đầu); cắt tóc sau gáy bằng một đường ngang ở ngang cằm (thành tóc cắt bằng); kiểm thử cũ khẳng định
     "không có nút khăn" phải viết lại theo thiết kế mới chứ không xoá.
 
+72. **Lần chấm sáu trên bản 18: dựng lại cũng trượt, và sinh lỗi mức 3 mới**. Bóng khối tô theo TỪNG LỌN (lọn này tối,
+    lọn kia sáng) cho ranh sáng-tối thẳng đứng chạy theo mép lọn, có bậc, trong khi đỉnh đầu sáng suốt bề ngang: người xem
+    đọc thành tóc nhuộm hai màu chứ không phải bóng. Ranh bóng trên một khối tròn phải là MỘT đường cong ôm khối, cắt ngang
+    qua các lọn, và đi liền từ đỉnh đầu xuống phần tóc rủ. Dốc vai nối mép trên ống tay thẳng lên chân cổ xoá mất mỏm vai:
+    thành một đường dốc thẳng từ cổ tới khuỷu. Vai phải có chỏm (cơ delta) nhô lên rồi mới xuôi xuống bắp tay, và khi tay
+    giơ thì mỏm vai nâng lên. Bài học về cách làm: bản xem nhanh phẳng màu và mắt của chính người dựng đã cho cả hai thứ
+    này là "khá hơn"; chỉ người chấm chưa xem bản cũ mới thấy nó đọc thành gì. Sáu lần trượt cùng một nhận định nghĩa là
+    giới hạn nằm ở phương pháp (ghép hình học thủ tục), không phải ở số vòng sửa; phải hỏi người dùng về hướng đi.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
