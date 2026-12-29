@@ -487,7 +487,7 @@ class TestPuppet(unittest.TestCase):
             a = alpha(dict(arm_l=dict(swing=s), arm_r=dict(swing=s)))
             self.assertEqual(ndimage.label(ndimage.binary_opening(a, iterations=3))[1], 1, f"swing {s}: tay rời khỏi thân")
             self.assertTrue(at(a, 70, 110) and at(a, 46, 80) and at(a, 94, 80), f"swing {s}: thân hoặc gốc tay bị hở")
-            hand.append(p.arm("l", swing=s)["hand_dst"][1, 1])
+            hand.append(p.arm("l", swing=s)["hand_dst"].mean((0, 1)))
         self.assertTrue(all(b[1] < a[1] for a, b in zip(hand, hand[1:])), "cổ tay phải đi lên liên tục")
         steps = [np.linalg.norm(b - a) for a, b in zip(hand, hand[1:])]
         self.assertLess(max(steps) / min(steps), 2.0, "tay không được nhảy chỗ giữa hai hình vẽ")

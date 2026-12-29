@@ -51,7 +51,8 @@ def walk(t):
                 arm_l=dict(swing=0.12 + 0.08 * s), arm_r=dict(swing=0.12 - 0.08 * s))
 
 
-CHEER_ARMS = [(0.0, 0.0), (0.18, 0.10), (0.42, 1.06), (0.56, 0.98), (0.80, 0.05), (1.0, 0.0)]
+# tay không về hẳn 0: cả vòng chỉ dùng một hình ống tay (Puppet.SLEEVE_SPLIT), không có khung nào đổi hình giữa lúc tay đi chậm
+CHEER_ARMS = [(0.0, 0.04), (0.18, 0.11), (0.42, 1.06), (0.56, 0.98), (0.80, 0.06), (1.0, 0.04)]
 
 
 def cheer(t):

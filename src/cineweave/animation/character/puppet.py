@@ -475,15 +475,16 @@ class Puppet:
             return (e[0][-1] + e[1][-1]) / 2, v / np.linalg.norm(v), np.linalg.norm(v)
         (m0, x0, w0), (m1, x1, w1) = frame(edges(hand_art)), frame(dst)
         x1 = _rot(np.zeros(2) + x1, np.zeros(2), -hand)
-        g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 3), indexing="ij"), -1)
+        g = np.stack(np.meshgrid(np.linspace(-70, 70, 3), np.linspace(-70, 70, 36), indexing="ij"), -1)
         k1 = 1.0 + 0.5 * (w1 / w0 - 1.0)
         turn = max(0.0, 1.0 - abs(swing - self.HAND_SPLIT) / self.HAND_TURN)                   # 1 = đúng lúc đổi bàn tay
         wide, long = (1.0 - 0.22 * turn, 1.0) if hand_art == "down" else (1.0 - 0.34 * turn, 1.0 - 0.26 * turn)
+        slim = 1.0 - (1.0 - wide) * _smoothstep(g[..., 1:], 0.0, 14.0)                         # chỉ hẹp phần bàn tay, chỗ chui vào cổ áo giữ nguyên bề rộng
         place = lambda m, x, zx, zy: m + zx * g[..., :1] * x + zy * g[..., 1:] * np.array([-x[1], x[0]])
         out = lambda p: (flip(p) if side == "r" else p) * self.k + self.margin * self.k
         return dict(art=art, hand_art=hand_art, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
                     dst=out(grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing)),
-                    hand_src=out(place(m0, x0, 1.0, 1.0)), hand_dst=out(place(m1, x1, k1 * wide, k1 * long)))
+                    hand_src=out(place(m0, x0, 1.0, 1.0)), hand_dst=out(place(m1 - 1.2 * np.array([-x1[1], x1[0]]) * min(swing, 1.0), x1, k1 * slim, k1 * long)))
 
     def render(self, pose=None, height=None, bg=None):
         """Một khung hình RGBA (hoặc RGB trên nền bg). height: chiều cao ảnh trả về, mặc định cỡ dựng."""
