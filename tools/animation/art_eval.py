@@ -183,6 +183,7 @@ def measure(cid, name, code=None, kind=None, quiet=False, ready=None):
 # ---------------------------------------------------------------- tờ soi
 def sheets(cid, name, code=None, ready=None):
     """Tờ hình cho agent soi: toàn thân, từng vùng phóng to, dải khung, bóng đen, đứng cạnh ba bé gốc. Không ghi tên hay lịch sử của bản."""
+    import numpy as np
     from PIL import Image, ImageDraw
     p, acts = ready[:2] if ready else subject(cid, code)
     _P.update(p=p, acts=acts)
@@ -231,11 +232,21 @@ def sheets(cid, name, code=None, ready=None):
         grid([(t, crop(im, ax - 85, neck - 32, ax + 85, neck + 90)) for t, im in pick("idle", (.3,)) + pick("wave", (.1, .6)) + pick("cheer", (.12, .45, .7)) + pick("hips", (.25, .75, .5))], 3, "3_co_vai_nach.png")
         hands = [("l", ax - 125, neck + 40, ax - 25, neck + 140, "idle", 0.2), ("r", ax + 25, neck + 40, ax + 125, neck + 140, "idle", .2), ("r", ax + 30, neck - 90, ax + 145, neck + 25, "wave", .1),
                  ("r", ax + 30, neck - 90, ax + 145, neck + 25, "wave", .6), ("l", ax - 125, neck + 40, ax - 25, neck + 140, "hips", .2), ("r", ax + 25, neck + 40, ax + 125, neck + 140, "hips", .2)]
+        if hasattr(p, "bones"):                                             # tay có xương: khung cắt đi theo bàn tay, người to nhỏ gì cũng thấy đủ
+            place, size = _checks().place, 38.0 + 24.0 * p.meta["upper"]["hand"]
+
+            def around(s, a, q):
+                pose = acts[a][2](int(q * len(seq[a])) / len(seq[a]))
+                b, sign = p.bones(**(pose.get(f"arm_{s}") or {})), -1 if s == "l" else 1
+                x, y = place(p, pose, (b["W"] * 0.5 + b["tip"] * 0.5) * (sign, 1) + (ax, 0))
+                return s, x - size, y - size, x + size, y + size, a, q
+            hands = [around(s, a, q) for s, *_, a, q in hands]
         cells = [(f"{a} {s}", crop(seq[a][int(q * len(seq[a]))], x0, y0, x1, y1, 1.2).resize((480, 480), Image.LANCZOS)) for s, x0, y0, x1, y1, a, q in hands]
         grid(cells, 3, "4_ban_tay.png")
         arms = [("idle", 0, -1), ("idle", .5, 1), ("wave", .1, 1), ("wave", .6, 1), ("hips", .25, -1), ("cheer", .2, 1), ("cheer", .3, 1), ("cheer", .45, 1), ("cheer", .65, 1), ("cheer", .8, 1)]
-        far = min(ax + m, 200)                                              # cả cánh tay từ cổ tới đầu ngón, một hình một tay, để đi dọc từng khớp
-        grid([(t, crop(im, *((ax - far, neck - 120, ax, neck + 165) if s < 0 else (ax, neck - 120, ax + far, neck + 165)), 0.6)) for n, q, s in arms for t, im in pick(n, (q,))], 5, "4_ca_canh_tay.png")
+        far = min(ax + m, 250)                                              # cả cánh tay từ cổ tới đầu ngón, một hình một tay, để đi dọc từng khớp
+        low, high = max(neck + 165, neck + 1.35 * (hip - neck)), neck - (165 if hasattr(p, "bones") else 120)
+        grid([(t, crop(im, *((ax - far, high, ax, low) if s < 0 else (ax, high, ax + far, low)), 0.6)) for n, q, s in arms for t, im in pick(n, (q,))], 5, "4_ca_canh_tay.png")
         grid([(t, crop(im, ax - 75, hip - 20, ax + 75, gy + 18, 0.8)) for t, im in pick("idle", (0,)) + pick("cheer", (.12, .2, .45)) + pick("hips", (.25, .75))], 3, "5_chan.png")
         for i, n in enumerate(("cheer", "wave")):
             grid([(str(j), small(paper(im), 420)) for j, im in enumerate(seq[n])], 6, f"{6 + i}_dai_{n}.png")
@@ -251,6 +262,10 @@ def sheets(cid, name, code=None, ready=None):
     line = [(p, rest)] + base
     up = max((q.meta["ground_y"] + q.margin) * q.k for q, _ in line)
     H = int(up + 60 * k)
+    def trim(im):                                                           # bỏ lề giấy hai bên để bốn người đứng gần nhau, dễ so tỷ lệ
+        cols = np.flatnonzero(np.asarray(im)[..., 3].any(0))
+        return im.crop((max(cols[0] - 30 * k, 0), 0, min(cols[-1] + 30 * k, im.width), im.height))
+    line = [(q, trim(im)) for q, im in line]
     W = sum(im.width for _, im in line)
     for path, sil in (("8_canh_ba_be_goc.png", False), ("9_bong_den.png", True)):
         big = Image.new("RGB", (W, H), PAPER)

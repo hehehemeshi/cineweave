@@ -453,7 +453,7 @@ rồi mở ra (`HAND_TURN`) để đọc như cổ tay xoay, trừ khi động t
 Người vẽ không tự chấm hình của mình. Trước khi đưa người dùng xem, mỗi nhân vật đi qua hai lượt kiểm tách nhau:
 
 1. **Đo** `python tools/animation/art_eval.py check <id>`: dựng từng khung của mọi động tác rồi đo (`animation/character/art_checks.py`): tay to nhỏ,
-   giật một khung, khựng, nhịp dưới 60 khung/giây, người lớn không có vai hay tay uốn như ống, mảnh rời, bề dày và màu nét, tỷ lệ đầu theo tuổi, chân trượt, hình bị cắt mép; đồng thời in mười tờ soi vào
+   giật một khung, khựng, nhịp dưới 60 khung/giây, người lớn không có vai hay tay uốn như ống, tỷ lệ thân người lớn theo mốc cơ thể, mảnh rời, bề dày và màu nét, tỷ lệ đầu theo tuổi, chân trượt, hình bị cắt mép; đồng thời in mười tờ soi vào
    `studio/out/eval/<id>/`.
 2. **Soi** bằng agent `.claude/agents/art-critic.md`: một agent mới mỗi vòng, chỉ được đưa tờ soi, không được kể đã sửa gì. Nó chấm chín
    vùng, liệt kê lỗi kèm chỗ nhìn thấy, trả về JSON. `art_eval.py record <id> <phiếu>` nhận phiếu, `art_eval.py gate <id>` mở hoặc đóng cổng.
@@ -462,15 +462,17 @@ Chuẩn nằm trong `memory/art_standard.json`; mỗi điều ghi nó xuất ph�
 bộ phận và của mã dựng hình, sửa gì thì cổng đóng lại. Cổng mở nghĩa là "đáng để người dùng xem"; chỉ người dùng duyệt. Lời của người dùng
 ghi bằng `art_eval.py verdict`, và `art_eval.py calibrate` đo lại các bản đã có lời để xem máy lệch người ở đâu. Mỗi phép đo thuộc một vùng, `calibrate` chỉ so ở những
 vùng mà lời người dùng nói tới. Ngày 2026-12-29 cổng mở cho bố và mẹ mà người dùng thấy ngay "tay bị tật", "chưa mượt": từ đó thêm phép đo vai, khuỷu,
-bước đi mỗi khung, độ khựng, và agent soi phải đi dọc từng cánh tay qua sáu khớp. Giới hạn: mới có năm bản đo lại được và ngưỡng đặt sau
-khi đã biết năm bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
+bước đi mỗi khung, độ khựng, và agent soi phải đi dọc từng cánh tay qua sáu khớp. Cùng ngày, cổng lại mở cho bản bố mẹ mà người dùng thấy "tỷ lệ cứ sai sai": trước đó máy chỉ đo số đầu,
+nên thân hẹp bằng con, tay cụt tới eo, chân ngắn đều lọt. Từ đó đo bốn mốc cơ thể (ngực, chiều cao so với ba bé gốc, khớp hông giữa người, cổ tay
+ngang hông). Giới hạn: mới có bảy bản đo lại được và ngưỡng đặt sau
+khi đã biết bảy bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
 
 ### Nhân vật mới từ nhân vật gốc
 
 **Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` vẽ người lớn hoàn toàn
 bằng bút véc-tơ `animation/character/ink.py`, cùng cỡ nét với ba bé: đầu, váy, chân và giày vẽ một lần; áo, vai, hai tay và bàn tay vẽ lại ở từng
 khung theo xương thật (`animation/character/upper.py`, động tác ở `animation/motion/adult_actions.py`). Bản đầu kéo dài tay chân trẻ em ra nên
-không có vai, không có khuỷu, vải quần bị sọc. Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
+không có vai, không có khuỷu, vải quần bị sọc; bản hai có khớp nhưng thân vẫn theo cỡ trẻ em nên tỷ lệ sai, bản ba đặt mốc cơ thể trước rồi mới vẽ. Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
 cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 
 **Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.

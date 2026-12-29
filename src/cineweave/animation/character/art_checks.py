@@ -90,9 +90,10 @@ def flow(p, acts, fps):
 def anatomy(p, poses):
     """Cánh tay có ra cánh tay người không. poses: {tên: tư thế}, trong đó "idle" là dáng đứng buông tay.
 
-    shoulder  bề ngang áo và tay ngay dưới cổ so với giữa ngực: dốc tuột từ cổ xuống như tay trẻ em thì khoảng 0,75, có vai thì trên 0,82
+    shoulder  bề ngang áo và tay ngay dưới cổ so với giữa ngực: dốc tuột từ cổ xuống như tay trẻ em thì khoảng 0,75, có vai thì từ 0,81
     wavy      trục tay uốn ngược chiều bao nhiêu độ: tay người chỉ gập một chiều ở khuỷu, uốn cả hai chiều là ống mềm
-    unseen    số lần không đo được tay (tay vẽ dính vào thân): không đo được thì không được coi là đạt"""
+    unseen    số lần không đo được tay (tay vẽ dính vào thân): không đo được thì không được coi là đạt
+    chest, under, leg_part, wrist    tỷ lệ thân, chân, tay, xem proportion()"""
     out, k = {}, p.k
     for name, pose in poses.items():
         by = {}
@@ -102,7 +103,9 @@ def anatomy(p, poses):
             shape = np.any([m for n, m in by.items() if n.startswith(("body", "sleeve"))], axis=0) & ~by["head"]
             neck = p.meta["joints"]["neck"][1]
             wide = lambda y: (lambda c: (c[-1] - c[0] + 1) / k if len(c) else 0.0)(np.where(shape[int((y + p.margin) * k)])[0])
-            out["shoulder"] = wide(neck + 17.0) / max(wide(neck + 44.0), 1e-6)
+            deep = p.meta["joints"].get("shoulder_l", (0.0, neck + 28.0))[1] - neck       # cổ tới khớp vai: người to thì mốc đo cũng xuống theo (bản rất cũ chưa ghi khớp vai: 28)
+            out["shoulder"] = wide(neck + 0.6 * deep) / max(wide(neck + 1.57 * deep), 1e-6)
+            out.update(proportion(p, pose, by))
         for side in ("l", "r"):
             m = by.get(f"sleeve_{side}")
             if m is None or not m.any():
@@ -120,6 +123,24 @@ def anatomy(p, poses):
             out.setdefault("wavy", []).append(float(min(turn[turn > 0].sum(), -turn[turn < 0].sum())))
     out["wavy"] = max(out.get("wavy", [0.0]))
     out["unseen"] = len(out.get("unseen", []))
+    return out
+
+
+def proportion(p, pose, by):
+    """Tỷ lệ của một người đứng buông tay, đo theo mốc cơ thể chứ không theo số đầu (đầu to nhỏ là phong cách, mốc cơ thể thì không).
+
+    chest     bề ngang áo ở ngực; tiêu chuẩn đem chia cho ngực của ba bé gốc: bố mẹ mà hẹp như con thì đọc ra là đứa trẻ bị kéo dài
+    under     từ cằm xuống đất; cũng chia cho ba bé gốc
+    leg_part  phần chân (khớp hông xuống đất) trong quãng từ cằm xuống đất: khớp hông người lớn nằm giữa người, tính ra khoảng 0,58
+    wrist     cổ tay buông xuống tới đâu trên quãng từ cằm tới khớp hông: người lớn thì ngang hông (1), tay cụt thì chỉ tới 0,6 - 0,7"""
+    k, m = p.k, p.meta
+    row = lambda y: int((y + p.margin) * k)
+    width = lambda y: (lambda c: (c[-1] - c[0] + 1) / k if len(c) else 0.0)(np.flatnonzero(by["body"][row(y)]))
+    chin, ground = np.flatnonzero(by["head"].any(1))[-1] / k - p.margin, float(m["ground_y"])
+    neck, hip = m["joints"]["neck"][1], float(m["joints"]["hip_l"][1])
+    out = dict(chest=float(np.median([width(neck + f * (hip - neck)) for f in np.linspace(0.35, 0.6, 9)])), under=ground - chin, leg_part=(ground - hip) / (ground - chin))
+    if hasattr(p, "bones") and "pet" not in m:
+        out["wrist"] = float(np.mean([(p.bones(**(pose.get(f"arm_{s}") or {}))["W"][1] - chin) / (hip - chin) for s in "lr"]))
     return out
 
 
@@ -230,7 +251,8 @@ def still(p, pose):
     low = lambda m: np.where(m.any(1))[0][-1] / k
     legs = by["leg_l"] | by["leg_r"]
     total = low(M) - top(M)
-    out = dict(total=total, head_h=low(by["head"]) - top(by["head"]), head_w=span(by["head"], 0), body_w=span(by["body"], 0))
+    skull = np.any([m for n, m in by.items() if n.startswith("head")], axis=0)      # tính cả búi tóc
+    out = dict(total=total, head_h=low(skull) - top(skull), head_w=span(by["head"], 0), body_w=span(by["body"], 0))
     out["heads_tall"] = total / out["head_h"]
     out["body_to_head_w"] = out["body_w"] / out["head_w"]
     out["leg_share"] = (low(M) - low(by["body"])) / total
@@ -328,6 +350,7 @@ def judge(result, standard, kind="tre_em"):
         elif rule["scope"] == "still":
             lim = rule["by_kind"].get(kind, rule["by_kind"].get("khac")) if "by_kind" in rule else [rule.get("min", -1e9), rule.get("max", 1e9)]
             v = result["still"].get(rule["key"])
+            v = v / standard["base"][rule["per"]] if v is not None and "per" in rule else v          # so với ba bé gốc
             if v is not None and lim is not None:
                 add(rule, "dáng đứng", round(v, 3), lim[0] <= v <= lim[1], lim)
         elif rule["scope"] == "region":

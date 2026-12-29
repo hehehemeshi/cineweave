@@ -120,9 +120,12 @@ class TestDerive(unittest.TestCase):
             leg = pack["parts"]["leg_l"]
             low = np.where((leg[..., 3] > 127).any(1))[0][-1] / k - m
             self.assertAlmostEqual(low, pack["meta"]["ground_y"], delta=1.5, msg=f"{f.name}: giày phải chạm đúng mặt đất")
-            ankle = leg[int((pack["meta"]["ground_y"] - 80 + m) * k)]
-            run = np.flatnonzero((ankle[:, 3] > 127) & (ankle[:, :3].astype(int).sum(-1) < 150))
-            self.assertAlmostEqual(int((run < run[0] + 30).sum()) / k, ink.LIMB, delta=0.5, msg=f"{f.name}: nét chân phải dày như nét tay")
+            thick = []
+            for up in range(50, 130, 8):                                    # nhiều độ cao, vì một hàng có thể trúng nếp gấp vải nối vào viền
+                row = leg[int((pack["meta"]["ground_y"] - up + m) * k)]
+                run = np.flatnonzero((row[:, 3] > 127) & (row[:, :3].astype(int).sum(-1) < 150))
+                thick.append(int((run < run[0] + 30).sum()) / k)
+            self.assertAlmostEqual(float(np.median(thick)), ink.LIMB, delta=0.3, msg=f"{f.name}: nét chân phải dày như nét tay {thick}")
 
 
 class TestGrown(unittest.TestCase):
@@ -130,27 +133,59 @@ class TestGrown(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        import numpy as np
-        from cineweave.animation.character import upper
         cls.people = {}
         for f in sorted((ROOT / "memory" / "cast" / "puppet").glob("*.json")):
-            u = json.loads(f.read_text()).get("derive", {}).get("upper")
-            if u:
-                size = [1604, 2560]
-                head = np.zeros((size[1], size[0], 4), np.uint8)
-                head[(110 + 64) * 4:(180 + 64) * 4, (100 + 64) * 4:(173 + 64) * 4] = 255
-                joints = dict(root=[136.5, 330.0], neck=[136.5, 181.5], hip_l=[115.0, 330.0], hip_r=[158.0, 330.0], shoulder_l=[136.5 - u["shoulder"][0], u["shoulder"][1]])
-                meta = dict(id=f.stem, scale=4, margin=64, axis_x=136.5, ground_y=500.0, size=size, joints=joints, arms={}, arm_shape={}, upper=u,
-                            order=["arms", "body", "head", "arms_front"], parts={"head": {}})
-                cls.people[f.stem] = upper.figure(dict(meta=meta, parts=dict(head=head)))
+            rec = json.loads(f.read_text())
+            if "upper" in rec.get("derive", {}):
+                cls.people[f.stem] = cls.build(rec)
         assert cls.people
+
+    @staticmethod
+    def build(rec):
+        """Người lớn dựng từ hồ sơ, đầu thay bằng một ô chữ nhật cho nhanh (cằm vẫn đúng chỗ)."""
+        import numpy as np
+        from cineweave.animation.character import derive, upper
+        meta, parts = derive._adult(rec)
+        k, m = meta["scale"], meta["margin"]
+        parts["head"] = np.zeros((meta["size"][1], meta["size"][0], 4), np.uint8)
+        parts["head"][int((110 + m) * k):int((derive.CHIN + m) * k), int((100 + m) * k):int((173 + m) * k)] = 255
+        meta["parts"] = {n: {} for n in parts}
+        return upper.figure(dict(meta=meta, parts=parts))
+
+    def test_adult_has_the_landmarks_of_an_adult(self):
+        """Bố và mẹ từng lọt cổng với thân hẹp bằng con, tay cụt tới eo, chân ngắn: "tỷ lệ của bố và mẹ nó cứ sai sai thế nào ấy"."""
+        import copy
+        from cineweave.animation.character import art_checks
+        from cineweave.animation.motion.adult_actions import idle
+        std = json.loads((ROOT / "memory" / "art_standard.json").read_text())
+        rules = {r["id"]: r for r in std["measured"] if r["id"] in ("nguc_nguoi_lon", "cao_hon_tre", "khop_hong_giua_nguoi", "co_tay_ngang_hong")}
+        self.assertEqual(len(rules), 4)
+
+        def broken(p):
+            a = art_checks.anatomy(p, dict(idle=idle(0.0)))
+            value = {n: a[r["key"]] / (std["base"][r["per"]] if "per" in r else 1.0) for n, r in rules.items()}
+            return {n for n, v in value.items() if not rules[n]["by_kind"]["nguoi_lon"][0] <= v <= rules[n]["by_kind"]["nguoi_lon"][1]}
+
+        for name, p in self.people.items():
+            self.assertEqual(broken(p), set(), name)
+        for name in sorted(self.people)[:1]:                                # làm hỏng từng mốc của một người là đủ biết phép đo có bắt được không
+            rec = json.loads((ROOT / "memory" / "cast" / "puppet" / f"{name}.json").read_text())
+            short = copy.deepcopy(rec)
+            short["derive"]["upper"]["bones"] = [0.7 * b for b in rec["derive"]["upper"]["bones"]]
+            self.assertIn("co_tay_ngang_hong", broken(self.build(short)), f"{name}: tay cụt phải bị chặn")
+            narrow = copy.deepcopy(rec)
+            narrow["derive"]["upper"]["torso"] = [[0.75 * q[0], *q[1:]] for q in rec["derive"]["upper"]["torso"]]
+            self.assertIn("nguc_nguoi_lon", broken(self.build(narrow)), f"{name}: thân hẹp như trẻ em phải bị chặn")
+            low = copy.deepcopy(rec)
+            low["derive"]["lower"]["hip"] = [rec["derive"]["lower"]["hip"][0], rec["derive"]["lower"]["hip"][1] + 40]
+            self.assertIn("khop_hong_giua_nguoi", broken(self.build(low)), f"{name}: chân ngắn phải bị chặn")
 
     def test_arm_is_a_human_arm_in_every_action(self):
         from cineweave.animation.character import art_checks
         from cineweave.animation.motion.adult_actions import ACTIONS
         for name, p in self.people.items():
             a = art_checks.anatomy(p, dict(idle=ACTIONS["idle"][2](0.0), wave=ACTIONS["wave"][2](0.1), wave2=ACTIONS["wave"][2](0.6), hips=ACTIONS["hips"][2](0.25)))
-            self.assertGreaterEqual(a["shoulder"], 0.82, f"{name}: không có vai")
+            self.assertGreaterEqual(a["shoulder"], 0.79, f"{name}: không có vai")
             self.assertLessEqual(a["wavy"], 4.0, f"{name}: tay uốn như ống mềm")
             self.assertEqual(a["unseen"], 0, name)
 

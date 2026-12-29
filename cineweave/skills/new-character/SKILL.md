@@ -29,13 +29,19 @@ their own record), then one fresh `art-critic` per character.
 | Type (`loai`) | Heads tall | Body | `head_scale` | Eyes |
 |---|---|---|---|---|
 | `tre_em` child | 2.1-2.6 | base child | 1 | `scale` 1 |
-| `nguoi_lon` adult | 2.7-3.6 | `upper` and `lower` copied from `bo` or `me`, then changed | 0.90-0.94 | `scale` 0.8-0.86 |
+| `nguoi_lon` adult | 2.7-3.6 | `upper` and `lower` copied from `bo` or `me`, then changed | 0.90-0.97 | `scale` 0.8-0.86 |
 | `nguoi_gia` old person | 2.5-3.3 | as adult, `bones` 4-6 shorter, `lower.ground` 10-20 higher | 0.94-0.98 | `scale` 0.8, thin brows |
 
 - `upper` (every key is explained at the top of `src/cineweave/animation/character/upper.py`): `shoulder` sits where the chest is widest, `bones` are upper arm
   and forearm and differ by 2-3 at most, and the hanging hand ends at the top of the thigh. The hand is about as long as from chin to
   nose; a smaller one looks deformed. The outline from collar to shoulder is nearly level, then turns down: a slope straight from
   the neck is a child's.
+- Proportions of an adult come from body landmarks, not from heads tall. The first parents had tidy parts and still looked "somehow off" to the
+  user: chest as narrow as their child's, arms that ended at the waist, long sweater over short legs. Place these first, then draw:
+  hip joint (`lower.hip`) halfway up the figure, so chin to hip is 0.42 of chin to ground; elbow at the waist, wrist level with the hip joint, fingertips on the
+  upper thigh; chest 1.2-1.7 times a base child's (father near 1.4, mother near 1.25; at 1.15 a mother still read as a child's trunk); chin to ground 1.55-2 times a child's; a
+  short neck that shows; hands and feet bigger than a child's. `art_eval.py check` measures them (`nguc_nguoi_lon`, `cao_hon_tre`,
+  `khop_hong_giua_nguoi`, `co_tay_ngang_hong`). Then set `margin` so the raised hands stay on the page.
 - `lower.leg` draws the leg on the left of the picture with its shoe; the other one is its mirror image. Outline strokes are 3.1, details 2-2.4. `ground` is the y
   of the sole, `hip` the joint the leg turns on, `soft` and `knee` keep trousers closed at the crotch and let the knees give in a crouch (a skirt needs neither).
 - Arm poses are angles of real joints (`up`, `elbow`, `hand`, `roll`, `open`). The elbow bends one way only. Hands on hips is `front: true`.

@@ -33,7 +33,6 @@ from cineweave.animation.character import ink
 from cineweave.animation.character.puppet import Puppet, _smoothstep
 
 REST = dict(up=24.0, elbow=-10.0, hand=-4.0, roll=-0.85, open=0.0, curl=0.0, thumb=1.0, front=False)
-VIEW = (200.0, 60.0, 350.0)                                                  # vùng vẽ quanh trục: nửa bề ngang, y trên, y dưới (tính từ cổ xuống thì nới theo gấu áo)
 
 
 def smin(a, b, r):
@@ -95,9 +94,9 @@ class Grown(Puppet):
         super().__init__(pack)
         u = self.u = self.meta["upper"]
         ax, m, k = self.meta["axis_x"], self.margin, self.k
-        low = max(p[1] for p in u["torso"]) + 14.0
-        half = min(VIEW[0], ax + m, self.W / k - m - ax)
-        self.box = (ax - half, max(VIEW[1] - 60.0, -m), ax + half, max(low, VIEW[2]))
+        reach = sum(u["bones"]) + 42.0 * u["hand"]                          # vùng vẽ vừa đủ cho cánh tay duỗi hết về mọi phía
+        half = min(u["shoulder"][0] + reach, ax + m, self.W / k - m - ax)
+        self.box = (ax - half, max(u["shoulder"][1] - 5.0 - reach, -m), ax + half, max(max(p[1] for p in u["torso"]) + 14.0, u["shoulder"][1] + reach))
         x0, y0 = round((self.box[0] + m) * k), round((self.box[1] + m) * k)
         w, h = round((self.box[2] - self.box[0]) * k), min(round((self.box[3] - self.box[1]) * k), self.H - y0)
         self.at, self.shape = (x0, y0), (h, w)
@@ -123,8 +122,9 @@ class Grown(Puppet):
         """Vai, khuỷu, cổ tay, đầu ngón giữa của một tay, x tính từ trục ra ngoài."""
         a = dict(REST, **{k: v for k, v in arm.items() if v is not None})
         u = self.u
-        rise = _smoothstep(np.float64(a["up"]), 50.0, 150.0)                # giơ tay thì vai nhấc lên và khép vào, như người thật
-        S = np.array(u["shoulder"], float) + np.array([-3.0, -5.0]) * rise
+        q = min(max((a["up"] - 26.0) / 104.0, 0.0), 1.0)
+        rise = q ** 3 * (q * (6.0 * q - 15.0) + 10.0)                       # gia tốc cũng liền, nên không khựng; giơ tay thì vai nhấc lên và khép vào, như người thật
+        S = np.array(u["shoulder"], float) + np.array([-2.0, -8.0]) * rise
         way = lambda deg: np.array([math.sin(math.radians(deg)), math.cos(math.radians(deg))])
         E = S + u["bones"][0] * way(a["up"])
         W = E + u["bones"][1] * way(a["up"] + a["elbow"])
@@ -134,7 +134,7 @@ class Grown(Puppet):
     @staticmethod
     def _soft(b):
         """Bán kính vuốt tròn chỗ tay nối với thân: buông tay thì nách gọn, giơ tay thì vai và nách thoải hơn."""
-        return 8.0 + 7.0 * _smoothstep(np.float64(b["pose"]["up"]), 45.0, 85.0)
+        return 8.0 + 7.0 * _smoothstep(np.float64(b["pose"]["up"]), 45.0, 85.0) + 9.0 * _smoothstep(np.float64(b["pose"]["up"]), 85.0, 135.0)
 
     def _limb(self, b):
         """Khoảng cách tới viền tay áo trong một ô vừa đủ, kèm vị trí dọc tay u và lệch ngang lat (-1..1, dương = phía nách)."""
@@ -227,8 +227,8 @@ class Grown(Puppet):
         win, X, Y = self._cols(sign, W - reach, W + reach)
         x = ((X - W[0]) * h[0] + (Y - W[1]) * h[1]) / z
         y = ((X - W[0]) * v[0] + (Y - W[1]) * v[1]) / z
-        roll = math.tanh(4.0 * a["roll"]) / math.tanh(4.0)                   # lúc nhìn cạnh trôi qua thật nhanh, ngón cái không vắng mặt lâu
-        flat = _smoothstep(np.float64(abs(roll)), 0.15, 0.85)               # 1 = thấy trọn mặt bàn tay, 0 = lật nghiêng: bàn tay hẹp lại một chút, ngón cái khuất sau gan tay
+        roll = math.tanh(4.0 * a["roll"]) / math.tanh(4.0)                   # lúc nhìn cạnh trôi qua thật nhanh
+        flat = _smoothstep(np.float64(abs(roll)), 0.15, 0.85)               # 1 = thấy trọn mặt bàn tay, 0 = lật nghiêng: bàn tay hẹp lại một chút, ngón cái đi ngang trước gan tay từ bên này sang bên kia
         wide, op, curl, k = 0.86 + 0.14 * flat, a["open"] * flat, a["curl"], self.k * z
         fill = lambda d: np.clip(0.5 - d * k, 0, 1)
         line = lambda d, w: np.clip((w / z / 2 - np.abs(d)) * k + 0.5, 0, 1)
@@ -244,23 +244,25 @@ class Grown(Puppet):
             fingers.append(capsule(x, y, root, end, 4.5 * slim, (4.4 - 0.2 * op) * slim))
         body = palm
         for d, _ in fingers:
-            body = smin(body, d, 1.5 + 1.8 * (1 - op))
+            body = smin(body, d, 1.5 + 4.0 * (1 - op))
         g = math.radians((16.0 + 32.0 * op) * roll)
         root = np.array([(8.0 - 2.0 * op) * roll, 1.5 + 0.5 * op])
         axis = np.array([math.sin(g) + 0.22 * roll, math.cos(g)])
         thumb, along = capsule(x, y, root, root + axis * (9.0 + 4.5 * flat + 3.0 * op) * a["thumb"], 4.8 + 0.6 * op, 4.2 + 0.2 * op)
         shown = a["thumb"] > 0.05
+        across = (1.0 - _smoothstep(flat, 0.35, 0.8)) * shown
         full = true(smin(body, thumb, 2.0 + 3.0 * op) if shown else body, k)
         cv.put(fill(full), col["skin"], win)
         cv.put(fill(full) * np.clip((3.0 - y) * k + 0.5, 0, 1) * np.clip((y + 6) * k, 0, 1), col["skin_shade"], win)       # bóng miệng tay áo
         span = np.hypot(x, y - 8.5)
         for (d, u), (e, v) in zip(fingers, fingers[1:]):                              # kẽ ngón: nét mảnh giữa hai ngón kề nhau, thuôn về gan tay
             deep = _smoothstep(span, 5.0 + 5.0 * max(op, curl), 13.0 + 2.0 * max(op, curl)) * _smoothstep(np.minimum(u, v), 0.0, 0.12)
-            cv.put(line((d - e) * 0.5, (1.4 + 0.6 * op) * deep) * _smoothstep(deep, 0.2, 0.5) * fill(full), ink.INK, win)
+            cv.put(line((d - e) * 0.5, (1.4 + 0.6 * op) * deep) * _smoothstep(deep, 0.2, 0.5) * fill(full) * (1.0 - across * fill(thumb)), ink.INK, win)
         if shown:
             inner = ((y - root[1]) * axis[0] - (x - root[0]) * axis[1]) * side                             # phía ngón trỏ của ngón cái
-            hide = 1.1 * max(_smoothstep(np.float64(op), 0.0, 0.3), 1.0 - _smoothstep(flat, 0.3, 0.7))              # ngón cái nằm bên cạnh: một nét ở kẽ; xoè tay hay lật tay thì nét rút dần về đầu ngón
+            hide = 1.1 * _smoothstep(np.float64(op), 0.0, 0.3)                                     # ngón cái nằm bên cạnh: một nét ở kẽ; xoè tay thì nét rút dần về đầu ngón
             edge = _smoothstep(inner, 0.0, 1.5) * _smoothstep(along, 0.15 + hide, 0.75 + hide)
+            edge = np.maximum(edge, across * _smoothstep(along, 0.0, 0.45) * _smoothstep(-full, 2.0, 4.0))       # đang lật: ngón cái vắt ngang trước gan tay, thấy cả hai mép; sát viền bàn tay thì nhường cho viền
             cv.put(line(thumb, (1.6 + 0.4 * op) * edge) * _smoothstep(edge, 0.2, 0.5) * fill(full), ink.INK, win)
         cv.put(line(full, ink.LIMB), ink.INK, win)
 
@@ -285,7 +287,11 @@ class Grown(Puppet):
         band = 6.5 * _smoothstep(y, hem - 74.0, hem - 26.0)
         cv.put(self._fill(T) * np.clip((T + band) * self.k + 0.5, 0, 1) * (band > 0.05), u["cloth_shade"])
         cx, cy, c0, rib = u["collar"]
-        ring = lambda e: (np.sqrt((x / (cx + e)) ** 2 + ((y - c0) / (cy + e)) ** 2) - 1.0) * min(cx + e, cy + e)
+
+        def ring(e):                                                        # khoảng cách tới viền miệng áo (hình bầu dục), chia cho độ dốc để nét đều
+            a, b = cx + e, cy + e
+            q = np.maximum(np.sqrt((x / a) ** 2 + ((y - c0) / b) ** 2), 1e-3)
+            return (q - 1.0) * q / np.maximum(np.sqrt((x / a ** 2) ** 2 + ((y - c0) / b ** 2) ** 2), 1e-4)
         chin = (np.sqrt((x / (cx + 17.0)) ** 2 + ((y - c0 + 2.0) / (cy + 7.0)) ** 2) - 1.0) * (cy + 7.0)       # đầu đổ bóng xuống vai
         cv.put(self._fill(U) * self._fill(chin), u["cloth_shade"])
         bow = 0.0011 * x * x
@@ -293,12 +299,13 @@ class Grown(Puppet):
         cv.put(self._line(U, ink.LIMB) * near, ink.INK)
         flank = ink.LIMB * _smoothstep(y, u["armpit"], u["armpit"] + 34.0) * keep                         # tay giơ lên thì nét sườn áo ở nách mảnh dần rồi hết
         cv.put(np.clip((flank / 2 - np.abs(T)) * self.k + 0.5, 0, 1) * (flank > 1.0) * cover, ink.INK)
-        neck = self._fill(ring(0.0)) * self._fill(-(y - c0 + 26.0))
-        cv.put(neck, u["cloth"])
-        cv.put(neck * self._fill(chin + 9.0), u["cloth_shade"])
-        cv.put(self._line(ring(0.0), 2.8) * self._fill(T - 1.6), ink.INK)
-        cv.put(self._fill(ring(-rib)) * self._fill(-(y - c0 + 26.0)), u["skin_shade"])
-        cv.put(self._line(ring(-rib), ink.LIMB) * self._fill(-(y - c0 + 26.0)), ink.INK)
+        band = self._fill(ring(0.0)) * self._fill(T)
+        cv.put(band * self._fill(chin + 9.0), u["cloth_shade"])
+        cv.put(np.maximum(self._line(ring(0.0), 2.8) * self._fill(T - 1.6), self._line(T, ink.LIMB) * self._fill(ring(0.0))), ink.INK)       # vòng cổ áo che mất nửa trong của viền áo: tô lại cho đủ bề dày
+        throat = np.where(y < c0, np.abs(x) - (cx - rib), ring(-rib))         # cổ: cột da từ cằm xuống, đáy tròn theo miệng áo; cổ áo ôm chân cổ
+        below = self._fill(-(y - c0 + 26.0))
+        cv.put(self._fill(throat) * below, u["skin_shade"])
+        cv.put(self._line(throat, ink.LIMB) * below, ink.INK)
 
     def drawn(self, pose):
         """Các lớp vẽ bằng bút của một tư thế, trong hệ toạ độ của thân (chưa dời, chưa nghiêng): {chỗ trong thứ tự: [(tên lớp, ảnh)...]}."""

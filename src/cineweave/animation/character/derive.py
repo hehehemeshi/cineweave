@@ -6,7 +6,7 @@
 Trẻ em (bạn bè của ba bé gốc) dùng lại thân, tay, chân cắt từ hình gốc, đổi màu và vẽ đầu mới. Người lớn thì vẽ hết bằng bút: tay trẻ em kéo
 dài ra không có vai, không có khuỷu, bàn tay bé xíu; ống quần kéo dài ra thì vải bị sọc. Khoá trong "derive":
     palette, head    bảng màu và danh sách lệnh vẽ đầu (xem ink.Sheet); "head_back" vẽ phần nằm sau thân
-    head_scale       đầu nhỏ lại quanh cằm, nét giữ nguyên bề dày (người lớn 0.88-0.94)
+    head_scale       đầu nhỏ lại quanh cằm, nét giữ nguyên bề dày (người lớn 0.90-0.97; thân phải đủ mốc của người lớn trước, đừng bù bằng cách thu nhỏ đầu)
     under_body       danh sách lệnh vẽ thêm đồ mặc dưới gấu áo (váy), theo toạ độ của hình đã dựng xong
   trẻ em:
     body, legs       id nhân vật gốc cho thân + tay, và cho chân (mặc định cùng một người)

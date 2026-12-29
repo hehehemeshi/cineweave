@@ -34,6 +34,12 @@ to think. Do not edit any file of the project.
    same arm looks heavier in one action than in another, or when the outline wobbles. An adult must have an adult's arm: a child's
    arm made longer reads as deformed. End with the question a parent would ask out loud: "is something wrong with that arm?" If the
    answer is not a clear no, it is a blocker.
+   For an adult, do the proportions landmark by landmark in `8_canh_ba_be_goc` and `9_bong_den` before you decide on `bong_dang`, and
+   write each answer in `saw`: is the chest clearly wider than a child's chest, are the shoulders wider than a child's shoulders,
+   is the hip joint about halfway up the whole figure so that the legs are longer than the trunk, does the elbow of a hanging arm sit at
+   the waist, the wrist at the hip joint and the fingertips on the upper thigh, are hands and feet bigger than a child's? The big
+   head is the style; the body below it must still be an adult's. Then cover the head with your crop and look at the body alone: if it
+   could be a child's body stretched upwards, that is a blocker.
 5. Compare the subject with the base children in sheet 8: same line weight, ink colour, shading, size and drawing of the eyes,
    amount of detail. The set must look as if one person drew it.
 6. Walk through the frame strips in order. For each pair of neighbours ask: did a limb change thickness or length, did a hand
@@ -50,6 +56,8 @@ to think. Do not edit any file of the project.
   out of the chest; arms longer than the torso; a hunched or lopsided shoulder line.
 - The arms of a father and a mother that were a child's arms made longer: no shoulder, no elbow, bowed outwards, tiny hooked hands. The
   user: "are the arms of the dad and the mum deformed?" The gate had let them through, because each part looked tidy in a small crop.
+- A father and a mother whose proportions were "somehow off": trunk no wider than their own child's, long sweater and short legs, arms
+  that ended at the waist. Every part was tidy on its own, so the critic passed them; only landmarks show it.
 - A hand that turns into a smooth lump while the wrist turns, then grows its fingers back. Count thumb and fingers in every frame of the strips.
 - Motion that is not smooth: a limb that stops at every key pose and starts again, or a hand that jumps more than half its own width between
   two displayed frames. The strips show 12 frames per second of a 60 fps video, so judge the path and the poses, not the spacing.
