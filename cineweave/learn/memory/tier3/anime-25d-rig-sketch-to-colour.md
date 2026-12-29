@@ -367,6 +367,14 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     kéo x1,8. (f) Giấu cả mép dưới của bắp tay giơ lên trong thân thì mảng bóng sườn áo có một góc vuông vô cớ: để lại đoạn nếp
     nách.
 
+67. **Tay giơ và khăn (2026-12-28/29, bản 14)**. Người chấm lần ba đo "bắp tay dài 1,4-1,6 lần cẳng tay" trong khi số trong hồ sơ là
+    0,88 so với 0,76: nó đo từ chỗ ống tay ló ra khỏi khăn, vì vòng khăn rộng 2,5 lần cổ che mất đầu vai. Lỗi là KHÔNG THẤY tay bắt
+    đầu ở đâu, không phải độ dài. Sửa: vòng khăn còn khoảng 1,9 lần cổ (ôm cổ, lộ dốc vai áo), đường ráp vai vẽ trọn cung cho tay
+    giơ. Đuôi khăn nằm chéo 30-38° ở mọi khung và tóc kéo xiên về một phía là do gió nền thổi ngang 0,26 của cảnh, không phải do
+    hình vẽ: trong cảnh không có gì khác cho thấy gió nên mắt đọc thành "khăn cứng, tóc ghim vào vai". Hạ gió nền gần về không,
+    chỉ giữ hai cơn nhẹ. Đuôi khăn đặt đè lên hàng khuy thì khuy ló nửa ở mép khăn (tiếp tuyến) và che cả nách tay giơ: chuyển
+    sang bên ngực kia. Trước khi tin một con số của người chấm, so nó với số trong hồ sơ nhân vật.
+
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.
 - Mắt: tâm ở v = 0,425 (đo từ cằm, 0–1), cách đường giữa 0,185; nửa bề ngang 0,102; nửa bề cao 0,112.
