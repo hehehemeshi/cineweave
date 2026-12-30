@@ -33,7 +33,7 @@ def mix(a, b, t):
     if isinstance(a, dict) or isinstance(b, dict):
         a, b = a or {}, b or {}
         out = {k: mix(a.get(k, (1.0, 1.0) if k == "squash" else None), b.get(k, (1.0, 1.0) if k == "squash" else None), t) for k in {**a, **b}}
-        q = smoother((t - 0.25) / 0.5)                                      # đổi bàn tay ở khúc giữa, lúc tay đi nhanh nhất
+        q = smoother((t - (0.45 if b.get("palm") == "hip" else 0.25)) / 0.5)    # đổi bàn tay ở khúc giữa, lúc tay đi nhanh nhất; chống hông thì tới hông mới nắm
         if "swing" in a or "up" in a:                                       # bàn tay hoá dần từ hình này sang hình kia (hands.between)
             old, new = (v.get("palm") or ("up" if v.get("swing", 0.0) >= 0.5 else "down") for v in (a, b))
             if old != new:
