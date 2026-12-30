@@ -466,15 +466,18 @@ bước đi mỗi khung, độ khựng, và agent soi phải đi dọc từng c�
 nên thân hẹp bằng con, tay cụt tới eo, chân ngắn đều lọt. Từ đó đo bốn mốc cơ thể (ngực, chiều cao so với ba bé gốc, khớp hông giữa người, cổ tay
 ngang hông). Lần thứ ba, người dùng hỏi "bàn tay bị dị tật à": hai agent soi đã tả đúng (túm đầu nhọn, giống bàn chân thú) nhưng xếp là lỗi nhỏ. Từ đó mỗi bàn tay
 được phóng to trong `4_ban_tay` cạnh tay bé gốc, tay trông như bàn chân thú, cục, móng vuốt, xúc xích là lỗi chặn, và máy đo thêm bề ngang bàn tay so với
-ống tay áo, độ mập của ngón. Đưa bản bị chê cho một agent soi không biết chuyện thì nó chấm ba lỗi chặn ở bàn tay. Giới hạn: mới có chín bản đo lại được và ngưỡng đặt sau
-khi đã biết chín bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
+ống tay áo, độ mập của ngón. Đưa bản bị chê cho một agent soi không biết chuyện thì nó chấm ba lỗi chặn ở bàn tay. Lần thứ tư, bàn tay đã đủ năm ngón mà người dùng vẫn
+bảo "tay nó vẫn cứ dị tật thế nào ấy" (tỷ lệ thì "đạt"): lỗi nằm ở cả cánh tay, áo loe vào tay như cánh dơi, khuỷu cong như ống cao su, bàn tay như cái nĩa. Từ đó
+chuẩn để so là tay bé gốc đã duyệt, đặt ngay trong tờ soi; máy đo thêm góc nách và góc khuỷu. Đưa chính bản đó cho một agent soi không biết chuyện, với bản hướng dẫn mới, thì nó chấm ba lỗi chặn, cả ba ở tay. Trong lúc sửa, máy đo cho qua mọi hình vẽ
+bàn tay buông, còn agent soi lần lượt nhận ra "bàn chân gấu", "hai ngạnh", "thiếu một ngón"; chỉ hết khi đồ lại đúng tay buông đã duyệt của ba bé (`animation/character/hands.py`). Giới hạn: số bản đo lại được còn ít và ngưỡng đặt sau
+khi đã biết các bản đó, nên còn phải kiểm chứng bằng các lời duyệt tới; dáng chống hông của trẻ em vẽ liền tay với thân nên tay ở đó chỉ soi bằng mắt.
 
 ### Nhân vật mới từ nhân vật gốc
 
 **Người** (`bo` bố, `me` mẹ): hồ sơ có khoá `derive`, không cắt hình mới. `animation/character/derive.py` vẽ người lớn hoàn toàn
 bằng bút véc-tơ `animation/character/ink.py`, cùng cỡ nét với ba bé: đầu, váy, chân và giày vẽ một lần; áo, vai, hai tay và bàn tay vẽ lại ở từng
 khung theo xương thật (`animation/character/upper.py`, động tác ở `animation/motion/adult_actions.py`). Bản đầu kéo dài tay chân trẻ em ra nên
-không có vai, không có khuỷu, vải quần bị sọc; bản hai có khớp nhưng thân vẫn theo cỡ trẻ em nên tỷ lệ sai, bản ba đặt mốc cơ thể trước rồi mới vẽ; bản bốn dựng lại bàn tay từ khối lòng bàn tay, hàng khớp cong và ngón cái mọc từ gốc bàn tay (`HAND` trong `upper.py`). Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
+không có vai, không có khuỷu, vải quần bị sọc; bản hai có khớp nhưng thân vẫn theo cỡ trẻ em nên tỷ lệ sai, bản ba đặt mốc cơ thể trước rồi mới vẽ; bản bốn dựng lại bàn tay từ khối và ngón nhưng cánh tay vẫn như ống; bản năm dựng tay theo đúng tay đã duyệt của ba bé: ống tay áo riêng với góc nách gọn, khuỷu ra góc, ba bàn tay vẽ sẵn (`animation/character/hands.py`). Bạn bè cùng tuổi thì mượn thân, tay, chân của bé gốc rồi đổi màu. `python tools/animation/cast_preview.py` ghép
 cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 
 **Con vật** (`cho_dom` chó, `meo_cam` mèo): hồ sơ có khoá `pet`. Con vật thật, bốn chân, không mặc đồ, không đứng như người.

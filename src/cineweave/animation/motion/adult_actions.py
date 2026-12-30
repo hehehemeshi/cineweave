@@ -7,7 +7,7 @@ from cineweave.animation.character.upper import REST
 from cineweave.animation.motion import puppet_actions as kids
 from cineweave.animation.motion.puppet_actions import _s, flow
 
-AKIMBO = dict(up=52.0, elbow=-84.0, hand=-40.0, roll=-1.0, open=0.1, curl=0.4, thumb=0.0, front=True)
+AKIMBO = dict(up=50.0, elbow=-92.0, hand=-14.0, palm="hip", front=True)
 OUT = -0.012                                                                # tay phải đi lệch tay trái một chút cho đỡ như máy
 
 
@@ -21,24 +21,22 @@ def idle(t):
 
 
 def wave(t):
-    """Vẫy tay: khuỷu thấp hơn vai nên đầu vai vẫn tròn, bắp tay gần như đứng yên, cẳng tay dựng lên lắc ở khuỷu, bàn tay xoè đi trễ ở cổ tay."""
-    return dict(arm_r=dict(up=72.0 + 2.5 * _s(t, 2, 0.06), elbow=70.0 + 14.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), roll=1.0, open=1.0, curl=0.0, thumb=1.0),
+    """Vẫy tay: khuỷu hạ thấp cạnh thân, bắp tay gần như đứng yên, cẳng tay dựng lên lắc ở khuỷu, bàn tay xoè đi trễ ở cổ tay. Bắp tay nằm ngang rồi bẻ vuông lên thì nhìn như ống nước."""
+    return dict(arm_r=dict(up=52.0 + 2.0 * _s(t, 2, 0.06), elbow=104.0 + 13.0 * _s(t, 2), hand=12.0 * _s(t, 2, -0.13), palm="up"),
                 arm_l=_hang(t, 0.8), head=(2.6 * _s(t, 1, -0.03), 0.0, 0.0), body=(0.0, 0.9 * _s(t, 2, 0.05), 0.7 * _s(t)))
 
 
-LOW = REST["up"] + REST["elbow"]
-UP = ((0.0, REST["up"]), (0.12, 22.0), (0.41, 132.0), (0.54, 123.0), (0.84, REST["up"]), (1.0, REST["up"]))
-FORE = ((0.0, LOW), (0.12, 7.0), (0.42, 153.0), (0.53, 139.0), (0.80, LOW), (1.0, LOW))
-ROLL = ((0.0, 0.0), (0.15, 0.0), (0.25, 1.0), (0.72, 1.0), (0.82, 0.0), (1.0, 0.0))                 # lật bàn tay thật nhanh, lúc tay còn thấp và đang khép
-OPEN = ((0.0, 0.0), (0.20, 0.0), (0.42, 1.0), (0.55, 1.0), (0.76, 0.0), (1.0, 0.0))                 # rồi mới xoè; hạ xuống thì khép trước, lật sau
+WIDE, LOW = 36.0, 27.0                                                      # nhảy reo dùng bàn tay xoè suốt vòng: tay thấp nhất vẫn mở ra khỏi thân như đang mời, không buông sát đùi mà ngửa lòng bàn tay
+UP = ((0.0, WIDE), (0.12, 33.0), (0.41, 121.0), (0.54, 114.0), (0.84, WIDE), (1.0, WIDE))
+FORE = ((0.0, LOW), (0.12, 21.0), (0.42, 142.0), (0.53, 130.0), (0.80, LOW), (1.0, LOW))
 RISE = ((0.0, 0.0), (0.16, -7.0), (0.40, 27.0), (0.65, -6.0), (0.82, 0.0), (1.0, 0.0))
 
 
 def cheer(t):
     """Nhảy reo: khuỵu lấy đà, tay đưa qua ngang vai tới giơ cao thành chữ V, chạm đất thì hạ xuống."""
     def arm(t):
-        up, fore, palm, turn, live = flow(t, UP), flow(t - 0.02, FORE), flow(t - 0.045, FORE), flow(t, ROLL), flow(t, OPEN)
-        return dict(up=up, elbow=fore - up, hand=0.55 * (palm - fore) + REST["hand"] * (1.0 - live), roll=REST["roll"] + (1.0 - REST["roll"]) * turn, open=live, curl=0.0, thumb=1.0)
+        up, fore, palm = flow(t, UP), flow(t - 0.02, FORE), flow(t - 0.045, FORE)
+        return dict(up=up, elbow=fore - up, hand=0.55 * (palm - fore), palm="up")
     return dict(kids.leap(t, RISE), arm_l=arm(t), arm_r=arm(t + OUT))
 
 

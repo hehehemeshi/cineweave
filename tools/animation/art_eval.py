@@ -91,7 +91,7 @@ def fingerprint(p):
     h = hashlib.sha256(json.dumps(p.meta, sort_keys=True).encode())
     for n in sorted(p.parts):
         h.update(n.encode() + p.parts[n].tobytes())
-    grown = ("character/upper.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
+    grown = ("character/upper.py", "character/hands.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
     for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py") if "pet" in p.meta else ("character/puppet.py", "motion/puppet_actions.py", *grown):
         h.update((REPO / "src/cineweave/animation" / f).read_bytes())
     return h.hexdigest()[:16]
@@ -243,14 +243,19 @@ def sheets(cid, name, code=None, ready=None):
                 x, y = place(p, pose, (b["W"] * 0.5 + b["tip"] * 0.5) * (sign, 1) + (ax, 0))
                 return s, x - size, y - size, x + size, y + size, a, q
             hands = [around(s, a, q) for s, *_, a, q in hands] + [around("r", "cheer", q) for q in (0.2, 0.27, 0.45, 0.7, 0.76, 0.8)]
+        child = _child_arms() if hasattr(p, "bones") else []                 # tay một bé gốc đã duyệt: chuẩn để so
         cells = [(f"{a} {s}", crop(seq[a][int(q * len(seq[a]))], x0, y0, x1, y1, 1.2).resize((480, 480), Image.LANCZOS)) for s, x0, y0, x1, y1, a, q in hands]
-        if hasattr(p, "bones"):                                             # tay một bé gốc ở cùng tỉ lệ để so
-            cells += [(f"be goc {a}", crop(im, x - size, y - size, x + size, y + size, 1.2, lm).resize((480, 480), Image.LANCZOS)) for a, im, (x, y), lm in _child_hands()]
+        if child:                                                           # cùng tỉ lệ với bàn tay người lớn
+            cells += [(f"be goc {a}", crop(im, x - size, y - size, x + size, y + size, 1.2, lm).resize((480, 480), Image.LANCZOS)) for a, im, (x, y), lm, _ in child]
         grid(cells, 3, "4_ban_tay.png")
         arms = [("idle", 0, -1), ("idle", .5, 1), ("wave", .1, 1), ("wave", .6, 1), ("hips", .25, -1), ("cheer", .2, 1), ("cheer", .3, 1), ("cheer", .45, 1), ("cheer", .65, 1), ("cheer", .8, 1)]
         far = min(ax + m, 250)                                              # cả cánh tay từ cổ tới đầu ngón, một hình một tay, để đi dọc từng khớp
         low, high = max(neck + 165, neck + 1.35 * (hip - neck)), neck - (165 if hasattr(p, "bones") else 120)
-        grid([(t, crop(im, *((ax - far, high, ax, low) if s < 0 else (ax, high, ax + far, low)), 0.6)) for n, q, s in arms for t, im in pick(n, (q,))], 5, "4_ca_canh_tay.png")
+        cells = [(t, crop(im, *((ax - far, high, ax, low) if s < 0 else (ax, high, ax + far, low)), 0.6)) for n, q, s in arms for t, im in pick(n, (q,))]
+        for a, im, _, lm, q in child:                                       # phóng to để thân bé cao bằng thân người lớn: so cách dựng, không so cỡ
+            z, x, y = (hip - neck) / (q.meta["joints"]["hip_l"][1] - q.meta["joints"]["neck"][1]), q.meta["axis_x"], q.meta["joints"]["neck"][1]
+            cells.append((f"be goc {a}", crop(im, x, y + (high - neck) / z, x + far / z, y + (low - neck) / z, 0.6 * z, lm).resize(cells[0][1].size, Image.LANCZOS)))
+        grid(cells, 5, "4_ca_canh_tay.png")
         grid([(t, crop(im, ax - 75, hip - 20, ax + 75, gy + 18, 0.8)) for t, im in pick("idle", (0,)) + pick("cheer", (.12, .2, .45)) + pick("hips", (.25, .75))], 3, "5_chan.png")
         for i, n in enumerate(("cheer", "wave")):
             grid([(str(j), small(paper(im), 420)) for j, im in enumerate(seq[n])], 6, f"{6 + i}_dai_{n}.png")
@@ -286,16 +291,17 @@ def sheets(cid, name, code=None, ready=None):
     return d
 
 
-def _child_hands():
-    """Bàn tay phải của một bé gốc lúc buông, lúc vẫy, lúc reo: hình cả người và chỗ của bàn tay."""
+def _child_arms():
+    """Tay phải của một bé gốc lúc buông, vẫy, đưa ngang, giơ cao, chống hông: hình cả người, chỗ của bàn tay, lề, con rối."""
     from cineweave.animation.character import puppet
     from cineweave.animation.motion.puppet_actions import ACTIONS
     d = LEARN / "cache" / "puppet" / json.loads(STANDARD.read_text())["base"]["characters"][-1]
     if not (d / "pack.json").exists():
         return []
     q = puppet.Puppet(puppet.load(str(d)))
-    poses = [(a, ACTIONS[a][2](t)) for a, t in (("idle", 0.0), ("wave", 0.1), ("cheer", 0.45))]
-    return [(a, q.render(pose), _checks().points(q, pose)["hand_r"], q.margin) for a, pose in poses]
+    poses = [(a, ACTIONS[a][2](t)) for a, t in (("idle", 0.0), ("wave", 0.1), ("cheer", 0.27), ("cheer", 0.45), ("hips", 0.25))]
+    at = lambda pose: _checks().points(q, pose).get("hand_r", (q.meta["axis_x"] + 38.0, q.meta["joints"]["hip_l"][1] - 6.0))      # chống hông: tay vẽ liền trên thân
+    return [(a, q.render(pose), at(pose), q.margin, q) for a, pose in poses]
 
 
 def _pet_sheets(p, seq, pick, grid, crop, small, paper):

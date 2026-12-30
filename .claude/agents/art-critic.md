@@ -34,11 +34,16 @@ to think. Do not edit any file of the project.
    same arm looks heavier in one action than in another, or when the outline wobbles. An adult must have an adult's arm: a child's
    arm made longer reads as deformed. End with the question a parent would ask out loud: "is something wrong with that arm?" If the
    answer is not a clear no, it is a blocker.
-   Then judge every hand on its own in `4_ban_tay`, one picture at a time; for an adult the last pictures show the hand of a base child at the
-   same scale. Write in `saw` for each hand: where the wrist narrows, whether the palm is about square, how many fingers you count, which one is
-   the longest, where the thumb leaves the hand, what the outline reminds you of. A hand fails when you cannot see a wrist, when it is wider than
+   The yardstick for an adult's arm is the arm of a base child, which the user has approved: the last pictures (`be goc`) of `4_ca_canh_tay` and
+   `4_ban_tay`. Put each adult arm next to the child's arm in the same action and ask whether the same person drew both. Point at the armpit in
+   every picture: the sleeve is a tube of its own that meets the side of the body in a corner. When the sweater runs into the sleeve in one flowing
+   line, like a bat wing, or the elbow is a round bend like a rubber hose, or the upper arm sticks out level with the forearm standing on it like
+   plumbing, that is a blocker, even when every joint can be named.
+   Then judge every hand on its own in `4_ban_tay`, one picture at a time, against the child's hand at the same scale. Write in `saw` for each
+   hand: how it joins the cuff, how many fingers you count, which one is the longest, where the thumb leaves the hand, what the outline reminds you
+   of. A resting hand may be one soft shape with the thumb split off, as the child's is. A hand fails when the wrist is pinched, when it is wider than
    the sleeve, when the fingers bunch to a point or end cut off by a slanted line, when they are short and equally thick like sausages, when the
-   thumb is a stub glued to the side or grows from halfway up the fingers, or when the lines between fingers look like claws. If words such as
+   thumb is a stub glued to the side or grows from halfway up the fingers, when the fingers lie side by side like the teeth of a comb, or when the lines between fingers look like claws. If words such as
    paw, mitt, lump, wedge, claw, sausage or spade come to your mind, the hand is a blocker, not a minor fault: people look at faces and hands first,
    and at the size of the video they see at once that a hand is wrong even when they cannot say why.
    For an adult, do the proportions landmark by landmark in `8_canh_ba_be_goc` and `9_bong_den` before you decide on `bong_dang`, and
@@ -67,6 +72,9 @@ to think. Do not edit any file of the project.
   that ended at the waist. Every part was tidy on its own, so the critic passed them; only landmarks show it.
 - The hands of a father and a mother that looked like paws: egg-shaped, wider than the sleeve, fingers bunched to a point, a stub for a thumb, thick
   sausage fingers when open. The user: "are the hands deformed?" Two critics had described exactly this and filed it as minor.
+- The same father and mother with redrawn hands: five neat fingers, yet "the arms still look deformed somehow". The sweater flared into the sleeves
+  like a bat wing, the elbow was a hose, the hands were boxy forks beside the soft hands of the children. One critic had named the lost shoulder and
+  armpit and filed it as noticeable.
 - A hand that turns into a smooth lump while the wrist turns, then grows its fingers back. Count thumb and fingers in every frame of the strips.
 - Motion that is not smooth: a limb that stops at every key pose and starts again, or a hand that jumps more than half its own width between
   two displayed frames. The strips show 12 frames per second of a 60 fps video, so judge the path and the poses, not the spacing.

@@ -193,7 +193,7 @@ class TestGrown(unittest.TestCase):
         """Người dùng: "bàn tay bị dị tật à". Bàn tay buông không rộng hơn tay áo, ngón xoè phải thon; bàn tay vẽ to, ngón mập thì cổng phải chặn."""
         from unittest import mock
 
-        from cineweave.animation.character import art_checks, upper
+        from cineweave.animation.character import art_checks, hands
         from cineweave.animation.motion.adult_actions import ACTIONS
         rules = {r["key"]: r["by_kind"]["nguoi_lon"] for r in STANDARD["measured"] if r["key"] in ("paw", "fat")}
         self.assertEqual(len(rules), 2)
@@ -208,22 +208,64 @@ class TestGrown(unittest.TestCase):
         p = next(iter(self.people.values()))
         with mock.patch.dict(p.u, hand=1.35 * p.u["hand"]):
             self.assertIn("paw", broken(p), "bàn tay to hơn ống tay áo phải bị chặn")
-        short = [dict(f, long=tuple(0.8 * v for v in f["long"])) for f in upper.HAND["fingers"]]
-        with mock.patch.dict(upper.HAND, thick=((5.0, 5.0), (5.0, 5.0)), fingers=short):
-            self.assertIn("fat", broken(p), "ngón xúc xích phải bị chặn")
+        comb = dict(hands.HANDS["up"], skin=[(1.8 * q[0], 0.55 * q[1], *q[2:]) for q in hands.HANDS["up"]["skin"]])
+        with mock.patch.dict(hands.HANDS, up=comb):
+            hands.hand.cache_clear()
+            self.assertIn("fat", broken(p), "ngón ngắn, mập như xúc xích phải bị chặn")
+        hands.hand.cache_clear()
 
-    def test_finger_tips_follow_an_arc_and_the_thumb_starts_low(self):
-        import math
+    def test_sleeve_meets_the_body_in_a_corner_and_the_elbow_is_an_elbow(self):
+        """Người dùng: "tay nó vẫn cứ dị tật thế nào ấy". Nách loe như cánh dơi, khuỷu cong như ống cao su thì cổng phải chặn."""
+        import numpy as np
+        from scipy import ndimage
 
-        from cineweave.animation.character.upper import HAND
-        for op in (0, 1):                                                   # khép, xoè
-            tip = [f["root"][1] + f["long"][op] * math.cos(math.radians(f["fan"][op])) for f in HAND["fingers"]]
-            self.assertEqual(tip.index(max(tip)), 1, "ngón giữa dài nhất")
-            self.assertLess(tip[3], min(tip[:3]), "ngón út ngắn nhất")
-            out = [f["root"][0] + f["long"][op] * math.sin(math.radians(f["fan"][op])) for f in HAND["fingers"]]
-            wide = [f["root"][0] for f in HAND["fingers"]]
-            self.assertGreaterEqual(out[0] - out[3], 0.9 * (wide[0] - wide[3]), "đầu ngón không túm lại thành mũi nhọn")
-            self.assertLess(HAND["thumb"][0][op][1], 0.25 * max(tip), "ngón cái mọc từ gốc bàn tay")
+        from cineweave.animation.character import art_checks
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        rules = {r["key"]: r["by_kind"]["nguoi_lon"][0] for r in STANDARD["measured"] if r["key"] in ("pit", "elbow")}
+        self.assertEqual(len(rules), 2)
+        poses = dict(idle=ACTIONS["idle"][2](0.0), wave=ACTIONS["wave"][2](0.1), hips=ACTIONS["hips"][2](0.25))
+        for name, p in self.people.items():
+            a = art_checks.anatomy(p, poses)
+            for key, low in rules.items():
+                self.assertGreaterEqual(a[key], low, f"{name} {key}")
+
+        def pit(fillet, angle=60.0, k=4):
+            """Thân và ống tay gặp nhau ở một góc, vuốt tròn với bán kính fillet (đơn vị hình gốc)."""
+            y, x = (np.mgrid[:480, :480] - 240.0) / k
+            c, s = np.cos(np.radians(angle)), np.sin(np.radians(angle))
+            body, arm = -x, c * x - s * y                                   # khoảng cách tới mép trong hai phía của góc
+            open_ = (body < 0) & (arm < 0)
+            deep = ndimage.distance_transform_edt(open_) > fillet * k
+            hole = (ndimage.distance_transform_edt(~deep) <= fillet * k) if fillet else open_
+            return art_checks.corner(~(open_ & hole), (240, 240), k)
+
+        for low in rules.values():
+            self.assertGreater(pit(0.0), low, "góc gọn phải qua")
+            self.assertGreater(pit(4.0), low, "góc hơi tròn như tay áo các bé phải qua")
+            self.assertLess(pit(12.0), low, "góc loe như cánh dơi, như ống cao su phải bị chặn")
+
+    def test_each_action_keeps_one_hand(self):
+        """Đổi bàn tay giữa động tác là chỗ tay hay méo: mỗi động tác giữ một hình, và hình đó phải có trong hands.py."""
+        from cineweave.animation.character import hands
+        from cineweave.animation.motion.adult_actions import ACTIONS
+        for act, (_, _, fn) in ACTIONS.items():
+            for side in "lr":
+                used = {fn(i / 24)[f"arm_{side}"]["palm"] for i in range(24)}
+                self.assertEqual(len(used), 1, f"{act} {side}: {used}")
+                self.assertLessEqual(used, set(hands.HANDS))
+
+    def test_open_hand_has_five_digits_on_an_arc(self):
+        """Đếm đầu ngón trên viền da của bàn tay xoè: năm đầu ngón, ngón giữa dài nhất, ngón cái thấp nhất và tách hẳn sang một bên."""
+        import numpy as np
+        from cineweave.animation.character import hands, ink
+        c = ink.curve(hands.HANDS["up"]["skin"], step=0.3)
+        far = np.linalg.norm(c - (0.0, 8.0), axis=1)                          # khoảng cách tới giữa lòng bàn tay
+        n = len(c)
+        tips = [i for i in range(n) if c[i][1] > 5 and far[i] == far[np.arange(i - 14, i + 15) % n].max() and far[i] - far[np.arange(i - 40, i + 41) % n].min() > 2.5]
+        self.assertEqual(len(tips), 5, c[tips])
+        long = sorted(tips, key=lambda i: c[i][1])
+        self.assertEqual(c[long[0]][0], max(c[i][0] for i in tips), "ngón cái thấp nhất và ở ngoài cùng")
+        self.assertLess(abs(c[long[-1]][0]), 4.0, "ngón giữa dài nhất")
 
     def test_sleeve_keeps_one_thickness_and_length(self):
         from cineweave.animation.character import art_checks

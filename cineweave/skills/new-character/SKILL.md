@@ -44,16 +44,24 @@ their own record), then one fresh `art-critic` per character.
   `khop_hong_giua_nguoi`, `co_tay_ngang_hong`). Then set `margin` so the raised hands stay on the page.
 - `lower.leg` draws the leg on the left of the picture with its shoe; the other one is its mirror image. Outline strokes are 3.1, details 2-2.4. `ground` is the y
   of the sole, `hip` the joint the leg turns on, `soft` and `knee` keep trousers closed at the crotch and let the knees give in a crouch (a skirt needs neither).
-- Arm poses are angles of real joints (`up`, `elbow`, `hand`, `roll`, `open`). The elbow bends one way only. Hands on hips is `front: true`.
-  Turn the palm (`roll`) while the hand is still low and closed, and open the fingers after that: an open hand turning over looks like a fork.
-- Hands of an adult are drawn from `HAND` in `upper.py`; a character only sets the size (`hand`, 1.4 father, 1.26 mother). The user asked "bàn tay bị dị tật à"
-  about hands that were an egg wider than the sleeve with four sausages stuck on. What makes it a hand, and must survive every change:
-  the wrist is narrower than the palm; the palm is about square; the knuckles and the finger tips each follow an arc, middle finger longest, little
-  finger clearly shortest; closed fingers lie parallel and end round, never bunched to a point; open fingers are slim and spread from the
-  wrist; the thumb grows from the base of the palm and leaves it with a notch; the crease of the open palm starts in the web of the
-  thumb. While the wrist turns, the row of fingers stays staggered (`edge`): four fingers that merge into one lump and grow back read as deformed.
-  `art_eval.py check` measures width against the sleeve (`ban_tay_khong_nhu_ban_chan_thu`) and finger thickness (`ngon_tay_khong_xuc_xich`). Then look
-  at every hand in `4_ban_tay` beside the child's, one by one; most hand faults are seen, not measured.
+- Arm poses are angles of real joints (`up`, `elbow`, `hand`) plus one drawn hand (`palm`: `down` resting, `up` open, `hip` on the hip; shapes in
+  `src/cineweave/animation/character/hands.py`). The elbow bends one way only. Hands on hips is `front: true`. One action keeps one hand from start to end;
+  an action with the open hand never lets the arm hang against the thigh, or the palm faces the viewer oddly. An adult waves with the elbow low beside the
+  body and the forearm upright; an upper arm held level with the forearm standing on it reads as plumbing.
+- The arm of an adult is built like the approved arm of the base children, and is compared with it in every pose (`be goc` pictures in `4_ca_canh_tay`
+  and `4_ban_tay`). Three rounds of parents were rejected ("Tay ông bố bà mẹ bị tật à", "bàn tay bị dị tật à", "tay nó vẫn cứ dị tật thế nào ấy")
+  although each had more anatomy than the last. What was missing: the sleeve is a tube of its own that meets the body in a crisp armpit (`ARMPIT` in
+  `upper.py`; a wide fillet there is a bat wing), and the side seam of the sweater runs up a little over the raised sleeve and tapers off, which is
+  what shows that the arm is set into the body; the shading runs under the whole sleeve from armpit to cuff; a slight bend is a soft curve but a
+  strong bend is a corner with one fold; the hand is the same soft, full hand the children have, joined to the cuff without a pinched wrist. The
+  resting hand is traced from the children's approved resting hand and only lengthened a little: a short thumb, a gap with the curled index finger
+  showing in it (`more` in `hands.py`), the longest finger, and one line for the outer two; no wider than the cuff, its base inside the cuff.
+  Everything invented instead was rejected: equal parallel slits read as a comb, an egg shape divided by two or three lines as a mitten or a bear paw,
+  a single pointed finger as a hoof, one line with an empty black gap as two prongs. When a part looks wrong and an approved drawing of the same part
+  exists, trace that drawing first. On the hip the hand lies on the body, not beside it. A character only sets the size (`hand`, 1.4 father, 1.26
+  mother). Do not build hands from blocks and capsules or turn the wrist frame by frame: the fingers become a comb and the turn makes lumps.
+  `art_eval.py check` measures the armpit (`nach_gon_mot_goc`), the elbow (`khuyu_ra_khuyu`), hand width (`ban_tay_khong_nhu_ban_chan_thu`) and finger
+  thickness (`ngon_tay_khong_xuc_xich`). Most arm faults are seen, not measured.
 - A child scaled up still looks like a child. What says "adult": wider shoulders and chest, a real elbow, longer trunk and legs, smaller head
   and eyes, heavier brows, a grown-up haircut, and one sign readable in silhouette. A beard worked for `bo`. For `me`, long loose hair with
   a knee skirt read as an older girl; a bun, earrings, a skirt past the calf, bare ankles and flat shoes read as a mother.

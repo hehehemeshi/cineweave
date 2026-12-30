@@ -116,6 +116,20 @@ def finger_fat(layer):
     return float(np.median(wide)) / float(np.sqrt(hand.sum())) if wide else None
 
 
+def corner(mask, at, k, r=10.0, near=26.0):
+    """Góc lõm gần điểm `at` (điểm ảnh của khung) gọn hay loe: lấp hình bằng đĩa bán kính r rồi đo phần được lấp, chia cho r bình phương. Góc nhọn thì lấp được
+    nhiều; góc bo tròn rộng hơn đĩa (nách cánh dơi, khuỷu ống cao su) thì không lấp được gì."""
+    n = max(1, round(k / 2))                                                # hai điểm lưới mỗi đơn vị là đủ mịn
+    x, y = (int(v) for v in at)
+    w = int((near + 2.2 * r) * k)
+    m = np.pad(mask, w)[y:y + 2 * w + 1, x:x + 2 * w + 1][::n, ::n]
+    q, e = k / n, ndimage.distance_transform_edt
+    fill = (e(~(e(~m) > r * q)) > r * q) & ~m
+    yy, xx = np.mgrid[:m.shape[0], :m.shape[1]] - (w // n)
+    lab, size = _blobs(fill & (np.hypot(xx, yy) < near * q))
+    return float(size.max()) / (r * q) ** 2 if len(size) else 0.0
+
+
 def anatomy(p, poses):
     """Cánh tay có ra cánh tay người không. poses: {tên: tư thế}, trong đó "idle" là dáng đứng buông tay.
 
@@ -123,6 +137,8 @@ def anatomy(p, poses):
     wavy      trục tay uốn ngược chiều bao nhiêu độ: tay người chỉ gập một chiều ở khuỷu, uốn cả hai chiều là ống mềm
     unseen    số lần không đo được tay (tay vẽ dính vào thân): không đo được thì không được coi là đạt
     paw       bàn tay buông rộng gấp mấy bề dày cánh tay áo: rộng hơn hẳn thì đọc ra là bàn chân thú hay găng tay
+    pit       góc nách lúc vẫy tay gọn bao nhiêu, xem corner(): áo loe thẳng vào tay áo như cánh dơi thì gần 0, mất luôn chỗ tay nối vào thân
+    elbow     góc trong của khuỷu gập (vẫy tay, chống hông) gọn bao nhiêu: cong tròn như ống cao su thì gần 0
     fat       ngón tay xoè mập bao nhiêu, xem finger_fat(): ngón xúc xích thì bàn tay trông dị tật
     chest, under, leg_part, wrist    tỷ lệ thân, chân, tay, xem proportion()"""
     out, k = {}, p.k
@@ -152,7 +168,21 @@ def anatomy(p, poses):
                     fat = finger_fat(next(im for n, im in p.layers(pose) if n == "hand_r"))
                     if fat:
                         out.setdefault("fat", []).append(fat)
+            crook = p.bones(**(pose.get(f"arm_{side}") or {})) if hasattr(p, "bones") else None
+            if crook and abs(crook["pose"]["elbow"]) > 45.0:
+                S, E, fore = crook["S"], crook["E"], crook["fore"]
+                into = (S - E) / np.linalg.norm(S - E) + fore
+                half = np.radians(abs(crook["pose"]["elbow"])) / 2
+                q = E + into / np.linalg.norm(into) * frame(p, pose)[f"thick_{side}"] / 2 / np.cos(half)
+                q = place(p, pose, q * (-1 if side == "l" else 1, 1) + (p.meta["axis_x"], 0))
+                out.setdefault("elbow", []).append(corner(m, (q + p.margin) * k, k, near=14.0))
             if name == "hips":
+                continue
+            if name.startswith("wave") and side == "r" and "shoulder_l" in p.meta["joints"]:
+                x, y = p.meta["joints"]["shoulder_l"]
+                cloth = np.any([v for n, v in by.items() if n.startswith(("body", "sleeve"))], axis=0)
+                out.setdefault("pit", []).append(corner(cloth, (place(p, pose, (2 * p.meta["axis_x"] - x + 4.0, y + 24.0)) + p.margin) * k, k, near=22.0))
+            if crook and abs(crook["pose"]["elbow"]) > 80.0:                   # tay gập quá nửa thì khoảng cách tới vai không còn tăng dần, không cắt lát được
                 continue
             c = np.array(p.meta["joints"]["shoulder_l"], float)
             c = c if side == "l" else np.array([2 * p.meta["axis_x"] - c[0], c[1]])
@@ -166,6 +196,9 @@ def anatomy(p, poses):
     for key in ("paw", "fat"):
         if key in out:
             out[key] = max(out[key])
+    for key in ("pit", "elbow"):
+        if key in out:
+            out[key] = min(out[key])
     out["unseen"] = len(out.get("unseen", []))
     return out
 
