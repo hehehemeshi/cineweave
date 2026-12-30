@@ -492,7 +492,8 @@ cả dàn vào một ảnh và một video, đúng tỉ lệ với nhau.
 xem. Động tác riêng ở `animation/motion/pet_actions.py`: đứng, đi, ngồi nghiêng đầu, nhảy cẫng.
 
 Các bước và công thức nằm ở `cineweave/skills/new-character/SKILL.md`; agent `.claude/agents/character-maker.md` làm theo đó cho từng nhân vật.
-`be_hai_bim_min` là bản thử của cô bé với viền trơn hơn, không thay bản đã duyệt.
+`be_hai_bim` dùng viền mịn như hai cậu bé, dái tai đủ nét, mép bàn tay cắt theo nét; dáng, tay và tỷ lệ y như bản trước. `be_hai_bim_cu` giữ lại viền cũ,
+muốn quay về thì chép đè hồ sơ đó lên.
 
 ## 4. Cài đặt
 
