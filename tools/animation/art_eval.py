@@ -71,15 +71,20 @@ def subject(cid, code=None):
             src[n] = Image.new("RGB", (x1 - x0, y1 - y0), PAPER)
             src[n].paste(img.crop((x0, y0, min(x1, img.width), min(y1, img.height))), (0, 0))
         return puppet.build(spec, src)
-    pack = old_pack(cid)
+    who = json.loads((Path(code) / "cineweave/learn/memory/cast/puppet" / f"{cid}.json").read_text())
+    pack = None if "pet" in who else old_pack(cid)
     from cineweave.animation.motion import puppet_actions as moves
-    if "upper" in pack["meta"]:
+    if pack is None:                                                        # con vật vẽ hết bằng bút: không có gói cắt từ hình
+        from cineweave.animation.character import pet
+        from cineweave.animation.motion import pet_actions as moves
+        p = pet.Pet(who)
+    elif "upper" in pack["meta"]:
         from cineweave.animation.character import upper
         from cineweave.animation.motion import adult_actions as moves
         p = upper.figure(pack)
     else:
         p = puppet.Puppet(pack)
-    acts = {n: moves.ACTIONS[n] for n in NAMES if n in moves.ACTIONS}
+    acts = dict(moves.ACTIONS) if pack is None else {n: moves.ACTIONS[n] for n in NAMES if n in moves.ACTIONS}
     if hasattr(moves, "SHOW"):                                              # từ bản có lớp chuyển động theo sau
         from cineweave.animation.motion import follow
         acts = dict(follow.limber(p, acts), show=follow.perform(p, moves.ACTIONS, moves.SHOW, 12.0, loop=True, blend=moves.BLEND))
