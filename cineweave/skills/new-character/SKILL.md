@@ -138,6 +138,8 @@ hair, skirt, strings, ears and tail swing after the body. Do not write that swin
 hangs (hair, bun, ponytail, skirt, scarf, strings, earrings) needs it listed under `"sway"` in its record, or the gate closes on `phan_mem_lay`: 60
 frames a second of a doll glued together still looked stiff to the user. Strand: `at` root, `tip`, `poly` region, `fade`; skirt: `rows` waist to hem. A new
 action also goes into `SHOW`, the 12 s take that joins the actions; its joins are where hands change shape, see sheet `10_cho_noi`.
+A new hand drawing needs its bones in `character/hands.py` (`BONES`, or `KID_BONES` for cut-out children): without them the fingers cannot travel to
+their new place. The gate counts fingers in every frame of the change (`doi_tay_van_dem_duoc_ngon`).
 
 ## Limits
 

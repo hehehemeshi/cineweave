@@ -210,9 +210,9 @@ class TestGrown(unittest.TestCase):
             self.assertIn("paw", broken(p), "bàn tay to hơn ống tay áo phải bị chặn")
         comb = dict(hands.HANDS["up"], skin=[(1.8 * q[0], 0.55 * q[1], *q[2:]) for q in hands.HANDS["up"]["skin"]])
         with mock.patch.dict(hands.HANDS, up=comb):
-            hands.hand.cache_clear()
+            hands._fields.cache_clear()
             self.assertIn("fat", broken(p), "ngón ngắn, mập như xúc xích phải bị chặn")
-        hands.hand.cache_clear()
+        hands._fields.cache_clear()
 
     def test_sleeve_meets_the_body_in_a_corner_and_the_elbow_is_an_elbow(self):
         """Người dùng: "tay nó vẫn cứ dị tật thế nào ấy". Nách loe như cánh dơi, khuỷu cong như ống cao su thì cổng phải chặn."""
@@ -409,6 +409,27 @@ class TestFollow(unittest.TestCase):
                 if last is not None:
                     self.assertLess(np.logical_xor(skin, last).sum() / min(size), 0.45, f"{a}-{b} {w}: đổi hình đột ngột")
                 last = skin
+
+    def test_fingers_can_be_counted_while_a_hand_changes(self):
+        """Critic: "the hands melt into fingerless lumps". Ngón phải đi từ chỗ này sang chỗ kia, không chảy thành một cục."""
+        import numpy as np
+        from cineweave.animation.character import art_checks, hands
+        from PIL import Image
+
+        def count(skin, line, q=6):
+            c, e = np.clip(0.5 - skin * q, 0, 1) * np.clip(0.5 + line * q, 0, 1), np.clip(0.5 - (skin - 2.5) * q, 0, 1)
+            rgb = np.array([57.0, 30, 24]) + (np.array([252.0, 212, 176]) - [57.0, 30, 24]) * c[..., None]
+            return len(art_checks.fingers(Image.fromarray(np.dstack([rgb, 255 * e]).astype(np.uint8), "RGBA"))[0])
+        x, y = np.meshgrid(np.arange(-24, 24, 1 / 6), np.arange(-1, 36, 1 / 6))
+        for a, b in (("down", "up"), ("up", "hip"), ("hip", "down")):
+            seen = [count(*hands.hand(a, 8, b, w)(x, y)[::2]) for w in np.linspace(0.1, 0.9, 9)]
+            self.assertGreaterEqual(min(seen), 3, f"{a}-{b}: {seen}")
+            A, B = (hands.hand(n, 8)(x, y) for n in (a, b))
+            lump = [count(A[0] * (1 - w) + B[0] * w, np.full(x.shape, 99.0)) for w in np.linspace(0.3, 0.7, 5)]
+            if "up" in (a, b):
+                self.assertLess(min(lump), 3, f"{a}-{b}: phép đo phải nhận ra cục thịt {lump}")
+        seen = [count(*hands.turned(hands.KID_BONES["down"], hands.KID_BONES["up"], w, x, y)) for w in np.linspace(0.2, 0.8, 7)]
+        self.assertGreaterEqual(min(seen), 3, f"tay trẻ em: {seen}")
 
     def test_a_dog_that_slows_down_does_not_slide(self):
         from cineweave.animation.motion import pet_actions

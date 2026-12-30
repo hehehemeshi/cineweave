@@ -621,7 +621,7 @@ class TestPuppet(unittest.TestCase):
 
     def test_actions_loop_and_use_known_keys(self):
         from cineweave.animation.motion.puppet_actions import ACTIONS, EXTRA
-        known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art", "tail"}
+        known = {"offset", "squash", "body", "head", "arm_l", "arm_r", "leg_l", "leg_r", "body_art", "tail", "bend", "breath"}
 
         def flat(v):
             if isinstance(v, dict):

@@ -12,6 +12,7 @@ Không cần Blender: chỉ dùng numpy, scipy và PIL.
 import json
 import math
 import os
+from functools import partial
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -423,7 +424,7 @@ class Puppet:
         self.k, self.margin = self.meta["scale"], self.meta["margin"]
         self.W, self.H = self.meta["size"]
         self._img = {n: Image.fromarray(p, "RGBA") for n, p in self.parts.items()}
-        self._edge = {}
+        self._edge, self._hands = {}, {}
         self._box, self._give = {}, {}
         for n, p in self.parts.items():
             self._box[n] = self._bounds(p)
@@ -700,41 +701,47 @@ class Puppet:
         mid = None
         if to and to != hand_art and 0.0 < morph < 1.0:                      # đang đổi bàn tay: vẽ hình ở giữa ngay trên khung của cổ tay
             def mid():                                                      # chỉ vẽ khi cần tới hình: phép đo bộ xương gọi arm() hàng nghìn lần
-                fine = np.stack(np.meshgrid(*[np.arange(round(140 * self.k)) / self.k - 70.0] * 2, indexing="xy"), -1)
-                fine[..., :1] /= 1.0 - 0.2 * math.sin(math.pi * morph) ** 2 * _smoothstep(fine[..., 1:], 0.0, 14.0)
-                look = []
-                for name in (hand_art, to):
-                    m, x, w = frame(edges(name))
-                    look.append((f"hand_{name}_{side}", out(m + (fine[..., :1] * x + fine[..., 1:] * np.array([-x[1], x[0]])) / size(name, w))))
-                return self._hand_between(look, morph)
-            long = slim = k1 = 1.0
+                def at(m, x):                                               # điểm trên ảnh gốc của từng điểm trong khung cổ tay
+                    fine = np.stack(np.meshgrid(*[np.arange(round(140 * self.k)) / self.k - 70.0] * 2, indexing="xy"), -1)
+                    return out(m + fine[..., :1] * x + fine[..., 1:] * np.array([-x[1], x[0]]))
+                return self._hand_between([(name, side, partial(at, *frame(edges(name))[:2])) for name in (hand_art, to)], morph)
+            long = slim = 1.0
+            k1 = size(hand_art, w0) * (1.0 - morph) + size(to, frame(edges(to))[2]) * morph
         return dict(art=art, hand_art=hand_art, hand_img=mid, front=swing >= self.HAND_SPLIT, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
                     dst=out(grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing)),
                     hand_src=out(place(m0, x0, 1.0, 1.0)) if mid is None else (g + 70.0) * self.k, hand_dst=out(place(m1 - 1.2 * np.array([-x1[1], x1[0]]) * min(swing, 1.0), x1, k1 * slim, k1 * long)))
 
-    def _hand_between(self, look, w):
-        """Ảnh bàn tay cắt sẵn đang hoá sang hình khác. look: [(tên ảnh, điểm lấy màu cho từng điểm của khung cổ tay)...] của hai bàn tay. Viền da đi như
-        bàn tay người lớn (hands.between), màu da và nét viền lấy từ chính hai ảnh."""
-        k, far = self.k, ndimage.distance_transform_edt
-        unit = max(1.0, 0.8 * k)                                            # điểm cho mỗi đơn vị của hands: bàn tay bé dài khoảng 24 điểm ảnh gốc
-        skins, tones, lines = [], [], []
-        for name, at in look:
-            im = self.parts[name].astype(np.float32)
+    def _hand_field(self, art, side, at):
+        """Một bàn tay cắt sẵn đặt trong khung cổ tay: (viền da, nét vẽ trên da) theo đơn vị của tờ mẫu, màu da có bóng, màu nét. Nhớ lại vì cả lúc đổi tay dùng chung."""
+        key = (art, side)
+        if key not in self._hands:
+            k, far = self.k, ndimage.distance_transform_edt
+            signed = lambda m: (np.where(m, 0.5 - far(m), far(~m) - 0.5) / k).astype(np.float32) if m.any() else np.full(m.shape, 99.0, np.float32)
+            im, at = self.parts[f"hand_{art}_{side}"].astype(np.float32), at()
             rgb = np.stack([ndimage.map_coordinates(im[..., c], [at[..., 1], at[..., 0]], order=1) for c in range(4)], -1)
-            tone = np.median(im[(im[..., 3] > 250) & (im[..., 0] > 200)][:, :3], axis=0)
-            skin = (rgb[..., 3] > 127) & (rgb[..., 0] > 0.62 * tone[0])
-            seen, _ = ndimage.label(skin)                                   # bỏ vài đốm sáng lẻ trong nét viền
-            big = np.bincount(seen.ravel())[1:] > (1.6 * k) ** 2 if skin.any() else np.zeros(0, bool)
-            skin = ndimage.binary_fill_holes(np.concatenate([[False], big])[seen])
-            skins.append((np.where(skin, 0.5 - far(skin), far(~skin) - 0.5) / unit).astype(np.float32))
-            tones.append(tone)
-            lines.append(np.median(im[(im[..., 3] > 250) & (im[..., 0] < 120)][:, :3], axis=0))
-        d = hands.between(*skins, w, unit) * unit
+            solid = im[..., 3] > 250
+            tone, ink = (np.median(im[solid & m][:, :3], axis=0) for m in (im[..., 0] > 200, im[..., 0] < 120))
+            light = (rgb[..., 3] > 127) & (rgb[..., 0] > 0.62 * tone[0])
+            seen, _ = ndimage.label(light)                                  # bỏ vài đốm sáng lẻ trong nét viền
+            light = np.concatenate([[False], np.bincount(seen.ravel())[1:] > (1.6 * k) ** 2])[seen]
+            skin = far(far(~light) <= 0.95 * k) > 0.95 * k if light.any() else light                    # lấp nét mảnh vẽ trên da, chừa kẽ ngón
+            line = signed(ndimage.binary_opening(skin & ~light, iterations=max(1, round(0.3 * k))))
+            near = far(~ndimage.binary_erosion(light, iterations=max(1, round(0.9 * k))), return_indices=True, return_distances=False)      # màu da loang qua chỗ có nét
+            self._hands[key] = (signed(skin), line), ndimage.uniform_filter(rgb[..., :3][tuple(near)], (round(2 * k), round(2 * k), 0)), ink
+        return self._hands[key]
+
+    def _hand_between(self, look, w):
+        """Ảnh bàn tay cắt sẵn đang hoá sang hình khác; look: hai bàn tay (tên, bên, cách lấy điểm). Năm ngón có xương như bàn tay người lớn
+        (hands.between); viền, bóng và nét chỉ tay ở hai đầu lấy từ chính hai ảnh."""
+        (A, ta, la), (B, tb, lb) = (self._hand_field(*q) for q in look)
+        k = self.k
+        h, v = np.meshgrid(*[np.arange(n) / k - 70.0 for n in A[0].shape[::-1]])
+        box = np.s_[round(48 * k):round(112 * k), round(42 * k):round(98 * k)]                              # vùng có bàn tay, đỡ phải tính cả khung
+        d, seam = (f * k for f in hands.between([f[box] for f in A], [f[box] for f in B], *(hands.KID_BONES[q[0]] for q in look), w, h[box], v[box]))
         ink_w = 2.6 * k                                                     # nét viền tay của ba bé
-        out = np.zeros((*d.shape, 4), np.float32)
-        cover = np.clip(0.5 - d, 0, 1)[..., None]
-        out[..., :3] = (lines[0] * (1 - w) + lines[1] * w) * (1 - cover) + (tones[0] * (1 - w) + tones[1] * w) * cover
-        out[..., 3] = 255.0 * np.clip(0.5 - (d - ink_w), 0, 1)
+        out = np.zeros((*h.shape, 4), np.float32)
+        cover = (np.clip(0.5 - d, 0, 1) * np.clip(0.5 + seam, 0, 1))[..., None]
+        out[box] = np.dstack([(la * (1 - w) + lb * w) * (1 - cover) + (ta[box] * (1 - w) + tb[box] * w) * cover, 255.0 * np.clip(0.5 - (d - ink_w), 0, 1)])
         return Image.fromarray(np.rint(out).astype(np.uint8), "RGBA")
 
     def render(self, pose=None, height=None, bg=None):

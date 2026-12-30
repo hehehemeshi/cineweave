@@ -437,7 +437,8 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    Lớp này đặt lên mọi động tác của mọi nhân vật: vai đi trước, khuỷu trễ hơn, bàn tay trễ nhất (`LAG`); tóc, váy, dây áo, bông tai, tai và đuôi thú
    lay như con lắc rồi lắng; ngực nhún theo cú đáp. Phần nào mềm thì ghi ở `"sway"` trong hồ sơ: lọn (`at` gốc, `tip` ngọn, `poly` vùng) hoặc váy
    (`rows` từ cạp tới gấu), `hz` nhịp lay, `damp` độ tắt. `perform()` nối nhiều động tác thành một màn liền (`SHOW` là màn 12 giây để kiểm);
-   bàn tay đổi hình lúc nối thì viền hoá dần qua bàn tay nhìn nghiêng (`character/hands.py: between`), không bật và không bóp hẹp.
+   bàn tay đổi hình lúc nối thì năm ngón có xương (`character/hands.py: BONES, KID_BONES, between`) đi từ hình này sang hình kia. Trộn thẳng hai viền thì
+   ngón chảy thành một cục rồi mọc lại; luật `doi_tay_van_dem_duoc_ngon` đếm ngón ở từng khung để bắt lỗi đó.
 5. **Xuất** `python tools/animation/puppet_actions.py <id> [--fps 60] [--height 640]`: mỗi động tác một dải khung hình
    nền trong suốt kèm tệp `.json` (số khung, cỡ, tốc độ), cộng `preview.mp4/.gif` và `poses.jpg` trong
    `studio/out/puppet/<id>/`.

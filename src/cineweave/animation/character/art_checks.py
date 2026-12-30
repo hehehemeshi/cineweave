@@ -108,20 +108,25 @@ def hand_wide(hand, sleeve, k):
     return float(max(np.ptp(x[np.abs(y - f * y.max()) < k / 2]) for f in np.linspace(0.08, 0.6, 10))) / k
 
 
-def finger_fat(layer):
-    """Độ mập của ngón khi bàn tay xoè: bề dày giữa của các ngón (phần da, không tính nét) chia cho căn diện tích bàn tay. Lòng bàn tay là phần còn lại sau khi
-    mài bằng đĩa, phần rơi ra là các ngón."""
-    a = np.asarray(layer).astype(np.float32)
+def fingers(layer):
+    """Bề dày từng ngón thấy được trên ảnh một bàn tay (phần da, không tính nét), và diện tích bàn tay. Lòng bàn tay là phần còn lại sau khi mài bằng đĩa,
+    các mảnh rơi ra là ngón; hai ngón khép lại mà có nét ngăn giữa thì vẫn là hai mảnh."""
+    a = np.asarray(layer.crop(layer.getbbox())).astype(np.float32)
     lab, size = _blobs(a[..., 3] > 127)
     if not len(size):
-        return None
+        return [], 0.0
     hand = lab == 1 + int(np.argmax(size))
     skin = np.pad(hand & (a[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32) > 130), 2)
     deep = ndimage.distance_transform_edt(skin)
     r = 0.62 * deep.max()
     lab, size = _blobs(skin & (ndimage.distance_transform_edt(~(deep > r)) > r))
-    wide = [2.0 * float(deep[lab == i + 1].max()) for i, z in enumerate(size) if z > 0.015 * hand.sum()]
-    return float(np.median(wide)) / float(np.sqrt(hand.sum())) if wide else None
+    return [2.0 * float(deep[lab == i + 1].max()) for i, z in enumerate(size) if z > 0.015 * hand.sum()], float(hand.sum())
+
+
+def finger_fat(layer):
+    """Độ mập của ngón khi bàn tay xoè: bề dày giữa của các ngón chia cho căn diện tích bàn tay."""
+    wide, area = fingers(layer)
+    return float(np.median(wide)) / area ** 0.5 if wide else None
 
 
 def corner(mask, at, k, r=10.0, near=26.0):
@@ -304,6 +309,8 @@ def frame(p, pose):
         c = (np.array([cx if side == "l" else 2 * p.meta["axis_x"] - cx, cy], float) + p.margin) * k
         c = c + np.asarray(pose.get("offset", (0, 0)), float) * k + np.asarray(pose.get("body", (0, 0, 0))[:2], float) * k
         hand = by.get(f"hand_{side}")
+        if hand is not None and 0.0 < (pose.get(f"arm_{side}") or {}).get("morph", 0.0) < 1.0:                   # đang đổi bàn tay: khung nào cũng phải đếm được ngón
+            out[f"fingers_{side}"] = len(fingers(next(im for n, im in layers if n == f"hand_{side}"))[0])
         if hasattr(p, "bones") and "pet" not in p.meta:                     # tay có khuỷu thật: đo dọc theo xương, không đo theo khoảng cách tới vai
             out.update({f"{n}_{side}": v for n, v in _boned(p, pose, side, sleeve, hand).items()})
             continue
@@ -409,6 +416,7 @@ def combine(actions, frames, smooth=None):
             edge_gap=min([round(f["edge_gap"], 1), i] for i, f in enumerate(fs)),
             slide=round(max(max(f["feet"][j] for f in on) - min(f["feet"][j] for f in on) for j in (0, 1)), 1),
             thick=both("thick"), reach=both("reach"), hand=both("hand"),
+            fingers=min(([f[q], i] for i, f in enumerate(fs) for q in ("fingers_l", "fingers_r") if q in f), default=None),
             thick_px=[round(v, 1) for s in "lr" for v in rng(f"thick_{s}")[:1] + rng(f"thick_{s}")[-1:]])
     every = [f[f"thick_{s}"] for fs in frames.values() for f in fs for s in "lr" if f"thick_{s}" in f]
     whole = round(float(max(every) / min(every)), 3) if every else None     # cùng một cánh tay, so giữa mọi động tác và hai bên

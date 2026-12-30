@@ -46,6 +46,31 @@ HANDS = {
         shade=[(6.5, 0.1), (9.6, 3.2), (10.8, 6.3), (10.1, 9.6), (10.3, 13.8), (13.5, 10.9), (15.1, 4.1), (9.9, -0.9)],
         lines=[]),
 }
+# xương của ba bàn tay trên, để vẽ những khung đang đổi từ hình này sang hình kia. palm: tâm, nửa ngang, nửa cao của lòng bàn tay, mép trên của cổ tay;
+# fingers: năm ngón xếp theo vị trí TRÊN HÌNH, mỗi ngón ba khớp và bề dày ở gốc, ở đầu ngón. Không đi theo tên ngón: tay buông nhìn từ phía mu, tay xoè nhìn từ phía
+# lòng, nối đúng tên thì năm ngón phải bắt chéo nhau giữa chừng, nhìn như móng vuốt; seams: nửa bề dày nét giữa ngón thứ i và ngón kế nó
+BONES = {
+    "up": dict(palm=(-0.6, 8.6, 10.8, 9.2, -8.0), fingers=[([(-9.2, 12.0), (-11.1, 17.2), (-13.0, 21.4)], (2.6, 1.7)), ([(-4.4, 14.0), (-5.7, 21.0), (-6.2, 26.6)], (2.6, 1.8)),
+               ([(0.6, 14.0), (0.9, 21.0), (1.5, 28.3)], (2.6, 2.1)), ([(6.0, 13.0), (7.5, 19.0), (9.5, 24.6)], (2.9, 2.0)), ([(4.5, 4.5), (11.0, 7.6), (15.2, 10.3)], (3.4, 1.8))],
+               seams=(0.7, 0.7, 0.7, 0.0)),
+    "down": dict(palm=(0.1, 5.5, 8.9, 10.5, -9.0), fingers=[([(-5.0, 2.0), (-8.0, 8.4), (-8.7, 13.2)], (2.8, 1.8)), ([(-1.8, 9.5), (-3.7, 15.0), (-4.8, 20.4)], (1.9, 1.1)),
+                 ([(0.6, 12.0), (0.9, 19.0), (-1.2, 24.4)], (3.6, 2.5)), ([(5.6, 12.0), (6.2, 17.6), (4.4, 22.4)], (2.4, 1.8)), ([(6.0, 9.0), (6.8, 14.0), (5.8, 18.6)], (2.8, 1.9))],
+                 seams=(0.8, 0.8, 0.8, 0.0)),
+    "hip": dict(palm=(2.0, 5.2, 10.8, 5.3, -1.0), fingers=[([(-5.8, 5.0), (-6.7, 8.2), (-7.2, 10.8)], (2.2, 1.7)), ([(-0.4, 7.0), (-0.9, 10.4), (-1.1, 13.6)], (2.2, 2.0)),
+                ([(4.4, 7.0), (4.2, 11.0), (3.9, 14.2)], (2.2, 2.0)), ([(8.4, 7.0), (8.9, 11.0), (9.0, 13.9)], (2.2, 1.9)), ([(8.6, 3.4), (10.8, 5.6), (11.0, 8.6)], (2.4, 1.8))],
+                seams=(0.7, 0.7, 0.7, 0.0)),
+}
+# hai bàn tay cắt của ba bé (cùng một dáng, lật ngang so với người lớn), đơn vị là điểm ảnh của tờ mẫu
+KID_BONES = {
+    "up": dict(palm=(0.2, 8.6, 9.6, 9.6, -7.0), fingers=[([(7.0, 12.0), (8.9, 18.5), (10.3, 23.9)], (2.6, 1.6)), ([(3.0, 15.0), (3.2, 23.0), (4.1, 29.8)], (2.4, 1.7)),
+               ([(-2.2, 15.0), (-2.5, 24.0), (-2.4, 31.6)], (2.4, 1.6)), ([(-6.6, 14.0), (-7.9, 21.5), (-9.7, 28.0)], (2.6, 1.7)), ([(-3.5, 4.5), (-10.5, 8.6), (-15.2, 11.9)], (3.6, 1.8))],
+               seams=(0.7, 0.7, 0.7, 0.0)),
+    "down": dict(palm=(0.2, 4.8, 9.4, 8.2, -7.0), fingers=[([(6.4, 3.0), (7.6, 7.6), (7.9, 11.6)], (2.8, 1.7)), ([(1.6, 9.0), (2.9, 13.4), (4.1, 17.4)], (1.8, 0.9)),
+                 ([(-2.0, 9.0), (-1.8, 16.0), (1.0, 22.4)], (3.6, 2.4)), ([(-6.2, 9.0), (-5.6, 14.0), (-3.9, 19.0)], (2.0, 1.5)), ([(-6.8, 6.0), (-6.8, 10.5), (-5.6, 15.0)], (2.2, 1.4))],
+                 seams=(0.8, 0.8, 0.8, 0.0)),
+}
+LAYERS = (1, 4, 3, 0, 2)                                                    # ngón vẽ từ sau ra trước
+EASE = 0.3                                                                  # phần đầu và phần cuối của lúc đổi: viền chuyển từ hình vẽ sẵn sang bàn tay có xương
 LONG = {n: max(p[1] for p in a["skin"]) for n, a in HANDS.items()}             # cổ tay tới đầu ngón dài nhất
 BOX = (-22.0, -18.0, 26.0, 36.0)                                            # khung chứa mọi bàn tay kể cả nét viền
 
@@ -85,25 +110,66 @@ def _fields(name, q):
     return skin, shade, line
 
 
-def between(a, b, w, q):
-    """Viền da giữa hai bàn tay (hai trường khoảng cách, q điểm mỗi đơn vị), lúc cổ tay xoay: đi dần từ a sang b, càng ở giữa càng khép tròn lại như bàn tay
-    nhìn nghiêng. Trộn thẳng hai viền thì ngón này gặp kẽ kia, đầu ngón thành nhọn như móng vuốt."""
-    mid = float(np.sin(np.pi * w))
-    far = ndimage.distance_transform_edt
-    skin = ndimage.gaussian_filter(a * (1.0 - w) + b * w, 1.8 * mid * q)
-    wide = 3.2 * mid * q                                                    # khép kẽ hẹp, rồi mài đầu nhọn
-    shape = np.pad(skin < 0.0, 40)
-    shape = ndimage.binary_fill_holes(far(far(~shape) < wide) >= wide) if wide > 1.0 else shape
-    core = far(shape) > 1.15 * wide
-    shape = far(~core) <= 1.15 * wide if wide > 1.0 and core.any() else shape
-    out = (np.where(shape, 0.5 - far(shape), far(~shape) - 0.5) / q)[40:-40, 40:-40]
-    return ndimage.gaussian_filter(out, 0.5).astype(np.float32)
+def _capsule(X, Y, path, radii):
+    """Khoảng cách tới một ngón: đường gấp khúc có bề dày thuôn dần. Trả về (khoảng cách, đang ở đâu dọc ngón 0..1)."""
+    d, at = np.full(X.shape, 99.0), np.zeros(X.shape)
+    n = len(path) - 1
+    for i, ((x0, y0), (x1, y1)) in enumerate(zip(path, path[1:])):
+        dx, dy = x1 - x0, y1 - y0
+        t = np.clip(((X - x0) * dx + (Y - y0) * dy) / (dx * dx + dy * dy), 0.0, 1.0)
+        u = (i + t) / n
+        e = np.hypot(X - x0 - t * dx, Y - y0 - t * dy) - (radii[0] + (radii[1] - radii[0]) * u)
+        near = e < d
+        d, at = np.where(near, e, d), np.where(near, u, at)
+    return d, at
 
 
-@lru_cache(maxsize=64)
+def turned(A, B, w, X, Y):
+    """Bàn tay đang đổi từ bộ xương A sang bộ xương B, tính trên lưới X, Y: các khớp đi thẳng từ chỗ của hình này sang chỗ của hình kia nên khung nào cũng đếm được
+    ngón. Trộn thẳng hai viền thì các ngón chảy thành một cục rồi mọc lại. Trả về (viền da, nét giữa hai ngón nằm sát nhau)."""
+    go = lambda p, r: np.asarray(p, float) * (1.0 - w) + np.asarray(r, float) * w
+    cx, cy, hw, hh, top = go(A["palm"], B["palm"])
+    r = 0.8 * min(hw, hh)
+    ex, ey = np.abs(X - cx) - hw + r, np.abs(Y - cy) - hh + r
+    palm = np.hypot(np.maximum(ex, 0.0), np.maximum(ey, 0.0)) + np.minimum(np.maximum(ex, ey), 0.0) - r
+    wrist = np.maximum(np.abs(X - 0.3 * cx) - min(7.4, hw), np.abs(Y - (top + cy) / 2.0) - (cy - top) / 2.0)            # cổ tay chui vào trong tay áo
+    skin, line = _smin(palm, wrist, 2.0), np.full(X.shape, 99.0)
+    F = [(go(pa, pb), go(ra, rb)) for (pa, ra), (pb, rb) in zip(A["fingers"], B["fingers"])]
+    for i in LAYERS:
+        skin = _smin(skin, _capsule(X, Y, *F[i])[0], 1.4)                   # kẽ ngón tròn
+    for (p, a), (o, b), wide in zip(F, F[1:], go(A["seams"], B["seams"])):  # hai ngón xoè ra thì nét này nằm lẫn trong kẽ, hai ngón khép lại thì nó giữ cho vẫn đếm được
+        if wide > 0.05:
+            t = np.linspace(0.0, 1.0, len(p))[:, None]
+            at = p + (o - p) * (a[0] + (a[1] - a[0]) * t) / (a[0] + b[0] + (a[1] + b[1] - a[0] - b[0]) * t)
+            d, u = _capsule(X, Y, at, (0.0, 0.0))
+            line = np.minimum(line, d - wide * np.clip((u - 0.2) / 0.3, 0.0, 1.0) + 9.0 * (u < 0.2))
+    return skin, line
+
+
+def between(A, B, a, b, w, X, Y):
+    """Viền da và nét của bàn tay giữa hai hình vẽ. A, B: (viền, nét) của hai hình vẽ; a, b: hai bộ xương. Hai đầu dính vào hình vẽ sẵn, ở giữa là bàn tay có xương."""
+    skin, line = turned(a, b, w, X, Y)
+    for (s, l), e in ((A, 1.0 - w / EASE), (B, 1.0 - (1.0 - w) / EASE)):
+        if e > 0.0:
+            e = e * e * (3.0 - 2.0 * e)
+            skin = skin + (s - skin) * e
+            line = np.minimum(line + 1.4 * e, l + 1.4 * (1.0 - e))          # nét cũ mảnh dần, nét mới đậm dần
+    return skin.astype(np.float32), line.astype(np.float32)
+
+
+def _smin(a, b, k):
+    h = np.clip(0.5 + 0.5 * (a - b) / k, 0.0, 1.0)
+    return a + (b - a) * h - k * h * (1.0 - h)
+
+
+@lru_cache(maxsize=96)
 def _between(a, b, w, q):
+    """Ba trường của bàn tay đang hoá từ hình vẽ a sang hình vẽ b."""
     A, B = _fields(a, q), _fields(b, q)
-    return between(A[0], B[0], w, q), A[1] * (1.0 - w) + B[1] * w, np.minimum(A[2] + 9.0 * w, B[2] + 9.0 * (1.0 - w))         # nét trong tay mảnh dần rồi hết, nét của hình kia hiện dần
+    x0, y0, x1, y1 = BOX
+    X, Y = np.meshgrid((np.arange(round((x1 - x0) * q)) + 0.5) / q + x0, (np.arange(round((y1 - y0) * q)) + 0.5) / q + y0)
+    skin, line = between(A[::2], B[::2], BONES[a], BONES[b], w, X, Y)
+    return skin, A[1] * (1.0 - w) + B[1] * w, line
 
 
 def hand(name, q, to=None, w=0.0):

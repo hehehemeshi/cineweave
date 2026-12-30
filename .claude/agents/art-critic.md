@@ -58,9 +58,9 @@ to think. Do not edit any file of the project.
 6. Walk through the frame strips in order. For each pair of neighbours ask: did a limb change thickness or length, did a hand
    change size or shape, did a joint move, did a gap open, does anything pop? Hair, bun, skirt, strings, ears and tail are meant to
    trail behind a jump and settle after it: look whether they stay attached at the root, whether the ear, face or waist beside them is
-   dragged along, and whether their outline tears or changes thickness. In `10_cho_noi` the wrist turns and one hand drawing becomes
-   another, so the pictures in the middle may show a hand from the side with the fingers together, each for a sixtieth of a second:
-   that is not a fault by itself. A torn or jagged outline, a hole, spikes, a hand that comes off the cuff, swells or shrinks to a stump, or an
+   dragged along, and whether their outline tears or changes thickness. In `10_cho_noi` one hand drawing becomes
+   another while the arm moves: the fingers fold or open from picture to picture. In every one of those pictures it must still be a
+   hand whose fingers you can count, about as well as in the resting hand; fingers that melt into a lump and grow back are a blocker. A torn or jagged outline, a hole, spikes, a hand that comes off the cuff, swells or shrinks to a stump, or an
    arm that is thicker or shorter than in the picture before is one. Then ask whether the pose itself is one a
    child, an adult or this animal could be in.
 7. Read `measure.json` if it is there and look at the exact frame of every failed check, including those marked `luu_y`; say
