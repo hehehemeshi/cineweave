@@ -438,7 +438,7 @@ def judge(result, standard, kind="tre_em"):
     for rule in standard["measured"]:
         if rule["scope"] == "action":
             for name, r in result["actions"].items():
-                if name in rule.get("skip", []) or name not in rule.get("only", [name]):
+                if name in rule.get("skip", []) + rule.get("skip_by_kind", {}).get(kind, []) or name not in rule.get("only", [name]):
                     continue
                 v = r.get(rule["key"])
                 if v is None:

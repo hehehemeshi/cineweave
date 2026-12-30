@@ -100,9 +100,10 @@ class TestPet(unittest.TestCase):
             last, lump = None, 0.0
             for i in range(300, 1600):
                 b = p.bones(follow.play(pet_actions.ACTIONS, plan, i / 300.0, pet_actions.BLEND))
-                feet = {n: (*leg["foot"], leg["far"]) for n, leg in b["legs"].items()}
-                for n, (x, y, far) in feet.items():
-                    if last and max(y, last[n][1]) > pet.GROUND - 0.4 + far * pet.FAR[1]:                      # sát đất thì không được đi ngang
+                feet = {n: (leg["foot"][0], leg["lift"]) for n, leg in b["legs"].items()}
+                self.assertGreaterEqual(sum(h < 1.0 for _, h in feet.values()), 2, f"{cid} chỉ còn một chân trụ ở giây {i / 300:.2f}")
+                for n, (x, h) in feet.items():
+                    if last and min(h, last[n][1]) < 0.4:                                                      # sát đất thì không được đi ngang
                         self.assertLess(abs(x - last[n][0]), 0.35, f"{cid} {n} trượt ở giây {i / 300:.2f}")
                 last = feet
                 if i % 10 == 0:

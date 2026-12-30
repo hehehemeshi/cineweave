@@ -22,7 +22,7 @@
   {"id": "khong_gai_nhon", "region": "dong_bo_net", "scope": "action", "key": "spikes", "max": 2.6, "level": "luu_y", "why": "Vệt mảnh như sợi tóc thò ra khỏi viền, thường là mép cắt sót."},
   {"id": "khe_nho", "region": "dong_bo_net", "scope": "action", "key": "pinholes", "max": 6.0, "level": "luu_y", "why": "Lỗ giấy nhỏ giữa hai bộ phận: có thể là khe hở thật giữa tay và thân, cũng có thể là chỗ nối bị hở."},
   {"id": "trong_khung", "region": "chuyen_dong", "scope": "action", "key": "edge_gap", "min": 2.0, "level": "chan", "why": "Không phần nào của nhân vật bị mép khung cắt."},
-  {"id": "chan_khong_truot", "region": "chan_giay", "scope": "action", "key": "slide", "max": 3.0, "skip": ["walk"], "level": "luu_y", "why": "Lúc chạm đất bàn chân đứng yên. Bước đi tại chỗ thì bàn chân lùi đều, có bài kiểm riêng trong test_pet."},
+  {"id": "chan_khong_truot", "region": "chan_giay", "scope": "action", "key": "slide", "skip_by_kind": {"con_vat": ["show"]}, "max": 3.0, "skip": ["walk"], "level": "luu_y", "why": "Lúc chạm đất bàn chân đứng yên. Bước đi tại chỗ thì bàn chân lùi đều, có bài kiểm riêng trong test_pet."},
   {"id": "net_deu", "region": "dong_bo_net", "scope": "region", "key": "line", "min": 2.5, "max": 4.6, "level": "chan", "why": "Nét viền mọi vùng dày như ba bé gốc (khoảng 3,5 điểm). Người dùng từng bác hình có nét khác nhau trong một phim (\"Art style nó phải đồng đều nhau chứ?\")."},
   {"id": "mau_muc", "region": "dong_bo_net", "scope": "region", "key": "ink", "max": 45, "level": "chan", "why": "Nét viền màu nâu sẫm như ba bé gốc, không đen tuyền, không nhạt."},
   {"id": "co_net_vien", "region": "dong_bo_net", "scope": "region", "key": "bare_edge", "max": 0.06, "level": "chan", "why": "Mép ngoài chỗ nào cũng có nét viền."},

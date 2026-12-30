@@ -241,6 +241,13 @@ class Sheet:
         place = lambda p: (np.asarray(p[::-1], float) + 0.5 + lo) / self.q + self.box[:2]
         size = np.bincount(part.ravel())[1:] / self.q ** 2
         good = [i + 1 for i, c in enumerate(ndimage.center_of_mass(part > 0, part, range(1, n + 1)) if n else []) if size[i] > 0.05 and side(*place(c))]
+        if wipe:                                                            # hai hình vừa khép lại thì còn lỗ kim, vẽ viền quanh nó thành một chấm mực
+            hole, n = ndimage.label(ndimage.binary_fill_holes(one) & ~one)
+            tiny = np.isin(hole, np.flatnonzero(np.bincount(hole.ravel())[1:] / self.q ** 2 < 14.0) + 1)
+            if tiny.any():
+                self._put(win, np.clip(line * 1.3 + 1 - ndimage.distance_transform_edt(~tiny) / self.q, 0, 1) * ndimage.binary_fill_holes(one), fill)
+                one = one | tiny
+                part = np.where(tiny, 0, part)
         add = np.isin(part, good) if good else np.zeros_like(one)
         full = one | add
         if good:
@@ -253,8 +260,18 @@ class Sheet:
         if wipe:
             old = ndimage.binary_dilation((self.a[win] > 0.05) & (self.rgb[win].sum(-1) < 330), iterations=self.SS)
             self._put(win, full * old * ours * np.clip(line * 1.5 + 1 - depth / self.q, 0, 1), fill)
+            bit, n = ndimage.label((self.a[win] > 0.05) & (self.rgb[win].sum(-1) < 480) & (np.abs(self.rgb[win] - np.array(fill, float)).sum(-1) > 90) & full)
+            size = np.bincount(bit.ravel()) / self.q ** 2
+            size[np.unique(np.r_[bit[0], bit[-1], bit[:, 0], bit[:, -1]])] = 99.0            # nét chạy ra ngoài cửa sổ là nét thật bị cửa sổ cắt, không phải vụn
+            line_ = np.isin(bit, np.flatnonzero(size >= 16.0)) & (bit > 0)
+            lone = ndimage.distance_transform_edt(~line_) / self.q if line_.any() else np.full(full.shape, 99.0)
+            for i, where in enumerate(ndimage.find_objects(bit)):           # vụn nét cũ nằm sâu bên trong, rời hẳn các nét khác: lau hết
+                one_ = bit[where] == i + 1
+                if size[i + 1] < 16.0 and depth[where][one_].min() > 0.62 * line * self.q and lone[where][one_].min() > 3.0:
+                    self._put(win, np.clip(2.0 - ndimage.distance_transform_edt(bit != i + 1) / self.q, 0, 1) * full, fill)
         edge = np.where(full, depth - 0.5, ndimage.distance_transform_edt(~full) - 0.5)
         self._put(win, np.clip(line * self.q / 2 - edge + 0.5, 0, 1) * ours, ink)
+        self.zones["han_trong"] = ((depth > 0.62 * line * self.q) & ours, win)          # phần được sửa, đã trừ viền ngoài: nét mực còn trong đó là nét thừa
 
     def brush(self, pts, w, colour=INK, clip=None):
         """Nét bút: bề dày đi từ w[0] qua w[1] tới w[2] dọc theo đường."""

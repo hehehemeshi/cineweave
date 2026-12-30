@@ -51,21 +51,23 @@ def mix(a, b, t):
     return (a or 0.0) * (1 - t) + (b or 0.0) * t
 
 
-TURN = {"hn": 0.0, "ff": 0.08, "hf": 0.3, "fn": 0.38}                       # chân nào bước trước lúc đổi tư thế: chéo nhau, không nhấc cả bốn một lúc
-STEP, UP = 0.62, 8.0                                                        # mỗi chân bước trong phần này của lúc hoà; nhấc cao nhất
+TURN = {"hn": 0.0, "ff": 0.0, "hf": 0.5, "fn": 0.5}                         # lúc đổi tư thế bước từng cặp chéo, mỗi cặp nửa thời gian: lúc nào cũng còn hai chân trụ
+UP = 8.0                                                                    # nhấc cao nhất
 
 
 def _tread(a, b, t):
     """Bốn bàn chân lúc hoà từ tư thế a sang b: từng chân một bước tới chỗ mới. plant: chân đó đã theo chỗ đứng lúc ngồi bao nhiêu phần."""
     out = dict(feet={}, plant={})
+    old, new = 1.0 - smoother(t / 0.4), smoother((t - 0.4) / 0.6)           # chân còn nhấc dở của động tác cũ thì đặt xuống trước, động tác mới nhấc sau
     for n, late in TURN.items():
-        v = min(1.0, max(0.0, (t - late) / STEP))
-        u = smoother((v - 0.12) / 0.76)                                     # nhấc lên rồi mới đi, hạ xuống thẳng: không quệt trên đất
         (xa, ha, ra), (xb, hb, rb) = (q.get("feet", {}).get(n, (0.0, 0.0, 0.0)) for q in (a, b))
         pa, pb = (q.get("plant", {}).get(n, q.get("sit", 0.0)) for q in (a, b))
+        late, step = (0.25 + 0.7 * late, 0.4) if pb < pa else (late, 0.5)   # đứng dậy thì nhổm mông lên trước rồi mới lùi chân
+        v = min(1.0, max(0.0, (t - late) / step))
+        u = smoother((v - 0.12) / 0.76)                                     # nhấc lên rồi mới đi, hạ xuống thẳng: không quệt trên đất
         far = abs(xb - xa) + (45.0 * abs(pb - pa) if n[0] == "h" else 0.0)  # ngồi xuống thì hai chân sau bước lên, hai chân trước đứng yên
         hop = np.sin(np.pi * v) ** 2 * min(1.0, far / 16.0)
-        out["feet"][n] = (xa + (xb - xa) * u, ha + (hb - ha) * t + UP * hop, ra + (rb - ra) * t + 16.0 * hop)
+        out["feet"][n] = (xa + (xb - xa) * u, ha * old + hb * new + UP * hop, ra * old + rb * new + 16.0 * hop)
         out["plant"][n] = pa + (pb - pa) * u
     return out
 

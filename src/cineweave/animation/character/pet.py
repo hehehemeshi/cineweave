@@ -82,12 +82,13 @@ class Pet:
             set_ = pose.get("plant", {}).get(key, t)                       # đang ngồi xuống thì từng chân sau bước lên một lúc khác nhau (motion.follow)
             aside = np.array(FAR) * far * (1.0 - set_ if kind == "hind" else 1.0)   # ngồi thì đùi bên này che kín chân sau bên kia
             foot = np.array([_mix(a["feet"][kind], b["feet"][kind], set_) + fx, GROUND - lift]) + aside + (off[0], min(off[1], 0.0))
-            if foot[1] < GROUND + aside[1] - 0.5:                           # bàn chân đang ở trên không thì không được xa hơn tầm xương: kéo về, chân khỏi dài ra
+            up = min(1.0, (GROUND + aside[1] - foot[1]) / 4.0)              # vừa rời đất thì kéo về dần, không giật
+            if up > 0.0:                                                    # bàn chân đang ở trên không thì không được xa hơn tầm xương: kéo về, chân khỏi dài ra
                 g = d[kind]
                 heel = _turn(foot + np.array((g.get("ankle", -2.0), -18.0)), foot + (9.0, 0.0), tilt)
                 far_by = np.linalg.norm(heel - top)
-                foot = foot - (heel - top) * max(0.0, 1.0 - 1.03 * sum(g["bones"]) / far_by)
-            out["legs"][key] = dict(kind=kind, top=top, foot=foot, tilt=tilt, far=bool(far), sit=t)
+                foot = foot - up * up * (3.0 - 2.0 * up) * (heel - top) * max(0.0, 1.0 - 1.03 * sum(g["bones"]) / far_by)
+            out["legs"][key] = dict(kind=kind, top=top, foot=foot, tilt=tilt, far=bool(far), sit=t, lift=float(GROUND + aside[1] - foot[1]))
         ta, tb = a["tail"], b["tail"]
         swing, curl = pose.get("tail", (0.0, 0.0))
         belly = _mix(np.array(a.get("belly", (*spine[2, :2], 0.0)), float), np.array(b.get("belly", (*spine[2, :2], 0.0)), float), t)
@@ -116,7 +117,8 @@ class Pet:
         fade = [leg["top"][1] + _mix(u, v, leg["sit"]) for u, v in zip(g["fade"], g.get("fade_sit", g["fade"]))] if into else None
         front = leg["kind"] == "front"
         if fade and not front and leg["sit"] > 0.5:                         # lúc ngồi, vòng đùi vuốt nhọn rồi hết ở đỉnh, không vòng xuống phía lưng
-            fade += [leg["top"][0] - 9.0, leg["top"][0] + 13.0]
+            late = 60.0 * (2.0 - 2.0 * leg["sit"])                          # vào dần theo lúc ngồi, không bật
+            fade += [leg["top"][0] - 9.0 - late, leg["top"][0] + 13.0 - late]
         u = np.linspace(0, 1, len(limb))                                    # chân trước: bóng hiện dần từ nách xuống; chân sau: chỉ ở mông và đùi, hết trước khuỷu
         much = np.r_[np.clip(u / 0.5, 0, 1) if front else np.clip(1.5 - u / 0.24, 0, 1), np.full(len(paw), float(front))]
         lean = (4.0, 0.0) if front else (_mix(4.0, 2.6, leg["sit"]), _mix(0.0, -3.4, leg["sit"]))
@@ -138,7 +140,7 @@ class Pet:
             else:
                 s.weld([into, name], (x0 - 75, y0 - 90, x0 + r, f[1] + 16), 14.0, self.pal[fur], lambda x, y: (x < at(y)) & (y < f[1] - _mix(20.0, -16.0, leg["sit"])), ink.LIMB, wipe=True)
                 if sock:                                                    # tô lại bàn chân trắng: chỗ vừa vuốt không được cắn màu lông vào nó
-                    s.zones["tat_lai"] = (s._clip(np.s_[:, :], [name]) & (s.rgb.sum(-1) > 330), np.s_[:, :])
+                    s.zones["tat_lai"] = (s._clip(np.s_[:, :], [name]) & ((s.rgb.sum(-1) > 330) | s._clip(np.s_[:, :], ["han_trong"])), np.s_[:, :])
                     s.blob(low + (0.0, 0.0, 1.0), colour, line=0, clip="tat_lai")
                 both = s._clip(np.s_[:, :], [into, name])                   # bóng đùi vẽ sau cùng, chỉ nằm sát viền ngoài, không vắt ngang qua thân lúc ngồi
                 y = np.arange(s.h)[:, None] / s.q + s.box[1]                # và thon dần tới kheo
