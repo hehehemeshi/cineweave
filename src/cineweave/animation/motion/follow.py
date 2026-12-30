@@ -62,7 +62,8 @@ def _tread(a, b, t):
     for n, late in TURN.items():
         (xa, ha, ra), (xb, hb, rb) = (q.get("feet", {}).get(n, (0.0, 0.0, 0.0)) for q in (a, b))
         pa, pb = (q.get("plant", {}).get(n, q.get("sit", 0.0)) for q in (a, b))
-        late, step = (0.25 + 0.7 * late, 0.4) if pb < pa else (late, 0.5)   # đứng dậy thì nhổm mông lên trước rồi mới lùi chân
+        late, step = (0.25 + 0.7 * late, 0.4) if pb < pa else (0.5 - late, 0.5) if pb > pa else (late, 0.5)
+        #                                 đứng dậy: nhổm mông trước rồi mới lùi chân. Ngồi xuống: chân sau bên kia đi trước, nấp sau chân bên này trước khi mông hạ
         v = min(1.0, max(0.0, (t - late) / step))
         u = smoother((v - 0.12) / 0.76)                                     # nhấc lên rồi mới đi, hạ xuống thẳng: không quệt trên đất
         far = abs(xb - xa) + (45.0 * abs(pb - pa) if n[0] == "h" else 0.0)  # ngồi xuống thì hai chân sau bước lên, hai chân trước đứng yên
