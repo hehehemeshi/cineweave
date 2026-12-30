@@ -20,7 +20,8 @@ to think. Do not edit any file of the project.
 2. Open every sheet in the folder, one by one, at full size:
    `1_toan_than` whole figure, `2_dau` head, `3_co_vai_nach` neck, shoulders, armpits, `4_ban_tay` hands, `4_ca_canh_tay` one
    whole arm per picture from neck to fingertips, `5_chan` legs and shoes, `6_dai_cheer` and `7_dai_wave` consecutive frames, `8_canh_ba_be_goc` beside the approved base children (the
-   subject is the first figure), `9_bong_den` silhouettes (same order).
+   subject is the first figure), `9_bong_den` silhouettes (same order), `10_cho_noi` the joins between two actions of a continuous
+   performance, six neighbouring pictures per join.
    For an animal the same regions read: `3` neck, collar and tail root, `4` paws, `5` four legs, `6_dai_walk` the walk cycle,
    `7_dai_happy` the hop; `co_vai` is where neck, legs and tail grow out of the trunk, `than_ao` is the trunk and its coat.
 3. Before judging, write down in one sentence who or what you see, as a parent who walks past the screen would. If an
@@ -55,7 +56,12 @@ to think. Do not edit any file of the project.
 5. Compare the subject with the base children in sheet 8: same line weight, ink colour, shading, size and drawing of the eyes,
    amount of detail. The set must look as if one person drew it.
 6. Walk through the frame strips in order. For each pair of neighbours ask: did a limb change thickness or length, did a hand
-   change size or shape, did a joint move, did a gap open, does anything pop? Then ask whether the pose itself is one a
+   change size or shape, did a joint move, did a gap open, does anything pop? Hair, bun, skirt, strings, ears and tail are meant to
+   trail behind a jump and settle after it: look whether they stay attached at the root, whether the ear, face or waist beside them is
+   dragged along, and whether their outline tears or changes thickness. In `10_cho_noi` the wrist turns and one hand drawing becomes
+   another, so the pictures in the middle may show a hand from the side with the fingers together, each for a sixtieth of a second:
+   that is not a fault by itself. A torn or jagged outline, a hole, spikes, a hand that comes off the cuff, swells or shrinks to a stump, or an
+   arm that is thicker or shorter than in the picture before is one. Then ask whether the pose itself is one a
    child, an adult or this animal could be in.
 7. Read `measure.json` if it is there and look at the exact frame of every failed check, including those marked `luu_y`; say
    whether the eye sees it. Never pass a region because the numbers are fine: most faults cannot be measured.

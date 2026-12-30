@@ -342,5 +342,86 @@ class TestCalibrate(unittest.TestCase):
             self.assertIn(r["region"], STANDARD["regions"], r["id"])
 
 
+class TestFollow(unittest.TestCase):
+    """Người dùng: "Giờ cần làm chuyển động mượt mà hơn thì sao": tóc, váy lay theo người, khớp sau trễ hơn khớp trước, các động tác nối liền."""
+
+    class Reed:
+        """Người que có một lọn tóc; thân chỉ dời lên xuống."""
+        meta = dict(axis_x=0.0, ground_y=100.0, joints=dict(root=[0, 50], neck=[0, 0]))
+        soft = [dict(name="toc", on="head", at=[0, -40], tip=[0, 0], hz=2.4, damp=0.3)]
+
+        def world(self, pose, p, on="body"):
+            import numpy as np
+            return np.asarray(p, float) + pose.get("offset", (0.0, 0.0)) + pose.get("body", (0.0, 0.0, 0.0))[:2]
+
+    def acts(self):
+        from cineweave.animation.motion import follow, puppet_actions
+        return follow, follow.limber(self.Reed(), puppet_actions.ACTIONS)
+
+    def test_hair_trails_a_jump_and_rests_when_the_body_rests(self):
+        import numpy as np
+        follow, acts = self.acts()
+        n = 240
+        y = [acts["cheer"][2](i / n)["sway"]["toc"][1] for i in range(n)]
+        self.assertGreater(max(y), 3.0, "người bật lên thì ngọn tóc phải tụt lại phía dưới")
+        self.assertLess(min(y), -3.0, "người rơi xuống thì ngọn tóc phải bay lên")
+        still = follow.Limber(self.Reed(), 2.0, lambda t: dict(offset=(0.0, 0.0)))
+        self.assertLess(np.abs(still(0.3)["sway"]["toc"]).max(), 1e-6)
+
+    def test_the_hand_arrives_after_the_elbow(self):
+        import math
+        import numpy as np
+        from cineweave.animation.motion import follow
+        fn = follow.Limber(self.Reed(), 2.0, lambda t: {"arm_l": {k: 30.0 * math.sin(2 * math.pi * t) for k in ("up", "elbow", "hand")}})
+        rows = [fn(i / 480)["arm_l"] for i in range(480)]
+        when = [int(np.argmax([r[k] for r in rows])) for k in ("up", "elbow", "hand")]
+        self.assertTrue(120 < when[0] < when[1] < when[2], when)
+
+    def test_a_continuous_show_has_no_seam(self):
+        import numpy as np
+        from cineweave.animation.motion import adult_actions, follow, puppet_actions
+        flat = lambda v: np.concatenate([flat(v[k]) if isinstance(v, dict) else flat(k) for k in (sorted(v) if isinstance(v, dict) else v)]) if isinstance(v, (dict, tuple, list)) else np.array([0.0 if v is None or isinstance(v, str) else float(v)])
+        want = ("head", "arm_l", "arm_r", "sway")
+        clean = lambda pose: {k: {a: b for a, b in pose[k].items() if a not in ("palm", "to", "morph", "front")} if isinstance(pose[k], dict) else pose[k] for k in want if k in pose}
+        for mod in (adult_actions, puppet_actions):
+            fn = follow.perform(self.Reed(), mod.ACTIONS, mod.SHOW, 12.0, loop=True, blend=mod.BLEND)[2]
+            v = np.array([flat(clean(fn(i / 2880))) for i in range(2880)])
+            acc = np.roll(v, -1, 0) - 2 * v + np.roll(v, 1, 0)
+            jump = np.abs(np.roll(acc, -1, 0) - acc).max(0) / np.maximum(np.abs(acc).max(0), 1e-3)
+            self.assertLess(jump.max(), 0.4, f"{mod.__name__}: gia tốc đổi đột ngột ở một chỗ nối")
+
+    def test_a_hand_turns_into_another_without_claws_or_holes(self):
+        import numpy as np
+        from cineweave.animation.character import hands
+        from scipy import ndimage
+        x, y = np.meshgrid(np.arange(-20, 24, 0.125), np.arange(1, 34, 0.125))
+        for a, b in (("down", "up"), ("up", "hip"), ("hip", "down")):
+            size = [float((hands.hand(a, 8, b, w)(x, y)[0] < 0).sum()) for w in (0.0, 1.0)]
+            last = None
+            for w in np.linspace(0.0, 1.0, 17):
+                skin = hands.hand(a, 8, b, w)(x, y)[0] < 0
+                if 0.1 < w < 0.9:
+                    self.assertEqual(ndimage.label(skin)[1], 1, f"{a}-{b} {w}: bàn tay rời mảnh")
+                    self.assertTrue((ndimage.binary_fill_holes(skin) == skin).all(), f"{a}-{b} {w}: bàn tay thủng")
+                    round_tip = ndimage.binary_opening(skin, np.hypot(*np.mgrid[-5:6, -5:6]) <= 5)
+                    self.assertLess((skin & ~round_tip).sum() / skin.sum(), 0.03, f"{a}-{b} {w}: có mẩu nhọn")
+                self.assertGreater(skin.sum(), 0.75 * min(size), f"{a}-{b} {w}: bàn tay teo lại giữa chừng")
+                if last is not None:
+                    self.assertLess(np.logical_xor(skin, last).sum() / min(size), 0.45, f"{a}-{b} {w}: đổi hình đột ngột")
+                last = skin
+
+    def test_a_dog_that_slows_down_does_not_slide(self):
+        from cineweave.animation.motion import pet_actions
+        gait, left = pet_actions.come_in(3.6)
+        for i in range(0, 1080):
+            s, d = i / 300.0, 1 / 300.0
+            one, two = gait(s)["feet"], gait(s + d)["feet"]
+            for n in one:
+                if one[n][1] == 0.0 and two[n][1] == 0.0:                   # chân đang trụ: đứng yên trên nền
+                    self.assertAlmostEqual(one[n][0] - left(s), two[n][0] - left(s + d), delta=0.02, msg=f"{n} trượt ở giây {s:.2f}")
+        self.assertAlmostEqual(left(3.6), 0.0, places=6)
+        self.assertTrue(all(up < 0.5 for _, up, _ in gait(3.6)["feet"].values()), "dừng lại thì bốn chân phải ở trên đất")
+
+
 if __name__ == "__main__":
     unittest.main()

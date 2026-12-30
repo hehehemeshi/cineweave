@@ -123,7 +123,8 @@ From the repository root with `.venv/bin/python`:
 4. Fresh `art-critic`, `record`, `gate`: see the skill `art-eval`.
 5. Gate open: `tools/animation/puppet_actions.py <id>` exports the action strips and a preview at 60 fps (`FPS` in `motion/puppet_actions.py`; the user
    asked for it, do not go below). Send it to the user; only they approve.
-6. Several characters done: `tools/animation/cast_preview.py [ids] [--still]` puts them side by side at one scale (picture and 10 s video).
+6. Several characters done: `tools/animation/cast_preview.py [ids] [--still]` puts them side by side at one scale (picture and a 12 s video in one take;
+   `--at 1.5 8.2` draws only those seconds, to look before the long render).
 7. Write their verdict down with `art_eval.py verdict`.
 
 ## Motion
@@ -131,6 +132,12 @@ From the repository root with `.venv/bin/python`:
 Write a new action as smooth curves over one cycle: sines, or `flow(t, keys)` from `motion/puppet_actions.py`, which rounds every key. No `if t < ...`
 branches and no ease that stops at each key: that is what "chưa mượt" meant. Forearm follows upper arm, hand follows forearm. A longer
 arm needs a longer cycle, or the hand jumps too far between two frames. The gate measures all of it (`step`, `kink`, `fps`).
+
+Then `motion/follow.py` makes it soft, for every action of every character, through `puppet_build.character()`: shoulder first, elbow later, hand last;
+hair, skirt, strings, ears and tail swing after the body. Do not write that swing into the action by hand. A new character with anything that
+hangs (hair, bun, ponytail, skirt, scarf, strings, earrings) needs it listed under `"sway"` in its record, or the gate closes on `phan_mem_lay`: 60
+frames a second of a doll glued together still looked stiff to the user. Strand: `at` root, `tip`, `poly` region, `fade`; skirt: `rows` waist to hem. A new
+action also goes into `SHOW`, the 12 s take that joins the actions; its joins are where hands change shape, see sheet `10_cho_noi`.
 
 ## Limits
 

@@ -17,6 +17,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+from cineweave.animation.character import hands
+
 LUM = np.array([0.299, 0.587, 0.114])
 
 
@@ -296,7 +298,7 @@ def build(spec, sources, out_dir=None):
     parts = {n: _bleed(p) for n, p in parts.items()}
     meta = dict(id=spec["id"], scale=k, margin=margin, size=list(next(iter(hi.values())).shape[1::-1]), axis_x=spec["axis_x"],
                 ground_y=spec["ground_y"], joints=spec["joints"], order=spec["order"], arms=spec.get("arms", {}),
-                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"), leg_knee=spec.get("leg_knee"), swing_top=spec.get("swing_top", 1.0),
+                front_from=spec.get("front_from", 0.6), arm_shape=spec.get("arm_shape", {}), leg_soft=spec.get("leg_soft"), leg_knee=spec.get("leg_knee"), swing_top=spec.get("swing_top", 1.0), **({"sway": spec["sway"]} if "sway" in spec else {}),
                 parts={n: {key: v for key, v in p.items() if key in ("pivot", "parent", "mirror_of", "bend")} for n, p in spec["parts"].items()})
     pack = dict(meta=meta, parts=parts)
     return save(pack, out_dir) if out_dir else pack
@@ -392,11 +394,15 @@ class Puppet:
         offset    (dx, dy)        dời cả người (nhảy lên: dy âm)
         squash    (sx, sy)        co giãn cả người quanh điểm chạm đất
         body      (dx, dy, góc)   dời và nghiêng thân trên (thân, đầu, tay) quanh hông; chân đứng yên
+        bend, breath              lưng uốn: vai lệch ngang bao nhiêu so với hông; ngực nâng: vai nhô lên bao nhiêu (hông đứng yên, thân cong đều ở giữa)
         head      (góc, dx, dy)   nghiêng đầu quanh cổ, dời đầu
+        sway      {tên: (dx, dy)} ngọn của các phần mềm (tóc bím, búi tóc, gấu váy, dây áo) lệch bao nhiêu; phần nào mềm thì hồ sơ ghi ở "sway",
+                          số lệch do cineweave.animation.motion.follow tính từ chuyển động của người
         arm_l, arm_r  dict(swing=0..1, rot=, bend=, hand=) hoặc None nếu thân vẽ sẵn cả tay. swing: 0 = tay buông như hình
                           vẽ, 1 = tay giơ như hình vẽ, ở giữa là dáng nắn dần giữa hai hình. rot, bend, hand: góc thêm ở
                           vai, khuỷu, cổ tay; dương = đưa lên, tính như nhau cho cả hai tay. palm="up"/"down": giữ một hình
-                          bàn tay (xoè / khép) suốt động tác, thay vì tự đổi hình khi tay ngang vai. turn=0..1: cổ tay xoay nghiêng, bàn tay hẹp lại (1 = lúc đổi hình)
+                          bàn tay (xoè / khép) suốt động tác, thay vì tự đổi hình khi tay ngang vai. turn=0..1: cổ tay xoay nghiêng, bàn tay hẹp lại (1 = lúc đổi hình).
+                          to, morph=0..1: đang hoá từ bàn tay palm sang bàn tay to (motion.follow.mix dùng lúc nối hai động tác)
         leg_l, leg_r  góc xoay quanh hông, hoặc dict(rot=..., lift=nhấc bàn chân lên bao nhiêu)
         body_art  tên bộ phận thân dùng thay (ví dụ thân vẽ sẵn dáng chống hông)
 
@@ -417,7 +423,8 @@ class Puppet:
         self.k, self.margin = self.meta["scale"], self.meta["margin"]
         self.W, self.H = self.meta["size"]
         self._img = {n: Image.fromarray(p, "RGBA") for n, p in self.parts.items()}
-        self._box = {}
+        self._edge = {}
+        self._box, self._give = {}, {}
         for n, p in self.parts.items():
             self._box[n] = self._bounds(p)
 
@@ -425,6 +432,63 @@ class Puppet:
     def _bounds(p):
         rows, cols = np.where(p[..., 3].any(1))[0], np.where(p[..., 3].any(0))[0]
         return (cols[0] - 2, cols[-1] + 2, rows[0] - 2, rows[-1] + 2) if len(rows) else (0, 0, 0, 0)
+
+    @property
+    def soft(self):
+        """Các phần mềm của nhân vật (hồ sơ, khoá "sway"): [{"name", "on": "head" | "body", ...}].
+
+        Lọn tóc, dây áo, khuyên tai: "at" gốc, "tip" ngọn, "poly" vùng của nó, "fade" ra ngoài vùng bao nhiêu điểm thì hết lay.
+        Váy: "rows" [y bắt đầu mềm, y gấu váy], "flare" gấu xoè ra bao nhiêu khi nó bốc lên một điểm.
+        Còn "hz", "damp", "much", "most", "hang", "out" là số của con lắc, xem motion/follow.py."""
+        return self.meta.get("sway") or []
+
+    def _loose(self, q):
+        """Độ mềm 0..1 của một phần, trên lưới một điểm mỗi đơn vị của tờ mẫu (tính một lần)."""
+        if q["name"] not in self._give:
+            w, h = (int(v / self.k) + 2 for v in (self.W, self.H))
+            X, Y = np.meshgrid(np.arange(w) - self.margin, np.arange(h) - self.margin)
+            if "rows" in q:
+                y0, y1 = q["rows"]
+                give = np.clip((Y - y0) / (y1 - y0), 0.0, 1.1) ** 1.5
+            else:
+                at, way = np.array(q["at"], float), np.array(q["tip"], float) - q["at"]
+                along = ((X - at[0]) * way[0] + (Y - at[1]) * way[1]) / (way @ way)
+                im = Image.new("L", (w, h), 0)
+                ImageDraw.Draw(im).polygon([(x + self.margin, y + self.margin) for x, y in q["poly"]], fill=255)
+                away = ndimage.distance_transform_edt(np.asarray(im) == 0)
+                give = np.clip(along, 0.0, 1.1) ** 1.5 * (1.0 - _smoothstep(away, 0.0, q.get("fade", 10.0)))
+            self._give[q["name"]] = give.astype(np.float32)
+        return self._give[q["name"]]
+
+    def _swaying(self, on, pose, inv):
+        """Thêm phần đung đưa vào phép biến đổi ngược của đầu hoặc thân: điểm càng gần ngọn càng lệch theo "sway" của tư thế."""
+        got = [(q, pose["sway"][q["name"]]) for q in self.soft if q["on"] == on and q["name"] in (pose.get("sway") or {})]
+        if not got:
+            return inv
+
+        def bent(p):
+            p, k = inv(p), self.k
+            x, y = p[..., 0] / k - self.margin, p[..., 1] / k - self.margin
+            dx, dy = np.zeros(x.shape), np.zeros(x.shape)
+            for q, (sx, sy) in got:
+                w = ndimage.map_coordinates(self._loose(q), [y + self.margin, x + self.margin], order=1, mode="nearest")
+                dx += w * (sx - sy * q.get("flare", 0.0) * (x - self.meta["axis_x"]) / 60.0)
+                dy += w * sy
+            return p - np.stack([dx, dy], -1) * k
+        return bent
+
+    def world(self, pose, p, on="body"):
+        """Một điểm của thân hoặc đầu (toạ độ tờ mẫu) nằm ở đâu, cũng theo toạ độ tờ mẫu, trong một tư thế."""
+        J, p = self.meta["joints"], np.asarray(p, float)
+        root, neck = (np.array(J[n], float) for n in ("root", "neck"))
+        if on == "head":
+            rot, dx, dy = pose.get("head", (0.0, 0.0, 0.0))
+            p = _rot(p, neck, rot) + (dx, dy)
+        w = float(_smoothstep(root[1] - p[1], 0.0, root[1] - neck[1]))
+        dx, dy, rot = pose.get("body", (0.0, 0.0, 0.0))
+        p = _rot(p + (pose.get("bend", 0.0) * w, -pose.get("breath", 0.0) * w), root, rot) + (dx, dy)
+        ground = np.array([root[0], self.meta["ground_y"]])
+        return ground + (p - ground) * pose.get("squash", (1.0, 1.0)) + pose.get("offset", (0.0, 0.0))
 
     def _pt(self, p):
         return (np.asarray(p, float) + self.margin) * self.k
@@ -469,10 +533,22 @@ class Puppet:
             p = p - off
             return np.stack([ground[0] + (p[..., 0] - ground[0]) / sqx, ground[1] + (p[..., 1] - ground[1]) / sqy], -1)
 
+        lean, rise = pose.get("bend", 0.0) * k, pose.get("breath", 0.0) * k
+        spine = lambda y: _smoothstep(root[1] - y, 0.0, root[1] - J("neck")[1])                          # 0 ở hông, 1 từ cổ trở lên
+
         def body_inv(p):                                                    # ... -> trước khi dời và nghiêng thân trên
-            return _rot(all_inv(p) - shift, root, -brot)
+            p = _rot(all_inv(p) - shift, root, -brot)
+            if lean or rise:
+                y = p[..., 1]
+                for _ in range(5):
+                    y = p[..., 1] + rise * spine(y)
+                p = np.stack([p[..., 0] - lean * spine(y), y], -1)
+            return p
 
         def fwd(p):                                                         # trước -> đích, ngược của body_inv
+            if lean or rise:
+                w = spine(p[..., 1])
+                p = np.stack([p[..., 0] + lean * w, p[..., 1] - rise * w], -1)
             p = _rot(p, root, brot) + shift
             return np.stack([ground[0] + (p[..., 0] - ground[0]) * sqx, ground[1] + (p[..., 1] - ground[1]) * sqy], -1) + off
 
@@ -498,10 +574,10 @@ class Puppet:
         out, shapes = {}, {}
         hrot, hdx, hdy = pose.get("head", (0.0, 0.0, 0.0))
         neck = J("neck")
-        out["head"] = ("head", lambda p: _rot(body_inv(p) - np.array([hdx, hdy]) * k, neck, -hrot))
+        out["head"] = ("head", self._swaying("head", pose, lambda p: _rot(body_inv(p) - np.array([hdx, hdy]) * k, neck, -hrot)))
         out["head_back"] = ("head_back", out["head"][1])                    # tóc dài, tai sau: đi theo đầu nhưng nằm sau thân
         art = pose.get("body_art", "body")
-        out["body"] = (art if art in self.parts else "body", body_inv)
+        out["body"] = (art if art in self.parts else "body", self._swaying("body", pose, body_inv))
         if "tail" in self.meta["joints"]:                                   # đuôi: gốc đi theo thân, ngoe nguẩy quanh gốc, càng về chóp càng cong
             hub, wag, size = J("tail"), pose.get("tail", 0.0), float(self.meta.get("tail_len", 60.0)) * k
 
@@ -529,11 +605,11 @@ class Puppet:
                 for side, a in shapes.items():
                     if key == "arms_front" and not a["front"]:              # tay buông không bao giờ đè lên thân hay đầu
                         continue
-                    done.append((f"hand_{side}", _paint(self._img[f"hand_{a['hand_art']}_{side}"], fwd(a["hand_dst"]), a["hand_src"], size=(self.W, self.H))))
+                    done.append((f"hand_{side}", _paint(a["hand_img"]() if a["hand_img"] else self._img[f"hand_{a['hand_art']}_{side}"], fwd(a["hand_dst"]), a["hand_src"], size=(self.W, self.H))))
                     u_from = self.meta.get("front_from", 0.6) if key == "arms_front" else None
                     done.append((f"sleeve_{side}", _paint(self._img[f"sleeve_{a['art']}_{side}"], fwd(a["dst"]), a["src"], a["u"], u_from, (self.W, self.H))))
             elif key in out and out[key][0] in self.parts:
-                bent = key.startswith("leg") and (self.meta.get("leg_knee") or self.meta.get("leg_soft"))
+                bent = key.startswith("leg") and (self.meta.get("leg_knee") or self.meta.get("leg_soft")) or pose.get("sway") and any(q["on"] in key for q in self.soft)
                 done.append((key, self._warp(*out[key], step=10 if bent else 24)))                        # ống quần uốn cong: lưới dày hơn để viền không gãy khúc
             done += [(name, self._warp(art, body_inv)) for name, art in drawn.get(key, [])]
         return done
@@ -562,7 +638,7 @@ class Puppet:
             i = o + v * ndimage.gaussian_filter1d(f, 2.0, mode="nearest")[:, None]
         return [o, i]
 
-    def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0, palm=None, turn=0.0):
+    def arm(self, side, swing=0.0, rot=0.0, bend=0.0, hand=0.0, palm=None, turn=0.0, to=None, morph=0.0):
         """Lưới của một cánh tay ở một tư thế: mỗi điểm lưới nằm ở đâu trên khung hình (dst) và trên hình vẽ (src)."""
         arms, ax = self.meta["arms"], self.meta["axis_x"]
         swing = swing * self.meta.get("swing_top", 1.0)                     # giơ hết cỡ thì dừng ở đâu: thấp hơn hình vẽ một chút để ngón cái không đè lên tai
@@ -573,8 +649,10 @@ class Puppet:
             return np.stack([2 * ax - p[..., 0], p[..., 1]], -1)
 
         def edges(art):
-            e = sleeve_edges(arms[art], rows)
-            return [flip(x) for x in e] if arms[art]["side"] == "r" else e
+            if art not in self._edge:                                       # hai mép của hình vẽ gốc không đổi theo tư thế: tính một lần
+                e = sleeve_edges(arms[art], rows)
+                self._edge[art] = [flip(x) for x in e] if arms[art]["side"] == "r" else e
+            return self._edge[art]
 
         # 1. nắn giữa hai hình: từng điểm mép đi theo cung tròn quanh vai (góc và bán kính nội suy riêng) nên tay không ngắn lại giữa chừng
         c = np.asarray(self.meta["joints"]["shoulder_l"], float)
@@ -618,9 +696,46 @@ class Puppet:
         slim = 1.0 - (1.0 - wide) * _smoothstep(g[..., 1:], 0.0, 14.0)                         # chỉ hẹp phần bàn tay, chỗ chui vào cổ áo giữ nguyên bề rộng
         place = lambda m, x, zx, zy: m + zx * g[..., :1] * x + zy * g[..., 1:] * np.array([-x[1], x[0]])
         out = lambda p: (flip(p) if side == "r" else p) * self.k + self.margin * self.k
-        return dict(art=art, hand_art=hand_art, front=swing >= self.HAND_SPLIT, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
+        size = lambda name, w: (1.0 + 0.5 * (w1 / w - 1.0)) * shape.get("hand", {}).get(name, 1.0)
+        mid = None
+        if to and to != hand_art and 0.0 < morph < 1.0:                      # đang đổi bàn tay: vẽ hình ở giữa ngay trên khung của cổ tay
+            def mid():                                                      # chỉ vẽ khi cần tới hình: phép đo bộ xương gọi arm() hàng nghìn lần
+                fine = np.stack(np.meshgrid(*[np.arange(round(140 * self.k)) / self.k - 70.0] * 2, indexing="xy"), -1)
+                fine[..., :1] /= 1.0 - 0.2 * math.sin(math.pi * morph) ** 2 * _smoothstep(fine[..., 1:], 0.0, 14.0)
+                look = []
+                for name in (hand_art, to):
+                    m, x, w = frame(edges(name))
+                    look.append((f"hand_{name}_{side}", out(m + (fine[..., :1] * x + fine[..., 1:] * np.array([-x[1], x[0]])) / size(name, w))))
+                return self._hand_between(look, morph)
+            long = slim = k1 = 1.0
+        return dict(art=art, hand_art=hand_art, hand_img=mid, front=swing >= self.HAND_SPLIT, u=np.concatenate([[-0.1], rows]), src=out(grid(edges(art), bow[art])),
                     dst=out(grid(dst, bow["down"] + (bow["up"] - bow["down"]) * swing)),
-                    hand_src=out(place(m0, x0, 1.0, 1.0)), hand_dst=out(place(m1 - 1.2 * np.array([-x1[1], x1[0]]) * min(swing, 1.0), x1, k1 * slim, k1 * long)))
+                    hand_src=out(place(m0, x0, 1.0, 1.0)) if mid is None else (g + 70.0) * self.k, hand_dst=out(place(m1 - 1.2 * np.array([-x1[1], x1[0]]) * min(swing, 1.0), x1, k1 * slim, k1 * long)))
+
+    def _hand_between(self, look, w):
+        """Ảnh bàn tay cắt sẵn đang hoá sang hình khác. look: [(tên ảnh, điểm lấy màu cho từng điểm của khung cổ tay)...] của hai bàn tay. Viền da đi như
+        bàn tay người lớn (hands.between), màu da và nét viền lấy từ chính hai ảnh."""
+        k, far = self.k, ndimage.distance_transform_edt
+        unit = max(1.0, 0.8 * k)                                            # điểm cho mỗi đơn vị của hands: bàn tay bé dài khoảng 24 điểm ảnh gốc
+        skins, tones, lines = [], [], []
+        for name, at in look:
+            im = self.parts[name].astype(np.float32)
+            rgb = np.stack([ndimage.map_coordinates(im[..., c], [at[..., 1], at[..., 0]], order=1) for c in range(4)], -1)
+            tone = np.median(im[(im[..., 3] > 250) & (im[..., 0] > 200)][:, :3], axis=0)
+            skin = (rgb[..., 3] > 127) & (rgb[..., 0] > 0.62 * tone[0])
+            seen, _ = ndimage.label(skin)                                   # bỏ vài đốm sáng lẻ trong nét viền
+            big = np.bincount(seen.ravel())[1:] > (1.6 * k) ** 2 if skin.any() else np.zeros(0, bool)
+            skin = ndimage.binary_fill_holes(np.concatenate([[False], big])[seen])
+            skins.append((np.where(skin, 0.5 - far(skin), far(~skin) - 0.5) / unit).astype(np.float32))
+            tones.append(tone)
+            lines.append(np.median(im[(im[..., 3] > 250) & (im[..., 0] < 120)][:, :3], axis=0))
+        d = hands.between(*skins, w, unit) * unit
+        ink_w = 2.6 * k                                                     # nét viền tay của ba bé
+        out = np.zeros((*d.shape, 4), np.float32)
+        cover = np.clip(0.5 - d, 0, 1)[..., None]
+        out[..., :3] = (lines[0] * (1 - w) + lines[1] * w) * (1 - cover) + (tones[0] * (1 - w) + tones[1] * w) * cover
+        out[..., 3] = 255.0 * np.clip(0.5 - (d - ink_w), 0, 1)
+        return Image.fromarray(np.rint(out).astype(np.uint8), "RGBA")
 
     def render(self, pose=None, height=None, bg=None):
         """Một khung hình RGBA (hoặc RGB trên nền bg). height: chiều cao ảnh trả về, mặc định cỡ dựng."""

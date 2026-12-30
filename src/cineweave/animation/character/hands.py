@@ -76,12 +76,40 @@ def _stroke(path, widths, q):
 
 
 @lru_cache(maxsize=None)
-def hand(name, q):
-    """Hàm (x, y) -> khoảng cách tới viền da, tới mép mảng bóng, tới nét trong lòng bàn tay (đơn vị của bàn tay)."""
+def _fields(name, q):
+    """Ba trường khoảng cách của một bàn tay trên lưới BOX: viền da, mép mảng bóng, nét trong tay."""
     art = HANDS[name]
     skin = _signed([ink.curve(p, step=0.3) for p in [art["skin"]] + art.get("more", [])], q)
     shade = _signed([ink.curve(art["shade"], step=0.3)], q)
     line = np.min([_stroke(p, w, q) for p, w in art["lines"]] or [np.full(skin.shape, 99.0, np.float32)], axis=0)
+    return skin, shade, line
+
+
+def between(a, b, w, q):
+    """Viền da giữa hai bàn tay (hai trường khoảng cách, q điểm mỗi đơn vị), lúc cổ tay xoay: đi dần từ a sang b, càng ở giữa càng khép tròn lại như bàn tay
+    nhìn nghiêng. Trộn thẳng hai viền thì ngón này gặp kẽ kia, đầu ngón thành nhọn như móng vuốt."""
+    mid = float(np.sin(np.pi * w))
+    far = ndimage.distance_transform_edt
+    skin = ndimage.gaussian_filter(a * (1.0 - w) + b * w, 1.8 * mid * q)
+    wide = 3.2 * mid * q                                                    # khép kẽ hẹp, rồi mài đầu nhọn
+    shape = np.pad(skin < 0.0, 40)
+    shape = ndimage.binary_fill_holes(far(far(~shape) < wide) >= wide) if wide > 1.0 else shape
+    core = far(shape) > 1.15 * wide
+    shape = far(~core) <= 1.15 * wide if wide > 1.0 and core.any() else shape
+    out = (np.where(shape, 0.5 - far(shape), far(~shape) - 0.5) / q)[40:-40, 40:-40]
+    return ndimage.gaussian_filter(out, 0.5).astype(np.float32)
+
+
+@lru_cache(maxsize=64)
+def _between(a, b, w, q):
+    A, B = _fields(a, q), _fields(b, q)
+    return between(A[0], B[0], w, q), A[1] * (1.0 - w) + B[1] * w, np.minimum(A[2] + 9.0 * w, B[2] + 9.0 * (1.0 - w))         # nét trong tay mảnh dần rồi hết, nét của hình kia hiện dần
+
+
+def hand(name, q, to=None, w=0.0):
+    """Hàm (x, y) -> khoảng cách tới viền da, tới mép mảng bóng, tới nét trong lòng bàn tay (đơn vị của bàn tay). to, w: đang hoá sang hình khác, w từ 0 tới 1."""
+    w = round(w * 48) / 48.0
+    skin, shade, line = _fields(name, q) if to is None or w <= 0.0 else _fields(to, q) if w >= 1.0 else _between(name, to, w, q)
 
     def at(x, y):
         x, y = np.broadcast_arrays(x, y)

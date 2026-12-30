@@ -164,5 +164,8 @@
   "hand_down_r": {"mirror_of": "hand_down_l"},
   "sleeve_up_l": {"mirror_of": "sleeve_up_r"},
   "hand_up_l": {"mirror_of": "hand_up_r"}
- }
+ },
+ "sway": [
+  {"name": "toc", "on": "head", "at": [150, 62], "tip": [165, 8], "poly": [[60, 20], [120, 2], [205, 2], [215, 50], [190, 45], [100, 45], [70, 50]], "fade": 26, "hz": 3.2, "damp": 0.32, "much": 0.8, "most": 6, "hang": 0}
+ ]
 }

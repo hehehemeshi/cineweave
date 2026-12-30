@@ -186,4 +186,7 @@ def derive(record, load_base):
         parts["head_back"] = _place(_sheet(d["head_back"], pal, *view), HEAD_BOX, meta)
         meta["order"].insert(0, "head_back")
     meta["parts"] = {n: meta["parts"].get(n, {}) for n in parts}
+    meta.pop("sway", None)                                                  # phần mềm là của riêng từng người: tóc, váy của nhân vật gốc không đi theo
+    if record.get("sway"):
+        meta["sway"] = copy.deepcopy(record["sway"])
     return dict(meta=meta, parts=parts)

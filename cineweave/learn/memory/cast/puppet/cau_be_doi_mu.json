@@ -188,5 +188,9 @@
   "hand_down_r": {"mirror_of": "hand_down_l"},
   "sleeve_up_l": {"mirror_of": "sleeve_up_r"},
   "hand_up_l": {"mirror_of": "hand_up_r"}
- }
+ },
+ "sway": [
+  {"name": "day_l", "on": "body", "at": [124, 200], "tip": [122, 232], "poly": [[118, 200], [128, 200], [128, 234], [116, 234]], "fade": 5, "hz": 2.6, "damp": 0.25, "much": 0.9, "most": 5, "hang": 0.5},
+  {"name": "day_r", "on": "body", "at": [149, 200], "tip": [151, 232], "poly": [[145, 200], [155, 200], [157, 234], [145, 234]], "fade": 5, "hz": 2.6, "damp": 0.25, "much": 0.9, "most": 5, "hang": 0.5}
+ ]
 }

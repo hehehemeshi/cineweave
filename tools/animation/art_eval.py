@@ -33,7 +33,7 @@ STANDARD = LEARN / "memory" / "art_standard.json"
 CASES = LEARN / "memory" / "art_cases.json"
 FPS = 12
 PAPER = (246, 237, 219)
-NAMES = ("idle", "wave", "cheer", "hips")
+NAMES = ("idle", "wave", "cheer", "hips")                                   # cộng "show": màn diễn nối liền các động tác
 _P = {}
 
 
@@ -52,8 +52,8 @@ def subject(cid, code=None):
     else:
         sys.path.insert(0, str(HERE.parent))
         import puppet_build
-        p, acts, _ = puppet_build.character(cid)
-        return p, acts if "pet" in p.meta else {n: acts[n] for n in NAMES}
+        p, acts, more = puppet_build.character(cid)
+        return p, dict(acts if "pet" in p.meta else {n: acts[n] for n in NAMES}, show=more["show"])
     from PIL import Image
 
     from cineweave.animation.character import puppet
@@ -72,11 +72,18 @@ def subject(cid, code=None):
             src[n].paste(img.crop((x0, y0, min(x1, img.width), min(y1, img.height))), (0, 0))
         return puppet.build(spec, src)
     pack = old_pack(cid)
+    from cineweave.animation.motion import puppet_actions as moves
     if "upper" in pack["meta"]:
         from cineweave.animation.character import upper
-        from cineweave.animation.motion.adult_actions import ACTIONS
-        return upper.figure(pack), {n: ACTIONS[n] for n in NAMES}
-    return puppet.Puppet(pack), {n: ACTIONS[n] for n in NAMES if n in ACTIONS}
+        from cineweave.animation.motion import adult_actions as moves
+        p = upper.figure(pack)
+    else:
+        p = puppet.Puppet(pack)
+    acts = {n: moves.ACTIONS[n] for n in NAMES if n in moves.ACTIONS}
+    if hasattr(moves, "SHOW"):                                              # từ bản có lớp chuyển động theo sau
+        from cineweave.animation.motion import follow
+        acts = dict(follow.limber(p, acts), show=follow.perform(p, moves.ACTIONS, moves.SHOW, 12.0, loop=True, blend=moves.BLEND))
+    return p, acts
 
 
 def rate(code=None):
@@ -91,8 +98,9 @@ def fingerprint(p):
     h = hashlib.sha256(json.dumps(p.meta, sort_keys=True).encode())
     for n in sorted(p.parts):
         h.update(n.encode() + p.parts[n].tobytes())
-    grown = ("character/upper.py", "character/hands.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
-    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py") if "pet" in p.meta else ("character/puppet.py", "motion/puppet_actions.py", *grown):
+    grown = ("character/upper.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
+    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py", "motion/puppet_actions.py", "motion/follow.py") if "pet" in p.meta else (
+            "character/puppet.py", "character/hands.py", "motion/puppet_actions.py", "motion/follow.py", *grown):
         h.update((REPO / "src/cineweave/animation" / f).read_bytes())
     return h.hexdigest()[:16]
 
@@ -125,7 +133,12 @@ def _run(work, jobs):
 
 
 def _times(acts, fps=FPS):
-    return [(n, i / round(acts[n][1] * fps)) for n in acts for i in range(round(acts[n][1] * fps))]
+    """Các khung được vẽ. Màn diễn liền chỉ vẽ quanh các chỗ nối: khúc giữa đã soi ở từng động tác, đường đi của cả màn thì flow() đo đủ mọi khung."""
+    out = []
+    for n, (_, seconds, fn) in acts.items():
+        joins = getattr(fn, "joins", None)
+        out += [(n, i / round(seconds * fps)) for i in range(round(seconds * fps)) if joins is None or any(a - 0.2 <= i / fps <= a + b + 0.2 for a, b in joins)]
+    return out
 
 
 def out_dir(name):
@@ -161,10 +174,10 @@ def measure(cid, name, code=None, kind=None, quiet=False, ready=None):
     _P.update(p=p, acts=acts, ac=ac)
     jobs = _times(acts)
     got = ready[2] if ready else _run(_measure, jobs)
-    frames = {n: [f for f, j in zip(got, jobs) if j[0] == n] for n in acts}
+    frames = {n: [dict(f, _t=j[1] * acts[n][1]) for f, j in zip(got, jobs) if j[0] == n] for n in acts}
     std = json.loads(STANDARD.read_text())
     kind = kind or kind_of(cid)
-    still = ac.still(p, acts["idle"][2](0.0))
+    still = dict(ac.still(p, acts["idle"][2](0.0)), show=int("show" in acts))
     if "pet" not in p.meta:
         pose = lambda n, t: acts[n if n in acts else "idle"][2](t)
         still.update(ac.anatomy(p, dict(idle=pose("idle", 0.0), wave=pose("wave", 0.1), wave2=pose("wave", 0.6), hips=pose("hips", 0.25))))
@@ -188,7 +201,7 @@ def sheets(cid, name, code=None, ready=None):
     p, acts = ready[:2] if ready else subject(cid, code)
     _P.update(p=p, acts=acts)
     d = out_dir(name)
-    for f in d.glob("[0-9]_*.png"):                                         # tờ của bản cũ không được lẫn vào
+    for f in [*d.glob("[0-9]_*.png"), *d.glob("10_*.png")]:                                         # tờ của bản cũ không được lẫn vào
         f.unlink()
     jobs = _times(acts)
     got = dict(zip(jobs, ready[2] if ready else _run(_render, jobs)))
@@ -221,6 +234,11 @@ def sheets(cid, name, code=None, ready=None):
         q.paste(paper(im), (-box[0], -box[1]))
         return q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS)
 
+    if "show" in acts:                                                      # chỗ nối hai động tác, nơi bàn tay đổi hình và dễ giật nhất: sáu khung giữa mỗi chỗ nối
+        near = [("show", (a + b * (0.3 + 0.08 * i)) / acts["show"][1]) for a, b in acts["show"][2].joins for i in range(6)]
+        top = 0.24 if "pet" in p.meta else 0.0
+        cells = [(f"{t * acts['show'][1]:.2f}s", paper(im.crop((0, int(im.height * top), im.width, im.height)))) for (_, t), im in zip(near, _run(_render, near))]
+        grid([(t, small(im, 520 if top else 760)) for t, im in cells], 6, "10_cho_noi.png")
     pick = lambda n, qs: [(f"{n} {int(q * len(seq[n]))}", seq[n][int(q * len(seq[n]))]) for q in qs]
     rest = seq["idle"][0]
     if "pet" in p.meta:

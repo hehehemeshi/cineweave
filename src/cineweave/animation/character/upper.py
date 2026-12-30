@@ -20,6 +20,7 @@ Tư thế một tay (góc tính bằng độ):
     elbow   cẳng tay gập thêm so với bắp tay: dương = gập lên, âm = gập vào phía thân
     hand    cổ tay gập thêm, cùng chiều với elbow
     palm    bàn tay nào: "down" buông, "up" xoè, "hip" nắm hờ trên hông (character.hands); giữ một hình suốt động tác
+    to, morph    đang chuyển động tác: bàn tay hoá dần sang hình "to", morph 0..1, và hẹp lại ở giữa như cổ tay xoay (motion.follow.mix)
     front   true: cẳng tay và bàn tay nằm trước thân áo
 """
 import math
@@ -123,7 +124,9 @@ class Grown(Puppet):
         E = S + u["bones"][0] * way(a["up"])
         W = E + u["bones"][1] * way(a["up"] + a["elbow"])
         out = way(a["up"] + a["elbow"] + a["hand"])
-        return dict(S=S, E=E, W=W, tip=W + out * hands.LONG[a["palm"]] * u["hand"], fore=way(a["up"] + a["elbow"]), palm=out, pose=a)
+        w = a.get("morph", 0.0)
+        long = hands.LONG[a["palm"]] * (1.0 - w) + hands.LONG[a.get("to", a["palm"])] * w
+        return dict(S=S, E=E, W=W, tip=W + out * long * u["hand"], fore=way(a["up"] + a["elbow"]), palm=out, pose=a)
 
     def _soft(self, b, X=None, Y=None):
         """Bán kính vuốt tròn chỗ tay nối với thân: phía trên vai thoải, phía nách luôn gọn thành một góc như tay áo các bé (nách loe ra thì áo thành cánh dơi)."""
@@ -245,7 +248,11 @@ class Grown(Puppet):
         h = np.array([v[1], -v[0]])                                         # trục ngang của bàn tay: phía trên khi tay đưa ngang
         win, X, Y = self._cols(sign, W - 40.0 * z, W + 40.0 * z)
         x, y = ((X - W[0]) * h[0] + (Y - W[1]) * h[1]) / z, ((X - W[0]) * v[0] + (Y - W[1]) * v[1]) / z
-        skin, shade, line = (d * z for d in hands.hand(b["pose"]["palm"], round(2 * self.k * z))(x, y))
+        a = b["pose"]
+        w = a.get("morph", 0.0)
+        if w:                                                               # đang đổi bàn tay: cổ tay xoay nghiêng nên bàn tay hẹp lại ở giữa chừng
+            x = x / (1.0 - 0.2 * math.sin(math.pi * w) ** 2 * _smoothstep(y, 0.0, 12.0))
+        skin, shade, line = (d * z for d in hands.hand(a["palm"], round(2 * self.k * z), a.get("to"), w)(x, y))
         cv.put(self._fill(skin - ink.LIMB), ink.INK, win)
         cv.put(self._fill(skin), col["skin"], win)
         cv.put(self._fill(skin) * self._fill(shade), np.add(col["skin"], col["skin_shade"]) / 2, win)

@@ -136,5 +136,10 @@
   "hand_down_r": {"mirror_of": "hand_down_l"},
   "sleeve_up_l": {"mirror_of": "sleeve_up_r"},
   "hand_up_l": {"mirror_of": "hand_up_r"}
- }
+ },
+ "sway": [
+  {"name": "bim_l", "on": "head", "at": [50, 50], "tip": [24, 165], "poly": [[46, 34], [20, 40], [8, 80], [8, 170], [40, 172], [46, 140], [45, 100], [50, 70]], "fade": 9, "hz": 2.1, "damp": 0.3, "much": 0.85, "most": 11, "hang": 0.45, "out": -0.5},
+  {"name": "bim_r", "on": "head", "at": [223, 50], "tip": [249, 165], "poly": [[227, 34], [253, 40], [265, 80], [265, 170], [233, 172], [227, 140], [228, 100], [223, 70]], "fade": 9, "hz": 2.1, "damp": 0.3, "much": 0.85, "most": 11, "hang": 0.45, "out": 0.5},
+  {"name": "vay", "on": "body", "rows": [283, 336], "hz": 2.6, "damp": 0.34, "much": 0.8, "most": 8, "hang": 0.5, "flare": 0.9}
+ ]
 }

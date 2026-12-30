@@ -5,7 +5,7 @@ hai bên lệch nhau nửa vòng; lúc chạm đất bàn chân lùi đều (đi
 """
 import math
 
-from cineweave.animation.motion.puppet_actions import flow
+from cineweave.animation.motion.puppet_actions import hop
 
 STRIDE, STANCE = 17.0, 0.64                                                 # nửa bước dài; phần vòng mà một chân chạm đất
 LAG = 0.18                                                                  # chân trước chạm đất sau chân sau cùng bên bao nhiêu vòng
@@ -32,7 +32,9 @@ def step(t, half=STRIDE, lift=9.0):
     if t < STANCE:
         return half * (1.0 - 2.0 * t / STANCE), 0.0, 0.0
     u = (t - STANCE) / (1.0 - STANCE)
-    return half * (2.0 * _ease(u) - 1.0), lift * math.sin(math.pi * u) ** 1.2, _keys(u, [(0.0, 0.0), (0.32, 34.0), (0.55, 26.0), (0.86, -12.0), (1.0, 0.0)])     # cổ chân buông, mũi chúc xuống, tới lúc sắp đặt mới ngửa lên
+    v = -2.0 * half * (1.0 - STANCE) / STANCE                               # rời đất và chạm đất với đúng tốc độ lùi của bàn chân đang trụ: không thì chân khựng ở hai mốc đó
+    x = half * (2.0 * _ease(u) - 1.0) + v * u * (1.0 - u) * (1.0 - 2.0 * u)
+    return x, lift * math.sin(math.pi * u) ** 1.5, _keys(u, [(0.0, 0.0), (0.32, 34.0), (0.55, 26.0), (0.86, -12.0), (1.0, 0.0)])     # cổ chân buông, mũi chúc xuống, tới lúc sắp đặt mới ngửa lên
 
 
 def _keys(u, keys):
@@ -44,8 +46,8 @@ def _keys(u, keys):
 
 
 def stand(t):
-    return dict(body=(0.0, 0.9 * _s(t), 0.0), head=(2.0 * _s(t, 1, 0.1), 0.0, 1.2 * _s(t, 1, -0.08)), ears=(2.5 * _s(t, 1, 0.3), 2.5 * _s(t, 1, 0.3)),
-                tail=(9.0 * _s(t, 2, 0.1), 5.0 * _s(t, 2, 0.0)), blink=_blink(t, 0.6))
+    return dict(body=(0.0, 0.9 * _s(t, 2), 0.0), head=(2.4 * _s(t, 1, 0.05), 0.0, 1.2 * _s(t, 2, -0.08)), ears=(2.5 * _s(t, 1, -0.05), 2.5 * _s(t, 1, -0.05)),
+                tail=(9.0 * _s(t, 4, 0.1), 5.0 * _s(t, 4, 0.0)), blink=_blink(t, 0.6, 0.03))
 
 
 def walk(t):
@@ -56,35 +58,56 @@ def walk(t):
                 ears=(4.0 * _s(t, 2, 0.05), 4.0 * _s(t, 2, 0.05)), tail=(8.0 * _s(t, 1, 0.1), 6.0 * _s(t, 1, 0.0)))
 
 
+def come_in(seconds, slow=1.1):
+    """Đi vào rồi dừng: (tư thế ở giây s, còn cách chỗ dừng bao xa ở giây s). Nhịp bước tính theo quãng đường đã đi nên bàn chân không trượt cả lúc chậm dần;
+    càng chậm càng nhấc chân thấp, dừng thì bốn chân đều ở trên đất."""
+    pace = 2.0 * STRIDE / STANCE                                            # đơn vị tờ mẫu mỗi vòng bước (một giây)
+    end = min((i / 100.0 for i in range(100)), key=lambda t: sum(abs(x) + 9.0 * up for x, up, _ in walk(t)["feet"].values()))
+
+    def left(s):
+        x = min(1.0, max(0.0, (s - (seconds - slow)) / slow))
+        return pace * (max(0.0, seconds - slow - s) + slow * ((1.0 - x) - (0.5 - x ** 4 * (2.5 - 3.0 * x + x * x))))
+
+    def gait(s):
+        x = min(1.0, max(0.0, (s - (seconds - slow)) / slow))
+        pose, up = walk(end - left(s) / pace), _ease(min(1.0, 2.5 * (1.0 - _ease(x))))
+        return dict(pose, feet={n: (dx, h * up, tilt * up) for n, (dx, h, tilt) in pose["feet"].items()})
+    return gait, left
+
+
 def sit(t):
     tilt = 9.0 * _s(t)
-    return dict(sit=1.0, body=(0.0, 0.7 * _s(t, 2), 0.0), head=(tilt, 0.0, 0.8 * _s(t, 2, -0.1)), ears=(-0.35 * tilt, 0.35 * tilt),
-                tail=(10.0 * _s(t, 2, 0.1), 8.0 * _s(t, 2)), blink=_blink(t, 0.5))
+    return dict(sit=1.0, body=(0.0, 0.7 * _s(t, 2), 0.0), head=(tilt, 0.0, 0.8 * _s(t, 2, -0.1)), ears=(-0.35 * 9.0 * _s(t, 1, -0.05), 0.35 * 9.0 * _s(t, 1, -0.05)),
+                tail=(10.0 * _s(t, 3, 0.1), 8.0 * _s(t, 3)), blink=_blink(t, 0.5, 0.035))
 
 
-HOP = ((0.0, 0.0), (0.14, -10.0), (0.46, 36.5), (0.78, -8.5), (0.95, 0.0), (1.0, 0.0))
+HAPPY_S = 1.5
+JUMP = hop(HAPPY_S, 34.0, 9.0, start=0.06, down=0.28, back=0.34)
 
 
 def happy(t):
-    """Nhún rồi nhảy cẫng: khuỵu bốn chân, bật lên, chân buông trong không khí, đáp êm."""
-    h = flow(t, HOP)                                                        # thân đi một đường liền: khuỵu, bật, rơi, nhún; không khựng ở lúc rời đất
+    """Nhún rồi nhảy cẫng: khuỵu bốn chân, bật lên, chân buông trong không khí, đáp êm, đứng lại một nhịp."""
+    height, at = JUMP                                                       # thân đi một đường liền: khuỵu, bật, rơi, nhún; không khựng ở lúc rời đất
+    s = (t % 1.0) * HAPPY_S
+    h = height(s)
     dip, fly = max(-h, 0.0), max(h, 0.0)
-    v = min(1.0, fly / 34.0)
+    v = min(1.0, fly / 30.0)
     air = v * v * v * (10.0 - 15.0 * v + 6.0 * v * v)
-    u = min(max((t - 0.24) / 0.46, 0.0), 1.0)
-    pitch = 0.75 * (flow(t + 0.02, HOP) - flow(t - 0.02, HOP))              # mũi ngẩng khi bay lên, chúc xuống khi rơi: theo đúng vận tốc nên êm
+    u = min(max((s - at["off"]) / (at["land"] - at["off"]), 0.0), 1.0)
+    pitch = 0.018 * (height(s + 0.01) - height(s - 0.01)) / 0.02            # mũi ngẩng khi bay lên, chúc xuống khi rơi: theo đúng vận tốc nên êm
     push = _keys(u, [(0.0, 0.0), (0.24, 1.0), (0.52, 0.0), (1.0, 0.0)]) if air else 0.0                       # chân sau đạp duỗi về sau lúc bật lên
     tuck = _keys(u, [(0.0, 0.0), (0.24, 0.0), (0.52, 1.0), (0.80, 0.55), (1.0, 0.0)]) if air else 0.0         # rồi co lên dưới bụng ở chỗ cao nhất, thả xuống để đáp
     front, back = (10.0 * air, 4.0 * air, 10.0 * tuck - 16.0 * push), (-15.0 * push + 4.0 * tuck, 10.0 * tuck - 5.0 * push, 32.0 * push + 14.0 * tuck)
     feet = dict(fn=front, ff=front, hn=back, hf=back)
-    ear = air * (4.0 - 8.0 * math.cos(math.pi * u))                        # tai trễ hơn đầu: lên thì cụp vào một chút, xuống thì bay ra
-    return dict(offset=(0.0, -fly), body=(0.0, dip, pitch), feet=feet, head=(-2.0 * air * math.cos(math.pi * u), 0.0, 0.28 * dip), ears=(ear, ear),
-                tail=(11.0 * _s(t, 2), 5.0 * _s(t, 2, -0.1)))
+    return dict(offset=(0.0, -fly), body=(0.0, dip, pitch), feet=feet, head=(-2.0 * air * math.cos(math.pi * u), 0.0, 0.28 * dip), ears=(0.0, 0.0),
+                tail=(11.0 * _s(t, 3), 5.0 * _s(t, 3, -0.1)))
 
 
 ACTIONS = {
-    "idle": ("Đứng", 2.0, stand),
+    "idle": ("Đứng", 4.0, stand),
     "walk": ("Đi", 1.0, walk),
-    "sit": ("Ngồi nghiêng đầu", 2.0, sit),
-    "happy": ("Nhảy cẫng", 0.9, happy),
+    "sit": ("Ngồi nghiêng đầu", 3.0, sit),
+    "happy": ("Nhảy cẫng", HAPPY_S, happy),
 }
+BLEND = 0.6                                                                 # giây hoà giữa hai động tác
+SHOW = ((0.0, "idle"), (1.8, "walk"), (4.8, "sit"), (7.8, "idle"), (8.8, "happy"), (10.3, "idle"))             # diễn liền mạch 12 giây

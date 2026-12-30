@@ -16,7 +16,7 @@ from PIL import Image
 from cineweave.animation import paths
 from cineweave.animation.character import derive, puppet, upper
 from cineweave.animation.character.pet import Pet
-from cineweave.animation.motion import adult_actions, pet_actions, puppet_actions
+from cineweave.animation.motion import adult_actions, follow, pet_actions, puppet_actions
 
 BG = (246, 237, 219)
 
@@ -47,16 +47,25 @@ def record(cid):
     return json.loads((paths.CAST / "puppet" / f"{cid}.json").read_text())
 
 
+def moves(who):
+    """Bảng động tác gốc và lịch diễn liền mạch hợp với loại nhân vật."""
+    return pet_actions if "pet" in who.meta else adult_actions if isinstance(who, upper.Grown) else puppet_actions
+
+
 def character(cid, light=False):
-    """(nhân vật vẽ được bằng render/layers, các động tác chính, các động tác thử) cho mọi loại hồ sơ. light: bớt nửa điểm ảnh, đủ cho video xem thử."""
+    """(nhân vật vẽ được bằng render/layers, các động tác chính, các động tác thử) cho mọi loại hồ sơ; động tác nào cũng đã qua motion.follow nên khớp đi
+    trễ nhau, tóc và váy lay theo. "show" trong các động tác thử là một màn diễn liền mạch. light: bớt nửa điểm ảnh, đủ cho video xem thử."""
     spec = record(cid)
-    if "pet" in spec:
-        return Pet(spec), pet_actions.ACTIONS, {}
+    who = Pet(spec) if "pet" in spec else _figure(cid, light)
+    m = moves(who)
+    return who, follow.limber(who, m.ACTIONS), dict(follow.limber(who, getattr(m, "EXTRA", {})), show=follow.perform(who, m.ACTIONS, m.SHOW, 12.0, loop=True, blend=m.BLEND))
+
+
+def _figure(cid, light):
     if not os.path.exists(os.path.join(pack_dir(cid), "pack.json")):
         main(cid)
     pack = puppet.load(pack_dir(cid))
-    who = upper.figure(puppet.shrink(pack) if light else pack)
-    return (who, adult_actions.ACTIONS, {}) if isinstance(who, upper.Grown) else (who, puppet_actions.ACTIONS, puppet_actions.EXTRA)
+    return upper.figure(puppet.shrink(pack) if light else pack)
 
 
 def main(cid="be_hai_bim"):

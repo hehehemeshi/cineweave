@@ -36,8 +36,12 @@ def _turn(q, c, deg):
 
 def place(p, pose, q):
     """Một điểm của thân trên (toạ độ tờ mẫu) nằm ở đâu trên khung hình sau khi thân dời, nghiêng, co giãn."""
-    root = np.array(p.meta["joints"]["root"], float)
+    root, neck = (np.array(p.meta["joints"][n], float) for n in ("root", "neck"))
     dx, dy, rot = pose.get("body", (0.0, 0.0, 0.0))
+    if pose.get("bend") or pose.get("breath"):                              # thân mềm: vai lệch và ngực nhô, hông đứng yên (cùng phép tính với Puppet.world)
+        w = min(1.0, max(0.0, (root[1] - q[1]) / (root[1] - neck[1])))
+        w = w * w * (3.0 - 2.0 * w)
+        q = np.asarray(q, float) + (pose.get("bend", 0.0) * w, -pose.get("breath", 0.0) * w)
     ground = np.array([root[0], p.meta["ground_y"]])
     return ground + (_turn(q, root, rot) + (dx, dy) - ground) * np.array(pose.get("squash", (1.0, 1.0)), float) + np.array(pose.get("offset", (0.0, 0.0)), float)
 
@@ -67,7 +71,8 @@ def points(p, pose):
 
 def flow(p, acts, fps):
     """Độ mượt của từng động tác, đo trên khung xương: ở nhịp phát thật mỗi khung tay và đầu đi bao xa, và có mốc nào gia tốc đổi đột ngột
-    (người xem thấy khựng) không. step: điểm ảnh tờ mẫu mỗi khung. kink: bước nhảy gia tốc lớn nhất so với gia tốc lớn nhất, lấy mẫu 240 lần mỗi giây."""
+    (người xem thấy khựng) không. step: điểm ảnh tờ mẫu mỗi khung. kink: bước nhảy gia tốc lớn nhất so với gia tốc lớn nhất, lấy mẫu 240 lần mỗi giây.
+    soft: tóc, váy, dây áo... lay theo người nhiều nhất mấy điểm (người mà mọi thứ dính cứng thì 0)."""
     out = {}
     for name, (_, seconds, fn) in acts.items():
         track = lambda rate: [points(p, fn(i / round(seconds * rate))) for i in range(round(seconds * rate))]
@@ -84,6 +89,9 @@ def flow(p, acts, fps):
             if most * 240 ** 2 > 60.0:                                      # đung đưa rất nhẹ thì không có gì để khựng
                 kink = max(kink, float(jump / most))
         out[name] = dict(fps=fps, step=step, kink=round(kink, 2))
+        if "pet" not in p.meta:
+            sway = [float(np.hypot(*v)) for i in range(len(show)) for v in (fn(i / len(show)).get("sway") or {}).values()]
+            out[name]["soft"] = round(max(sway, default=0.0), 1)
     return out
 
 
@@ -381,8 +389,14 @@ def combine(actions, frames, smooth=None):
     out = {}
     for name, fs in frames.items():
         d = np.array([float(np.logical_xor(a["_mask"], b["_mask"]).sum()) for a, b in zip(fs, fs[1:] + fs[:1])])
-        near = np.array([np.median(np.r_[np.roll(d, -i)[[1, 2]], np.roll(d, -i)[[-1, -2]]]) for i in range(len(d))])
-        jump = d / (near + 12.0)                                            # 12 ô: nền để động tác chậm không bị chia cho gần 0
+        at = np.array([f.get("_t", i / 12.0) for i, f in enumerate(fs)])    # màn diễn liền chỉ có khung quanh các chỗ nối: hai khung cách quãng thì không so với nhau
+        apart = np.diff(at) > 1.5 * np.min(np.diff(at), initial=1.0)
+        part = np.r_[0, np.cumsum(apart)]
+        if apart.any():
+            d[np.r_[apart, True]] = np.nan
+        about = lambda i: [d[j] for j in (np.array([i - 2, i - 1, i + 1, i + 2]) % len(d)) if part[j] == part[i] and d[j] == d[j]]
+        near = np.array([np.median(q) if len(q := about(i)) >= (4 if apart.any() else 1) else np.inf for i in range(len(d))])       # phải thấy được cả trước lẫn sau mới nói là nhảy hình
+        jump = np.nan_to_num(d / (near + 12.0))                             # 12 ô: nền để động tác chậm không bị chia cho gần 0
         rng = lambda key: [f[key] for f in fs if key in f]
         both = lambda key: (lambda v: round(max(v), 3) if v else None)([float(max(q) / min(q)) for q in (rng(f"{key}_{s}") for s in "lr") if q])     # không có tay để đo thì để trống, không ghi là đạt
         ground = max(f["feet"][2] for f in fs)
@@ -416,7 +430,7 @@ def judge(result, standard, kind="tre_em"):
     for rule in standard["measured"]:
         if rule["scope"] == "action":
             for name, r in result["actions"].items():
-                if name in rule.get("skip", []):
+                if name in rule.get("skip", []) or name not in rule.get("only", [name]):
                     continue
                 v = r.get(rule["key"])
                 if v is None:
