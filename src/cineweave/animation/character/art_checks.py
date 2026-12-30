@@ -391,6 +391,16 @@ def still(p, pose):
     return out
 
 
+def swap(masks):
+    """Trong một dãy khung liền nhau ở đúng nhịp phát của video, khung nào đổi hình đột ngột nhất, gấp mấy lần các khung quanh nó.
+
+    combine() chỉ lấy 12 khung mỗi giây nên một cú rơi nhanh cũng trông như nhảy hình. Ở nhịp phát thật thì cú rơi mịn ra, còn đổi hình thật
+    vẫn dồn hết vào một khung."""
+    d = np.array([float(np.logical_xor(a, b).sum()) for a, b in zip(masks, masks[1:])])
+    near = [np.median([d[j] for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(d)]) for i in range(len(d))]
+    return round(float((d / (np.array(near) + 12.0)).max()), 2)
+
+
 def combine(actions, frames, smooth=None):
     """Gộp số liệu từng khung thành số liệu của từng động tác. frames: {tên: [frame(...)]}, smooth: kết quả của flow()."""
     out = {}
@@ -412,7 +422,7 @@ def combine(actions, frames, smooth=None):
             frames=len(fs), detached=max(([round(sum(f["detached"]), 2), i] for i, f in enumerate(fs)), default=[0, 0]),
             pinholes=max([round(sum(f["pinholes"]), 2), i] for i, f in enumerate(fs)),
             spikes=max([max(f["spikes"], default=0.0), i] for i, f in enumerate(fs)),
-            pop=[round(float(jump.max()), 2), int(jump.argmax())], loop=round(float(jump[-1]), 2),
+            pop=[round(float(jump.max()), 2), int(jump.argmax())], jumps=[round(float(v), 2) for v in jump], loop=round(float(jump[-1]), 2),
             edge_gap=min([round(f["edge_gap"], 1), i] for i, f in enumerate(fs)),
             slide=round(max(max(f["feet"][j] for f in on) - min(f["feet"][j] for f in on) for j in (0, 1)), 1),
             thick=both("thick"), reach=both("reach"), hand=both("hand"),

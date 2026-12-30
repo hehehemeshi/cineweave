@@ -168,6 +168,18 @@ def check(cid, name, code=None, kind=None):
     sheets(cid, name, code, ready=(p, acts, [b[1] for b in both]))
 
 
+def look_closer(ac, acts, frames, actions, std, fps):
+    """Khung nào bị nghi nhảy hình thì dựng lại quanh nó ở đúng nhịp phát của video rồi mới kết luận: đổi hình thật thì vẫn vọt, đi nhanh thì mịn."""
+    most = next(r["max"] for r in std["measured"] if r.get("key") == "pop")
+    for n, a in actions.items():
+        jumps = a.pop("jumps")
+        for i in [i for i, v in enumerate(jumps) if v > most]:
+            at, T = frames[n][i]["_t"], acts[n][1]
+            steps = range(round((at - 1.0 / FPS) * fps), round((at + 2.0 / FPS) * fps) + 1)
+            jumps[i] = ac.swap([f["_mask"] for f in _run(_measure, [(n, j / fps / T % 1.0) for j in steps])])
+        a["pop"] = [max(jumps), jumps.index(max(jumps))]
+
+
 def measure(cid, name, code=None, kind=None, quiet=False, ready=None):
     ac = _checks()
     p, acts = ready[:2] if ready else subject(cid, code)
@@ -182,6 +194,7 @@ def measure(cid, name, code=None, kind=None, quiet=False, ready=None):
         pose = lambda n, t: acts[n if n in acts else "idle"][2](t)
         still.update(ac.anatomy(p, dict(idle=pose("idle", 0.0), wave=pose("wave", 0.1), wave2=pose("wave", 0.6), hips=pose("hips", 0.25))))
     res = dict(subject=cid, kind=kind, fingerprint=fingerprint(p), actions=ac.combine(acts, frames, ac.flow(p, acts, rate(code))), still=still)
+    look_closer(ac, acts, frames, res["actions"], std, rate(code))
     res["checks"] = ac.judge(res, std, kind)
     res["blocked"] = [c for c in res["checks"] if not c["ok"] and c["level"] == "chan"]
     (out_dir(name) / "measure.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float))

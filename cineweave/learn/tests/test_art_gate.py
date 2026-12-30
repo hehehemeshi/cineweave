@@ -327,6 +327,15 @@ class TestSmooth(unittest.TestCase):
             for act, (_, _, fn) in mod.ACTIONS.items():
                 self.assertLess(np.abs(flat(fn(0.0)) - flat(fn(1.0 - 1e-6))).max(), 0.05, f"{mod.__name__} {act}: chỗ nối vòng bị nhảy")
 
+    def test_legs_close_during_the_whole_fall(self):
+        """Critic: "the spread legs close fully in one strip step just before landing". Chân mở dần tới đỉnh, khép dần suốt lúc rơi."""
+        from cineweave.animation.motion import adult_actions, puppet_actions
+        for mod, spread in ((puppet_actions, 10.0), (adult_actions, 6.5)):
+            _, seconds, fn = mod.ACTIONS["cheer"]
+            rot = [fn(i / 60 / seconds)["leg_r"]["rot"] for i in range(round(seconds * 60))]
+            self.assertGreater(max(rot), 0.9 * spread)
+            self.assertLess(max(a - b for a, b in zip(rot, rot[1:])), 0.13 * spread, "chân sập lại trước khi chạm đất")
+
 
 class TestCalibrate(unittest.TestCase):
     def test_words_are_compared_only_with_their_own_region(self):
@@ -409,6 +418,17 @@ class TestFollow(unittest.TestCase):
                 if last is not None:
                     self.assertLess(np.logical_xor(skin, last).sum() / min(size), 0.45, f"{a}-{b} {w}: đổi hình đột ngột")
                 last = skin
+
+    def test_a_fast_fall_is_not_a_change_of_drawing(self):
+        """Rơi nhanh thì lấy 12 khung mỗi giây trông như nhảy hình, ở nhịp phát thật thì mịn; tráo bàn tay trong một khung thì nhịp nào cũng vọt."""
+        import numpy as np
+        from cineweave.animation.character import art_checks as ac
+        y, x = np.mgrid[0:120, 0:80]
+        body = lambda h, hand=0: (np.hypot(x - 40, y - h) < 14) | (np.hypot(x - 60 - hand, y - h) < 5 + hand / 3)
+        fall = [body(30 + 40 * min(1.0, max(0.0, (i - 10) / 12.0)) ** 2) for i in range(40)]
+        self.assertGreater(ac.swap(fall[::5]), 2.0)
+        self.assertLess(ac.swap(fall), 2.8)
+        self.assertGreater(ac.swap([body(30, 9 * (i >= 20)) for i in range(40)]), 2.8)
 
     def test_fingers_can_be_counted_while_a_hand_changes(self):
         """Critic: "the hands melt into fingerless lumps". Ngón phải đi từ chỗ này sang chỗ kia, không chảy thành một cục."""

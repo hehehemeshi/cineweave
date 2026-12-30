@@ -108,13 +108,14 @@ def hop(seconds, top, dip, start, down, back, n=960, soft=0.024):
 
 def leap(t, seconds, jump, spread=10.0):
     """Thân, đầu, chân của cú nhảy. jump: kết quả của hop(). Chân chỉ dang ra khi đã rời đất; người dãn ra lúc đi nhanh, lùn lại lúc nhún."""
-    height, _ = jump
+    height, marks = jump
     s = (t % 1.0) * seconds
     h, dt = height(s), 1.0 / 240.0
     top, dip = 36.0, 8.5
     speed = (height(s + dt) - height(s - dt)) / (2.0 * dt) / 290.0
-    level = lambda v: v * v * v * (10.0 - 15.0 * v + 6.0 * v * v)            # 0..1, êm ở hai đầu: lúc thân đi qua mặt đất không phần nào đổi tốc độ đột ngột
-    legs = level(min(1.0, max(0.0, h) / (0.7 * top)))
+    # chân mở dần tới đỉnh rồi khép dần suốt lúc rơi, theo thời gian ở trên không chứ không theo độ cao: gần đất là lúc rơi nhanh nhất, khép theo độ
+    # cao thì chân sập lại trong một phần mười giây. sqrt(1 - h / đỉnh) là phần thời gian tính từ đỉnh; cos bình phương êm ở cả đỉnh lẫn hai đầu
+    legs = math.cos(0.5 * math.pi * math.sqrt(1.0 - min(1.0, max(0.0, h) / height(marks["apex"])))) ** 2
     crouch = (3.0 * math.log1p(math.exp(-h / 3.0)) - 2.08) / (dip - 2.0)       # 0 lúc đứng, 1 ở đáy, đi qua mặt đất không gãy góc
     tall = 0.018 * speed * speed - 0.022 * crouch
     return dict(offset=(0.0, -max(h, 0.0)), body=(0.0, max(-h, 0.0) / (1.0 + tall), 0.0), squash=(1.0 - 0.7 * tall, 1.0 + tall), breath=1.2 * crouch * -1.0,
