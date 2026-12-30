@@ -477,7 +477,7 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     quay tiến 4%. Đầu nghiêng nhiều hơn thì lộ lỗi cắt mà đoạn thử giấu: đầu lọn tóc mảnh phải khoanh tay (`TIPS`), vùng có
     vải sau lọn tóc phải khai rõ (`SCARF`). Chấm sáng ở viền = ngưỡng độ đục thấp hơn độ đậm thật của nét mực. Phần tóc vá
     phải kết thúc bằng đuôi vuốt chéo, không cắt ngang. Sửa xong một mép phải soi lại cả chín vùng: hai lần sửa đã làm hỏng chỗ khác.
-79. **Đổi góc nhìn mà không đổi nhân vật (2026-12-30; người dùng xem hình 3/4 trả lời "Đúng là Sao"; đoạn phim 6 giây chưa duyệt)**.
+79. **Đổi góc nhìn mà không đổi nhân vật (2026-12-30; người dùng xem hình 3/4 trả lời "Đúng là Sao"; xem đoạn phim 6 giây trả lời "Đoạn này đạt")**.
     Luôn sửa từ MỘT hình gốc đã duyệt bằng model sửa ảnh (Qwen-Image-Edit trên kernel Kaggle có sẵn), không tạo lại từ chữ,
     không sửa tiếp từ hình vừa ra. Lời nhắc: nêu góc mới, rồi liệt kê những thứ phải giữ (mặt, mắt, mái, khăn, số nút, cổ tay,
     nét, tỉ lệ, khung). Vẽ 4 hạt giống, đo màu tóc/khăn/áo so với hình gốc (lệch dưới 4 là cùng nhân vật), nhìn tay và tai rồi
