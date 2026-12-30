@@ -516,6 +516,7 @@ python turn.py render --pass colour --jobs 4 --force
 - **Làm từ hình có sẵn** (`studio/cutout.py`): người dùng gửi một hình Sao; mã cắt năm lớp, uốn mềm, chớp mắt, đặt vào phố chiều tối.
   Hình nguồn để ở `cache/refs/sao_wave.png` (kho này công khai: hình và khung phim KHÔNG đưa lên git). Đoạn thử 4 giây được đi tiếp;
   bản 10 giây (`cutout.py film out.mp4 10`) CHƯA duyệt.
+- `studio/cutout34.py`: cùng cách làm cho Sao góc 3/4 (hình sửa từ hình gốc, để ở `cache/refs/sao_34.png`, không ở trong git), đứng đón gió 6 giây.
 - **Tự soi** (`studio/review.py` + bảng chuẩn `memory/cast/style_spec.json`): đo tỉ lệ theo đầu, cắt từng vùng ở cỡ gốc,
   ghi phán quyết từng vùng; `close` không cho qua khi còn vùng chưa soi. Nhật ký duyệt: `memory/reviews.jsonl`. Skill:
   `cineweave/skills/self-review/SKILL.md`.

@@ -477,6 +477,16 @@ và `memory/cast/outfits/winter_anime.json`. Nhân vật chibi 2,5 đầu vẫn 
     quay tiến 4%. Đầu nghiêng nhiều hơn thì lộ lỗi cắt mà đoạn thử giấu: đầu lọn tóc mảnh phải khoanh tay (`TIPS`), vùng có
     vải sau lọn tóc phải khai rõ (`SCARF`). Chấm sáng ở viền = ngưỡng độ đục thấp hơn độ đậm thật của nét mực. Phần tóc vá
     phải kết thúc bằng đuôi vuốt chéo, không cắt ngang. Sửa xong một mép phải soi lại cả chín vùng: hai lần sửa đã làm hỏng chỗ khác.
+79. **Đổi góc nhìn mà không đổi nhân vật (2026-12-30; người dùng xem hình 3/4 trả lời "Đúng là Sao"; đoạn phim 6 giây chưa duyệt)**.
+    Luôn sửa từ MỘT hình gốc đã duyệt bằng model sửa ảnh (Qwen-Image-Edit trên kernel Kaggle có sẵn), không tạo lại từ chữ,
+    không sửa tiếp từ hình vừa ra. Lời nhắc: nêu góc mới, rồi liệt kê những thứ phải giữ (mặt, mắt, mái, khăn, số nút, cổ tay,
+    nét, tỉ lệ, khung). Vẽ 4 hạt giống, đo màu tóc/khăn/áo so với hình gốc (lệch dưới 4 là cùng nhân vật), nhìn tay và tai rồi
+    mới chọn; tay hỏng thì ghép tay của hạt giống khác. Dấu mờ ở góc hình gốc bị chép theo: phải soi góc.
+80. **Cắt lớp hình 3/4 (`studio/cutout34.py`)**. Ngọn lọn tóc đè lên khăn áo: khoanh tay từng lọn trên lưới phóng 12 lần, đừng lọc
+    theo màu (lần lọc màu để lại mẩu tóc đứt và vụn đỏ). Tóc khuất sau vai: chép chính lọn tóc thật, dịch vào trong và tối đi, thay
+    vì tô màu nhoè. Dưới đuôi khăn: màu vải sạch gần nhất rồi vẽ nối các nét ve áo, nẹp cúc. Da mí lấy một màu cố định khi quanh
+    mắt có tóc. Mí khép nửa chừng phải còn cong lên (`ARCH`), mí thẳng trông như lườm. ĐỪNG sửa thêm hình đã được duyệt: tóc tôi vẽ
+    phủ tai làm hỏng tai, phải trả lại. Gió chỉ thật khi tóc, khăn, vạt áo, tay áo và tuyết cùng nghiêng một phía.
 
 ## Tham số khi vẽ bằng mã
 - Đơn vị = chiều cao đầu. Gốc ở mặt đất; cằm 5,0; đỉnh sọ 6,0; hông 3,0. Góc quay dương = quay về bên phải khung.

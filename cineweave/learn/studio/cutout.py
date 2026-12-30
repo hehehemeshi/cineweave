@@ -287,6 +287,12 @@ FLICKS = [[(311, 263), (322, 263), (322, 281), (307.5, 281), (307.5, 273)], [(35
           [(455, 283), (464, 283), (464, 304), (455, 304)], [(412, 281), (420, 281), (420, 293), (412, 293)]]
 
 
+FACE = (295, 240, 475, 330)                                 # khung bao hai mắt và mốc giữa hai mắt (toạ độ hình nguồn)
+MID = 380
+ARCH = 1.0                                                   # > 1: hàng mi giữ dáng cong lên lâu hơn, chỉ võng xuống khi gần nhắm
+SKIN = None                                                  # đặt một màu da (BGR) khi quanh mắt có tóc, lòng trắng sát mép: khỏi dò màu
+
+
 @lru_cache(1)
 def bare():
     """Mặt đã xoá các sợi mi lẻ ở khoé mắt (chỉ dùng lúc mắt khép)."""
@@ -295,9 +301,12 @@ def bare():
     cv2.fillPoly(m, [np.int32(np.array(q) * K) for q in FLICKS], 1)
     dark = big.min(2).astype(int) < 150
     m = cv2.dilate((m & dark).astype(np.uint8), np.ones((5, 5), np.uint8))
-    y0, y1, x0, x1 = round(240 * K), round(330 * K), round(295 * K), round(475 * K)
+    y0, y1, x0, x1 = round(FACE[1] * K), round(FACE[3] * K), round(FACE[0] * K), round(FACE[2] * K)
     out = big.copy()
     out[y0:y1, x0:x1] = cv2.inpaint(big[y0:y1, x0:x1], m[y0:y1, x0:x1], 5, cv2.INPAINT_TELEA)
+    if SKIN is not None:
+        soft = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)[..., None]
+        return big * (1 - soft) + np.float32(SKIN) * soft, (cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2) > .02).astype(np.uint8)
     return out.astype(np.float32), m
 
 
@@ -324,10 +333,11 @@ def eyes():
             m = v.sum(1)
             return np.median(v[m > np.percentile(m, 45)], 0)
         skin = clean(c["top"] - 3, -1) * (1 - t[..., None]) + clean(c["end"] + 2, 1) * t[..., None]
+        skin = skin if SKIN is None else np.broadcast_to(np.float32(SKIN), im.shape)
         lum = im.mean(2)
         ink = np.clip((165 - lum) / 70, 0, 1) * np.clip(yy - c["top"] + 3, 0, 1) * np.clip(c["low"] - yy + 1.5, 0, 1)
         u = (n / (b - a - 1) * 2 - 1)
-        side = 1 if x0 > 380 else -1                          # khoé ngoài: che cao hơn để không sót sợi mi lẻ
+        side = 1 if x0 > MID else -1                          # khoé ngoài: che cao hơn để không sót sợi mi lẻ
         cover = c["top"] - 4 - 9 * smooth(side * u, .45, .95)
         shape = np.float32(1.2 + 4.6 * np.clip(1 - np.abs(u) ** 2.4, 0, 1)) * K / 1.43
         out.append(dict(at=(y0, y1, a, b), c=c, im=im, skin=np.float32(skin), ink=np.float32(ink), yy=yy, cover=np.float32(cover), shape=shape, u=u))
@@ -338,14 +348,15 @@ def blink(img, k):
     """Khép mắt k (0 mở, 1 nhắm): hàng mi của hình trượt xuống, mí che phía trên; không kéo giãn điểm ảnh nào của mặt."""
     img = img.copy()
     clean, spot = bare()
-    a0, a1 = round(240 * K), round(330 * K)
+    a0, a1 = round(FACE[1] * K), round(FACE[3] * K)
     w = np.float32(spot[a0:a1, :, None]) * float(smooth(k, .1, .55))
     img[a0:a1, :, :3] = img[a0:a1, :, :3] * (1 - w) + clean[a0:a1] * w
     for e in eyes():
         y0, y1, a, b = e["at"]
         c, yy = e["c"], e["yy"]
         mid = (c["top"] + c["low"]) / 2
-        now = mid + k * (c["shut"] - mid)
+        gap = c["shut"] - mid
+        now = mid + k * gap if ARCH == 1 else mid + k * gap.mean() + k ** ARCH * (gap - gap.mean())
         bot = c["end"] - k * (c["end"] - c["shut"])
         see = np.clip(yy - now + .5, 0, 1) * np.clip(bot - yy + 1.5, 0, 1)          # phần mắt còn thấy
         zone = np.clip((yy - e["cover"]) / 2, 0, 1) * np.clip(c["end"] + 2 - yy, 0, 1)

@@ -1108,6 +1108,39 @@ class TestCutout(unittest.TestCase):
         self.assertLess(np.abs(p - im[y0:y1, x0 - c.SHIFT:x1 - c.SHIFT]).max(), 1)
 
 
+class TestCutoutThreeQuarter(unittest.TestCase):
+    """Sao góc 3/4 (studio/cutout34.py): bản riêng của bộ cắt lớp, chỉ kiểm phần chuyển động."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "studio"))
+        try:
+            import cutout
+            import cutout34
+        except ImportError as e:
+            raise unittest.SkipTest(str(e))
+        cls.c, cls.m = cutout, cutout34
+
+    def test_does_not_touch_the_wave_shot(self):
+        self.assertAlmostEqual(self.c.K, 1080 / 756)
+        self.assertIsNone(self.c.SKIN)
+        self.assertEqual(self.c.ARCH, 1.0)
+        self.assertIsNot(self.m.c, self.c)
+
+    def test_eyes_open_at_both_ends_and_rest_closed_in_the_gust(self):
+        self.assertEqual(self.m.lid(0, 6.0), 0)
+        self.assertLess(self.m.lid(6.0, 6.0), .01)
+        self.assertGreater(self.m.lid(3.2, 6.0), .99)
+        g = [self.m.gust(i / 60, 6.0) for i in range(361)]
+        self.assertTrue(120 < g.index(max(g)) < 260)
+        self.assertLess(max(abs(b - a) for a, b in zip(g, g[1:])), .02)
+
+    def test_curve_passes_through_its_points(self):
+        q = self.m.curve([(0, 0), (3, 4), (6, 0)])
+        for x, y in ((0, 0), (3, 4), (6, 0)):
+            self.assertLess(min((a - x) ** 2 + (b - y) ** 2 for a, b in q), .02)
+
+
 class TestKeyDrawing(unittest.TestCase):
     """Khung khoá vẽ tay (studio/keydraw.py): đường viền đặt điểm bằng mắt, mặt lấy từ bộ khung."""
 
