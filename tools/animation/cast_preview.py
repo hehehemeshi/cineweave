@@ -32,7 +32,7 @@ def plan(who, i, acts):
     """(bảng động tác, lịch) của người thứ i trong hàng. Người: đứng, lần lượt vẫy, rồi cùng nhảy reo; con vật: đi vào, ngồi, đứng, nhảy cẫng."""
     if "pet" in who.meta:
         gait, _ = pet_actions.come_in(WALK)
-        return dict(acts, come=("Đi vào", 2.0 * SECONDS, lambda t: gait(t * 2.0 * SECONDS))), ((0.0, "come"), (WALK - 0.1, "sit"), (7.0, "idle"), (8.1, "happy"), (9.6, "idle"))
+        return dict(acts, come=("Đi vào", 2.0 * SECONDS, lambda t: gait(t * 2.0 * SECONDS))), ((0.0, "come"), (WALK - 0.1, "sit"), (6.8, "idle"), (8.1, "happy"), (9.6, "idle"))
     grown = hasattr(who, "bones")
     jump = 7.4 if grown else 7.5                                            # người lớn nhún lâu hơn: bắt đầu sớm một chút để cả nhà cùng lên cao
     return acts, ((0.0, "idle"), (0.9 + 0.5 * i, "wave"), (5.6 + 0.1 * i, "idle"), (jump, "cheer"), (jump + acts["cheer"][1], "idle"))

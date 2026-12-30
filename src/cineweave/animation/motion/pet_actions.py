@@ -109,5 +109,5 @@ ACTIONS = {
     "sit": ("Ngồi nghiêng đầu", 3.0, sit),
     "happy": ("Nhảy cẫng", HAPPY_S, happy),
 }
-BLEND = {"": 0.6, "sit": 1.0}                                               # giây hoà giữa hai động tác; ngồi xuống, đứng lên thì hai chân sau còn phải bước nên lâu hơn
+BLEND = {"": 0.6, "sit": 1.2}                                               # giây hoà giữa hai động tác; ngồi xuống, đứng lên thì hai chân sau còn phải bước nên lâu hơn
 SHOW = ((0.0, "idle"), (1.8, "walk"), (4.8, "sit"), (7.8, "idle"), (8.8, "happy"), (10.3, "idle"))             # diễn liền mạch 12 giây

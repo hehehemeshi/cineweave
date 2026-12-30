@@ -99,7 +99,7 @@ def fingerprint(p):
     for n in sorted(p.parts):
         h.update(n.encode() + p.parts[n].tobytes())
     grown = ("character/upper.py", "character/ink.py", "motion/adult_actions.py") if "upper" in p.meta else ()
-    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py", "motion/puppet_actions.py", "motion/follow.py") if "pet" in p.meta else (
+    for f in ("character/pet.py", "character/ink.py", "motion/pet_actions.py", "motion/puppet_actions.py", "motion/follow.py", "motion/tread.py") if "pet" in p.meta else (
             "character/puppet.py", "character/hands.py", "motion/puppet_actions.py", "motion/follow.py", *grown):
         h.update((REPO / "src/cineweave/animation" / f).read_bytes())
     return h.hexdigest()[:16]

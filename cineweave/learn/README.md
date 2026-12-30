@@ -439,7 +439,7 @@ cắt thành bộ phận, gắn khung xương rồi cho khung xương tạo ra c
    (`rows` từ cạp tới gấu), `hz` nhịp lay, `damp` độ tắt. `perform()` nối nhiều động tác thành một màn liền (`SHOW` là màn 12 giây để kiểm);
    bàn tay đổi hình lúc nối thì năm ngón có xương (`character/hands.py: BONES, KID_BONES, between`) đi từ hình này sang hình kia. Trộn thẳng hai viền thì
    ngón chảy thành một cục rồi mọc lại; luật `doi_tay_van_dem_duoc_ngon` đếm ngón ở từng khung để bắt lỗi đó. Con vật đổi tư thế thì từng chân
-   nhấc lên bước tới chỗ mới (`follow._tread`), và mọi mảng chỉ có ở dáng ngồi (bụng xệ) phải dính liền với thân ở cả các khung giữa (`pet._sag`).
+   nhấc lên bước tới chỗ mới (`motion/tread.py`: chân bước xong mông mới hạ), và mọi mảng chỉ có ở dáng ngồi (bụng xệ) phải dính liền với thân ở cả các khung giữa (`pet._sag`).
 5. **Xuất** `python tools/animation/puppet_actions.py <id> [--fps 60] [--height 640]`: mỗi động tác một dải khung hình
    nền trong suốt kèm tệp `.json` (số khung, cỡ, tốc độ), cộng `preview.mp4/.gif` và `poses.jpg` trong
    `studio/out/puppet/<id>/`.
