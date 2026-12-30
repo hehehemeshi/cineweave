@@ -79,8 +79,9 @@ class Pet:
         for key, kind, far in (("fn", "front", 0), ("hn", "hind", 0), ("ff", "front", 1), ("hf", "hind", 1)):
             fx, lift, tilt = pose.get("feet", {}).get(key, (0.0, 0.0, 0.0))
             top = move(get(kind)) + np.array(FAR) * far * 0.3              # gốc chân bên kia nằm khuất sau ngực, sau mông
-            aside = np.array(FAR) * far * (1.0 - t if kind == "hind" else 1.0)      # ngồi thì đùi bên này che kín chân sau bên kia
-            foot = np.array([_mix(a["feet"][kind], b["feet"][kind], t) + fx, GROUND - lift]) + aside + (off[0], min(off[1], 0.0))
+            set_ = pose.get("plant", {}).get(key, t)                       # đang ngồi xuống thì từng chân sau bước lên một lúc khác nhau (motion.follow)
+            aside = np.array(FAR) * far * (1.0 - set_ if kind == "hind" else 1.0)   # ngồi thì đùi bên này che kín chân sau bên kia
+            foot = np.array([_mix(a["feet"][kind], b["feet"][kind], set_) + fx, GROUND - lift]) + aside + (off[0], min(off[1], 0.0))
             if foot[1] < GROUND + aside[1] - 0.5:                           # bàn chân đang ở trên không thì không được xa hơn tầm xương: kéo về, chân khỏi dài ra
                 g = d[kind]
                 heel = _turn(foot + np.array((g.get("ankle", -2.0), -18.0)), foot + (9.0, 0.0), tilt)
@@ -136,9 +137,14 @@ class Pet:
                 s.weld([into, name], (x0 - r, y0 - 30, x0 + 60, f[1] + 16), 8.0, self.pal[fur], lambda x, y: (x > at(y)) & (y < f[1] - 24), ink.LIMB)
             else:
                 s.weld([into, name], (x0 - 75, y0 - 90, x0 + r, f[1] + 16), 14.0, self.pal[fur], lambda x, y: (x < at(y)) & (y < f[1] - _mix(20.0, -16.0, leg["sit"])), ink.LIMB, wipe=True)
+                if sock:                                                    # tô lại bàn chân trắng: chỗ vừa vuốt không được cắn màu lông vào nó
+                    s.zones["tat_lai"] = (s._clip(np.s_[:, :], [name]) & (s.rgb.sum(-1) > 330), np.s_[:, :])
+                    s.blob(low + (0.0, 0.0, 1.0), colour, line=0, clip="tat_lai")
                 both = s._clip(np.s_[:, :], [into, name])                   # bóng đùi vẽ sau cùng, chỉ nằm sát viền ngoài, không vắt ngang qua thân lúc ngồi
                 y = np.arange(s.h)[:, None] / s.q + s.box[1]                # và thon dần tới kheo
                 deep = 7.0 * np.clip((y0 + r * _mix(0.95, 3.0, leg["sit"]) - y) / (0.8 * r), 0, 1)
+                mid = min(1.0, 5.2 * leg["sit"] * (1.0 - leg["sit"]))       # đang ngồi xuống, đứng lên: dải bóng thon hết trước khi tới kheo, không thòi ra thành vệt
+                deep = deep * (1.0 - mid + mid * np.clip((f[1] - 38.0 - y) / 24.0, 0, 1))
                 if leg["sit"] > 0.5:                                        # ngồi: dải bóng dưới đùi cũng thon rồi hết trước khi chạm bàn chân
                     deep = deep * np.clip((leg["foot"][0] - 13.0 - (np.arange(s.w)[None] / s.q + s.box[0])) / 26.0, 0, 1)
                 s.zones["mep"] = (both & (ndimage.distance_transform_edt(both) < deep * s.q) & (s.rgb.sum(-1) > 330), np.s_[:, :])
@@ -147,6 +153,13 @@ class Pet:
         for x in (6.5, 11.5):
             p = np.array([[x + 1.2, -7.4], [x + 0.6, -4.4], [x + 0.9, -1.6]]) + f
             s.brush(_turn(p, f + (9.0, 0.0), leg["tilt"]), [0.9, 1.9, 2.0])
+
+    def _sag(self, b):
+        """Bụng xệ lúc ngồi, căng liền từ hông qua chỗ thấp nhất tới sau chân trước: để một đĩa rời thì lúc đang ngồi xuống nó lồi ra thành một cục dưới bụng."""
+        x, y, r = b["belly"]
+        hip, chest = b["spine"][1], np.append(b["legs"]["fn"]["top"], self.d["front"]["r"][0])
+        u = np.linspace(0.0, 1.0, 24)[:, None]
+        return np.vstack([hip * (1 - u) + (x, y, r) * u, chest * u + np.array((x, y, r)) * (1 - u)])
 
     def _torso(self, s, discs, b, whole):
         ahead = np.clip((b["legs"]["fn"]["top"][0] - 2.0 - whole[:, 0]) / 52.0, 0, 1)
@@ -251,7 +264,7 @@ class Pet:
         pose = pose or {}
         b = self.bones(pose)
         out, tail, trunk = [], self.tail_discs(b), ink.chain(b["spine"][:, :2], b["spine"][:, 2])
-        whole = np.vstack([trunk, b["belly"][None]]) if b["belly"][2] > 1.0 else trunk
+        whole = np.vstack([trunk, self._sag(b)]) if b["belly"][2] > 1.0 else trunk
         limb = {key: np.vstack(self.leg_discs(leg)) for key, leg in b["legs"].items()}
         s = self._sheet([tail])
         self._tail(s, tail)

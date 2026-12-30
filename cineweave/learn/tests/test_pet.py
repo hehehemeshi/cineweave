@@ -92,6 +92,30 @@ class TestPet(unittest.TestCase):
         row = np.where(a[40 * 4, :, 3] > 127)[0]
         self.assertAlmostEqual((row[-1] - row[0] + 1) / 4, 23.0, delta=0.6)
 
+    def test_sitting_down_steps_and_keeps_one_belly_line(self):
+        """Critic: "a round lump hangs behind the front leg", "the paws slide flat along the ground". Đang ngồi xuống: chân nào đổi chỗ phải nhấc lên, bụng là một đường liền."""
+        from cineweave.animation.motion import follow
+        plan = ((0.0, "idle"), (1.0, "sit"), (4.0, "idle"))
+        for cid, p in self.pets.items():
+            last, lump = None, 0.0
+            for i in range(300, 1600):
+                b = p.bones(follow.play(pet_actions.ACTIONS, plan, i / 300.0, pet_actions.BLEND))
+                feet = {n: (*leg["foot"], leg["far"]) for n, leg in b["legs"].items()}
+                for n, (x, y, far) in feet.items():
+                    if last and max(y, last[n][1]) > pet.GROUND - 0.4 + far * pet.FAR[1]:                      # sát đất thì không được đi ngang
+                        self.assertLess(abs(x - last[n][0]), 0.35, f"{cid} {n} trượt ở giây {i / 300:.2f}")
+                last = feet
+                if i % 10 == 0:
+                    whole = np.vstack([ink.chain(b["spine"][:, :2], b["spine"][:, 2]), p._sag(b)])
+                    y, x = np.mgrid[280:420, 60:240]
+                    body = np.zeros(x.shape, bool)
+                    for u, v, r in whole[::4]:
+                        body |= np.hypot(x - u, y - v) < r
+                    near = ndimage.distance_transform_edt(~np.pad(body, 20)) <= 14.0                         # chỗ lõm hẹp hơn đĩa 14: khe giữa cục bụng và thân
+                    dent = (ndimage.distance_transform_edt(near) > 14.0) & ~np.pad(body, 20)
+                    lump = max(lump, float(dent.sum()))
+            self.assertLess(lump, 30.0, f"{cid}: đường bụng bị khấc")
+
 
 if __name__ == "__main__":
     unittest.main()

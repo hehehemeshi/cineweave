@@ -105,6 +105,8 @@ redrawn from bones in every frame, so nothing can tear at a joint. Actions are i
 - `belly: [x, y, r]` in the sitting (and standing) pose closes the hole between trunk and thigh. In `sit` give the first `spine` disc almost the
   radius of the thigh, or the back shows a step where they meet. `hind.bones_sit` shorter than `bones` drops the knee, and `fade_sit` starting above
   the thigh lets its whole arc show: without them the sitting hind leg is a straight post beside the front legs.
+- The front paws stay on the same spot when it sits down: `sit.feet.front` equals `stand.feet.front`. Watch the frames between standing and sitting
+  (sheet `10_cho_noi`): both critics once blocked a dog and a cat whose belly disc showed as a lump half way down.
 - `Sheet.weld` in `ink.py` rounds the hollow where a leg leaves the trunk and redraws the shared outline in one stroke. It takes a hollow
   whole or not at all; a weld cut off by a window leaves a notch that flashes for one frame.
 - Far legs: a sliver only 1-3 units wide beside the near leg reads as a black slab; `_tidy` hides those. A leg in the air may not reach beyond its bones.

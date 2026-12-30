@@ -32,7 +32,7 @@ def plan(who, i, acts):
     """(bảng động tác, lịch) của người thứ i trong hàng. Người: đứng, lần lượt vẫy, rồi cùng nhảy reo; con vật: đi vào, ngồi, đứng, nhảy cẫng."""
     if "pet" in who.meta:
         gait, _ = pet_actions.come_in(WALK)
-        return dict(acts, come=("Đi vào", 2.0 * SECONDS, lambda t: gait(t * 2.0 * SECONDS))), ((0.0, "come"), (WALK - 0.1, "sit"), (7.2, "idle"), (8.0, "happy"), (9.5, "idle"))
+        return dict(acts, come=("Đi vào", 2.0 * SECONDS, lambda t: gait(t * 2.0 * SECONDS))), ((0.0, "come"), (WALK - 0.1, "sit"), (7.0, "idle"), (8.1, "happy"), (9.6, "idle"))
     grown = hasattr(who, "bones")
     jump = 7.4 if grown else 7.5                                            # người lớn nhún lâu hơn: bắt đầu sớm một chút để cả nhà cùng lên cao
     return acts, ((0.0, "idle"), (0.9 + 0.5 * i, "wave"), (5.6 + 0.1 * i, "idle"), (jump, "cheer"), (jump + acts["cheer"][1], "idle"))
@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--still", action="store_true", help="chỉ ảnh, không dựng video")
     ap.add_argument("--at", type=float, nargs="+", help="chỉ vẽ vài khung ở những giây này, xếp dọc, để xem trước khi dựng cả video")
     a = ap.parse_args()
-    flip, spot, x, tall, high = {}, {}, a.gap, 0.0, {}                            # chỗ đứng: sát nhau theo bề rộng thật của dáng đứng
+    flip, spot, x, tall, high, last = {}, {}, a.gap, 0.0, {}, None                # chỗ đứng: sát nhau theo bề rộng thật của dáng đứng
     for i, c in enumerate(a.ids):
         p, acts, _ = puppet_build.character(c, light=True)
         table, when = plan(p, i, puppet_build.moves(p).ACTIONS)
@@ -91,6 +91,9 @@ def main():
         al = np.asarray(p.render(acts["idle"][2](0.0), height=p.meta["size"][1] // p.meta["scale"]))[..., 3] > 127
         al = al[:, ::-1] if flip[c] else al
         cols, rows = np.where(al.any(0))[0], np.where(al.any(1))[0]
+        kind = "pet" if "pet" in p.meta else "lon" if hasattr(p, "bones") else "be"
+        x += 0.65 * a.gap if {last, kind} == {"lon", "be"} else 0.0         # tay người lớn dang ngang đầu trẻ em: đứng xa hơn cho khỏi vướng lúc nhảy
+        last = kind
         spot[c] = x - cols[0]
         x += cols[-1] - cols[0] + a.gap
         high[c] = p.meta["ground_y"] + p.meta["margin"] - rows[0]

@@ -40,6 +40,8 @@ def mix(a, b, t):
                 out["palm"] = old
         if "front" in a and "front" in b:                                   # tay buông không chạm thân, nên đưa ra trước thân sớm hay muộn cũng không thấy bật
             out["front"] = a["front"] or b["front"]
+        if any(k in q for q in (a, b) for k in ("feet", "sit")):            # con vật: chân nào phải đổi chỗ thì nhấc lên bước, không trượt
+            out.update(_tread(a, b, t))
         return out
     if isinstance(a, (tuple, list)) or isinstance(b, (tuple, list)):
         a, b = a or (0.0,) * len(b), b or (0.0,) * len(a)
@@ -49,13 +51,39 @@ def mix(a, b, t):
     return (a or 0.0) * (1 - t) + (b or 0.0) * t
 
 
+TURN = {"hn": 0.0, "ff": 0.08, "hf": 0.3, "fn": 0.38}                       # chân nào bước trước lúc đổi tư thế: chéo nhau, không nhấc cả bốn một lúc
+STEP, UP = 0.62, 8.0                                                        # mỗi chân bước trong phần này của lúc hoà; nhấc cao nhất
+
+
+def _tread(a, b, t):
+    """Bốn bàn chân lúc hoà từ tư thế a sang b: từng chân một bước tới chỗ mới. plant: chân đó đã theo chỗ đứng lúc ngồi bao nhiêu phần."""
+    out = dict(feet={}, plant={})
+    for n, late in TURN.items():
+        v = min(1.0, max(0.0, (t - late) / STEP))
+        u = smoother((v - 0.12) / 0.76)                                     # nhấc lên rồi mới đi, hạ xuống thẳng: không quệt trên đất
+        (xa, ha, ra), (xb, hb, rb) = (q.get("feet", {}).get(n, (0.0, 0.0, 0.0)) for q in (a, b))
+        pa, pb = (q.get("plant", {}).get(n, q.get("sit", 0.0)) for q in (a, b))
+        far = abs(xb - xa) + (45.0 * abs(pb - pa) if n[0] == "h" else 0.0)  # ngồi xuống thì hai chân sau bước lên, hai chân trước đứng yên
+        hop = np.sin(np.pi * v) ** 2 * min(1.0, far / 16.0)
+        out["feet"][n] = (xa + (xb - xa) * u, ha + (hb - ha) * t + UP * hop, ra + (rb - ra) * t + 16.0 * hop)
+        out["plant"][n] = pa + (pb - pa) * u
+    return out
+
+
+def span(blend, plan, i):
+    """Chỗ nối thứ i hoà trong bao lâu. blend: một số, hoặc {động tác: giây, "": giây cho mọi động tác khác}; nối hai động tác thì lấy số dài hơn."""
+    if not isinstance(blend, dict):
+        return blend
+    return max(blend.get(plan[j][1], blend[""]) for j in (i - 1, i) if j >= 0)
+
+
 def play(acts, plan, s, blend=0.55):
-    """Tư thế ở giây s theo lịch [(giây bắt đầu, động tác, pha lúc bắt đầu = 0)...], hoà với động tác trước trong blend giây."""
+    """Tư thế ở giây s theo lịch [(giây bắt đầu, động tác, pha lúc bắt đầu = 0)...], hoà với động tác trước trong blend giây (xem span)."""
     j = max(i for i, (at, *_) in enumerate(plan) if s >= at)
     pose = lambda i: acts[plan[i][1]][2](((s - plan[i][0]) / acts[plan[i][1]][1] + sum(plan[i][2:])) % 1.0)
 
     def state(i):                                                           # động tác trước còn đang hoà dở thì hoà tiếp trên chính chỗ dở đó, không nhảy cóc
-        t = (s - plan[i][0]) / blend
+        t = (s - plan[i][0]) / span(blend, plan, i)
         return pose(i) if i == 0 or t >= 1.0 else mix(state(i - 1), pose(i), smoother(t))
     return state(j)
 
@@ -199,5 +227,5 @@ def perform(who, acts, plan, seconds, label="Diễn liền mạch", loop=False, 
 
     def at(t):
         return full(t * seconds / whole)
-    at.joins = [(a, blend) for a, *_ in plan[1:]]                           # các chỗ nối (giây bắt đầu hoà, hoà trong bao lâu), để tờ soi phóng to đúng chỗ
+    at.joins = [(plan[i][0], span(blend, plan, i)) for i in range(1, len(plan))]                           # các chỗ nối (giây bắt đầu hoà, hoà trong bao lâu), để tờ soi phóng to đúng chỗ
     return label, seconds, at
